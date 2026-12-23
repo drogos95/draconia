@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.57.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.58.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -552,10 +552,20 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #crew section:has([data-id^=send57]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 #crew section p,#crew section button[data-id^=escort57]{grid-column:1/-1}
 #crew section button[data-id^=send57]{padding:7px 2px;font-size:13px}
+#wagon58{margin:10px 0;overflow-wrap:anywhere}
+#wagon58 details{background:linear-gradient(112deg,#2b302b,#14292d 80%);border-color:#c8a55b70}
+#wagon58 summary{line-height:1.4;min-height:46px}
+#wagon58 blockquote{border-left:2px solid #d8b272;margin:10px 0;padding:4px 12px;font:italic 17px/1.4 Georgia,serif;color:#f4dbab}
+#wagon58 button{width:100%;min-height:46px;margin:0 0 9px;white-space:normal;touch-action:manipulation}
+#wagon58 p{line-height:1.45;margin:2px 0 10px}
+#wagon58 strong{display:block;color:#ffd68e}#wagon58 button{padding:10px;height:auto;line-height:1.4}
+#wagon58 strong{padding:10px 0 6px;border-top:1px solid #927e505e}
+#wagon58 button:disabled{opacity:.55}
+#wagon58 button[data-id=wagonSend],#wagon58 button[data-id=wagonSafe]{background:#2b5042;color:#ffedbd;border-color:#b39458}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
-<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=festival hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.57.0 · Offline</small></dialog>
+<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=festival hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.58.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -903,11 +913,11 @@ function familyRecruit57(i,add,button){
  const c=s.children[i],h=s.kin57[i]
  if(age56(c)!==3)return
  if(h)add('small',pt57('roster')+' · '+role57(h.role)+' · '+t('level')+' '+h.lv)
- if(h?.trip)return
+ if(h?.trip||onWagon(h))return
  if(Math.max(...c.skills)<3)add('small',pt57('train'))
  for(let r=3;r<=5;r++)if(eligible57(i,r)&&h?.role!==r){
  button('Join'+i+r,(h?pt57('change'):pt57('join'))+' · '+role57(r)+' · '+effect57({role:r,lv:h?.lv||1}),()=>{
- if(s.kin57[i]!==h||h?.trip||!eligible57(i,r))return
+ if(s.kin57[i]!==h||h?.trip||onWagon(h)||!eligible57(i,r))return
  if(h)h.role=r
  else s.kin57[i]={name:c.name,role:r,lv:1,xp:0,trip:null}
  })
@@ -944,16 +954,17 @@ function expeditions(){
  panel.append(box)
  if(h===active)box.className='active57'
  line((h===active?'✦ '+pt57('active')+' · ':'')+h.name+' · '+role57(h.role)+' · '+t('level')+' '+h.lv+' · XP '+h.xp+'/30',box)
+ if(onWagon(h)){line('◈ '+cv('guard')+' · '+cv('title')+' · '+t('market'),box);continue}
  if(!h.trip){
  if(h!==active)for(const mins of [5,30,120]){
  const cost=Math.ceil(mins/30)
  add('🌲 '+mins+' min · −'+cost+' ⬡ → '+Math.round(Math.min(.95,.75+h.lv*.025)*100)+'% · +'+expeditionPay(mins,h.lv)+' ⬡',()=>{
- if(h.trip||h===companion57()||s.g<cost)return
+ if(h.trip||onWagon(h)||h===companion57()||s.g<cost)return
  s.g-=cost;h.trip={end:Date.now()+mins*60000,mins,roll:Math.random(),done:false}
  },s.g<cost,box,'send57'+slot+'_'+mins)
  }
  add((h===active?pt57('camp'):pt57('take'))+' · '+effect57(h),()=>{
- if(!h.trip)s.escort57=companion57()===h?-1:slot
+ if(!h.trip&&!onWagon(h))s.escort57=companion57()===h?-1:slot
  },false,box,'escort57'+slot)
  }else if(!h.trip.done)line('⏳ '+Math.ceil((h.trip.end-now)/60000)+' min',box)
  else{
@@ -3849,6 +3860,153 @@ function quote(a,to){
  const price=offerAt(a.from,to)
  return marketName(to)+' · '+price+' ⬡ · '+t('crateNet')+' +'+(price-loadCost(a))+' ⬡'+(to===fairCity()?' · '+t('crateFair'):'')
 }
+// Caravan contracts use the market price at departure. Personal cargo and estate carts are independent.
+const wagonText=`
+title|Торговый караван|Торговий караван|Trade caravan|Karawana handlowa|Handelskarawane
+buy|Купить повозку|Купити віз|Buy a cart|Kup wóz|Wagen kaufen
+upgrade|Увеличить вместимость|Збільшити місткість|Increase capacity|Zwiększ pojemność|Kapazität erhöhen
+slots|Ящики|Ящики|Crates|Skrzynie|Kisten
+rule|Один рейс в игровой день. Цена фиксируется при отправке. За отчётом зайди на любой рынок.|Один рейс на ігровий день. Ціна фіксується при відправленні. Звіт можна забрати на будь-якому ринку.|One run per game day. Price locked at departure. Collect at any market.|Jeden kurs na dzień gry. Cena ustalana przy wyjeździe. Odbierz raport na dowolnym rynku.|Eine Fahrt pro Spieltag. Festpreis ab Abfahrt. Abrechnung auf jedem Markt.
+tomorrow|Следующий рейс завтра|Наступний рейс завтра|Next run tomorrow|Następny kurs jutro|Nächste Fahrt morgen
+guard|Охрана|Охорона|Guard|Ochrona|Begleitung
+none|Без охраны|Без охорони|No guard|Bez ochrony|Ohne Begleitung
+explain|Свободный боец повышает шанс премии и получает 2 XP. До расчёта он занят.|Вільний боєць підвищує шанс премії та отримує 2 XP. До розрахунку він зайнятий.|An idle guard improves bonus odds and earns 2 XP. Busy until settlement.|Wolny strażnik zwiększa szansę premii i zdobywa 2 XP. Zajęty do rozliczenia.|Freie Begleiter erhöhen die Bonuschance und erhalten 2 XP. Bis zur Abrechnung belegt.
+odds|Шанс премии|Шанс премії|Bonus chance|Szansa na premię|Bonuschance
+cost|Закупка|Закупівля|Purchase|Zakup|Einkauf
+revenue|Выручка|Виторг|Revenue|Przychód|Erlös
+route|Сменить маршрут|Змінити маршрут|Change route|Zmień trasę|Route ändern
+send|Отправить|Відправити|Dispatch|Wyślij|Losschicken
+way|В пути|У дорозі|En route|W drodze|Unterwegs
+ready|Караван прибыл|Караван прибув|Caravan arrived|Karawana dotarła|Karawane angekommen
+event0|У переправы очередь. Паромщик ищет грузчиков для ночной смены.|На переправі черга. Поромник шукає вантажників на нічну зміну.|A queue at the crossing. The ferryman needs hands for the night shift.|Kolejka przy przeprawie. Przewoźnik szuka pomocników na noc.|Stau an der Fähre. Der Fährmann sucht Helfer für die Nacht.
+event1|У ворот начался дождь. Купцы просят укрыть их ткани под навесом повозки.|Біля брами почалася злива. Купці просять сховати тканини під накриттям воза.|Rain at the gates. Merchants want shelter for their cloth under your canopy.|U bram pada. Kupcy chcą schować tkaniny pod plandeką wozu.|Regen am Tor. Händler wollen Stoff unter eurem Wagendach schützen.
+event2|На ярмарке сломалась ось. Соседний обоз предлагает награду за ремонт.|На ярмарку зламалася вісь. Сусідній обоз пропонує винагороду за ремонт.|An axle broke at the fair. Another caravan offers a reward for repairs.|Na targu pękła oś. Inna karawana oferuje nagrodę za naprawę.|Achsenbruch auf dem Markt. Eine andere Karawane bietet einen Reparaturlohn.
+try0|Помочь на пароме|Допомогти на поромі|Work the ferry|Pomóż na promie|An der Fähre helfen
+try1|Укрыть ткани|Укрити тканини|Shelter the cloth|Osłoń tkaniny|Stoff schützen
+try2|Починить ось|Полагодити вісь|Repair the axle|Napraw oś|Achse reparieren
+safe|Забрать выручку|Забрати виторг|Collect revenue|Odbierz przychód|Erlös abholen
+risk|При неудаче расходы составят|У разі невдачі витрати становитимуть|Cost on failure|Koszt niepowodzenia|Kosten bei Fehlschlag
+last|Последний рейс|Останній рейс|Last trip|Ostatni kurs|Letzte Fahrt
+total|Рейсы|Рейси|Trips|Kursy|Fahrten
+`.trim().split('\n').reduce((o,row)=>{const [k,...a]=row.split('|');o[k]=a;return o},{})
+const cv=k=>wagonText[k][+L.value]
+const wagonPrice=[35,80,150]
+const wagonMember=i=>Number.isInteger(i)&&i>=0&&i<8?(i<6?s.crew[i]:s.kin57[i-6]):null
+const onWagon=h=>!!h&&wagonMember(s.wagonTrip?.guard)===h
+const freeGuard=i=>{const h=wagonMember(i);return !!h&&!h.trip&&s.escort57!==i&&!onWagon(h)}
+const wagonOdds=i=>i===-1?40:Math.min(95,70+2*safeCount(wagonMember(i)?.lv))
+const wagonMinutes=(a,b)=>[0,5,10,10,5][(b-a+5)%5]
+const wagonNet=n=>(n>=0?'+':'')+n+' ⬡'
+function wagonValid(q){
+ return q&&cityId(q.from)&&cityId(q.to)&&q.from!==q.to&&Number.isSafeInteger(q.day)&&q.day>=0&&q.day<=s.day&&
+ Number.isSafeInteger(q.qty)&&q.qty>0&&q.qty<=s.wagonLevel&&q.cost===q.qty*costOfLoad(q.from,q.day)&&
+ [0,7].some(b=>q.pay===q.qty*(offerAt(q.from,q.to,q.day)-freight()+b))&&
+ // The game clock never rolls back, even when the device clock does.
+ Number.isSafeInteger(q.end)&&q.end>0&&Math.floor((q.end-60000*wagonMinutes(q.from,q.to))/period)<=q.day&&
+ [0,1,2].includes(q.event)&&Number.isInteger(q.odds)&&q.odds>=40&&q.odds<=95&&typeof q.win==='boolean'
+}
+function loadWagon(){
+ s.wagonLevel=Math.min(3,safeCount(s.wagonLevel))
+ s.wagonRuns=safeCount(s.wagonRuns)
+ if(!Number.isSafeInteger(s.wagonProfit)||Math.abs(s.wagonProfit)>1e12)s.wagonProfit=0
+ if(!wagonValid(s.wagonTrip))s.wagonTrip=null
+ else{
+ const q=s.wagonTrip,h=wagonMember(q.guard)
+ if(!h||h.trip||q.guard===s.escort57)q.guard=-1
+ s.wagonDay=q.day
+ }
+ const last=s.wagonLast
+ if(!wagonValid(last)||![0,8,-5].includes(last.delta))s.wagonLast=null
+}
+let wagonOpen=false,wagonTarget=-1,wagonQty=1,wagonGuard=-1,wagonOrigin=-1,wagonWaiting=false
+function wagonUI(){
+ const root=$('wagon58'),p=s.place,z=s.zone,d=s.day,q=s.wagonTrip,now=Date.now(),ready=q&&q.end<=now
+ wagonWaiting=!!q&&!ready
+ root.replaceChildren();root.hidden=true
+ if(s.dead||s.e||s.room||!(p==='market'&&(canMap()||s.wagonLevel)||q&&p==='square'&&ready&&visiting===null))return
+ root.hidden=false
+ const card=document.createElement('details')
+ root.append(card);card.className='taproom';card.open=wagonOpen||!!ready
+ card.ontoggle=()=>{if(root.firstChild===card)wagonOpen=card.open}
+ function add(tag,text){const e=document.createElement(tag);e.textContent=text;card.append(e);return e}
+ function button(id,label,run,off=false){
+ const e=add('button',label);e.dataset.id='wagon'+id;e.disabled=off
+ e.onclick=()=>{
+ if(e.disabled||root.firstChild!==card||moving||s.e||s.dead||s.room||s.place!==p||s.zone!==z||s.wagonTrip!==q)return
+ e.disabled=true;clock();wagonOpen=true
+ if(d!==s.day)return render()
+ if(p==='square')return followPage('market')
+ run();render()
+ }
+ }
+ const route=a=>marketName(a.from)+' → '+marketName(a.to)
+ const cargo=a=>t('crate'+a.from)+' ×'+a.qty
+ const ledger=a=>cv('cost')+' '+a.cost+' ⬡ · '+cv('revenue')+' '+a.pay+' ⬡'
+ add('summary','◈ '+(ready?cv('ready'):cv('title'))+(q?' · '+marketName(q.to):s.wagonLevel?' · '+cv('slots')+' ×'+s.wagonLevel:''))
+ if(p==='square'){button('Market',t('market')+' ›');return}
+ if(q){
+ add('strong',route(q)+' · '+cargo(q))
+ add('p',ledger(q)+' · '+t('crateNet')+' '+wagonNet(q.pay-q.cost))
+ const h=wagonMember(q.guard)
+ if(h)add('small',cv('guard')+' · '+h.name+' · +2 XP')
+ if(!ready){add('p','⌛ '+cv('way')+' · '+Math.ceil((q.end-now)/60000)+' min');return}
+ add('blockquote',cv('event'+q.event))
+ function settleTrip(risk){
+ if(Date.now()<q.end||s.wagonTrip!==q)return
+ const delta=risk?(q.win?8:-5):0
+ s.g+=q.pay+delta;s.wagonRuns++;s.wagonProfit+=q.pay+delta-q.cost
+ s.wagonLast={...q,delta};s.wagonTrip=null
+ if(h)gain57(h,2)
+ s.msg='reward';s.detail=route(q)+' · '+t('crateNet')+' '+wagonNet(q.pay+delta-q.cost)
+ practice(4,2)
+ }
+ button('Safe',cv('safe')+' · +'+q.pay+' ⬡',()=>settleTrip(false))
+ add('small',cv('risk')+' 5 ⬡')
+ button('Risk',cv('try'+q.event)+' · '+q.odds+'% +8 ⬡ / −5 ⬡',()=>settleTrip(true))
+ return
+ }
+ if(wagonOrigin!==z){wagonOrigin=z;wagonTarget=-1;wagonGuard=-1;wagonQty=1}
+ if(!freeGuard(wagonGuard))wagonGuard=-1
+ const last=s.wagonLast
+ if(last){
+ add('small',cv('last')+' · '+route(last)+' · '+cargo(last)+' · '+t('crateNet')+' '+wagonNet(last.pay+last.delta-last.cost)+(last.delta?' ('+wagonNet(last.delta)+')':''))
+ add('small',cv('total')+' '+s.wagonRuns+' · '+t('crateNet')+' '+wagonNet(s.wagonProfit))
+ }
+ if(s.wagonDay===d){add('p','✓ '+cv('tomorrow'));return}
+ const level=s.wagonLevel,price=wagonPrice[level]
+ add('small',cv('rule'))
+ if(!level){add('p',t('crate'+z)+' · '+cv('cost')+' '+costOfLoad(z)+' ⬡ · '+t('crateNet')+' '+wagonNet(offerAt(z,topBuyer(z))-costOfLoad(z))+' → '+marketName(topBuyer(z)))}
+ if(level<3&&wagonTarget===-1)button('Buy',cv(level?'upgrade':'buy')+' · ×'+(level+1)+' · '+price+' ⬡',()=>{
+ if(s.g>=price&&s.wagonLevel===level){s.g-=price;s.wagonLevel++;wagonQty=s.wagonLevel}
+ },s.g<price)
+ if(!level)return
+ wagonQty=Math.min(wagonQty,level)
+ const qty=wagonQty,cost=qty*costOfLoad(z),to=wagonTarget
+ if(to===-1){
+ if(level>1)button('Qty',cv('slots')+' · '+qty+'/'+level+' ↻',()=>{wagonQty=qty%level+1})
+ add('strong',cargo({from:z,qty})+' · '+cv('cost')+' '+cost+' ⬡')
+ for(let j=0;j<5;j++)if(j!==z){
+ const profit=qty*offerAt(z,j)-cost
+ button('To'+j,marketName(j)+(j===fairCity()?' · '+t('crateFair'):'')+' · '+wagonMinutes(z,j)+' min · '+wagonNet(profit)+' ›',()=>{wagonTarget=j})
+ }
+ return
+ }
+ const pay=qty*offerAt(z,to),mins=wagonMinutes(z,to)
+ button('Back','‹ '+cv('route'),()=>{wagonTarget=-1})
+ add('strong',route({from:z,to})+' · '+cargo({from:z,qty})+' · '+mins+' min')
+ add('p',ledger({cost,pay})+' · '+t('crateNet')+' '+wagonNet(pay-cost))
+ add('small',cv('explain'))
+ const guards=[-1,...Array.from({length:8},(_,i)=>i).filter(freeGuard)]
+ const guard=wagonGuard,odds=wagonOdds(guard)
+ button('Guard',(guard<0?cv('none'):cv('guard')+' · '+wagonMember(guard).name)+' · '+cv('odds')+' '+odds+'%'+(guards.length>1?' ↻':''),()=>{wagonGuard=guards[(guards.indexOf(guard)+1)%guards.length]},guards.length===1)
+ button('Send',cv('send')+' · −'+cost+' ⬡',()=>{
+ if(s.g<cost||s.wagonDay===d||s.wagonTrip||guard!==-1&&!freeGuard(guard)||pay!==qty*offerAt(z,to))return
+ s.g-=cost;s.wagonDay=d
+ s.wagonTrip={from:z,to,qty,day:d,cost,pay,guard,odds,end:Date.now()+mins*60000,event:Math.floor(Math.random()*3),win:Math.random()*100<odds}
+ wagonTarget=wagonGuard=-1
+ },s.g<cost)
+}
+
 function cargoMarket(){
  const a=s.load,from=a?a.from:s.zone,day=s.day,here=s.zone,best=topBuyer(from)
  const cost=costOfLoad(from),travel=s.tickets||s.turns
@@ -5100,7 +5258,7 @@ function b(k,fn,disabled=false,extra=''){
  actions.append(el)
 }
 function tick(){if(moving)return;let d=Math.floor(Date.now()/period)
- if(Math.floor(Date.now()/60000)>lastMinute||d>s.day||team57().some(h=>h.trip&&!h.trip.done&&h.trip.end<=Date.now()))return render()
+ if((wagonWaiting&&s.wagonTrip?.end<=Date.now())||Math.floor(Date.now()/60000)>lastMinute||d>s.day||team57().some(h=>h.trip&&!h.trip.done&&h.trip.end<=Date.now()))return render()
  let n=Math.ceil((period-Date.now()%period)/1000)
  $('time').innerHTML='<small style="margin:16px 0">'+t('day')+' · '+[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>('0'+v).slice(-2)).join(':')+'</small>'
 }
@@ -5188,7 +5346,7 @@ function render(){
  if(k==='hero'&&pendingTalent()){a.dataset.talent='yes';a.setAttribute('aria-label',t('hero')+' · '+t('pickTalent'))}
  foot.append(a)}
  if($('fields').open&&openBed===-1)fieldDialog()
- if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();festival();residentsUI();familyUI();saveRoads()
+ if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();festival();residentsUI();familyUI();wagonUI();saveRoads()
  tick()
 }
 
@@ -5251,7 +5409,7 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  }
  }
  return}}}
-loadResidents();loadLove();loadFamily();loadParty();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
+loadResidents();loadLove();loadFamily();loadParty();loadWagon();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')
  checkpoint.id='saveInfo'

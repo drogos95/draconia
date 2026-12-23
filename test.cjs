@@ -1642,3 +1642,55 @@ test(function companions(){
  console.log('PASS 6 roles, 8 slots, family recruitment, talent changes, battle exclusions, trips, XP, stale taps, rebirth and 5 languages')
  }finally{Date.now=real;Math.random=rng}
 })
+
+test(function caravans(){
+ const real=Date.now,rng=Math.random
+ try{
+ let now=450000*period+100;Date.now=()=>now;motion=false
+ const root=$('wagon58'),find=id=>root.firstChild?.children.find(b=>b.dataset.id==='wagon'+id)
+ function tap(id){const b=find(id);assert(b&&!b.disabled,'wagon'+id);b.onclick();return b}
+ const hire=role=>({name:'Test'+role,role,xp:0,lv:1,trip:null})
+ Object.assign(s,{day:450000,peak:5,l:5,zone:0,g:34,crew:[hire(1),hire(2)],escort57:1,children:[{name:'Ліна',born:449900,skills:[4,4,4]}],kin57:[hire(3),null]})
+ s.kin57[0].name='Ліна';loadFamily();loadParty();loadWagon()
+ for(const a of Object.values(wagonText))assert(a.length===5&&a.every(Boolean))
+ openPage('market');assert(find('Buy').disabled);s.g=1000;render()
+ const buy=tap('Buy');buy.onclick();assert.equal(s.wagonLevel,1);assert.equal(s.g,965)
+ tap('Buy');tap('Buy');assert.equal(s.g,735);assert.equal(s.wagonLevel,3)
+ s.load={from:0,day:s.day};s.cartDay=s.day
+ tap('Qty');assert.equal(wagonQty,1);tap('To1');tap('Back')
+ let count=0,net=0;const events=new Set()
+ for(let lang=0;lang<5;lang++)for(let from=0;from<5;from++)for(let to=0;to<5;to++){
+ if(from===to)continue
+ L.value=lang;now=(450001+count)*period+period-60000;s.zone=from;openPage('market')
+ const choice=count%3;Math.random=()=>[.05,.45,.99][choice]
+ while(wagonQty!==1+choice)tap('Qty')
+ tap('To'+to)
+ if(choice>0)tap('Guard')
+ if(choice===2)tap('Guard')
+ const start=s.g,qty=wagonQty,cost=qty*costOfLoad(from),pay=qty*offerAt(from,to)
+ const guard=choice===0?-1:choice===1?0:6
+ assert.equal(guard,wagonGuard)
+ const send=tap('Send');send.onclick();assert.equal(s.g,start-cost);assert(!find('Safe'))
+ const q=s.wagonTrip;assert(wagonValid(q));events.add(q.event)
+ assert.equal(q.end-now,wagonMinutes(from,to)*60000);assert.equal(q.guard,guard)
+ if(guard>=0){
+ openPage('crew');assert(!panel.children.flatMap(e=>e.children).some(e=>e.dataset.id==='escort57'+guard))
+ if(guard===6){openPage('hero');assert(!$('family56').firstChild.children.some(e=>e.dataset.id==='famJoin04'))}
+ }
+ const before=guard<0?0:wagonMember(guard).xp
+ s.wagonTrip=JSON.parse(JSON.stringify(q));loadWagon();assert(s.wagonTrip)
+ now=q.end;s.zone=to;openPage('square');tap('Market');assert.equal(s.place,'market')
+ const late=find('Safe'),delta=[0,8,-5][choice]
+ const settled=tap(choice===0?'Safe':'Risk');settled.onclick();late.onclick()
+ assert.equal(s.g,start+pay+delta-cost);assert(!s.wagonTrip);assert.equal(s.load.from,0);assert.equal(s.cartDay,450000)
+ if(guard>=0){assert.equal(wagonMember(guard).xp,(before+2)%30);assert(freeGuard(guard))}
+ count++;net+=pay+delta-cost;assert.equal(s.wagonRuns,count);assert.equal(s.wagonProfit,net)
+ }
+ assert.equal(events.size,3)
+ tap('To'+((s.zone+1)%5));const old=find('Send');now+=period;old.onclick();assert(!s.wagonTrip)
+ tap('Send');now=s.wagonTrip.end;tick();tap('Safe');assert(!find('Send')&&!find('To0'));assert.equal(s.wagonRuns,101)
+ now-=9*period;s.wagonDay=-1;render();tap('To'+((s.zone+1)%5));tap('Send');loadWagon();assert(s.wagonTrip);assert.equal(s.wagonTrip.day,s.day)
+ s.wagonTrip={...s.wagonLast,pay:9999999};loadWagon();assert(!s.wagonTrip)
+ console.log('PASS 100 caravan routes across 5 languages, 3 events, 3 capacities, guard locking, clock rollover, stale buttons and single settlement')
+ }finally{Date.now=real;Math.random=rng}
+})
