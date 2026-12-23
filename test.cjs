@@ -2102,14 +2102,14 @@ test(function townLife66(){
  }finally{Date.now=original}
 })
 test(function screens66(){
- const ids=['square','hero','bag','crew','travel','wild','yard','forge','market','estate','banking','tavern','tasks','leisure','fair']
+ const ids=['square','hero','bag','crew','travel','wild','yard','forge','market','estate','banking','tavern','tasks','leisure','trade','fair']
  const list=n=>n.children.flatMap(e=>[e,...list(e)])
  let screens=0,links=0
  for(const k of [0,1,4,8,20,200])for(let l=0;l<5;l++)for(let z=0;z<5;z++){
  L.value=l;Object.assign(s,{zone:z,k,l:12,peak:12,g:5000,property:k>=10?3:k?1:0,beacons:5})
  for(const p of ids){
  openPage(p);assert.equal(s.place,p);screens++
- for(const el of [actions,$('hub64'),$('residents'),$('path62')].flatMap(list)){
+ for(const el of [actions,$('hub64'),$('residents'),$('path62'),panel,$('market59'),$('wagon58'),$('family56'),document.querySelector('footer')].filter(el=>!el.hidden).flatMap(list)){
  if(el.hidden||el.disabled||!el.dataset.id||typeof el.onclick!=='function')continue
  links++;assert(!/undefined|NaN/.test(String(el.textContent||'')),p+' '+el.dataset.id)
  }
@@ -2148,4 +2148,68 @@ test(function classicSquare67(){
  }
  }
  console.log('PASS classic square, level 13, no turns, 5 languages, one tip, owner income and navigation')
+})
+test(function routes68(){
+ motion=false
+ const list=n=>n.children.flatMap(e=>[e,...list(e)])
+ const get=(root,key)=>list(root).find(e=>e.dataset.id===key&&!e.hidden&&!e.disabled)
+ const hub=$('hub64')
+ let count=0
+ const tap=(root,key)=>{const btn=get(root,key);assert(btn,s.place+' / '+key);btn.onclick();count++}
+ const back=(place,room='')=>{assert.equal(backTo68(),place);$('back').onclick();assert.equal(s.place,place);assert.equal(s.room,room);count++}
+ for(let lang=0;lang<5;lang++){
+ L.value=lang
+ Object.assign(s,{zone:0,k:20,l:13,peak:15,beacons:5,property:3,tav:3,inCity:0,smith:12,wedding:{stage:2,id:0,day:s.day},g:400,turns:13,jobs:4,cash:112})
+ s.talentPaths[s.c]=[0,2,4];s.h=max()
+ openPage('square')
+ tap(hub,'hero');assert($('family56').firstChild.open);back('square')
+ tap(hub,'wagon');assert($('wagon58').firstChild.open);back('square')
+ tap(hub,'trade')
+ const stale=get(actions,'market')
+ tap(actions,'forge');stale.onclick();assert.equal(s.place,'forge')
+ tap(actions,'starShop');assert.equal(s.room,'starShop')
+ back('forge');back('trade')
+ tap(actions,'market');back('trade');tap(actions,'banking');back('trade');back('square')
+ for(const [p,r] of [['leisure','ring'],['leisure','seals'],['estate','land'],['tavern','innOffice']]){
+ tap(hub,p);tap(actions,r);assert.equal(s.room,r)
+ back(p);back('square')
+ }
+ Object.assign(s,{h:1,g:1,b:2,p:0,restDay:s.day,cash:0,sips:0})
+ openPage('square');tap(hub,'banking')
+ assert.equal(get(actions,'withdraw').dataset.suggest,'yes')
+ tap(actions,'withdraw');assert.equal(s.g,3);back('square')
+ Object.assign(s,{turns:0,jobs:0,lunchDay:s.day,tav:0,g:0,k:0,property:0,wedding:null})
+ s.h=max();openPage('square')
+ assert(!get(hub,'project'))
+ assert.equal(get(hub,'pastime').dataset.suggest,'yes')
+ assert(!list(get(hub,'tavern')).some(e=>e.textContent===t('freePlay')))
+ tap($('path62'),'saga');assert(!get(actions,'goal64work')&&!get(actions,'goal64hunt'))
+ s.jobs=1;s.turns=1;render();assert(get(actions,'goal64work')&&get(actions,'goal64hunt'))
+ back('square')
+ }
+ console.log('PASS routes, rooms, disabled project goals, old buttons and recovery in five languages, taps',count)
+})
+test(function idle68(){
+ const real=Date.now
+ try{
+ let now=period*600000+200
+ Date.now=()=>now
+ Object.assign(s,{day:600000,zone:0,inCity:0,l:8,peak:8,beacons:2,jobs:4,smith:11,g:160})
+ openPage('square')
+ const epoch=hubEpoch64
+ for(let j=0;j<1200;j++){now+=1000;tick()}
+ assert.equal(hubEpoch64,epoch)
+ s.tav=1;s.tavAt=now-597000
+ s.crew=[{name:'Ліна',role:0,lv:1,xp:0,trip:{end:now+2000,mins:5,roll:0,done:false}}]
+ s.property=1;s.duePen[0]=now+4000;s.beds[0]={i:0,end:now+5000,auto:true};s.farmHand=true
+ const stock=s.larder[0],stamp=s.tavAt
+ render()
+ now+=2000;tick();assert(s.crew[0].trip.done)
+ now+=1000;tick();assert.equal(s.tavAt,stamp+600000)
+ now+=1000;tick();assert(s.larder[0]>stock)
+ now+=1000;tick();assert(s.beds[0].end>now)
+ document.hidden=true;now=(s.day+1)*period;tick();assert.equal(s.jobs,4)
+ document.hidden=false;tick();assert.equal(s.jobs,5);assert.equal(s.day,600001)
+ console.log('PASS 1200 idle ticks, expedition, inn, farm, crop, hidden tab and day change')
+ }finally{Date.now=real}
 })
