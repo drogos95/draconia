@@ -133,7 +133,7 @@ test(function household(){
  assert.equal(s.served+s.stays+s.cash,0);assert(get('collect').disabled)
  s.renown=100;render();for(let i=0;i<4;i++)tap('upgrade')
  assert.equal(capacity(),2);now+=600000;render();assert.equal(s.stays,2)
- now+=48*3600000;render();assert.equal(s.stays,290);assert.equal(s.cash,1160)
+ now+=48*3600000;render();assert.equal(s.stays,290);assert.equal(s.inTips,128);assert.equal(s.cash,1160+128)
  s.herbs=18;s.grain=12;openPage('estate')
  for(let i=0;i<6;i++){tap('distill');tap('kitchen')}
  assert.equal(s.brewXP,7);assert.equal(s.dishes,26);assert.equal(s.p,old+9)
@@ -472,4 +472,35 @@ test(function squareStories(){
  s.fable={id:9,choice:1,due:1};normalizeMail();assert(!s.fable)
  console.log('PASS 8 endings in 5 languages, road queue, travel, overdue mail and double taps')
  }finally{Date.now=now}
+})
+
+test(function tavernBusiness(){
+ const original=Date.now
+ try{
+ let now=Date.now();Date.now=()=>now;Math.random=()=>.999;motion=false;L.value=1
+ const find=id=>actions.children.find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
+ function tap(id){assert(find(id),id);find(id).onclick()}
+ Object.assign(s,{tav:0,g:100,rate:6,guests:0,renown:0})
+ openPage('tavern');assert(!find('innOffice'));tap('own');tap('innOffice')
+ assert(!find('hire0')&&!find('hire1')&&!find('hallUp')&&!find('dish2'))
+ s.g=3000;s.dishes=8;s.property=2;render()
+ assert(!find('hire1'));assert.equal(welcomeGuests(1),8)
+ const stale=find('hire0');tap('hire0');stale.onclick();assert.equal(s.g,2930)
+ tap('dish1');const rep=s.renown;assert.equal(welcomeGuests(1),8);assert.equal(s.renown,rep+2)
+ tap('hallUp');assert(!find('hallUp'));s.tav=4;render()
+ const chance=visitChance();tap('hire1');assert(visitChance()>chance)
+ tap('hire2');tap('hallUp');assert.equal(capacity(),3)
+ tap('dish2');assert.equal(welcomeGuests(4),56)
+ assert.equal(s.inMeals,44);assert.equal(s.inCosts,8);assert.equal(s.cash,72);assert.equal(s.dishes,0)
+ assert.equal(regulars(),0);welcomeGuests(2);assert.equal(regulars(),1)
+ const old=s.cash;now+=3600000;render();assert.equal(s.cash-old,7);assert.equal(s.inTips,2)
+ s.guests=80;now+=3600000;render();assert.equal(s.inTips,8)
+ assert.equal(s.cash-old,28)
+ for(let i=0;i<5;i++){L.value=i;art=!!(i%2);render();assert(!find('hire0')&&!find('dish0')&&!find('hallUp'))}
+ s.rate=10;assert.notEqual(visitChance(0),visitChance(3))
+ $('back').onclick();assert(!s.room&&s.place==='tavern')
+ const g=s.g,c=s.cash;tap('collect');assert.equal(s.g,g+c);assert.equal(s.cash+s.inCosts+s.inTips+s.inMeals+s.stays+s.served,0)
+ assert.equal(s.inStaff,7);assert.equal(s.inHall,2);assert.equal(s.inMenu,2)
+ console.log('PASS staged tavern, unique hires, menu stock, variable costs, tips, rivals, navigation, payout')
+ }finally{Date.now=original}
 })

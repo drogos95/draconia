@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.31.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.32.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -357,10 +357,15 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 .roadArt.mailArt{background-image:url(@@0f4763f4ec846c074b828a71c212b6f7a1d1410932d8d7d80fab55a56e03b1e5.webp@@)}
 #roadCard .mailClaim{grid-column:1/-1}
 #roadCard>div>span{min-width:0;overflow-wrap:anywhere}
+.innPic{flex:none;width:clamp(58px,17vw,92px);aspect-ratio:1;border-radius:10px;background:url(@@e07d091e37db9afb7c654e333e813badbbd130acb09436f1a7c04d0bab1dd466.webp@@) 0 0/300% 200%;box-shadow:0 0 0 1px #d8bf8155}
+#actions>.innChoice{display:flex;align-items:center;gap:14px;text-align:left;padding:11px;border-radius:12px;overflow-wrap:anywhere;grid-column:1/-1}
+#actions>div.innChoice{background:#142b2c;border-left:3px solid #78bca2}
+#actions>.innChoice b{font:600 18px Georgia,serif;color:#f1d198}
+#actions>.innChoice small{display:block;margin-top:5px;font:14px/1.4 system-ui;color:#d1dfdc}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><div id=trailTip hidden></div><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.31.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.32.0 · Offline</small></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -888,6 +893,7 @@ function followPage(page,destination=null){
 }
 function previousPage(){
  if(moving||s.e||s.dead||s.place==='square')return
+ if(s.room==='innOffice')return openPage('tavern')
  if(s.room)return openPage('leisure')
  const prev=trail.pop()
  if(!prev)return openPage(!started()&&['market','tasks'].includes(s.place)?'square':parents[s.place]||'square')
@@ -962,7 +968,7 @@ function directions(){
 }
 
 function openPage(k){if(moving||s.e||s.dead)return;if(k==='square')trail.length=0;go(k);render();scrollTo(0,0)}
-function row(k,h='',parent=actions){let a=document.createElement('button');a.className='row';a.dataset.id=k;a.innerHTML=icon(({saga:'tasks',ring:'yard',seals:'crew'})[k]||k)+'<span><b>'+t(k)+'</b><small>'+h+'</small></span><i>›</i>';a.onclick=()=>followPage(k==='saga'?'tasks':k);parent.append(a)}
+function row(k,h='',parent=actions){let a=document.createElement('button');a.className='row';a.dataset.id=k;a.innerHTML=icon(({innOffice:'tavern',saga:'tasks',ring:'yard',seals:'crew'})[k]||k)+'<span><b>'+t(k)+'</b><small>'+h+'</small></span><i>›</i>';a.onclick=()=>followPage(k==='saga'?'tasks':k);parent.append(a)}
 const people=[["Рута", "Ruta", "Скидка? Сначала подружимся.", "Знижка? Спершу потоваришуймо.", "A discount? Let's be friends first.", "Rabat? Najpierw się zaprzyjaźnijmy.", "Rabatt? Erst werden wir Freunde."], ["Ясен", "Yasen", "За мной шёл волк. До первого кабана.", "За мною йшов вовк. До першого кабана.", "A wolf followed me until it spotted a boar.", "Wilk szedł za mną, aż zobaczył dzika.", "Ein Wolf folgte mir, bis er einen Eber sah."], ["Ная", "Naya", "На юге швартуемся прямо у рынка.", "На півдні швартуємось біля самого ринку.", "Down south we moor beside the market.", "Na południu cumujemy przy targu.", "Im Süden legen wir am Markt an."], ["Ульф", "Ulf", "На севере даже у ветра есть борода.", "На півночі навіть вітер має бороду.", "Up north even the wind has a beard.", "Na północy nawet wiatr ma brodę.", "Im Norden hat sogar der Wind einen Bart."], ["Грета", "Greta", "За пять смен у горна я начинаю слышать музыку.", "За п’ять змін біля горна я починаю чути музику.", "Five shifts at the forge and I hear music.", "Po pięciu zmianach w kuźni słyszę muzykę.", "Nach fünf Schichten höre ich Musik."], ["Арден", "Arden", "Наставник ждёт тебя в родном городе.", "Наставник чекає на тебе в рідному місті.", "Your mentor waits in your home city.", "Mistrz czeka w rodzinnym mieście.", "Dein Meister wartet in deiner Heimatstadt."], ["Лея", "Lea", "У западных сосен есть память. И уши.", "Західні сосни мають пам’ять. І вуха.", "Western pines have memories. And ears.", "Zachodnie sosny mają pamięć. I uszy.", "Die Kiefern im Westen haben Ohren."], ["Самір", "Samir", "Мой корабль быстрее слухов. Почти.", "Мій корабель швидший за чутки. Майже.", "My ship outruns gossip. Almost.", "Mój statek wyprzedza plotki. Prawie.", "Mein Schiff ist schneller als Gerüchte. Fast."], ["Фрея", "Freya", "Проверим, кто быстрее? Без синяков.", "Перевіримо, хто спритніший? Без синців.", "A friendly match? No bruises.", "Sparing bez siniaków?", "Ein Duell ohne blaue Flecken?"], ["Оран", "Oran", "Пещера дракона на востоке. Дождись 15 уровня.", "Печера дракона на сході. Дочекайся 15 рівня.", "The dragon waits in the east at level 15.", "Smok czeka na wschodzie od poziomu 15.", "Im Osten wartet ab Stufe 15 der Drache."], ["Левко", "Levko", "За ужин спою. За два помолчу.", "За вечерю заспіваю. За дві помовчу.", "One meal buys a song. Two buy silence.", "Za kolację śpiewam. Za dwie milczę.", "Für ein Essen singe ich. Für zwei schweige ich."], ["Крук", "Kruk", "Сова знает дорогу. Я просто иду следом.", "Сова знає дорогу. Я просто йду слідом.", "The owl knows the way. I just follow.", "Sowa zna drogę. Ja tylko idę za nią.", "Die Eule kennt den Weg. Ich folge ihr."], ["Зара", "Zara", "Зелье лечит раны. От похмелья не поможет.", "Зілля лікує рани. Від похмілля не врятує.", "Potions heal wounds, not hangovers.", "Eliksiry leczą rany, kaca nie.", "Tränke heilen Wunden, keinen Kater."], ["Сивий", "Siv", "Северное сияние? Я просто чихнул.", "Північне сяйво? Я просто чхнув.", "The northern lights? I sneezed.", "Zorza polarna? Tylko kichnąłem.", "Nordlicht? Ich habe nur geniest."], ["Варг", "Varg", "Мои латы ещё помнят жар вулкана.", "Мої лати досі пам’ятають жар вулкана.", "My armour remembers the volcano’s heat.", "Moja zbroja pamięta żar wulkanu.", "Meine Rüstung erinnert sich an den Vulkan."]]
 const citizenRanks=[10,6,2,7,5,9,15,12,8,23,1,3,4,26,21]
 let visiting=null,reply='',playing=false
@@ -1381,10 +1387,13 @@ function relicPanel(forge){
  }
  if(!forge&&s.loot.some(q=>q>0&&q<4&&s.g>=35*q*q&&s.shards>=q*2&&(q<3||s.scales)))row('forge',t('temper'))
 }
-const capacity=()=>1+Math.floor(s.tav/5)
-function visitChance(){
+const capacity=()=>1+Math.floor(s.tav/5)+s.inHall
+function visitChance(day=s.day){
+ const [cheap,royal]=rivalRates(day)
  const fair=5+Math.min(5,s.tav*.6+s.renown/100)
- return Math.min(.97,(.55+s.tav*.055+Math.min(.21,s.renown/400))/(1+Math.pow(Math.max(0,s.rate-fair)/3,2)))
+ const demand=(.55+s.tav*.055+Math.min(.21,s.renown/400))/(1+Math.pow(Math.max(0,s.rate-fair)/3,2))
+ const share=Math.max(.4,1-.045*Math.max(0,s.rate-cheap)-.05*Math.max(0,s.rate-royal))
+ return Math.min(.97,Math.min(.97,demand)*share+(employed(1)?.10:0))
 }
 const danger=()=>!!s.e?.b&&(s.e.phase||0)%3===2
 const bossLife=()=>190+Math.min(200,s.k*9)+Math.round(1.35*s.k)
@@ -1505,7 +1514,7 @@ s.clubXP=Array.from({length:3},(_,i)=>Math.min(40,safeCount(s.clubXP?.[i])))
 s.club=[0,1,2].includes(s.club)?s.club:-1
 for(const k of ['ringWins','cups','ringUsed','rounds','lostPurse'])s[k]=safeCount(s[k])
 s.rounds=Math.min(3,s.rounds);if(s.rounds===3)s.cupDone=true
-s.room=['ring','seals'].includes(s.room)&&s.place==='leisure'?s.room:''
+s.room=s.place==='tavern'&&s.tav&&s.room==='innOffice'?'innOffice':['ring','seals'].includes(s.room)&&s.place==='leisure'?s.room:''
 const standing=()=>Math.min(5,Math.floor(s.cityScore[s.zone]/10))
 const guildLv=i=>1+Math.floor(s.clubXP[i]/10)
 const guildBonus=i=>i===s.club?guildLv(i):0
@@ -1804,22 +1813,128 @@ function homeEstate(){
  b('kitchen',()=>{s.grain-=2;s.dishes+=portions;s.cookXP++;s.detail='+'+portions+' '+t('dishes')},s.grain<2,' · 2 '+t('grain')+' → '+portions+' × '+t('dishes'))
  if(s.tav||s.g>=100)row('tavern',t('dishes')+' · '+s.dishes)
 }
-function welcomeGuests(count){
- const sold=Math.min(count,s.dishes),profit=count*(s.rate-2)+sold*4
- s.dishes-=sold;s.served+=sold;s.stays+=count
- s.guests+=count;s.renown+=count;s.cash+=profit
+for(const row of `innOffice|Управление|Керування|Manage inn|Zarządzanie|Verwaltung
+inTeam|Персонал|Персонал|Staff|Personel|Personal
+inHire|Нанять разово|Найняти разово|One-time hire|Jednorazowy koszt|Einmalig einstellen
+inJob0|Повар Борин|Кухар Борин|Borin the cook|Kucharz Borin|Koch Borin
+inJob1|Бард Лира|Бардеса Ліра|Lyra the bard|Bardka Lira|Bardin Lyra
+inJob2|Управляющий Северин|Управитель Северин|Severin the steward|Zarządca Seweryn|Verwalter Severin
+inRole0|+2 ⬡ за блюдо|+2 ⬡ за страву|+2 ⬡ per meal|+2 ⬡ za danie|+2 ⬡ pro Essen
+inRole1|+10 п. п. к шансу визита, до 97%|+10 в. п. до шансу візиту, до 97%|+10 percentage points to visits, up to 97%|+10 p.p. do szansy wizyty, do 97%|+10 Prozentpunkte Besuchschance, bis 97%
+inRole2|−1 ⬡ расходов на гостя|−1 ⬡ витрат на гостя|−1 ⬡ cost per guest|−1 ⬡ kosztu na gościa|−1 ⬡ Kosten pro Gast
+inHall0|Деревянный зал|Дерев’яна зала|Timber hall|Drewniana sala|Holzsaal
+inHall1|Зал с камином|Зала з каміном|Fireside hall|Sala z kominkiem|Kaminsaal
+inHall2|Парадный зал|Парадна зала|Grand hall|Sala balowa|Festsaal
+inSeat|Мест за 10 мин|Місць за 10 хв|Seats per 10 min|Miejsca co 10 min|Plätze je 10 Min.
+inMenu|Блюдо дня|Страва дня|Today’s special|Danie dnia|Tagesgericht
+inMeal0|Рагу путника|Рагу мандрівника|Traveller’s stew|Gulasz wędrowca|Wandereintopf
+inMeal1|Суп за полцены|Суп за пів ціни|Budget soup|Tania zupa|Tagessuppe
+inMeal2|Королевская печеня|Королівська печеня|Royal roast|Królewska pieczeń|Königsbraten
+inLocal|Завсегдатаи|Завсідники|Regulars|Stali goście|Stammgäste
+inFriend0|Мира|Міра|Mira|Mira|Mira
+inFriend1|Дубок|Дубок|Oak|Dąbek|Eiche
+inFriend2|Финн|Фінн|Finn|Finn|Finn
+inReturn|Каждый приходит раз в час и оставляет 2 ⬡ чаевых.|Кожен приходить раз на годину й залишає 2 ⬡ чайових.|Each visits once an hour and tips 2 ⬡.|Każdy wraca co godzinę i zostawia 2 ⬡ napiwku.|Jeder kommt stündlich und gibt 2 ⬡ Trinkgeld.
+inTip|Чаевые|Чайові|Tips|Napiwki|Trinkgeld
+inRivals|Соседние таверны|Сусідні таверни|Nearby inns|Pobliskie karczmy|Andere Gasthäuser
+inOther0|Рыжий кот|Рудий кіт|Ginger Cat|Rudy Kot|Roter Kater
+inOther1|Два дуба|Два дуби|Two Oaks|Dwa Dęby|Zwei Eichen
+inRules|Соседи меняют цены каждый игровой день. Чем дороже у тебя по сравнению с ними, тем реже заходят гости.|Сусіди змінюють ціни кожного ігрового дня. Що дорожче в тебе порівняно з ними, то рідше заходять гості.|Rivals set rates each game day. Charging more than them reduces visits.|Sąsiedzi zmieniają ceny co dzień gry. Wyższa cena u ciebie zmniejsza liczbę wizyt.|Die Konkurrenz ändert täglich ihre Preise. Höhere Preise als dort senken die Besuchschance.
+inFee|Расход на гостя|Витрати на гостя|Cost per guest|Koszt na gościa|Kosten pro Gast
+inFood|Гости заказывают блюдо, пока есть порции. Готовь во владениях.|Гості замовляють страву, доки є порції. Готуй у маєтку.|Guests buy meals while supplies last. Cook at your estate.|Goście jedzą, dopóki są porcje. Gotuj w posiadłości.|Gäste essen, solange der Vorrat reicht. Koch auf dem Anwesen.`.split('\n')){
+ const [k,...v]=row.split('|');D[k]=v
+}
+s.inHall=Math.min(2,safeCount(s.inHall))
+s.inStaff=safeCount(s.inStaff)&7
+s.inMenu=[1,2].includes(s.inMenu)?s.inMenu:0
+s.inTips=safeCount(s.inTips)
+s.inMeals=safeCount(s.inMeals??s.served*4)
+s.inCosts=safeCount(s.inCosts??s.stays*2)
+s.inSteps=safeCount(s.inSteps)%6
+const employed=i=>!!(s.inStaff&(1<<i))
+const regulars=()=>[8,30,80].filter(n=>s.guests>=n).length
+const rivalRates=day=>[4+day%4,8+(day*3+1)%5]
+const mealCost=i=>i===2?2:1
+const mealPrice=i=>[4,2,10][i]+(employed(0)?2:0)
+const guestCost=()=>employed(2)?1:2
+const menuText=i=>mealCost(i)+' × '+t('dishes')+' → '+mealPrice(i)+' ⬡'+(i===1?' · +1 '+t('rep'):'')
+function innPic(tile){
+ return art?'<i class="innPic" aria-hidden="true" style="background-position:'+tile%3*50+'% '+Math.floor(tile/3)*100+'%"></i>':''
+}
+function innAction(id,title,detail,tile,price,apply){
+ if(s.g<price)return
+ const el=document.createElement('button')
+ el.className='wide innChoice';el.dataset.id=id
+ el.innerHTML=(tile>=0?innPic(tile):'')+'<span><b>'+title+'</b><small>'+detail+'</small></span>'
+ el.onclick=()=>{
+  if(s.dead||s.e||s.place!=='tavern'||!s.tav||s.room!=='innOffice'||s.g<price)return
+  clock()
+  if(!apply())return
+  s.g-=price;s.msg='tavern';s.detail='';render()
+ }
+ actions.append(el)
+}
+function innOffice(){
+ const hall=s.inHall,price=[130,420][hall]
+ actions.insertAdjacentHTML('beforeend','<div class="wide innChoice">'+innPic(3+hall)+'<span><b>'+t('inHall'+hall)+'</b><small>'+t('inSeat')+' · '+capacity()+'</small></span></div>')
+ if(hall<2&&s.tav>=(hall?4:1))innAction('hallUp',t('inHall'+(hall+1)),price+' ⬡ · '+t('inSeat')+' +1',4+hall,price,()=>{
+  if(s.inHall!==hall)return false
+  s.inHall++;return true
+ })
+ if(regulars()){
+  actions.insertAdjacentHTML('beforeend',heading('inLocal'))
+  line(t('guests'),Array.from({length:regulars()},(_,i)=>t('inFriend'+i)).join(' · '))
+  actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('inReturn')+'</small>')
+ }
+ if(s.dishes||s.property||s.inMenu){
+  actions.insertAdjacentHTML('beforeend',heading('inMenu'))
+  line(t('dishes'),s.dishes)
+  actions.insertAdjacentHTML('beforeend','<div class="wide innChoice"><span><b>✓ '+t('inMeal'+s.inMenu)+'</b><small>'+menuText(s.inMenu)+'</small></span></div>')
+  for(let i=0;i<3;i++)if(i!==s.inMenu&&s.dishes>=mealCost(i))
+   innAction('dish'+i,t('inMeal'+i),menuText(i),-1,0,()=>{
+    if(s.dishes<mealCost(i)||i===s.inMenu)return false
+    s.inMenu=i;return true
+   })
+  actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('inFood')+'</small>')
+  if(s.property)row('estate',t('kitchen'))
+ }
+ let staff=false
+ for(let i=0;i<3;i++){
+  const hire=[70,120,280][i],hired=employed(i)
+  if(!hired&&(s.g<hire||s.tav<[1,2,4][i]||i===0&&!s.property&&!s.dishes))continue
+  if(!staff){actions.insertAdjacentHTML('beforeend',heading('inTeam'));staff=true}
+  if(hired)actions.insertAdjacentHTML('beforeend','<div class="wide innChoice">'+innPic(i)+'<span><b>✓ '+t('inJob'+i)+'</b><small>'+t('inRole'+i)+'</small></span></div>')
+  else innAction('hire'+i,t('inJob'+i),t('inRole'+i)+' · '+t('inHire')+' '+hire+' ⬡',i,hire,()=>{
+   if(employed(i))return false
+   s.inStaff|=1<<i;return true
+  })
+ }
+ actions.insertAdjacentHTML('beforeend',heading('inRivals'))
+ rivalRates(s.day).forEach((n,i)=>line(t('inOther'+i),n+' ⬡'))
+ line(t('rate'),s.rate+' ⬡');line(t('chance'),Math.round(visitChance()*100)+'%')
+ b('less',()=>{if(s.rate>3)s.rate--},s.rate<=3);b('more',()=>{if(s.rate<15)s.rate++},s.rate>=15)
+ actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('inRules')+'</small>')
+}
+function welcomeGuests(count,regular=0){
+ const sold=Math.min(count,Math.floor(s.dishes/mealCost(s.inMenu)))
+ const meals=sold*mealPrice(s.inMenu),costs=count*guestCost(),tips=regular*2
+ const profit=count*s.rate-costs+meals+tips
+ s.inMeals+=meals;s.inCosts+=costs;s.inTips+=tips
+ s.dishes-=sold*mealCost(s.inMenu);s.served+=sold;s.stays+=count
+ s.guests+=count;s.renown+=count+(s.inMenu===1?sold:0);s.cash+=profit
  return profit
 }
 function books(){
  actions.insertAdjacentHTML('beforeend',heading('ledger'))
  if(s.carried)line(t('previousTill'),s.carried+' ⬡')
- line(t('sales'),(s.cash-s.carried+s.stays*2)+' ⬡')
- line(t('expenses'),'−'+s.stays*2+' ⬡')
- line(t('soldMeals'),s.served+' · '+s.served*4+' ⬡')
+ line(t('sales'),(s.cash-s.carried+s.inCosts-s.inTips)+' ⬡')
+ if(s.inTips)line(t('inTip'),s.inTips+' ⬡')
+ line(t('expenses'),'−'+s.inCosts+' ⬡')
+ line(t('soldMeals'),s.served+' · '+s.inMeals+' ⬡')
  line(t('income'),s.cash+' ⬡')
- b('collect',()=>{s.g+=s.cash;s.detail='+'+s.cash+' ⬡';s.cash=s.served=s.stays=s.carried=0},!s.cash)
+ b('collect',()=>{s.g+=s.cash;s.detail='+'+s.cash+' ⬡';s.inMeals=s.inTips=s.inCosts=s.cash=s.served=s.stays=s.carried=0},!s.cash)
  if(s.property||s.peak>=2&&s.g>=80)row('estate',t('dishes')+' · '+s.dishes)
- actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('mealInfo')+'</small>')
+
 }
 function rollRoad(){
  if(s.roadEvent>=0||s.roadCount>=3)return
@@ -1934,12 +2049,20 @@ function settle(now){
  if(!s.tav)return
  const elapsed=Math.floor((now-s.tavAt)/600000)
  if(elapsed<=0)return
- const blocks=Math.min(144,elapsed)*capacity(), demand=visitChance()
- let n=0
- for(let j=0;j<blocks;j++)if(Math.random()<demand)n++
- welcomeGuests(n);s.tavAt+=elapsed*600000
+ const slots=capacity(),blocks=Math.min(144,elapsed)
+ s.inSteps=(s.inSteps+elapsed-blocks)%6
+ for(let j=elapsed-blocks+1;j<=elapsed;j++){
+  const day=Math.floor((s.tavAt+j*600000)/period),demand=visitChance(day)
+  const regular=Number(s.inSteps%2===0&&s.inSteps/2<regulars())
+  let guests=regular
+  for(let i=regular;i<slots;i++)if(Math.random()<demand)guests++
+  if(guests)welcomeGuests(guests,regular)
+  s.inSteps=(s.inSteps+1)%6
+ }
+ s.tavAt+=elapsed*600000
 }
 function rooms(){
+ if(s.tav&&s.room==='innOffice')return innOffice()
  if(lunchReady())b('supper',()=>{
  if(!lunchReady())return
  s.lunchDay=s.day;s.turns=3;s.msg='reward';s.detail=mealLabel()
@@ -1949,9 +2072,10 @@ function rooms(){
  b('cheap',()=>{s.g-=3;s.h=Math.min(max(),s.h+(s.zone===0?35:25))},s.g<3||s.h>=max(),' · 3 ⬡ / +'+(s.zone===0?35:25)+' HP')
  b('royal',()=>{s.g-=5;s.h=max();s.m=3},s.g<5||full,' · 5 ⬡ / HP + MP')
  if(!s.tav){b('own',()=>{s.g-=100;s.tav=1;news(28);s.tavAt=Date.now()},s.g<100,' · 100 ⬡');return}
- line(t('seat'),'× '+capacity());line(t('rate'),s.rate+' ⬡');line(t('chance'),Math.round(visitChance()*100)+'%');line(t('rep'),s.renown)
- actions.insertAdjacentHTML('beforeend','<p>'+t('guest')+'</p>')
- b('less',()=>s.rate--,s.rate<=3);b('more',()=>s.rate++,s.rate>=15)
+ row('innOffice',t('inHall'+s.inHall)+' · '+t('rate')+' '+s.rate+' ⬡')
+ actions.lastChild.onclick=()=>{if(!s.tav||s.place!=='tavern'||s.e||s.dead)return;s.room='innOffice';s.msg='tavern';s.detail='';render();scrollTo(0,0)}
+ line(t('seat'),'× '+capacity());line(t('chance'),Math.round(visitChance()*100)+'%');line(t('rep'),s.renown)
+ line(t('inFee'),guestCost()+' ⬡')
  books()
  let price=s.tav*150,rep=4*s.tav
  if(s.tav>=20)return
@@ -2040,7 +2164,7 @@ function render(){
  }
  else{
  if(p==='banking')actions.insertAdjacentHTML('beforeend','<p>'+t('bankHint')+'</p>');if(p==='banking')line(t('banking'),s.b)
- if(p==='tavern'&&s.tav){line(t('sim'),'★ '+s.tav);line(t('guests'),s.guests)}
+ if(p==='tavern'&&s.tav&&!s.room){line(t('sim'),'★ '+s.tav);line(t('guests'),s.guests)}
  if(s.litReady&&s.zone===s.beacons&&['wild','forge'].includes(p))row('saga','✓ '+t('claimLight'))
  if(p==='wild'&&s.zone===4&&s.l===15&&s.turns)line(t('dragon'),t('wyrm'+wyrm()))
  if(p==='wild'&&ready())row('yard',t('ready'));if(p==='wild'&&!s.turns)restLink();else if(p==='wild'&&needsRest())row('tavern',t('heal'))
