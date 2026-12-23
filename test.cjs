@@ -2253,9 +2253,9 @@ test(function outfits71(){
  L.value=1;art=true
  const seen=new Set()
  for(let r=0;r<6;r++)for(let i=0;i<6;i++){
-  const lady=sprite('a',i,r,1),man=sprite('a',i,r,0)
+  const lady=baseSprite73('a',i,r,1),man=baseSprite73('a',i,r,0)
   assert(lady.includes('lady71')&&!man.includes('lady71'))
-  assert(doll71(r,1,i,0).includes(lady))
+  assert(doll71(r,1,i,0,[0,3,5,10,26,29][i]).includes(i<4?lady:'atlas73_'+(13+r)))
   const percent=Number(lady.match(/--height71:([0-9.]+)%/)[1])
   const height=Math.round(88700/percent),boundary=r%2?887-height:height
   const [min,max]=[[404,409],[425,437],[405,432]][Math.floor(r/2)]
@@ -2304,3 +2304,56 @@ test(function scenery72(){
  assert.equal(doll71(0,0,0,0,1),'')
  console.log('PASS 30 illustrated ranks, 2160 combinations, local vs peer rank, illustration toggle')
 })
+
+test(function rankWardrobe73(){
+ art=true;L.value=1
+ const seen=new Set()
+ for(let lang=0;lang<5;lang++){
+  L.value=lang
+  const finale=new Set()
+  for(let r=0;r<6;r++){
+   const names=milestones.map((_,rank)=>gearName("a",1,r,rank))
+   assert(names.every(Boolean));assert.equal(new Set(names).size,30)
+   for(const name of names.slice(25))finale.add(name)
+  }
+  assert.equal(finale.size,30)
+ }
+ L.value=1
+ for(const [W,H,frames] of sheets73)for(const [x,y,w,h] of frames){
+  assert(x>=0&&y>=0&&w>0&&h>0&&x+w<=W&&y+h<=H)
+ }
+ for(let r=0;r<6;r++)for(let sex=0;sex<2;sex++)for(let rank=0;rank<30;rank++){
+  Object.assign(s,{r,sex70:sex,k:milestones[rank],l:1,a:0})
+  const outfit=sprite('a',0),name=gearTitle('a',1)
+  seen.add(outfit)
+  if(rank>=25)assert(outfit.includes('atlas73_'+(13+r)+'"'))
+  if(r===4&&[16,17,20,23,24].includes(rank))assert(outfit.includes('atlas73_19'))
+  assert(productIcon('a',1).includes(outfit))
+  s.l=15;s.a=8
+  assert.equal(gearTitle('a',9),name)
+  assert.equal(sprite('a',5),outfit)
+  s.k=0
+  const peer=doll71(r,sex,5,0,rank)
+  assert(peer.includes(outfit)&&peer.includes(name))
+ }
+ assert.equal(seen.size,360)
+ Object.assign(s,{r:0,sex70:0,k:0,l:13,a:0,g:76})
+ const before=sprite('a',0)
+ openPage('market')
+ assert(actions.children.some(el=>el.innerHTML.includes('Селянська свита')&&el.innerHTML.includes('Захист +0 → +2')))
+ equip('a',1)
+ assert.equal(s.a,1);assert.equal(s.g,56)
+ assert(s.detail.includes('Селянська свита · Захист +2'))
+ assert.equal(sprite('a',1),before)
+ openPage('hero')
+ assert(actions.parts.join('').includes('Селянська свита'))
+ openPage('bag');assert(actions.parts.join('').includes('Селянська свита'))
+ console.log('PASS 360 rank outfits, shop, peer, defense upgrade and level 13 peasant')
+})
+
+const atlasFiles73=Array.from(fs.readFileSync(__dirname+'/game.html','utf8').matchAll(/\.sprite\.a\.atlas73_\d+\{background-image:url\(@@([a-f0-9]+\.webp)@@/g),m=>m[1])
+require('node:assert').equal(new Set(atlasFiles73).size,20)
+for(const name of atlasFiles73){
+ const data=fs.readFileSync(__dirname+'/assets/'+name)
+ require('node:assert').equal(require('node:crypto').createHash('sha256').update(data).digest('hex')+'.webp',name)
+}
