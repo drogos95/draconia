@@ -635,3 +635,27 @@ test(function simpleEstate(){
   console.log('PASS focused hint, combined direct payout, unlocks, mine and farmer, 6-day cap and rebirth')
  }finally{Date.now=oldClock}
 })
+
+for(let seed=1;seed<=15;seed++)test(function guidedCampaign(){
+ const original=Date.now
+ try{
+ let now=Date.now(),state=CHOSEN*877
+ Math.random=()=>((state=state*16807%2147483647)/2147483647)
+ Date.now=()=>now
+ L.value=CHOSEN%5;motion=false;art=CHOSEN%2===0;s.c=CHOSEN%3
+ function list(node){return node.children.flatMap(el=>[el,...list(el)])}
+ openPage('square')
+ for(let step=0;step<600&&!s.k;step++){
+  const all=[...list($('menu')),...list(actions),...list($('secretCard'))].filter(el=>el.dataset.id&&!el.hidden&&!el.disabled)
+  const hints=all.filter(el=>el.dataset.suggest==='yes')
+  const msg=JSON.stringify([CHOSEN,step,s.place,s.zone,s.l,s.beacons,s.turns,s.h,s.m,s.g,s.dead,s.msg,s.secret,all.map(e=>e.dataset.id)])
+  assert(hints.length<=1,msg)
+  if(hints.length){hints[0].onclick();continue}
+  if(s.secret>=0&&s.place==='wild'&&!s.e&&!s.dead){all.find(el=>el.dataset.id===(CHOSEN%2?'take':'aid')).onclick();continue}
+  if(!s.turns&&!s.e&&!s.dead&&s.lunchDay===s.day){now+=period;render();continue}
+  throw Error(msg)
+ }
+ assert.equal(s.k,1);assert.equal(s.beacons,5)
+ }finally{Date.now=original}
+},seed)
+console.log('PASS 15 first-dragon runs via suggested controls, 5 languages, 3 classes and 2 art modes')
