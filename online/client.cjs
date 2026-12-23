@@ -10,6 +10,7 @@ async function flow(){
  E.prototype.close=function(){this.open=false;this.onclose?.()}
  window.localStorage=storage
  let wallet={coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
+ let creates=0,failLogin=false
  let count=0,profile={},save,restored,stale=false,online=true
  const calls=[]
  const fetchMock=async(url,o)=>{
@@ -17,7 +18,8 @@ async function flow(){
   count++
   const {op,arg}=JSON.parse(o.body)
   const reply=(v,ok=true)=>({ok,json:async()=>v})
-  if(url.endsWith('roads-enroll'))return reply({id:'12345678abcdef00'})
+  if(url.endsWith('roads-enroll')){creates++;return reply({id:'12345678abcdef00'})}
+  if(failLogin&&url.includes('grant_type=password'))throw Error('interrupted')
   if(url.endsWith('roads_market')){
    if(op==='wallet')return reply(wallet)
    if(op==='list')return reply([{title:'Сова',id:8,pid:9,name:'Крук',visits:0}])
@@ -55,6 +57,7 @@ async function flow(){
  syncSquare67=online67()
  await $('gate67').onclick()
  assert.equal(count,0)
+ await tap('Уже є акаунт? Увійти')
  fields()[0].value='test@example.invalid';fields()[1].value='dummy1234'
  await tap('Увійти');fields()[0].value='Крук';await tap('Вийти на площу онлайн')
  await tap('Міська біржа · таверни й замки');await tap('Таверни · пообідати')
@@ -72,10 +75,26 @@ async function flow(){
  await tap('‹ Назад');await tap('‹ Назад')
  online=false;await tap('Герой у хмарі');assert($('status67').textContent.includes('Офлайн'))
  online=true;await tap('Вийти з акаунта');assert($('near67').hidden)
- await tap('Створити ігровий номер');fields()[0].value=fields()[1].value='Example-Only-123'
- await tap('Отримати номер');assert.equal(fields()[0].value,'1234-5678-abcd-ef00')
- await tap('Зберіг номер · до входу');assert.equal(fields()[0].value,'1234-5678-abcd-ef00')
- fields()[1].value='Example-Only-123';await tap('Увійти');assert($('gate67').textContent.includes('Крук'))
+ assert.equal(fields().length,2)
+ fields()[0].value='Зоря';fields()[1].value='abc'
+ await tap('Створити й увійти');assert.equal(creates,0)
+ fields()[1].value='Example-Only-123'
+ await tap('Створити й увійти')
+ assert.equal(creates,1);assert($('gate67').textContent.includes('Зоря'))
+ assert.equal(storage.roadsNumber,'1234-5678-abcd-ef00')
+ assert(!JSON.stringify(storage).includes('Example-Only-123'));assert(!JSON.stringify(s).includes('1234-5678'))
+ await tap('Вийти з акаунта')
+ assert.equal(fields()[0].value,storage.roadsNumber)
+ fields()[1].value='Example-Only-123';await tap('Увійти')
+ assert.equal(creates,1);assert($('gate67').textContent.includes('Зоря'))
+ await tap('Вийти з акаунта');await tap('Створити нового героя')
+ fields()[0].value='Рута';fields()[1].value='Example-Only-456';failLogin=true
+ await tap('Створити й увійти')
+ assert.equal(creates,2);assert.equal(fields()[0].value,'1234-5678-abcd-ef00')
+ failLogin=false;fields()[1].value='Example-Only-456';await tap('Увійти')
+ assert.equal(creates,2);assert($('gate67').textContent.includes('Рута'))
+ await tap('Вийти з акаунта');await tap('Забути номер на пристрої')
+ assert(!storage.roadsNumber);assert.equal(fields()[0].value,'')
  assert(calls.includes('leave'));console.log('PASS online client',calls.join(','))
 }
 new Function('require','fetch',stub+'\n'+src+'\nreturn ('+flow.toString()+')()')(require,null).catch(e=>{console.error(e);process.exitCode=1})
