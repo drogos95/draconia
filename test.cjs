@@ -1044,3 +1044,45 @@ test(function balanceAndEvents(){
  console.log('PASS deposit, smith, crew, stale reports, 4 daily events, choices, languages and rollover')
  }finally{Date.now=old}
 })
+
+test(function clans(){
+ const old=Date.now
+ try{
+ let now=1200*period+1000
+ Date.now=()=>now;Math.random=()=>.1;motion=false;L.value=1
+ Object.assign(s,{peak:5,l:5,g:2000,orders:3,smith:20,day:1200,zone:0})
+ const box=$('personal');box.showModal=()=>box.open=true;box.close=()=>box.open=false
+ const all=node=>node.children.flatMap(el=>[el,...all(el)])
+ const get=k=>all(box.open?box:actions).find(e=>e.dataset.id===k)
+ const tap=k=>{const a=get(k);assert(a&&!a.disabled,k);a.onclick();return a}
+ const hall=()=>{openPage('leisure');tap('seals')}
+ const win=()=>{s.e={type:'wolf',full:20,h:1};hit();render()}
+ hall();assert(!get('editClan'));tap('club0');tap('editClan')
+ assert(get('savePersonal').disabled)
+ const name=get('clanName');name.value='Рись & <Дуб>';name.oninput()
+ get('sigil').value='3';get('sigil').onchange();get('tint').value='2';get('clanMotto').value='До зірок'
+ tap('savePersonal');assert.equal(s.clanName,'Рись & Дуб');assert(get('clanHall').innerHTML.includes('&amp;'))
+ assert.equal(s.clanOrders,0);assert.equal(s.sigil,3);assert.equal(s.tint,2)
+ tap('clanGift').onclick();assert.equal(s.vault,25);assert.equal(s.g,1975)
+ openPage('forge');tap('work');assert.equal(s.clanPoints,1)
+ openPage('crew');panel.children[0].onclick();panel.children[3].children[1].onclick();now+=300000;render()
+ const report=panel.children[3].children[1];report.onclick();report.onclick();assert.equal(s.clanPoints,3)
+ openPage('wild');win();win();win();assert.equal(s.vault,75);assert.equal(s.clanOrders,1)
+ hall();tap('clanBuild').onclick();assert.equal(s.fort,1);assert.equal(s.vault,0)
+ openPage('wild');const n=siegeGoal(0)
+ for(let i=0;i<n;i++)win()
+ assert(held(0)&&!held(1))
+ for(let i=0;i<5;i++){L.value=i;openPage('travel');hall();tap('editClan');tap('savePersonal');assert.equal(s.vault,0)}
+ now+=period;render();assert(held(0));assert.equal(s.clanPoints,0)
+ tap('club1');assert.equal(s.clanMotto,'До зірок')
+ for(let i=2;i<=6;i++){
+ if(i>2){now+=period;render();assert(!held(0))}
+ for(let k=0;k<6;k++)clanCredit(1)
+ hall();assert.equal(s.clanOrders,i)
+ if(i===3||i===6){while(get('clanGift'))tap('clanGift');tap('clanBuild')}
+ }
+ assert.equal(s.orders,3);assert.equal(s.fort,3);assert(!get('clanBuild')&&!get('clanGift'))
+ s.e={type:'boss',b:true,h:1};hit();render();assert.equal(s.fort,3);assert.equal(s.clanOrders,6)
+ console.log('PASS clan editor, treasury, stale clicks, forge isolation, expedition credit, 3 fort upgrades, territory, languages, rebirth')
+ }finally{Date.now=old}
+})

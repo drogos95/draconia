@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.44.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.45.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -453,10 +453,13 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 .barnPanel .pubCard small{font-size:14px}
 .barnPanel button[data-id^=feed]{background:#243f35;color:#c5eac5}
 .barnPanel button.personalize{font-size:14px}
+[data-id=clanHall] .pubCard{display:block;overflow-wrap:anywhere;line-height:1.45}
+[data-id=clanHall] small{display:block;margin-top:5px}
+[data-id=clanHall] svg{margin-right:4px}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.44.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.45.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog>
 <script>
@@ -699,6 +702,7 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  const prev=s.x
  if(tonic(2))xp+=Math.round(xp*drinkPower(2)/100)
  if(tonic(3))gg+=Math.min(coinLimit(s.brewLevel),Math.round(gg*drinkPower(3)/100))
+ if(!s.e.ambush&&held(s.zone))gg+=s.fort
  s.g+=gg;s.x+=xp;s.cityScore[s.zone]++;if(s.club>=0)s.clubXP[s.club]=Math.min(40,s.clubXP[s.club]+1)
  if(s.l===15)s.x=Math.min(s.x,need())
  const drop=takeLoot(s.e.type,s.e.deep),potion=Math.random()<.18
@@ -741,7 +745,7 @@ function expeditions(){
  for(const h of s.crew){let box=document.createElement('section');panel.append(box);line(roles[h.role][0]+' '+h.name+' · '+words(...roles[h.role].slice(1))+' · '+t('level')+' '+h.lv+' · XP '+h.xp+'/30',box);
  if(!h.trip){for(const mins of [5,30,120])add('🌲 '+mins+' min · −'+Math.ceil(mins/30)+' ⬡ → '+Math.round(Math.min(.95,.75+h.lv*.025)*100)+'% · +'+expeditionPay(mins,h.lv)+' ⬡',()=>{if(h.trip||s.g<Math.ceil(mins/30))return;s.g-=Math.ceil(mins/30);h.trip={end:Date.now()+mins*60000,mins,roll:Math.random(),done:false};},s.g<Math.ceil(mins/30)||s.dead||!!s.e,box);}
  else if(!h.trip.done){line('⏳ '+Math.ceil((h.trip.end-now)/60000)+' min',box);}
- else{const report=h.trip;add(words('Получить отчёт','Отримати звіт','Claim report','Odbierz raport','Bericht abholen'),()=>{if(!report.done||report!==h.trip)return;const q=report,gold=q.win?expeditionPay(q.mins,h.lv):0,xp=q.win?Math.max(1,Math.round(q.mins/5)):1;s.g+=gold;h.xp+=xp;while(h.xp>=30){h.lv++;h.xp-=30;}s.exReports.unshift({name:h.name,win:q.win,gold,xp});s.exReports=s.exReports.slice(0,20);h.trip=null;},false,box);}}
+ else{const report=h.trip;add(words('Получить отчёт','Отримати звіт','Claim report','Odbierz raport','Bericht abholen'),()=>{if(!report.done||report!==h.trip)return;const q=report,gold=q.win?expeditionPay(q.mins,h.lv):0,xp=q.win?Math.max(1,Math.round(q.mins/5)):1;s.g+=gold;h.xp+=xp;while(h.xp>=30){h.lv++;h.xp-=30;}if(q.win)clanCredit(2);s.exReports.unshift({name:h.name,win:q.win,gold,xp});s.exReports=s.exReports.slice(0,20);h.trip=null;},false,box);}}
  for(const r of s.exReports.slice(0,20))line(r.name+' — '+(r.win?words('Нашёл клад и вернулся.','Знайшов скарб і повернувся.','Found treasure and returned.','Znalazł skarb.','Schatz gefunden.'):words('Убежал от голодного огра.','Утік від голодного огра.','Escaped a hungry ogre.','Uciekł przed ogrem.','Vor einem Oger geflohen.'))+' +'+r.gold+' '+t('gold')+' / +'+r.xp+' XP');
 }
 s.visited=Array.isArray(s.visited)?s.visited:[0];
@@ -919,6 +923,7 @@ function drawMap(){
  info.innerHTML='<div class="line"><span>'+t('ticket')+' <b>'+s.tickets+'/'+ticketCap()+'</b></span><span>'+t('visited')+' <b>'+s.visited.length+'/5</b></span></div><p>'+(chosen?city()+' → '+cities[target][+L.value]:t('here')+' · '+city())+'</p><small>'+(!have?t('noRoute'):chosen?mapReason(target)+' · '+t('guideTrip')+' · 1 '+cost:t('choose'))+'</small>'
  info.innerHTML+='<p>'+skyText(chosen?target:s.zone)+' · '+t('perk'+(chosen?target:s.zone))+'</p>'+(!chosen&&s.beacons<5?'<small>'+chapterAction()+'</small>':'')
  if(s.peak>=3&&liveKind()===2&&!todayEvent()?.done&&s.dishes>=2)info.innerHTML+='<small>◆ '+t('live2')+' · '+marketName(fairCity())+' · −2 '+t('dishes')+'</small>'
+ if(s.clanName&&s.fort)info.innerHTML+='<small>◆ '+territory(chosen?target:s.zone)+'</small>'
  if(hasPen(4))info.innerHTML+='<small>♞ '+mountName(0)+' · +1 '+t('ticket')+(hasPen(5)?' · '+mountName(1)+' +7 ⬡':s.rides<5?' · '+s.rides+'/5':'')+'</small>'
  if(s.load&&chosen&&target!==s.load.from)info.innerHTML+='<p>'+t('crate'+s.load.from)+' · '+quote(s.load,target)+'</p>'
  let start=document.createElement('button');start.className='on';start.dataset.id='depart';if(chosen&&have&&!s.tipsOff)start.dataset.suggest='yes';start.textContent=chosen?t('leave')+' → '+t('n'+target):t('square');start.hidden=start.disabled=chosen&&!have
@@ -1524,6 +1529,7 @@ function prize(kind,later,give=false){
  return '+'+n+' '+t(label)
 }
 function finishWild(){
+ if(!s.e.ambush)clanCredit(1,true)
  eventWin()
  if(s.e&&!s.e.deep&&!s.e.ambush)advanceJob(0)
  const id=validKind(s.e.rare)
@@ -1997,10 +2003,103 @@ function progressUI(){
  if(s.ringDay!==s.day&&!s.e?.match){s.ringDay=s.day;s.ringUsed=0;s.rounds=0;s.cupDone=false}
 }
 function showRoom(k){
- row(k,k==='ring'?t('ringWins')+' · '+s.ringWins:s.club<0?t('cityRep'):t('club'+s.club))
+ row(k,k==='ring'?t('ringWins')+' · '+s.ringWins:s.club<0?t('cityRep'):s.clanName?pubText('clanName',24)+' · '+s.clanPoints+'/5':t('club'+s.club))
  actions.lastChild.onclick=()=>{s.room=k;s.msg='leisure';s.detail='';render();scrollTo(0,0)}
 }
+for(const rec of `clanStart|Основать клан|Заснувати клан|Found a clan|Załóż klan|Clan gründen
+clanName|Название клана|Назва клану|Clan name|Nazwa klanu|Clanname
+clanMotto|Девиз|Гасло|Motto|Motto|Wahlspruch
+clanEdit|Название, герб и девиз|Назва, герб і гасло|Name, crest and motto|Nazwa, herb i motto|Name, Wappen und Wahlspruch
+clanMark|Герб|Герб|Crest|Herb|Wappen
+clanHue|Цвет|Колір|Colour|Kolor|Farbe
+clanMarks|Солнце,Горы,Звезда,Башня|Сонце,Гори,Зоря,Вежа|Sun,Peaks,Star,Tower|Słońce,Szczyty,Gwiazda,Wieża|Sonne,Gipfel,Stern,Turm
+clanHues|Рубин,Изумруд,Сапфир,Аметист|Рубін,Смарагд,Сапфір,Аметист|Ruby,Emerald,Sapphire,Amethyst|Rubin,Szmaragd,Szafir,Ametyst|Rubin,Smaragd,Saphir,Amethyst
+clanTask|Поручение дня|Доручення дня|Daily order|Zlecenie dnia|Tagesauftrag
+clanHint|Победа над чудовищем или работа в кузнице +1|Перемога над чудовиськом або робота в кузні +1|Monster win or forge job +1|Pokonanie potwora lub praca w kuźni +1|Monstersieg oder Schmiedearbeit +1
+clanTeam|Успешный отчёт отряда +2|Успішний звіт загону +2|Successful expedition report +2|Raport z udanej wyprawy +2|Erfolgreicher Expeditionsbericht +2
+clanVault|Казна клана|Скарбниця клану|Clan treasury|Skarbiec klanu|Clankasse
+clanGift|Безвозвратный взнос|Безповоротний внесок|Donate permanently|Bezzwrotna wpłata|Endgültig spenden
+clanForts|Лагерь,Частокол,Сторожевая башня,Цитадель|Табір,Частокіл,Сторожова вежа,Цитадель|Camp,Palisade,Watchtower,Citadel|Obóz,Palisada,Strażnica,Cytadela|Lager,Palisade,Wachturm,Zitadelle
+clanBuild|Построить из казны|Збудувати зі скарбниці|Build from treasury|Zbuduj ze skarbca|Aus Clankasse bauen
+clanCount|Выполнено поручений|Виконано доручень|Orders completed|Ukończone zlecenia|Erledigte Aufträge
+clanWar|Соперник (НИП)|Суперник (НІП)|Rival (NPC)|Rywal (NPC)|Rivale (NPC)
+clanRivals|Чёрный дуб,Лисы,Белый ворон|Чорний дуб,Лиси,Білий ворон|Black Oak,Foxes,White Raven|Czarny Dąb,Lisy,Biały Kruk|Schwarze Eiche,Füchse,Weißer Rabe
+clanRule|Победи чудовищ за день, чтобы занять город до конца следующего дня.|Здолай потрібну кількість чудовиськ за день, щоб зайняти місто до кінця наступного дня.|Beat monsters in one day to hold the city through tomorrow.|Pokonaj potwory w ciągu dnia, by utrzymać miasto do końca jutra.|Besiege Monster an einem Tag, um die Stadt bis morgen Abend zu halten.
+clanOwned|Под контролем|Під контролем|Controlled|Pod kontrolą|Unter Kontrolle
+clanPrize|За победу во владениях|За перемогу у володіннях|Per win in held cities|Za zwycięstwo w zajętym mieście|Pro Sieg in besetzten Städten`.split('\n')){
+ const [key,...v]=rec.split('|');D[key]=v
+}
+const fortCosts=[75,180,300],fortOrders=[1,3,6]
+let clanOpen=false
+function clanDay(){
+ if(!s.clanName||s.clanDay===s.day)return
+ s.clanDay=s.day;s.clanPoints=0;s.sieges=[0,0,0,0,0]
+}
+function normalizeClan(){
+ s.clanName=shortText(s.clanName,24)
+ if(!s.clanName)return
+ const limit=(n,max)=>Number.isSafeInteger(n)?Math.min(max,Math.max(0,n)):0
+ for(const k of ['sigil','tint','fort'])s[k]=limit(s[k],3)
+ for(const k of ['vault','clanOrders'])s[k]=limit(s[k],1e12)
+ s.clanPoints=limit(s.clanPoints,5)
+ s.holds=Array.from({length:5},(_,i)=>limit(s.holds?.[i],s.day+1))
+ s.sieges=Array.from({length:5},(_,i)=>limit(s.sieges?.[i],8))
+ clanDay()
+}
+function crest(mark,hue){
+ const tint=['#872e39','#12604f','#234e82','#604080'][hue]
+ const path=['M24 10l3 7 7-3-3 7 7 3-7 3 3 7-7-3-3 8-3-8-7 3 3-7-7-3 7-3-3-7 7 3zM24 19a5 5 0 1 0 .01 0','M8 32l11-18 6 10 5-8 10 16H28l-9-12-6 12z','M24 9l4 11 10 3-10 4-4 13-4-13-10-4 10-3z','M14 14h4v4h4v-4h4v4h4v-4h4v8l-3 2 2 11h-6v-5a3 3 0 0 0-6 0v5h-6l2-11-3-2z'][mark]
+ return '<svg aria-hidden="true" width="44" height="50" viewBox="0 0 48 54" style="vertical-align:middle"><path fill="'+tint+'" stroke="#edca86" stroke-width="2" d="M3 5L24 2l21 3v17Q45 41 24 52Q3 41 3 22Z"/><path fill="#ffe1a3" fill-rule="evenodd" d="'+path+'"/></svg>'
+}
+const rival=z=>(s.day+z)%3
+const siegeGoal=z=>8+rival(z)-s.fort
+const held=z=>!!s.clanName&&s.fort>0&&s.holds[z]>=s.day
+function territory(z){
+ return held(z)?t('clanOwned')+' · '+pubText('clanName',24)+' · +'+s.fort+' ⬡':t('clanWar')+' · '+t('clanRivals').split(',')[rival(z)]+' · '+s.sieges[z]+'/'+siegeGoal(z)
+}
+function clanCredit(amount,battle=false){
+ if(!s.clanName)return
+ clanDay()
+ if(s.clanPoints<5){
+ s.clanPoints=Math.min(5,s.clanPoints+amount)
+ if(s.clanPoints===5){
+ const reward=50+10*s.fort
+ s.clanOrders++;s.vault+=reward;s.detail+='\n◆ '+t('clanVault')+' +'+reward+' ⬡'
+ }
+ }
+ const z=s.zone
+ if(battle&&s.fort&&!held(z)&&++s.sieges[z]>=siegeGoal(z)){
+ s.holds[z]=s.day+1;s.detail+='\n◆ '+city()+' · '+t('clanOwned')
+ }
+}
+function clanHall(){
+ if(s.club<0)return
+ const edit=parent=>personal('editClan',t(s.clanName?'clanEdit':'clanStart'),[['clanName',t('clanName'),24],['clanMotto',t('clanMotto'),60]],'clan',parent)
+ if(!s.clanName)return edit(actions)
+ const f=s.fort,z=s.zone,forts=t('clanForts').split(',')
+ const box=barnGroup('clanHall',crest(s.sigil,s.tint)+' '+pubText('clanName',24)+' · '+forts[f])
+ box.open=clanOpen;box.ontoggle=()=>{if(box.isConnected)clanOpen=box.open}
+ const note=h=>box.insertAdjacentHTML('beforeend','<div class="pubCard">'+h+'</div>')
+ const button=(id,label,fn)=>{
+ const el=document.createElement('button');el.dataset.id=id;el.textContent=label
+ el.onclick=()=>{
+ if(el.disabled||s.place!=='leisure'||s.room!=='seals'||s.e||s.dead||!actions.children.length||!Array.from(actions.children).includes(box))return
+ el.disabled=true;clock();fn();render()
+ };box.append(el)
+ }
+ if(s.clanMotto)note('«'+pubText('clanMotto',60)+'»')
+ note(t('clanTask')+' · '+s.clanPoints+'/5 '+(s.clanPoints===5?'✓':'→ +'+(50+10*f)+' ⬡')+(s.clanPoints===5?'':'<small>'+t('clanHint')+(s.crew.length?' · '+t('clanTeam'):'')+'</small>'))
+ if(f)note(city()+' · '+territory(z)+'<small>'+(held(z)?'':t('clanRule')+' ')+t('clanPrize')+' +'+f+' ⬡</small>')
+ const price=fortCosts[f],orders=fortOrders[f]
+ note(t('clanVault')+' · '+s.vault+' ⬡'+(price?'<small>→ '+forts[f+1]+' · '+price+' ⬡ · '+t('clanCount')+' '+s.clanOrders+'/'+orders+'<br>'+t('clanPrize')+' +'+(f+1)+' ⬡</small>':''))
+ if(price&&s.vault<price){
+ const gift=Math.min(25,price-s.vault)
+ if(s.g>=gift)button('clanGift',t('clanGift')+' · −'+gift+' ⬡',()=>{if(s.g>=gift&&s.vault+gift<=price){s.g-=gift;s.vault+=gift}})
+ }else if(price&&s.clanOrders>=orders)button('clanBuild',t('clanBuild')+' · −'+price+' ⬡',()=>{if(s.fort===f&&s.vault>=price&&s.clanOrders>=orders){s.vault-=price;s.fort++;for(let i=0;i<5;i++)if(!held(i)&&s.sieges[i]>=siegeGoal(i))s.holds[i]=s.day+1}})
+ edit(box)
+}
 function guildHall(){
+ clanHall()
  actions.insertAdjacentHTML('beforeend','<p>'+t('joinInfo')+'</p>')
  if(s.club>=0){
  line(t('club'+s.club),guildDesc(s.club))
@@ -3130,6 +3229,13 @@ function personal(id,label,fields,mode='',parent=actions){
  }
  add('h3',label)
  for(const [key,title,len] of fields)field(key,title,len)
+ if(mode==='clan'){
+ const options=k=>t(k).split(',').map((name,i)=>[i,name])
+ const preview=add('div',''),mark=field('sigil',t('clanMark'),0,options('clanMarks')),hue=field('tint',t('clanHue'),0,options('clanHues'))
+ preview.style.textAlign='center'
+ mark.onchange=hue.onchange=()=>{preview.innerHTML=crest(+mark.value,+hue.value)}
+ mark.onchange()
+ }
  if(mode==='house')field('logo',t('pubSign'),0,pubSigns.map((v,i)=>[i,v]))
  let recipe,margin,nick
  if(mode==='drink'){
@@ -3156,6 +3262,11 @@ function personal(id,label,fields,mode='',parent=actions){
  recipe.onchange=refresh;refresh()
  }
  const ok=add('button',t('pubSave'));ok.dataset.id='savePersonal'
+ if(mode==='clan'){
+ const name=inputs[0][1]
+ name.oninput=()=>{ok.disabled=!shortText(name.value,24)}
+ name.oninput()
+ }
  ok.onclick=()=>{
  if(ok.disabled||s.place!==p||s.room!==r||s.dead||s.e)return
  if(recipe&&(!recipeOpen(+recipe.value)||!buyers(+margin.value)))return
@@ -3164,6 +3275,7 @@ function personal(id,label,fields,mode='',parent=actions){
  if(el===nick)continue
  s[key]=len?shortText(el.value,len):+el.value
  }
+ if(mode==='clan'){normalizeClan();clanOpen=true}
  if(recipe)s['label'+s.recipe]=shortText(nick.value,26)
  ok.disabled=true;box.close();render()
  }
@@ -3530,7 +3642,7 @@ function tick(){if(moving)return;let d=Math.floor(Date.now()/period)
  $('time').innerHTML='<small style="margin:16px 0">'+t('day')+' · '+[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>('0'+v).slice(-2)).join(':')+'</small>'
 }
 function render(){
- if(moving)return;lastMinute=Math.floor(Date.now()/60000);clock();progressUI();document.documentElement.lang=['ru','uk','en','pl','de'][+L.value]
+ if(moving)return;lastMinute=Math.floor(Date.now()/60000);clock();clanDay();progressUI();document.documentElement.lang=['ru','uk','en','pl','de'][+L.value]
  if(s.place!=='estate'||s.room)barnOpen=false
  if(s.place!=='tavern'||s.room)pubExpanded=false
  const p=s.place,busy=s.dead||!!s.e,foe=s.e&&(s.e.b?'boss':s.e.type)
@@ -3649,7 +3761,7 @@ function smithy(){
  const spent=words('Горн остыл до завтра','Горно вистигло до завтра','The forge is closed until tomorrow','Kuźnia zamknięta do jutra','Die Schmiede öffnet morgen')
  const gain=workPay()
  actions.insertAdjacentHTML('beforeend','<div class="wide smithy"><div>'+icon('forge')+' '+t('forge')+'<b>'+s.smith+' XP</b></div><div>'+label+'<b>'+s.jobs+' / 5</b></div><div class="shifts" aria-hidden="true">'+Array.from({length:5},(_,i)=>'<i class="'+(i<s.jobs?'lit':'')+'"></i>').join('')+'</div></div>')
- b('work',()=>{if(s.jobs<=0||s.place!=='forge'||s.room||s.dead||s.e)return;trackLight('forge');s.jobs--;s.smith++;if(!s.jobs)news(31);s.g+=gain;s.msg='work';s.detail='+'+gain+' ⬡'+(s.smith%5===0?' · +1 '+t('starMetal'):'');advanceJob(1)},s.jobs<1)
+ b('work',()=>{if(s.jobs<=0||s.place!=='forge'||s.room||s.dead||s.e)return;trackLight('forge');s.jobs--;s.smith++;if(!s.jobs)news(31);s.g+=gain;s.msg='work';s.detail='+'+gain+' ⬡'+(s.smith%5===0?' · +1 '+t('starMetal'):'');clanCredit(1);advanceJob(1)},s.jobs<1)
  if(!s.jobs)actions.insertAdjacentHTML('beforeend','<p>'+spent+'</p>')
  if(s.smith>0&&s.smith<5)line(t('starMetal'),s.smith+'/5 XP')
 }
@@ -3672,7 +3784,7 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  }
  }
  return}}}
-render();setInterval(tick,1000);if(window.Roads){
+normalizeClan();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')
  checkpoint.id='saveInfo'
