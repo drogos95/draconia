@@ -1888,3 +1888,41 @@ test(function audioControls62(){
  console.log('PASS opt-in audio, fades, hidden tab, mute and shared audio context with Web Audio mocks')
  }finally{window.setInterval=old}
 })
+test(function forgeAndProfile63(){
+ const real=Date.now
+ try{
+ let now=period*600000+period-2600
+ Date.now=()=>now
+ Object.assign(s,{l:8,peak:8,beacons:2,zone:1,day:600000,g:250,smith:11,jobs:5})
+ const work=()=>actions.children.find(el=>el.dataset.id==='work')
+ const foot=document.querySelector('footer')
+ for(let i=0;i<5;i++){
+ L.value=i;art=i%2===0;openPage('forge')
+ const el=work(),pay=workPay(),before=s.g
+ assert(!el.hidden&&!el.disabled&&el.dataset.state==='ready')
+ assert(el.lastChild.textContent.includes('+'+pay+' '+t('gold')))
+ if(i===1)assert(el.lastChild.textContent.startsWith('Можна кувати'))
+ el.onclick();el.onclick()
+ assert.equal(s.g,before+pay);assert.equal(s.jobs,4-i)
+ }
+ const spent=work(),gold=s.g
+ assert(spent.disabled&&!spent.hidden&&spent.dataset.state==='spent')
+ spent.onclick();assert.equal(s.g,gold)
+ const counter=spent.lastChild.lastChild,home=foot.firstChild
+ assert.equal(counter.textContent,'00:00:03')
+ now+=1000;tick();assert.equal(counter.textContent,'00:00:02')
+ assert.strictEqual(work(),spent);assert.strictEqual(foot.firstChild,home)
+ document.hidden=true;now+=1800;tick();assert.equal(s.jobs,0)
+ document.hidden=false;tick();assert.equal(s.jobs,5);assert(!work().disabled)
+ spent.onclick();assert.equal(s.jobs,5)
+ const current=work();openPage('hero');current.onclick();assert.equal(s.jobs,5)
+ for(let i=0;i<5;i++){
+ L.value=i;s.l=[1,3,8,14,15][i];art=i%2===0;render()
+ assert(actions.parts.some(a=>a.includes('class="heroLevel">'+t('level')+' '+s.l+'</span>')))
+ assert($('hud').innerHTML.includes('>'+s.l+'</span>'))
+ const tab=foot.firstChild
+ render();assert.strictEqual(foot.firstChild,tab)
+ }
+ console.log('PASS forge availability, pay, stale presses, idle timer, new day, profile levels and footer reuse')
+ }finally{Date.now=real}
+})

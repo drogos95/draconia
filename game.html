@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.62.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.62.1</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -101,7 +101,7 @@ main{padding-inline:clamp(12px,4vw,24px)}
 #actions:not(:empty),#crew:not([hidden]){margin-top:12px}
 #actions,#menu,#crew{min-width:0}
 #actions>*{min-width:0;overflow-wrap:anywhere}
-#actions>button:not(.on):not([data-id=fire]):not([data-id=flee]):not([data-id=shield]):not([data-id=potion]):not(.mapPin),#menu .row,#crew button,dialog button,dialog select{background:var(--surface);border-color:var(--edge)}
+#actions>button:not(.on):where(:not([data-id=work])):not([data-id=fire]):not([data-id=flee]):not([data-id=shield]):not([data-id=potion]):not(.mapPin),#menu .row,#crew button,dialog button,dialog select{background:var(--surface);border-color:var(--edge)}
 #menu .row,#actions .row{padding:11px 13px;min-height:60px;border-radius:12px}
 #menu .row{margin:0 0 8px}
 #menu .row span,#actions .row span{min-width:0;overflow-wrap:anywhere}
@@ -201,7 +201,16 @@ footer button.on svg{filter:drop-shadow(0 0 6px #f3b64052)}
 .shifts i{flex:1;background:#0c171a;height:6px;border-radius:3px;box-shadow:inset 0 1px 2px #0008}
 .shifts i.lit{background:linear-gradient(90deg,#d6924d,#efc279)}
 #actions>button[data-id=work]:enabled small{color:#413120}
-#actions>button[data-id=work]:disabled{opacity:.85;color:#c0c9c6}
+#actions>button[data-id=work]{padding:13px 10px;min-height:70px;font:700 17px/1.35 system-ui;white-space:normal}
+#actions>button[data-id=work] small{display:block;margin-top:4px;font:600 14px/1.35 system-ui;font-variant-numeric:tabular-nums}
+#actions>button[data-id=work]:disabled{opacity:1;background:#1a3035;border:1px dashed #678181;color:#cbd5d4;cursor:default;filter:none}
+#actions>button[data-id=work]:disabled small{color:#e6c998}
+#actions>button[data-id=work]:enabled:active{background:#ffdda0}
+.profile .identity .heroLevel{display:inline-block;padding:5px 10px;font:700 15px/1.4 system-ui;color:#ffdfa0;background:#14282a;border:1px solid #bd945b99;border-radius:10px;white-space:nowrap}
+.profile .identity{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.profile .identity strong{overflow-wrap:anywhere}
+.profile .identity .heroLevel{grid-column:2;grid-row:1/3}
+.profile .identity .wins{grid-column:1}
 @media(max-width:365px){.brand span:before,.brand span:after{display:none}#hud{padding-inline:10px}.chart .pin span{font-size:11px;padding:3px 4px}}
 @media(max-height:550px){:is(#banner,.echo61).art:not(.opponent):before{display:block}:is(#banner,.echo61).art:not(.opponent){height:auto;max-width:430px;margin:auto}}
 .chart button.pin i{position:absolute;top:calc(50% - 5px);left:calc(50% - 5px)}
@@ -665,8 +674,8 @@ html[data-motion=yes] .fires62 .lit62:nth-child(even){animation-delay:-1.7s}
 @media(max-width:355px){.quest62{padding:9px}.quest62 b{font-size:16px}.quest62 small{letter-spacing:0}}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
-<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=menu></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.62.0 · Offline</small></dialog>
+<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=menu></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.62.1 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -1038,7 +1047,7 @@ function expeditions(){
  const q=h.trip
  if(q&&!q.done&&now>=q.end){q.done=true;q.win=q.roll<Math.min(.95,.75+h.lv*.025)}
  }
- panel.replaceChildren()
+ if(panel.firstChild)panel.replaceChildren()
  if(panel.hidden)return
  const epoch=++partyEpoch
  function add(label,fn,disabled=false,parent=panel,key=''){
@@ -1974,7 +1983,7 @@ function finishWild(){
 }
 function hiddenTrail(){
  const node=$('secretCard'),id=s.secret
- node.replaceChildren()
+ if(node.firstChild)node.replaceChildren()
  node.hidden=s.place!=='wild'||!!s.e||s.dead||(id<0&&s.promiseKind<0)
  if(node.hidden)return
  if(id<0){
@@ -3221,7 +3230,7 @@ function flames62(){
 }
 function path62(){
  const root=$('path62')
- root.replaceChildren();root.hidden=s.place!=='square'||!!s.e||!!s.dead||visiting!==null
+ if(root.firstChild)root.replaceChildren();root.hidden=s.place!=='square'||!!s.e||!!s.dead||visiting!==null
  if(root.hidden)return
  const a=document.createElement('button')
  a.dataset.id='saga';a.className='quest62'
@@ -3599,7 +3608,7 @@ function hero(){
  const portraitHTML=art?'<div class="doll" role="img" aria-label="'+gearName('a',armor)+' · '+gearName('w',sword)+'">'+sprite('a',armor)+'<div class="hand">'+sprite('w',sword)+'</div></div>':''
  const equipment=['w','a'].map(k=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b></div>').join('')
  const canChoose=freeRace()
- actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong>'+ranks[+L.value][rank]+'</strong><span>'+t('wins')+' '+s.k+(next?' / '+next:'')+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
+ actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong>'+ranks[+L.value][rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+t('wins')+' '+s.k+(next?' / '+next:'')+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
  if(s.made)line(t('smithJob'),t('starRank'+(s.made-1)))
  if(s.reprieve)spiritCard(0,t('grimGift'),t('grimHelp'))
  talentTree()
@@ -4315,7 +4324,7 @@ const produce59=(z,d,i)=>12+i*2-2*harvest59(z,d)+(fairCity(d)===z?3:0)+roll59(d,
 let priceOrigin=-1,pricesOpen=false,priceHere=-1
 function pricesUI(){
  const root=$('market59'),z=s.zone,d=s.day
- root.replaceChildren();root.hidden=true
+ if(root.firstChild)root.replaceChildren();root.hidden=true
  if(s.place!=='market'||!canMap()||s.dead||s.e||s.room){priceHere=-1;pricesOpen=false;return}
  if(priceHere!==z){priceOrigin=s.load?.from??z;priceHere=z}
  const f=priceOrigin,card=document.createElement('details')
@@ -4435,7 +4444,7 @@ let wagonOpen=false,wagonTarget=-1,wagonQty=1,wagonGuard=-1,wagonOrigin=-1,wagon
 function wagonUI(){
  const root=$('wagon58'),p=s.place,z=s.zone,d=s.day,q=s.wagonTrip,now=Date.now(),ready=q&&q.end<=now
  wagonWaiting=!!q&&!ready
- root.replaceChildren();root.hidden=true
+ if(root.firstChild)root.replaceChildren();root.hidden=true
  if(s.dead||s.e||s.room||!(p==='market'&&(canMap()||s.wagonLevel)||q&&p==='square'&&ready&&visiting===null))return
  root.hidden=false
  const card=document.createElement('details')
@@ -5169,7 +5178,7 @@ function weddingUI(a,add,act){
 }
 function familyUI(){
  const root=$('family56'),p=s.place,d=s.day
- root.hidden=true;root.replaceChildren()
+ root.hidden=true;if(root.firstChild)root.replaceChildren()
  if(s.e||s.dead||s.room||!['hero','estate'].includes(p)||(!isMarried()&&!s.children.length)){
  familyOpen=naming=false;draft56='';return
  }
@@ -5275,7 +5284,7 @@ function dateUI(i,add,act){
 let residentPage='',residentIndex=-1,wrong54=-1
 function residentsUI(){
  const root=$('residents'),z=s.zone,p=s.place,d=s.day,inn=p==='tavern',base=z*5
- root.hidden=true;root.replaceChildren()
+ root.hidden=true;if(root.firstChild)root.replaceChildren()
  if(s.peak<2||s.e||s.dead||s.room||!cityId(z)||(!inn&&(p!=='square'||visiting!==null||!$('roadCard').hidden))){
  residentPage='';residentIndex=wrong54=-1;return
  }
@@ -5375,7 +5384,7 @@ function festState(){
 }
 function festival(){
  const root=$('festival')
- root.replaceChildren();root.hidden=true
+ if(root.firstChild)root.replaceChildren();root.hidden=true
  const f=festState(),p=s.place
  if(!f||p==='square'&&(visiting!==null||!$('roadCard').hidden&&!f.heard&&!f.miss)){festOpen='';return}
  const {z,d,answer,story,heard,miss}=f,inn=p==='tavern',key=[p,d,z].join('/')
@@ -5576,7 +5585,7 @@ function mailHint(){
 
 function encounter(){
  const node=$('roadCard'),id=s.roadEvent
- node.replaceChildren()
+ if(node.firstChild)node.replaceChildren()
  if(s.place==='square'&&!s.e&&!s.dead&&s.fable&&(s.fable.choice<0||s.fable.due<=s.day))return mailCard(node,s.fable)
  node.hidden=id<0||s.place!=='square'||s.e!=null||s.dead
  if(node.hidden)return
@@ -5652,6 +5661,7 @@ function settle(now){
  for(let j=skip+1;j<=elapsed;j++)queue.push([inn.tavAt+j*600000,z])
  }
  // Process all venues chronologically so one serving can only be sold once.
+ if(!queue.length)return
  queue.sort((a,b)=>a[0]-b[0]||a[1]-b[1])
  try{
  for(const [stamp,z] of queue){
@@ -5774,17 +5784,32 @@ function yard(){
 
 let art=storage.road13Art!=='off'
 $('brand').innerHTML=icon('brand')+'DRACONIA'
+$('back').innerHTML=icon('back')
 $('gear').innerHTML=icon('gear');$('gear').onclick=()=>dialog.showModal()
 $('close').onclick=()=>dialog.close()
 $('toggle').onclick=()=>{art=!art;storage.road13Art=art?'on':'off';render()}
 const parents={market:'trade',banking:'trade',forge:'trade',tasks:'square',fair:'leisure'}
-let journal=[],lastMinute=0
+let journal=[],lastMinute=0,forgeTimer63=null,footerKey63='',hudKey63='',timeKey63=''
+function buttonHint63(k){
+ switch(k){
+ case 'dragon':return cities[4][+L.value]+' · '+t('level')+' 15'
+ case 'forest':return t('level')+' '+(1+s.zone*3)
+ case 'dungeon':return t('level')+' '+Math.max(4,1+s.zone*3)
+ case 'fire':return strikeHint(true)+' · −1 MP'
+ case 'shield':return '−1 MP · ×'+guardLength()
+ case 'potion':return '+'+potionHP()+' HP · ×'+s.p
+ case 'flee':return s.e?.match?'':'−5 HP'
+ case 'attack':return strikeHint(false)
+ case 'build':return t(props[s.property+1]||'castle')
+ case 'hunt':return '+'+(s.zone===2?14:7)+' '+t('gold')
+ }
+}
 function b(k,fn,disabled=false,extra=''){
  let el=document.createElement('button');el.dataset.id=k
- let hint={dragon:cities[4][+L.value]+' · '+t('level')+' 15',forest:t('level')+' '+(1+s.zone*3),dungeon:t('level')+' '+Math.max(4,1+s.zone*3),fire:k==='fire'?strikeHint(true)+' · −1 MP':'',shield:'−1 MP · ×'+guardLength(),potion:'+'+potionHP()+' HP · ×'+s.p,flee:s.e?.match?'':'−5 HP',attack:k==='attack'?strikeHint(false):'',build:t(props[s.property+1]||'castle'),hunt:'+'+(s.zone===2?14:7)+' '+t('gold'),work:'+'+workPay()+' '+t('gold')}[k]
+ let hint=buttonHint63(k)
  if(classes.includes(k))hint=t('pass'+classes.indexOf(k));if(races.includes(k))hint=skillOf(races.indexOf(k));if(k==='human'||k==='warrior')actions.insertAdjacentHTML('beforeend',heading(k==='human'?'race':'cls'))
  if([classes[s.c],races[s.r],'attack'].includes(k))el.className='on'
- el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled;el.hidden=!!disabled
+ el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled;el.hidden=!!disabled&&k!=='work'
  const owner=s.e,originPage=s.place,originCity=s.zone
  const originRoom=s.room,originDay=s.day
  el.onclick=()=>{
@@ -5804,10 +5829,45 @@ function b(k,fn,disabled=false,extra=''){
  render();fx(k,enemy?Math.max(0,previous-Math.max(0,enemy.h)):0,s.h-old,s.g-oldGold);if(!!enemy!==!!s.e||wasDead!==s.dead)scrollTo(0,0)}
  actions.append(el)
 }
-function tick(){if(moving)return;let d=Math.floor(Date.now()/period)
- if((wagonWaiting&&s.wagonTrip?.end<=Date.now())||Math.floor(Date.now()/60000)>lastMinute||d>s.day||team57().some(h=>h.trip&&!h.trip.done&&h.trip.end<=Date.now()))return render()
- let n=Math.ceil((period-Date.now()%period)/1000)
- $('time').innerHTML='<small style="margin:16px 0">'+t('day')+' · '+[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>('0'+v).slice(-2)).join(':')+'</small>'
+function tick(){
+ if(moving||document.hidden)return
+ const now=Date.now(),due=h=>h?.trip&&!h.trip.done&&h.trip.end<=now
+ if((wagonWaiting&&s.wagonTrip?.end<=now)||Math.floor(now/60000)>lastMinute||Math.floor(now/period)>s.day||s.crew.some(due)||s.kin57.some(due))return render()
+ const n=Math.ceil((period-now%period)/1000)
+ const key=n+'/'+L.value
+ if(key===timeKey63&&!forgeTimer63)return
+ const left=[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>('0'+v).slice(-2)).join(':')
+ if(key!==timeKey63){$('dayTimer63').textContent=t('day')+' · '+left;timeKey63=key}
+ if(forgeTimer63&&forgeTimer63.textContent!==left)forgeTimer63.textContent=left
+}
+document.addEventListener?.('visibilitychange',()=>{if(!document.hidden)tick()})
+function updateHud63(){
+ const hp=s.h+'/'+max(),values=[hp,s.g,s.turns+'/13',s.l]
+ const key=L.value+'|'+values.join('|')
+ if(key===hudKey63)return
+ hudKey63=key
+ const titles=['HP',t('gold'),t('turns'),t('level')]
+ $('hud').innerHTML=['hp','coin','turn','level'].map((k,i)=>'<span title="'+titles[i]+'">'+icon(k)+values[i]+'</span>').join('')
+}
+function updateFooter63(p,busy){
+ const foot=document.querySelector('footer')
+ foot.hidden=!!busy
+ if(busy)return
+ const active=['hero','bag','crew','travel'].includes(p)?p:'square'
+ const bag=!!(started()||s.p||s.grain||s.herbs),team=!!canTeam(),travel=!!canMap(),talent=!!pendingTalent()
+ const key=[L.value,active,bag,team,travel,talent].join('/')
+ if(footerKey63===key)return
+ footerKey63=key
+ foot.replaceChildren()
+ for(const k of ['hero','square','bag','crew','travel']){
+ if(k==='crew'&&!team||k==='travel'&&!travel||k==='bag'&&!bag)continue
+ const a=document.createElement('button')
+ a.innerHTML=icon(k)+t(k);a.dataset.id=k
+ a.onclick=()=>{if(moving||s.e||s.dead)return;trail.length=0;openPage(k)}
+ if(k===active){a.className='on';a.setAttribute('aria-current','page')}
+ if(k==='hero'&&talent){a.dataset.talent='yes';a.setAttribute('aria-label',t('hero')+' · '+t('pickTalent'))}
+ foot.append(a)
+ }
 }
 function render(){
  if(moving)return;lastMinute=Math.floor(Date.now()/60000);clock();clanDay();progressUI();document.documentElement.lang=['ru','uk','en','pl','de'][+L.value]
@@ -5816,10 +5876,11 @@ function render(){
  if(s.place!=='estate'||s.room)barnOpen=false
  if(s.place!=='tavern'||s.room)pubExpanded=false
  const p=s.place,busy=s.dead||!!s.e,foe=s.e&&(s.e.b?'boss':s.e.type)
- $('back').innerHTML=icon('back');$('back').disabled=busy||p==='square';$('back').style.visibility=$('back').disabled?'hidden':'visible';$('back').onclick=previousPage
+ forgeTimer63=null
+ $('back').disabled=busy||p==='square';$('back').style.visibility=$('back').disabled?'hidden':'visible';$('back').onclick=previousPage
  for(let k of ['back','gear'])$(k).setAttribute('aria-label',t(k==='gear'?'settings':k))
  $('close').textContent=t('close')+' ×';$('toggle').textContent=(art?'✓ ':'○ ')+t('graphics')
- $('hud').innerHTML=['hp','coin','turn','level'].map((k,i)=>'<span title="'+['HP',t('gold'),t('turns'),t('level')][i]+'">'+icon(k)+[s.h+'/'+max(),s.g,s.turns+'/13',s.l][i]+'</span>').join('')
+ updateHud63()
  const scenes={square:['capital','west','south','north','east'][s.zone],wild:'wild',yard:'yard',estate:'estate',tavern:'tavern',market:'market',forge:'forge',fair:'fair',leisure:'board',tasks:'guild',trade:'trade',banking:'bank',crew:'camp',bag:'bag',hero:'hero',travel:'map'}
  const stage=s.dead?(s.sp>=3?3:2):s.room==='ring'?0:s.room==='seals'?1:-1
  $('banner').dataset.stage=stage<0?'':'hall'
@@ -5853,7 +5914,8 @@ function render(){
  if(s.e&&denWarning())$('notice').textContent+='\n'+denWarning()
  if(s.e)$('notice').insertAdjacentHTML('beforeend','<progress aria-label="'+(inDen()?denLabel(s.e):t(foe))+' HP" max="'+(s.e.full||s.e.h)+'" value="'+s.e.h+'"></progress>')
  $('folk').hidden=true;if(p!=='square'||busy){visiting=null;reply='';playing=false}
- $('menu').replaceChildren();actions.replaceChildren();panel.hidden=p!=='crew'||busy
+ if($('menu').firstChild&&(p!=='square'||busy))$('menu').replaceChildren()
+ actions.replaceChildren();panel.hidden=p!=='crew'||busy
  expeditions();encounter();hiddenTrail()
  if(busy){play();if(s.e&&journal.length)actions.insertAdjacentHTML('beforeend',heading('battleLog'));if(s.e)journal.slice(0,4).forEach(v=>actions.insertAdjacentHTML('beforeend','<small class="wide" style="grid-column:1/-1">'+v+'</small>'))}
  else if(p==='trade'){
@@ -5895,13 +5957,7 @@ function render(){
  actions.insertAdjacentHTML('beforeend','<small class="wide tip">'+t(p==='market'?'noStock':'quiet')+'</small>')
  if(p==='market'&&s.jobs)row('forge',t('work'))
  }
- let foot=document.querySelector('footer');foot.replaceChildren();foot.hidden=!!busy
- for(const k of ['hero','square','bag','crew','travel']){
- if(k==='crew'&&!canTeam()||k==='travel'&&!canMap()||k==='bag'&&!started()&&!s.p&&!s.grain&&!s.herbs)continue
- let a=document.createElement('button');a.innerHTML=icon(k)+t(k);a.dataset.id=k;a.disabled=busy;a.onclick=()=>{trail.length=0;openPage(k)}
- if(k===(['hero','bag','crew','travel'].includes(p)?p:'square'))a.className='on'
- if(k==='hero'&&pendingTalent()){a.dataset.talent='yes';a.setAttribute('aria-label',t('hero')+' · '+t('pickTalent'))}
- foot.append(a)}
+ updateFooter63(p,busy)
  if($('fields').open&&openBed===-1)fieldDialog()
  if(p==='square')trail.length=0;scenic();landscape();atmosphere62();blend61();path62();directions();mailHint();festival();residentsUI();familyUI();pricesUI();wagonUI();saveRoads()
  tick()
@@ -5941,11 +5997,22 @@ function market(){
 
 function smithy(){
  const label=words('Работа на сегодня','Робота на сьогодні','Work left today','Praca na dziś','Arbeit heute')
- const spent=words('Горн остыл до завтра','Горно вистигло до завтра','The forge is closed until tomorrow','Kuźnia zamknięta do jutra','Die Schmiede öffnet morgen')
+ const readyText=words('Можно ковать','Можна кувати','Ready to forge','Można kuć','Bereit zum Schmieden')
+ const spent=words('Смены закончились. Новые через','Зміни закінчилися. Нові через','No shifts left. More in','Koniec zmian. Nowe za','Keine Schichten mehr. Neue in')
  const gain=workPay()
  actions.insertAdjacentHTML('beforeend','<div class="wide smithy"><div>'+icon('forge')+' '+t('forge')+'<b>'+s.smith+' XP</b></div><div>'+label+'<b>'+s.jobs+' / 5</b></div><div class="shifts" aria-hidden="true">'+Array.from({length:5},(_,i)=>'<i class="'+(i<s.jobs?'lit':'')+'"></i>').join('')+'</div></div>')
  b('work',()=>{if(s.jobs<=0||s.place!=='forge'||s.room||s.dead||s.e)return;trackLight('forge');s.jobs--;if(!s.jobs)news(31);s.g+=gain;s.msg='work';s.detail='+'+gain+' ⬡';practice(0);if(s.smith%5===0)s.detail+=' · +1 '+t('starMetal');clanCredit(1);advanceJob(1)},s.jobs<1)
- if(!s.jobs)actions.insertAdjacentHTML('beforeend','<p>'+spent+'</p>')
+ const work=actions.lastChild,info=document.createElement('small')
+ work.dataset.state=s.jobs?'ready':'spent'
+ if(s.jobs){
+ info.textContent=readyText+' · +'+gain+' '+t('gold')
+ }else{
+ info.textContent=spent+' '
+ forgeTimer63=document.createElement('span')
+ forgeTimer63.setAttribute('aria-live','off')
+ info.append(forgeTimer63)
+ }
+ work.append(info)
  if(s.smith>0&&s.smith<5)line(t('starMetal'),s.smith+'/5 XP')
 }
 
