@@ -1598,3 +1598,47 @@ test(function family(){
  console.log('PASS 25 families, 5 languages, ceremonies, children, names, age, talents, estate dinner, rebirth and separation')
  }finally{Date.now=real}
 })
+
+test(function companions(){
+ const real=Date.now,rng=Math.random
+ try{
+ let now=430000*period+50;Date.now=()=>now;Math.random=()=>.45;motion=false
+ const get=id=>panel.children.flatMap(e=>[e,...e.children]).find(e=>e.dataset.id===id)
+ const family=id=>$('family56').firstChild.children.find(e=>e.dataset.id==='fam'+id)
+ const tap=b=>{assert(b&&!b.disabled);b.onclick();return b}
+ const pick=i=>tap(get('escort57'+i))
+ const foe=()=>{s.e={type:'wolf',h:1,full:20}}
+ const checkDamage=(i,magic,amount)=>{
+ s.escort57=-1;const base=strikeBase(magic);s.escort57=i;assert.equal(strikeBase(magic)-base,amount)
+ }
+ for(const a of Object.values(partyText))assert(a.length===5&&a.every(Boolean))
+ Object.assign(s,{day:430000,peak:4,l:3,g:500,crew:[],children:[{name:'Ліна',born:429983,skills:[3,3,3]},{name:'Остап',born:429980,skills:[0,2,0]}]})
+ loadFamily();loadParty();openPage('hero');assert(!family('Join03'));assert(!family('Join14'))
+ tap(family('Play11'));tap(family('Join14'));assert.equal(s.kin57[1].role,4)
+ now+=period;render();tap(family('Join03'));assert.equal(s.kin57[0].role,3)
+ openPage('crew')
+ for(let j=0;j<6;j++){const hire=tap(get('hire57'+j%3));hire.onclick()}
+ assert.equal(s.g,320);assert.equal(team57().length,8);assert(get('hire570').disabled)
+ for(let j=0;j<5;j++){L.value=j;render();assert(get('escort577').textContent.includes('HP'))}
+ const stale=get('send570_5');pick(0);stale.onclick();assert(!s.crew[0].trip);assert(!get('send570_5'))
+ pick(1);assert.equal(companion57(),s.crew[1]);assert(get('send570_5'))
+ pick(7);assert.equal(companion57(),s.kin57[1]);pick(7)
+ const send=tap(get('send577_5'));send.onclick();assert(!get('escort577'));loadParty();render();assert(s.kin57[1].trip)
+ s.children[1].skills[2]=3;openPage('hero');assert(!family('Join15'));now+=300001;openPage('crew')
+ const gold=s.g,report=tap(get('report577'));report.onclick();assert.equal(s.g,gold+expeditionPay(5,1));assert.equal(s.kin57[1].xp,1)
+ pick(6);loadParty();assert.equal(companion57().name,'Ліна')
+ foe();checkDamage(0,false,2);checkDamage(0,true,0);checkDamage(2,true,3)
+ for(const extra of [{b:true},{mentor:true},{match:true},{keeper:0}]){foe();Object.assign(s.e,extra);checkDamage(0,false,0)}
+ function victory(id){
+ s.x=0;s.h=2;s.escort57=id;const before=s.g;foe();hit();return [s.g-before,s.x,s.h]
+ }
+ const baseline=victory(-1)
+ assert.equal(victory(1)[0],baseline[0]+1);assert.equal(victory(6)[1],baseline[1]+2);assert.equal(victory(7)[2],baseline[2]+3)
+ openPage('hero');tap(family('Join05'));assert.equal(s.kin57[0].xp,1)
+ foe();checkDamage(6,false,4);s.e.struck=true;checkDamage(6,false,0)
+ s.kin57[0].xp=29;hit();assert.equal(s.kin57[0].lv,2);assert.equal(s.kin57[0].xp,0)
+ s.e={b:true,h:1,full:200,type:'ogre'};hit();loadFamily();loadParty();assert.equal(companion57().lv,2);assert.equal(team57().length,8)
+ s.kin57[0].role=99;loadParty();assert(!companion57());assert.equal(s.escort57,-1)
+ console.log('PASS 6 roles, 8 slots, family recruitment, talent changes, battle exclusions, trips, XP, stale taps, rebirth and 5 languages')
+ }finally{Date.now=real;Math.random=rng}
+})
