@@ -79,7 +79,7 @@ test(function fiveBeacons(){
   openPage('tasks');const prev=s.beacons;tap('claimLight')
   assert.equal(s.beacons,prev+1);claimLight();assert.equal(s.beacons,prev+1)
  }
- openPage('square');document.getElementById('menu').firstChild.children.find(e=>e.dataset.id==='saga').onclick();assert.equal(s.place,'tasks')
+ openPage('square');$('path62').children.find(e=>e.dataset.id==='saga').onclick();assert.equal(s.place,'tasks')
  function fight(id){
   openPage('wild');tap(id);assert(s.e)
   while(s.e)tap(s.m?'fire':'attack')
@@ -163,7 +163,7 @@ test(function progression(){
  const fight=()=>{while(s.e)tap(s.m?'fire':'attack')}
  openPage('square')
  assert.deepEqual(ids(footer),['hero','square'])
- assert.deepEqual(ids($('menu').firstChild),['saga','market'])
+ assert.deepEqual(ids($('path62')),['saga']);assert.deepEqual(ids($('menu').firstChild),['tavern','market'])
  assert.deepEqual(ids($('menu').lastChild),['wild'])
  openPage('wild');assert.deepEqual(ids(actions),['forest']);tap('forest');assert(footer.hidden);fight()
  assert(ids(footer).includes('bag'));assert(ids(actions).includes('claimLight'))
@@ -202,7 +202,7 @@ test(function progression(){
 test(function guidedJourney(){
  L.value=1;motion=false;Math.random=()=>.5
  let now=Date.now();Date.now=()=>now
- const controls=()=>[...actions.children,...($('menu').firstChild?.children||[]),...($('menu').lastChild?.children||[])]
+ const controls=()=>[...actions.children,...$('path62').children,...($('menu').firstChild?.children||[]),...($('menu').lastChild?.children||[])]
  const button=k=>controls().find(e=>e.dataset.id===k&&!e.disabled&&!e.hidden)
  function tap(k){assert(button(k),k);button(k).onclick()}
  function hint(k){assert.deepEqual(controls().filter(e=>e.dataset.suggest==='yes').map(e=>e.dataset.id),k?[k]:[])}
@@ -610,7 +610,7 @@ test(function simpleEstate(){
  try{
   L.value=1;motion=false;Math.random=()=>.5
   let now=Date.now();Date.now=()=>now
-  const btn=id=>[...actions.children,...($('menu').firstChild?.children||[]),...($('menu').lastChild?.children||[])].find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
+  const btn=id=>[...actions.children,...$('path62').children,...($('menu').firstChild?.children||[]),...($('menu').lastChild?.children||[])].find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
   function tap(id){assert(btn(id),id);btn(id).onclick()}
   openPage('square');let focused=false;btn('wild').focus=()=>focused=true
   $('trailTip').onclick();assert(focused&&s.place==='square')
@@ -646,7 +646,7 @@ for(let seed=1;seed<=15;seed++)test(function guidedCampaign(){
  function list(node){return node.children.flatMap(el=>[el,...list(el)])}
  openPage('square')
  for(let step=0;step<600&&!s.k;step++){
-  const all=[...list($('menu')),...list(actions),...list($('secretCard'))].filter(el=>el.dataset.id&&!el.hidden&&!el.disabled)
+  const all=[...list($('path62')),...list($('menu')),...list(actions),...list($('secretCard'))].filter(el=>el.dataset.id&&!el.hidden&&!el.disabled)
   const hints=all.filter(el=>el.dataset.suggest==='yes')
   const msg=JSON.stringify([CHOSEN,step,s.place,s.zone,s.l,s.beacons,s.turns,s.h,s.m,s.g,s.dead,s.msg,s.secret,all.map(e=>e.dataset.id)])
   assert(hints.length<=1,msg)
@@ -1231,7 +1231,7 @@ test(function pastime(){
  const modal=$('tabletop')
  modal.showModal=()=>modal.open=true;modal.close=()=>modal.open=false
  const list=n=>n.children.flatMap(x=>[x,...list(x)])
- const get=k=>(modal.open?list(modal):[...list(actions),...list($('menu'))]).find(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
+ const get=k=>(modal.open?list(modal):[...list(actions),...list($('path62')),...list($('menu'))]).find(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
  const tap=k=>{const a=get(k);assert(a,k);a.onclick();return a}
  Object.assign(s,{day:500,lunchDay:500,turns:0,tickets:0,g:0,peak:1,jobs:0})
  openPage('wild');tap('pastime');assert(!get('freeforge')&&!get('freeleisure')&&!get('freetavern'))
@@ -1408,7 +1408,7 @@ test(function review052(){
  const modal=$('tabletop')
  modal.showModal=()=>modal.open=true;modal.close=()=>modal.open=false
  const list=n=>n.children.flatMap(x=>[x,...list(x)])
- const rows=k=>(modal.open?list(modal):[...list(actions),...list($('menu'))]).filter(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
+ const rows=k=>(modal.open?list(modal):[...list(actions),...list($('path62')),...list($('menu'))]).filter(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
  const tap=k=>{assert.equal(rows(k).length,1,k);const el=rows(k)[0];el.onclick();return el}
  for(let lang=0;lang<5;lang++){
  L.value=lang
@@ -1813,4 +1813,78 @@ test(function harmony61(){
  bar.dataset.scene='town';blend61();motion=false;blend61();assert(!layers.size&&!snapshot61)
  console.log('PASS portraits, child progression and saved choice, recruitment, reduced motion and interrupted fades')
  }finally{Date.now=real}
+})
+test(function livingCities62(){
+ const real=Date.now
+ try{
+ let now=period*480000+100
+ Date.now=()=>now
+ Object.assign(s,{day:480000,l:5,peak:5,zone:0,beacons:0,herbs:20,roadEvent:-1,fable:null,crew:[],g:10})
+ const link=id=>actions.children.find(e=>e.dataset.id===id),path=$('path62')
+ const choose=id=>{const el=link(id);assert(el&&!el.disabled,id);el.onclick()}
+ const cityMenu=()=>$('menu').firstChild.children.map(e=>e.dataset.id)
+ art=true;motion=false
+ for(const [k,labels] of Object.entries(labels62))assert(labels.length===5&&labels.every(Boolean),k)
+ for(let i=0;i<5;i++){
+ L.value=i;s.zone=i;s.beacons=i;s.litReady=false
+ openPage('square')
+ assert(!path.hidden&&!cityMenu().includes('saga')&&cityMenu().includes('trade'))
+ assert.equal((path.firstChild.innerHTML.match(/class="lit62"/g)||[]).length,i)
+ assert.equal($('banner').dataset.glow,'dim')
+ openPage('market');assert(!link('buyer62'))
+ openPage('tavern');assert(link('saga'));choose('saga');assert.equal(s.place,'tasks')
+ if(i<4){
+ s.litReady=true;openPage('square')
+ assert(path.lastChild.textContent.startsWith(t('claimLight')))
+ const reward=path.lastChild;reward.onclick();reward.onclick()
+ }else trackLight('dragon')
+ assert.equal(s.beacons,i+1)
+ openPage('square');assert.equal($('banner').dataset.glow,'lit')
+ path.firstChild.onclick();assert.equal(s.place,'tasks');assert.equal(t('tasks'),text62('log'))
+ $('back').onclick();assert.equal(s.place,'square')
+ openPage('travel');assert.equal(actions.firstChild.firstChild.children[i].dataset.light62,'lit')
+ openPage('tavern');assert(actions.children.some(el=>el.className==='wide news62'&&+el.firstChild.dataset.portrait>=14));choose('market')
+ const purse=s.g,stock=s.herbs,sale=link('buyer62')
+ sale.onclick();sale.onclick();assert.equal(s.g,purse+4);assert.equal(s.herbs,stock-1);assert(!link('buyer62'))
+ openPage('market');assert(!link('buyer62'))
+ }
+ assert.equal(s.beaconTrade.length,5)
+ s.zone=0;openPage('market');assert(!link('buyer62'));now+=period;render()
+ const stale=link('buyer62');assert(stale);const gold=s.g
+ now+=period;stale.onclick();assert.equal(s.g,gold)
+ s.herbs=0;render();assert(link('buyer62').disabled)
+ s.residents[0]={xp:1,step:1}
+ openPage('tasks');choose('errand620')
+ assert.equal(s.place,'tavern');assert.equal(residentIndex,0);assert($('residents').firstChild.open)
+ s.residents[0].step=2;openPage('tasks');choose('errand620')
+ assert.equal(s.place,'square');assert.equal(residentIndex,0)
+ s.zone=2;openPage('tasks');choose('errand620');assert.equal(target,0);assert.equal(s.place,'travel')
+ art=false;openPage('square');assert(!path.firstChild.innerHTML.includes('<svg'));assert(path.firstChild.innerHTML.includes('5/5'))
+ s.e={type:'wolf',h:5,full:5};render();assert(path.hidden&&!path.children.length)
+ console.log('PASS 5 beacon states, trade limits, clock rollover, journal links, map, combat, finale and 5 languages')
+ }finally{Date.now=real}
+})
+test(function audioControls62(){
+ let contexts=0,played=0,updates=0,beat
+ const old=window.setInterval
+ window.setInterval=fn=>{beat=fn}
+ const param=()=>({setTargetAtTime(){updates++},setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}})
+ window.AudioContext=class {
+ constructor(){contexts++;this.currentTime=0;this.sampleRate=100;this.state='running'}
+ createGain(){return {gain:param(),connect(){}}}
+ createBuffer(){return {getChannelData:()=>new Float32Array(300)}}
+ createBufferSource(){return {connect(){},start(){}}}
+ createBiquadFilter(){return {frequency:param(),connect(){}}}
+ createOscillator(){return {frequency:{},connect(){},start(){played++},stop(){}}}
+ }
+ try{
+ const toggle=$('sound62')
+ assert(!audio62);toggle.onclick();assert(sound62);beat();assert(played)
+ const n=played
+ document.hidden=true;beat();assert.equal(played,n)
+ document.hidden=false;toggle.onclick();beat();assert.equal(played,n)
+ toggle.onclick();openPage('tavern');beat();assert(played>n&&updates>3);assert.equal(contexts,1)
+ toggle.onclick();assert.equal(storage.music62,'off')
+ console.log('PASS opt-in audio, fades, hidden tab, mute and shared audio context with Web Audio mocks')
+ }finally{window.setInterval=old}
 })
