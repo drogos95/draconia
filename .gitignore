@@ -1,0 +1,8 @@
+dist/
+*.pem
+*.p12
+*.jks
+*.key.private
+*save*.json
+Draconia-*.json
+__pycache__/
