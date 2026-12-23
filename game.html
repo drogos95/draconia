@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.30.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.31.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -354,10 +354,13 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #actions>.amu span{overflow-wrap:anywhere;min-width:0}
 #actions>div.amu{display:flex;align-items:center;gap:14px;padding:12px;background:#152b30;border-left:3px solid var(--rare);border-radius:10px}
 #actions>.amu em{color:#efd29b}
+.roadArt.mailArt{background-image:url(@@0f4763f4ec846c074b828a71c212b6f7a1d1410932d8d7d80fab55a56e03b1e5.webp@@)}
+#roadCard .mailClaim{grid-column:1/-1}
+#roadCard>div>span{min-width:0;overflow-wrap:anywhere}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><div id=trailTip hidden></div><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.30.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.31.0 · Offline</small></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -600,6 +603,7 @@ s.e.h-=d;if(s.e.h<=0){if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=n
  const regen=Math.min(amuBonus(2),max()-s.h)
  if(regen>0){s.h+=regen;s.detail+=' · +'+regen+' HP'}
  finishDen()
+ findFable()
  }
  if(s.familiar>=0){const i=s.familiar,old=petLv(i);s.famXP[i]=Math.min(60,s.famXP[i]+(s.e.b?5:1));if(petLv(i)>old)s.detail+='\n'+t('pet'+i)+' · '+t('level')+' '+petLv(i)}
  s.e=null;s.guard=0;return}
@@ -1821,9 +1825,86 @@ function rollRoad(){
  if(s.roadEvent>=0||s.roadCount>=3)return
  if(!s.roadCount||Math.random()<.4){s.roadEvent=Math.floor(Math.random()*4);s.roadCount++}
 }
+for(const row of `meet|Случай на площади|Пригода на площі|On the square|Na rynku|Auf dem Marktplatz
+letterBack|Пришла весточка|Прийшла звістка|Word arrives|Nadeszła wiadomość|Neue Nachricht
+laterDays|Игровых дней до ответа|Ігрових днів до звістки|Game days until news|Dni gry do wiadomości|Spieltage bis zur Nachricht
+taleA0|Гусь в шлеме требует поединка. Судя по перьям, стража уже проиграла.|Гусак у шоломі викликає тебе на двобій. Судячи з пір’я, варта вже програла.|A goose in a helmet challenges you. Judging by the feathers, the guards lost.|Gąsior w hełmie wyzywa cię na pojedynek. Sądząc po piórach, straż już przegrała.|Ein Gänserich mit Helm fordert dich heraus. Den Federn nach hat die Wache schon verloren.
+pickA0|Признать поражение|Визнати поразку|Concede|Poddaj się|Aufgeben
+pickB0|Посвятить в рыцари|Посвятити в лицарі|Knight him|Pasuj go na rycerza|Zum Ritter schlagen
+endA0|Гусь выиграл турнир. Тебе прислали долю за самый убедительный обморок.|Гусак виграв турнір. Тобі надіслали частку за найпереконливішу непритомність.|The goose won the tournament. You get a cut for the most convincing faint.|Gąsior wygrał turniej. Dostajesz dolę za najlepsze omdlenie.|Die Gans gewann das Turnier. Dein Anteil für die beste Ohnmacht liegt bei.
+endB0|Сэр Га спас городскую казну. Даже казначей боится подойти.|Сер Ґа врятував міську скарбницю. Навіть скарбник боїться підійти.|Sir Honk secured the treasury. Even the treasurer fears going near it.|Sir Gęg ocalił skarbiec. Nawet skarbnik boi się podejść.|Sir Schnatter bewacht den Schatz. Selbst der Kämmerer traut sich nicht heran.
+taleA1|Дракончик чихнул в пекарне. Хлеб готов, печь ещё нет.|Драконеня чхнуло в пекарні. Хліб готовий, піч іще ні.|A hatchling sneezed in the bakery. The bread is done. The oven is still being built.|Smoczek kichnął w piekarni. Chleb gotowy, piec jeszcze nie.|Ein kleiner Drache niest beim Bäcker. Das Brot ist fertig, der Ofen noch im Bau.
+pickA1|Дать воды|Дати води|Offer water|Podaj wodę|Wasser geben
+pickB1|Дать перца|Дати перцю|Offer pepper|Podaj pieprz|Pfeffer geben
+endA1|Теперь он дышит паром. Пекарь открыл баню и передал подарок.|Тепер він дихає парою. Пекар відкрив лазню й передав гостинець.|It now breathes steam. The baker opened a bathhouse and sent a gift.|Teraz zieje parą. Piekarz otworzył łaźnię i przysłał prezent.|Jetzt speit er Dampf. Der Bäcker eröffnet ein Badehaus und schickt ein Geschenk.
+endB1|Пекарь продал первую партию угля. Кузнецы просят ещё булочек.|Пекар продав першу партію вугілля. Ковалі просять ще булочок.|The first batch of coal sold out. The smiths want more buns.|Pierwszą partię węgla sprzedano. Kowale proszą o więcej bułek.|Die erste Ladung Kohle ist verkauft. Die Schmiede wollen mehr Brötchen.
+taleA2|Гном ищет адресата. На конверте написано «Тому, кто это читает».|Гном шукає адресата. На конверті написано «Тому, хто це читає».|A dwarf needs help with a letter addressed “To whoever reads this”.|Krasnolud szuka adresata listu „Do tego, kto to czyta”.|Ein Zwerg sucht den Empfänger eines Briefs „An den, der dies liest“.
+pickA2|Прочитать вслух|Прочитати вголос|Read it aloud|Przeczytaj na głos|Vorlesen
+pickB2|Указать на гнома|Вказати на гнома|Point at him|Wskaż krasnoluda|Auf ihn zeigen
+endA2|Весь рынок унаследовал сундук. Твою долю доставили отдельно.|Увесь ринок успадкував скриню. Твою частку доставили окремо.|The entire market inherited a chest. Your share arrived separately.|Cały targ odziedziczył skrzynię. Twoja część dotarła osobno.|Der ganze Markt hat eine Truhe geerbt. Dein Anteil kam separat.
+endB2|Гном получил премию за доставку письма самому себе и делится.|Гном отримав премію за доставку листа самому собі й ділиться.|The dwarf shares his bonus for delivering a letter to himself.|Krasnolud dzieli się premią za doręczenie listu samemu sobie.|Der Zwerg teilt seine Prämie für die Zustellung an sich selbst.
+taleA3|Призрак барда забыл последний куплет. Он поёт первый уже триста лет.|Привид барда забув останній куплет. Перший він співає вже триста років.|A ghostly bard forgot the last verse. He’s sung the first for three centuries.|Duch barda zapomniał ostatniej zwrotki. Pierwszą śpiewa od trzystu lat.|Ein Geisterbarde vergaß die letzte Strophe. Die erste singt er seit dreihundert Jahren.
+pickA3|Крикнуть «Бис!»|Гукнути «На біс!»|Shout “Encore!”|Krzyknij „Bis!”|„Zugabe!“ rufen
+pickB3|Подсказать финал|Підказати фінал|Suggest an ending|Podpowiedz finał|Das Ende verraten
+endA3|Бард ушёл на гастроли. Соседи собрали тебе на подарок.|Бард поїхав на гастролі. Сусіди скинулися тобі на подарунок.|The bard went on tour. The neighbours chipped in for a gift.|Bard ruszył w trasę. Sąsiedzi złożyli się na prezent.|Der Barde ist auf Tour. Die Nachbarn haben für ein Geschenk gesammelt.
+endB3|Финал так понравился публике, что теперь бард поёт только его. Твой гонорар прилагается.|Фінал так сподобався публіці, що тепер бард співає тільки його. Ось твій гонорар.|The crowd loved the ending. Now he sings only that. Your royalties are enclosed.|Publiczność pokochała finał. Teraz bard śpiewa tylko to. Oto honorarium.|Das Finale kam so gut an, dass er nur noch das singt. Anbei dein Honorar.`.split('\n')){
+ const [key,...labels]=row.split('|');D[key]=labels
+}
+const mailPrizes=[['g',32],['shards',2],['p',3],['g',40],['shards',3],['g',45],['p',2],['g',36]]
+s.mailSeen=safeCount(s.mailSeen)&15
+s.mailGap=Math.min(3,safeCount(s.mailGap))
+function normalizeMail(){
+ const m=s.fable
+ if(!m||![0,1,2,3].includes(m.id)||![-1,0,1].includes(m.choice)||!Number.isSafeInteger(m.due)||m.due<0||m.due>s.day+3||((m.choice===-1)!==(m.due===0)))s.fable=null
+}
+normalizeMail()
+function findFable(){
+ if(s.peak<2||s.fable||s.mailSeen===15)return
+ if(s.mailGap<3){s.mailGap++;if(s.mailGap<3&&Math.random()>=.32)return}
+ const pool=[0,1,2,3].filter(i=>!(s.mailSeen&(1<<i)))
+ if(!pool.length)return
+ const id=pool[Math.floor(Math.random()*pool.length)]
+ s.fable={id,choice:-1,due:0}
+ s.detail+='\n◆ '+t('meet')
+}
+function mailCard(node,m){
+ const id=m.id,answer=m.choice>=0
+ node.hidden=false
+ const story=answer?(m.choice?'endB':'endA'):'taleA'
+ node.insertAdjacentHTML('beforeend','<div>'+(art?'<i class="roadArt mailArt" aria-hidden="true" style="background-position:'+id%2*100+'% '+Math.floor(id/2)*100+'%"></i>':'')+'<span><b>'+t(answer?'letterBack':'meet')+'</b><p>'+t(story+id)+'</p></span></div>')
+ for(const pick of answer?[m.choice]:[0,1]){
+  const btn=document.createElement('button'),[key,n]=mailPrizes[2*id+pick]
+  const prize='+'+n+' '+t(({g:'gold',shards:'dust',p:'potion'})[key])
+  btn.dataset.id=answer?'mailClaim':'mailPick'+pick
+  if(answer)btn.className='mailClaim'
+  btn.textContent=answer?t('takeNow')+' · '+prize:t((pick?'pickB':'pickA')+id)
+  btn.onclick=()=>{
+   if(s.place!=='square'||s.dead||s.e||moving||s.fable!==m)return
+   clock()
+   if(answer){
+    if(s.day<m.due||m.choice!==pick)return
+    s[key]+=n;s.mailGap=0;s.mailSeen|=1<<id;s.fable=null
+    s.msg='reward';s.detail=prize
+   }else{
+    if(m.choice!==-1)return
+    m.choice=pick;m.due=s.day+2+pick
+    s.msg='meet';s.detail='· '+btn.textContent
+   }
+   render()
+  }
+  node.append(btn)
+ }
+}
+function mailHint(){
+ const m=s.fable
+ if(s.place==='square'&&!s.e&&!s.dead&&m&&m.due>s.day)$('local').textContent+=' · '+t('laterDays')+' '+(m.due-s.day)
+}
+
 function encounter(){
  const node=$('roadCard'),id=s.roadEvent
- node.replaceChildren();node.hidden=id<0||s.place!=='square'||s.e!=null||s.dead
+ node.replaceChildren()
+ if(s.place==='square'&&!s.e&&!s.dead&&s.fable&&(s.fable.choice<0||s.fable.due<=s.day))return mailCard(node,s.fable)
+ node.hidden=id<0||s.place!=='square'||s.e!=null||s.dead
  if(node.hidden)return
  const options=[
  [['herbs',3],['g',9]],
@@ -1979,7 +2060,7 @@ function render(){
  if(k===(['hero','bag','crew','travel'].includes(p)?p:'square'))a.className='on'
  if(k==='hero'&&pendingTalent()){a.dataset.talent='yes';a.setAttribute('aria-label',t('hero')+' · '+t('pickTalent'))}
  foot.append(a)}
- if(p==='square')trail.length=0;scenic();landscape();directions();try{if(window.Roads)Roads.save(s,L.value);else{storage.road13=JSON.stringify(s);storage.road13Lang=L.value}}catch{$('warn').hidden=false;$('warn').textContent='⚠ Local storage unavailable'}
+ if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();try{if(window.Roads)Roads.save(s,L.value);else{storage.road13=JSON.stringify(s);storage.road13Lang=L.value}}catch{$('warn').hidden=false;$('warn').textContent='⚠ Local storage unavailable'}
  tick()
 }
 

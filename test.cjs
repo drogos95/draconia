@@ -445,3 +445,31 @@ test(function guardianCharms(){
  s.e={type:'boss',b:true,h:1};hit();assert.equal(amuBonus(2),3)
  console.log('PASS charm unlock, upgrades, five effects, five languages, swaps, healing cap and rebirth')
 })
+
+test(function squareStories(){
+ const now=Date.now
+ try{
+ let stamp=s.day*period+1000
+ Date.now=()=>stamp;Math.random=()=>.5;motion=false
+ const node=$('roadCard'),btn=id=>node.children.find(e=>e.dataset.id===id)
+ s.peak=1;findFable();assert(!s.fable)
+ s.l=s.peak=2;s.mailGap=2;s.e={h:1,full:10,type:'wolf'};hit();assert(s.fable)
+ for(let lang=0;lang<5;lang++)for(let choice=0;choice<2;choice++){
+  L.value=lang;art=lang%2===1;s.fable=null;s.mailSeen=0;s.roadEvent=0
+  for(let j=0;j<4;j++){
+   findFable();findFable();findFable()
+   const m=s.fable;assert(m&&!(s.mailSeen&(1<<m.id)))
+   openPage('square');const pick=btn('mailPick'+choice),stale=btn('mailPick'+(1-choice))
+   pick.onclick();stale.onclick();assert.equal(m.choice,choice)
+   assert.equal(m.due,s.day+2+choice);assert(btn('roadherbs'));assert(!btn('mailClaim'))
+   openPage('wild');stamp+=6*period;render();assert(node.hidden)
+   s.zone=(s.zone+1)%5;openPage('square')
+   const claim=btn('mailClaim'),[key,n]=mailPrizes[2*m.id+choice],old=s[key]
+   claim.onclick();claim.onclick();assert.equal(s[key],old+n);assert(!s.fable);assert(btn('roadherbs'))
+  }
+  assert.equal(s.mailSeen,15);findFable();assert(!s.fable)
+ }
+ s.fable={id:9,choice:1,due:1};normalizeMail();assert(!s.fable)
+ console.log('PASS 8 endings in 5 languages, road queue, travel, overdue mail and double taps')
+ }finally{Date.now=now}
+})
