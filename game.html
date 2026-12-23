@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.66.2</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.67.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -719,10 +719,11 @@ html[data-motion=yes] .fires62 .lit62:nth-child(even){animation-delay:-1.7s}
 .affair66{border-top:1px solid #c3a46755;padding:10px 0 0;margin-top:10px}
 .affair66 summary{cursor:pointer;color:#f3d49a;min-height:36px}
 .affair66 button{display:block;width:100%;min-height:44px;margin:5px 0;white-space:normal;line-height:1.4}
-</style>
+#net67{max-height:85dvh;overflow:auto;overflow-wrap:anywhere}#net67 label,#net67 section,#net67 small{display:block;margin:10px 0;line-height:1.45}#net67 label{color:#ead4a2}#net67 input{display:block;width:100%;min-width:0;font-size:16px;background:#102426;color:#fff4d9;border:1px solid #aa8a54;padding:11px;border-radius:10px;margin:6px 0}#net67 section{border-top:1px solid #c3995244;padding-top:10px}#net67 button,#near67{width:100%;margin:5px 0;min-height:46px;white-space:normal}#net67 #status67{color:#ffdb98}#near67[hidden]{display:none}</style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
-<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.66.2 · Offline</small></dialog>
+<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=near67 hidden></button><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 0.67.0 · Offline</small></dialog>
+<dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -6624,7 +6625,7 @@ function render(){
  }
  updateFooter63(p,busy)
  if($('fields').open&&openBed===-1)fieldDialog()
- if(p==='square')trail.length=0;scenic();landscape();atmosphere62();blend61();path62();directions();mailHint();festival();residentsUI();familyUI();pricesUI();wagonUI();hub64();schedule68(frameTime);saveRoads()
+ if(p==='square')trail.length=0;scenic();landscape();atmosphere62();blend61();path62();directions();mailHint();festival();residentsUI();familyUI();pricesUI();wagonUI();hub64();schedule68(frameTime);saveRoads();syncSquare67?.()
  tick()
 }
 
@@ -6709,8 +6710,237 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  }
  }
  return}}}
+let syncSquare67
+// Online accounts are optional. Never persist credentials or include them in a save.
+function online67(){
+ const base='https://qtdjympevcpzptzoehpc.supabase.co',key='sb_publishable_0649BglOTuPTQpH-QWA8ow_csy-65HY'
+ const box=$('net67'),gate=$('gate67'),near=$('near67'),out=$('status67'),body=$('body67')
+ let session=null,me=null,busy=false,epoch=0,rev=0,pulse=false,lastZone=null,offset=0
+ function add(parent,tag,value){
+  const el=document.createElement(tag);el.textContent=value;parent.append(el);return el
+ }
+ const say=v=>out.textContent=v
+ function button(label,fn,parent=body){
+  const el=add(parent,'button',label)
+  el.type='button'
+  el.onclick=async()=>{
+   if(busy||!el.isConnected)return
+   busy=true;el.disabled=true;say('Зачекай…')
+   try{await fn();if(out.textContent==='Зачекай…')say('')}
+   catch(e){say(e.message||'Немає зв’язку. Спробуй ще раз.')}
+   finally{busy=false;el.disabled=false}
+  }
+  return el
+ }
+ function input(label,type,n){
+  const field=add(body,'label',label),el=add(field,'input','')
+  el.type=type;el.maxLength=n;el.autocomplete=type==='password'?'current-password':type==='email'?'email':'off'
+  return el
+ }
+ function page(title,back){
+  body.replaceChildren();say('')
+  if(back)button('‹ Назад',back)
+  add(body,'h3',title);box.scrollTop=0
+ }
+ function clear(){
+  epoch++;session=me=null;rev=offset=0;lastZone=null
+  near.hidden=true;gate.textContent='Гра онлайн';login()
+ }
+ async function request(path,data,token){
+  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),14000)
+  try{
+   const headers={'Content-Type':'application/json',apikey:key}
+   if(token)headers.Authorization='Bearer '+token
+   let res
+   try{res=await fetch(base+path,{method:'POST',headers,body:JSON.stringify(data),signal:ac.signal,credentials:'omit',referrerPolicy:'no-referrer'})}
+   catch{throw Error('Сервер недоступний. Офлайн-гра працює.')}
+   const val=await res.json().catch(()=>null)
+   if(res.ok)return val
+   const code=val?.message
+   if(code==='stale_save')throw Error('У хмарі вже новіша копія. Відкрий «Герой у хмарі» знову й порівняй дані.')
+   if(code==='slow'||res.status===429)throw Error('Забагато спроб. Зачекай і повтори.')
+   if(code==='gone')throw Error('Гравець уже залишив площу.')
+   if(code==='full')throw Error('Ліміт друзів та запрошень — 80.')
+   if(code==='friends_only')throw Error('Листування доступне лише друзям.')
+   if(res.status===401&&token&&session?.access_token===token){clear();throw Error('Увійди ще раз.')}
+   if(path.includes('signup'))throw Error('Реєстрація не вдалася. Перевір пошту та пароль або спробуй пізніше.')
+   if(path.includes('token'))throw Error('Перевір пошту, пароль і підтвердження адреси.')
+   throw Error('Дію не виконано. Онови дані й повтори.')
+  }finally{clearTimeout(timer)}
+ }
+ let refreshing
+ async function rpc(op,arg={}){
+  const turn=epoch
+  if(!session)throw Error('Спершу увійди.')
+  if(session.expires_at*1000<Date.now()+60000){
+   refreshing??=request('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token}).finally(()=>{refreshing=null})
+   const updated=await refreshing
+   if(epoch!==turn)throw Error('Сеанс завершено.')
+   session=updated
+  }
+  const result=await request('/rest/v1/rpc/roads_online',{op,arg},session.access_token)
+  if(epoch!==turn)throw Error('Сеанс завершено.')
+  return result
+ }
+ function login(){
+  page('Драконія онлайн')
+  if(session){button('Повторити вхід у профіль',profile);button('Вийти з акаунта',logout);return}
+  add(body,'small','Закрите тестування. Підтвердження реєстрації поки отримують лише адреси команди проєкту.')
+  add(body,'small','За бажанням. Офлайн-герой залишиться на пристрої. Вхід діє до перезапуску. Пошту й пароль обробляє Supabase.')
+  const mail=input('Електронна пошта','email',254),pwd=input('Пароль','password',128)
+  async function auth(create){
+   if(!mail.value.trim()||!mail.checkValidity()||pwd.value.length<8)throw Error('Вкажи дійсну адресу та пароль із 8 або більше символів.')
+   const data={email:mail.value.trim(),password:pwd.value}
+   pwd.value=''
+   const account=await request(create?'/auth/v1/signup':'/auth/v1/token?grant_type=password',data)
+   if(!account?.access_token){say('Перевір пошту. Після підтвердження адреси повернись у гру й увійди.');return}
+   session=account;epoch++;mail.value='';login()
+   await profile()
+  }
+  button('Увійти',()=>auth(false)).className='on'
+  button('Створити акаунт',()=>auth(true))
+ }
+ async function profile(){
+  const p=await rpc('info')
+  if(!p.id){
+   page('Як тебе називати?')
+   const name=input('Ім’я героя на площі','text',18)
+   add(body,'small','Інші гравці бачитимуть це ім’я, номер героя й місто, коли ти на площі. Вибери псевдонім без особистих даних.')
+   button('Вийти на площу онлайн',async()=>{
+    const v=name.value.trim()
+    if(!/^[a-zA-Z0-9А-Яа-яІіЇїЄєҐґŁłĄąĆćĘęŃńÓóŚśŹźŻżÄäÖöÜüß _-]{2,18}$/.test(v))throw Error('Введи 2–18 літер, цифр, пробілів або дефісів.')
+    me=await rpc('join',{name:v});home();beat()
+   })
+   button('Вийти з акаунта',logout)
+  }else{me=p;home();beat()}
+ }
+ const who=p=>p.name+' #'+p.id
+ function home(){
+  if(!me)return session?profile():login()
+  page(who(me));gate.textContent='Онлайн · '+who(me)
+  add(body,'small','На площі видно твій псевдонім і місто. Хмарну копію зберігай вручну перед зміною пристрою.')
+  button('Герой у хмарі',cloud)
+  if(onSquare())button('Хто на площі',()=>town(0))
+  button('Друзі й листи',friends)
+  button('Вийти з акаунта',logout)
+ }
+ async function logout(){
+  try{if(me)await rpc('leave');await request('/auth/v1/logout?scope=local',{},session.access_token)}
+  finally{clear()}
+ }
+ const summary=(l,k,g)=>'Рівень '+l+' · Дракони '+k+' · '+g+' ⬡'
+ async function cloud(){
+  const p=await rpc('info')
+  page('Герой у хмарі',home)
+  rev=p.rev
+  add(body,'p','На пристрої · '+summary(s.l,s.k,s.g))
+  add(body,'p',rev?'У хмарі · '+summary(p.level,p.wins,p.gold)+' · '+new Date(p.saved).toLocaleString():'У хмарі поки немає героя.')
+  add(body,'small','Одна копія на акаунт. Після входу на іншому пристрої спочатку віднови героя. У ній зберігаються всі дані героя, зокрема власні назви й тексти. Після відновлення гра перезапуститься.')
+  button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
+   if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
+   if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
+   const data={app:'draconia',format:1,version:'0.67.0',state:s}
+   await rpc('save',{rev,data})
+   await cloud();say('Хмарну копію збережено.')
+  })
+  if(rev)button('Відновити на пристрої',async()=>{
+   const copy=await rpc('read')
+   if(copy?.rev!==rev){await cloud();throw Error('Копія змінилася. Перевір її ще раз.')}
+   const code=$('rsCode'),old=code.value
+   $('rsStatus').textContent=''
+   try{code.value=JSON.stringify(copy.data);await $('rsPaste').onclick()}
+   finally{code.value=old}
+   if($('rsStatus').textContent?.startsWith('Помилка'))say($('rsStatus').textContent)
+  })
+ }
+ const onSquare=()=>s.place==='square'&&!s.dead&&!s.e&&!moving
+ const count=n=>'Інші гравці на площі · '+n
+ async function beat(){
+  if(!me||pulse||document.hidden)return
+  pulse=true
+  try{
+   if(!onSquare()){
+    near.hidden=true
+    if(lastZone!==null){await rpc('leave');lastZone=null}
+    return
+   }
+   const z=s.zone,v=await rpc('town',{zone:z,offset:0})
+   lastZone=z
+   near.hidden=!onSquare()||s.zone!==z;near.textContent=count(v.total)+' ›'
+  }catch{near.hidden=true}
+  finally{pulse=false}
+ }
+ async function town(start){
+  if(!onSquare())return home()
+  const z=s.zone,v=await rpc('town',{zone:z,offset:start})
+  if(!onSquare()||s.zone!==z)return home()
+  lastZone=z;offset=start
+  page(city()+' · '+count(v.total),home)
+  if(!v.total)add(body,'small','Зараз тут лише ти. Друзів можна знайти й в інших містах.')
+  for(const p of v.people)button(who(p)+' · Запросити',async()=>{
+   if(!window.confirm('Запросити '+who(p)+' до друзів?'))return
+   await rpc('invite',{id:p.id});await friends()
+  })
+  if(offset)button('‹ Попередні',()=>town(Math.max(0,start-8)))
+  if(start+8<v.total)button('Наступні ›',()=>town(start+8))
+  button('Оновити',()=>town(start));button('Друзі й листи',friends)
+ }
+ async function friends(){
+  const rows=await rpc('friends')
+  page('Друзі й листи',home)
+  if(!rows.length)add(body,'small','Запропонуй дружбу іншому герою на площі.')
+  for(const p of rows){
+   const group=add(body,'section',''),id=p.id
+   add(group,'b',who(p)+(p.zone!=null?' · '+cities[p.zone][+L.value]:''))
+   if(p.accepted)button('Листування',()=>chat(p),group)
+   else if(p.incoming)button('Прийняти',async()=>{await rpc('accept',{id});await friends()},group)
+   else add(group,'small','Запрошення надіслано')
+   button(p.accepted?'Припинити дружбу':p.incoming?'Відхилити':'Скасувати',async()=>{
+    if(p.accepted&&!window.confirm('Припинити дружбу й видалити листи для обох?'))return
+    await rpc('remove',{id});await friends()
+   },group)
+  }
+  button('Оновити',friends)
+ }
+ async function chat(p,notes){
+  const id=p.id,rows=notes||await rpc('chat',{id})
+  page(who(p),friends)
+  add(body,'small','Останні 50 листів · до 240 символів. Не публікуй особисті дані.')
+  const field=input('Новий лист','text',240)
+  button('Надіслати',async()=>{
+   const text=field.value.trim()
+   if(text)await chat(p,await rpc('send',{id,text}))
+  })
+  button('Оновити листи',async()=>{if(!field.value||window.confirm('Відкинути чернетку?'))await chat(p)})
+  for(const n of rows.slice().reverse()){
+   const row=add(body,'section','')
+   add(row,'small',(n.mine?'Я':p.name)+' · '+new Date(n.at).toLocaleString())
+   add(row,'p',n.text)
+  }
+ }
+ async function open(fn){
+  if(busy)return
+  box.showModal();busy=true
+  try{await fn()}catch(e){say(e.message)}finally{busy=false}
+ }
+ gate.onclick=()=>open(home)
+ near.onclick=()=>open(()=>town(0))
+ $('leave67').onclick=()=>box.close()
+ box.onclose=()=>{if(!session)body.replaceChildren()}
+ setInterval(beat,40000)
+ document.addEventListener?.('visibilitychange',beat)
+ let previous=''
+ return ()=>{
+  const place=onSquare()?String(s.zone):'-'
+  if(previous===place)return
+  previous=place;near.hidden=true
+  if(me)beat()
+ }
+}
+
 loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();loadWagon();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
+ syncSquare67=online67()
  const checkpoint=document.createElement('small')
  checkpoint.id='saveInfo'
  $('service').append(checkpoint)
