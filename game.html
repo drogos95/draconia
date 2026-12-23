@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.40.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.41.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -425,10 +425,25 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 .vista2{background:radial-gradient(ellipse at 50% 70%,#ffcc63,#b94216 30%,#281329 68%,#10151e)}
 .vista2:before{background:#201720}
 .vista2:after{background:linear-gradient(#321d23 40%,#140f19);clip-path:polygon(0 60%,55% 64%,35% 78%,51% 82%,25% 100%,72% 100%,62% 82%,44% 77%,56% 64%,100% 60%,100% 100%,0 100%)}
+#personal{max-height:85dvh;overflow:auto;padding:18px}
+#personal label,#personal small,.taproom small{display:block;color:#c2d5d0;font:14px/1.4 system-ui;margin:7px 0}
+#personal :is(input,textarea,select){width:100%;font:16px system-ui;min-height:46px;padding:9px;margin-top:4px;border:1px solid #847352;background:#0f2027;color:#f5e3be;border-radius:9px}
+#personal small{white-space:pre-line}#personal textarea{height:112px;resize:vertical}
+#personal button{width:100%;margin-top:8px;min-height:46px}
+#personal button:first-of-type{background:#dcbc80;color:#17282d}
+.taproom{grid-column:1/-1;border:1px solid #927e505e;border-radius:12px;background:#11252a;padding:0 12px}
+.taproom summary{padding:14px 0;color:#f9d99a;cursor:pointer}
+.pubCard{padding:12px 0;border-top:1px solid #957f593f;font-size:15px;overflow-wrap:anywhere}
+.pubCard b{font:600 18px Georgia,serif;color:#f6ce91}
+.pubCard p{margin:6px 0 12px;color:#c8d6d0;line-height:1.4}
+.pubCard button{width:100%;min-height:46px}
+#actions>.personalize{grid-column:1/-1;color:#ebce93;min-height:45px;padding:9px}
+#actions :is(.line,.landScene,.familiar,.starCard),#menu .row,.innRace{overflow-wrap:anywhere}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.40.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.41.0 · Offline</small></dialog>
+<dialog id="personal"></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -618,7 +633,8 @@ function strikeBase(magic,tech=false){
  }else if(s.r===3)n+=4
  if(tech&&s.c===0)n+=4+Math.ceil(s.l/2)+2*s.a
  const weak=weakSpot();if(weak&&weak.magic===magic)n+=weak.amount
- return n+(s.made>=2?3:0)+(magic&&hasRune(1)?5:0)+(s.e?.b&&hasRune(2)?8:0)-scaleGuard(magic)+talentDamage(magic,tech)+(s.e&&!s.e.struck?amuBonus(1):0)+(magic?amuBonus(4):0)
+ const damage=n+(s.made>=2?3:0)+(magic&&hasRune(1)?5:0)+(s.e?.b&&hasRune(2)?8:0)-scaleGuard(magic)+talentDamage(magic,tech)+(s.e&&!s.e.struck?amuBonus(1):0)+(magic?amuBonus(4):0)
+ return tonic(0)?Math.round(damage*(100+drinkPower(0))/100):damage
 }
 function strikeHint(magic,tech=false){
  const base=strikeBase(magic,tech)
@@ -662,9 +678,11 @@ function hit(magic=false,tech=false){
 s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';s.k++;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+ranks[+L.value][rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
- const gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
- const xp=(!s.e.deep&&!s.e.ambush?gift(1):0)+Math.round(((s.r===0?2:0)+8+s.l*4+tough*2+(s.e.deep?10:0))*benefit()*(1+.08*boost(3)+.04*bond(1)+.04*guildBonus(2))*(s.e.deep&&s.zone===3?1.25:1))
+ let gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
+ let xp=(!s.e.deep&&!s.e.ambush?gift(1):0)+Math.round(((s.r===0?2:0)+8+s.l*4+tough*2+(s.e.deep?10:0))*benefit()*(1+.08*boost(3)+.04*bond(1)+.04*guildBonus(2))*(s.e.deep&&s.zone===3?1.25:1))
  const prev=s.x
+ if(tonic(2))xp+=Math.round(xp*drinkPower(2)/100)
+ if(tonic(3))gg+=Math.min(coinLimit(s.brewLevel),Math.round(gg*drinkPower(3)/100))
  s.g+=gg;s.x+=xp;s.cityScore[s.zone]++;if(s.club>=0)s.clubXP[s.club]=Math.min(40,s.clubXP[s.club]+1)
  if(s.l===15)s.x=Math.min(s.x,need())
  const drop=takeLoot(s.e.type,s.e.deep),potion=Math.random()<.18
@@ -675,7 +693,7 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  finishDen()
  findFable()
  }
- if(s.familiar>=0){const i=s.familiar,old=petLv(i);s.famXP[i]=Math.min(60,s.famXP[i]+(s.e.b?5:1));if(petLv(i)>old)s.detail+='\n'+t('pet'+i)+' · '+t('level')+' '+petLv(i)}
+ if(s.familiar>=0){const i=s.familiar,old=petLv(i);s.famXP[i]=Math.min(60,s.famXP[i]+(s.e.b?5:1));if(petLv(i)>old)s.detail+='\n'+(shortText(s['nick'+i],20)||t('pet'+i))+' · '+t('level')+' '+petLv(i)}
  s.e=null;s.guard=0;return}
  if(dodge){
  if(move)tickDragon(move,magic)
@@ -689,6 +707,7 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  if(rush)a=Math.ceil(a/2)
  else if(s.c===0&&trainedArt())s.e.technique=0
  a=Math.max(1,a-amuBonus(3))
+ if(tonic(1))a=Math.max(1,Math.round(a*(100-drinkPower(1))/100))
  s.h-=a;s.detail=`−${d} / −${a} HP`;if(s.h<=0){if(s.e.match)return ringResult(false);if(s.e.mentor||keeper()>=0){const keeperBefore=keeper();s.e=null;s.h=1;s.guard=0;s.msg=keeperBefore>=0?'gateLost':'lost';s.detail='';return}if(s.reprieve){s.reprieve=false;s.h=1;s.e.savedHit=true;return}
  s.e=null;s.guard=0;s.lostPurse=Math.ceil(s.g/2);s.g=Math.floor(s.g/2);s.h=0;s.dead=true;s.sp=0;s.msg='dead';s.detail=''}}
 const words=(...a)=>a[+L.value];
@@ -1860,9 +1879,10 @@ function pets(){
  const el=document.createElement('button')
  el.className='wide familiar';el.dataset.id='pet'+i;el.disabled=locked
  const xp=s.famXP[i]
- el.innerHTML=petIcon(i)+'<span><b>'+(active?'✓ ':'')+t('pet'+i)+'</b><small>'+(locked?t('saga')+' · '+t('chapter')+' '+petGate[i]:petText(i)+' · '+t('level')+' '+petLv(i)+' · '+(xp===60?'MAX':xp%15+'/15 XP'))+'</small>'+(locked?'':'<em>'+t(active?'unequip':'follow')+'</em>')+'</span>'
+ el.innerHTML=petIcon(i)+'<span><b>'+(active?'✓ ':'')+(pubText('nick'+i)||t('pet'+i))+'</b><small>'+(locked?t('saga')+' · '+t('chapter')+' '+petGate[i]:petText(i)+' · '+t('level')+' '+petLv(i)+' · '+(xp===60?'MAX':xp%15+'/15 XP'))+'</small>'+(locked?'':'<em>'+t(active?'unequip':'follow')+'</em>')+'</span>'
  el.onclick=()=>{if(!locked&&s.place==='crew'&&!s.dead&&!s.e){s.familiar=active?-1:i;render()}}
  actions.append(el)
+ if(active)personal('pubNick',t('pubNick'),[['nick'+i,t('pet'+i),20]])
  if(locked)break
  }
 }
@@ -2119,7 +2139,7 @@ function town(){
  payout(m.firstChild)
  if(s.beacons<5&&!chapterReady())row('saga',chapterAction(),m.firstChild)
  if(ready()||s.l===15)row('yard',ready()?t('ready'):t('level')+' 15',m.firstChild)
- if(lunchReady()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=100)row('tavern',lunchReady()?mealLabel():s.tav?t('income')+' · '+s.cash+' ⬡':t('innHint'),m.firstChild)
+ if(lunchReady()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=100)row('tavern',lunchReady()?mealLabel():s.tav?houseName()+' · '+s.cash+' ⬡':t('innHint'),m.firstChild)
  if(s.load&&started())row('market',t('crate'+s.load.from)+' · '+(s.zone===s.load.from?marketName(topBuyer(s.load.from)):t('crateSell')+' '+offerAt(s.load.from,s.zone)+' ⬡'),m.firstChild)
  if(!started())row('market',t('weapon')+' · '+t('suit'),m.firstChild)
  else row('trade',[t('market'),t('forge'),t('banking')].join(' · '),m.firstChild)
@@ -2130,7 +2150,7 @@ function town(){
  }
  if(s.turns||s.secret>=0)row('wild',s.secret>=0?t('trailSecret'):s.l>=1+3*s.zone?t('forest')+' · '+s.turns+'/13':t('hunt'),m.lastChild)
  else if(!ready()&&!lunchReady())line(t('guideRest'),'0/13')
- if(s.property||s.peak>=2&&s.g>=80)row('estate',t(s.property===3?'familyKeep':props[s.property||1]),m.lastChild)
+ if(s.property||s.peak>=2&&s.g>=80)row('estate',pubText('estateName')||t(s.property===3?'familyKeep':props[s.property||1]),m.lastChild)
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -2168,7 +2188,7 @@ const ingots=()=>Math.max(0,Math.floor(s.smith/5)-[0,1,2,4][s.made]-s.orders)
 const hasRune=i=>!!(s.runes&(1<<i))
 const potionHP=()=>hasRune(0)?35:25
 const starStat=i=>['HP +8',t('bonusHit')+' +3',t('defence')+' +2'][i]
-const starTitle=i=>t('star'+i)
+const starTitle=i=>i<s.made&&pubText('craft'+i)?pubText('craft'+i)+' · '+t('star'+i):t('star'+i)
 const workPay=()=>5+gift(2)+(s.zone===1?3:0)+boost(5)*2+Math.floor((s.smith+1)/5)+2*s.made
 const starIcon=i=>art?'<i class="starIcon" aria-hidden="true" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></i>':''
 function starCard(i,extra=''){
@@ -2220,6 +2240,7 @@ function starWorkshop(){
  for(let i=0;i<s.made;i++){
   const cost=[0,2+i*2,i===2?1:0,25*(i+1)]
   starCard(i)
+  personal('nameStar'+i,t('pubForge'),[['craft'+i,t('star'+i),28]])
   starButton('rune'+i,t('starRune')+' · '+t('starFx'+i),starPrice(cost),cost,()=>i<s.made&&!hasRune(i),()=>{
    s.runes|=1<<i;return t('star'+i)+' · ✦ '+t('starFx'+i)
   })
@@ -2461,9 +2482,10 @@ function homeEstate(){
  if(s.room==='land'&&n)return plot()
  const [greens,cereal,cash]=crop()
  const yieldText='+'+greens+' '+t('herbs')+(cereal?' · +'+cereal+' '+t('grain')+' · +'+cash+' ⬡':'')
- if(n)landScene(n-1,t(n===3?'familyKeep':props[n]),(s.farmHand?t('autoCrop'):t('onceDay'))+' · '+yieldText)
+ if(n)landScene(n-1,(pubText('estateName')||t(n===3?'familyKeep':props[n])),(pubText('motto')?pubText('motto')+' · ':'')+(s.farmHand?t('autoCrop'):t('onceDay'))+' · '+yieldText)
  if(!n||n<3&&s.g>=prices[n])b('build',()=>{if(s.property!==n||s.g<prices[n])return;s.g-=prices[n];s.property++;s.msg=props[n+1]},s.g<prices[n],' · '+prices[n]+' ⬡')
  if(!n)return
+ personal('pubEstate',t('pubEstate'),[['estateName',t('pubEstate'),28],['motto',t('pubMotto'),70]])
  b('atHome',()=>{s.restDay=s.day;s.h=max();s.m=3;s.detail='+ HP · MP'},s.restDay===s.day||s.h===max()&&s.m===3,' · HP + MP')
  b('harvest',()=>{if(s.harvest===s.day)return;gather(s.day);s.detail=yieldText},s.harvest===s.day)
  if(s.harvest===s.day&&!s.farmHand)line(t('harvest'),t('landRest'))
@@ -2605,7 +2627,7 @@ function rivalsPanel(){
  const prices=[s.rate,...rivalRates(s.day)],pool=rivalBook(s.day),total=pool.reduce((v,n)=>v+n,0)
  actions.insertAdjacentHTML('beforeend','<h3>'+t('inRivals')+' · '+marketName(s.inCity)+'</h3>')
  if(fairCity()===s.inCity)actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('innCrowd')+'</small>')
- const rows=pool.map((n,i)=>'<div class="raceLine"><span>'+t(i?'inOther'+(i-1):'innMine')+'</span><span>'+prices[i]+' ⬡</span>'+(total?'<b>'+n+'</b><progress value="'+n+'" max="'+total+'"></progress>':'')+'</div>').join('')
+ const rows=pool.map((n,i)=>'<div class="raceLine"><span>'+(i?t('inOther'+(i-1)):houseName())+'</span><span>'+prices[i]+' ⬡</span>'+(total?'<b>'+n+'</b><progress value="'+n+'" max="'+total+'"></progress>':'')+'</div>').join('')
  actions.insertAdjacentHTML('beforeend','<section class="wide innRace">'+(total?'<small>'+t('innContest')+' · '+total+'</small>':'')+rows+(total?'<small>'+t('innWalk')+'</small>':'')+'</section>')
 }
 const rivalRates=day=>[4+day%4,8+(day*3+1)%5]
@@ -2629,7 +2651,200 @@ function innAction(id,title,detail,tile,price,apply){
  }
  actions.append(el)
 }
+for(const rec of `pubBoard|Таверны города|Таверни міста|Local inns|Miejscowe karczmy|Gasthäuser
+pubName|Название таверны|Назва таверни|Inn name|Nazwa karczmy|Name des Gasthauses
+pubBio|История|Історія|Story|Historia|Geschichte
+pubSign|Вывеска|Вивіска|Sign|Szyld|Schild
+pubHost|Хозяин|Власник|Owner|Gospodarz|Wirt
+pubStyle|Оформить таверну|Оформити таверну|Customise inn|Urządź karczmę|Gasthaus gestalten
+pubMenu|Фирменный напиток|Фірмовий напій|House drink|Napój firmowy|Haustrunk
+pubDrink|Название напитка|Назва напою|Drink name|Nazwa napoju|Getränkename
+pubPrice|Цена за порцию|Ціна за порцію|Price per cup|Cena za kubek|Preis pro Becher
+pubCost|Себестоимость|Собівартість|Cost per cup|Koszt porcji|Selbstkosten
+pubSales|Напитки|Напої|Drinks|Napoje|Getränke
+pubOrder|Выпить|Випити|Drink|Wypij|Trinken
+pubDay|Два разных напитка в день. Один длительный эффект за раз.|Два різні напої на день. Один тривалий ефект за раз.|Two different drinks per day. One lasting effect at a time.|Dwa różne napoje dziennie. Jeden długi efekt naraz.|Zwei verschiedene Getränke täglich. Nur ein Dauereffekt auf einmal.
+pubRun|Бои в лесу и подземельях|Бої в лісі й підземеллях|Forest and dungeon fights|Walki w lesie i lochach|Wald- und Verlieskämpfe
+pubSave|Сохранить|Зберегти|Save|Zapisz|Speichern
+pubNick|Дать кличку|Дати кличку|Name pet|Nadaj imię|Tier benennen
+pubEstate|Название владения|Назва маєтку|Estate name|Nazwa majątku|Gutsname
+pubMotto|Девиз|Девіз|Motto|Motto|Wahlspruch
+pubForge|Дать имя изделию|Дати назву виробу|Name your work|Nazwij wyrób|Werk benennen
+pubA|Кот не ловит мышей. Он проверяет, все ли заплатили.|Кіт не ловить мишей. Він перевіряє, чи всі заплатили.|The cat ignores mice. He checks who paid.|Kot nie łapie myszy. Sprawdza rachunki.|Der Kater fängt keine Mäuse. Er prüft die Rechnungen.
+pubB|Под первым дубом клянутся вернуться. Под вторым вспоминают дорогу домой.|Під першим дубом обіцяють повернутися. Під другим згадують дорогу додому.|Under one oak they promise to return. Under the other they remember the way home.|Pod jednym dębem obiecują wrócić. Pod drugim przypominają sobie drogę do domu.|Unter der ersten Eiche verspricht man wiederzukommen. Unter der zweiten fällt einem der Heimweg ein.
+cup0|Кровь дракона|Кров дракона|Dragon blood|Smocza krew|Drachenblut
+cup1|Гномовка|Гномівка|Dwarven stout|Krasnoludzki stout|Zwergenbräu
+cup2|Мёд богов|Мед богів|Nectar of the gods|Miód bogów|Göttermet
+cup3|Золотая лихорадка|Золота лихоманка|Gold rush|Gorączka złota|Goldrausch
+cup4|Слеза эльфа|Сльоза ельфа|Elf tear|Łza elfa|Elfenträne
+cup5|Чёртово пойло|Чортове пійло|Devil’s brew|Czarci napój|Teufelstrunk
+cupGuard|Урон по герою|Шкода герою|Damage taken|Otrzymane obrażenia|Erlittener Schaden
+cupBuyers|Из 100 гостей купят|Зі 100 гостей куплять|Buyers per 100 guests|Kupujący na 100 gości|Käufer je 100 Gäste`.split('\n')){
+ const [key,...v]=rec.split('|');D[key]=v
+}
+const pubPrices=[8,8,12,10,2,14],pubLevels=[1,2,3,2,1,4],pubSigns=['♛','☾','⚓','✦','♞','❖']
+const pubCost=i=>Math.ceil(pubPrices[i]/2),buyers=(m,lv=s.tav)=>[0,50,40,31,22,15,10][m]+Math.floor(lv/2)
+const shortText=(v,n=28)=>typeof v==='string'?Array.from(v.replace(/[<>\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()).slice(0,n).join(''):''
+const pubText=(key,n)=>shortText(s[key],n).replaceAll('&','&amp;')
+const pubIndex=i=>Number.isInteger(i)&&i>=0&&i<6
+const recipeOpen=i=>pubIndex(i)&&s.tav>=pubLevels[i]
+if(!recipeOpen(s.recipe))s.recipe=-1
+s.logo=pubIndex(s.logo)?s.logo:0
+s.markup=Math.max(1,Math.min(6,safeCount(s.markup)||3))
+s.cupCredit=safeCount(s.cupCredit)%100
+s.cupSold=safeCount(s.cupSold);s.cupGross=safeCount(s.cupGross)
+s.tonic=pubIndex(s.tonic)&&s.tonic<4?s.tonic:-1
+s.sips=s.tonic<0?0:Math.min(5,safeCount(s.sips))
+function drinksToday(){
+ return s.cupDay===s.day&&Array.isArray(s.cupsToday)?[...new Set(s.cupsToday.filter(pubIndex))].slice(0,2):[]
+}
+const fieldBattle=(e=s.e)=>!!e&&!e.b&&!e.mentor&&!e.match&&keeper(e)<0
+const tonic=i=>s.sips>0&&s.tonic===i&&fieldBattle()
+s.tav=Math.min(20,safeCount(s.tav))
+s.brewLevel=Math.min(20,safeCount(s.brewLevel)||1)
+const drinkPower=(i,lv=s.brewLevel)=>[10+lv,8+lv,15+lv,15+lv,1+Number(lv>=5)+Number(lv>=10),1+Number(lv>=10)][i]
+const drinkLength=lv=>4+Math.floor(lv/10)
+const coinLimit=lv=>3+Math.floor(lv/3)
+function drinkEffect(i,lv=s.brewLevel){
+ const n=drinkPower(i,lv)
+ return [t('bonusHit')+' +'+n+'%',t('cupGuard')+' −'+n+'%','XP +'+n+'%','⬡ +'+n+'% (≤'+coinLimit(lv)+')','+'+n+' MP · +'+2*lv+' HP','+'+n+' '+t('turns')+' · +'+2*lv+' HP'][i]
+}
+const drinkInfo=(i,lv=s.tav)=>drinkEffect(i,lv)+(i<4?' · '+t('pubRun')+' ×'+drinkLength(lv):'')
+const houseName=()=>pubSigns[s.logo]+' '+(pubText('house')||t('innMine'))
+const localCups=[[0,4],[1,3],[3,5],[2,4],[0,5]]
+function pubOffer(j){
+ if(j===2){
+ if(!recipeOpen(s.recipe)||s.zone!==s.inCity)return null
+ const i=s.recipe
+ return {i,lv:s.tav,name:houseName(),label:pubText('label'+i)||t('cup'+i),host:pubText('host')||t('hero'),story:pubText('bio',180),price:pubCost(i),stars:Math.min(5,1+Math.floor(s.renown/25))}
+ }
+ const i=localCups[s.zone][j]
+ return {i,lv:2+s.zone*2+j*4,name:t('inOther'+j),host:pname(s.zone+j*5),story:t(j?'pubB':'pubA'),label:t('cup'+i),price:pubPrices[i],stars:3+(s.zone+j)%3}
+}
+function mayDrink(o){
+ if(!o||s.g<o.price||drinksToday().length>=2||drinksToday().includes(o.i))return false
+ return o.i===4?s.m<3||s.h<max():o.i===5?s.turns+drinkPower(5,o.lv)<=13&&s.peak>=3:!s.sips
+}
+function pubSale(count){
+ if(!recipeOpen(s.recipe))return 0
+ s.cupCredit+=count*buyers(s.markup)
+ const n=Math.floor(s.cupCredit/100),cost=n*pubCost(s.recipe)
+ s.cupCredit%=100;s.cupSold+=n;s.cupGross+=cost+n*s.markup;s.inCosts+=cost
+ return n*s.markup
+}
+let pubExpanded=false
+function taproom(){
+ if(!started()&&!s.tav)return
+ const host=document.createElement('details')
+ host.open=pubExpanded;host.ontoggle=()=>{if(host.isConnected)pubExpanded=host.open}
+ host.className='wide taproom';host.dataset.id='pubBoard'
+ host.innerHTML='<summary>'+t('pubBoard')+' · '+t('pubSales')+' '+drinksToday().length+'/2</summary><small>'+t('pubDay')+'</small>'
+ for(const j of [0,1,2]){
+ const o=pubOffer(j)
+ if(!o||o.i===5&&s.peak<3)continue
+ const card=document.createElement('div')
+ card.className='pubCard'
+ card.innerHTML='<b>'+o.name+'</b> <small>★ '+o.stars+' · '+t('level')+' '+o.lv+' · '+o.host+'</small>'+(o.story?'<p>'+o.story+'</p>':'')+'<strong>'+o.label+' · '+(j===2?t('pubCost')+' ':'')+o.price+' ⬡</strong><small>'+drinkInfo(o.i,o.lv)+'</small>'
+ if(mayDrink(o)){
+ const el=document.createElement('button'),day=s.day,zone=s.zone
+ el.dataset.id='drink'+j;el.textContent=t('pubOrder')+' · '+o.price+' ⬡'
+ el.onclick=()=>{
+ if(el.disabled||s.place!=='tavern'||s.room||s.dead||s.e||moving||s.zone!==zone)return
+ clock();el.disabled=true
+ const fresh=pubOffer(j)
+ if(day!==s.day||!mayDrink(fresh)||fresh.i!==o.i||fresh.price!==o.price||fresh.lv!==o.lv)return render()
+ s.g-=o.price;s.cupsToday=[...drinksToday(),o.i];s.cupDay=s.day
+ if(o.i>=4){
+ s.h=Math.min(max(),s.h+2*o.lv)
+ if(o.i===4)s.m=Math.min(3,s.m+drinkPower(4,o.lv))
+ else s.turns+=drinkPower(5,o.lv)
+ }else{s.tonic=o.i;s.brewLevel=o.lv;s.sips=drinkLength(o.lv)}
+ pubExpanded=false;s.msg='reward';s.detail=(j===2?shortText(s['label'+o.i])||t('cup'+o.i):o.label)+' · '+drinkEffect(o.i,o.lv)+' · −'+o.price+' ⬡'
+ render()
+ }
+ card.append(el)
+ }
+ host.append(card)
+ }
+ actions.append(host)
+}
+function personal(id,label,fields,mode=''){
+ const button=document.createElement('button'),p=s.place,r=s.room
+ button.className='wide personalize';button.dataset.id=id;button.textContent='✎ '+label
+ button.onclick=()=>{
+ if(s.place!==p||s.room!==r||s.e||s.dead)return
+ const box=$('personal'),inputs=[]
+ box.replaceChildren()
+ const add=(tag,title)=>{
+ const el=document.createElement(tag);el.textContent=title;box.append(el);return el
+ }
+ const field=(key,title,max,choices)=>{
+ const group=add('label',title),el=document.createElement(choices?'select':max>50?'textarea':'input')
+ el.dataset.id=key
+ if(choices)for(const [v,name] of choices){
+ const option=document.createElement('option');option.value=String(v);option.textContent=name;el.append(option)
+ }
+ else{el.maxLength=max;el.autocomplete='off'}
+ el.value=choices?String(s[key]??0):shortText(s[key],max)
+ group.append(el);inputs.push([key,el,max]);return el
+ }
+ add('h3',label)
+ for(const [key,title,len] of fields)field(key,title,len)
+ if(mode==='house')field('logo',t('pubSign'),0,pubSigns.map((v,i)=>[i,v]))
+ let recipe,margin,nick
+ if(mode==='drink'){
+ const options=pubPrices.flatMap((_,i)=>recipeOpen(i)?[[i,t('cup'+i)]]:[])
+ recipe=field('recipe',t('pubMenu'),0,options);recipe.value=String(recipeOpen(s.recipe)?s.recipe:options[0][0])
+ nick=field('label'+recipe.value,t('pubDrink'),26)
+ const note=add('small','')
+ margin=field('markup',t('pubPrice'),0,[])
+ const info=add('small',''),draft={}
+ let last=recipe.value
+ const refresh=()=>{
+ const i=+recipe.value,m=+margin.value||3
+ draft[last]=nick.value;last=recipe.value
+ nick.value=draft[last]??shortText(s['label'+i],26);nick.placeholder=t('cup'+i)
+ note.textContent=t('level')+' '+s.tav+' · '+drinkInfo(i)+(s.tav<20?'\n↳ '+t('level')+' '+(s.tav+1)+' · '+drinkInfo(i,s.tav+1):'')
+ margin.replaceChildren()
+ for(let n=1;n<=6;n++){
+ const op=document.createElement('option');op.value=String(n);op.textContent=(pubCost(i)+n)+' ⬡';margin.append(op)
+ }
+ margin.value=String(m)
+ margin.onchange=()=>{info.textContent=t('pubCost')+' '+pubCost(i)+' ⬡ · '+t('crateNet')+' +'+margin.value+' ⬡ · '+t('cupBuyers')+' '+buyers(+margin.value)}
+ margin.onchange()
+ }
+ recipe.onchange=refresh;refresh()
+ }
+ const ok=add('button',t('pubSave'));ok.dataset.id='savePersonal'
+ ok.onclick=()=>{
+ if(ok.disabled||s.place!==p||s.room!==r||s.dead||s.e)return
+ if(recipe&&(!recipeOpen(+recipe.value)||!buyers(+margin.value)))return
+ clock()
+ for(const [key,el,len] of inputs){
+ if(el===nick)continue
+ s[key]=len?shortText(el.value,len):+el.value
+ }
+ if(recipe)s['label'+s.recipe]=shortText(nick.value,26)
+ ok.disabled=true;box.close();render()
+ }
+ add('button',t('close')).onclick=()=>box.close()
+ box.showModal()
+ }
+ actions.append(button)
+}
+function pubEditor(){
+ actions.insertAdjacentHTML('beforeend','<div class="wide innChoice"><span><b>'+houseName()+'</b><small>'+(pubText('host')||t('hero'))+' · '+marketName(s.inCity)+'</small><small>'+pubText('bio',180)+'</small></span></div>')
+ personal('pubStyle',t('pubStyle'),[['house',t('pubName'),28],['host',t('pubHost'),20],['bio',t('pubBio'),180]],'house')
+ if(recipeOpen(s.recipe)){
+ const i=s.recipe
+ line(pubText('label'+i)||t('cup'+i),(pubCost(i)+s.markup)+' ⬡')
+ actions.insertAdjacentHTML('beforeend','<small class="wide">'+drinkInfo(i)+'</small>')
+ }
+ personal('pubMenu',t('pubMenu'),[],'drink')
+}
+
 function innOffice(){
+ pubEditor()
  const hall=s.inHall,price=[130,420][hall]
  actions.insertAdjacentHTML('beforeend','<div class="wide innChoice">'+innPic(3+hall)+'<span><b>'+t('inHall'+hall)+'</b><small>'+t('inSeat')+' · '+capacity()+'</small></span></div>')
  if(hall<2&&s.tav>=(hall?4:1))innAction('hallUp',t('inHall'+(hall+1)),price+' ⬡ · '+t('inSeat')+' +1',4+hall,price,()=>{
@@ -2672,7 +2887,7 @@ function innOffice(){
 function welcomeGuests(count,regular=0){
  const sold=Math.min(count,Math.floor(s.dishes/mealCost(s.inMenu)))
  const meals=sold*mealPrice(s.inMenu),costs=count*guestCost(),tips=regular*2
- const profit=count*s.rate-costs+meals+tips
+ const profit=count*s.rate-costs+meals+tips+pubSale(count)
  s.inMeals+=meals;s.inCosts+=costs;s.inTips+=tips
  s.dishes-=sold*mealCost(s.inMenu);s.served+=sold;s.stays+=count
  s.guests+=count;s.renown+=count+(s.inMenu===1?sold:0);s.cash+=profit
@@ -2684,9 +2899,10 @@ function books(){
  line(t('sales'),(s.cash-s.carried+s.inCosts-s.inTips)+' ⬡')
  if(s.inTips)line(t('inTip'),s.inTips+' ⬡')
  line(t('expenses'),'−'+s.inCosts+' ⬡')
+ if(s.cupSold)line(t('pubSales'),s.cupSold+' · '+s.cupGross+' ⬡')
  line(t('soldMeals'),s.served+' · '+s.inMeals+' ⬡')
  line(t('income'),s.cash+' ⬡')
- b('collect',()=>{s.g+=s.cash;s.detail='+'+s.cash+' ⬡';s.inMeals=s.inTips=s.inCosts=s.cash=s.served=s.stays=s.carried=0},!s.cash)
+ b('collect',()=>{s.g+=s.cash;s.detail='+'+s.cash+' ⬡';s.cupSold=s.cupGross=s.inMeals=s.inTips=s.inCosts=s.cash=s.served=s.stays=s.carried=0},!s.cash)
  if(s.property||s.peak>=2&&s.g>=80)row('estate',t('dishes')+' · '+s.dishes)
 
 }
@@ -2829,15 +3045,20 @@ function rooms(){
  const full=s.h===max()&&s.m===3
  b('cheap',()=>{s.g-=3;s.h=Math.min(max(),s.h+(s.zone===0?35:25))},s.g<3||s.h>=max(),' · 3 ⬡ / +'+(s.zone===0?35:25)+' HP')
  b('royal',()=>{s.g-=5;s.h=max();s.m=3},s.g<5||full,' · 5 ⬡ / HP + MP')
+ taproom()
  if(!s.tav){b('own',()=>{s.g-=100;s.tav=1;s.inCity=s.zone;news(28);s.tavAt=Date.now()},s.g<100,' · 100 ⬡');return}
- row('innOffice',t('inHall'+s.inHall)+' · '+t('rate')+' '+s.rate+' ⬡')
+ row('innOffice',houseName()+' · '+t('rate')+' '+s.rate+' ⬡')
  actions.lastChild.onclick=()=>{if(!s.tav||s.place!=='tavern'||s.e||s.dead)return;s.room='innOffice';s.msg='tavern';s.detail='';render();scrollTo(0,0)}
  line(t('seat'),'× '+capacity());line(t('chance'),Math.round(visitChance()*100)+'%');line(t('rep'),s.renown)
  line(t('inFee'),guestCost()+' ⬡')
  books()
  let price=s.tav*150,rep=4*s.tav
  if(s.tav>=20)return
- b('upgrade',()=>{s.g-=price;s.tav++},s.tav>=20||s.g<price||s.renown<rep,' · '+price+' ⬡ / '+rep+' ★'+((s.tav+1)%5===0?' · ×'+(capacity()+1):''))
+ if(s.g>=price&&s.renown>=rep&&recipeOpen(s.recipe)){
+ const i=s.recipe
+ actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('level')+' '+s.tav+' · '+drinkInfo(i)+'<br>↳ '+t('level')+' '+(s.tav+1)+' · '+drinkInfo(i,s.tav+1)+'</small>')
+ }
+ b('upgrade',()=>{if(s.tav*150===price&&s.g>=price&&s.renown>=rep){s.g-=price;s.tav++}},s.tav>=20||s.g<price||s.renown<rep,' · '+price+' ⬡ / '+rep+' ★'+((s.tav+1)%5===0?' · ×'+(capacity()+1):''))
 }
 function yard(){
  line(t('home'),cities[s.home][+L.value]);line('XP',s.x+' / '+need())
@@ -2867,6 +3088,7 @@ function b(k,fn,disabled=false,extra=''){
  el.onclick=()=>{if(el.disabled||owner!==s.e)return;let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;if(enemy.b)s.lastWyrm=wyrm();s.lastEnemy=enemy.b?'boss':enemy.type;s.lastKeeper=keeper(enemy);s.lastRare=validKind(enemy.rare);s.lastDen=inDen(enemy)?enemy.den:-1}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
  s.detail=t(s.msg)+' '+s.detail;s.msg=s.msg==='lostRing'?'escaped':s.dead?'spirit':s.e?'combat':'reward'
  }
+ if(fieldBattle(enemy)&&!s.e&&s.sips){s.sips--;if(!s.sips)s.tonic=-1}
  if(enemy?.crit&&!s.e&&s.msg==='victory')s.detail+=' · '+t('critical');if(ready()&&!s.e&&s.msg==='victory')s.msg='ready'
  if(!enemy&&s.e)journal=[]
  if(enemy)journal.unshift(t(k)+(enemy.crit?' · '+t('critical'):'')+(k==='art2'&&enemy.h>0?' · '+t('evaded'):'')+'   ·   '+t(keeper(enemy)>=0?'gate'+keeper(enemy):inDen(enemy)?'den'+enemy.den:validKind(enemy.rare)>=0?'rare'+enemy.rare:enemy.b?'wyrm'+s.lastWyrm:enemy.type)+' −'+Math.min(enemy.full||999,Math.max(0,previous-Math.max(0,enemy.h)))+' HP   ·   '+t('hero')+' '+(s.h>=old?'+':'')+(s.h-old)+' HP')
@@ -2883,6 +3105,7 @@ function tick(){if(moving)return;let d=Math.floor(Date.now()/period)
 }
 function render(){
  if(moving)return;lastMinute=Math.floor(Date.now()/60000);clock();progressUI();document.documentElement.lang=['ru','uk','en','pl','de'][+L.value]
+ if(s.place!=='tavern'||s.room)pubExpanded=false
  const p=s.place,busy=s.dead||!!s.e,foe=s.e&&(s.e.b?'boss':s.e.type)
  $('back').innerHTML=icon('back');$('back').disabled=busy||p==='square';$('back').style.visibility=$('back').disabled?'hidden':'visible';$('back').onclick=previousPage
  for(let k of ['back','gear'])$(k).setAttribute('aria-label',t(k==='gear'?'settings':k))
@@ -2909,6 +3132,7 @@ function render(){
  if(s.e&&s.e.savedHit)$('notice').textContent+='\n'+t('grimSave')
  else if(s.e&&keeper()<0&&s.reprieve&&!s.e.mentor&&!s.e.match)$('notice').textContent+='\n✦ '+t('grimGift')
  if(keeper()>=0)$('notice').textContent+='\n'+gateRule(keeper(),secondBeat())
+ if(fieldBattle()&&s.sips)$('notice').textContent+='\n'+drinkEffect(s.tonic)+' · ×'+s.sips
  if(s.e&&denWarning())$('notice').textContent+='\n'+denWarning()
  if(s.e)$('notice').insertAdjacentHTML('beforeend','<progress aria-label="'+t(inDen()?'den'+s.e.den:foe)+' HP" max="'+(s.e.full||s.e.h)+'" value="'+s.e.h+'"></progress>')
  $('folk').hidden=true;if(p!=='square'||busy){visiting=null;reply='';playing=false}
@@ -2938,6 +3162,7 @@ function render(){
   if(!s.turns)restLink()
   if((needsRest()||prepareBoss())&&!Array.from(actions.children).some(el=>el.dataset.id==='tavern'))row('tavern',t('heal'))
  }
+ if(s.sips&&['wild','tavern','hero'].includes(p)&&!s.room)line(drinkEffect(s.tonic),t('pubRun')+' ×'+s.sips)
  if(p==='crew')pets()
  if(p==='tasks')saga()
  if((p==='tasks'||p==='wild')&&s.q>0&&s.q<5)line(t('aimPay')+' · 50 ⬡',s.q+'/5')

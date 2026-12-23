@@ -807,3 +807,68 @@ test(function guardians(){
  openPage('bag');s.e={type:'boss',b:true,h:1};hit();assert.equal(s.gifts,7)
  console.log('PASS 3 guardians, 5 languages, retreat, defeat, suggested tactics, stale clicks, gifts, duplicates, rebirth')
 })
+
+test(function pubBalance(){
+ const saved=Date.now
+ try{
+ let now=110*period+1000;Date.now=()=>now;motion=false;Math.random=()=>.5
+ Object.assign(s,{day:110,tavAt:now,tav:1,peak:5,l:5,inCity:0,g:5000,renown:100,rate:6})
+ const box=$('personal')
+ box.showModal=()=>box.open=true;box.close=()=>box.open=false
+ const all=node=>node.children.flatMap(el=>[el,...all(el)])
+ const get=(id,parent=actions)=>all(parent).find(el=>el.dataset.id===id&&!el.disabled)
+ function tap(id){const el=get(id,box.open?box:actions);assert(el,id);el.onclick()}
+ const set=(k,v)=>{const f=get(k,box);f.value=String(v);f.onchange?.()}
+ openPage('tavern');tap('innOffice');tap('pubStyle');set('house','  Місяць & <кіт> ');set('host','Мирон');set('bio','А'.repeat(210));set('logo',3);render();tap('savePersonal')
+ assert.equal(s.house,'Місяць & кіт');assert.equal(s.bio.length,180);assert(houseName().includes('&amp;'))
+ tap('pubMenu');assert.equal(get('recipe',box).children.length,2);set('label0','Жар');set('markup',3);tap('savePersonal')
+ assert.equal(s.recipe,0);assert.equal(s.label0,'Жар')
+ let cash=s.cash;const expected=welcomeGuests(100)
+ assert.equal(expected,493);assert.equal(s.cash-cash,493);assert.equal(s.cupSold,31)
+ assert.equal(s.cupGross,217);assert.equal(s.inCosts,324)
+ openPage('tavern');const before=s.g;tap('collect');assert.equal(s.g-before,493);assert.equal(s.cupGross+s.cupSold+s.inCosts+s.cash,0)
+ const drink=get('drink2');const coins=s.g;drink.onclick();drink.onclick();assert.equal(s.g,coins-4);assert.equal(s.cash,0)
+ assert.equal(s.sips,4);assert.equal(s.brewLevel,1);assert(!get('drink0'))
+ tap('upgrade');assert.equal(s.tav,2);assert.equal(s.brewLevel,1)
+ s.m=1;render();tap('drink1');assert.equal(s.m,3);assert.equal(s.sips,4)
+ assert.equal(drinksToday().length,2);assert(!get('drink2'))
+ openPage('wild');s.e={mentor:true,type:'rook',h:1};render();tap('flee');assert.equal(s.sips,4)
+ for(let n=4;n>0;n--){s.h=max();s.e={type:'wolf',h:500,full:500};render();tap('attack');assert.equal(s.sips,n);tap('flee');assert.equal(s.sips,n-1)}
+ assert.equal(s.tonic,-1)
+ now+=period;s.tav=20;s.turns=0;openPage('tavern');assert.equal(drinksToday().length,0)
+ tap('innOffice');tap('pubMenu');set('recipe',5);set('label0','Фенікс');set('markup',2);tap('savePersonal')
+ assert.equal(s.label5,'Фенікс');assert.equal(s.label0,'Жар');assert.equal(s.recipe,5)
+ openPage('tavern');s.turns=10;render();tap('drink2');assert.equal(s.turns,12);s.zone=2;s.turns=5;render();assert(!get('drink1'));assert(!get('drink2'))
+ for(let lv=1;lv<=20;lv++){
+ s.tav=lv;L.value=lv%5
+ for(let i=0;i<6;i++){
+ assert(!drinkInfo(i,lv).includes('undefined'))
+ if(lv>1)assert.notEqual(drinkInfo(i,lv),drinkInfo(i,lv-1))
+ if(i<4&&lv>1)assert(drinkPower(i,lv)>drinkPower(i,lv-1))
+ }
+ for(let m=1;m<=6;m++){
+ s.recipe=0;s.markup=m;s.cupCredit=0
+ const old=s.cupSold
+ let paid=0
+ for(let n=0;n<100;n++)paid+=pubSale(1)
+ assert.equal(s.cupSold-old,buyers(m,lv));assert.equal(paid,m*buyers(m,lv))
+ }
+ }
+ s.tav=20;s.inCity=s.zone=0;s.peak=s.l=5
+ for(let i=0;i<4;i++){
+ now+=period;s.recipe=i;s.sips=0;s.h=max();openPage('tavern');tap('drink2')
+ assert.equal(s.sips,6);assert.equal(s.brewLevel,20)
+ openPage('wild');s.e={type:'wolf',h:200,full:200};render()
+ const dmg=strikeBase(false);s.sips=0;const normal=strikeBase(false);s.sips=6
+ assert.equal(dmg,i===0?Math.round(normal*1.3):normal)
+ const hp=s.h;tap('attack');assert.equal(hp-s.h,i===1?6:9)
+ const g=s.g,x=s.x;s.e.h=1;tap('attack');assert.equal(s.sips,5)
+ assert.equal(s.x-x,i===2?41:30);assert.equal(s.g-g,i===3?27:20)
+ }
+ s.beacons=5;s.familiar=0;openPage('crew');tap('pubNick');set('nick0','Сірко');tap('savePersonal');assert.equal(s.nick0,'Сірко')
+ s.property=2;openPage('estate');tap('pubEstate');set('estateName','Дуби');set('motto','Шумимо');tap('savePersonal')
+ s.smith=30;s.made=3;openPage('forge');s.room='starShop';render();tap('nameStar2');set('craft2','Шлях');tap('savePersonal');assert(starTitle(2).includes('Шлях'))
+ s.e={type:'boss',b:true,h:1};hit();assert.equal(s.motto,'Шумимо');assert.equal(s.house,'Місяць & кіт');assert.equal(s.label5,'Фенікс')
+ console.log('PASS 20 inn levels, 6 recipes, 120 sales scenarios, ledger, combat, daily limit, names and rebirth')
+ }finally{Date.now=saved}
+})
