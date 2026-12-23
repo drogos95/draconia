@@ -1488,3 +1488,42 @@ test(function festivals(){
  console.log('PASS 600 festival searches, all stories, clues, payouts, travel, local echoes, 5 languages and stale taps')
  }finally{Date.now=real}
 })
+
+test(function residents(){
+ const real=Date.now
+ try{
+ let now=403000*period+40;Date.now=()=>now;motion=false
+ Object.assign(s,{day:403000,peak:2,l:2,g:500,p:50,roadEvent:-1,fable:null})
+ const root=$('residents'),find=id=>root.firstChild?.children.find(e=>e.dataset.id==='local'+id)
+ function tap(id){const el=find(id);assert(el&&!el.disabled,'local '+id);el.onclick();return el}
+ assert.equal(new Set(locals54.map(a=>a[0])).size,25)
+ for(const a of locals54)assert(a.length===7&&a.every(Boolean))
+ for(const a of Object.values(residentText))assert(a.length===5&&a.every(Boolean))
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;s.residents=[];loadResidents()
+ for(let i=0;i<25;i++){
+ s.zone=Math.floor(i/5);openPage('square');tap(i);tap('Talk');tap('Start')
+ assert.equal(s.place,'tavern');assert.equal(localState(i).step,1)
+ tap('Spot'+(i%5+1)%5);assert.equal(localState(i).step,1)
+ tap('Spot'+i%5);loadResidents();render()
+ const g=s.g
+ if(lang%2){
+ const old=tap('Sell');old.onclick();assert.equal(s.g,g+10);assert.equal(localRank(localState(i)),'enemy')
+ assert(!find('Gift'));tap('Fix');assert.equal(s.g,g-2);assert.equal(localState(i).step,5)
+ }else{
+ tap('Return');assert.equal(localRank(localState(i)),'friend')
+ }
+ tap('List')
+ }
+ assert.equal(s.residents.filter(r=>r.step>=4).length,25)
+ }
+ s.zone=0;openPage('tavern');s.dishes=3;s.herbs=2;s.h=1;render()
+ const j=s.day%5;tap(j);tap('Gift');const serve=tap('Serve');serve.onclick()
+ assert.equal(s.dishes,2);assert.equal(localRank(localState(j)),'close')
+ tap('Brew');assert.equal(s.herbs,1);tap('Buy');assert(!find('Buy'))
+ tap('List');tap((j+1)%5);assert(!find('Buy'));const old=find('Gift'),p=s.p
+ now+=period;old.onclick();assert.equal(s.p,p);assert(find('Buy'));assert(find('Serve'))
+ s.e={type:'wolf',h:1};render();assert(root.hidden)
+ console.log('PASS 125 resident quests, 5 languages, both endings, buyback, daily limits, double taps, combat')
+ }finally{Date.now=real}
+})

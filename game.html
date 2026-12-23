@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.53.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.54.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -521,10 +521,17 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #banner.art:not(.opponent)[data-view=fort]:after{background:linear-gradient(0deg,#0c171bf2,transparent 48%),linear-gradient(55deg,#050e17a1,transparent 65%)}
 #banner[data-view]:not([data-view=""]) h1{font-size:clamp(20px,6vw,32px);overflow-wrap:anywhere}
 #banner[data-view]:not([data-view=""]) #over{letter-spacing:1px}
+#residents{margin:10px 0;overflow-wrap:anywhere}
+#residents details{background:linear-gradient(112deg,#2b302b,#14292d 80%);border-color:#c8a55b70}
+#residents summary{line-height:1.4;min-height:46px}
+#residents blockquote{border-left:2px solid #d8b272;margin:10px 0;padding:4px 12px;font:italic 17px/1.4 Georgia,serif;color:#f4dbab}
+#residents button{width:100%;min-height:46px;margin:0 0 9px;white-space:normal;touch-action:manipulation}
+#residents p{line-height:1.45;margin:2px 0 10px}
+#residents strong{display:block;color:#ffd68e}#residents button{padding:10px;height:auto;line-height:1.4}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
-<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=festival hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.53.0 · Offline</small></dialog>
+<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=festival hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.54.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -4108,6 +4115,183 @@ echo4|За вчерашнюю помощь тебе разрешили заже�
  const [key,...values]=line.split('|');D[key]=values
 }
 let festOpen=''
+// Residents keep their home city even when the travelling NPCs change shifts.
+const locals54=`
+Марта|Marta|В детстве я спала у печи. Узнаю мамин хлеб по треску корки.|У дитинстві я спала біля печі. Впізнаю мамин хліб за тріском скоринки.|I slept by the oven as a child. I know Mum’s bread by the crackle of its crust.|Jako dziecko spałam przy piecu. Poznaję chleb mamy po trzasku skórki.|Als Kind schlief ich am Ofen. Mutters Brot erkenne ich am Knistern der Kruste.
+Тимко|Tymko|Я трижды бежал из хора. Теперь сам учу сирот петь.|Тричі тікав з хору. Тепер сам учу сиріт співати.|I ran away from choir three times. Now I teach orphans to sing.|Trzy razy uciekłem z chóru. Teraz uczę sieroty śpiewać.|Dreimal lief ich dem Chor davon. Heute bringe ich Waisen das Singen bei.
+Ада|Ada|Дед чертил город по памяти. Даже двор, где мы прятались.|Дід креслив місто з пам’яті. Навіть двір, де ми ховалися.|Grandpa drew the city from memory. Even the yard where we hid.|Dziadek rysował miasto z pamięci. Nawet nasze podwórko.|Opa zeichnete die Stadt aus dem Kopf. Sogar unseren Hof.
+Корній|Korniy|Моя первая кукла была королём. Её выменяли на репу!|Моя перша лялька була королем. Її виміняли на ріпу!|My first puppet was a king. They traded him for a turnip!|Moja pierwsza kukiełka była królem. Oddali ją za rzepę!|Meine erste Puppe war ein König. Man tauschte ihn gegen eine Rübe!
+Лада|Lada|После пожара я разносила письма по палаткам. Всех помню.|Після пожежі я розносила листи по наметах. Усіх пам’ятаю.|I delivered mail to tents after the fire. I remember every name.|Po pożarze nosiłam listy do namiotów. Pamiętam każde imię.|Nach dem Brand trug ich Briefe zu den Zelten. Ich kenne noch jeden Namen.
+Мирон|Myron|Из монастыря я вынес лишь закваску. Ей уже сто лет.|З монастиря я виніс лише закваску. Їй уже сто років.|All I took from the abbey was a century-old sourdough starter.|Z klasztoru zabrałem tylko stuletni zakwas.|Aus dem Kloster nahm ich nur hundertjährigen Sauerteig mit.
+Іва|Iva|Сестра не видит светлячков. Я играю ей их танец.|Сестра не бачить світляків. Я граю їй їхній танок.|My sister cannot see fireflies. I play their dance for her.|Siostra nie widzi świetlików. Gram jej ich taniec.|Meine Schwester sieht keine Glühwürmchen. Ich spiele ihr ihren Tanz vor.
+Борис|Borys|Семь лет искал тропу домой. Теперь ставлю вехи в тумане.|Сім років шукав стежку додому. Тепер ставлю віхи в тумані.|I spent seven years finding my way home. Now I mark paths in the mist.|Siedem lat szukałem drogi do domu. Teraz znaczę szlaki we mgle.|Sieben Jahre suchte ich den Heimweg. Heute markiere ich Pfade im Nebel.
+Міла|Mila|Вырезаю зверей из веток старого сада. Там был наш дом.|Вирізаю звірів із гілок старого саду. Там стояв наш дім.|I carve beasts from the old orchard. Our home stood there.|Rzeźbię zwierzęta z gałęzi sadu. Tam stał nasz dom.|Ich schnitze Tiere aus dem Holz unseres alten Obstgartens. Dort stand unser Haus.
+Северин|Severin|Клялся хранить тайны леса. Даже совам не доверяю.|Присягнув берегти таємниці лісу. Навіть совам не довіряю.|I swore to keep the forest’s secrets. I distrust even owls.|Przysiągłem strzec tajemnic lasu. Nie ufam nawet sowom.|Ich hüte die Geheimnisse des Waldes. Selbst Eulen traue ich nicht.
+Соль|Sol|Мой отец пёк на корабле. Тесто до сих пор замешиваю в качку.|Батько пік на кораблі. Досі мішу тісто, похитуючись.|Father baked aboard ship. I still sway when I knead.|Ojciec piekł na statku. Nadal kołyszę się przy wyrabianiu ciasta.|Vater buk auf See. Beim Kneten schwanke ich noch heute.
+Ніко|Niko|Мне платили за тишину в порту. Теперь просят на бис!|Мені платили за тишу в порту. Тепер просять на біс!|The docks once paid me to stop singing. Now they want encores!|W porcie płacili mi za ciszę. Dziś chcą bisów!|Im Hafen zahlte man mir fürs Schweigen. Jetzt rufen sie nach Zugaben!
+Яра|Yara|На мели я провела целую зиму. Теперь знаю каждую отмель.|На мілині я провела цілу зиму. Тепер знаю кожну обмілину.|One winter aground taught me every sandbank here.|Zima na mieliźnie nauczyła mnie każdej łachy.|Seit einem Winter auf Grund kenne ich jede Sandbank.
+Тео|Teo|Сын боялся моря. Я построил ему флот из пробок.|Син боявся моря. Я змайстрував йому флот із корків.|My son feared the sea. I built him a fleet of corks.|Syn bał się morza. Zbudowałem mu flotę z korków.|Mein Sohn fürchtete das Meer. Ich baute ihm eine Flotte aus Korken.
+Дана|Dana|Я получала письма в бутылках. Однажды узнала свой почерк.|Я отримувала листи в пляшках. Якось упізнала власний почерк.|I collected messages in bottles. Once I recognised my own hand.|Zbierałam listy w butelkach. Raz poznałam własne pismo.|Ich sammelte Flaschenpost. Einmal erkannte ich meine eigene Schrift.
+Ейнар|Einar|В метель я кормил весь перевал. Ненавижу пустые тарелки.|У завірюху я годував увесь перевал. Ненавиджу порожні тарілки.|I fed the whole pass in a blizzard. I hate empty plates.|W zamieć karmiłem całą przełęcz. Nie znoszę pustych talerzy.|Im Schneesturm versorgte ich den ganzen Pass. Ich hasse leere Teller.
+Руна|Runa|Бабушка пела льду. Я слушала, как он отвечает.|Бабуся співала кризі. Я слухала, як та відповідає.|Grandmother sang to the ice. I listened to it answer.|Babcia śpiewała lodowi. Słuchałam jego odpowiedzi.|Oma sang dem Eis vor. Ich lauschte seiner Antwort.
+Стейн|Stein|Потерял глаз на леднике. Зато вижу трещины за версту.|Втратив око на льодовику. Зате бачу тріщини за версту.|I lost an eye on the glacier. I can spot a crack a mile away.|Na lodowcu straciłem oko. Widzę szczeliny z daleka.|Am Gletscher verlor ich ein Auge. Spalten sehe ich von weitem.
+Тора|Tora|Все мои снежные звери таяли. Теперь работаю с костью.|Усі мої снігові звірі танули. Тепер працюю з кісткою.|My snow beasts all melted. Now I carve bone.|Moje śnieżne bestie topniały. Teraz rzeźbię w kości.|Meine Schneetiere schmolzen alle. Jetzt schnitze ich aus Knochen.
+Одд|Odd|Двадцать зим возил почту на санях. Псы знали адреса.|Двадцять зим возив пошту саньми. Пси знали адреси.|Twenty winters hauling mail by sled. The dogs knew every address.|Dwadzieścia zim woziłem pocztę saniami. Psy znały adresy.|Zwanzig Winter fuhr ich Postschlitten. Die Hunde kannten jede Adresse.
+Лейла|Leyla|Ушла из дворца ради лавки специй. Наконец могу перчить!|Пішла з палацу заради крамниці спецій. Нарешті можу перчити!|I left the palace for a spice stall. At last I can use pepper!|Porzuciłam pałac dla straganu z przyprawami. Wreszcie mogę pieprzyć do smaku!|Ich verließ den Palast für einen Gewürzstand. Endlich darf ich pfeffern!
+Фарид|Farid|По моему барабану открывали ворота. Теперь играю на свадьбах.|Під мій барабан відчиняли браму. Тепер граю на весіллях.|My drum once opened the gates. Now I play weddings.|Mój bęben otwierał bramy. Dziś gram na weselach.|Meine Trommel öffnete die Tore. Heute spiele ich auf Hochzeiten.
+Зоря|Zorya|С башни я считала крыши. Одной ночью их стало на одну больше.|З вежі я лічила дахи. Однієї ночі їх побільшало на один.|I counted rooftops from the tower. One night an extra roof appeared.|Liczyłam dachy z wieży. Pewnej nocy przybył jeden.|Vom Turm zählte ich Dächer. Eines Nachts kam eins dazu.
+Рашид|Rashid|Когда-то я резал печати для казны. Игрушки радуют больше.|Колись різьбив печатки для скарбниці. Іграшки тішать більше.|I once cut seals for the treasury. Toys bring more joy.|Rzeźbiłem pieczęcie dla skarbca. Zabawki cieszą bardziej.|Früher schnitt ich Siegel für die Schatzkammer. Spielzeug macht mehr Freude.
+Есма|Esma|Всю жизнь читала письма другим. Своё открыть боюсь.|Усе життя читала листи іншим. Свого відкрити боюся.|I read letters for others all my life. I fear opening my own.|Całe życie czytałam listy innym. Boję się otworzyć własny.|Mein Leben lang las ich anderen Briefe vor. Meinen eigenen fürchte ich.
+`.trim().split('\n').map(row=>row.split('|'))
+const residentText=`
+town|Жители|Жителі|Residents|Mieszkańcy|Bewohner
+counter|Завсегдатаи|Постійні гості|Regulars|Stali goście|Stammgäste
+stranger|Незнакомец|Незнайомець|Stranger|Nieznajomy|Fremde
+enemy|Враг|Ворог|Enemy|Wróg|Feind
+known|Знакомство|Знайомство|Acquaintance|Znajomość|Bekanntschaft
+friend|Друг|Друг|Friend|Przyjaciel|Freund
+close|Близкий друг|Близький друг|Close friend|Bliski przyjaciel|Enger Freund
+chat|Поговорить|Поговорити|Talk|Porozmawiaj|Reden
+give|Подарить|Подарувати|Give|Podaruj|Schenken
+lost|В таверне пропала семейная реликвия. Поможешь найти?|У таверні зникла родинна реліквія. Допоможеш знайти?|A family heirloom went missing at the inn. Will you help?|W karczmie zaginęła rodzinna pamiątka. Pomożesz?|Im Gasthaus ging ein Erbstück verloren. Hilfst du mir?
+look|Найти в таверне|Знайти в таверні|Search the inn|Szukaj w karczmie|Im Gasthaus suchen
+item0|Пряничная форма|Форма для пряників|Gingerbread mould|Forma do pierników|Lebkuchenform
+item1|Серебряный камертон|Срібний камертон|Silver tuning fork|Srebrny kamerton|Silberne Stimmgabel
+item2|Латунный компас|Латунний компас|Brass compass|Mosiężny kompas|Messingkompass
+item3|Резной конёк|Різьблений коник|Carved pony|Rzeźbiony konik|Geschnitztes Pferd
+item4|Печать с совой|Печатка з совою|Owl seal|Pieczęć z sową|Eulensiegel
+clue0|Повар замешивал тесто.|Кухар місив тісто.|The cook was kneading dough.|Kucharz zagniatał ciasto.|Der Koch knetete Teig.
+clue1|После песни звенели струны.|Після пісні дзвеніли струни.|Strings rang after the song.|Po pieśni brzmiały struny.|Nach dem Lied klangen die Saiten.
+clue2|Капитан сушил карты у огня.|Капітан сушив мапи біля вогню.|The captain dried charts by the fire.|Kapitan suszył mapy przy ogniu.|Der Kapitän trocknete Karten am Feuer.
+clue3|Дети играли под лестницей.|Діти бавились під сходами.|Children played under the stairs.|Dzieci bawiły się pod schodami.|Kinder spielten unter der Treppe.
+clue4|Гонец оставил сумку у входа.|Гонець залишив сумку біля входу.|A courier left a bag at the entrance.|Goniec zostawił torbę przy wejściu.|Ein Bote ließ eine Tasche am Eingang.
+spot0|Кухня|Кухня|Kitchen|Kuchnia|Küche
+spot1|Сцена|Сцена|Stage|Scena|Bühne
+spot2|Камин|Камін|Hearth|Kominek|Kamin
+spot3|Лестница|Сходи|Stairs|Schody|Treppe
+spot4|Дверь|Двері|Door|Drzwi|Tür
+empty|Тут пусто. Попробуй ещё.|Тут порожньо. Спробуй ще.|Nothing here. Try again.|Tu nic nie ma. Spróbuj ponownie.|Hier ist nichts. Versuch es erneut.
+back|Вернуть владельцу|Повернути власнику|Return to owner|Oddaj właścicielowi|Zurückgeben
+sell|Продать скупщику|Продати скупнику|Sell to dealer|Sprzedaj handlarzowi|Verkaufen
+hurt|Ты продал мою реликвию. Выкупи её, тогда поговорим.|Ти продав мою реліквію. Викупиш її, тоді поговоримо.|You sold my heirloom. Buy it back before we talk.|Moja pamiątka sprzedana! Odkup ją, wtedy pogadamy.|Du hast mein Erbstück verkauft. Kauf es zurück, dann reden wir.
+fix|Выкупить и вернуть|Викупити й повернути|Buy back and return|Odkup i zwróć|Zurückkaufen und zurückgeben
+debt|Я помню и продажу, и то, что ты всё исправил.|Пам’ятаю і продаж, і те, що ти все виправив.|I remember the sale, and how you put things right.|Pamiętam sprzedaż i to, jak udało ci się to naprawić.|Ich erinnere mich an den Verkauf und deine Wiedergutmachung.
+thanks0|Снова пеку по семейному рецепту. Первый пряник твой!|Знову печу за родинним рецептом. Перший пряник твій!|The family recipe is back. First biscuit is yours!|Znów piekę według rodzinnego przepisu. Pierwszy piernik dla ciebie!|Ich backe wieder nach Familienrezept. Der erste Keks gehört dir!
+thanks1|Слышишь? Наконец весь хор поёт в унисон.|Чуєш? Нарешті весь хор співає в унісон.|Hear that? At last the choir sings in tune.|Słyszysz? Chór wreszcie śpiewa czysto.|Hörst du? Endlich trifft der Chor den Ton.
+thanks2|Твой компас помог мне вывести путников из тумана.|Завдяки компасу вдалося вивести подорожніх із туману.|That compass guided travellers out of the mist.|Kompas wyprowadził podróżnych z mgły.|Der Kompass half Reisenden aus dem Nebel.
+thanks3|Теперь у конька целый табун. Дети учатся резьбе!|Тепер у коника цілий табун. Діти вчаться різьбити!|The pony has a herd now. The children are learning to carve!|Konik ma już stado. Dzieci uczą się rzeźbić!|Das Pferd hat jetzt eine Herde. Die Kinder lernen schnitzen!
+thanks4|Письмо с совой дошло. Сегодня пришёл ответ!|Лист із совою дійшов. Сьогодні надійшла відповідь!|The owl letter arrived. Today I got a reply!|List z sową dotarł. Dziś przyszła odpowiedź!|Der Brief mit der Eule kam an. Heute kam die Antwort!
+order|Заказ на сегодня|Замовлення на сьогодні|Today’s order|Dzisiejsze zamówienie|Heutige Bestellung
+serve|Подать|Подати|Serve|Podaj|Servieren
+served|Спасибо за обед!|Дякую за обід!|Thanks for lunch!|Dzięki za obiad!|Danke fürs Essen!
+token|Памятный знак|Пам’ятний знак|Keepsake|Pamiątka|Andenken
+brew|Семейный рецепт|Родинний рецепт|Family recipe|Rodzinny przepis|Familienrezept
+daily|Раз в день на всех|Раз на день на всіх|Once a day across all cities|Raz dziennie na wszystkie miasta|Einmal täglich für alle Städte
+tea0|Медовый сбитень|Медовий збитень|Honey cordial|Napój miodowy|Honigtrunk
+tea1|Лесной чай|Лісовий чай|Forest tea|Leśna herbata|Waldtee
+tea2|Морская соль|Морська сіль|Sea salt|Sól morska|Meersalz
+tea3|Полярная ягода|Полярна ягода|Polar berry|Polarna jagoda|Polarbeere
+tea4|Шафрановый настой|Шафрановий настій|Saffron infusion|Napar szafranowy|Safranaufguss
+`.trim().split('\n').reduce((dict,row)=>{const [key,...a]=row.split('|');dict[key]=a;return dict},{})
+const rt54=k=>residentText[k][+L.value]
+const localName=i=>locals54[i][+L.value<2?0:1]
+const localState=i=>s.residents[i]||{xp:0,step:0}
+const localRank=r=>r.step===3?'enemy':r.xp>=5&&r.step>=4?'close':r.xp>=3?'friend':r.xp?'known':'stranger'
+function loadResidents(){
+ const old=s.residents
+ s.residents=locals54.map((_,i)=>{
+ const r=old?.[i]
+ if(!r||!Number.isInteger(r.step)||r.step<0||r.step>5)return null
+ const clean={step:r.step,xp:Math.min(5,safeCount(r.xp))}
+ for(const key of ['talk','gift','served'])if(r[key]===s.day)clean[key]=s.day
+ return clean
+ })
+}
+let residentPage='',residentIndex=-1,wrong54=-1
+function residentsUI(){
+ const root=$('residents'),z=s.zone,p=s.place,d=s.day,inn=p==='tavern',base=z*5
+ root.hidden=true;root.replaceChildren()
+ if(s.peak<2||s.e||s.dead||s.room||!cityId(z)||(!inn&&(p!=='square'||visiting!==null||!$('roadCard').hidden))){
+ residentPage='';residentIndex=wrong54=-1;return
+ }
+ const key=p+z,card=document.createElement('details')
+ if(residentPage!==key)residentIndex=wrong54=-1
+ root.hidden=false;root.append(card);card.className='taproom';card.open=residentPage===key
+ card.ontoggle=()=>{if(root.firstChild===card){residentPage=card.open?key:'';if(!card.open)residentIndex=wrong54=-1}}
+ const add=(tag,label)=>{const el=document.createElement(tag);el.textContent=label;card.append(el);return el}
+ function act(id,label,fn,disabled=false){
+ const el=add('button',label);el.dataset.id='local'+id;el.disabled=disabled
+ el.onclick=()=>{
+ if(el.disabled||moving||root.firstChild!==card||s.zone!==z||s.place!==p||s.room||s.e||s.dead)return
+ clock();if(s.day!==d)return render()
+ el.disabled=true;residentPage=key;wrong54=-1
+ const next=fn()
+ if(next==='square'||next==='tavern'){residentPage=next+z;followPage(next)}
+ else render()
+ root.scrollIntoView?.({block:'nearest'})
+ }
+ }
+ const i=residentIndex,tokens=s.residents.filter(r=>r?.step>=4).length
+ const title=rt54(inn?'counter':'town'),order=base+(d+z)%5
+ add('summary','✦ '+title+' · '+cities[z][+L.value]+' · '+tokens+'/25')
+ if(i<base||i>=base+5){
+ for(let j=base;j<base+5;j++){
+ const r=localState(j)
+ act(j,['♨','♫','✧','♞','✉'][j%5]+'  '+localName(j)+' · '+rt54(localRank(r))+(r.step===1?'  ⌕':r.step===2?'  !':r.step>=4?'  ◆':'')+(inn&&j===order&&r.served!==d?'  🍲':''),()=>{residentIndex=j})
+ }
+ return
+ }
+ const r=localState(i),n=i%5,rank=localRank(r)
+ function change(fn){s.residents[i]=r;fn();r.xp=Math.min(5,r.xp)}
+ act('List','‹ '+title,()=>{residentIndex=-1})
+ add('strong',localName(i)+' · '+rt54(rank)+' · ♦ '+r.xp+'/5')
+ add('blockquote',locals54[i][2+Number(L.value)])
+ if(r.step===3){
+ add('p',rt54('hurt'));act('Fix',rt54('fix')+' · 12 ⬡',()=>change(()=>{s.g-=12;r.step=5;r.xp=1}),s.g<12);return
+ }
+ if(r.step>=4){
+ add('p',(r.step===5?rt54('debt')+' ':'')+rt54('thanks'+n))
+ add('small','◆ '+rt54('token')+' · '+localName(i)+' · '+rt54('item'+n))
+ }
+ if(r.talk===d)add('small',t('gossip'+(d+i)%5))
+ else act('Talk',rt54('chat')+' · ♦ +1',()=>change(()=>{r.talk=d;r.xp++}))
+ if(r.gift!==d&&r.xp<5)act('Gift',rt54('give')+' · '+t('potion')+' −1 · ♦ +1',()=>change(()=>{s.p--;r.gift=d;r.xp++}),s.p<1)
+ if(!r.step&&r.xp){
+ add('p',rt54('lost')+' · '+rt54('item'+n))
+ act('Start',rt54('look')+' ›',()=>{change(()=>{r.step=1});return 'tavern'})
+ }else if(r.step===1){
+ if(!inn)act('Search',rt54('look')+' · '+rt54('item'+n)+' ›',()=> 'tavern')
+ else{
+ add('p',rt54('item'+n)+' · '+rt54('clue'+n))
+ if(wrong54>=0)add('small',rt54('empty'))
+ for(let a=0;a<3;a++){
+ const spot=(n+(i+d)%3+a+3)%3 // assign the correct location to a rotating slot
+ const place=(n+spot)%5
+ act('Spot'+place,rt54('spot'+place),()=>{if(place===n)r.step=2;else wrong54=place},wrong54===place)
+ }
+ }
+ }else if(r.step===2){
+ add('p','✓ '+rt54('item'+n))
+ act('Return',rt54('back')+' · ♦ +2 · ◆',()=>change(()=>{r.step=4;r.xp+=2}))
+ act('Sell',rt54('sell')+' · +10 ⬡ · '+rt54('enemy'),()=>change(()=>{r.step=3;r.xp=0;s.g+=10}))
+ }
+ if(inn&&i===order){
+ if(r.served===d)add('p',rt54('served'))
+ else{
+ add('small',rt54('order')+' · '+t('dishes')+' '+s.dishes+'/1')
+ act('Serve',rt54('serve')+' · −1 🍲 · +6 ⬡ · ♦ +1',()=>change(()=>{s.dishes--;s.g+=6;r.served=d;r.xp++}),!(s.dishes>=1))
+ }
+ }
+ if(r.xp>=3&&s.localShop!==d)act('Buy',t('buyPotion')+' · 7 ⬡ · '+rt54('daily'),()=>{s.g-=7;s.p++;s.localShop=d},s.g<7)
+ if(rank==='close'){
+ add('small',rt54('brew')+' · '+rt54('tea'+z)+' · '+rt54('daily'))
+ const hp=[18,12,0,25,8][z],mp=[0,1,3,0,2][z]
+ act('Brew',t('herbs')+' −1 › '+[hp?'+'+hp+' HP':'',mp?'+'+mp+' MP':''].join(' ')+(s.localBrew===d?' ✓':''),()=>{
+ s.herbs--;s.firstHerbs=Math.min(s.firstHerbs||0,s.herbs);s.localBrew=d;s.h=Math.min(max(),s.h+hp);s.m=Math.min(3,s.m+mp)
+ },s.localBrew===d||!(s.herbs>=1)||(!(hp&&s.h<max())&&!(mp&&s.m<3)))
+ }else add('small',rt54('close')+' · ◆ + ♦ 5/5 › '+rt54('brew'))
+}
+
 function festState(){
  if(s.peak<2||s.dead||s.e||s.room||!['square','tavern'].includes(s.place)||!cityId(s.zone))return null
  const z=s.zone,d=s.day,run=s.festRun?.day===d?s.festRun:null
@@ -4627,7 +4811,7 @@ function render(){
  if(k==='hero'&&pendingTalent()){a.dataset.talent='yes';a.setAttribute('aria-label',t('hero')+' · '+t('pickTalent'))}
  foot.append(a)}
  if($('fields').open&&openBed===-1)fieldDialog()
- if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();festival();saveRoads()
+ if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();festival();residentsUI();saveRoads()
  tick()
 }
 
@@ -4690,7 +4874,7 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  }
  }
  return}}}
-normalizeClan();render();setInterval(tick,1000);if(window.Roads){
+loadResidents();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')
  checkpoint.id='saveInfo'
