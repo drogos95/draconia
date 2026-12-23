@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.27.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.28.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -331,10 +331,22 @@ html[data-motion=yes] #weather[data-sky="2"]:before{animation:haze 7s ease-in-ou
 #fx i.school1{background:radial-gradient(#fff,#59cfff 13%,transparent 30%,#489edd 46%,transparent 60%);animation-duration:.65s}
 #fx i.school2{border-radius:12%;height:10px;background:#ead4ff;animation:slash .46s both}
 #actions>button[data-id=attack] small,#actions>button[data-id=fire] small{font-variant-numeric:tabular-nums;white-space:normal}
+
+#actions>button.talent{border:1px solid var(--aura)!important;background:linear-gradient(130deg,var(--shade),#142327)!important;align-self:stretch;min-height:88px;padding:11px 8px;overflow-wrap:anywhere;line-height:1.25}
+#actions .talent b,.branches b{color:var(--aura);font:600 16px/1.25 Georgia,serif}
+#actions .talent small,#actions .branches small{display:block;color:#dae2df;font:14px/1.36 system-ui;margin-top:4px}
+.branches{padding:2px 8px}
+.branches>div{position:relative;display:flex;align-items:center;gap:13px;padding:8px 0}
+.branches>div:not(:last-child):after{content:"";position:absolute;top:50%;height:100%;left:16px;border-left:1px solid var(--aura);opacity:.6}
+.branches i{position:relative;z-index:1;flex:0 0 33px;border:1px solid var(--aura);text-align:center;border-radius:50%;background:var(--shade);color:var(--aura);font:600 14px/31px system-ui}
+#actions button.rechoose{font-size:14px;min-height:44px;color:#d1dcd9}
+footer button[data-talent=yes]{position:relative}
+footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:calc(50% + 13px);width:8px;height:8px;border-radius:50%;background:#ffd587;box-shadow:0 0 7px #ffd58799}
+@media(max-width:345px){#actions>button.talent{grid-column:1/-1;min-height:64px}}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><div id=trailTip hidden></div><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.27.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.28.0 · Offline</small></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -369,6 +381,142 @@ evaded|Уклонение|Ухилення|Dodged|Unik|Ausgewichen
 critical|Критический удар|Критичний удар|Critical hit|Cios krytyczny|Kritischer Treffer`.split('\n')){
  const [key,...v]=rec.split('|');D[key]=v
 }
+for(const rec of `talentTree|Таланты|Таланти|Talents|Talenty|Talente
+pickTalent|Выбери один талант|Обери один талант|Choose one talent|Wybierz jeden talent|Wähle ein Talent
+branchReset|При смене ветви поздние таланты нужно выбрать заново.|Після зміни гілки пізніші таланти потрібно обрати знову.|Switching branches resets later picks.|Zmiana gałęzi resetuje późniejsze wybory.|Ein Zweigwechsel setzt spätere Talente zurück.
+relearn|Выбрать заново|Обрати заново|Choose again|Wybierz ponownie|Neu wählen
+noEdit|Отмена|Скасувати|Cancel|Anuluj|Abbrechen
+firstBlow|Первый удар|Перший удар|Opening hit|Pierwszy cios|Erster Treffer
+basicBlow|Обычная атака|Звичайна атака|Basic attack|Zwykły atak|Normaler Angriff
+noFire|Атаки без магии|Атаки без магії|Non-magic hits|Ciosy bez magii|Treffer ohne Magie
+underGuard|Удары под щитом|Удари під щитом|Hits while shielded|Ciosy z tarczą|Treffer mit Schild
+armored|Входящий урон|Отримана шкода|Damage taken|Otrzymane obrażenia|Erlittener Schaden
+longShield|Щит на 3 ответа вместо 2|Щит на 3 відповіді замість 2|Shield lasts 3 counters instead of 2|Tarcza na 3 kontry zamiast 2|Schild hält 3 statt 2 Konter
+bloodied|При половине HP или меньше|Коли лишилося не більше половини HP|At half HP or less|Przy połowie HP lub mniej|Bei halben HP oder weniger
+dragonWard|Урон от дракона|Шкода від дракона|Damage from dragons|Obrażenia od smoka|Drachenschaden
+fireEcho|Огонь и эхо|Вогонь і відлуння|Fire and echo|Ogień i echo|Feuer und Echo
+lastSpark|Огонь за последний MP или эхо при 0 MP|Вогонь за останній MP або відлуння при 0 MP|Last MP fire or echo at 0 MP|Ogień za ostatni MP lub echo przy 0 MP|Feuer mit letztem MP oder Echo bei 0 MP
+manaLock|Враги не могут похитить ману|Вороги не можуть викрасти ману|Enemies cannot steal mana|Wrogowie nie kradną many|Gegner können kein Mana stehlen
+burnDragon|Огонь и эхо против дракона|Вогонь і відлуння проти дракона|Fire and echo vs dragons|Ogień i echo przeciw smokom|Feuer und Echo gegen Drachen
+critOdds|Шанс критического удара|Шанс критичного удару|Critical chance|Szansa na cios krytyczny|Kritische Chance
+critExtra|Бонус критического удара|Бонус критичного удару|Critical bonus|Premia krytyczna|Kritischer Bonus
+shadowGuard|Шаг в тень даёт щит на 1 ответ, если щита нет|Крок у тінь дає щит на 1 відповідь, якщо щита немає|Shadow step adds one shield charge if unshielded|Krok w cień daje tarczę na 1 kontrę, gdy jej nie masz|Schattenschritt gewährt ohne Schild eine Schildladung
+finishLow|Если у врага осталось не больше половины HP|Якщо у ворога лишилося не більше половини HP|Against enemies at half HP or less|Wróg ma połowę HP lub mniej|Gegner bei halben HP oder weniger
+quickStep|Шаг в тень готов после 1 обычной атаки|Крок у тінь готовий після 1 звичайної атаки|Shadow step recharges after 1 basic attack|Krok w cień wraca po 1 zwykłym ataku|Schattenschritt nach 1 normalem Angriff bereit
+stepFast|Атакуй без ответа. Готов в начале боя и после 1 обычной атаки.|Атакуй без відповіді. Готовий на початку бою й після 1 звичайної атаки.|Evade the counter. Ready at the start and after 1 basic attack.|Uniknij kontry. Dostępny na początku i po 1 zwykłym ataku.|Konter vermeiden. Zu Beginn und nach 1 normalem Angriff bereit.
+talentRule|Выбор сохранится. После дракона бонусы вернутся с уровнями.|Вибір збережеться. Після дракона бонуси повернуться з рівнями.|Choices persist. After rebirth, regain bonuses as you level.|Wybór zostaje. Po odrodzeniu premie wracają wraz z poziomami.|Auswahl bleibt. Nach der Wiedergeburt kehren Boni mit den Stufen zurück.`.split('\n')){
+ const [k,...v]=rec.split('|');D[k]=v
+}
+const talentLevels=[3,7,12]
+const talentNames=`Натиск стали|Сила сталі|Steel might|Siła stali|Stahlkraft
+Бастион|Бастіон|Bastion|Bastion|Bastion
+Авангард|Авангард|Vanguard|Straż przednia|Vorhut
+Таран|Таран|Battering ram|Taran|Rammbock
+Стена щитов|Стіна щитів|Shield wall|Mur tarcz|Schildwall
+Контрудар|Контрудар|Counterstrike|Kontra|Gegenschlag
+Ярость|Лють|Fury|Furia|Zorn
+Чешуйчатый доспех|Лускатий обладунок|Scale armour|Zbroja łuskowa|Schuppenpanzer
+Искра|Іскра|Spark|Iskra|Funke
+Оберег|Оберіг|Ward|Amulet|Schutzzauber
+Резонанс|Резонанс|Resonance|Rezonans|Resonanz
+Последний уголёк|Остання жарина|Last ember|Ostatni żar|Letzte Glut
+Печать разума|Печатка розуму|Mind seal|Pieczęć umysłu|Geistessiegel
+Зеркало|Дзеркало|Mirror|Lustro|Spiegel
+Звёздный огонь|Зоряний вогонь|Starfire|Gwiezdny ogień|Sternfeuer
+Феникс|Фенікс|Phoenix|Feniks|Phönix
+Меткость|Влучність|Precision|Celność|Präzision
+Сумрак|Сутінки|Dusk|Zmierzch|Dämmerung
+Уязвимость|Слабке місце|Weak point|Słaby punkt|Schwachstelle
+Засада|Засідка|Ambush|Zasadzka|Hinterhalt
+Дымовая завеса|Димова завіса|Smoke screen|Zasłona dymna|Rauchschleier
+Ловкость|Спритність|Agility|Zwinność|Geschick
+Погоня|Погоня|Pursuit|Pościg|Verfolgung
+Мираж|Міраж|Mirage|Miraż|Trugbild`.split('\n').map(v=>v.split('|'))
+const talentName=i=>talentNames[i][+L.value]
+function talentEffect(i){
+ const [key,amount]=[
+ ['noFire','+3'],['armored','−2'],['firstBlow','+7'],['art0','+8'],['longShield'],['underGuard','+6'],['bloodied','+10'],['dragonWard','−4'],
+ ['fireEcho','+3'],['longShield'],['art1','+8'],['lastSpark','+7'],['manaLock'],['underGuard','+6'],['burnDragon','+10'],['art1','+6 HP'],
+ ['critOdds','25% → 40%'],['art2','+5'],['critExtra','+9 → +19'],['firstBlow','+8'],['shadowGuard'],['armored','−2'],['finishLow','+9'],['quickStep']
+ ][i]
+ return t(key)+(amount?' · '+amount:'')
+}
+const unlockedDepth=()=>talentLevels.filter(l=>s.l>=l).length
+function optionsAt(c,path){
+ const offset=8*c+[0,path[0]===8*c?2:4,6][path.length]
+ return [offset,offset+1]
+}
+s.talentPaths=Array.from({length:3},(_,c)=>{
+ const result=[],saved=s.talentPaths?.[c]
+ if(Array.isArray(saved))for(const id of saved.slice(0,3)){
+ if(!optionsAt(c,result).includes(id))break
+ result.push(id)
+ }
+ return result
+})
+let editingPath=null
+function learned(id){
+ const path=s.talentPaths[s.c]
+ const stage=path.indexOf(id)
+ return stage>=0&&stage<unlockedDepth()
+}
+const pendingTalent=()=>s.talentPaths[s.c].length<unlockedDepth()
+const critRate=()=>learned(16)?40:25
+const critBoost=()=>learned(18)?19:9
+const guardLength=()=>learned(4)||learned(9)?3:2
+const stepDelay=()=>learned(23)?1:2
+function talentDamage(magic,tech){
+ let amount=0
+ if(!magic&&learned(0))amount+=3
+ if(!s.e?.struck)amount+=learned(2)?7:learned(19)?8:0
+ if(tech)amount+=learned(3)||learned(10)?8:learned(17)?5:0
+ if(s.guard&&(learned(5)||learned(13)))amount+=6
+ if(learned(6)&&s.h*2<=max())amount+=10
+ if(magic){
+ if(learned(8))amount+=3
+ if(learned(11)&&s.m===(tech?0:1))amount+=7
+ if(learned(14)&&s.e?.b)amount+=10
+ }
+ if(learned(22)&&s.e&&s.e.h*2<=s.e.full)amount+=9
+ return amount
+}
+function talentTree(){
+ const depth=unlockedDepth(),c=s.c
+ if(!depth)return
+ const saved=s.talentPaths[c],path=editingPath||saved.slice(0,depth)
+ const current=path.length
+ actions.insertAdjacentHTML('beforeend','<h3>'+t('talentTree')+' · '+t(classes[c])+'</h3>')
+ if(current)actions.insertAdjacentHTML('beforeend','<div class="wide branches school'+c+'">'+path.map((id,n)=>'<div><i>'+talentLevels[n]+'</i><span><b>'+talentName(id)+'</b><small>'+talentEffect(id)+'</small></span></div>').join('')+'</div>')
+ const valid=()=>s.place==='hero'&&s.c===c&&!s.e&&!s.dead&&saved===s.talentPaths[c]&&depth===unlockedDepth()
+ if(current<depth){
+ actions.insertAdjacentHTML('beforeend','<small class="wide tip">'+t('level')+' '+talentLevels[current]+' · '+t('pickTalent')+'</small>')
+ for(const id of optionsAt(c,path)){
+ const el=document.createElement('button')
+ el.dataset.id='talent'+id;el.className='talent school'+c
+ el.innerHTML='<b>'+talentName(id)+'</b><small>'+talentEffect(id)+'</small>'
+ el.onclick=()=>{
+ if(!valid()||(editingPath||saved).length!==current)return
+ const next=[...path,id]
+ if(editingPath&&next.length<depth)editingPath=next
+ else{
+ if(next.length<saved.length&&next[0]===saved[0])next.push(...saved.slice(next.length))
+ s.talentPaths[c]=next;editingPath=null
+ }
+ s.msg='hero';s.detail='';render()
+ }
+ actions.append(el)
+ }
+ }
+ if(current||editingPath){
+ const btn=document.createElement('button')
+ btn.className='wide rechoose';btn.dataset.id=editingPath?'noEdit':'relearn'
+ btn.textContent=t(btn.dataset.id)
+ btn.onclick=()=>{if(valid()){editingPath=editingPath?null:[];render()}}
+ actions.append(btn)
+ }
+ if(current<depth)actions.insertAdjacentHTML('beforeend','<small class="wide tip">'+t(editingPath&&saved.length>depth?'branchReset':'talentRule')+'</small>')
+}
+
 const trainedArt=()=>s.peak>=2
 function artReady(){
  if(!s.e||s.dead||!trainedArt())return false
@@ -387,11 +535,11 @@ function strikeBase(magic,tech=false){
  if(s.e?.rare===2)n+=8
  }else if(s.r===3)n+=4
  if(tech&&s.c===0)n+=4+Math.ceil(s.l/2)+2*s.a
- return n
+ return n+talentDamage(magic,tech)
 }
 function strikeHint(magic,tech=false){
  const base=strikeBase(magic,tech)
- return base+'–'+(base+4)+(s.c===2?' · 25% +9':'')
+ return base+'–'+(base+4)+(s.c===2?' · '+critRate()+'% +'+critBoost():'')
 }
 function classArt(){
  if(!artReady())return
@@ -406,18 +554,21 @@ function classArt(){
 const schoolIcon=()=>art?'<i class="schoolIcon" aria-hidden="true" style="background-position:'+s.c*50+'% center"></i>':''
 function artProfile(){
  if(!trainedArt())return
- actions.insertAdjacentHTML('beforeend','<div class="wide school school'+s.c+'">'+schoolIcon()+'<span><b>'+t('art'+s.c)+'</b><small>'+t('learn'+s.c)+'</small></span></div>')
+ actions.insertAdjacentHTML('beforeend','<div class="wide school school'+s.c+'">'+schoolIcon()+'<span><b>'+t('art'+s.c)+'</b><small>'+t(learned(23)?'stepFast':'learn'+s.c)+'</small></span></div>')
 }
 function hit(magic=false,tech=false){
  if(!s.e||s.dead||(tech&&(!artReady()||magic!==(s.c===1)))||(!tech&&magic&&s.m<1))return
  const dodge=tech&&s.c===2,rush=tech&&s.c===0
+ const base=strikeBase(magic,tech)
+ s.e.struck=true
  if(magic&&!tech)s.m--
- const crit=s.c===2&&Math.random()<.25
- let d=strikeBase(magic,tech)+(crit?9:0)+Math.floor(Math.random()*5)
+ const crit=s.c===2&&Math.random()<critRate()/100
+ let d=base+(crit?critBoost():0)+Math.floor(Math.random()*5)
  s.e.crit=crit
  if(tech){
  delete s.e.technique
- if(dodge)s.e.shadowWait=2
+ if(dodge){s.e.shadowWait=stepDelay();if(learned(20)&&!s.guard)s.guard=1}
+ if(learned(15))s.h=Math.min(max(),s.h+6)
  }else if(trainedArt()){
  if(s.c===1&&magic)s.e.technique=1
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
@@ -445,10 +596,10 @@ s.e.h-=d;if(s.e.h<=0){if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=n
  let a=(s.e.b?10+Math.min(18,s.k)+Math.floor(s.k*.14):2+s.l+Math.floor(Math.max(0,foes.indexOf(s.e.type))*.7))+Math.floor(Math.random()*4);
  if(s.e.b){if(danger()){
  if(wyrm()===0)a+=Math.ceil(a*.55)
- if(wyrm()===1&&!s.guard)s.m=Math.max(0,s.m-1)
+ if(wyrm()===1&&!s.guard&&!learned(12))s.m=Math.max(0,s.m-1)
  if(wyrm()===2&&!magic)s.e.h=Math.min(s.e.full,s.e.h+Math.ceil(s.e.full*.05))
  }s.e.phase=(s.e.phase||0)+1}
- a=rareCounter(a);if(s.e.match)a=3+s.l+Math.min(2,safeCount(s.e.stage))*2+Math.floor(s.k*.12);a=Math.max(1,a-s.a*2-boost(4)+(s.e.deep?3:0));if(s.guard>0){a=Math.max(1,Math.floor(a/3));s.guard--;}
+ a=rareCounter(a);if(s.e.match)a=3+s.l+Math.min(2,safeCount(s.e.stage))*2+Math.floor(s.k*.12);a=Math.max(1,a-s.a*2-boost(4)+(s.e.deep?3:0)-(learned(1)||learned(21)?2:0)-(s.e.b&&learned(7)?4:0));if(s.guard>0){a=Math.max(1,Math.floor(a/3));s.guard--;}
  if(rush)a=Math.ceil(a/2)
  else if(s.c===0&&trainedArt())s.e.technique=0
  s.h-=a;s.detail=`−${d} / −${a} HP`;if(s.h<=0){if(s.e.match)return ringResult(false);if(s.e.mentor){s.e=null;s.h=1;s.guard=0;s.msg='lost';s.detail='';return}s.e=null;s.guard=0;s.lostPurse=Math.ceil(s.g/2);s.g=Math.floor(s.g/2);s.h=0;s.dead=true;s.sp=0;s.msg='dead';s.detail=''}}
@@ -961,7 +1112,7 @@ function rareCounter(a){
  const kind=validKind(s.e.rare)
  if(kind<0)return a
  s.e.strikes=safeCount(s.e.strikes)+1
- if(kind===1&&s.e.strikes===1&&!s.guard)s.m=Math.max(0,s.m-1)
+ if(kind===1&&s.e.strikes===1&&!s.guard&&!learned(12))s.m=Math.max(0,s.m-1)
  return kind===0&&s.e.strikes===2?a+5:a
 }
 const treasure=(kind,later)=>[[later?4:2,'p','potion'],[later?45:20,'g','gold'],[later?5:2,'shards','dust']][kind]
@@ -1167,6 +1318,7 @@ noStock|Не хватает золота. В кузнице можно зара�
  const [k,...v]=rec.split('|');D[k]=v
 }
 s.peak=Math.max(s.k?15:s.l,Math.min(15,safeCount(s.peak)))
+if(s.e&&s.e.struck===undefined)s.e.struck=s.e.h<s.e.full
 s.cityScore=Array.from({length:5},(_,i)=>safeCount(s.cityScore?.[i]))
 s.clubXP=Array.from({length:3},(_,i)=>Math.min(40,safeCount(s.clubXP?.[i])))
 s.club=[0,1,2].includes(s.club)?s.club:-1
@@ -1183,6 +1335,8 @@ const started=()=>s.peak>1||s.q||s.x||s.beacons||s.loot.some(Boolean)
 function progressUI(){
  const before=s.peak
  s.peak=Math.max(s.peak,s.l,s.k?15:1)
+ if(s.place!=='hero')editingPath=null
+ if(s.msg==='trained'&&talentLevels.includes(s.l)&&pendingTalent()&&!s.detail.includes(t('talentTree')))s.detail+='\n◆ '+t('hero')+' → '+t('talentTree')
  if(s.peak>before){
  if(before<2&&s.peak>=2)s.detail+='\n'+t('foundNew')+' · '+t('art'+s.c)
  const key=({2:'travel',3:'ring',4:'dungeon',5:'seals'})[s.peak]
@@ -1348,7 +1502,7 @@ function optionsRace(){
  races.forEach((key,n)=>{if(s.k>=unlocks[n])b(key,()=>switchRace(n))})
  }else line(t(races[s.r]),skillOf(s.r))
  if(freeRace())classes.forEach((key,n)=>b(key,()=>{s.c=n}))
- else line(t('cls'),t(classes[s.c])+' · '+t('pass'+s.c))
+ else line(t('cls'),t(classes[s.c])+' · '+(s.c===2?critRate()+'% +'+critBoost():t('pass'+s.c)))
  artProfile()
 }
 
@@ -1358,6 +1512,7 @@ function hero(){
  const equipment=['w','a'].map(k=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b></div>').join('')
  const canChoose=freeRace()
  actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong>'+ranks[+L.value][rank]+'</strong><span>'+t('wins')+' '+s.k+(next?' / '+next:'')+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
+ talentTree()
  actions.insertAdjacentHTML('beforeend',rankBook(rank));
  line('XP',s.x+' / '+need())
  if(s.worn.length)line(t('relics'),s.worn.map(i=>t('tr'+i)).join(' · '))
@@ -1561,7 +1716,7 @@ const parents={market:'trade',banking:'trade',forge:'trade',tasks:'leisure',fair
 let journal=[],lastMinute=0
 function b(k,fn,disabled=false,extra=''){
  let el=document.createElement('button');el.dataset.id=k
- let hint={dragon:cities[4][+L.value]+' · '+t('level')+' 15',forest:t('level')+' '+(1+s.zone*3),dungeon:t('level')+' '+Math.max(4,1+s.zone*3),fire:k==='fire'?strikeHint(true)+' · −1 MP':'',shield:'−1 MP',potion:'+25 HP · ×'+s.p,flee:s.e?.match?'':'−5 HP',attack:k==='attack'?strikeHint(false):'',build:t(props[s.property+1]||'castle'),hunt:'+'+(s.zone===2?14:7)+' '+t('gold'),work:'+'+(5+(s.zone===1?3:0)+boost(5)*2+Math.floor((s.smith+1)/5))+' '+t('gold')}[k]
+ let hint={dragon:cities[4][+L.value]+' · '+t('level')+' 15',forest:t('level')+' '+(1+s.zone*3),dungeon:t('level')+' '+Math.max(4,1+s.zone*3),fire:k==='fire'?strikeHint(true)+' · −1 MP':'',shield:'−1 MP · ×'+guardLength(),potion:'+25 HP · ×'+s.p,flee:s.e?.match?'':'−5 HP',attack:k==='attack'?strikeHint(false):'',build:t(props[s.property+1]||'castle'),hunt:'+'+(s.zone===2?14:7)+' '+t('gold'),work:'+'+(5+(s.zone===1?3:0)+boost(5)*2+Math.floor((s.smith+1)/5))+' '+t('gold')}[k]
  if(classes.includes(k))hint=t('pass'+classes.indexOf(k));if(races.includes(k))hint=skillOf(races.indexOf(k));if(k==='human'||k==='warrior')actions.insertAdjacentHTML('beforeend',heading(k==='human'?'race':'cls'))
  if([classes[s.c],races[s.r],'attack'].includes(k))el.className='on'
  el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled;el.hidden=!!disabled
@@ -1604,8 +1759,8 @@ function render(){
  $('notice').className=s.e?'duel':''
  $('notice').hidden=!busy&&[p,'welcome','square',...races,...classes].includes(s.msg)
  $('notice').textContent=s.e?'HP '+s.e.h+' / '+(s.e.full||s.e.h)+'    •    MP '+s.m+'/3    •    '+t('shield')+' ×'+s.guard:(t(s.msg)||'')+' '+s.detail
- if(validKind(s.e?.rare)>=0&&(s.e.rare===2||s.e.strikes<(s.e.rare===0?2:1)))$('notice').textContent+='\n'+t('trick'+s.e.rare)
- if(danger())$('notice').textContent+='\n'+['🔥 ','❄ ','❧ '][wyrm()]+t('warn'+wyrm())
+ if(validKind(s.e?.rare)>=0&&!(s.e.rare===1&&learned(12))&&(s.e.rare===2||s.e.strikes<(s.e.rare===0?2:1)))$('notice').textContent+='\n'+t('trick'+s.e.rare)
+ if(danger()&&!(wyrm()===1&&learned(12)))$('notice').textContent+='\n'+['🔥 ','❄ ','❧ '][wyrm()]+t('warn'+wyrm())
  if(s.e)$('notice').insertAdjacentHTML('beforeend','<progress aria-label="'+t(foe)+' HP" max="'+(s.e.full||s.e.h)+'" value="'+s.e.h+'"></progress>')
  $('folk').hidden=true;if(p!=='square'||busy){visiting=null;reply='';playing=false}
  $('menu').replaceChildren();actions.replaceChildren();panel.hidden=p!=='crew'||busy
@@ -1642,6 +1797,7 @@ function render(){
  if(k==='crew'&&!canTeam()||k==='travel'&&!canMap()||k==='bag'&&!started()&&!s.p&&!s.grain&&!s.herbs)continue
  let a=document.createElement('button');a.innerHTML=icon(k)+t(k);a.dataset.id=k;a.disabled=busy;a.onclick=()=>{trail.length=0;openPage(k)}
  if(k===(['hero','bag','crew','travel'].includes(p)?p:'square'))a.className='on'
+ if(k==='hero'&&pendingTalent()){a.dataset.talent='yes';a.setAttribute('aria-label',t('hero')+' · '+t('pickTalent'))}
  foot.append(a)}
  if(p==='square')trail.length=0;scenic();landscape();directions();try{if(window.Roads)Roads.save(s,L.value);else{storage.road13=JSON.stringify(s);storage.road13Lang=L.value}}catch{$('warn').hidden=false;$('warn').textContent='⚠ Local storage unavailable'}
  tick()
@@ -1684,7 +1840,7 @@ function smithy(){
  if(!s.jobs)actions.insertAdjacentHTML('beforeend','<p>'+spent+'</p>')
 }
 
-function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=2;s.msg='shield';s.detail=''},s.m<1||s.guard>0);b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());classArt();b('flee',()=>{if(s.e.match)return ringResult(false);s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});}else{if(s.place==='hero'){hero();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){if(s.turns&&s.l<1+3*s.zone&&canMap())routeRow(0);b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);b('dungeon',()=>spawn(false,true),s.l<Math.max(4,1+s.zone*3)||s.turns<1);b('hunt',()=>{s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){smithy();relicPanel(true);return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());relicPanel(false);return}if(s.place==='market'){market();return}if(s.place==='banking'){b('bank',()=>{s.g-=10;s.b+=10},s.g<10,' (10)');let amount=Math.min(10,s.b);b('withdraw',()=>{s.g+=amount;s.b-=amount},!amount,' ('+(amount||10)+')');return}if(s.place==='tasks'){b('quest',()=>{const batches=Math.floor(s.q/5);s.q%=5;s.g+=50*batches;s.msg='reward';s.detail='+'+(50*batches)},s.q<5,' · '+questPay()+' ⬡');if(s.q>=5)actions.lastChild.textContent=questText();}}}
+function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=guardLength();s.msg='shield';s.detail=''},s.m<1||s.guard>0);b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());classArt();b('flee',()=>{if(s.e.match)return ringResult(false);s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});}else{if(s.place==='hero'){hero();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){if(s.turns&&s.l<1+3*s.zone&&canMap())routeRow(0);b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);b('dungeon',()=>spawn(false,true),s.l<Math.max(4,1+s.zone*3)||s.turns<1);b('hunt',()=>{s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){smithy();relicPanel(true);return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());relicPanel(false);return}if(s.place==='market'){market();return}if(s.place==='banking'){b('bank',()=>{s.g-=10;s.b+=10},s.g<10,' (10)');let amount=Math.min(10,s.b);b('withdraw',()=>{s.g+=amount;s.b-=amount},!amount,' ('+(amount||10)+')');return}if(s.place==='tasks'){b('quest',()=>{const batches=Math.floor(s.q/5);s.q%=5;s.g+=50*batches;s.msg='reward';s.detail='+'+(50*batches)},s.q<5,' · '+questPay()+' ⬡');if(s.q>=5)actions.lastChild.textContent=questText();}}}
 render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')

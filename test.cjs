@@ -44,6 +44,10 @@ for(let k=0;k<200;k++){
  assert(s.k===k)
  openPage('market');tap('armor'); if(s.g>=25)tap('shop')
  while(s.l<15){
+ if(CHOSEN>=0&&pendingTalent()){
+ openPage('hero');const next=optionsAt(s.c,s.talentPaths[s.c])
+ tap('talent'+next[(s.c+s.talentPaths[s.c].length)%2])
+ }
  nextDay()
  if(s.q>=5){openPage('tasks');tap('quest')}
  if(s.g<20){openPage('forge');if(s.jobs>0)tap('work');if(s.cash>=10){openPage('tavern');tap('collect')}}
@@ -310,4 +314,64 @@ test(function classAbilities(){
  }
  }
  console.log('PASS class unlock, cooldown, free echo, dodge, guard, arena, dragon phases, 72 damage checks')
+})
+
+test(function talentPaths(){
+ motion=false;Math.random=()=>.5;L.value=1
+ const btn=id=>actions.children.find(e=>e.dataset.id===id&&!e.hidden&&!e.disabled)
+ const tap=id=>{assert(btn(id),id);btn(id).onclick()}
+ const choices=()=>actions.children.filter(e=>/^talent\d+$/.test(e.dataset.id)).map(e=>Number(e.dataset.id.slice(6)))
+ const tab=()=>document.querySelector('footer').children.find(e=>e.dataset.id==='hero')
+ openPage('hero');assert(!choices().length);assert(!tab().dataset.talent)
+ let tested=0
+ for(let c=0;c<3;c++)for(let root=0;root<2;root++)for(let branch=0;branch<2;branch++)for(let top=0;top<2;top++){
+ s.c=c;s.talentPaths[c]=[];s.e=null;s.l=2;openPage('hero');assert(!choices().length)
+ const base=8*c
+ const pick=[base+root,base+2+2*root+branch,base+6+top]
+ for(let stage=0;stage<3;stage++){
+ s.l=[3,7,12][stage];render();assert.equal(tab().dataset.talent,'yes')
+ const left=pick[stage]-[root,branch,top][stage];assert.deepEqual(choices(),[left,left+1])
+ tap('talent'+pick[stage]);assert(learned(pick[stage]));assert.equal(choices().length,0)
+ assert(!tab().dataset.talent)
+ }
+ assert.deepEqual(s.talentPaths[c],pick)
+ for(let l=0;l<5;l++){L.value=l;render();for(const id of pick)assert(actions.parts.join('').includes(talentName(id)))}
+ tap('relearn');tap('talent'+(base+1-root));tap('noEdit');assert.deepEqual(s.talentPaths[c],pick)
+ tap('relearn');tap('talent'+(base+1-root));openPage('square');assert.deepEqual(s.talentPaths[c],pick)
+ s.l=15;s.zone=4;s.h=max();s.m=3;s.w=3;s.a=3;s.turns=4;openPage('wild');tap('dragon')
+ let count=0;while(s.e){tap(artReady()?'art'+c:s.m?'fire':'attack');assert(++count<30)}
+ assert(!s.dead);assert.equal(s.l,1);assert.deepEqual(s.talentPaths[c],pick);assert(!learned(pick[0]))
+ openPage('hero');tap(classes[(c+1)%3]);assert.equal(s.c,(c+1)%3);tap(classes[c]);s.l=7;render()
+ assert(learned(pick[0])&&learned(pick[1])&&!learned(pick[2]));tested++
+ }
+ assert.equal(tested,24)
+ s.l=12;openPage('hero');tap('relearn');tap('talent16');tap('talent18');tap('talent23')
+ assert.deepEqual(s.talentPaths[2],[16,18,23]);assert.equal(critRate(),40);assert.equal(critBoost(),19);assert.equal(stepDelay(),1)
+ console.log('PASS 24 paths, 5 languages, staged picks, respec, cancel, class switches and rebirth')
+})
+
+test(function talentEffects(){
+ motion=false;Math.random=()=>.5
+ function setup(c,ids=[]){
+ Object.assign(s,{l:12,k:0,r:0,c,w:0,a:0,guard:0,m:3,h:90,e:{type:'wolf',h:1000,full:1000},place:'wild'})
+ s.talentPaths[c]=ids;render()
+ }
+ const gap=(magic=false,tech=false)=>{
+ const path=s.talentPaths[s.c],withPath=strikeBase(magic,tech);s.talentPaths[s.c]=[]
+ const delta=withPath-strikeBase(magic,tech);s.talentPaths[s.c]=path;return delta
+ }
+ setup(0,[0,2,6]);assert.equal(gap(),10);hit();assert.equal(gap(),3);s.h=42;assert.equal(gap(),13)
+ setup(0,[0,3,7]);assert.equal(gap(false,true),11);s.e.b=true;hit();assert.equal(s.h,82)
+ setup(0,[1,4,7]);assert.equal(guardLength(),3);hit();assert.equal(s.h,76)
+ setup(0,[1,5,6]);s.guard=1;assert.equal(gap(),6)
+ setup(1,[8,10,14]);s.e.b=true;assert.equal(gap(true,true),21)
+ setup(1,[8,11,15]);s.m=1;s.h=35;assert.equal(gap(true),10);hit(true);assert.equal(s.m,0);assert.equal(gap(true,true),10);hit(true,true);assert.equal(s.h,9)
+ setup(1,[9,12,15]);assert.equal(guardLength(),3);s.e.rare=1;hit();assert.equal(s.m,3)
+ s.k=1;s.e.b=true;s.e.phase=2;hit();assert.equal(s.m,3)
+ setup(1,[9,13,14]);s.guard=1;assert.equal(gap(true),6)
+ setup(2,[16,18,22]);s.e.h=499;assert.equal(gap(),9);Math.random=()=>.35;hit();assert(s.e.crit);assert.equal(s.e.h,499-29-9-1-19)
+ setup(2,[16,19,23]);assert.equal(gap(),8);hit(false,true);assert(!artReady());hit();assert(artReady())
+ setup(2,[17,20,22]);assert.equal(gap(false,true),5);hit(false,true);assert.equal(s.guard,1)
+ setup(2,[17,21,23]);hit();assert.equal(s.h,77)
+ console.log('PASS combat effects of all 24 talents')
 })
