@@ -2,7 +2,7 @@
 const fs=require('node:fs')
 const game=fs.readFileSync(__dirname+'/game.html','utf8').split('<script>')[1].split('</script>')[0]
 const stub="const assert=require('assert')\nclass E{\nsetAttribute(){}\nconstructor(){this.dataset={};this.style={setProperty(){}};this.children=[]}\nappend(...a){this.children.push(...a)}\nreplaceChildren(){this.parts=[];this.children=[]}\nset innerHTML(h){this.html=h;this.children=[];if(h.startsWith('<div><h3>'))this.children=[new E,new E]}\nget innerHTML(){return this.html||''}\nget firstChild(){return this.children[0]}\nget lastChild(){return this.children.at(-1)}\ninsertAdjacentHTML(pos,h){(this.parts??=[]).push(h);if(h.includes('undefined'))throw Error(h)}\n}\nconst store={},localStorage={setItem(){}},document={getElementById:id=>store[id]??=new E,createElement:()=>new E,documentElement:{dataset:{}},querySelector:k=>store[k]??=new E},scrollTo=()=>{},setInterval=()=>{}\nconst window={matchMedia:()=>({matches:true})}\n"
-function test(scenario){new Function('require',stub+'\n'+game+'\n;('+scenario.toString()+')()')(require)}
+function test(scenario,chosen=-1){new Function('require','CHOSEN',stub+'\n'+game+'\n;('+scenario.toString()+')()')(require,chosen)}
 test(function trophies(){
 ;L.value=1;motion=false;Math.random=()=>.5
 const btn=id=>actions.children.find(e=>e.dataset.id===id)
@@ -30,13 +30,14 @@ s.g=500;openPage('forge');tap('refine0');assert.equal(boost(0),4);assert.equal(s
 assert(!btn('refine0'));s.tav=1;s.rate=5;let chance=visitChance();s.rate=15;assert(visitChance()<chance)
 console.log('PASS loot, duplicates, equip limit, health clamp, forge, scale, breath, quest, class, tavern')
 })
-test(function campaign(){
+for(const chosenClass of [-1,0,1,2])test(function campaign(){
+s.c=Math.max(0,CHOSEN);let uses=0
 ;let state=1783;Math.random=()=>((state=state*16807%2147483647)/2147483647)
 let now=Date.now();Date.now=()=>now;motion=false;L.value=1
 let spent=0,healed=0,days=0,duels=0,walks=0,hits=0,gearcount=0,minHP=1,banked=0
 function tap(k){const el=actions.children.find(a=>a.dataset.id===k);if(!el||el.disabled)throw Error([k,s.place,s.k,s.l,s.h,s.g,s.turns]);el.onclick()}
 function rest(){if(s.h<max()||s.m<3){openPage('tavern');tap('royal');healed++}}
-function combat(){let i=0;while(s.e){tap(s.m?'fire':'attack');hits++;if(s.dead)throw Error("dead "+s.k);if(s.e)minHP=Math.min(s.h/max(),minHP);assert(++i<50)}}
+function combat(){let i=0;while(s.e){if(CHOSEN>=0&&artReady()){tap('art'+s.c);uses++}else tap(s.m?'fire':'attack');hits++;if(s.dead)throw Error("dead "+s.k);if(s.e)minHP=Math.min(s.h/max(),minHP);assert(++i<50)}}
 function nextDay(){if(s.turns===0){now+=period;days++;render()}}
 openPage('tavern');tap('own')
 for(let k=0;k<200;k++){
@@ -57,10 +58,10 @@ for(let k=0;k<200;k++){
  while(s.a<allowedTier()&&s.g>=20*(s.a+1))tap('armor')
  openPage('travel');actions.children[0].children[0].children[4].onclick();actions.children[0].children[1].children[0].onclick();openPage('wild');tap('dragon');combat()
 }
-console.log({k:s.k,rank:ranks[1][rankIndex()],walks,healed,duels,hits,days,minHP,cash:s.cash,renown:s.renown})
+if(CHOSEN>=0)assert(uses>0);console.log({classId:CHOSEN,uses,k:s.k,rank:ranks[1][rankIndex()],walks,healed,duels,hits,days,minHP,cash:s.cash,renown:s.renown})
 
 assert.equal(s.k,200)
-})
+},chosenClass)
 
 test(function fiveBeacons(){
  L.value=1;motion=false;Math.random=()=>.5
@@ -272,4 +273,41 @@ test(function livingWorld(){
  assert.equal(s.rareCount,6)
  for(let lang=0;lang<5;lang++){L.value=lang;s.secret=lang%3;openPage('wild');assert(!place.hidden);openPage('travel')}
  console.log('PASS 24 hours, weather in five cities, rare encounters and skills, hidden trails and delayed rewards')
+})
+
+test(function classAbilities(){
+ L.value=1;motion=false;Math.random=()=>.5
+ const btn=k=>actions.children.find(el=>el.dataset.id===k&&!el.hidden&&!el.disabled)
+ const tap=k=>{assert(btn(k),k);btn(k).onclick()}
+ function encounterFor(c,foe={}){
+ Object.assign(s,{c,guard:0,m:3,h:max(),place:'wild',e:{type:'wolf',full:900,h:900,...foe}})
+ render()
+ }
+ for(let c=0;c<3;c++){encounterFor(c);assert(!artReady());assert(!btn('art'+c))}
+ s.l=7;s.a=2;s.w=1
+ encounterFor(0)
+ tap('attack');const harm=max()-s.h
+ assert(btn('art0'));const base=strikeBase(false),before=s.e.h
+ tap('art0');assert.equal(before-s.e.h,base+2+4+4+4);assert.equal(max()-s.h,harm+Math.ceil(harm/2))
+ assert(!btn('art0'));tap('fire');assert(btn('art0'));tap('shield');assert(btn('art0'));tap('art0');assert.equal(s.guard,1)
+ encounterFor(1);s.m=1;render();tap('fire');assert.equal(s.m,0);assert(!btn('fire'))
+ assert(btn('art1'));let saved=btn('art1');tap('art1');assert.equal(s.m,0);assert(!btn('art1'))
+ let snapshot=JSON.stringify(s);saved.onclick();assert.equal(snapshot,JSON.stringify(s))
+ encounterFor(1,{b:true,phase:1});s.k=2;tap('fire');let hp=s.e.h;tap('art1');assert.equal(hp-s.e.h,strikeBase(true)+2);assert.equal(s.m,2)
+ encounterFor(2,{b:true,phase:2});s.k=1;hp=s.h;tap('art2');assert.equal(s.h,hp);assert.equal(s.m,3);assert.equal(s.e.phase,3)
+ assert(!btn('art2'));tap('fire');tap('attack');assert(!btn('art2'));tap('attack');assert(btn('art2'))
+ encounterFor(2,{rare:1,strikes:0});tap('shield');tap('art2');assert.equal(s.guard,2);assert.equal(s.e.strikes,1);assert.equal(s.m,2)
+ for(let c=0;c<3;c++){
+ encounterFor(c,{match:true,stage:2,type:'ember'})
+ if(c===0)tap('attack');if(c===1)tap('fire')
+ assert(btn('art'+c));s.e.h=1;let wins=s.ringWins;tap('art'+c);assert.equal(s.ringWins,wins+1);assert(!s.e)
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;openPage('hero');assert(actions.parts.join('').includes(t('art'+c)))
+ }
+ for(let r=0;r<6;r++)for(const magic of [true,false])for(const roll of [0,.999]){
+ Math.random=()=>roll;s.r=r;encounterFor(c,{rare:2,strikes:0});let expected=strikeBase(magic)+Math.floor(roll*5)+(c===2&&roll<.25?9:0)
+ tap(magic?'fire':'attack');assert.equal(900-s.e.h,expected)
+ }
+ }
+ console.log('PASS class unlock, cooldown, free echo, dodge, guard, arena, dragon phases, 72 damage checks')
 })
