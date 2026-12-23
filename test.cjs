@@ -193,3 +193,33 @@ test(function progression(){
  openPage('leisure');assert(ids(actions).includes('seals')&&ids(actions).includes('ring'))
  console.log('PASS beginner menu, unlocks, arena, daily cup, defeat, guilds, local fame, underworld and rebirth')
 })
+
+test(function guidedJourney(){
+ L.value=1;motion=false;Math.random=()=>.5
+ let now=Date.now();Date.now=()=>now
+ const controls=()=>[...actions.children,...($('menu').firstChild?.children||[]),...($('menu').lastChild?.children||[])]
+ const button=k=>controls().find(e=>e.dataset.id===k&&!e.disabled&&!e.hidden)
+ function tap(k){assert(button(k),k);button(k).onclick()}
+ function hint(k){assert.deepEqual(controls().filter(e=>e.dataset.suggest==='yes').map(e=>e.dataset.id),k?[k]:[])}
+ openPage('square');hint('wild');tap('wild');hint('forest')
+ $('tips').onclick();hint(null);assert($('trailTip').hidden)
+ $('tips').onclick();hint('forest');tap('forest');hint(null);tap('fire');hint('saga')
+ tap('saga');hint('claimLight');tap('claimLight');hint('travel')
+ let tickets=s.tickets;tap('travel');assert.equal(target,1);assert.equal(s.tickets,tickets)
+ $('back').onclick();assert.equal(s.place,'tasks');$('back').onclick();assert.equal(s.place,'wild')
+ $('back').onclick();assert.equal(s.place,'square')
+ tap('saga');tap('travel');actions.children[0].children[1].children[0].onclick()
+ assert.equal(s.zone,1);assert.equal(s.tickets,tickets-1);assert.equal(trail.length,0)
+ tap('saga');tap('forge');hint('work');tap('work');hint('saga')
+ s.q=12;s.litReady=false;openPage('square');hint('leisure');tap('leisure');hint('tasks');tap('tasks')
+ hint('quest');assert(button('quest').textContent.includes('100'));const g=s.g;tap('quest');assert.equal(s.q,2);assert.equal(s.g,g+100)
+ s.x=need();openPage('square');hint('yard');tap('yard');tap('travel');assert.equal(target,0);assert.equal(s.zone,1)
+ s.x=0;s.turns=0;s.tickets=0;s.g=0;s.h=max();s.m=3;s.tav=0
+ openPage('square');hint('tavern');tap('tavern');hint('supper');tap('supper');assert.equal(s.turns,3);assert(!button('supper'))
+ s.turns=0;render();assert(!button('supper'))
+ now+=period;render();assert.equal(s.turns,13);s.turns=0;render();assert(button('supper'))
+ s.turns=4;s.g=20;s.h=1;s.l=6;s.zone=0;openPage('wild');hint('tavern');tap('tavern');hint('royal');tap('royal');$('back').onclick();assert.equal(s.place,'wild')
+ openPage('leisure');tap('ring');s.h=1;render();tap('tavern');$('back').onclick();assert.equal(s.room,'ring')
+ for(let l=0;l<5;l++){L.value=l;s.turns=0;openPage('wild');tap('tavern');assert($('trailTip').textContent.length)}
+ console.log('PASS guide, disabled hints, return navigation, preselected route, payout, free recovery and daily reset')
+})
