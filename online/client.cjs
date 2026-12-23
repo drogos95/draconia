@@ -27,7 +27,10 @@ async function flow(){
    if(op==='work'){assert.equal(arg.job,1);assert.equal(arg.rev,2);wallet={...wallet,rev:3,bonus:0,coins:21,mask:3};return reply(wallet)}
    throw Error(op)
   }
-  if(!op)return reply({access_token:'only-memory',refresh_token:'dummy',expires_at:Date.now()/1000+600})
+  if(url.endsWith('/roads-nickname'))calls.push('nickname')
+  const rotate=url.includes('grant_type=refresh_token')
+  if(rotate)calls.push('rotate')
+  if(!op)return reply({access_token:'only-memory',refresh_token:rotate?'test-renewed':'test-session',expires_at:Date.now()/1000+600})
   assert.equal(o.headers.Authorization,'Bearer only-memory')
   calls.push(op)
   if(op==='info')return reply(profile)
@@ -75,25 +78,37 @@ async function flow(){
  await tap('‹ Назад');await tap('‹ Назад')
  online=false;await tap('Герой у хмарі');assert($('status67').textContent.includes('Офлайн'))
  online=true;await tap('Вийти з акаунта');assert($('near67').hidden)
+ await tap('Створити нового героя')
  assert.equal(fields().length,2)
  fields()[0].value='Зоря';fields()[1].value='abc'
  await tap('Створити й увійти');assert.equal(creates,0)
  fields()[1].value='Example-Only-123'
  await tap('Створити й увійти')
  assert.equal(creates,1);assert($('gate67').textContent.includes('Зоря'))
- assert.equal(storage.roadsNumber,'1234-5678-abcd-ef00')
+ assert.equal(storage.roadsNick69,'Зоря');assert(!storage.roadsNumber&&!storage.roadsSession69)
  assert(!JSON.stringify(storage).includes('Example-Only-123'));assert(!JSON.stringify(s).includes('1234-5678'))
  await tap('Вийти з акаунта')
- assert.equal(fields()[0].value,storage.roadsNumber)
+ assert.equal(fields()[0].value,'Зоря')
+ all().filter(e=>e.type==='checkbox').at(-1).checked=true
  fields()[1].value='Example-Only-123';await tap('Увійти')
  assert.equal(creates,1);assert($('gate67').textContent.includes('Зоря'))
+ assert(calls.includes('nickname'));assert.equal(JSON.parse(storage.roadsSession69).token,'test-session')
+ assert(!JSON.stringify(s).includes('test-session'))
+ syncSquare67=online67();await $('gate67').onclick()
+ assert(calls.includes('rotate'));assert.equal(JSON.parse(storage.roadsSession69).token,'test-renewed')
+ await tap('Забути мене на цьому пристрої');assert(!storage.roadsSession69)
  await tap('Вийти з акаунта');await tap('Створити нового героя')
  fields()[0].value='Рута';fields()[1].value='Example-Only-456';failLogin=true
  await tap('Створити й увійти')
  assert.equal(creates,2);assert.equal(fields()[0].value,'1234-5678-abcd-ef00')
  failLogin=false;fields()[1].value='Example-Only-456';await tap('Увійти')
  assert.equal(creates,2);assert($('gate67').textContent.includes('Рута'))
- await tap('Вийти з акаунта');await tap('Забути номер на пристрої')
+ await tap('Вийти з акаунта')
+ fields()[0].value='1234-5678-abcd-ef00';fields()[1].value='Example-Only-456'
+ all().filter(e=>e.type==='checkbox').at(-1).checked=true
+ await tap('Увійти');assert(storage.roadsSession69)
+ online=false;await tap('Вийти з акаунта');assert(!storage.roadsSession69)
+ online=true;await tap('Забути дані входу')
  assert(!storage.roadsNumber);assert.equal(fields()[0].value,'')
  assert(calls.includes('leave'));console.log('PASS online client',calls.join(','))
 }

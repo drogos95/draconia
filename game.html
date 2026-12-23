@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.68.1</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.69.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -722,7 +722,7 @@ html[data-motion=yes] .fires62 .lit62:nth-child(even){animation-delay:-1.7s}
 #net67{max-height:85dvh;overflow:auto;overflow-wrap:anywhere}#net67 label,#net67 section,#net67 small{display:block;margin:10px 0;line-height:1.45}#net67 label{color:#ead4a2}#net67 input{display:block;width:100%;min-width:0;font-size:16px;background:#102426;color:#fff4d9;border:1px solid #aa8a54;padding:11px;border-radius:10px;margin:6px 0}#net67 section{border-top:1px solid #c3995244;padding-top:10px}#net67 button,#near67{width:100%;margin:5px 0;min-height:46px;white-space:normal}#net67 #status67{color:#ffdb98}#near67[hidden]{display:none}#net67 select{width:100%;padding:9px;margin:10px 0}#net67 .filters68{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#net67 .filters68 button{margin:0}#net67 button{overflow-wrap:anywhere}</style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=near67 hidden></button><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 0.68.1 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 0.69.0 · Offline</small></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
@@ -6711,9 +6711,10 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  }
  return}}}
 let syncSquare67
-// Online accounts are optional. Never persist credentials or include them in a save.
+// Optional device session is isolated from the hero and cloud backups.
 function online67(){
  const base='https://qtdjympevcpzptzoehpc.supabase.co',key='sb_publishable_0649BglOTuPTQpH-QWA8ow_csy-65HY'
+ const gateway='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0ZGp5bXBldmNwenB0em9laHBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNTgxMTMsImV4cCI6MjExMzYzNDExM30.IbR4_qMDApAoBtYshribXMfn7BHdEJJaJUyrLEQhEwo'
  const box=$('net67'),gate=$('gate67'),near=$('near67'),out=$('status67'),body=$('body67')
  let session=null,me=null,busy=false,epoch=0,rev=0,pulse=false,lastZone=null,offset=0
  function add(parent,tag,value){
@@ -6743,6 +6744,7 @@ function online67(){
   add(body,'h3',title);box.scrollTop=0
  }
  function clear(){
+  forgetSession()
   epoch++;session=me=null;pendingName='';rev=offset=0;lastZone=null
   near.hidden=true;gate.textContent='Гра онлайн';login()
  }
@@ -6757,6 +6759,11 @@ function online67(){
    const val=await res.json().catch(()=>null)
    if(res.ok)return val
    const code=val?.message
+   if(val?.code==='23505')throw Error('Цей нік уже зайнятий. Обери інший.')
+   if(path.includes('roads-nickname')&&res.status!==429)throw Error(res.status===401?'Перевір нік і пароль.':'Вхід за ніком тимчасово недоступний.')
+   if(path.includes('grant_type=refresh_token')&&[400,401,403].includes(res.status)){
+    clear();throw Error('Сеанс завершився. Увійди ще раз.')
+   }
    if(code==='changed')throw Error('Дані змінилися. Онови біржу та перевір гаманець.')
    if(code==='requirements')throw Error('Бракує срібла або вичерпано денний ліміт. Онови біржу.')
    if(path.includes('roads-enroll')&&res.status!==429)throw Error('Реєстрація недоступна. Повтори пізніше.')
@@ -6771,39 +6778,68 @@ function online67(){
    throw Error('Дію не виконано. Онови дані й повтори.')
   }finally{clearTimeout(timer)}
  }
- let refreshing
+ let refreshing,device='',lastNick='',pendingName='',number=''
+ function stored(){
+  try{const a=JSON.parse(storage.roadsSession69||'null')
+   if(a&&typeof a.id==='string'&&a.id&&typeof a.token==='string'&&a.token)return a
+  }catch{}
+  return null
+ }
+ function forgetSession(){
+  try{if(device&&stored()?.id===device)delete storage.roadsSession69}catch{}
+  device=''
+ }
+ function persist(){
+  if(!device)return
+  try{
+   if(storage!==window.localStorage)throw Error()
+   storage.roadsSession69=JSON.stringify({id:device,token:session.refresh_token})
+  }catch{device='';say('Не вдалося запам’ятати вхід. Сеанс діє до перезапуску.')}
+ }
+ async function rotate(turn){
+  const renew=async()=>{
+   const prev=stored()
+   if(turn!==epoch||device&&prev?.id!==device)throw Error('Увійди ще раз.')
+   const result=await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:device?prev.token:session.refresh_token})
+   if(turn!==epoch||device&&stored()?.id!==device||!result?.access_token||!result.refresh_token)throw Error('Сеанс завершено.')
+   session=result;persist()
+  }
+  if(device&&window.navigator?.locks)return window.navigator.locks.request('roads-session',renew)
+  return renew()
+ }
+ window.addEventListener?.('storage',e=>{
+  if(device&&(e.key==='roadsSession69'||e.key===null)&&stored()?.id!==device){clear();if(box.open)say('Вхід змінено в іншій вкладці.')}
+ })
  async function rpc(op,arg={}){
   const turn=epoch
   if(!session)throw Error('Спершу увійди.')
   if(session.expires_at*1000<Date.now()+60000){
-   refreshing??=request('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token}).finally(()=>{refreshing=null})
-   const updated=await refreshing
-   if(epoch!==turn)throw Error('Сеанс завершено.')
-   session=updated
+   refreshing??=rotate(turn).finally(()=>{refreshing=null})
+   await refreshing
+   if(turn!==epoch)throw Error('Сеанс завершено.')
   }
   const isMarket=op.startsWith('market/')
   const result=await request('/rest/v1/rpc/'+(isMarket?'roads_market':'roads_online'),{op:isMarket?op.slice(7):op,arg},session.access_token)
   if(epoch!==turn)throw Error('Сеанс завершено.')
   return result
  }
- // Only the non-secret player number is remembered, separately from the hero.
- let number='',pendingName=''
- try{number=storage.roadsNumber||''}catch{}
- function remember(id){
-  number=id
-  try{if(id)storage.roadsNumber=id;else delete storage.roadsNumber}catch{}
+ try{number=storage.roadsNumber||'';lastNick=storage.roadsNick69||''}catch{}
+ function rememberNick(){
+  lastNick=me.name;pendingName=number=''
+  try{storage.roadsNick69=lastNick;delete storage.roadsNumber}catch{}
  }
  function nickname(raw){
   const v=raw.trim()
   if(!/^[a-zA-Z0-9А-Яа-яІіЇїЄєҐґŁłĄąĆćĘęŃńÓóŚśŹźŻżÄäÖöÜüß _-]{2,18}$/.test(v))throw Error('Ім’я має містити 2–18 літер, цифр, пробілів або дефісів.')
+  if(/^[a-f0-9]{16}$/i.test(v.replace(/[- ]/g,'')))throw Error('Нік не може виглядати як номер входу.')
   return v
  }
- function login(create=!number){
+ function login(create=!lastNick&&!number){
   page(create?'Новий герой онлайн':'Вхід у Драконію')
   if(session){button('Продовжити вхід',()=>profile(pendingName));button('Вийти з акаунта',logout);return}
-  const user=input(create?'Ім’я на площі':'Номер входу або пошта','text',create?18:254)
+  const user=input(create?'Нік на площі':'Нік, старий номер або пошта','text',create?18:254)
   user.autocomplete=create?'nickname':'username'
-  user.value=create?'':number
+  user.value=create?'':lastNick
   user.spellcheck=false
   const pwd=input(create?'Пароль · від 10 символів':'Пароль','password',create?72:128)
   pwd.autocomplete=create?'new-password':'current-password'
@@ -6811,7 +6847,11 @@ function online67(){
   check.type='checkbox';check.style.cssText='display:inline-block;width:auto;margin:0 8px 0 0;vertical-align:middle'
   check.onchange=()=>{pwd.type=check.checked?'text':'password'}
   add(reveal,'span','Показати пароль')
-  if(create)add(body,'small','Ім’я й місто видно на площі. Номер входу збережеться тут. Відновлення поштою немає.')
+  const choice=add(body,'label',''),stay=add(choice,'input','')
+  stay.type='checkbox';stay.style.cssText=check.style.cssText
+  add(choice,'span','Запам’ятати мене')
+  if(create)add(body,'small','Нік і місто видно на площі. Для входу знадобляться нік і пароль.')
+  if(!create&&number)button('Підставити старий номер',()=>{user.value=number})
   async function submit(){
    const password=pwd.value
    let username=user.value.trim()
@@ -6819,25 +6859,29 @@ function online67(){
     const name=nickname(username)
     if(password.length<10||new TextEncoder().encode(password).length>72)throw Error('Пароль має містити від 10 символів і до 72 байтів.')
     say('Створюю героя…')
-    const result=await request('/functions/v1/roads-enroll',{password},'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0ZGp5bXBldmNwenB0em9laHBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNTgxMTMsImV4cCI6MjExMzYzNDExM30.IbR4_qMDApAoBtYshribXMfn7BHdEJJaJUyrLEQhEwo')
+    const result=await request('/functions/v1/roads-enroll',{password},gateway)
     if(!/^[a-f0-9]{16}$/.test(result?.id))throw Error('Не вдалося отримати номер.')
     username=result.id.match(/.{4}/g).join('-')
-    remember(username);pendingName=name
+    number=username;pendingName=name
+    try{storage.roadsNumber=number}catch{}
     pwd.value=''
-    say('Номер створено. Входжу…')
+    say('Входжу…')
    }
    const id=username.toLowerCase().replace(/[- ]/g,'')
    const alias=/^[0-9a-f]{16}$/.test(id)
-   if((!alias&&!username.includes('@'))||password.length<8)throw Error('Перевір номер або пошту та пароль.')
+   if(!username||password.length<8)throw Error('Перевір нік і пароль.')
    const name=alias&&id===number.replaceAll('-','')?pendingName:''
    const data={email:alias?'hero-'+id+'@player.draconia.invalid':username,password}
    pwd.value=''
    let account
-   try{account=await request('/auth/v1/token?grant_type=password',data)}
-   catch(e){if(create){login(false);throw Error('Номер уже створено. Введи пароль для входу. '+e.message)}throw e}
+   try{account=alias||username.includes('@')?await request('/auth/v1/token?grant_type=password',data):
+    await request('/functions/v1/roads-nickname',{name:nickname(username),password},gateway)}
+   catch(e){if(create){login(false);body.querySelector('input').value=number;throw Error('Номер створено. Введи пароль для входу. '+e.message)}throw e}
    if(!account?.access_token){login(false);throw Error('Вхід не вдався.')}
-   remember(alias?id.match(/.{4}/g).join('-'):'')
    session=account;epoch++;pendingName=name
+   try{delete storage.roadsSession69}catch{}
+   device=stay.checked?crypto.randomUUID():''
+   persist()
    say('Відкриваю профіль…')
    try{await profile(name)}catch(e){login(false);throw e}
   }
@@ -6845,32 +6889,36 @@ function online67(){
   start.className='on'
   pwd.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();start.click()}}
   button(create?'Уже є акаунт? Увійти':'Створити нового героя',()=>login(!create))
-  if(!create&&number)button('Забути номер на пристрої',()=>{remember('');pendingName='';login(false)})
+  if(!create&&(lastNick||number))button('Забути дані входу',()=>{
+   lastNick=number=pendingName=''
+   try{delete storage.roadsNick69;delete storage.roadsNumber;delete storage.roadsSession69}catch{}
+   login(false)
+  })
  }
  async function profile(name=''){
-  const p=name?await rpc('join',{name}):await rpc('info')
+  let p,warning=''
+  try{p=name?await rpc('join',{name}):await rpc('info')}
+  catch(e){
+   if(!name||!e.message.includes('зайнятий'))throw e
+   pendingName='';warning=e.message;p={}
+  }
   if(!p.id){
-   page('Як тебе називати?')
-   const name=input('Ім’я героя на площі','text',18)
-   add(body,'small','Інші гравці бачитимуть це ім’я, номер героя й місто, коли ти на площі. Вибери псевдонім без особистих даних.')
+   page('Обери нік');say(warning)
+   const name=input('Нік на площі','text',18)
+   add(body,'small','Це буде твій нік для входу. Пароль залишається той самий.')
    button('Вийти на площу онлайн',async()=>{
     const v=nickname(name.value)
-    me=await rpc('join',{name:v});home();beat()
+    me=await rpc('join',{name:v});rememberNick();home();beat()
    })
    button('Вийти з акаунта',logout)
-  }else{me=p;pendingName='';home();beat()}
+  }else{me=p;rememberNick();home();beat()}
  }
  const who=p=>p.name+' #'+p.id
  function home(){
   if(!me)return session?profile(pendingName):login()
   page(who(me));gate.textContent='Онлайн · '+who(me)
-  if(number){
-   button('Номер входу · '+number,async()=>{
-    try{await navigator.clipboard.writeText(number);say('Номер скопійовано. Збережи його для входу на іншому пристрої.')}
-    catch{say('Збережи номер входу · '+number)}
-   })
-  }
-  add(body,'small',number?'Перед зміною пристрою збережи номер входу й онови хмарну копію.':'Перед зміною пристрою онови хмарну копію.')
+  add(body,'small','Вхід за ніком · '+me.name+(device?' · Автовхід увімкнено':''))
+  if(device)button('Забути мене на цьому пристрої',()=>{forgetSession();home();say('Після перезапуску знадобиться пароль.')})
   button('Міська біржа · таверни й замки',exchange)
   button('Герой у хмарі',cloud)
   if(onSquare())button('Хто на площі',()=>town(0))
@@ -6983,6 +7031,7 @@ function online67(){
   button('Оновити',()=>directory(k,z,filter,start))
  }
  async function logout(){
+  forgetSession()
   try{if(me)await rpc('leave');await request('/auth/v1/logout?scope=local',{},session.access_token)}
   finally{clear()}
  }
@@ -6997,7 +7046,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'0.68.1',state:s}
+   const data={app:'draconia',format:1,version:'0.69.0',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })
@@ -7081,7 +7130,16 @@ function online67(){
   box.showModal();busy=true
   try{await fn()}catch(e){say(e.message)}finally{busy=false}
  }
- gate.onclick=()=>open(home)
+ const saved=stored()
+ let resuming
+ async function resume(){
+  device=saved.id
+  session={refresh_token:saved.token,expires_at:0}
+  try{await profile()}
+  catch(e){if(!me){session=null;device='';login(false);say(e.message)}}
+ }
+ if(saved)resuming=resume()
+ gate.onclick=()=>open(async()=>{if(resuming){say('Відновлюю вхід…');await resuming;resuming=null}await home()})
  near.onclick=()=>open(()=>town(0))
  $('leave67').onclick=()=>box.close()
  box.onclose=()=>{if(!session)body.replaceChildren()}

@@ -6,7 +6,7 @@ declare
 begin
  insert into auth.users(id) values(u);
  with batch as (insert into auth.users(id) select gen_random_uuid() from generate_series(1,100) returning id),
- owners as (insert into roads.player(uid,name) select id,'Tester' from batch returning pid),
+ owners as (insert into roads.player(uid,name) select id,'T'||row_number() over() from batch returning pid),
  balances as (insert into roads.purse(pid) select pid from owners returning pid)
  insert into roads.venue(pid,kind,zone,title,visits,fund)
  select pid,kind,2,'Обрій',case when pid%2=0 then 0 else 50 end,case when kind='keep' then 1 else 0 end

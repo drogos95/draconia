@@ -5,7 +5,7 @@ declare u uuid:=gen_random_uuid(); v jsonb; n int; seen_ids int[]:='{}';
 begin
  insert into auth.users(id) values(u);
  with batch as (insert into auth.users(id) select gen_random_uuid() from generate_series(1,1000) returning id)
- insert into roads.player(uid,name,zone,seen) select id,'Tester',0,now() from batch;
+ insert into roads.player(uid,name,zone,seen) select id,'T'||row_number() over(),0,now() from batch;
  set local role authenticated;
  perform set_config('request.jwt.claim.sub',u::text,true);
  perform public.roads_online('join','{"name":"Тест"}');
