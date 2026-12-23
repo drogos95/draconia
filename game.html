@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.39.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.40.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -405,10 +405,30 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 .innRace progress{grid-column:1/-1;accent-color:#76b8ac;width:100%;height:7px}
 .innRace .raceLine:first-of-type progress{accent-color:#ecbf73}
 .innRace small{color:#b6cac5;line-height:1.35}
+#secretCard .gateView{grid-column:1/-1;padding:0 12px;border:1px solid #95805987;border-radius:12px;background:linear-gradient(120deg,#28353b,#16252d);color:#d6dfdb}
+.gateView summary{cursor:pointer;color:#f5d394;padding:13px 0;font:600 17px Georgia,serif}
+.gateView p{font:15px/1.42 system-ui;margin:0 0 8px}
+.gateView small{display:block;color:#b6d7cf;margin-bottom:10px}
+#secretCard .gateView button{width:100%;margin:0 0 12px}
+#secretCard .gateView button small{margin-bottom:0}
+#banner.art.opponent[data-gate="0"]:before{filter:hue-rotate(125deg) saturate(.78)}
+#banner.art.opponent[data-gate="1"]:before{filter:sepia(.6) saturate(.72)}
+#banner.art.opponent[data-gate="2"]:before{filter:saturate(1.4)}
+.gateScene{position:relative;isolation:isolate;overflow:hidden;height:88px;margin:0 0 12px;border-radius:7px;box-shadow:inset 0 0 22px #070e18}
+.gateScene:before,.gateScene:after{content:"";position:absolute;inset:0}
+.vista0{background:radial-gradient(circle at 58% 30%,#fffae6 0 12px,#b6dff770 13px,transparent 50px),linear-gradient(#122036,#709ba6 64%,#254f60 65%,#071726)}
+.vista0:after{top:65%;background:repeating-linear-gradient(176deg,transparent 0 3px,#102c41 4px 6px),radial-gradient(ellipse 13% 90% at 58% 40%,#fff6d1,transparent)}
+.vista0:before,.vista2:before{background:#0a1923;clip-path:polygon(0 0,18% 46%,24% 32%,37% 57%,47% 65%,68% 64%,80% 35%,85% 42%,100% 5%,100% 79%,75% 65%,32% 65%,0 84%)}
+.vista1{background:repeating-linear-gradient(0deg,#150f0c 0 4px,#ad7446 5px,transparent 7px 27px),repeating-linear-gradient(90deg,#3a3123 0 4px,#be915f 5px,#46201b 6px 13px,#24191b 14px,#213c39 15px 26px)}
+.vista1:before{inset:12px 43% -12px;border-radius:50% 50% 0 0;border:5px solid #36251e;background:linear-gradient(#161520,#f5b665);box-shadow:0 0 18px #ffac58}
+.vista1:after{background:radial-gradient(ellipse at center,transparent 18%,#0b0c15ca)}
+.vista2{background:radial-gradient(ellipse at 50% 70%,#ffcc63,#b94216 30%,#281329 68%,#10151e)}
+.vista2:before{background:#201720}
+.vista2:after{background:linear-gradient(#321d23 40%,#140f19);clip-path:polygon(0 60%,55% 64%,35% 78%,51% 82%,25% 100%,72% 100%,62% 82%,44% 77%,56% 64%,100% 60%,100% 100%,0 100%)}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.39.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.40.0 · Offline</small></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -639,18 +659,18 @@ function hit(magic=false,tech=false){
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
  if(s.r===5)s.h=Math.min(max(),s.h+3)
-s.e.h-=d;if(s.e.h<=0){if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';s.k++;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+ranks[+L.value][rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';s.k++;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+ranks[+L.value][rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  const gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
- const xp=Math.round(((s.r===0?2:0)+8+s.l*4+tough*2+(s.e.deep?10:0))*benefit()*(1+.08*boost(3)+.04*bond(1)+.04*guildBonus(2))*(s.e.deep&&s.zone===3?1.25:1))
+ const xp=(!s.e.deep&&!s.e.ambush?gift(1):0)+Math.round(((s.r===0?2:0)+8+s.l*4+tough*2+(s.e.deep?10:0))*benefit()*(1+.08*boost(3)+.04*bond(1)+.04*guildBonus(2))*(s.e.deep&&s.zone===3?1.25:1))
  const prev=s.x
  s.g+=gg;s.x+=xp;s.cityScore[s.zone]++;if(s.club>=0)s.clubXP[s.club]=Math.min(40,s.clubXP[s.club]+1)
  if(s.l===15)s.x=Math.min(s.x,need())
  const drop=takeLoot(s.e.type,s.e.deep),potion=Math.random()<.18
  if(potion)s.p++
  s.msg='victory';s.detail='+'+gg+' ⬡ · +'+(s.x-prev)+' XP'+(potion?' · '+t('potion')+' +1':'')+(drop?'\n'+drop:'');finishWild()
- const regen=Math.min(amuBonus(2),max()-s.h)
+ const regen=Math.min(amuBonus(2)+(!s.e.deep&&!s.e.ambush?gift(0):0),max()-s.h)
  if(regen>0){s.h+=regen;s.detail+=' · +'+regen+' HP'}
  finishDen()
  findFable()
@@ -659,7 +679,7 @@ s.e.h-=d;if(s.e.h<=0){if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=n
  s.e=null;s.guard=0;return}
  if(dodge){
  if(move)tickDragon(move,magic)
- if(inDen())s.e.beat=safeCount(s.e.beat)+1
+ if(inDen()||keeper()>=0)s.e.beat=safeCount(s.e.beat)+1
  if(validKind(s.e.rare)>=0)s.e.strikes=safeCount(s.e.strikes)+1
  s.detail=t('evaded');return
  }
@@ -669,7 +689,7 @@ s.e.h-=d;if(s.e.h<=0){if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=n
  if(rush)a=Math.ceil(a/2)
  else if(s.c===0&&trainedArt())s.e.technique=0
  a=Math.max(1,a-amuBonus(3))
- s.h-=a;s.detail=`−${d} / −${a} HP`;if(s.h<=0){if(s.e.match)return ringResult(false);if(s.e.mentor){s.e=null;s.h=1;s.guard=0;s.msg='lost';s.detail='';return}if(s.reprieve){s.reprieve=false;s.h=1;s.e.savedHit=true;return}
+ s.h-=a;s.detail=`−${d} / −${a} HP`;if(s.h<=0){if(s.e.match)return ringResult(false);if(s.e.mentor||keeper()>=0){const keeperBefore=keeper();s.e=null;s.h=1;s.guard=0;s.msg=keeperBefore>=0?'gateLost':'lost';s.detail='';return}if(s.reprieve){s.reprieve=false;s.h=1;s.e.savedHit=true;return}
  s.e=null;s.guard=0;s.lostPurse=Math.ceil(s.g/2);s.g=Math.floor(s.g/2);s.h=0;s.dead=true;s.sp=0;s.msg='dead';s.detail=''}}
 const words=(...a)=>a[+L.value];
 s.crew=s.crew||[];s.exReports=s.exReports||[];
@@ -746,7 +766,7 @@ function portrait(foe){
  const post=!s.e&&!s.dead&&['victory','ready','trained','rebirth'].includes(s.msg)
  const kind=foe||(post?s.lastEnemy:null)
  const i=foes.indexOf(kind),bar=$('banner')
- bar.dataset.opponent=i<0?'':kind
+ bar.dataset.gate='';bar.dataset.opponent=i<0?'':kind
  const den=s.e?s.e.den:post?s.lastDen:-1
  bar.dataset.den=validDen(den)?'yes':''
  if(validDen(den)){
@@ -775,6 +795,12 @@ function portrait(foe){
  if(post){
  $('over').textContent=t(s.msg==='ready'?'victory':s.msg)
  $('title').textContent=t(kind==='boss'&&dragonId(s.lastWyrm)?'wyrm'+s.lastWyrm:kind)
+ }
+ const gate=s.e?keeper():post?validKind(s.lastKeeper):-1
+ if(gate>=0){
+ bar.dataset.gate=String(gate)
+ $('over').textContent=(post?t('victory')+' · ':'')+t('rift'+gate)
+ $('title').textContent=t('gate'+gate)
  }
 }
 function news(id){
@@ -1062,7 +1088,12 @@ function directions(){
  }
  if(s.e){
   if(s.h*3<=max()&&s.e.h>Math.max(strikeBase(false),s.m?strikeBase(true):0)&&mark('potion',t('potion')+' · +'+potionHP()+' HP'))return
-  if(danger()&&[0,1,5].includes(element())&&mark('shield'))return
+  if(keeper()>=0){
+ const magic=weakSpot().magic&&s.m>0
+ if(artReady()&&magic===(s.c===1)&&mark('art'+s.c))return
+ mark(magic?'fire':'attack');return
+ }
+ if(danger()&&[0,1,5].includes(element())&&mark('shield'))return
   if(s.e.b&&danger()&&[3,8].includes(element())&&(element()===3||s.e.lastMagic)&&mark('attack'))return
   if(s.e.b&&danger()&&[2,4,7,8].includes(element())&&mark('fire'))return
   if(s.e.h<=strikeBase(false)&&(started()||!s.m)&&mark('attack'))return
@@ -1333,6 +1364,74 @@ trailSecret|Тайная тропа|Таємна стежка|Hidden trail|Ukryt
  const [k,...v]=rec.split('|');D[k]=v
 }
 const validKind=n=>[0,1,2].includes(n)?n:-1
+for(const row of `rift0|Озеро под луной|Озеро під місяцем|Moonlit lake|Księżycowe jezioro|Mondsee
+rift1|Архив эха|Архів відлуння|Echo archive|Archiwum echa|Echoarchiv
+rift2|Сердце вулкана|Серце вулкана|Volcano heart|Serce wulkanu|Vulkanherz
+gate0|Лада Иней|Лада Іній|Lada Frost|Łada Szron|Lada Frost
+gate1|Немой рыцарь|Німий лицар|Silent knight|Niemy rycerz|Stummer Ritter
+gate2|Мастер Пепла|Майстер Попелу|Ash master|Mistrz popiołu|Aschemeister
+lore0|На дне колодца видна луна. Из отражения лучница зовёт на поединок.|На дні криниці видно місяць. Із відображення лучниця кличе на двобій.|An archer in the moon’s reflection challenges you.|Łuczniczka w odbiciu księżyca wyzywa cię na pojedynek.|Im Spiegelbild des Mondes fordert dich eine Bogenschützin heraus.
+lore1|За полкой шепчут книги. Рыцарь у двери меняет стойку после каждого удара.|За полицею шепочуть книжки. Лицар біля дверей змінює стійку після кожного удару.|Books whisper behind a shelf. The knight changes stance after every hit.|Księgi szepczą. Rycerz zmienia postawę po każdym ciosie.|Bücher flüstern. Der Ritter wechselt nach jedem Treffer die Haltung.
+lore2|Под горном пульсирует камень. Чародей питается огнём.|Під горном пульсує камінь. Чаклун живиться вогнем.|A stone pulses under the forge. The sorcerer feeds on fire.|Pod paleniskiem pulsuje kamień. Czarodziej żywi się ogniem.|Ein Stein pulsiert unter der Esse. Der Magier zehrt vom Feuer.
+charm0|Лунная капля|Місячна крапля|Moondrop|Kropla księżyca|Mondtropfen
+charm1|Перо летописца|Перо літописця|Chronicler’s quill|Pióro kronikarza|Chronistenfeder
+charm2|Искра недр|Іскра надр|Ember core|Iskra głębin|Glutkern
+gateFight|Вызвать стража|Викликати вартового|Challenge guardian|Wyzwij strażnika|Wächter fordern
+gateLost|Страж победил. Отдохни и вернись.|Вартовий переміг. Відпочинь і повертайся.|The guardian won. Rest and return.|Strażnik wygrał. Odpocznij i wróć.|Der Wächter siegt. Ruh dich aus und kehre zurück.
+gateRisk|Вместо находки. Проигрыш оставит 1 HP.|Замість знахідки. Після поразки залишиться 1 HP.|Replaces the find. Defeat leaves 1 HP.|Zamiast znaleziska. Po porażce zostaje 1 HP.|Statt des Fundes. Bei Niederlage bleibt 1 HP.
+gateChill|Каждый второй ответ +7|Кожна друга відповідь +7|Every second counter +7|Co druga kontra +7|Jeder zweite Konter +7
+gateBurn|Ответ на огонь +5|Відповідь на вогонь +5|Counter to fire +5|Kontra na ogień +5|Konter auf Feuer +5
+gateBag|Дары стражей · постоянно|Дари вартових · постійно|Guardian gifts · permanent|Dary strażników · stałe|Wächtergaben · dauerhaft
+wind0|Целебный ключ|Цілюще джерело|Healing spring|Źródło zdrowia|Heilquelle
+wind1|Блуждающий огонёк|Блукаючий вогник|Wandering light|Błędny ognik|Irrlicht
+wind2|Каменная кожа|Кам’яна шкіра|Stone skin|Kamienna skóra|Steinhaut`.split('\n')){
+ const [key,...v]=row.split('|');D[key]=v
+}
+s.gifts=safeCount(s.gifts)&7
+const gift=i=>(s.gifts>>i)&1
+const keeper=(e=s.e)=>validKind(e?.keeper)
+const boon=i=>[t('forest')+' +1 HP',t('forest')+' +1 XP',t('work')+' +1 ⬡'][i]
+const giftText=i=>gift(i)?'+3 '+t('dust'):t('charm'+i)+' · '+boon(i)
+function giftBag(){
+ if(!s.gifts)return
+ actions.insertAdjacentHTML('beforeend',heading('gateBag'))
+ for(let i=0;i<3;i++)if(gift(i))line('◆ '+t('charm'+i),boon(i))
+}
+function gateRule(i,second=false){
+ const bonus=t(i===0||i===1&&second?'fire':'noFire')+' +10'
+ return bonus+(i===1?'':' · '+t(i===0?'gateChill':'gateBurn'))
+}
+function gatePreview(node,i){
+ if(s.l<3||!s.turns)return
+ const wind=validKind(s.wind)<0?i:s.wind
+ const boostLine=t('wind'+wind)+' · '+['+10 HP','+1 MP',t('shield')+' ×1'][wind]
+ const wrap=document.createElement('details')
+ wrap.className='gateView'
+ wrap.open=gateOpen===i
+ wrap.innerHTML='<summary>◇ '+t('rift'+i)+'</summary>'+(art?'<div class="gateScene vista'+i+'" aria-hidden="true"></div>':'')+'<p>'+t('lore'+i)+'</p><small>'+boostLine+'</small><p>'+t('gate'+i)+' · '+gateRule(i)+'</p><small>'+t('gateRisk')+'</small>'
+ wrap.ontoggle=()=>{if(wrap.isConnected)gateOpen=wrap.open?i:-1}
+ const btn=document.createElement('button')
+ btn.dataset.id='gateFight'
+ btn.innerHTML='<b>'+t('gateFight')+' · −1 '+t('turns')+'</b><small>◆ '+giftText(i)+'</small>'
+ btn.onclick=()=>{
+ if(btn.disabled||s.place!=='wild'||s.dead||s.e||moving||s.secret!==i||s.l<3||!s.turns)return
+ clock();btn.disabled=true;gateOpen=-1
+ const h=35+6*s.l+Math.min(40,2*s.k)
+ s.e={type:['reed','rook','ember'][i],keeper:i,h,full:h,beat:0}
+ if(wind===0)s.h=Math.min(max(),s.h+10)
+ if(wind===1)s.m=Math.min(3,s.m+1)
+ s.guard=wind===2?1:0
+ s.turns--;s.msg='combat';s.detail='';journal=[];render();scrollTo(0,0)
+ }
+ wrap.append(btn);node.append(wrap)
+}
+let gateOpen=-1
+function winGate(i){
+ s.msg='victory';s.detail='◆ '+giftText(i)
+ if(gift(i))s.shards+=3
+ s.gifts|=1<<i
+ s.secret=-1;s.e=null;s.guard=0
+}
 s.secret=validKind(s.secret)
 s.promiseKind=validKind(s.promiseKind)
 s.promiseLeft=Math.min(3,safeCount(s.promiseLeft))
@@ -1394,7 +1493,7 @@ function finishWild(){
  if(id<0)return
  s.rareCount++;s.shards++
  s.detail+='\n◆ '+t('rare'+id)+' · +1 '+t('dust')
- if(s.secret<0&&s.promiseKind<0){s.secret=id;s.detail+=' · '+t('trailSecret')}
+ if(s.secret<0&&s.promiseKind<0){s.secret=id;s.wind=Math.floor(Math.random()*3);s.detail+=' · '+t('trailSecret')}
 }
 function hiddenTrail(){
  const node=$('secretCard'),id=s.secret
@@ -1412,13 +1511,14 @@ function hiddenTrail(){
  el.innerHTML='<b>'+t(later?'aid'+id:'takeNow')+'</b><small>'+prize(id,later)+(later?' · '+t('laterWin'):'')+'</small>'
  el.onclick=()=>{
  if(s.place!=='wild'||s.e||s.dead||s.secret!==id)return
- s.secret=-1
+ s.secret=-1;gateOpen=-1
  if(later){s.promiseKind=id;s.promiseLeft=3;s.msg='wild';s.detail=''}
  else{s.msg='reward';s.detail=prize(id,false,true)}
  render()
  }
  node.append(el)
  }
+ gatePreview(node,id)
 }
 
 for(const row of `vault0|Подземный рынок|Підземний ринок|Sunken market|Podziemny targ|Tiefenmarkt
@@ -1524,6 +1624,8 @@ function enterDen(){
  s.e.full=s.e.h;s.msg='dungeon';s.detail=''
 }
 function weakSpot(){
+ const i=keeper()
+ if(i>=0)return {magic:i===0||i===1&&secondBeat(),amount:10}
  if(!inDen())return null
  if(s.e.den===14)return {magic:secondBeat(),amount:12}
  if(s.e.den%3===2)return null
@@ -1541,6 +1643,11 @@ function denWarning(){
  return ''
 }
 function denCounter(a,magic){
+ if(keeper()>=0){
+ const extra=keeper()===0&&secondBeat()?7:keeper()===2&&magic?5:0
+ s.e.beat=safeCount(s.e.beat)+1
+ return a+extra
+ }
  if(!inDen())return a
  const id=s.e.den,second=secondBeat()
  s.e.beat=safeCount(s.e.beat)+1
@@ -2062,7 +2169,7 @@ const hasRune=i=>!!(s.runes&(1<<i))
 const potionHP=()=>hasRune(0)?35:25
 const starStat=i=>['HP +8',t('bonusHit')+' +3',t('defence')+' +2'][i]
 const starTitle=i=>t('star'+i)
-const workPay=()=>5+(s.zone===1?3:0)+boost(5)*2+Math.floor((s.smith+1)/5)+2*s.made
+const workPay=()=>5+gift(2)+(s.zone===1?3:0)+boost(5)*2+Math.floor((s.smith+1)/5)+2*s.made
 const starIcon=i=>art?'<i class="starIcon" aria-hidden="true" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></i>':''
 function starCard(i,extra=''){
  const title=i===3?t('starMetal')+' · '+ingots():starTitle(i)
@@ -2756,12 +2863,13 @@ function b(k,fn,disabled=false,extra=''){
  if(classes.includes(k))hint=t('pass'+classes.indexOf(k));if(races.includes(k))hint=skillOf(races.indexOf(k));if(k==='human'||k==='warrior')actions.insertAdjacentHTML('beforeend',heading(k==='human'?'race':'cls'))
  if([classes[s.c],races[s.r],'attack'].includes(k))el.className='on'
  el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled;el.hidden=!!disabled
- el.onclick=()=>{if(el.disabled)return;let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;if(enemy.b)s.lastWyrm=wyrm();s.lastEnemy=enemy.b?'boss':enemy.type;s.lastRare=validKind(enemy.rare);s.lastDen=inDen(enemy)?enemy.den:-1}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
+ const owner=s.e
+ el.onclick=()=>{if(el.disabled||owner!==s.e)return;let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;if(enemy.b)s.lastWyrm=wyrm();s.lastEnemy=enemy.b?'boss':enemy.type;s.lastKeeper=keeper(enemy);s.lastRare=validKind(enemy.rare);s.lastDen=inDen(enemy)?enemy.den:-1}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
  s.detail=t(s.msg)+' '+s.detail;s.msg=s.msg==='lostRing'?'escaped':s.dead?'spirit':s.e?'combat':'reward'
  }
  if(enemy?.crit&&!s.e&&s.msg==='victory')s.detail+=' · '+t('critical');if(ready()&&!s.e&&s.msg==='victory')s.msg='ready'
  if(!enemy&&s.e)journal=[]
- if(enemy)journal.unshift(t(k)+(enemy.crit?' · '+t('critical'):'')+(k==='art2'&&enemy.h>0?' · '+t('evaded'):'')+'   ·   '+t(inDen(enemy)?'den'+enemy.den:validKind(enemy.rare)>=0?'rare'+enemy.rare:enemy.b?'wyrm'+s.lastWyrm:enemy.type)+' −'+Math.min(enemy.full||999,Math.max(0,previous-Math.max(0,enemy.h)))+' HP   ·   '+t('hero')+' '+(s.h>=old?'+':'')+(s.h-old)+' HP')
+ if(enemy)journal.unshift(t(k)+(enemy.crit?' · '+t('critical'):'')+(k==='art2'&&enemy.h>0?' · '+t('evaded'):'')+'   ·   '+t(keeper(enemy)>=0?'gate'+keeper(enemy):inDen(enemy)?'den'+enemy.den:validKind(enemy.rare)>=0?'rare'+enemy.rare:enemy.b?'wyrm'+s.lastWyrm:enemy.type)+' −'+Math.min(enemy.full||999,Math.max(0,previous-Math.max(0,enemy.h)))+' HP   ·   '+t('hero')+' '+(s.h>=old?'+':'')+(s.h-old)+' HP')
  if(s.e)s.e.before=s.e.h
  if(journal.length>4)journal.length=4
  
@@ -2799,7 +2907,8 @@ function render(){
  $('notice').dataset.pulse=danger()?'yes':''
  if(s.e?.b)$('notice').textContent+='\n'+breathHint()
  if(s.e&&s.e.savedHit)$('notice').textContent+='\n'+t('grimSave')
- else if(s.e&&s.reprieve&&!s.e.mentor&&!s.e.match)$('notice').textContent+='\n✦ '+t('grimGift')
+ else if(s.e&&keeper()<0&&s.reprieve&&!s.e.mentor&&!s.e.match)$('notice').textContent+='\n✦ '+t('grimGift')
+ if(keeper()>=0)$('notice').textContent+='\n'+gateRule(keeper(),secondBeat())
  if(s.e&&denWarning())$('notice').textContent+='\n'+denWarning()
  if(s.e)$('notice').insertAdjacentHTML('beforeend','<progress aria-label="'+t(inDen()?'den'+s.e.den:foe)+' HP" max="'+(s.e.full||s.e.h)+'" value="'+s.e.h+'"></progress>')
  $('folk').hidden=true;if(p!=='square'||busy){visiting=null;reply='';playing=false}
@@ -2895,7 +3004,7 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  if(dest!==null&&dest!==s.zone&&(s.tickets||s.turns>1))routeRow(dest)
  else if(s.l<1+3*s.zone&&!(dest===s.zone&&s.beacons===2))routeRow(0)
  }b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);vaultButton();b('hunt',()=>{s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay;advanceJob(2)},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){if(s.room==='starShop')return starWorkshop();smithy();starEntry();relicPanel(true);return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h===max());if(s.made){actions.insertAdjacentHTML('beforeend',heading('starName'));for(let i=0;i<s.made;i++)starCard(i)}
- amuBag();relicPanel(false);return}if(s.place==='market'){market();return}if(s.place==='banking'){b('bank',()=>{s.g-=10;s.b+=10},s.g<10,' (10)');let amount=Math.min(10,s.b);b('withdraw',()=>{s.g+=amount;s.b-=amount},!amount,' ('+(amount||10)+')');return}}}
+ giftBag();amuBag();relicPanel(false);return}if(s.place==='market'){market();return}if(s.place==='banking'){b('bank',()=>{s.g-=10;s.b+=10},s.g<10,' (10)');let amount=Math.min(10,s.b);b('withdraw',()=>{s.g+=amount;s.b-=amount},!amount,' ('+(amount||10)+')');return}}}
 render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')

@@ -765,3 +765,45 @@ test(function commerce(){
  console.log('PASS 25 journeys, city demand, locked trades, stale prices, profit, rival guests, fair, offline day reset')
  }finally{Date.now=saved}
 })
+
+test(function guardians(){
+ motion=false;Math.random=()=>.5
+ const card=$('secretCard'),enter=()=>card.lastChild.lastChild
+ const button=id=>actions.children.find(el=>el.dataset.id===id)
+ const tap=id=>{const a=button(id);assert(a&&!a.disabled,id);a.onclick()}
+ s.l=2;s.secret=0;openPage('wild');assert.equal(card.children.length,2)
+ s.l=s.peak=5;s.turns=0;render();assert.equal(card.children.length,2)
+ s.turns=13;s.h=max();s.m=3;s.c=0;s.g=125
+ const pay=workPay()
+ for(let i=0;i<3;i++){
+ s.secret=i;s.wind=i;s.h=max()-15;s.m=2;render()
+ const stale=card.firstChild,attack=enter(),n=s.turns
+ attack.onclick();attack.onclick();stale.onclick()
+ assert.equal(s.turns,n-1);assert.equal(keeper(),i);assert.equal(s.secret,i)
+ if(i===0)assert.equal(s.h,max()-5)
+ if(i===1)assert.equal(s.m,3)
+ if(i===2)assert.equal(s.guard,1)
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;art=!!(lang%2);render()
+ assert.equal($('title').textContent,t('gate'+i))
+ assert($('notice').textContent.includes(gateRule(i,false)))
+ }
+ const old=s.h;s.guard=0
+ tap('attack');const loss=old-s.h;assert.equal(s.e.beat,1)
+ if(i===1)assert(weakSpot().magic)
+ const hp=s.h;tap(i===2?'fire':'attack');assert.equal(hp-s.h,loss+[7,0,5][i])
+ tap('flee');assert.equal(s.secret,i);assert(!gift(i))
+ enter().onclick();s.guard=0;s.h=1;tap('attack');assert(!s.dead&&!s.e);assert.equal(s.msg,'gateLost');assert.equal(s.h,1);assert.equal(s.g,125)
+ s.h=max();s.m=3;enter().onclick()
+ const q=s.q
+ while(s.e)actions.children.find(el=>el.dataset.suggest==='yes').onclick()
+ assert(gift(i));assert.equal(s.q,q);assert.equal(s.secret,-1);assert.equal($('title').textContent,t('gate'+i))
+ }
+ assert.equal(s.gifts,7);assert.equal(workPay(),pay+1)
+ s.secret=2;render();enter().onclick();s.e.h=1
+ const shards=s.shards,win=button('attack');win.onclick();win.onclick();assert.equal(s.shards,shards+3)
+ s.h=max()-10;const prev=s.x;s.e={h:1,full:2,type:'wolf'};hit()
+ assert.equal(s.h,max()-9);assert.equal(s.x-prev,31)
+ openPage('bag');s.e={type:'boss',b:true,h:1};hit();assert.equal(s.gifts,7)
+ console.log('PASS 3 guardians, 5 languages, retreat, defeat, suggested tactics, stale clicks, gifts, duplicates, rebirth')
+})
