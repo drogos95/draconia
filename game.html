@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.64.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.65.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -693,10 +693,16 @@ html[data-motion=yes] .fires62 .lit62:nth-child(even){animation-delay:-1.7s}
 .hand64 p{white-space:pre-line;font:14px/1.55 system-ui;overflow-wrap:anywhere}
 #actions .projects64 button{display:block;width:100%;text-align:left;margin:7px 0;min-height:48px}
 #actions .projects64 strong{color:var(--gold)}
+.age65{border:1px solid #ab905d70;border-radius:15px;background:linear-gradient(155deg,#283f39,#10212a);padding:13px;color:#e9dfc6;line-height:1.45;overflow-wrap:anywhere}
+.age65 summary{padding:5px;color:#edd49d;cursor:pointer}.age65 p{margin:8px 0}.age65 strong{display:block;text-align:center;font:600 22px Georgia,serif;color:#ffdf95}
+.age65 button{width:100%;min-height:46px;white-space:normal;margin:4px 0;padding:10px;color:#fff1ce;border:1px solid #d7b47477;background:#243b38;border-radius:10px}
+.crown65{border-color:#dab570;background:radial-gradient(ellipse at top,#70532c55,transparent 70%),#16272c;box-shadow:inset 0 0 26px #bd955326}
+.crown65:before{content:'♛';display:block;color:#e8bd73;text-align:center;font:38px Georgia,serif}
+.pin[data-age65=yes]{outline:2px solid #ffce71;outline-offset:3px}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.64.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.65.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -938,13 +944,14 @@ function hit(magic=false,tech=false){
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
  if(s.r===5)s.h=Math.min(max(),s.h+3)
-s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.oldStep64=0;s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';s.k++;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+ranks[+L.value][rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.oldStep64=0;s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';s.k++;turn65();s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+ranks[+L.value][rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  let gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
  let xp=(!s.e.deep&&!s.e.ambush?gift(1):0)+Math.round(((s.r===0?2:0)+8+s.l*4+tough*2+(s.e.deep?10:0))*benefit()*(1+.08*boost(3)+.04*bond(1)+.04*guildBonus(2))*(s.e.deep&&s.zone===3?1.25:1))
  const prev=s.x
  gg+=bonus57(1);xp+=bonus57(3)
+ if(!s.e.ambush&&!s.e.deep)xp+=effects65().xp
  if(tonic(2))xp+=Math.round(xp*drinkPower(2)/100)
  if(!s.e.ambush&&site64()===2)xp+=4
  if(tonic(3))gg+=Math.min(coinLimit(s.brewLevel),Math.round(gg*drinkPower(3)/100))
@@ -1354,6 +1361,7 @@ function drawMap(){
  const a=document.createElement('button');a.className='pin'+(i===s.zone?' current':'')+(i===target?' selected':'')
  a.style.setProperty('left',points[i][0]+'%');a.style.setProperty('top',points[i][1]+'%')
  a.innerHTML='<i></i><span>'+(!art&&i===s.zone?'● ':'')+t('n'+i)+'</span>'
+ if(now65()?.z===i)a.dataset.age65='yes'
  a.dataset.light62=i<s.beacons?'lit':'dim'
  a.setAttribute('aria-label',cities[i][+L.value]+' · '+text62(i<s.beacons?'lit':'dim')+(i===s.zone?' · '+t('here'):''))
  a.setAttribute('aria-pressed',String(i===target))
@@ -1365,6 +1373,8 @@ function drawMap(){
  info.innerHTML='<div class="line"><span>'+t('ticket')+' <b>'+s.tickets+'/'+ticketCap()+'</b></span><span>'+t('visited')+' <b>'+s.visited.length+'/5</b></span></div><p>'+(chosen?city()+' → '+cities[target][+L.value]:t('here')+' · '+city())+'</p><small>'+(!have?t('noRoute'):chosen?mapReason(target)+' · '+t('guideTrip')+' · 1 '+cost:t('choose'))+'</small>'
  info.innerHTML+='<p>'+text62((chosen?target:s.zone)<s.beacons?'lit':'dim')+' · '+skyText(chosen?target:s.zone)+' · '+t('perk'+(chosen?target:s.zone))+'</p>'+(!chosen&&s.beacons<5?'<small>'+chapterAction()+'</small>':'')
  if((access64('events')||todayEvent())&&liveKind()===2&&!todayEvent()?.done&&s.dishes>=2)info.innerHTML+='<small>◆ '+t('live2')+' · '+marketName(fairCity())+' · −2 '+t('dishes')+'</small>'
+ const region=chosen?target:s.zone
+ if(now65()?.z===region||policy65(region))info.innerHTML+='<small>✦ '+local65(region)+'</small>'
  const localInn=innAt(chosen?target:s.zone)
  if(localInn)info.innerHTML+='<small>'+t('innMine')+' · '+shortText(localInn.house,28).replaceAll('&','&amp;')+' · ★ '+localInn.tav+' · '+localInn.cash+' ⬡</small>'
  if(s.clanName&&s.fort)info.innerHTML+='<small>◆ '+territory(chosen?target:s.zone)+'</small>'
@@ -3284,12 +3294,13 @@ function path62(){
  payout(root)
 }
 function notes62(){
+ chronicle65(actions,false)
  const history=document.createElement('details')
  history.className='wide taproom'
  history.innerHTML='<summary>'+text62('history')+' · '+s.beacons+'/5</summary>'+cities.slice(0,5).map((names,i)=>'<p><b>'+names[+L.value]+' · '+text62(i<s.beacons?'lit':'dim')+'</b>'+(i<s.beacons?'<br>'+words(...tales62[5+i]):i===s.beacons?'<br>'+t('story'+i):'')+'</p>').join('')
  actions.append(history)
  const job=activeJob()
- actions.insertAdjacentHTML('beforeend','<h3>'+text62('local')+'</h3>')
+ if(job||access64('locals')||!started())actions.insertAdjacentHTML('beforeend','<h3>'+text62('local')+'</h3>')
  if(job){
  row(errands[job.id]===1?'forge':'wild',pname(job.id)+' · '+jobText(job.id,job.n))
  actions.lastChild.dataset.id='favor62'
@@ -3309,8 +3320,8 @@ function notes62(){
  }
  actions.append(el);count++
  })
- if(!count&&!job&&started())row('square',text62('noJobs'))
- else if(!count&&!job)actions.insertAdjacentHTML('beforeend','<p>'+t('firstSteps')+'</p>')
+ if(!count&&!job&&started()&&access64('locals'))row('square',text62('noJobs'))
+ else if(!count&&!job&&!started())actions.insertAdjacentHTML('beforeend','<p>'+t('firstSteps')+'</p>')
 }
 const already62=()=>s.beaconTrade?.[s.zone]===s.day
 function innStory62(){
@@ -3554,8 +3565,129 @@ function districtsPanel64(){
 
 let projectOpen64=false
 let tab64=-1,hubEpoch64=0,bookOpen64=false
+// One active crisis. Each city keeps its last decision across rebirths.
+const tales65=[
+['Зола покрыла поля. Мельники просят помощи.','Попіл укрив поля. Мірошники просять допомоги.','Ash covers the fields. The millers need help.','Popiół pokrył pola. Młynarze proszą o pomoc.','Asche bedeckt die Felder. Die Müller bitten um Hilfe.'],
+['В гавани лихорадка. Не хватает лекарств.','У гавані спалахнула гарячка. Бракує ліків.','Fever spreads in the port. Medicine runs low.','W porcie szerzy się gorączka. Brakuje leków.','Im Hafen grassiert Fieber. Arznei wird knapp.'],
+['Праздник фонарей. Прибыли купцы.','Свято ліхтарів. На торг прибули купці.','Merchants arrive for the lantern festival.','Kupcy przybyli na święto lampionów.','Händler kommen zum Laternenfest.'],
+['Рухнул мост. Торговля замерла.','Обвалився міст. Торгівля завмерла.','The bridge fell. Trade has stalled.','Most runął. Handel zamarł.','Die Brücke ist eingestürzt. Der Handel ruht.'],
+['Открыт горный перевал. Нужны проводники.','Відкрився гірський перевал. Потрібні провідники.','A mountain pass opens. Guides are needed.','Przełęcz jest otwarta. Potrzeba przewodników.','Der Pass ist offen. Bergführer gesucht.']]
+const chron65=()=>words('Летопись','Літопис','Chronicle','Kronika','Chronik')
+function era65(k=s.k){
+ const n=k-1,z=n%5,i=(z+Math.floor(n/5))%5,b=Math.floor(n/25)%2
+ return {k,z,i,p:[2,4,-3,3,-2][i]*(b+1),w:[1,2,3,-2,2][i],xp:[2,3,1,4,5][i]+b}
+}
+function now65(){return s.k>0&&s.age65===s.k?era65():null}
+function policy65(z){
+ const v=s.towns65?.[z]
+ return v===1||v===2?v:0
+}
+function effects65(z=s.zone){
+ const a=now65(),here=a?.z===z,plan=policy65(z)
+ return {price:12+(here?a.p:0),w:(here?a.w:0)+(plan===1?3:0),xp:(here?a.xp:0)+(plan===2?4:0)}
+}
+function turn65(){
+ s.age65=s.k;tab64=-1
+ s.logs65=(Array.isArray(s.logs65)?s.logs65:[]).filter(r=>Number.isInteger(r?.k)&&r.k>0&&r.k<s.k&&[0,1,2].includes(r.plan)).slice(-199)
+ s.logs65.push({k:s.k,plan:0,old:policy65(era65().z)})
+ s.towns65=Array.from({length:5},(_,i)=>policy65(i))
+}
+function decision65(plan){
+ const names=[
+ ['Помочь ремесленникам','Підтримати ремісників','Support artisans','Wesprzyj rzemieślników','Handwerk fördern'],
+ ['Обучить следопытов','Навчити слідопитів','Train scouts','Wyszkol zwiadowców','Späher ausbilden']]
+ return words(...names[plan-1])+' · '+(plan===1?t('work')+' +3 ⬡':t('forest')+' +4 XP')
+}
+function local65(z){
+ const e=effects65(z)
+ return t('buyPotion')+' '+e.price+' ⬡ · '+t('work')+' '+(e.w>=0?'+':'')+e.w+' ⬡ · '+t('forest')+' +'+e.xp+' XP'
+}
+function story65(a){
+ return cities[a.z][+L.value]+' · '+words(...tales65[a.i])
+}
+function put65(root,tag,text){
+ const el=document.createElement(tag);el.textContent=text;root.append(el);return el
+}
+function homeLetter65(a,log){
+ const first=s.origin65||log.find(r=>r?.plan&&r.k<=a.k)
+ if(!first||a.k===first.k)return ''
+ const maker=first.plan===1
+ if(a.k>=35)return maker?
+ words('Мира принесла к трону твой первый молот. На рукояти сотни имён учеников.','Міра принесла до трону твій перший молот. На руків’ї сотні імен учнів.','Mira brings your first hammer to the throne. Hundreds of apprentices carved their names into it.','Mira przynosi twój pierwszy młot. Na trzonku są setki imion uczniów.','Mira bringt deinen ersten Hammer zum Thron. Hunderte Lehrlinge haben ihre Namen eingeritzt.'):
+ words('Мира развернула у трона карту. От родной деревни теперь идут пять дорог.','Міра розгорнула біля трону мапу. Від рідного села тепер ведуть п’ять доріг.','Mira unrolls a map at your throne. Five roads now lead from your village.','Mira rozwija mapę przy tronie. Z twojej wsi prowadzi już pięć dróg.','Mira entrollt eine Karte am Thron. Fünf Wege führen jetzt aus deinem Dorf.')
+ if(a.k>=8)return maker?
+ words('Мира возглавила цех. Школа принимает сирот бесплатно.','Міра очолила цех. Сиріт у школі вчать безкоштовно.','Mira leads the guild. Orphans study for free.','Mira prowadzi cech. Sieroty uczą się za darmo.','Mira leitet die Zunft. Waisen lernen kostenlos.'):
+ words('Мира провела через горы первый зимний обоз.','Міра провела через гори першу зимову валку.','Mira led the first winter caravan across the mountains.','Mira przeprowadziła pierwszą zimową karawanę przez góry.','Mira führte die erste Winterkarawane über die Berge.')
+ return maker?
+ words('Мира из твоей деревни стала первой ученицей в кузнице.','Міра з твого села стала першою ученицею в кузні.','Mira from your village became the first apprentice at the forge.','Mira z twojej wsi uczy się w kuźni.','Mira aus deinem Dorf lernt in der Schmiede.'):
+ words('Мира из твоей деревни вызвалась вести разведчиков.','Міра з твого села зголосилася вести розвідників.','Mira from your village volunteered to lead the scouts.','Mira z twojej wsi prowadzi zwiadowców.','Mira aus deinem Dorf führt die Späher an.')
+}
+function chronicle65(root,front){
+ const a=now65(),log=s.logs65
+ if(!a||!Array.isArray(log)||log.at(-1)?.k!==a.k||!Array.isArray(s.towns65))return
+ const last=log.at(-1),win=front&&s.msg==='rebirth',title=milestones.includes(a.k)
+ if(front&&!win&&last.plan)return
+ const card=put65(root,win?'section':'details','')
+ card.className='wide age65'+(win&&title?' crown65':'')
+ if(win){
+ $('notice').hidden=true
+ put65(card,'strong',title?'✦ '+ranks[+L.value][rankIndex()]+' ✦':t('dragon')+' №'+a.k)
+ put65(card,'small',t('rebirth')+' · '+String(s.detail||'').replace('✦ '+ranks[+L.value][rankIndex()],'').replace(/^ · /,''))
+ }else put65(card,'summary',chron65()+' · '+t('dragon')+' №'+a.k+' · '+cities[a.z][+L.value])
+ if(!front||[2,8,35].includes(a.k)){
+ const home=homeLetter65(a,log)
+ if(home)put65(card,'p','✉ '+home)
+ }
+ put65(card,'p',letter65(a,last.old))
+ put65(card,'small',local65(a.z))
+ if(!last.plan){
+ const old=policy65(a.z)
+ if(old)put65(card,'p','↺ '+decision65(old))
+ put65(card,'p',words('Совет просит решения. Оно заменит прежнее в этом городе.','Рада чекає твого рішення. Воно замінить попереднє в цьому місті.','The council awaits your decision. It replaces the last one in this town.','Rada czeka na decyzję. Zastąpi ona poprzednią w tym mieście.','Der Rat wartet. Die Entscheidung ersetzt die vorige in dieser Stadt.'))
+ for(const plan of [1,2]){
+ const btn=put65(card,'button',decision65(plan))
+ btn.dataset.id='decree65'+plan
+ btn.onclick=()=>{
+ if(moving||s.e||s.dead||s.place!==(front?'square':'tasks')||s.k!==a.k||s.logs65?.at(-1)!==last||last.plan)return
+ last.plan=plan;s.towns65[a.z]=plan
+ if(!s.origin65)s.origin65={k:a.k,plan}
+ render()
+ }
+ }
+ }else put65(card,'p','✓ '+decision65(last.plan))
+ if(!front&&log.length>1){
+ const older=put65(card,'details','')
+ put65(older,'summary',text62('history')+' · '+(log.length-1))
+ older.ontoggle=()=>{
+ if(!older.open||older.children.length>1)return
+ for(const r of log.slice(0,-1).reverse()){
+ if(!Number.isSafeInteger(r?.k)||r.k<1||![0,1,2].includes(r.plan))continue
+ const e=era65(r.k)
+ put65(older,'p','№'+r.k+' · '+story65(e)+(r.plan?' · '+decision65(r.plan):''))
+ }
+ }
+}
+}
+function letter65(a,old){
+ const intro=a.k===1?words('Ты ушёл из деревни с пустым кошельком. Теперь староста просит твоего совета.','Ти пішов із села з порожньою торбою. Тепер староста просить твоєї поради.','You left the village empty-handed. Now its elder seeks your counsel.','Opuszczasz wieś bez grosza. Teraz sołtys prosi cię o radę.','Einst zogst du mittellos fort. Heute bittet der Dorfälteste um Rat.'):
+ old===1?words('Ученики твоих мастеров выросли. Они готовы помочь.','Учні твоїх майстрів виросли. Тепер вони самі беруть підмайстрів.','Your apprentices now take pupils of their own.','Twoi uczniowie sami szkolą następców.','Deine Lehrlinge bilden nun selbst Lehrlinge aus.'):
+ old===2?words('Твои следопыты нашли старую дорогу в город.','Твої слідопити знайшли стару дорогу до міста.','Your scouts rediscovered the old road into town.','Twoi zwiadowcy odkryli dawną drogę do miasta.','Deine Späher fanden den alten Weg in die Stadt.'):
+ a.k>=35?words('У трона ждёт посол.','Біля трону чекає посланець.','An envoy waits by your throne.','Przy tronie czeka poseł.','Ein Gesandter wartet am Thron.'):
+ words('Из дома пришло письмо.','Із дому надійшов лист.','A letter arrives from home.','Przyszedł list z domu.','Ein Brief aus der Heimat.')
+ return intro+' '+story65(a)
+}
+
 function tips64(){
  const tip=(key,label,fn=()=>followPage(key))=>({key,label,fn})
+ if(s.h*3<=max()||prepareBoss()){
+ if(s.property&&s.restDay!==s.day)return tip('estate',t('atHome')+' · HP + MP · 0 ⬡')
+ if(!canHeal()){
+ if(s.p)return tip('bag',t('potion')+' · +'+potionHP()+' HP')
+ if(s.tav&&s.cash)return tip('tavern',t('collect')+' · '+s.cash+' ⬡')
+ if(s.b>=3)return tip('banking',t('withdraw')+' · '+s.b+' ⬡')
+ if(s.jobs)return tip('forge',t('work')+' · +'+workPay()+' ⬡')
+ }
+ }
  if(lunchReady())return tip('tavern',mealLabel())
  else if(needsRest()||prepareBoss())return tip('tavern',t('tavern')+' · '+t('heal'))
  if(ready())return tip('yard',t('goTrain'))
@@ -3576,6 +3708,11 @@ function tips64(){
  if(dest!==null&&dest!==s.zone&&canMap()&&(s.turns||s.tickets))return tip('travel',t('aimGo')+' · '+cities[dest][+L.value],()=>followPage('travel',dest))
  else if(s.beacons===1&&s.zone===1&&s.jobs)return tip('forge',chapterAction())
  else if(s.zone===s.beacons&&s.l>=chapterLevel()&&s.beacons!==1&&s.turns)return tip('wild',chapterAction())
+ }
+ if(s.k&&s.l>=4&&s.l<15&&s.turns){
+ if(!s.a&&s.g>=20)return tip('market',t('suit')+' · 20 ⬡')
+ if(!s.w&&s.g>=25)return tip('market',t('weapon')+' · 25 ⬡')
+ if(s.g<5&&s.jobs)return tip('forge',t('work')+' · +'+workPay()+' ⬡')
  }
  if(!ready()&&s.turns&&s.l<15){
  if(s.l>=1+3*s.zone)return tip('wild',t('forest')+' · '+t('goXP')+' '+(need()-s.x)+' XP')
@@ -3641,6 +3778,7 @@ function hub64(){
  }
  return el
  }
+ chronicle65(host,true)
  const top=create(host,'div','','head64')
  create(top,'strong',t('level')+' '+s.l+' · '+ranks[+L.value][rankIndex()])
  const next=milestones[rankIndex()+1]
@@ -3649,21 +3787,21 @@ function hub64(){
  if(inns64.slice(1).includes(next))items.push(t('tavern')+' ×'+(inns64.indexOf(next)+1))
  create(host,'small',t('wins')+' '+s.k+'/'+next+' → '+ranks[+L.value][rankIndex()+1]+(items.length?' · '+items.join(', '):''),'progress64')
  }
- if(!s.tipsOff&&visiting===null&&!chapterReady()&&!questPay()){
+ if(!s.tipsOff&&visiting===null&&!(s.msg==='rebirth'&&now65()&&!s.logs65?.at(-1)?.plan)&&!chapterReady()&&!questPay()){
  const panel=create(host,'div','','plan64')
  create(panel,'strong',u64('what'))
  const a=tips64()
  button(panel,'Tip'+a.key,a.label+' ›',a.fn).dataset.suggest='yes'
  }
  {
- const names=chapterNames64()
+ const names=chapterNames64();names[4]=u64('festivals')
  const people=!$('residents').hidden||access64('seals')||s.wedding||s.children.length||visiting!==null||tab64===3
  for(let i=0;i<5;i++){
  if(i===2&&!s.property&&!innCount()&&!access64('cottage')&&!access64('wagon'))continue
  if(i===3&&!people||i===4&&$('festival').hidden)continue
  const group=create(host,'div','','group64')
  const active=tab64===i
- const toggle=button(group,'Group'+i,names[i]+(i===4?' · '+s.beacons+'/5':'')+(active?'  −':'  +'),()=>{
+ const toggle=button(group,'Group'+i,names[i]+(active?'  −':'  +'),()=>{
  tab64=active?-1:i
  if(tab64!==3){residentPage='';residentIndex=-1;visiting=null;playing=false;reply=''}
  hub64()
@@ -3689,7 +3827,7 @@ function hub64(){
  }else if(i===2){
  if(s.property||access64('cottage'))link('estate',s.property?t(props[s.property]):t('cottage')+' · 80 ⬡')
  else lock('cottage')
- if(s.tav||access64('own'))link('tavern',s.tav?t('tavern')+' · '+s.cash+' ⬡':t('own'))
+ if((s.tav||access64('own'))&&!(!s.tav&&s.g<openingCost()))link('tavern',s.tav?t('tavern')+' · '+s.cash+' ⬡':t('own'))
  if(innCount()&&canMap())link('travel',t('travel')+' · '+t('tavern'))
  if(access64('wagon'))link('market',cv('title'),()=>{wagonOpen=true;followPage('market')})
  }else if(i===3){
@@ -3702,8 +3840,7 @@ function hub64(){
  })
  if(!$('folk').hidden)link('folk',text62('guests'),()=>$('folk').scrollIntoView?.({block:'center'}))
  }else{
- link('tasks',t('saga')+' · '+chapterAction())
- if(s.beacons)link('rebuild',u64('rebuild'),openProject64)
+
  if(!$('festival').hidden)link('fest',$('festival').firstChild?.firstChild?.textContent||t('fair'),()=>{
  const card=$('festival').firstChild
  if(card){card.open=true;card.scrollIntoView?.({block:'center'})}
@@ -3763,7 +3900,7 @@ const hasRune=i=>!!(s.runes&(1<<i))
 const potionHP=()=>(hasRune(0)?35:25)+(inherited(1)?5:0)
 const starStat=i=>['HP +8',t('bonusHit')+' +3',t('defence')+' +2'][i]
 const starTitle=i=>i<s.made&&pubText('craft'+i)?pubText('craft'+i)+' · '+t('star'+i):t('star'+i)
-const workPay=()=>5+(site64()===1?3:0)+gift(2)+(s.zone===1?3:0)+boost(5)*2+Math.min(20,Math.floor((s.smith+1)/5))+2*s.made
+const workPay=()=>5+effects65().w+(site64()===1?3:0)+gift(2)+(s.zone===1?3:0)+boost(5)*2+Math.min(20,Math.floor((s.smith+1)/5))+2*s.made
 const starIcon=i=>art?'<i class="starIcon" aria-hidden="true" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></i>':''
 function starCard(i,extra=''){
  const title=i===3?t('starMetal')+' · '+ingots():starTitle(i)
@@ -3946,7 +4083,7 @@ function bag(){
  if(s.property||s.herbs||s.grain)pantryStock()
  fieldStock()
  line(t('magic'),s.m+' / 3')
- row('market',t('buyPotion')+' · 12 ⬡')
+ row('market',t('buyPotion')+' · '+effects65().price+' ⬡')
 }
 for(const line of `master|Наставник|Наставник|Mentor|Mistrz|Meister
 yard|Двор наставника|Двір наставника|Training yard|Dziedziniec mistrza|Übungshof
@@ -6310,7 +6447,8 @@ function market(){
  actions.append(el)
  }
  const price=(k,n)=>n*(k==='a'?20:25)
- rowItem('p',0,12,()=>{s.g-=12;s.p++;s.msg='buyPotion';s.detail='+1 · −12 ⬡'})
+ const price65=effects65().price
+ rowItem('p',0,price65,()=>{s.g-=price65;s.p++;s.msg='buyPotion';s.detail='+1 · −'+price65+' ⬡'})
  for(const k of goods){
  const n=s[k]+1
  if(!locked(n))rowItem(k,n,price(k,n),()=>equip(k,n))

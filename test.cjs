@@ -2032,3 +2032,42 @@ test(function townChoices64(){
  s.k=3;assert(district64())
  console.log('PASS non-combat XP once per level, district objectives, permanent choices, cancellation, double taps and local bonuses')
 })
+test(function world65(){
+ motion=false;Math.random=()=>.5;L.value=1
+ const deep=root=>root.children.flatMap(e=>[e,...deep(e)])
+ const get=(root,id)=>deep(root).find(e=>e.dataset.id===id&&!e.hidden&&!e.disabled)
+ const hub=$('hub64')
+ assert(!now65());assert.equal(effects65().price,12)
+ Object.assign(s,{k:0,l:15,zone:4,place:'wild',e:{b:true,h:1,type:'ogre'},h:90,turns:4})
+ render();get(actions,'attack').onclick()
+ assert.equal(s.k,1);assert.equal(s.g,20);assert.equal(s.scales,1)
+ assert(hub.firstChild.className.includes('crown65'));assert(hub.firstChild.children.some(c=>c.textContent.includes('Мандрівник')))
+ const before=workPay(),one=get(hub,'decree651'),two=get(hub,'decree652')
+ one.onclick();two.onclick();one.onclick()
+ assert.equal(workPay(),before+3);assert.equal(s.logs65[0].plan,1)
+ openPage('market');const buy=get(actions,'buyPotion')
+ buy.onclick();buy.onclick();assert.equal(s.g,6)
+ const seen=new Set()
+ for(let k=2;k<=201;k++){
+ const prev=now65()
+ s.k=k;turn65();const a=now65();assert.notEqual(a.z,prev.z)
+ assert.notEqual(a.i,prev.i)
+ seen.add(a.i+'-'+a.z)
+ assert(effects65(a.z).price>=6&&effects65(a.z).price<=20)
+ if(k===6)assert.equal(s.logs65.at(-1).old,1)
+ if(k<12||k===35||k===201){
+ L.value=k%5;openPage('tasks')
+ const sign=get(actions,'decree652');assert(sign);sign.onclick()
+ assert.equal(policy65(a.z),2);assert.equal(effects65(a.z).xp,a.xp+4)
+ assert(!deep(actions).some(c=>String(c.textContent||'').includes('undefined')))
+ }
+ }
+ assert.equal(seen.size,25);assert.equal(s.logs65.length,200)
+ assert.equal(s.logs65.at(-1).k,201)
+ openPage('square');assert(!get(hub,'decree651'))
+ Object.assign(s,{h:1,g:0,property:1,restDay:s.day-1})
+ assert.equal(tips64().key,'estate');s.restDay=s.day;s.p=1
+ assert.equal(tips64().key,'bag');s.p=0;s.b=10;assert.equal(tips64().key,'banking')
+ s.b=0;s.jobs=2;assert.equal(tips64().key,'forge')
+ console.log('PASS 201 world transitions, 25 city events, ceremony, policies, prices, log cap, five languages, advice')
+})
