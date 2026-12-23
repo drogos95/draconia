@@ -1557,3 +1557,44 @@ test(function romance(){
  console.log('PASS 25 romances, choices, reloads, couple status, exclusivity, breakup, rollover and damaged data')
  }finally{Date.now=original}
 })
+
+test(function family(){
+ const real=Date.now
+ try{
+ let now=420000*period+50;Date.now=()=>now;motion=false
+ const root=$('family56'),get=id=>root.firstChild?.children.find(e=>e.dataset.id==='fam'+id)
+ const local=id=>$('residents').firstChild?.children.flatMap(e=>e.className==='loveBox'?e.children:[e]).find(e=>e.dataset.id==='local'+id)
+ function tap(b){assert(b&&!b.disabled);b.onclick();return b}
+ const next=()=>{now+=period;render()}
+ function reload(){loadResidents();loadLove();loadFamily();render()}
+ for(const a of Object.values(familyStrings))assert(a.length===5&&a.every(Boolean))
+ for(let i=0;i<25;i++){
+ L.value=i%5
+ Object.assign(s,{day:Math.floor(now/period),peak:2,l:2,roadEvent:-1,fable:null,zone:Math.floor(i/5),g:0,wedding:null,children:[],romance:{id:i,picks:[0,1],pair:true,extra:0,last:0}})
+ s.residents[i]={xp:5,step:4};openPage('square');tap(local(i));assert(!local('Propose'))
+ s.romance.extra=1;render();tap(local('Propose'));reload();assert(local('Wedding30').disabled)
+ s.g=30;render();const old=tap(local('Wedding'+(i%2?30:0)));old.onclick();assert.equal(s.g,i%2?0:30)
+ tap(local('Family'));assert.equal(s.place,'hero');assert(root.firstChild.open);assert(!get('New'))
+ next()
+ for(let k=0;k<2;k++){
+ tap(get('New'));const input=root.firstChild.children.find(e=>e.placeholder===ft('name'))
+ const set=v=>{input.value=v;input.oninput()}
+ set(k?'Олеся':'<!!>');assert(get('Add').disabled)
+ set(k?'Марко':'Олеся');const add=tap(get('Add'));add.onclick()
+ assert.equal(s.children.length,k+1);assert(!get('New'))
+ const play=tap(get('Play'+k+'1'));play.onclick();assert.equal(s.children[k].skills[1],1)
+ next()
+ }
+ assert(!get('New'));tap(get('Play01'));next();tap(get('Play01'));reload()
+ assert.equal(s.children[0].skills[1],3);assert.equal(age56(s.children[0]),1)
+ s.property=1;s.dishes=2;s.h=1;s.m=1;openPage('estate');const eat=tap(get('Dinner'));eat.onclick()
+ assert.equal(s.dishes,1);assert(get('Dinner').disabled)
+ now+=18*period;render();assert.equal(age56(s.children[1]),3)
+ s.e={b:true,h:1,full:200,type:'ogre'};hit();reload();assert(isMarried());assert.equal(s.children.length,2)
+ s.zone=Math.floor(i/5);s.roadEvent=-1;openPage('tavern');tap(local(i));tap(local('Stop'));tap(local('Cancel'));assert(isMarried())
+ tap(local('Stop'));tap(local('End'));openPage('hero');reload();assert(!s.wedding&&!s.romance);assert(!root.hidden);assert.equal(s.children.length,2)
+ }
+ s.children=[null,{}, {born:s.day+1,name:'Oops'}];s.wedding={id:0,stage:3};loadFamily();assert(!s.children.length&&!s.wedding)
+ console.log('PASS 25 families, 5 languages, ceremonies, children, names, age, talents, estate dinner, rebirth and separation')
+ }finally{Date.now=real}
+})

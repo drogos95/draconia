@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.55.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.56.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -532,10 +532,20 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #residents .loveBox strong{color:#ffc6b2;margin:0 0 8px}
 #residents .loveBox button{background:#603742;color:#fff0d4;border:1px solid #b77a77}
 #residents .loveBox button:disabled{opacity:.55}
+#family56{margin:10px 0;overflow-wrap:anywhere}
+#family56 details{background:linear-gradient(112deg,#2b302b,#14292d 80%);border-color:#c8a55b70}
+#family56 summary{line-height:1.4;min-height:46px}
+#family56 blockquote{border-left:2px solid #d8b272;margin:10px 0;padding:4px 12px;font:italic 17px/1.4 Georgia,serif;color:#f4dbab}
+#family56 button{width:100%;min-height:46px;margin:0 0 9px;white-space:normal;touch-action:manipulation}
+#family56 p{line-height:1.45;margin:2px 0 10px}
+#family56 strong{display:block;color:#ffd68e}#family56 button{padding:10px;height:auto;line-height:1.4}
+#family56 input{width:100%;font:17px system-ui;background:#0f1e23;border:1px solid #b89058;border-radius:10px;color:#fff0ce;padding:12px;margin-bottom:8px}
+#family56 strong{padding:10px 0 6px;border-top:1px solid #927e505e}
+#family56 button:disabled{opacity:.55}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
-<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=festival hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.55.0 · Offline</small></dialog>
+<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=festival hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.56.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -4260,9 +4270,135 @@ function loadLove(){
  const pair=a.pair===true&&a.picks.length===2
  s.romance={id:a.id,picks:a.picks.slice(),pair,open:a.open===true,extra:pair?safeCount(a.extra):0,last:a.last===1?1:0}
 }
+// Family state is independent of property and survives changes to the couple.
+const familyStrings=`
+family|Семья|Родина|Family|Rodzina|Familie
+engaged|Помолвка|Заручини|Engaged|Zaręczyny|Verlobt
+married|В браке|У шлюбі|Married|Małżeństwo|Verheiratet
+wait|Ещё одно свидание откроет помолвку.|Ще одне побачення відкриє заручини.|One more date unlocks a proposal.|Jeszcze jedna randka do zaręczyn.|Noch ein Date bis zum Antrag.
+ask|Предложить брак|Запропонувати шлюб|Propose marriage|Oświadcz się|Heiratsantrag machen
+yes|Да! Давай выберем, где отпразднуем.|Так! Оберімо, де святкуватимемо.|Yes! Let’s choose where to celebrate.|Tak! Wybierzmy miejsce na ślub.|Ja! Wo wollen wir feiern?
+vows|Обменяться клятвами на площади|Обмінятися обітницями на площі|Exchange vows in the square|Złóż przysięgę na placu|Gelübde auf dem Platz
+feast|Свадебный пир в таверне|Весільний бенкет у таверні|Wedding feast at the inn|Wesele w karczmie|Hochzeitsfest im Gasthaus
+ring|Над площадью звонят колокола. На наших кольцах одна и та же звезда.|Над площею дзвонять дзвони. На наших обручках одна й та сама зірка.|Bells ring across the square. Our rings bear matching stars.|Nad placem biją dzwony. Na obrączkach mamy tę samą gwiazdę.|Glocken läuten über dem Platz. Unsere Ringe tragen denselben Stern.
+song|Всю ночь гости пели. Наш первый танец теперь помнит весь город.|Усю ніч гості співали. Наш перший танець тепер пам’ятає все місто.|Guests sang all night. The whole town remembers our first dance.|Goście śpiewali całą noc. Całe miasto pamięta nasz pierwszy taniec.|Die Gäste sangen die ganze Nacht. Die Stadt erinnert sich an unseren ersten Tanz.
+go|Открыть семью|Відкрити родину|View family|Zobacz rodzinę|Familie ansehen
+days|Дней вместе в браке|Ігрових днів у шлюбі|Game days married|Dni gry w małżeństwie|Spieltage verheiratet
+leave|Расторгнуть брак|Розірвати шлюб|End marriage|Rozwód|Ehe beenden
+sure|Завершить брак? Дети, дружба и имущество останутся.|Завершити шлюб? Діти, дружба й майно залишаться.|End the marriage? Children, friendship and property stay.|Zakończyć małżeństwo? Dzieci, przyjaźń i majątek pozostaną.|Ehe beenden? Kinder, Freundschaft und Besitz bleiben.
+child|Принять ребёнка в семью|Прийняти дитину в родину|Welcome a child|Przyjmij dziecko do rodziny|Kind in die Familie aufnehmen
+name|Имя ребёнка|Ім’я дитини|Child’s name|Imię dziecka|Name des Kindes
+tomorrow|Пополнение в семье возможно со следующего игрового дня.|Поповнення в родині можливе з наступного ігрового дня.|You can welcome a child next game day.|Od jutra możecie przyjąć dziecko.|Ab dem nächsten Spieltag könnt ihr ein Kind aufnehmen.
+guide|До двух детей. Одно занятие в день с каждым ребёнком. Занятия раскрывают таланты.|До двох дітей. Одне заняття на день із кожною дитиною. Заняття розкривають таланти.|Up to two children. One activity per child per day. Activities reveal talents.|Do dwojga dzieci. Jedno zajęcie dziennie z każdym dzieckiem rozwija talenty.|Bis zu zwei Kinder. Eine Aktivität pro Kind und Spieltag fördert Talente.
+age0|Малыш|Малеча|Toddler|Maluch|Kleinkind
+age1|Школьный возраст|Шкільний вік|School age|Wiek szkolny|Schulkind
+age2|Подросток|Підліток|Teenager|Nastolatek|Jugendlich
+age3|Взрослый возраст|Дорослий вік|Adult|Dorosłość|Erwachsen
+act0|Рассказывать истории|Розповідати історії|Tell stories|Opowiadaj historie|Geschichten erzählen
+act1|Ухаживать за садом|Доглядати сад|Tend the garden|Pielęgnuj ogród|Gärtnern
+act2|Играть музыку|Грати музику|Play music|Graj muzykę|Musizieren
+mem0|Мы придумали сказку о драконе, который боялся высоты.|Ми вигадали казку про дракона, що боявся висоти.|We made up a tale about a dragon afraid of heights.|Wymyśliliśmy bajkę o smoku z lękiem wysokości.|Wir erfanden ein Märchen vom Drachen mit Höhenangst.
+mem1|У нашего дерева появился новый листок. Зарисовали его в дневнике.|На нашому дереві з’явився новий листочок. Замалювали його в щоденнику.|A new leaf on our tree! We sketched it in our journal.|Nowy listek na naszym drzewie! Narysowaliśmy go w dzienniku.|Ein neues Blatt an unserem Baum! Wir zeichneten es ins Tagebuch.
+mem2|Мы разучили мелодию, и соседи подхватили припев.|Ми вивчили мелодію, а сусіди підхопили приспів.|We learned a tune and the neighbours joined the chorus.|Nauczyliśmy się melodii. Sąsiedzi podchwycili refren.|Wir lernten ein Lied. Die Nachbarn sangen den Refrain mit.
+skill0|Летопись|Літописання|Chronicles|Kroniki|Chroniken
+skill1|Садоводство|Садівництво|Gardening|Ogrodnictwo|Gartenbau
+skill2|Музыка|Музика|Music|Muzyka|Musik
+talent|Талант|Талант|Talent|Talent|Talent
+toast|Семейный ужин|Родинна вечеря|Family dinner|Rodzinna kolacja|Familienessen
+`.trim().split('\n').reduce((o,row)=>{const [k,...a]=row.split('|');o[k]=a;return o},{})
+const ft=k=>familyStrings[k][+L.value]
+const childName=v=>typeof v==='string'?Array.from(v.replace(/[^\p{L}\p{M} ’'ʼ-]/gu,'').trim()).slice(0,20).join(''):''
+const age56=c=>[3,9,18].filter(days=>s.day-c.born>=days).length
+const familyDay=v=>Number.isSafeInteger(v)&&v>=0&&v<=s.day?v:-1
+function loadFamily(){
+ const a=s.romance,w=s.wedding
+ if(!a?.pair||w?.id!==a.id||![1,2,3].includes(w.stage)||(w.stage>1&&familyDay(w.day)<0))s.wedding=null
+ else s.wedding={id:a.id,stage:w.stage,day:familyDay(w.day)}
+ s.children=(Array.isArray(s.children)?s.children:[]).filter(c=>c&&childName(c.name)&&familyDay(c.born)>=0).slice(0,2).map(c=>({
+ name:childName(c.name),born:c.born,done:familyDay(c.done),last:[0,1,2].includes(c.last)?c.last:-1,
+ skills:[0,1,2].map(j=>safeCount(c.skills?.[j]))
+ }))
+}
+const isMarried=()=>s.wedding?.stage>1
+function coupleStatus(){
+ return s.wedding?ft(isMarried()?'married':'engaged'):tr55(s.romance.pair?'pair':'crush')
+}
+let familyOpen=false,naming=false,draft56=''
+function weddingUI(a,add,act){
+ if(!a.pair||a.open)return
+ if(!a.extra){add('small',ft('wait'));return}
+ if(!s.wedding){
+ act('Propose','♢ '+ft('ask'),()=>{s.wedding={id:a.id,stage:1,day:-1}})
+ }else if(!isMarried()){
+ add('blockquote',ft('yes'))
+ for(const price of [0,30])act('Wedding'+price,ft(price?'feast':'vows')+' · '+price+' ⬡',()=>{
+ if(s.g<price||s.wedding?.stage!==1)return
+ s.g-=price;s.wedding={id:a.id,stage:price?3:2,day:s.day}
+ },s.g<price)
+ }else{
+ add('blockquote',ft(s.wedding.stage===2?'ring':'song'))
+ act('Family','♥ '+ft('go'),()=>{familyOpen=true;return 'hero'})
+ }
+}
+function familyUI(){
+ const root=$('family56'),p=s.place,d=s.day
+ root.hidden=true;root.replaceChildren()
+ if(s.e||s.dead||s.room||!['hero','estate'].includes(p)||(!isMarried()&&!s.children.length)){
+ familyOpen=naming=false;draft56='';return
+ }
+ root.hidden=false
+ const card=document.createElement('details')
+ root.append(card);card.className='taproom';card.open=familyOpen
+ card.ontoggle=()=>{if(root.firstChild===card)familyOpen=card.open}
+ function add(tag,label){const b=document.createElement(tag);b.textContent=label;card.append(b);return b}
+ function button(key,label,fn,off=false){
+ const b=add('button',label);b.dataset.id='fam'+key;b.disabled=off
+ b.onclick=()=>{
+ if(b.disabled||moving||root.firstChild!==card||p!==s.place||s.room||s.e||s.dead)return
+ clock();if(d!==s.day)return render()
+ b.disabled=true;familyOpen=true;fn();render()
+ }
+ return b
+ }
+ add('summary','♥ '+ft('family')+' · '+s.children.length+'/2')
+ if(isMarried()){
+ add('strong',localName(s.wedding.id)+' · '+ft('days')+' '+(d-s.wedding.day))
+ add('p',ft(s.wedding.stage===2?'ring':'song'))
+ }
+ add('small',ft('guide'))
+ if(isMarried()&&s.children.length<2){
+ if(s.wedding.day===d||s.children.some(c=>c.born===d))add('small',ft('tomorrow'))
+ else if(!naming)button('New','+ '+ft('child'),()=>{naming=true;draft56=''})
+ else{
+ const field=add('input','')
+ field.setAttribute('aria-label',ft('name'));field.placeholder=ft('name');field.maxLength=20;field.value=draft56
+ const valid=()=>{const name=childName(field.value);return /\p{L}/u.test(name)&&!s.children.some(c=>c.name.toLowerCase()===name.toLowerCase())}
+ const ok=button('Add',ft('child'),()=>{
+ if(!valid())return
+ s.children.push({name:childName(field.value),born:d,last:-1,done:-1,skills:[0,0,0]})
+ naming=false;draft56=''
+ },!valid())
+ field.oninput=()=>{draft56=field.value;ok.disabled=!valid()}
+ button('Cancel',tr55('cancel'),()=>{naming=false;draft56=''})
+ }
+ }
+ s.children.forEach((c,i)=>{
+ add('strong',c.name+' · '+ft('age'+age56(c)))
+ const top=Math.max(...c.skills)
+ add('small',c.skills.map((n,j)=>ft('skill'+j)+' '+n).join(' · '))
+ if(top>=3)add('p','✦ '+ft('talent')+' · '+c.skills.flatMap((n,j)=>n===top?[ft('skill'+j)]:[]).join(' / '))
+ if(c.last>=0)add('blockquote',ft('mem'+c.last))
+ if(c.done!==d)for(let j=0;j<3;j++)button('Play'+i+j,ft('act'+j),()=>{c.skills[j]++;c.last=j;c.done=d})
+ })
+ if(s.property)button('Dinner',ft('toast')+' · −1 '+t('dishes')+' › +15 HP · +1 MP'+(s.dinner56===d?' ✓':''),()=>{
+ if(!(s.dishes>0)||s.dinner56===d)return
+ s.dishes--;s.dinner56=d;s.h=Math.min(max(),s.h+15);s.m=Math.min(3,s.m+1)
+ },s.dinner56===d||!(s.dishes>0)||(s.h>=max()&&s.m>=3))
+}
+
 function loveTitle(){
  const a=s.romance
- return '♥ '+localName(a.id)+' · '+tr55(a.pair?'pair':'crush')+' · '+cities[Math.floor(a.id/5)][+L.value]
+ return '♥ '+localName(a.id)+' · '+coupleStatus()+' · '+cities[Math.floor(a.id/5)][+L.value]
 }
 function dateUI(i,add,act){
  const a=s.romance,day=s.day,z=Math.floor(i/5)
@@ -4274,10 +4410,10 @@ function dateUI(i,add,act){
  }
  if(a.id!==i){add('small',loveTitle());return}
  const n=a.picks.length,count=n+Number(a.pair)+a.extra
- add('strong','♥ '+tr55(a.pair?'pair':'crush')+' · '+tr55('remember')+' '+count)
+ add('strong','♥ '+coupleStatus()+' · '+tr55('remember')+' '+count)
  if(confirm55===i){
- add('p',tr55('sure'))
- act('End',tr55('end'),()=>{s.romance=null;confirm55=-1})
+ add('p',isMarried()?ft('sure'):tr55('sure'))
+ act('End',isMarried()?ft('leave'):tr55('end'),()=>{s.wedding=null;s.romance=null;confirm55=-1})
  act('Cancel',tr55('cancel'),()=>{confirm55=-1})
  return
  }
@@ -4303,7 +4439,8 @@ function dateUI(i,add,act){
  if(s.dateDay===day)add('small',tr55('later'))
  else act('Meet','♡ '+tr55('meet'),()=>{a.open=true})
  }
- act('Stop',tr55('stop'),()=>{confirm55=i})
+ weddingUI(a,add,act)
+ act('Stop',isMarried()?ft('leave'):tr55('stop'),()=>{confirm55=i})
 }
 
 let residentPage='',residentIndex=-1,wrong54=-1
@@ -4326,7 +4463,7 @@ function residentsUI(){
  clock();if(s.day!==d)return render()
  el.disabled=true;residentPage=key;wrong54=-1;if(id!=='Stop')confirm55=-1
  const next=fn()
- if(next==='square'||next==='tavern'){residentPage=next+z;followPage(next)}
+ if(next==='square'||next==='tavern'||next==='hero'){residentPage=next+z;followPage(next)}
  else render()
  if(parent!==card||id===residentIndex&&s.romance?.id===residentIndex)root.querySelector?.('.loveBox')?.scrollIntoView?.({block:'center'})
  else root.scrollIntoView?.({block:'nearest'})
@@ -4914,7 +5051,7 @@ function render(){
  if(k==='hero'&&pendingTalent()){a.dataset.talent='yes';a.setAttribute('aria-label',t('hero')+' · '+t('pickTalent'))}
  foot.append(a)}
  if($('fields').open&&openBed===-1)fieldDialog()
- if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();festival();residentsUI();saveRoads()
+ if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();festival();residentsUI();familyUI();saveRoads()
  tick()
 }
 
@@ -4977,7 +5114,7 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  }
  }
  return}}}
-loadResidents();loadLove();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
+loadResidents();loadLove();loadFamily();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')
  checkpoint.id='saveInfo'
