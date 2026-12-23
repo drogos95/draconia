@@ -937,3 +937,60 @@ test(function harvestOrder(){
  console.log('PASS timed harvest before guest, no retroactive or duplicate sale')
  }finally{Date.now=saved}
 })
+
+test(function farmyard(){
+ const saved=Date.now
+ try{
+ const hour=3600000;let now=300*period+1000
+ Date.now=()=>now;motion=false;Math.random=()=>0.99
+ Object.assign(s,{day:300,property:1,peak:4,g:3000,grain:5,firstGrain:4,turns:10,tickets:3})
+ const all=node=>node.children.flatMap(el=>[el,...all(el)])
+ const get=k=>all(actions).find(e=>e.dataset.id===k&&!e.disabled)
+ function tap(k){const el=get(k);assert(el,k);el.onclick();return el}
+ openPage('estate');assert(!get('barn'));s.property=2;s.g=59;render();assert(!get('barn'))
+ s.g=3000;render();assert(!get('penBuy5'))
+ for(let i=0;i<5;i++){
+ const before=s.g;const buy=tap('penBuy'+i);buy.onclick();assert.equal(s.g,before-penPrice[i]);assert(!get('penBuy'+i))
+ }
+ assert.equal(s.tickets,4);assert.equal(ticketCap(),4)
+ for(let i=0;i<3;i++){const feed=tap('feed'+i);feed.onclick();assert(!get('feed'+i))}
+ assert.equal(s.grain,0);assert.equal(s.firstGrain,0)
+ now+=2*hour-1;render();assert(!get('serve0'))
+ now++;render();assert.equal(s.larder[0],3);assert(!get('serve1'));assert(!get('feed0'))
+ now+=4*hour;render();render();assert.deepEqual(s.larder,[3,3,2,2]);assert(!get('serve3'))
+ s.tav=1;s.recipe=0;s.tavAt=now;render()
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;art=lang%2===0;render()
+ for(let i=0;i<4;i++)assert(!get('serve'+i).textContent.includes('undefined'))
+ }
+ for(let i=0;i<4;i++){const part=tap('serve'+i);part.onclick()}
+ assert.deepEqual(s.larder,[2,2,1,1]);assert.deepEqual(s.barnBatches,[3,4,4]);assert.equal(s.dishes,9)
+ s.markup=1;welcomeGuests(8)
+ assert.equal(s.qualityPay,23);assert(s.barnBatches.every(v=>!v))
+ openPage('market');const before=s.g
+ for(let i=0;i<4;i++){const sale=tap('stockSale'+i);sale.onclick();assert(!get('stockSale'+i))}
+ assert.equal(s.g-before,47)
+ now+=period*10;render();render();assert.deepEqual(s.larder,[0,0,0,8]);assert.equal(s.tickets,4)
+ openPage('estate');assert(!get('penBuy5'))
+ const box=$('personal');box.showModal=()=>box.open=true;box.close=()=>box.open=false
+ function nick(i,name){
+ tap('horseName'+(4+i))
+ all(box).find(el=>el.dataset.id==='mount'+i).value=name
+ all(box).find(el=>el.dataset.id==='savePersonal').onclick()
+ assert.equal(mountName(i),name)
+ }
+ nick(0,'Вітер')
+ for(let j=0;j<5;j++){
+ openPage('travel');actions.firstChild.firstChild.children[s.zone===0?1:0].onclick()
+ const depart=get('depart');depart.onclick();depart.onclick();assert.equal(s.rides,j+1)
+ }
+ assert.equal(s.tickets,0);assert.equal(s.turns,12)
+ openPage('estate');const quote0=offerAt(0,1);tap('penBuy5');nick(1,'Велет')
+ assert.equal(offerAt(0,1),quote0+7);assert.equal(offerAt(1,1),0)
+ openPage('market');tap('crateBuy');const from=s.zone;s.zone=0;render()
+ const g=s.g;tap('crateSell');assert.equal(s.g,g+offerAt(from,0))
+ s.e={b:true,h:1,type:'boss'};hit()
+ assert.equal(s.pens,63);assert.equal(mountName(0),'Вітер');assert.equal(mountName(1),'Велет')
+ console.log('PASS farmyard, one feed per cycle, apiary, kitchen, market, both horses, travel, freight and rebirth')
+ }finally{Date.now=saved}
+})
