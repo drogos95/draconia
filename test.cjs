@@ -989,7 +989,7 @@ test(function farmyard(){
  openPage('estate');const quote0=offerAt(0,1);tap('penBuy5');nick(1,'Велет')
  assert.equal(offerAt(0,1),quote0+7);assert.equal(offerAt(1,1),0)
  openPage('market');tap('crateBuy');const from=s.zone;s.zone=0;render()
- const g=s.g;tap('crateSell');assert.equal(s.g,g+offerAt(from,0))
+ const g=s.g,bidBefore=offerAt(from,0);tap('crateSell');assert.equal(s.g,g+bidBefore);assert(offerAt(from,0)<=bidBefore)
  s.e={b:true,h:1,type:'boss'};hit()
  assert.equal(s.pens,63);assert.equal(mountName(0),'Вітер');assert.equal(mountName(1),'Велет')
  console.log('PASS farmyard, one feed per cycle, apiary, kitchen, market, both horses, travel, freight and rebirth')
@@ -1693,4 +1693,47 @@ test(function caravans(){
  s.wagonTrip={...s.wagonLast,pay:9999999};loadWagon();assert(!s.wagonTrip)
  console.log('PASS 100 caravan routes across 5 languages, 3 events, 3 capacities, guard locking, clock rollover, stale buttons and single settlement')
  }finally{Date.now=real;Math.random=rng}
+})
+
+test(function marketEconomy(){
+ const real=Date.now
+ try{
+ let now=460000*period+100;Date.now=()=>now;motion=false
+ Object.assign(s,{day:460000,peak:5,l:5,zone:0,g:1000,grain:9,herbs:6,firstGrain:9,firstHerbs:6,turns:9,flows59:[]})
+ const root=$('market59'),find=id=>root.firstChild?.children.find(e=>e.dataset.id==='price'+id)
+ const tap=id=>{const b=find(id);assert(b&&!b.disabled,id);b.onclick();return b}
+ const houses=new Set(),crops=new Set(),gaps=new Set(),bids=new Set()
+ let runs=0,low=Infinity,high=-Infinity
+ for(const row of Object.values(prices59))assert(row.length===5&&row.every(Boolean))
+ for(let d=s.day;d<s.day+365;d++)for(let f=0;f<5;f++){
+ const r=rivals59(f,d);houses.add(r.house);crops.add(harvest59(f,d));assert.notEqual(r.to,f)
+ assert.equal(bid59(f,r.to,d,0).other,r.qty)
+ assert(stock59(f,d,3).cost>=stock59(f,d,0).cost)
+ for(let z=0;z<5;z++)if(f!==z){
+ const b=bid59(f,z,d,0),price=offerAt(f,z,d)
+ assert(bid59(f,z,d,3).price<=b.price);assert(price>costOfLoad(f,d))
+ assert(price<=offerAt(f,topBuyer(f,d),d));bids.add(price);gaps.add(Math.sign(b.gap))
+ const margin=price-costOfLoad(f,d);low=Math.min(low,margin);high=Math.max(high,margin);runs++
+ }
+ }
+ assert.equal(runs,7300);assert.equal(houses.size,3);assert.equal(crops.size,5);assert.equal(gaps.size,3);assert(bids.size>8)
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;openPage('market')
+ for(let j=0;j<5;j++){assert.equal(priceOrigin,j);tap('Next');assert(!root.firstChild.children.some(e=>String(e.textContent).includes('undefined')))}
+ }
+ const gold=s.g,price=produce59(0,s.day,0),stale=find('herbs'),sale=tap('grain')
+ sale.onclick();stale.onclick();assert.equal(s.grain,6);assert.equal(s.firstGrain,6);assert.equal(s.herbs,6);assert.equal(s.g,gold+price)
+ s.zone=1;render();assert(!find('herbs'));now+=period;render();tap('herbs');assert.equal(s.herbs,3)
+ now+=period;render();const late=find('grain');now+=period;late.onclick();assert.equal(s.grain,6)
+ const d=s.day,f=1,z=topBuyer(f),initial=offerAt(f,z),before=costOfLoad(f)
+ const buy=actions.children.find(e=>e.dataset.id==='crateBuy');buy.onclick()
+ assert.equal(loadCost(s.load),before);assert.equal(flow59(f,f,d),1)
+ record59(f,z,3);assert(offerAt(f,z)<=initial);assert.equal(flow59(f,z,d+1),2);assert.equal(flow59(f,z,d+2),0)
+ const data=JSON.stringify(s.flows59);loadMarket59();assert.equal(JSON.stringify(s.flows59),data)
+ s.load={from:f,day:d};loadMarket59();assert.equal(loadCost(s.load),oldCost59(f,d))
+ s.wagonLevel=3
+ const q={day:d,from:f,to:z,qty:3,cost:3*oldCost59(f,d),pay:3*(oldOffer59(f,z,d)+7),odds:40,guard:-1,event:1,win:false,end:now+60000*wagonMinutes(f,z)}
+ assert(wagonValid(q));q.pay++;assert(!wagonValid(q))
+ console.log('PASS market',runs,'routes, margin',low,high,'before risk and cart costs, 3 merchants, seasonal supply, stale actions, 0.58 contracts')
+ }finally{Date.now=real}
 })

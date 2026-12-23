@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.58.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.59.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -562,10 +562,19 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #wagon58 strong{padding:10px 0 6px;border-top:1px solid #927e505e}
 #wagon58 button:disabled{opacity:.55}
 #wagon58 button[data-id=wagonSend],#wagon58 button[data-id=wagonSafe]{background:#2b5042;color:#ffedbd;border-color:#b39458}
+#market59{margin:10px 0;overflow-wrap:anywhere}
+#market59 details{background:linear-gradient(112deg,#2b302b,#14292d 80%);border-color:#c8a55b70}
+#market59 summary{line-height:1.4;min-height:46px}
+#market59 blockquote{border-left:2px solid #d8b272;margin:10px 0;padding:4px 12px;font:italic 17px/1.4 Georgia,serif;color:#f4dbab}
+#market59 button{width:100%;min-height:46px;margin:0 0 9px;white-space:normal;touch-action:manipulation}
+#market59 p{line-height:1.45;margin:2px 0 10px}
+#market59 strong{display:block;color:#ffd68e}#market59 button{padding:10px;height:auto;line-height:1.4}
+#market59 strong{padding:10px 0 6px;border-top:1px solid #927e505e}
+#market59 button:disabled{opacity:.55}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
-<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=festival hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.58.0 · Offline</small></dialog>
+<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.59.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -3844,8 +3853,137 @@ innWalk|Постоянные гости и приглашённые не учи�
 }
 const cityId=n=>Number.isInteger(n)&&n>=0&&n<5
 const fairCity=(day=s.day)=>Math.floor(day*3+1)%5
-const costOfLoad=(from,day=s.day)=>15+(day+from*2)%5
-const offerAt=(from,to,day=s.day)=>from===to?0:21+(day*3+from*7+to*5+from*to)%9+(fairCity(day)===to?9:0)+freight()
+// Regional supply, consumption and rival shipments repeat deterministically across reloads.
+// Keep 0.58 quotes for goods bought and wagon contracts signed before the upgrade.
+const oldCost59=(f,d)=>15+(d+f*2)%5
+const oldOffer59=(f,z,d)=>21+(d*3+f*7+z*5+f*z)%9+(fairCity(d)===z?9:0)
+const clamp59=(n,a,b)=>Math.min(b,Math.max(a,n))
+function roll59(day,f,z,salt){
+ let x=(day^Math.imul(f+11,73856093)^Math.imul(z+7,19349663)^salt)>>>0
+ x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b)
+ return (x^(x>>>16))>>>0
+}
+const harvest59=(z,d)=>roll59(d,z,z,191)%5-2
+const output59=(f,d)=>11+((f===0||f===2)?harvest59(f,d):roll59(d,f,f,213)%5-2)
+const need59=(f,z,d)=>6+roll59(d,f,z,440)%6+(z===fairCity(d)?3:0)
+const imports59=(f,z,d)=>5+roll59(d,f,z,923)%4
+function rivals59(f,d){
+ const house=roll59(d,f,f,709)%3
+ let to=-1,best=-Infinity
+ for(let z=0;z<5;z++)if(z!==f){
+ const score=need59(f,z,d)-imports59(f,z,d)+(house===0&&wagonMinutes(f,z)===5?3:0)+(house===1&&z===fairCity(d)?4:0)+roll59(d,f,z,300)%3
+ if(score>best){to=z;best=score}
+ }
+ return {to,qty:house===2?3:1+roll59(d,f,to,148)%2,house}
+}
+// A shipment affects today's stock in full and tomorrow's at half strength.
+function loadMarket59(){
+ s.flows59=(Array.isArray(s.flows59)?s.flows59:[]).filter(a=>a&&cityId(a.f)&&cityId(a.z)&&
+ Number.isInteger(a.d)&&a.d>=0&&a.d<=s.day&&a.d>=s.day-2&&Number.isInteger(a.n)&&a.n>=1&&a.n<=3).slice(-24)
+ if(!s.load)return
+ const a=s.load
+ if(!Number.isSafeInteger(a.cost)||a.cost<13||a.cost>21)a.cost=oldCost59(a.from,a.day)
+}
+function flow59(f,z,d){
+ let n=0
+ for(const a of s.flows59)if(a.f===f&&a.z===z)n+=a.d===d?a.n:a.d===d-1?a.n/2:0
+ return Math.min(8,Math.ceil(n))
+}
+function record59(f,z,n){
+ s.flows59=s.flows59.filter(a=>a.d>=s.day-2).slice(-23)
+ s.flows59.push({d:s.day,f,z,n})
+}
+function stock59(f,d,taken){
+ const rival=rivals59(f,d)
+ const stock=Math.max(0,output59(f,d)-rival.qty-taken)
+ return {stock,cost:clamp59(26-stock,13,21)}
+}
+function bid59(f,z,d,supplied){
+ const rival=rivals59(f,d),other=rival.to===z?rival.qty:0
+ const stock=imports59(f,z,d)+other+supplied,need=need59(f,z,d)
+ const gap=need-stock
+ return {stock,need,gap,other,price:clamp59(25+gap+(z===fairCity(d)?5:0),22,38)}
+}
+const costOfLoad=(f,d=s.day)=>stock59(f,d,flow59(f,f,d)).cost
+const offerAt=(f,z,d=s.day)=>f===z?0:bid59(f,z,d,flow59(f,z,d)).price+freight()
+function locked59(q){
+ const {from:f,to:z,day:d,qty:n}=q
+ if(q.v59===undefined)return q.cost===n*oldCost59(f,d)&&[0,7].some(b=>q.pay===n*(oldOffer59(f,z,d)+b))
+ return q.v59===1&&[q.taken,q.supplied].every(k=>Number.isInteger(k)&&k>=0&&k<=8)&&
+ q.cost===n*stock59(f,d,q.taken).cost&&[0,7].some(b=>q.pay===n*(bid59(f,z,d,q.supplied).price+b))
+}
+const prices59=`
+title|Рыночные цены|Ринкові ціни|Market prices|Ceny rynkowe|Marktpreise
+stock|Запас|Запас|Stock|Zapas|Bestand
+scarce|Дефицит|Дефіцит|Shortage|Niedobór|Mangel
+glut|Избыток|Надлишок|Surplus|Nadwyżka|Überschuss
+even|Баланс|Рівновага|Balanced|Równowaga|Ausgeglichen
+harvest|Урожай|Урожай|Harvest|Zbiory|Ernte
+poor|Скудный|Мізерний|Poor|Słabe|Mager
+normal|Обычный|Звичайний|Normal|Zwykłe|Normal
+rich|Богатый|Щедрий|Abundant|Obfite|Reich
+guild|Купцы|Купці|Merchants|Kupcy|Händler
+house0|Синий парус|Синє вітрило|Blue Sail|Błękitny Żagiel|Blaues Segel
+house1|Золотой мост|Золотий міст|Golden Bridge|Złoty Most|Goldene Brücke
+house2|Серый лис|Сірий лис|Grey Fox|Szary Lis|Grauer Fuchs
+rules|Цена за ящик. Стрелка показывает изменение со вчерашнего дня. Поставки снижают цену сегодня и слабее влияют завтра.|Ціна за ящик. Стрілка показує зміну від учора. Поставки знижують ціну сьогодні й менше впливають завтра.|Price per crate. Arrows compare with yesterday. Deliveries lower bids today and have less impact tomorrow.|Cena za skrzynię. Strzałki pokazują zmianę od wczoraj. Dostawy obniżają dziś ceny, jutro słabiej.|Preis pro Kiste. Pfeile zeigen die Änderung seit gestern. Lieferungen drücken heute die Preise, morgen weniger.
+farm|Продажа урожая|Продаж урожаю|Sell produce|Sprzedaj plony|Ernte verkaufen
+sell|Продать|Продати|Sell|Sprzedaj|Verkaufen
+limit|Одна партия в день на все города. При плохом урожае платят больше.|Одна партія на день на всі міста. За неврожаю платять більше.|One batch per day across all cities. Poor harvests raise bids.|Jedna partia dziennie we wszystkich miastach. Przy słabych zbiorach ceny rosną.|Eine Lieferung pro Tag für alle Städte. Schlechte Ernten erhöhen die Preise.
+done|Сегодня уже продано|Сьогодні вже продано|Sold today|Dziś sprzedano|Heute verkauft
+source|Город отправления|Місто відправлення|Origin|Miasto wysyłki|Herkunft
+made|Выпуск|Виробництво|Output|Produkcja|Produktion
+ours|Твои поставки|Твої поставки|Your deliveries|Twoje dostawy|Deine Lieferungen
+`.trim().split('\n').reduce((o,row)=>{const [k,...a]=row.split('|');o[k]=a;return o},{})
+const ec59=k=>prices59[k][+L.value]
+const trend59=n=>n>0?'↑'+n:n<0?'↓'+(-n):'→'
+const status59=gap=>ec59(gap>0?'scarce':gap<0?'glut':'even')
+const harvestName59=(z,d)=>ec59(harvest59(z,d)>0?'rich':harvest59(z,d)<0?'poor':'normal')
+const produce59=(z,d,i)=>12+i*2-2*harvest59(z,d)+(fairCity(d)===z?3:0)+roll59(d,i,z,432)%3
+let priceOrigin=-1,pricesOpen=false,priceHere=-1
+function pricesUI(){
+ const root=$('market59'),z=s.zone,d=s.day
+ root.replaceChildren();root.hidden=true
+ if(s.place!=='market'||!canMap()||s.dead||s.e||s.room){priceHere=-1;pricesOpen=false;return}
+ if(priceHere!==z){priceOrigin=s.load?.from??z;priceHere=z}
+ const f=priceOrigin,card=document.createElement('details')
+ root.hidden=false;root.append(card);card.className='taproom';card.open=pricesOpen
+ card.ontoggle=()=>{if(root.firstChild===card)pricesOpen=card.open}
+ function add(tag,msg){const b=document.createElement(tag);b.textContent=msg;card.append(b);return b}
+ function button(id,msg,fn,off=false){
+ const b=add('button',msg);b.disabled=off;b.dataset.id='price'+id
+ b.onclick=()=>{
+ if(b.disabled||root.firstChild!==card||moving||s.dead||s.e||s.place!=='market'||s.zone!==z)return
+ b.disabled=true;clock();pricesOpen=true
+ if(s.day===d)fn()
+ render()
+ }
+ }
+ const cost=costOfLoad(f),best=topBuyer(f),r=rivals59(f,d)
+ add('summary','⚖ '+ec59('title')+' · '+t('crate'+f)+' → '+marketName(best)+' '+offerAt(f,best)+' ⬡')
+ button('Next',ec59('source')+' · '+marketName(f)+' · '+t('crate'+f)+' ↻',()=>{priceOrigin=(f+1)%5})
+ add('strong',cv('cost')+' '+cost+' ⬡ '+trend59(cost-costOfLoad(f,d-1))+' · '+ec59('stock')+' '+stock59(f,d,flow59(f,f,d)).stock)
+ add('small',ec59('made')+' '+output59(f,d)+([0,2].includes(f)?' · '+ec59('harvest')+' · '+harvestName59(f,d):''))
+ add('p',ec59('guild')+' «'+ec59('house'+r.house)+'» → '+marketName(r.to)+' ×'+r.qty)
+ add('small',ec59('rules'))
+ for(let j=0;j<5;j++)if(j!==f){
+ const supplied=flow59(f,j,d),b=bid59(f,j,d,supplied),price=offerAt(f,j)
+ add('strong',(j===best?'★ ':'')+marketName(j)+' · '+price+' ⬡ '+trend59(price-offerAt(f,j,d-1))+(j===fairCity()?' · '+t('crateFair'):''))
+ add('small',status59(b.gap)+' · '+t('crateAsk')+' '+b.need+' · '+ec59('stock')+' '+b.stock+(supplied?' · '+ec59('ours')+' '+supplied:''))
+ }
+ add('strong',ec59('farm')+' · '+marketName(z)+' · '+harvestName59(z,d))
+ if(s.produceDay59===d){add('small','✓ '+ec59('done'));return}
+ add('small',ec59('limit'))
+ for(const [i,key] of ['grain','herbs'].entries()){
+ const n=3,amount=produce59(z,d,i)
+ button(key,ec59('sell')+' · '+t(key)+' '+s[key]+'/'+n+' → +'+amount+' ⬡',()=>{
+ if(s.produceDay59===d||!(s[key]>=n))return
+ const first=i?'firstHerbs':'firstGrain'
+ s[key]-=n;s[first]=Math.min(s[key],safeCount(s[first]));s.g+=amount;s.produceDay59=d
+ s.msg='reward';s.detail=t(key)+' −3 · +'+amount+' ⬡';practice(4)
+ },!(s[key]>=n))
+ }
+}
 function topBuyer(from,day=s.day){
  let best=0
  for(let i=1;i<5;i++)if(offerAt(from,i,day)>offerAt(from,best,day))best=i
@@ -3854,7 +3992,7 @@ function topBuyer(from,day=s.day){
 if(!cityId(s.inCity))s.inCity=s.home
 if(!cityId(s.load?.from)||!Number.isSafeInteger(s.load.day)||s.load.day<0||s.load.day>s.day)delete s.load
 if(s.load)s.boughtDay=s.load.day
-const loadCost=a=>costOfLoad(a.from,a.day)
+const loadCost=a=>a.cost??oldCost59(a.from,a.day)
 const marketName=i=>cities[i][+L.value]
 function quote(a,to){
  const price=offerAt(a.from,to)
@@ -3899,8 +4037,7 @@ const wagonMinutes=(a,b)=>[0,5,10,10,5][(b-a+5)%5]
 const wagonNet=n=>(n>=0?'+':'')+n+' ⬡'
 function wagonValid(q){
  return q&&cityId(q.from)&&cityId(q.to)&&q.from!==q.to&&Number.isSafeInteger(q.day)&&q.day>=0&&q.day<=s.day&&
- Number.isSafeInteger(q.qty)&&q.qty>0&&q.qty<=s.wagonLevel&&q.cost===q.qty*costOfLoad(q.from,q.day)&&
- [0,7].some(b=>q.pay===q.qty*(offerAt(q.from,q.to,q.day)-freight()+b))&&
+ Number.isSafeInteger(q.qty)&&q.qty>0&&q.qty<=s.wagonLevel&&locked59(q)&&
  // The game clock never rolls back, even when the device clock does.
  Number.isSafeInteger(q.end)&&q.end>0&&Math.floor((q.end-60000*wagonMinutes(q.from,q.to))/period)<=q.day&&
  [0,1,2].includes(q.event)&&Number.isInteger(q.odds)&&q.odds>=40&&q.odds<=95&&typeof q.win==='boolean'
@@ -3955,7 +4092,7 @@ function wagonUI(){
  if(Date.now()<q.end||s.wagonTrip!==q)return
  const delta=risk?(q.win?8:-5):0
  s.g+=q.pay+delta;s.wagonRuns++;s.wagonProfit+=q.pay+delta-q.cost
- s.wagonLast={...q,delta};s.wagonTrip=null
+ record59(q.from,q.to,q.qty);s.wagonLast={...q,delta};s.wagonTrip=null
  if(h)gain57(h,2)
  s.msg='reward';s.detail=route(q)+' · '+t('crateNet')+' '+wagonNet(q.pay+delta-q.cost)
  practice(4,2)
@@ -3987,7 +4124,7 @@ function wagonUI(){
  add('strong',cargo({from:z,qty})+' · '+cv('cost')+' '+cost+' ⬡')
  for(let j=0;j<5;j++)if(j!==z){
  const profit=qty*offerAt(z,j)-cost
- button('To'+j,marketName(j)+(j===fairCity()?' · '+t('crateFair'):'')+' · '+wagonMinutes(z,j)+' min · '+wagonNet(profit)+' ›',()=>{wagonTarget=j})
+ button('To'+j,marketName(j)+' · '+status59(bid59(z,j,d,flow59(z,j,d)).gap)+(j===fairCity()?' · '+t('crateFair'):'')+' · '+wagonMinutes(z,j)+' min · '+wagonNet(profit)+' ›',()=>{wagonTarget=j})
  }
  return
  }
@@ -4000,16 +4137,17 @@ function wagonUI(){
  const guard=wagonGuard,odds=wagonOdds(guard)
  button('Guard',(guard<0?cv('none'):cv('guard')+' · '+wagonMember(guard).name)+' · '+cv('odds')+' '+odds+'%'+(guards.length>1?' ↻':''),()=>{wagonGuard=guards[(guards.indexOf(guard)+1)%guards.length]},guards.length===1)
  button('Send',cv('send')+' · −'+cost+' ⬡',()=>{
- if(s.g<cost||s.wagonDay===d||s.wagonTrip||guard!==-1&&!freeGuard(guard)||pay!==qty*offerAt(z,to))return
+ if(s.g<cost||s.wagonDay===d||s.wagonTrip||guard!==-1&&!freeGuard(guard)||cost!==qty*costOfLoad(z)||pay!==qty*offerAt(z,to))return
  s.g-=cost;s.wagonDay=d
- s.wagonTrip={from:z,to,qty,day:d,cost,pay,guard,odds,end:Date.now()+mins*60000,event:Math.floor(Math.random()*3),win:Math.random()*100<odds}
+ s.wagonTrip={from:z,to,qty,day:d,cost,pay,guard,odds,v59:1,taken:flow59(z,z,d),supplied:flow59(z,to,d),end:Date.now()+mins*60000,event:Math.floor(Math.random()*3),win:Math.random()*100<odds}
+ record59(z,z,qty)
  wagonTarget=wagonGuard=-1
  },s.g<cost)
 }
 
 function cargoMarket(){
  const a=s.load,from=a?a.from:s.zone,day=s.day,here=s.zone,best=topBuyer(from)
- const cost=costOfLoad(from),travel=s.tickets||s.turns
+ const cost=costOfLoad(from),travel=s.tickets||s.turns,bid=offerAt(from,here)
  if(!a&&(!canMap()||s.boughtDay===day||s.g<cost||!travel))return
  actions.insertAdjacentHTML('beforeend','<h3>'+t('crateAsk')+' · '+t('crate'+from)+'</h3>')
  function action(key,label,detail,run){
@@ -4019,7 +4157,7 @@ function cargoMarket(){
  el.onclick=()=>{
  if(el.disabled||s.place!=='market'||s.e||s.dead||moving||s.zone!==here||s.load!==a)return
  clock();el.disabled=true
- if(s.day!==day)return render()
+ if(s.day!==day||bid!==offerAt(from,here))return render()
  run()
  }
  actions.append(el)
@@ -4027,14 +4165,15 @@ function cargoMarket(){
  if(!a){
  action('crateBuy',t('crateBuy')+' · '+cost+' ⬡',quote({from,day},best),()=>{
  if(s.boughtDay===day||s.g<cost||!canMap()||!(s.tickets||s.turns))return render()
- s.g-=cost;s.load={from,day};s.boughtDay=day;s.msg='reward';s.detail=t('crate'+from)+' · −'+cost+' ⬡';render()
+ if(cost!==costOfLoad(from))return render()
+ record59(from,from,1);s.g-=cost;s.load={from,day,cost};s.boughtDay=day;s.msg='reward';s.detail=t('crate'+from)+' · −'+cost+' ⬡';render()
  })
  actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('crateDay')+'</small>')
  return
  }
  if(here!==from)action('crateSell',t('crateSell')+' · '+offerAt(from,here)+' ⬡',quote(a,here),()=>{
  const amount=offerAt(from,here)
- s.g+=amount;delete s.load;s.msg='reward';s.detail=t('crate'+from)+' +'+amount+' ⬡ · '+t('crateNet')+' +'+(amount-loadCost(a))+' ⬡';practice(4,2);render()
+ record59(from,here,1);s.g+=amount;delete s.load;s.msg='reward';s.detail=t('crate'+from)+' +'+amount+' ⬡ · '+t('crateNet')+' +'+(amount-loadCost(a))+' ⬡';practice(4,2);render()
  })
  if(here!==best&&travel)action('cratePort',t('cratePort')+' ›',quote(a,best),()=>followPage('travel',best))
  else if(here===from)line(t('cratePort'),marketName(best))
@@ -5346,7 +5485,7 @@ function render(){
  if(k==='hero'&&pendingTalent()){a.dataset.talent='yes';a.setAttribute('aria-label',t('hero')+' · '+t('pickTalent'))}
  foot.append(a)}
  if($('fields').open&&openBed===-1)fieldDialog()
- if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();festival();residentsUI();familyUI();wagonUI();saveRoads()
+ if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();festival();residentsUI();familyUI();pricesUI();wagonUI();saveRoads()
  tick()
 }
 
@@ -5409,7 +5548,7 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  }
  }
  return}}}
-loadResidents();loadLove();loadFamily();loadParty();loadWagon();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
+loadResidents();loadLove();loadFamily();loadParty();loadMarket59();loadWagon();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')
  checkpoint.id='saveInfo'
