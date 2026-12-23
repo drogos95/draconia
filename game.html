@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.28.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.29.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -343,10 +343,17 @@ html[data-motion=yes] #weather[data-sky="2"]:before{animation:haze 7s ease-in-ou
 footer button[data-talent=yes]{position:relative}
 footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:calc(50% + 13px);width:8px;height:8px;border-radius:50%;background:#ffd587;box-shadow:0 0 7px #ffd58799}
 @media(max-width:345px){#actions>button.talent{grid-column:1/-1;min-height:64px}}
+#banner.art.opponent[data-den=yes]:before,.vaultArt{background-image:url(@@9a05c63eaff5462a9db96b707d558d796624ce5dcbe28fb01e8e9126bc910402.webp@@);background-size:400% 400%;background-position:var(--denX,100%) var(--denY,100%)}
+#banner.art.opponent[data-den=yes]:before{aspect-ratio:1;right:3%;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent)}
+#banner[data-den=yes] h1{font-size:clamp(19px,5.8vw,32px);overflow-wrap:anywhere}
+#banner[data-den=yes] #over{letter-spacing:1px}
+.vaultArt{display:block;width:46px;aspect-ratio:1;flex:none;border-radius:9px;box-shadow:0 0 0 1px #dab57266}
+#actions>button.denBtn{display:flex;align-items:center;text-align:left;gap:12px;grid-column:1/-1}
+.denBtn small{display:block;line-height:1.4;margin-top:3px}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><div id=trailTip hidden></div><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.28.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.29.0 · Offline</small></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -364,7 +371,7 @@ s.place=s.place||'square';s.property=s.property||0;s.smith=s.smith||0;s.sp=s.sp|
 function go(k){s.room='';if(k==='square'&&s.place!=='square'){s.visits=(s.visits||0)+1;if(s.squareNews?.seen)delete s.squareNews;if(s.squareNews?.zone===s.zone)s.squareNews.seen=true} s.place=k;s.msg=k;s.detail=''}
 function clock(){let now=Date.now(),day=Math.floor(now/period);if(day>s.day){if(s.turns<=3)s.b+=Math.floor(s.b*.02);s.day=day;s.roadCount=0;s.tickets=3;s.turns=13;s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}settle(now)}
 function remaining(){let n=Math.ceil((period-Date.now()%period)/60000);return Math.floor(n/60)+'h '+n%60+'m'}
-let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};rollRare();s.e.full=s.e.h;s.msg=b?'boss':type;s.detail=''}
+let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(deep&&!b)return enterDen();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};rollRare();s.e.full=s.e.h;s.msg=b?'boss':type;s.detail=''}
 for(const rec of `art0|Натиск|Натиск|Bulwark rush|Natarcie|Ansturm
 art1|Эхо пламени|Відлуння полум’я|Flame echo|Echo płomienia|Flammenecho
 art2|Шаг в тень|Крок у тінь|Shadow step|Krok w cień|Schattenschritt
@@ -535,6 +542,7 @@ function strikeBase(magic,tech=false){
  if(s.e?.rare===2)n+=8
  }else if(s.r===3)n+=4
  if(tech&&s.c===0)n+=4+Math.ceil(s.l/2)+2*s.a
+ const weak=weakSpot();if(weak&&weak.magic===magic)n+=weak.amount
  return n+talentDamage(magic,tech)
 }
 function strikeHint(magic,tech=false){
@@ -575,7 +583,7 @@ function hit(magic=false,tech=false){
  }
  if(s.r===5)s.h=Math.min(max(),s.h+3)
 s.e.h-=d;if(s.e.h<=0){if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';s.k++;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+ranks[+L.value][rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
- trackLight(s.e.deep?'dungeon':'forest');s.q++
+ if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  const gg=2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
  const xp=Math.round(((s.r===0?2:0)+8+s.l*4+tough*2+(s.e.deep?10:0))*benefit()*(1+.08*boost(3)+.04*bond(1)+.04*guildBonus(2))*(s.e.deep&&s.zone===3?1.25:1))
@@ -584,12 +592,13 @@ s.e.h-=d;if(s.e.h<=0){if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=n
  if(s.l===15)s.x=Math.min(s.x,need())
  const drop=takeLoot(s.e.type,s.e.deep),potion=Math.random()<.18
  if(potion)s.p++
- s.msg='victory';s.detail='+'+gg+' ⬡ · +'+(s.x-prev)+' XP'+(potion?' · '+t('potion')+' +1':'')+(drop?'\n'+drop:'');finishWild()
+ s.msg='victory';s.detail='+'+gg+' ⬡ · +'+(s.x-prev)+' XP'+(potion?' · '+t('potion')+' +1':'')+(drop?'\n'+drop:'');finishWild();finishDen()
  }
  if(s.familiar>=0){const i=s.familiar,old=petLv(i);s.famXP[i]=Math.min(60,s.famXP[i]+(s.e.b?5:1));if(petLv(i)>old)s.detail+='\n'+t('pet'+i)+' · '+t('level')+' '+petLv(i)}
  s.e=null;s.guard=0;return}
  if(dodge){
  if(s.e.b)s.e.phase=safeCount(s.e.phase)+1
+ if(inDen())s.e.beat=safeCount(s.e.beat)+1
  if(validKind(s.e.rare)>=0)s.e.strikes=safeCount(s.e.strikes)+1
  s.detail=t('evaded');return
  }
@@ -599,7 +608,7 @@ s.e.h-=d;if(s.e.h<=0){if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=n
  if(wyrm()===1&&!s.guard&&!learned(12))s.m=Math.max(0,s.m-1)
  if(wyrm()===2&&!magic)s.e.h=Math.min(s.e.full,s.e.h+Math.ceil(s.e.full*.05))
  }s.e.phase=(s.e.phase||0)+1}
- a=rareCounter(a);if(s.e.match)a=3+s.l+Math.min(2,safeCount(s.e.stage))*2+Math.floor(s.k*.12);a=Math.max(1,a-s.a*2-boost(4)+(s.e.deep?3:0)-(learned(1)||learned(21)?2:0)-(s.e.b&&learned(7)?4:0));if(s.guard>0){a=Math.max(1,Math.floor(a/3));s.guard--;}
+ a=denCounter(rareCounter(a),magic);if(s.e.match)a=3+s.l+Math.min(2,safeCount(s.e.stage))*2+Math.floor(s.k*.12);a=Math.max(1,a-s.a*2-boost(4)+(s.e.deep?3:0)-(learned(1)||learned(21)?2:0)-(s.e.b&&learned(7)?4:0));if(s.guard>0){a=Math.max(1,Math.floor(a/3));s.guard--;}
  if(rush)a=Math.ceil(a/2)
  else if(s.c===0&&trainedArt())s.e.technique=0
  s.h-=a;s.detail=`−${d} / −${a} HP`;if(s.h<=0){if(s.e.match)return ringResult(false);if(s.e.mentor){s.e=null;s.h=1;s.guard=0;s.msg='lost';s.detail='';return}s.e=null;s.guard=0;s.lostPurse=Math.ceil(s.g/2);s.g=Math.floor(s.g/2);s.h=0;s.dead=true;s.sp=0;s.msg='dead';s.detail=''}}
@@ -679,6 +688,13 @@ function portrait(foe){
  const kind=foe||(post?s.lastEnemy:null)
  const i=foes.indexOf(kind),bar=$('banner')
  bar.dataset.opponent=i<0?'':kind
+ const den=s.e?s.e.den:post?s.lastDen:-1
+ bar.dataset.den=validDen(den)?'yes':''
+ if(validDen(den)){
+ bar.style.setProperty('--denX',den%4*100/3+'%');bar.style.setProperty('--denY',Math.floor(den/4)*100/3+'%')
+ $('over').textContent=t('vault'+Math.floor(den/3))+' · '+(den%3+1)+'/3'
+ if(s.e)$('title').textContent=t('den'+den)
+ }
  const elite=validKind(s.e?s.e.rare:post?s.lastRare:-1)
  bar.dataset.rare=elite>=0?'yes':''
  if(elite>=0){
@@ -1157,6 +1173,106 @@ function hiddenTrail(){
  }
 }
 
+for(const row of `vault0|Подземный рынок|Підземний ринок|Sunken market|Podziemny targ|Tiefenmarkt
+vault1|Паучья роща|Павучий гай|Silkwood|Pajęczy gaj|Spinnenhain
+vault2|Храм песков|Храм пісків|Sand temple|Świątynia piasków|Sandtempel
+vault3|Ледяной чертог|Крижана зала|Icebound halls|Lodowy dwór|Eishalle
+vault4|Чёрная цитадель|Чорна цитадель|Black citadel|Czarna cytadela|Schwarze Zitadelle
+den0|Бронзовый жук|Бронзовий жук|Bronze beetle|Żuk z brązu|Bronzekäfer
+den1|Пещерный крыс|Печерний пацюк|Cave rat|Szczur jaskiniowy|Höhlenratte
+den2|Крысиный король|Щурячий король|Rat king|Król szczurów|Rattenkönig
+den3|Паук-охотник|Павук-мисливець|Huntsman|Łowca|Jagdspinne
+den4|Корневик|Кореневик|Rootwalker|Korzeniak|Wurzelgeist
+den5|Паучья королева|Павуча королева|Spider queen|Królowa pająków|Spinnenkönigin
+den6|Скорпион|Скорпіон|Scorpion|Skorpion|Skorpion
+den7|Золотая кобра|Золота кобра|Golden cobra|Złota kobra|Goldkobra
+den8|Василиск|Василіск|Basilisk|Bazyliszek|Basilisk
+den9|Снежный барс|Сніговий барс|Snow leopard|Irbis|Schneeleopard
+den10|Белый медведь|Білий ведмідь|Polar bear|Niedźwiedź polarny|Eisbär
+den11|Ярл льдов|Крижаний ярл|Frost jarl|Lodowy jarl|Eisjarl
+den12|Ночная мышь|Нічний кажан|Night bat|Nocny nietoperz|Nachtfledermaus
+den13|Горгулья|Гаргулья|Gargoyle|Gargulec|Gargoyle
+den14|Владыка пепла|Володар попелу|Ash lord|Władca popiołu|Aschefürst
+roomNum|Зал|Зала|Hall|Sala|Saal
+denBoss|Хранитель|Вартовий|Guardian|Strażnik|Wächter
+denClear|Подземелье пройдено|Підземелля пройдено|Dungeon cleared|Loch ukończony|Verlies geschafft
+vaultPrize|Сундук|Скриня|Chest|Skrzynia|Truhe
+sideFight|Засада. При победе поход вернётся, зал останется прежним.|Засідка. За перемогу повернеш похід, зала не зміниться.|Ambush. Win to refund the turn and stay in this hall.|Zasadzka. Wygrana zwraca turę. Sala bez zmian.|Hinterhalt. Ein Sieg erstattet den Zug. Der Saal bleibt gleich.
+drain6|Крадёт 6 HP за удар без щита.|Краде 6 HP за удар без щита.|Drains 6 HP on an unshielded counter.|Bez tarczy tracisz 6 HP na rzecz króla.|Raubt ohne Schild 6 LP pro Konter.
+web7|Паутина. Огонь отменит +7 урона в ответ.|Павутина. Вогонь скасує +7 шкоди у відповідь.|Web. Fire prevents 7 extra counter damage.|Sieć. Ogień zapobiega 7 dodatkowym obrażeniom.|Netz. Feuer verhindert 7 Extraschaden.
+gaze1|Взгляд заберёт 1 MP. Подними щит.|Погляд забере 1 MP. Підніми щит.|Gaze drains 1 MP. Raise a shield.|Spojrzenie zabiera 1 MP. Unieś tarczę.|Blick raubt 1 MP. Schild heben.
+crush12|Ледяной удар +12. Подними щит.|Крижаний удар +12. Підніми щит.|Frost blow +12. Raise a shield.|Lodowy cios +12. Unieś tarczę.|Eisschlag +12. Schild heben.
+denCount|Победы в подземельях|Перемоги в підземеллях|Dungeon clears|Ukończone lochy|Gewonnene Verliese`.split('\n')){
+ const [k,...v]=row.split('|');D[k]=v
+}
+s.halls=Array.from({length:5},(_,i)=>Math.min(2,safeCount(s.halls?.[i])))
+s.vaultWins=Array.from({length:5},(_,i)=>safeCount(s.vaultWins?.[i]))
+const vaultGate=z=>Math.max(4,1+z*3)
+const denIndex=()=>s.zone*3+s.halls[s.zone]
+const validDen=id=>Number.isInteger(id)&&id>=0&&id<15
+const inDen=(enemy=s.e)=>!!enemy?.deep&&!enemy.b&&validDen(enemy.den)
+const secondBeat=()=>safeCount(s.e?.beat)%2===1
+function enterDen(){
+ if(s.dead||s.e||s.l<vaultGate(s.zone)||s.turns<1||s.place!=='wild')return
+ const id=denIndex(),room=id%3,guardian=room===2
+ s.turns--
+ const h=guardian?38+s.l*6+Math.min(s.k*2,54):20+s.l*4+room*6
+ s.e={b:false,deep:true,type:room||s.zone>=3?'ogre':'skeleton',h,beat:0}
+ if(!guardian)rollRare()
+ if(validKind(s.e.rare)<0)s.e.den=id
+ else s.e.ambush=true
+ s.e.full=s.e.h;s.msg='dungeon';s.detail=''
+}
+function weakSpot(){
+ if(!inDen())return null
+ if(s.e.den===14)return {magic:secondBeat(),amount:12}
+ if(s.e.den%3===2)return null
+ return {magic:[0,4,6,10,13].includes(s.e.den),amount:5}
+}
+function denWarning(){
+ if(s.e?.ambush)return t('sideFight')
+ if(!inDen())return ''
+ const weak=weakSpot()
+ if(weak)return t(weak.magic?'fire':'noFire')+' +'+weak.amount
+ if(s.e.den===2&&!s.guard)return t('drain6')
+ if(s.e.den===5&&secondBeat())return t('web7')
+ if(s.e.den===8&&!secondBeat()&&!s.guard&&!learned(12)&&s.m)return t('gaze1')
+ if(s.e.den===11&&secondBeat())return t('crush12')
+ return ''
+}
+function denCounter(a,magic){
+ if(!inDen())return a
+ const id=s.e.den,second=secondBeat()
+ s.e.beat=safeCount(s.e.beat)+1
+ if(id===2&&!s.guard){const drain=Math.min(6,s.e.full-s.e.h);s.e.h+=drain;a+=drain}
+ if(id===5&&second&&!magic)a+=7
+ if(id===8&&!second&&!s.guard&&!learned(12))s.m=Math.max(0,s.m-1)
+ if(id===11&&second)a+=12
+ return a
+}
+function finishDen(){
+ if(s.e.ambush&&s.e.deep&&validKind(s.e.rare)>=0){
+ const old=s.turns;s.turns=Math.min(13,s.turns+1)
+ if(s.turns>old)s.detail+=' · +1 '+t('turns')
+ return
+ }
+ if(!inDen()||s.e.den!==denIndex())return
+ const z=s.zone
+ if(++s.halls[z]<3){s.detail+='\n'+t('vault'+z)+' · '+t('roomNum')+' '+s.halls[z]+'/3 ✓';return}
+ s.halls[z]=0
+ const first=!s.vaultWins[z],coins=25+z*10,shards=first?5:2
+ s.vaultWins[z]++;s.cityScore[z]+=5;s.g+=coins;s.shards+=shards
+ s.detail+='\n◆ '+t('denClear')+' · '+t('vaultPrize')+' +'+coins+' ⬡ · +'+shards+' '+t('dust')+' · +5 '+t('cityRep')
+}
+function vaultButton(){
+ const room=s.halls[s.zone],id=denIndex()
+ b('dungeon',enterDen,s.l<vaultGate(s.zone)||s.turns<1)
+ const el=actions.lastChild
+ if(el.disabled)return
+ el.className='wide denBtn'
+ el.innerHTML=(art?'<i class="vaultArt" aria-hidden="true"></i>':'')+'<span><b>'+t('vault'+s.zone)+'</b><small>'+t('dungeon')+' · '+(room===2?t('denBoss'):t('roomNum'))+' '+(room+1)+'/3 · '+t('den'+id)+'</small></span>'
+}
+
 function takeLoot(type,deep){
  const first=!s.loot.some(Boolean)
  if(!first&&++s.dry<5&&Math.random()>=(deep?.43:.19))return ''
@@ -1516,6 +1632,7 @@ function hero(){
  actions.insertAdjacentHTML('beforeend',rankBook(rank));
  line('XP',s.x+' / '+need())
  if(s.worn.length)line(t('relics'),s.worn.map(i=>t('tr'+i)).join(' · '))
+ if(s.vaultWins.some(Boolean))line(t('denCount'),s.vaultWins.reduce((n,v)=>n+v,0))
  if(s.rareCount)line(t('rareMark'),s.rareCount)
  if(s.familiar>=0)line(t('pet'+s.familiar),petText(s.familiar))
  optionsRace();if(s.smith||s.brewXP||s.cookXP)professions()
@@ -1720,12 +1837,12 @@ function b(k,fn,disabled=false,extra=''){
  if(classes.includes(k))hint=t('pass'+classes.indexOf(k));if(races.includes(k))hint=skillOf(races.indexOf(k));if(k==='human'||k==='warrior')actions.insertAdjacentHTML('beforeend',heading(k==='human'?'race':'cls'))
  if([classes[s.c],races[s.r],'attack'].includes(k))el.className='on'
  el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled;el.hidden=!!disabled
- el.onclick=()=>{if(el.disabled)return;let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;s.lastEnemy=enemy.b?'boss':enemy.type;s.lastRare=validKind(enemy.rare)}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
+ el.onclick=()=>{if(el.disabled)return;let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;s.lastEnemy=enemy.b?'boss':enemy.type;s.lastRare=validKind(enemy.rare);s.lastDen=inDen(enemy)?enemy.den:-1}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
  s.detail=t(s.msg)+' '+s.detail;s.msg=s.msg==='lostRing'?'escaped':s.dead?'spirit':s.e?'combat':'reward'
  }
  if(s.litReady&&s.zone===s.beacons&&['victory','work','hunt'].includes(s.msg))s.detail+='\n◆ '+t('saga')+' → '+t('tasks');if(enemy?.crit&&!s.e&&s.msg==='victory')s.detail+=' · '+t('critical');if(ready()&&!s.e&&s.msg==='victory')s.msg='ready'
  if(!enemy&&s.e)journal=[]
- if(enemy)journal.unshift(t(k)+(enemy.crit?' · '+t('critical'):'')+(k==='art2'&&enemy.h>0?' · '+t('evaded'):'')+'   ·   '+t(validKind(enemy.rare)>=0?'rare'+enemy.rare:enemy.b?'wyrm'+((s.k+(s.msg==='rebirth'?2:0))%3):enemy.type)+' −'+Math.min(enemy.full||999,Math.max(0,previous-Math.max(0,enemy.h)))+' HP   ·   '+t('hero')+' '+(s.h>=old?'+':'')+(s.h-old)+' HP')
+ if(enemy)journal.unshift(t(k)+(enemy.crit?' · '+t('critical'):'')+(k==='art2'&&enemy.h>0?' · '+t('evaded'):'')+'   ·   '+t(inDen(enemy)?'den'+enemy.den:validKind(enemy.rare)>=0?'rare'+enemy.rare:enemy.b?'wyrm'+((s.k+(s.msg==='rebirth'?2:0))%3):enemy.type)+' −'+Math.min(enemy.full||999,Math.max(0,previous-Math.max(0,enemy.h)))+' HP   ·   '+t('hero')+' '+(s.h>=old?'+':'')+(s.h-old)+' HP')
  if(s.e)s.e.before=s.e.h
  if(journal.length>4)journal.length=4
  
@@ -1761,7 +1878,8 @@ function render(){
  $('notice').textContent=s.e?'HP '+s.e.h+' / '+(s.e.full||s.e.h)+'    •    MP '+s.m+'/3    •    '+t('shield')+' ×'+s.guard:(t(s.msg)||'')+' '+s.detail
  if(validKind(s.e?.rare)>=0&&!(s.e.rare===1&&learned(12))&&(s.e.rare===2||s.e.strikes<(s.e.rare===0?2:1)))$('notice').textContent+='\n'+t('trick'+s.e.rare)
  if(danger()&&!(wyrm()===1&&learned(12)))$('notice').textContent+='\n'+['🔥 ','❄ ','❧ '][wyrm()]+t('warn'+wyrm())
- if(s.e)$('notice').insertAdjacentHTML('beforeend','<progress aria-label="'+t(foe)+' HP" max="'+(s.e.full||s.e.h)+'" value="'+s.e.h+'"></progress>')
+ if(s.e&&denWarning())$('notice').textContent+='\n'+denWarning()
+ if(s.e)$('notice').insertAdjacentHTML('beforeend','<progress aria-label="'+t(inDen()?'den'+s.e.den:foe)+' HP" max="'+(s.e.full||s.e.h)+'" value="'+s.e.h+'"></progress>')
  $('folk').hidden=true;if(p!=='square'||busy){visiting=null;reply='';playing=false}
  $('menu').replaceChildren();actions.replaceChildren();panel.hidden=p!=='crew'||busy
  expeditions();encounter();hiddenTrail()
@@ -1840,7 +1958,7 @@ function smithy(){
  if(!s.jobs)actions.insertAdjacentHTML('beforeend','<p>'+spent+'</p>')
 }
 
-function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=guardLength();s.msg='shield';s.detail=''},s.m<1||s.guard>0);b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());classArt();b('flee',()=>{if(s.e.match)return ringResult(false);s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});}else{if(s.place==='hero'){hero();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){if(s.turns&&s.l<1+3*s.zone&&canMap())routeRow(0);b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);b('dungeon',()=>spawn(false,true),s.l<Math.max(4,1+s.zone*3)||s.turns<1);b('hunt',()=>{s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){smithy();relicPanel(true);return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());relicPanel(false);return}if(s.place==='market'){market();return}if(s.place==='banking'){b('bank',()=>{s.g-=10;s.b+=10},s.g<10,' (10)');let amount=Math.min(10,s.b);b('withdraw',()=>{s.g+=amount;s.b-=amount},!amount,' ('+(amount||10)+')');return}if(s.place==='tasks'){b('quest',()=>{const batches=Math.floor(s.q/5);s.q%=5;s.g+=50*batches;s.msg='reward';s.detail='+'+(50*batches)},s.q<5,' · '+questPay()+' ⬡');if(s.q>=5)actions.lastChild.textContent=questText();}}}
+function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=guardLength();s.msg='shield';s.detail=''},s.m<1||s.guard>0);b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());classArt();b('flee',()=>{if(s.e.match)return ringResult(false);s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});}else{if(s.place==='hero'){hero();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){if(s.turns&&s.l<1+3*s.zone&&canMap())routeRow(0);b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);vaultButton();b('hunt',()=>{s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){smithy();relicPanel(true);return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());relicPanel(false);return}if(s.place==='market'){market();return}if(s.place==='banking'){b('bank',()=>{s.g-=10;s.b+=10},s.g<10,' (10)');let amount=Math.min(10,s.b);b('withdraw',()=>{s.g+=amount;s.b-=amount},!amount,' ('+(amount||10)+')');return}if(s.place==='tasks'){b('quest',()=>{const batches=Math.floor(s.q/5);s.q%=5;s.g+=50*batches;s.msg='reward';s.detail='+'+(50*batches)},s.q<5,' · '+questPay()+' ⬡');if(s.q>=5)actions.lastChild.textContent=questText();}}}
 render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')

@@ -375,3 +375,39 @@ test(function talentEffects(){
  setup(2,[17,21,23]);hit();assert.equal(s.h,77)
  console.log('PASS combat effects of all 24 talents')
 })
+
+test(function vaultTests(){
+ L.value=1;motion=false;Math.random=()=>.5
+ const btn=k=>actions.children.find(e=>e.dataset.id===k&&!e.hidden&&!e.disabled)
+ function tap(k){assert(btn(k),k);btn(k).onclick()}
+ function win(){s.e.h=1;tap('attack')}
+ openPage('wild')
+ for(let z=0;z<5;z++){
+  Object.assign(s,{zone:z,l:vaultGate(z)-1,turns:10,h:50,rareGap:0})
+  render();assert(!btn('dungeon'));s.l++;render()
+  for(let run=1;run<=2;run++){
+   for(let room=0;room<3;room++){
+    assert.equal(s.halls[z],room)
+    tap('dungeon');assert.equal(s.e.den,3*z+room)
+    for(let lang=0;lang<5;lang++){
+     L.value=lang;render();assert.equal($('title').textContent,t('den'+s.e.den));assert(t('vault'+z))
+    }
+    L.value=1
+    if(room===2){tap('flee');assert.equal(s.halls[z],2);tap('dungeon');assert.equal(s.e.den,3*z+2)}
+    win();assert.equal(s.halls[z],(room+1)%3)
+    if(room===2)assert(s.detail.includes('+'+(run===1?5:2)+' '+t('dust')))
+   }
+   assert.equal(s.vaultWins[z],run)
+  }
+ }
+ s.turns=1;s.rareGap=8;render();tap('dungeon');assert(s.e.ambush);win();assert.equal(s.turns,1);assert.equal(s.halls[4],0)
+ s.turns=0;render();assert(!btn('dungeon'))
+ function boss(den,beat=0){s.e={type:'ogre',deep:true,den,h:40,full:100,beat};s.guard=0}
+ boss(2);assert.equal(denCounter(10,false),16);assert.equal(s.e.h,46);s.guard=1;assert.equal(denCounter(10,false),10)
+ boss(5,1);assert.equal(denCounter(10,false),17);s.e.beat=1;assert.equal(denCounter(10,true),10)
+ boss(8);s.m=2;denCounter(10,false);assert.equal(s.m,1)
+ boss(11,1);assert.equal(denCounter(10,false),22)
+ boss(14);assert(!weakSpot().magic);denCounter(10,false);assert(weakSpot().magic)
+ s.halls[4]=2;s.h=1;s.e.h=999;hit();assert(s.dead);assert.equal(s.halls[4],2)
+ console.log('PASS 5 vaults, 5 languages, retry, defeat, rewards, ambush, boss effects')
+})
