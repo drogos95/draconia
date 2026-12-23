@@ -165,10 +165,9 @@ test(function progression(){
  const fight=()=>{while(s.e)tap(s.m?'fire':'attack')}
  openPage('square')
  assert.deepEqual(ids(footer),['hero','square'])
- assert.deepEqual(ids($('path62')),['saga']);const groups=()=>$('hub64').children.filter(e=>e.className==='group64')
- groups()[1].firstChild.onclick()
- assert.deepEqual(ids(groups()[1]),['hubGroup1','hubtavern','hubmarket','hubforge'])
- groups()[0].firstChild.onclick();assert.deepEqual(ids(groups()[0]),['hubGroup0','hubwild'])
+ assert.deepEqual(ids($('path62')),['saga']);const groups=()=>$('hub64').children.find(e=>e.id==='menu').children
+ assert.deepEqual(ids(groups()[0]),['tavern','market','forge'])
+ assert.deepEqual(ids(groups()[1]),['wild'])
  openPage('wild');assert.deepEqual(ids(actions),['forest']);tap('forest');assert(footer.hidden);fight()
  assert(ids(footer).includes('bag'));assert(ids(actions).includes('claimLight'))
  tap('claimLight');assert(ids(footer).includes('crew')&&ids(footer).includes('travel'))
@@ -207,11 +206,11 @@ test(function progression(){
 test(function guidedJourney(){
  L.value=1;motion=false;Math.random=()=>.5
  let now=Date.now();Date.now=()=>now
- const controls=()=>[...actions.children,...$('path62').children,...$('hub64').children.flatMap(el=>el.children)]
+ const controls=()=>[...actions.children,...$('path62').children,...($('hub64').children.find(e=>e.id==='menu')?.children||[]).flatMap(el=>el.children)]
  const button=k=>controls().find(e=>e.dataset.id===k&&!e.disabled&&!e.hidden)
  function tap(k){assert(button(k),k);button(k).onclick()}
  function hint(k){assert.deepEqual(controls().filter(e=>e.dataset.suggest==='yes').map(e=>e.dataset.id),k?[k]:[])}
- openPage('square');hint('hubTipwild');tap('hubTipwild');hint('forest')
+ openPage('square');hint('wild');tap('wild');hint('forest')
  $('tips').onclick();hint(null);assert($('trailTip').hidden)
  $('tips').onclick();hint('forest');tap('forest');hint('fire');tap('fire');hint('claimLight')
  tap('claimLight');hint('travel')
@@ -223,9 +222,9 @@ test(function guidedJourney(){
  tap('saga');tap('forge');hint('work');tap('work');hint('claimLight')
  s.q=12;s.litReady=false;openPage('square')
  hint('quest');assert(button('quest').textContent.includes('100'));const g=s.g;tap('quest');assert.equal(s.q,2);assert.equal(s.g,g+100)
- s.x=need();openPage('square');hint('hubTipyard');tap('hubTipyard');tap('travel');assert.equal(target,0);assert.equal(s.zone,1)
+ s.x=need();openPage('square');hint('yard');tap('yard');tap('travel');assert.equal(target,0);assert.equal(s.zone,1)
  s.x=0;s.turns=0;s.tickets=0;s.g=0;s.h=max();s.m=3;s.tav=0
- openPage('square');hint('hubTiptavern');tap('hubTiptavern');hint('supper');tap('supper');assert.equal(s.turns,3);assert(!button('supper'))
+ openPage('square');hint('tavern');tap('tavern');hint('supper');tap('supper');assert.equal(s.turns,3);assert(!button('supper'))
  s.turns=0;render();assert(!button('supper'))
  now+=period;render();assert.equal(s.turns,13);s.turns=0;render();assert(button('supper'))
  s.turns=4;s.g=20;s.h=1;s.l=6;s.zone=0;openPage('wild');hint('tavern');tap('tavern');hint('royal');tap('royal');$('back').onclick();assert.equal(s.place,'wild')
@@ -617,9 +616,9 @@ test(function simpleEstate(){
  try{
   L.value=1;motion=false;Math.random=()=>.5
   let now=Date.now();Date.now=()=>now
-  const btn=id=>[...actions.children,...$('path62').children,...$('hub64').children.flatMap(el=>el.children)].find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
+  const btn=id=>[...actions.children,...$('path62').children,...($('hub64').children.find(e=>e.id==='menu')?.children||[]).flatMap(el=>el.children)].find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
   function tap(id){assert(btn(id),id);btn(id).onclick()}
-  openPage('square');const next=btn('hubTipwild');assert(next);next.onclick();assert.equal(s.place,'wild');$('back').onclick();assert.equal(s.place,'square')
+  openPage('square');const next=btn('wild');assert(next);next.onclick();assert.equal(s.place,'wild');$('back').onclick();assert.equal(s.place,'square')
   s.q=12;s.litReady=true;s.zone=0;s.beacons=0;openPage('wild')
   const gold=s.g,claim=btn('claimLight');assert(!btn('quest'));claim.onclick();claim.onclick()
   assert.equal(s.g,gold+100);assert.equal(s.q,2);assert.equal(s.beacons,1)
@@ -1257,7 +1256,7 @@ test(function pastime(){
  const deck=s.pairsGame.deck
  const first=tap('tile0');first.onclick();assert.equal(s.pairsGame.steps,0)
  tap('tile'+deck.findIndex(x=>x!==deck[0]));assert.equal(s.pairsGame.steps,1)
- tap('tableClose');openPage('square');if(!get('pastime'))tap('hubGroup0');tap('pastime');tap('cardPairs')
+ tap('tableClose');openPage('square');tap('pastime');tap('cardPairs')
  assert.deepEqual(s.pairsGame.deck,deck)
  for(let i=0;i<6;i++){tap('tile'+deck.indexOf(i));const last=tap('tile'+deck.lastIndexOf(i));last.onclick()}
  assert.equal(s.g,5);assert.equal(s.tableBest[0],7);assert(!s.pairsGame)
@@ -1276,7 +1275,7 @@ test(function pastime(){
  assert.equal(s.tableWins[1],6);assert(s.tableBest[1]>=3);assert.equal(s.turns,0);assert.equal(s.tickets,0)
  tap('again');now+=period;solve();assert.equal(s.g,20);assert.equal(tablePaid(),1);assert.equal(s.turns,13)
  tap('tableClose');assert(!get('pastime'));openPage('tavern');tap('pastime');tap('tableClose')
- s.k=2;s.peak=4;s.turns=0;openPage('square');if(!get('pastime'))tap('hubGroup0');tap('pastime');assert(get('freeforge'));tap('freeleisure')
+ s.k=2;s.peak=4;s.turns=0;openPage('square');tap('pastime');assert(get('freeforge'));tap('freeleisure')
  assert.equal(s.room,'ring');assert(!modal.open)
  openPage('wild');s.e={type:'wolf',h:10,full:10};render();assert(!get('pastime'))
  console.log('PASS unlimited zero-resource play, all 512 rune masks, pairs, stale taps, 5 languages, prize cap and new day')
@@ -1434,7 +1433,7 @@ test(function review052(){
  for(let z=0;z<5;z++){
  Object.assign(s,{peak:15,l:15,zone:z,g:14,m:3,turns:0,lunchDay:s.day,sips:0,cupsToday:[],cupDay:s.day})
  s.h=max();openPage('square')
- if(!rows('pastime').length)tap('hubGroup0');assert.equal(rows('tavern').length,1);assert.equal(rows('pastime').length,1)
+ assert.equal(rows('tavern').length,1);assert.equal(rows('pastime').length,1)
  assert.equal(!!refillHint(),[2,4].includes(z))
  if(refillHint()){
  openPage('wild');tap('tavern');assert(rows('pubBoard')[0].open)
@@ -1849,13 +1848,13 @@ test(function livingCities62(){
  Object.assign(s,{day:480000,l:5,peak:5,zone:0,beacons:0,herbs:20,roadEvent:-1,fable:null,crew:[],g:10})
  const link=id=>actions.children.find(e=>e.dataset.id===id),path=$('path62')
  const choose=id=>{const el=link(id);assert(el&&!el.disabled,id);el.onclick()}
- const cityMenu=()=>{const city=()=>$('hub64').children.filter(e=>e.className==='group64')[1];if(tab64!==1)city().firstChild.onclick();return city().children.map(e=>e.dataset.id)}
+ const cityMenu=()=>$('hub64').children.find(e=>e.id==='menu').firstChild.children.map(e=>e.dataset.id)
  art=true;motion=false
  for(const [k,labels] of Object.entries(labels62))assert(labels.length===5&&labels.every(Boolean),k)
  for(let i=0;i<5;i++){
  L.value=i;s.zone=i;s.beacons=i;s.litReady=false
  openPage('square')
- assert(!path.hidden&&!cityMenu().includes('saga')&&cityMenu().includes('hubmarket'))
+ assert(!path.hidden&&!cityMenu().includes('saga')&&cityMenu().includes('trade'))
  assert.equal((path.firstChild.innerHTML.match(/class="lit62"/g)||[]).length,i)
  assert.equal($('banner').dataset.glow,'dim')
  openPage('market');assert(!link('buyer62'))
@@ -1964,24 +1963,20 @@ test(function titlesAndHub64(){
  assert.equal($('main64').dataset.plaza,'yes');assert(!get(hub,'hubMode'))
  for(let i=0;i<5;i++){
  L.value=i;render()
- const groups=hub.children.filter(n=>n.className==='group64')
+ const groups=hub.children.find(n=>n.id==='menu').children
  assert.equal(groups.length,2)
- const tips=list(hub).filter(e=>e.dataset.id?.startsWith('hubTip'))
- assert(tips.length===1)
- for(let j=0;j<2;j++){
- if(tab64===j)click(hub,'hubGroup'+j)
- click(hub,'hubGroup'+j)
- assert.equal(tab64,j)
- assert(!list(hub).some(e=>String(e.textContent).includes('undefined')))
- }
+ assert(get(hub,'trade')&&get(hub,'wild')&&get(hub,'tavern'))
+ assert(!get(hub,'hubGroup0'))
+ assert.equal(list(hub).filter(e=>e.dataset.suggest==='yes').length,1)
+ assert(!list(hub).some(e=>String(e.textContent||'').includes('undefined')))
  const book=hub.lastChild
  book.open=true;book.isConnected=true;book.ontoggle()
  assert(book.children.length===7)
  assert(list(book).some(n=>n.textContent.includes(ranks[i][1])))
  }
- assert(!get(hub,'hubbanking')&&!get(hub,'hubfair')&&$('festival').hidden&&$('residents').hidden)
- s.tipsOff=true;render();assert(!get(hub,'hubTiphero'));s.tipsOff=false;render()
- click(hub,'hubTiphero');assert.equal(s.place,'hero')
+ assert(!get(hub,'banking')&&!get(hub,'fair')&&$('festival').hidden&&$('residents').hidden)
+ s.tipsOff=true;render();assert(!get(hub,'hero'));s.tipsOff=false;render()
+ click(hub,'hero');assert.equal(s.place,'hero')
  for(const level of [1,12,15]){
  Object.assign(s,{k:0,l:level,peak:15})
  for(const id of Object.keys(gate64))assert(!access64(id),id)
@@ -2121,4 +2116,36 @@ test(function screens66(){
  }
  }
  console.log('PASS screen rendering',screens,'enabled controls inspected',links)
+})
+test(function classicSquare67(){
+ motion=false
+ Object.assign(s,{zone:0,k:0,l:13,peak:13,x:0,h:48,turns:0,lunchDay:s.day,jobs:0,tav:1,inCity:0,beacons:4,property:1,cash:0,roadEvent:-1})
+ s.talentPaths[s.c]=[0,2,4]
+ const menu=()=>$('hub64').children.find(e=>e.id==='menu')
+ const rows=()=>menu().children.flatMap(col=>col.children).filter(el=>el.dataset.id)
+ const item=k=>rows().find(el=>el.dataset.id===k)
+ const label=el=>[el.textContent||'',...el.children.map(label)].join(' ')
+ for(let i=0;i<5;i++){
+ L.value=i
+ for(const cash of [0,112]){
+ s.cash=cash;openPage('square')
+ assert(item('pastime')&&item('estate')&&item('trade')&&!item('wild'))
+ assert(!item('travel'))
+ assert.equal(rows().filter(el=>el.dataset.suggest==='yes').length,1)
+ assert.equal(rows().filter(el=>el.dataset.id==='tavern').length,1)
+ assert(!label(item('tavern')).includes(t('heal')))
+ assert(label(item('tavern')).includes(cash?'112':'HP'))
+ for(const el of rows()){
+ assert(el.className.includes('row')&&el.innerHTML.includes('<svg'))
+ assert(el.lastChild?.textContent==='›'||el.innerHTML.endsWith('<i>›</i>'))
+ }
+ const stale=item('trade');render();stale.onclick();assert.equal(s.place,'square')
+ item('trade').onclick();assert.equal(s.place,'trade')
+ assert(actions.children.some(el=>el.dataset.id==='forge'))
+ assert(!actions.children.some(el=>el.dataset.id==='banking'))
+ $('back').onclick();assert.equal(s.place,'square')
+ item('tavern').onclick();assert.equal(s.place,'tavern')
+ }
+ }
+ console.log('PASS classic square, level 13, no turns, 5 languages, one tip, owner income and navigation')
 })
