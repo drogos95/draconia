@@ -223,3 +223,53 @@ test(function guidedJourney(){
  for(let l=0;l<5;l++){L.value=l;s.turns=0;openPage('wild');tap('tavern');assert($('trailTip').textContent.length)}
  console.log('PASS guide, disabled hints, return navigation, preselected route, payout, free recovery and daily reset')
 })
+
+test(function livingWorld(){
+ L.value=1;motion=false;Math.random=()=>.5
+ let now=new Date(2026,11,23,12,30).getTime();Date.now=()=>now
+ const get=k=>actions.children.find(a=>a.dataset.id===k)
+ const tap=k=>{let btn=get(k);assert(btn&&!btn.disabled&&!btn.hidden,k);btn.onclick()}
+ const place=$('secretCard')
+ for(let h=0;h<24;h++){
+ now=new Date(2026,11,23,h,0).getTime();openPage('square')
+ assert.equal($('banner').dataset.light,String(h<5||h>=22?3:h<11?0:h<18?1:2))
+ }
+ for(let z=0;z<5;z++)assert.equal(new Set(Array.from({length:44},(_,i)=>climate(z,i))).size,z===2?3:4)
+ art=false;render();assert($('weather').hidden);art=true
+ s.l=1;s.rareGap=8;s.turns=13;openPage('wild');tap('forest');assert.equal(s.e.rare,undefined);tap('fire')
+ s.l=5;s.h=max();s.m=3
+ for(let i=0;i<8;i++){
+ s.rareGap=i;tap('forest');assert.equal(s.e.rare,undefined);assert.equal(s.rareGap,i+1);tap('flee');s.h=max()
+ }
+ tap('forest');assert(validKind(s.e.rare)>=0);assert.equal(s.rareGap,0)
+ assert.equal($('banner').dataset.rare,'yes');assert.equal($('title').textContent,t('rare'+s.e.rare))
+ tap('flee');assert.equal(s.secret,-1)
+ function enemy(id){
+ s.e={type:'wolf',h:160,full:160,rare:id,strikes:0};s.guard=0;s.m=3;s.h=max();render()
+ }
+ enemy(0);tap('attack');let damage=max()-s.h;tap('attack');assert.equal(max()-s.h,2*damage+5)
+ enemy(1);tap('attack');assert.equal(s.m,2)
+ enemy(1);tap('shield');tap('attack');assert.equal(s.m,2)
+ enemy(2);tap('fire');const impact=160-s.e.h;enemy(-1);tap('fire');assert.equal(impact-(160-s.e.h),8)
+ for(let i=0;i<3;i++){
+ for(const delayed of [false,true]){
+ enemy(i);s.e.h=1;s.turns=0;tap('attack')
+ assert.equal(s.secret,i);assert(!place.hidden);assert.equal($('banner').dataset.rare,'yes')
+ openPage('square');assert(place.hidden);openPage('wild')
+ const el=place.children[+delayed],key=treasure(i,delayed)[1],old=s[key]
+ el.onclick();el.onclick();assert.equal(s.secret,-1)
+ if(!delayed)assert.equal(s[key],old+treasure(i,false)[0])
+ else{
+ assert.equal(s.promiseLeft,3)
+ enemy(-1);tap('flee');assert.equal(s.promiseLeft,3)
+ for(let n=0;n<3;n++){
+ enemy(-1);s.e.h=1;tap('attack');assert.equal(s.promiseLeft,2-n)
+ }
+ assert(s.detail.includes(t('after'+i)));assert(s.detail.includes(prize(i,true)))
+ assert.equal(s.promiseKind,-1);assert(place.hidden)
+ }
+ }}
+ assert.equal(s.rareCount,6)
+ for(let lang=0;lang<5;lang++){L.value=lang;s.secret=lang%3;openPage('wild');assert(!place.hidden);openPage('travel')}
+ console.log('PASS 24 hours, weather in five cities, rare encounters and skills, hidden trails and delayed rewards')
+})
