@@ -659,3 +659,59 @@ for(let seed=1;seed<=15;seed++)test(function guidedCampaign(){
  }finally{Date.now=original}
 },seed)
 console.log('PASS 15 first-dragon runs via suggested controls, 5 languages, 3 classes and 2 art modes')
+
+test(function livingTowns(){
+ const saved=Date.now
+ try{
+ let now=new Date(2026,11,23,12).getTime()
+ Date.now=()=>now
+ s.day=Math.floor(now/period);motion=false;s.x=5;s.l=14;s.peak=14;s.zone=0
+ const tap=k=>actions.children.find(b=>b.dataset.id===k&&!b.disabled).onclick()
+ const ids=new Set()
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;art=lang%2===0
+ for(let z=0;z<5;z++){
+ s.zone=z;openPage('square')
+ for(const i of faces()){
+ ids.add(i);interact(String(i))
+ assert($('folk').innerHTML.includes(outfits[i][lang]))
+ assert($('folk').innerHTML.includes(t(races[folkRace[i]])))
+ assert(!$('folk').innerHTML.includes('undefined'))
+ interact('talk');const xp=s.bonds[i].xp,prior=rumorIndex;interact('talk');assert.notEqual(prior,rumorIndex);assert.equal(s.bonds[i].xp,xp)
+ assert($('folk').innerHTML.includes('data-social="accept"'))
+ interact('close')
+ }
+ }
+ }
+ assert.equal(ids.size,15)
+ s.visits=1;delete s.squareNews
+ for(const h of [1,7,12,19])assert(describeTown(h).includes(t('buzz'+phaseAt(h))))
+ for(const kind of [0,1,2]){
+ now+=period;clock()
+ for(let z=0;z<5;z++){s.zone=z;if(faces().some(i=>errands[i]===kind))break}
+ openPage('square')
+ const i=faces().find(i=>errands[i]===kind)
+ interact(String(i));interact('accept');assert(!activeJob())
+ interact('talk');interact('accept');interact('accept')
+ assert.equal(activeJob().id,i)
+ assert.equal(s.place,kind===1?'forge':'wild')
+ advanceJob((kind+1)%3);assert.equal(activeJob().n,0)
+ if(kind===0){
+ const win=deep=>{s.e={type:'wolf',h:1,full:2,deep};hit(false)}
+ win(true);assert.equal(activeJob().n,0)
+ win(false);assert.equal(activeJob().n,1)
+ now+=period;s.zone=(s.zone+1)%5;openPage('square')
+ assert(jobLink().includes('1/2'));interact('resume');assert.equal(s.place,'wild')
+ win(false);assert(s.detail.includes('+16 ⬡'))
+ }else if(kind===1){
+ const before=s.g,pay=workPay();tap('work');assert.equal(s.g,before+pay+8)
+ }else{
+ const before=s.p;tap('hunt');assert.equal(s.p,before+1)
+ }
+ assert(!activeJob());assert.equal(s.favorDone,s.day)
+ const after=[s.g,s.p];advanceJob(kind);assert.deepEqual(after,[s.g,s.p])
+ openPage('square');interact(String(faces()[0]));interact('talk');assert(!canOffer(visiting))
+ }
+ }finally{Date.now=saved}
+})
+console.log('PASS 15 profiles, 5 languages, time of day, daily trust, 3 errands, travel, rollover and single payouts')

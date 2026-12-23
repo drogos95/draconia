@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.37.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.38.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -392,10 +392,17 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #actions .line span{min-width:0;overflow-wrap:anywhere}
 #menu button,#actions button{touch-action:manipulation}
 @media(max-width:480px){#actions .row,#actions .line,#actions .beacon{grid-column:1/-1}#actions .row{min-height:52px}}
+#folk .favor{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:9px 12px;margin:8px 0;color:#efd59d;background:#213435;border-radius:10px;border:1px solid #93815b77;font-size:14px}
+#folk .favor button{min-height:44px;padding:8px 13px;color:#ffe4a9}
+#folk .bio small{display:block;margin-top:5px}
+#folk .bio{gap:9px}
+#folk .bio .person{height:clamp(95px,29vw,150px)}
+#folk .folks button{overflow-wrap:anywhere}
+#folk .social p{line-height:1.45}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.37.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.38.0 · Offline</small></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -781,7 +788,7 @@ function describeTown(hour=new Date(Date.now()).getHours()){
  if(fresh)id=n.id
  else if(alerts.length)id=[...alerts,id][(s.visits||0)%(alerts.length+1)]
  const text=i=>t('scene'+i)
- return text(s.zone*4+phase)+' '+text(id)
+ return text(s.zone*4+phase)+' '+(id<27&&(s.visits||0)%2?t('buzz'+phase):text(id))
 }
 
 function scenic(){
@@ -1058,6 +1065,7 @@ function directions(){
   mark('attack')
   return
  }
+ if(activeJob()&&(p==='forge'||p==='wild'&&s.secret<0)&&!needsRest()&&mark(['forest','work','hunt'][errands[s.favor.id]]))return
  if(chapterReady()&&mark('claimLight'))return
  if(s.q>=5&&mark('quest'))return
  if(p==='wild'&&s.secret>=0){
@@ -1109,10 +1117,75 @@ function directions(){
 function openPage(k){if(moving||s.e||s.dead)return;if(k==='square')trail.length=0;go(k);render();scrollTo(0,0)}
 function row(k,h='',parent=actions){let a=document.createElement('button');a.className='row';a.dataset.id=k;a.innerHTML=icon(({guideContinue:'wild',land:'estate',starShop:'forge',innOffice:'tavern',saga:'tasks',ring:'yard',seals:'crew'})[k]||k)+'<span><b>'+t(k)+'</b><small>'+h+'</small></span><i>›</i>';a.onclick=()=>followPage(k==='saga'?'tasks':k);parent.append(a)}
 const people=[["Рута", "Ruta", "Скидка? Сначала подружимся.", "Знижка? Спершу потоваришуймо.", "A discount? Let's be friends first.", "Rabat? Najpierw się zaprzyjaźnijmy.", "Rabatt? Erst werden wir Freunde."], ["Ясен", "Yasen", "За мной шёл волк. До первого кабана.", "За мною йшов вовк. До першого кабана.", "A wolf followed me until it spotted a boar.", "Wilk szedł za mną, aż zobaczył dzika.", "Ein Wolf folgte mir, bis er einen Eber sah."], ["Ная", "Naya", "На юге швартуемся прямо у рынка.", "На півдні швартуємось біля самого ринку.", "Down south we moor beside the market.", "Na południu cumujemy przy targu.", "Im Süden legen wir am Markt an."], ["Ульф", "Ulf", "На севере даже у ветра есть борода.", "На півночі навіть вітер має бороду.", "Up north even the wind has a beard.", "Na północy nawet wiatr ma brodę.", "Im Norden hat sogar der Wind einen Bart."], ["Грета", "Greta", "За пять смен у горна я начинаю слышать музыку.", "За п’ять змін біля горна я починаю чути музику.", "Five shifts at the forge and I hear music.", "Po pięciu zmianach w kuźni słyszę muzykę.", "Nach fünf Schichten höre ich Musik."], ["Арден", "Arden", "Наставник ждёт тебя в родном городе.", "Наставник чекає на тебе в рідному місті.", "Your mentor waits in your home city.", "Mistrz czeka w rodzinnym mieście.", "Dein Meister wartet in deiner Heimatstadt."], ["Лея", "Lea", "У западных сосен есть память. И уши.", "Західні сосни мають пам’ять. І вуха.", "Western pines have memories. And ears.", "Zachodnie sosny mają pamięć. I uszy.", "Die Kiefern im Westen haben Ohren."], ["Самір", "Samir", "Мой корабль быстрее слухов. Почти.", "Мій корабель швидший за чутки. Майже.", "My ship outruns gossip. Almost.", "Mój statek wyprzedza plotki. Prawie.", "Mein Schiff ist schneller als Gerüchte. Fast."], ["Фрея", "Freya", "Проверим, кто быстрее? Без синяков.", "Перевіримо, хто спритніший? Без синців.", "A friendly match? No bruises.", "Sparing bez siniaków?", "Ein Duell ohne blaue Flecken?"], ["Оран", "Oran", "Пещера дракона на востоке. Дождись 15 уровня.", "Печера дракона на сході. Дочекайся 15 рівня.", "The dragon waits in the east at level 15.", "Smok czeka na wschodzie od poziomu 15.", "Im Osten wartet ab Stufe 15 der Drache."], ["Левко", "Levko", "За ужин спою. За два помолчу.", "За вечерю заспіваю. За дві помовчу.", "One meal buys a song. Two buy silence.", "Za kolację śpiewam. Za dwie milczę.", "Für ein Essen singe ich. Für zwei schweige ich."], ["Крук", "Kruk", "Сова знает дорогу. Я просто иду следом.", "Сова знає дорогу. Я просто йду слідом.", "The owl knows the way. I just follow.", "Sowa zna drogę. Ja tylko idę za nią.", "Die Eule kennt den Weg. Ich folge ihr."], ["Зара", "Zara", "Зелье лечит раны. От похмелья не поможет.", "Зілля лікує рани. Від похмілля не врятує.", "Potions heal wounds, not hangovers.", "Eliksiry leczą rany, kaca nie.", "Tränke heilen Wunden, keinen Kater."], ["Сивий", "Siv", "Северное сияние? Я просто чихнул.", "Північне сяйво? Я просто чхнув.", "The northern lights? I sneezed.", "Zorza polarna? Tylko kichnąłem.", "Nordlicht? Ich habe nur geniest."], ["Варг", "Varg", "Мои латы ещё помнят жар вулкана.", "Мої лати досі пам’ятають жар вулкана.", "My armour remembers the volcano’s heat.", "Moja zbroja pamięta żar wulkanu.", "Meine Rüstung erinnert sich an den Vulkan."]]
+for(const rec of `wardrobe|Снаряжение|Спорядження|Equipment|Ekwipunek|Ausrüstung
+err0|Расчисти тропу. Победы в лесу|Звільни стежку. Перемоги в лісі|Clear the trail. Forest wins|Oczyść szlak. Wygrane w lesie|Räume den Pfad. Waldsiege
+err1|Подкуй коня. Смена в кузнице|Підкуй коня. Зміна в кузні|Shoe a horse. Forge shift|Podkuj konia. Zmiana w kuźni|Beschlage ein Pferd. Schmiedeschicht
+err2|Дичь к ужину. Охота|Дичина до вечері. Полювання|Game for supper. Hunt|Dziczyzna na kolację. Polowanie|Wild zum Abendessen. Jagd
+acceptJob|Взяться|Взятися|Accept|Przyjmij|Annehmen
+autoJob|Заплачу сразу|Заплачу одразу|Paid on completion|Zapłacę od razu|Sofortige Bezahlung
+buzz0|Пекарь открыл лавку. Очередь уже за углом.|Пекар відчинив крамницю. Черга вже за рогом.|The bakery just opened. The queue goes around the corner.|Piekarnia otwarta. Kolejka już za rogiem.|Die Bäckerei öffnet. Die Schlange reicht um die Ecke.
+buzz1|У фонтана спорят, чей дракон был больше.|Біля фонтана сперечаються, чий дракон був більший.|By the fountain they argue over whose dragon was bigger.|Przy fontannie spierają się, czyj smok był większy.|Am Brunnen streitet man, wessen Drache größer war.
+buzz2|Зажигают фонари. Музыканты настраивают лютни.|Запалюють ліхтарі. Музики налаштовують лютні.|Lanterns flicker on. Musicians tune their lutes.|Płoną latarnie. Grajkowie stroją lutnie.|Laternen leuchten auf. Die Musiker stimmen ihre Lauten.
+buzz3|Ночной дозор опять будит весь город криком «Всё тихо!»|Нічна варта знову будить місто криком «Усе тихо!»|The watch wakes everyone up shouting “All quiet!”|Straż budzi miasto okrzykiem „Wszystko spokojnie!”|Die Wache weckt die Stadt mit dem Ruf „Alles ruhig!“
+gossip0|В тумане чаще выходят редкие звери.|У тумані частіше виходять рідкісні звірі.|Rare beasts appear more often in fog.|We mgle częściej spotkasz rzadkie bestie.|Im Nebel sind seltene Tiere häufiger.
+gossip1|На западе за смену в кузнице доплачивают три монеты.|На заході за зміну в кузні доплачують три монети.|A shift in the west earns three extra coins.|Na zachodzie kuźnia płaci o trzy monety więcej.|Im Westen bringt eine Schmiedeschicht drei Münzen mehr.
+gossip2|На юге за дичь платят вдвое больше.|На півдні за дичину платять удвічі більше.|Game sells for twice as much in the south.|Na południu za zwierzynę płacą dwa razy więcej.|Im Süden zahlt man doppelt für Wild.
+gossip3|Ночью больше шансов встретить редкого зверя.|Уночі більше шансів зустріти рідкісного звіра.|Rare beasts are more common at night.|Nocą łatwiej spotkać rzadką bestię.|Nachts triffst du eher auf seltene Tiere.
+gossip4|Без походов? В таверне раз в день кормят бесплатно.|Походи скінчилися? У таверні раз на день годують безплатно.|Out of turns? The inn offers one free lunch a day.|Brak tur? Karczma daje darmowy obiad raz dziennie.|Keine Züge? Im Gasthaus gibt es einmal täglich kostenloses Essen.`.split('\n')){
+ const [key,...values]=rec.split('|');D[key]=values
+}
+const outfits=`Алый бархат|Багряний оксамит|Crimson velvet|Karmazynny aksamit|Purpursamt
+Лук следопыта|Лук слідопита|Ranger’s bow|Łuk tropiciela|Waldläuferbogen
+Корабельный канат|Корабельний канат|Ship’s rope|Lina okrętowa|Schiffstau
+Медвежья шкура|Ведмежа шкура|Bearskin|Niedźwiedzia skóra|Bärenfell
+Фартук кузнеца|Фартух коваля|Smith’s apron|Fartuch kowala|Schmiedeschürze
+Латы со львом|Лати з левом|Lion plate|Lwia zbroja|Löwenrüstung
+Посох весны|Посох весни|Staff of spring|Kostur wiosny|Frühlingsstab
+Камзол капитана|Камзол капітана|Captain’s coat|Kaftan kapitana|Kapitänsrock
+Северный мех|Північне хутро|Northern furs|Północne futro|Nordpelz
+Огненный посох|Вогняний посох|Fire staff|Ognisty kostur|Feuerstab
+Дорожная лютня|Дорожня лютня|Travel lute|Podróżna lutnia|Reiselaute
+Плащ совы|Плащ сови|Owl cloak|Sowi płaszcz|Eulenumhang
+Зелье полыни|Зілля з полину|Wormwood tonic|Eliksir piołunu|Wermuttrank
+Ледяной посох|Крижаний посох|Ice staff|Lodowy kostur|Eisstab
+Вулканические латы|Вулканічні лати|Volcanic plate|Pancerz wulkaniczny|Vulkanrüstung`.split('\n').map(line=>line.split('|'))
+const folkRace=[0,1,0,2,0,0,1,0,0,0,0,0,1,0,4]
+const errands=[2,0,1,2,1,0,0,2,2,1,2,0,1,1,0]
+const squarePhase=()=>phaseAt(new Date(Date.now()).getHours())
+const jobGoal=k=>k===0?2:1
+const jobPrize=k=>k===0?'+16 ⬡':k===1?'+8 ⬡':'+1 '+t('potion')
+function activeJob(){
+ const a=s.favor
+ return a&&Number.isInteger(a.id)&&a.id>=0&&a.id<people.length&&Number.isInteger(a.n)&&a.n>=0&&a.n<jobGoal(errands[a.id])?a:null
+}
+function canOffer(i){
+ const k=errands[i]
+ return !activeJob()&&s.favorDone!==s.day&&s.bonds[i]?.talk===s.day&&
+ (k===1?s.jobs>0:s.turns>0&&(k!==0||s.l>=1+s.zone*3))
+}
+function jobText(i,n){
+ const k=errands[i]
+ return t('err'+k)+' '+n+'/'+jobGoal(k)+' · '+jobPrize(k)
+}
+function advanceJob(k){
+ const a=activeJob()
+ if(!a||errands[a.id]!==k)return
+ if(++a.n<jobGoal(k)){s.detail+='\n'+pname(a.id)+' · '+jobText(a.id,a.n);return}
+ if(k===2)s.p++;else s.g+=k===1?8:16
+ s.detail+='\n✓ '+pname(a.id)+' · '+jobPrize(k)
+ s.favorDone=s.day;delete s.favor
+}
+function jobLink(){
+ const a=activeJob()
+ if(!a)return ''
+ const k=errands[a.id],dest=k===1?'forge':'wild'
+ const here=k===1?s.jobs:s.turns&&(k||s.l>=1+s.zone*3)
+ return '<div class="favor">'+pname(a.id)+' · '+jobText(a.id,a.n)+(here?'<button data-social="resume">'+t(dest)+' ›</button>':'')+'</div>'
+}
 const citizenRanks=[10,6,2,7,5,9,15,12,8,23,1,3,4,26,21]
-let visiting=null,reply='',playing=false
+let visiting=null,reply='',playing=false,rumorIndex=0
 s.bonds=s.bonds||{}
-function faces(z=s.zone,h=new Date().getHours()){
+function faces(z=s.zone,h=new Date(Date.now()).getHours()){
  const shift=Math.floor(h/6)
  return [0,1,2].map(i=>i*5+(z+5-(i===shift%3?(shift===3?2:1):0))%5)
 }
@@ -1126,7 +1199,7 @@ function townsfolk(){
  const title=words('На площади','На площі','In the square','Na placu','Auf dem Platz')
  const who=i=>'<b>'+pname(i)+'</b><small>'+ranks[+L.value][citizenRanks[i]]+'</small>'
  if(visiting===null){
- wrap.innerHTML='<h3>'+title+' · NPC</h3><div class="folks">'+here.map(i=>btn(i,portraitNPC(i)+'<span>'+who(i)+'</span>')).join('')+'</div>'
+ wrap.innerHTML=jobLink()+'<h3>'+title+' · NPC</h3><div class="folks">'+here.map(i=>btn(i,portraitNPC(i)+'<span>'+who(i)+'</span>')).join('')+'</div>'
  return
  }
  const i=visiting,rel=s.bonds[i]||{xp:0},friend=rel.xp>=2,price=friend?8:11
@@ -1139,22 +1212,31 @@ function townsfolk(){
  btn('trade',t('buyPotion')+' · '+price+' ⬡',daily('trade')||s.g<price)+
  btn('gift',words('Подарить зелье','Подарувати зілля','Gift potion','Podaruj eliksir','Trank schenken')+' +1',daily('gift')||!s.p)+
  (s.tav?btn('invite',words('Пригласить в таверну','Запросити до таверни','Invite to inn','Zaproś do karczmy','Ins Gasthaus einladen'),!friend||daily('invite')):'')
- wrap.innerHTML='<div class="social"><div class="bio">'+portraitNPC(i)+'<div>'+who(i)+'<small>'+cities[i%5][+L.value]+'</small><strong>♦ '+friendship+'</strong></div>'+btn('close','×')+'</div><p role="status">'+(reply||'«'+people[i][2+(+L.value)]+'»')+'</p><div class="meet">'+options+'</div><small>'+words('Действия обновятся с новым днём','Дії відновляться з новим ігровим днем','Actions reset each game day','Akcje wracają z nowym dniem','Aktionen werden jeden Spieltag erneuert')+'</small></div>'
+ wrap.innerHTML='<div class="social"><div class="bio">'+portraitNPC(i)+'<div>'+who(i)+'<small>'+t(races[folkRace[i]])+' · '+cities[i%5][+L.value]+'</small><small>'+t('wardrobe')+' · '+outfits[i][+L.value]+'</small><strong>♦ '+friendship+'</strong></div>'+btn('close','×')+'</div><p role="status">'+(reply||'«'+people[i][2+(+L.value)]+'»')+'</p>'+(!playing&&canOffer(i)?'<div class="favor">'+jobText(i,0)+' · '+t('autoJob')+btn('accept',t('acceptJob')+' ›')+'</div>':'')+'<div class="meet">'+options+'</div><small>'+words('Действия обновятся с новым днём','Дії відновляться з новим ігровим днем','Actions reset each game day','Akcje wracają z nowym dniem','Aktionen werden jeden Spieltag erneuert')+'</small></div>'
 }
 function interact(k){
  if(s.dead||s.e||s.place!=='square'||moving)return
  clock()
  const here=faces()
+ if(k==='resume'&&activeJob()&&visiting===null)return followPage(errands[s.favor.id]===1?'forge':'wild')
  if(k==='close'||here.includes(+k)){
- visiting=k==='close'?null:+k;playing=false;reply='';townsfolk();return
+ visiting=k==='close'?null:+k;rumorIndex=0;playing=false;reply='';render();return
  }
  const i=visiting
  if(!here.includes(i))return render()
  const rel=s.bonds[i]??={xp:0}
  const friend=rel.xp>=2,price=friend?8:11
+ if(k==='accept'&&!playing&&canOffer(i)){
+ s.favor={id:i,n:0}
+ return followPage(errands[i]===1?'forge':'wild')
+ }
  if(k==='talk'){
  const first=rel.talk!==s.day;if(first){rel.xp++;rel.talk=s.day}
- reply='«'+people[i][+L.value+2]+'» '+(rel.xp>=2?words('Для друзей зелья по 8.','Для друзів зілля по 8.','Friends pay 8 for potions.','Dla przyjaciół eliksiry po 8.','Tränke für Freunde kosten 8.'):first?'♦ +1':'')
+ const pool=s.l<2?[1,2,4]:[0,1,2,3,4]
+ if(first||!reply)rumorIndex=Math.floor(Math.random()*pool.length)
+ else rumorIndex=(rumorIndex+1)%pool.length
+ const g=pool[rumorIndex]
+ reply='«'+t('gossip'+g)+'» '+(rel.xp>=2?words('Для друзей зелья по 8.','Для друзів зілля по 8.','Friends pay 8 for potions.','Dla przyjaciół eliksiry po 8.','Tränke für Freunde kosten 8.'):first?'♦ +1':'')
  }else if(k==='trade'&&rel.trade!==s.day&&s.g>=price){s.g-=price;s.p++;rel.trade=s.day;reply=t('potion')+' +1 · −'+price+' ⬡'}
  else if(k==='gift'&&rel.gift!==s.day&&s.p>0){s.p--;rel.gift=s.day;rel.xp++;reply=t('potion')+' −1 · ♦ +1'}
  else if(k==='invite'&&s.tav&&friend&&rel.invite!==s.day){const net=welcomeGuests(1);rel.invite=s.day;reply=t('guests')+' +1 · '+t('income')+' +'+net+' ⬡'}
@@ -1295,6 +1377,7 @@ function prize(kind,later,give=false){
  return '+'+n+' '+t(label)
 }
 function finishWild(){
+ if(s.e&&!s.e.deep&&!s.e.ambush)advanceJob(0)
  const id=validKind(s.e.rare)
  if(s.promiseKind>=0&&--s.promiseLeft===0){
  const origin=s.promiseKind;s.promiseKind=-1
@@ -1914,7 +1997,9 @@ function shades(){
  trialButton('ferry',()=>{s.sp=3;s.trial=null;s.verdict=''})
 }
 function town(){
- if(started())townsfolk()
+ if(started()||activeJob()){
+ townsfolk()
+ }
  let m=$('menu');m.innerHTML='<div>'+heading('life')+'</div><div>'+words('<h3>Окрестности</h3>','<h3>Околиці</h3>','<h3>Outskirts</h3>','<h3>Okolice</h3>','<h3>Umland</h3>')+'</div>'
  payout(m.firstChild)
  if(s.beacons<5&&!chapterReady())row('saga',chapterAction(),m.firstChild)
@@ -2640,6 +2725,8 @@ function render(){
  if(p==='tavern'&&s.tav&&!s.room){line(t('sim'),'★ '+s.tav);line(t('guests'),s.guests)}
  if(!s.room&&['wild','forge','tasks'].includes(p))payout()
  if(p==='wild'&&s.zone===4&&s.l===15&&s.turns)line(t('dragon')+' №'+(s.k+1),t('wyrm'+wyrm())+' · '+t('drKind'+wyrm()))
+ const currentJob=activeJob()
+ if(currentJob&&!s.room&&p===(errands[currentJob.id]===1?'forge':'wild'))line(pname(currentJob.id),jobText(currentJob.id,currentJob.n))
  if(p==='wild'){
   if(ready())row('yard',t('ready'))
   if(!s.turns)restLink()
@@ -2699,7 +2786,7 @@ function smithy(){
  const spent=words('Горн остыл до завтра','Горно вистигло до завтра','The forge is closed until tomorrow','Kuźnia zamknięta do jutra','Die Schmiede öffnet morgen')
  const gain=workPay()
  actions.insertAdjacentHTML('beforeend','<div class="wide smithy"><div>'+icon('forge')+' '+t('forge')+'<b>'+s.smith+' XP</b></div><div>'+label+'<b>'+s.jobs+' / 5</b></div><div class="shifts" aria-hidden="true">'+Array.from({length:5},(_,i)=>'<i class="'+(i<s.jobs?'lit':'')+'"></i>').join('')+'</div></div>')
- b('work',()=>{if(s.jobs<=0||s.place!=='forge'||s.room||s.dead||s.e)return;trackLight('forge');s.jobs--;s.smith++;if(!s.jobs)news(31);s.g+=gain;s.msg='work';s.detail='+'+gain+' ⬡'+(s.smith%5===0?' · +1 '+t('starMetal'):'')},s.jobs<1)
+ b('work',()=>{if(s.jobs<=0||s.place!=='forge'||s.room||s.dead||s.e)return;trackLight('forge');s.jobs--;s.smith++;if(!s.jobs)news(31);s.g+=gain;s.msg='work';s.detail='+'+gain+' ⬡'+(s.smith%5===0?' · +1 '+t('starMetal'):'');advanceJob(1)},s.jobs<1)
  if(!s.jobs)actions.insertAdjacentHTML('beforeend','<p>'+spent+'</p>')
  if(s.smith>0&&s.smith<5)line(t('starMetal'),s.smith+'/5 XP')
 }
@@ -2708,7 +2795,7 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  const dest=goalCity()
  if(dest!==null&&dest!==s.zone&&(s.tickets||s.turns>1))routeRow(dest)
  else if(s.l<1+3*s.zone&&!(dest===s.zone&&s.beacons===2))routeRow(0)
- }b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);vaultButton();b('hunt',()=>{s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){if(s.room==='starShop')return starWorkshop();smithy();starEntry();relicPanel(true);return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h===max());if(s.made){actions.insertAdjacentHTML('beforeend',heading('starName'));for(let i=0;i<s.made;i++)starCard(i)}
+ }b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);vaultButton();b('hunt',()=>{s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay;advanceJob(2)},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){if(s.room==='starShop')return starWorkshop();smithy();starEntry();relicPanel(true);return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h===max());if(s.made){actions.insertAdjacentHTML('beforeend',heading('starName'));for(let i=0;i<s.made;i++)starCard(i)}
  amuBag();relicPanel(false);return}if(s.place==='market'){market();return}if(s.place==='banking'){b('bank',()=>{s.g-=10;s.b+=10},s.g<10,' (10)');let amount=Math.min(10,s.b);b('withdraw',()=>{s.g+=amount;s.b-=amount},!amount,' ('+(amount||10)+')');return}}}
 render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
