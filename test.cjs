@@ -715,3 +715,53 @@ test(function livingTowns(){
  }finally{Date.now=saved}
 })
 console.log('PASS 15 profiles, 5 languages, time of day, daily trust, 3 errands, travel, rollover and single payouts')
+
+test(function commerce(){
+ const saved=Date.now
+ try{
+ let now=period*100+1000;Date.now=()=>now;motion=false
+ Object.assign(s,{day:100,g:1000,peak:1,l:1,visited:[0],zone:0,beacons:0})
+ const find=id=>actions.children.find(e=>e.dataset.id===id&&!e.disabled)
+ openPage('market');assert(!find('crateBuy'))
+ s.peak=2;s.turns=s.tickets=0;render();assert(!find('crateBuy'))
+ s.turns=1;s.g=1;render();assert(!find('crateBuy'))
+ s.g=1000;render();const previous=find('crateBuy')
+ now+=period;previous.onclick();assert.equal(s.g,1000);assert(!s.load)
+ for(let i=0;i<25;i++){
+ now+=period;const from=i%5;s.zone=from;L.value=Math.floor(i/5);art=!!(i%2)
+ openPage('market')
+ const start=s.g,cost=costOfLoad(from),best=topBuyer(from)
+ assert.notEqual(best,from)
+ for(let j=0;j<5;j++)if(j!==from){
+ assert(offerAt(from,j)>cost)
+ assert(offerAt(from,j)<=offerAt(from,best))
+ }
+ const buy=find('crateBuy');assert(!buy.innerHTML.includes('undefined'));buy.onclick();buy.onclick()
+ assert.equal(s.g,start-cost);assert(!find('crateBuy'));assert(!find('crateSell'))
+ find('cratePort').onclick();assert.equal(target,best)
+ actions.children[0].children[1].children[0].onclick()
+ assert.equal(s.zone,best);assert.equal(s.tickets,2)
+ openPage('market')
+ const price=offerAt(from,best),sell=find('crateSell'),before=s.g
+ assert(sell.innerHTML.includes(String(price)));sell.onclick();sell.onclick()
+ assert.equal(s.g,before+price);assert(!s.load);assert(!find('crateBuy'))
+ }
+ now+=period;render();find('crateBuy').onclick()
+ const shipment=s.load;s.zone=topBuyer(shipment.from);render()
+ const stale=find('crateSell');now+=period;stale.onclick();assert.equal(s.load,shipment)
+ const sale=offerAt(shipment.from,s.zone)-loadCost(shipment)
+ find('crateSell').onclick();assert(s.detail.includes('+'+sale+' ⬡'))
+ s.tav=0;openPage('tavern');find('own').onclick();assert.equal(s.inCity,s.zone)
+ s.rate=7;s.inCity=fairCity();const fair=visitChance()
+ s.inCity=(s.inCity+1)%5;assert(visitChance()<fair)
+ const home=s.inCity;s.zone=(home+1)%5;assert.equal(home,s.inCity)
+ s.guests=0;s.inHall=0;s.tavAt=now;s.pool=[];s.rate=5
+ for(const roll of [0,.75,.999]){Math.random=()=>roll;now+=600000;render()}
+ assert.equal(s.pool.reduce((a,b)=>a+b),3);assert(s.pool[0]&&s.pool[2])
+ assert.equal(s.pool[0],s.guests);const pool=s.pool.slice()
+ welcomeGuests(1);render();assert.deepEqual(s.pool,pool)
+ now+=period*9;render();assert.equal(s.poolDay,s.day);assert(s.pool.reduce((a,b)=>a+b)<=24)
+ find('innOffice').onclick();assert.equal(s.room,'innOffice')
+ console.log('PASS 25 journeys, city demand, locked trades, stale prices, profit, rival guests, fair, offline day reset')
+ }finally{Date.now=saved}
+})

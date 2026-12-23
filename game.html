@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.38.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.39.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -399,10 +399,16 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #folk .bio .person{height:clamp(95px,29vw,150px)}
 #folk .folks button{overflow-wrap:anywhere}
 #folk .social p{line-height:1.45}
+#actions .innRace{grid-column:1/-1;padding:12px;border:1px solid #91806269;background:#12262b;border-radius:12px}
+.innRace .raceLine{display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;align-items:center;margin:9px 0;font-size:15px;overflow-wrap:anywhere}
+.innRace .raceLine:first-of-type{color:#ffdc96}
+.innRace progress{grid-column:1/-1;accent-color:#76b8ac;width:100%;height:7px}
+.innRace .raceLine:first-of-type progress{accent-color:#ecbf73}
+.innRace small{color:#b6cac5;line-height:1.35}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.38.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.39.0 · Offline</small></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -848,6 +854,7 @@ function drawMap(){
  const info=document.createElement('div');info.className='plan'
  info.innerHTML='<div class="line"><span>'+t('ticket')+' <b>'+s.tickets+'/3</b></span><span>'+t('visited')+' <b>'+s.visited.length+'/5</b></span></div><p>'+(chosen?city()+' → '+cities[target][+L.value]:t('here')+' · '+city())+'</p><small>'+(!have?t('noRoute'):chosen?mapReason(target)+' · '+t('guideTrip')+' · 1 '+cost:t('choose'))+'</small>'
  info.innerHTML+='<p>'+skyText(chosen?target:s.zone)+' · '+t('perk'+(chosen?target:s.zone))+'</p>'+(!chosen&&s.beacons<5?'<small>'+chapterAction()+'</small>':'')
+ if(s.load&&chosen&&target!==s.load.from)info.innerHTML+='<p>'+t('crate'+s.load.from)+' · '+quote(s.load,target)+'</p>'
  let start=document.createElement('button');start.className='on';start.dataset.id='depart';if(chosen&&have&&!s.tipsOff)start.dataset.suggest='yes';start.textContent=chosen?t('leave')+' → '+t('n'+target):t('square');start.hidden=start.disabled=chosen&&!have
  start.onclick=()=>{
  if(moving||s.place!=='travel'||s.e||s.dead||start.disabled||target!==routeTarget)return
@@ -1065,6 +1072,7 @@ function directions(){
   mark('attack')
   return
  }
+ if(p==='market'&&s.load){if(s.zone===topBuyer(s.load.from))mark('crateSell');else mark('cratePort')||mark('crateSell');return}
  if(activeJob()&&(p==='forge'||p==='wild'&&s.secret<0)&&!needsRest()&&mark(['forest','work','hunt'][errands[s.favor.id]]))return
  if(chapterReady()&&mark('claimLight'))return
  if(s.q>=5&&mark('quest'))return
@@ -1615,7 +1623,7 @@ function visitChance(day=s.day){
  const fair=5+Math.min(5,s.tav*.6+s.renown/100)
  const demand=(.55+s.tav*.055+Math.min(.21,s.renown/400))/(1+Math.pow(Math.max(0,s.rate-fair)/3,2))
  const share=Math.max(.4,1-.045*Math.max(0,s.rate-cheap)-.05*Math.max(0,s.rate-royal))
- return Math.min(.97,Math.min(.97,demand)*share+(employed(1)?.10:0))
+ return Math.min(.97,Math.min(.97,demand)*share+(employed(1)?.10:0)+(fairCity(day)===s.inCity?.08:0))
 }
 for(const row of `wyrm3|Громоклык|Громикло|Stormfang|Gromokieł|Donnerzahn
 wyrm4|Кремень|Кремінь|Flint|Krzemień|Feuerstein
@@ -2005,6 +2013,7 @@ function town(){
  if(s.beacons<5&&!chapterReady())row('saga',chapterAction(),m.firstChild)
  if(ready()||s.l===15)row('yard',ready()?t('ready'):t('level')+' 15',m.firstChild)
  if(lunchReady()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=100)row('tavern',lunchReady()?mealLabel():s.tav?t('income')+' · '+s.cash+' ⬡':t('innHint'),m.firstChild)
+ if(s.load&&started())row('market',t('crate'+s.load.from)+' · '+(s.zone===s.load.from?marketName(topBuyer(s.load.from)):t('crateSell')+' '+offerAt(s.load.from,s.zone)+' ⬡'),m.firstChild)
  if(!started())row('market',t('weapon')+' · '+t('suit'),m.firstChild)
  else row('trade',[t('market'),t('forge'),t('banking')].join(' · '),m.firstChild)
  const activities=[s.peak>=3?'ring':'',s.peak>=5?'seals':'',s.contest!==s.day?'fair':''].filter(Boolean)
@@ -2403,6 +2412,95 @@ s.inCosts=safeCount(s.inCosts??s.stays*2)
 s.inSteps=safeCount(s.inSteps)%6
 const employed=i=>!!(s.inStaff&(1<<i))
 const regulars=()=>[8,30,80].filter(n=>s.guests>=n).length
+for(const rec of `crate0|Полотно|Полотно|Linen|Płótno|Leinen
+crate1|Инструменты|Інструменти|Tools|Narzędzia|Werkzeug
+crate2|Пряности|Прянощі|Spices|Przyprawy|Gewürze
+crate3|Меха|Хутро|Furs|Futra|Felle
+crate4|Янтарь|Бурштин|Amber|Bursztyn|Bernstein
+crateBuy|Купить для перепродажи|Купити для перепродажу|Buy for resale|Kup na handel|Zum Weiterverkauf kaufen
+crateSell|Продать здесь|Продати тут|Sell here|Sprzedaj tutaj|Hier verkaufen
+crateNet|Прибыль|Прибуток|Profit|Zysk|Gewinn
+crateDay|Один груз в день. Цены меняются с новым днём.|Один вантаж на день. Ціни змінюються з новим днем.|One shipment per day. Prices change daily.|Jeden ładunek dziennie. Ceny zmieniają się co dzień.|Eine Ladung pro Tag. Preise ändern sich täglich.
+crateAsk|Спрос|Попит|Demand|Popyt|Nachfrage
+crateFair|Ярмарка|Ярмарок|Fair|Jarmark|Markt
+cratePort|Куда везти|Куди везти|Destination|Kierunek|Reiseziel
+innContest|Выбор путников за день|Вибір подорожніх за день|Travellers’ choices today|Dzisiejszy wybór podróżnych|Heutige Gästewahl
+innMine|Моя таверна|Моя таверна|My inn|Moja karczma|Mein Gasthaus
+innCrowd|На ярмарке больше гостей|Ярмарок приваблює гостей|The fair attracts guests|Jarmark przyciąga gości|Der Markt lockt Gäste an
+innWalk|Постоянные гости и приглашённые не учитываются.|Постійних і запрошених гостей не враховано.|Regulars and invited guests are excluded.|Bez stałych i zaproszonych gości.|Ohne Stammgäste und eingeladene Gäste.`.split('\n')){
+ const [key,...values]=rec.split('|');D[key]=values
+}
+const cityId=n=>Number.isInteger(n)&&n>=0&&n<5
+const fairCity=(day=s.day)=>Math.floor(day*3+1)%5
+const costOfLoad=(from,day=s.day)=>15+(day+from*2)%5
+const offerAt=(from,to,day=s.day)=>from===to?0:21+(day*3+from*7+to*5+from*to)%9+(fairCity(day)===to?9:0)
+function topBuyer(from,day=s.day){
+ let best=0
+ for(let i=1;i<5;i++)if(offerAt(from,i,day)>offerAt(from,best,day))best=i
+ return best
+}
+if(!cityId(s.inCity))s.inCity=s.home
+if(!cityId(s.load?.from)||!Number.isSafeInteger(s.load.day)||s.load.day<0||s.load.day>s.day)delete s.load
+if(s.load)s.boughtDay=s.load.day
+const loadCost=a=>costOfLoad(a.from,a.day)
+const marketName=i=>cities[i][+L.value]
+function quote(a,to){
+ const price=offerAt(a.from,to)
+ return marketName(to)+' · '+price+' ⬡ · '+t('crateNet')+' +'+(price-loadCost(a))+' ⬡'+(to===fairCity()?' · '+t('crateFair'):'')
+}
+function cargoMarket(){
+ const a=s.load,from=a?a.from:s.zone,day=s.day,here=s.zone,best=topBuyer(from)
+ const cost=costOfLoad(from),travel=s.tickets||s.turns
+ if(!a&&(!canMap()||s.boughtDay===day||s.g<cost||!travel))return
+ actions.insertAdjacentHTML('beforeend','<h3>'+t('crateAsk')+' · '+t('crate'+from)+'</h3>')
+ function action(key,label,detail,run){
+ const el=document.createElement('button')
+ el.className='wide innChoice';el.dataset.id=key
+ el.innerHTML='<span><b>'+label+'</b><small>'+detail+'</small></span>'
+ el.onclick=()=>{
+ if(el.disabled||s.place!=='market'||s.e||s.dead||moving||s.zone!==here||s.load!==a)return
+ clock();el.disabled=true
+ if(s.day!==day)return render()
+ run()
+ }
+ actions.append(el)
+ }
+ if(!a){
+ action('crateBuy',t('crateBuy')+' · '+cost+' ⬡',quote({from,day},best),()=>{
+ if(s.boughtDay===day||s.g<cost||!canMap()||!(s.tickets||s.turns))return render()
+ s.g-=cost;s.load={from,day};s.boughtDay=day;s.msg='reward';s.detail=t('crate'+from)+' · −'+cost+' ⬡';render()
+ })
+ actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('crateDay')+'</small>')
+ return
+ }
+ if(here!==from)action('crateSell',t('crateSell')+' · '+offerAt(from,here)+' ⬡',quote(a,here),()=>{
+ const amount=offerAt(from,here)
+ s.g+=amount;delete s.load;s.msg='reward';s.detail=t('crate'+from)+' +'+amount+' ⬡ · '+t('crateNet')+' +'+(amount-loadCost(a))+' ⬡';render()
+ })
+ if(here!==best&&travel)action('cratePort',t('cratePort')+' ›',quote(a,best),()=>followPage('travel',best))
+ else if(here===from)line(t('cratePort'),marketName(best))
+}
+function rivalBook(day){
+ if(s.poolDay!==day||!Array.isArray(s.pool)||s.pool.length!==3||!s.pool.every(n=>Number.isInteger(n)&&n>=0&&n<=100000)){
+ s.poolDay=day;s.pool=[0,0,0]
+ }
+ return s.pool
+}
+function contested(day,chance){
+ const tally=rivalBook(day),roll=Math.random()
+ if(roll<chance){tally[0]++;return true}
+ const [low,high]=rivalRates(day)
+ const cheapWeight=high/(high+low+4)
+ tally[(roll-chance)<(1-chance)*cheapWeight?1:2]++
+ return false
+}
+function rivalsPanel(){
+ const prices=[s.rate,...rivalRates(s.day)],pool=rivalBook(s.day),total=pool.reduce((v,n)=>v+n,0)
+ actions.insertAdjacentHTML('beforeend','<h3>'+t('inRivals')+' · '+marketName(s.inCity)+'</h3>')
+ if(fairCity()===s.inCity)actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('innCrowd')+'</small>')
+ const rows=pool.map((n,i)=>'<div class="raceLine"><span>'+t(i?'inOther'+(i-1):'innMine')+'</span><span>'+prices[i]+' ⬡</span>'+(total?'<b>'+n+'</b><progress value="'+n+'" max="'+total+'"></progress>':'')+'</div>').join('')
+ actions.insertAdjacentHTML('beforeend','<section class="wide innRace">'+(total?'<small>'+t('innContest')+' · '+total+'</small>':'')+rows+(total?'<small>'+t('innWalk')+'</small>':'')+'</section>')
+}
 const rivalRates=day=>[4+day%4,8+(day*3+1)%5]
 const mealCost=i=>i===2?2:1
 const mealPrice=i=>[4,2,10][i]+(employed(0)?2:0)
@@ -2459,9 +2557,8 @@ function innOffice(){
    s.inStaff|=1<<i;return true
   })
  }
- actions.insertAdjacentHTML('beforeend',heading('inRivals'))
- rivalRates(s.day).forEach((n,i)=>line(t('inOther'+i),n+' ⬡'))
- line(t('rate'),s.rate+' ⬡');line(t('chance'),Math.round(visitChance()*100)+'%')
+ rivalsPanel()
+ line(t('chance'),Math.round(visitChance()*100)+'%')
  b('less',()=>{if(s.rate>3)s.rate--},s.rate<=3);b('more',()=>{if(s.rate<15)s.rate++},s.rate>=15)
  actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('inRules')+'</small>')
 }
@@ -2605,7 +2702,7 @@ function settle(now){
   const day=Math.floor((s.tavAt+j*600000)/period),demand=visitChance(day)
   const regular=Number(s.inSteps%2===0&&s.inSteps/2<regulars())
   let guests=regular
-  for(let i=regular;i<slots;i++)if(Math.random()<demand)guests++
+  for(let i=regular;i<slots;i++)if(contested(day,demand))guests++
   if(guests)welcomeGuests(guests,regular)
   s.inSteps=(s.inSteps+1)%6
  }
@@ -2625,7 +2722,7 @@ function rooms(){
  const full=s.h===max()&&s.m===3
  b('cheap',()=>{s.g-=3;s.h=Math.min(max(),s.h+(s.zone===0?35:25))},s.g<3||s.h>=max(),' · 3 ⬡ / +'+(s.zone===0?35:25)+' HP')
  b('royal',()=>{s.g-=5;s.h=max();s.m=3},s.g<5||full,' · 5 ⬡ / HP + MP')
- if(!s.tav){b('own',()=>{s.g-=100;s.tav=1;news(28);s.tavAt=Date.now()},s.g<100,' · 100 ⬡');return}
+ if(!s.tav){b('own',()=>{s.g-=100;s.tav=1;s.inCity=s.zone;news(28);s.tavAt=Date.now()},s.g<100,' · 100 ⬡');return}
  row('innOffice',t('inHall'+s.inHall)+' · '+t('rate')+' '+s.rate+' ⬡')
  actions.lastChild.onclick=()=>{if(!s.tav||s.place!=='tavern'||s.e||s.dead)return;s.room='innOffice';s.msg='tavern';s.detail='';render();scrollTo(0,0)}
  line(t('seat'),'× '+capacity());line(t('chance'),Math.round(visitChance()*100)+'%');line(t('rep'),s.renown)
@@ -2759,6 +2856,7 @@ function productIcon(k,n){
  return '<span class="thumb">'+(k==='p'?vial:sprite(k,visual(n)))+'</span>'
 }
 function market(){
+ if(s.load)cargoMarket()
  const next=allowedTier()+1
  const goods=['w','a']
  function rowItem(k,n,price,action){
@@ -2778,6 +2876,7 @@ function market(){
  const n=s[k]+1
  if(!locked(n))rowItem(k,n,price(k,n),()=>equip(k,n))
  }
+ if(!s.load)cargoMarket()
 
 }
 
