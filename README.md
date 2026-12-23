@@ -2,6 +2,8 @@
 
 **Draconia Roads** · [Завантажити гру](https://raw.githubusercontent.com/drogos95/draconia/main/Draconia.zip)
 
+[Перевірка гри й балансу 0.52.1](REVIEW_052.md)
+
 Офлайн RPG для браузера. Код у game.html, графіка в assets, постійна оболонка в launcher.js. Для запуску використовуйте розпакований Draconia.html з архіву Draconia.zip. game.html є шаблоном з посиланнями на ресурси.
 
 ## Гравцям

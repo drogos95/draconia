@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.52.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.52.1</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -518,7 +518,7 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.52.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.52.1 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -1099,8 +1099,25 @@ const canHeal=()=>s.h<max()&&s.g>=3
 const prepareBoss=()=>s.g>=5&&(s.l===15&&s.zone===4||s.beacons===3&&s.zone===3&&s.l>=10&&!s.litReady)&&(s.h<max()||s.m<3)
 const needsRest=()=>s.h*3<=max()&&canHeal()
 const mealLabel=()=>t('supper')+' · +3 '+t('turns')
+function availableCup(turnsOnly=false){
+ if(!started()&&!s.tav)return null
+ let best=null
+ for(const j of [0,1,2]){
+ const o=pubOffer(j)
+ if(!mayDrink(o)||turnsOnly&&o.i!==5)continue
+ if(!best||o.price<best.price)best=o
+ }
+ return best
+}
+function refillHint(){
+ if(lunchReady())return mealLabel()
+ if(s.turns)return ''
+ const o=availableCup(true)
+ return o?o.label+' · +'+drinkPower(5,o.lv)+' '+t('turns')+' · '+o.price+' ⬡':''
+}
 function restLink(){
- if(lunchReady())row('tavern',mealLabel())
+ const hint=refillHint()
+ if(hint)row('tavern',hint)
  else line(t('guideRest'),'0/13')
 }
 const questPay=()=>Math.floor(s.q/5)*50
@@ -1256,6 +1273,7 @@ function directions(){
  if((needsRest()||prepareBoss())&&mark('tavern',prepareBoss()?t('guidePrep'):t('goHeal')))return
  if(ready()&&mark('yard',t('goTrain')))return
  if(lunchReady()&&mark('tavern',t('mealHint')))return
+ if(!s.turns&&availableCup(true)&&mark('tavern'))return
  if(!started()){mark(p==='square'?'wild':'forest',t('firstSteps'));return}
  if(!s.turns){
   if(p==='square'&&goal===1&&local&&s.jobs)mark('saga')
@@ -2669,7 +2687,7 @@ function pastimeLink(parent=actions){
 }
 function tablePage(title){
  const box=$('tabletop'),epoch=++tableEpoch
- box.replaceChildren();box.scrollTop=0
+ box.dataset.screen='round';box.replaceChildren();box.scrollTop=0
  function add(tag,txt,id,fn,parent=box){
  const el=document.createElement(tag);el.textContent=txt
  if(id)el.dataset.id=id
@@ -2685,6 +2703,9 @@ function tablePage(title){
 }
 function tableMenu(){
  const add=tablePage(t('pastime'))
+ $('tabletop').dataset.screen='menu'
+ $('tabletop').dataset.day=String(s.day)
+ if(s.turns&&s.place!=='tavern')add('button',t('wild')+' · '+s.turns+'/13','resumeWild',()=>{$('tabletop').close();openPage('wild')})
  add('small',t('freePlay'))
  function section(key,items){
  const el=add('details','',key)
@@ -2721,7 +2742,7 @@ function tableMenu(){
  },links)
  }
  if(!s.turns){
- if(s.place!=='tavern'&&lunchReady())link('tavern',mealLabel())
+ if(s.place!=='tavern'&&refillHint())link('tavern',refillHint())
  if(s.jobs)link('forge',t('work')+' ×'+s.jobs)
  if(s.peak>=3&&(s.ringUsed<3||s.ringWins>=3&&!s.cupDone))link('leisure',s.ringUsed<3?t('spar'):t('cup'),'ring')
  if(craftPlan(2)?.ready)link('estate',t('skill2'))
@@ -2815,7 +2836,8 @@ function town(){
  payout(m.firstChild)
  if(s.beacons<5&&!chapterReady())row('saga',chapterAction(),m.firstChild)
  if(ready()||s.l===15)row('yard',ready()?t('ready'):t('level')+' 15',m.firstChild)
- if(s.tableWins.some(Boolean)||s.pairsGame||s.runesGame||lunchReady()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=openingCost())row('tavern',lunchReady()?mealLabel():s.tav?houseName()+' · '+s.cash+' ⬡':t('innHint'),m.firstChild)
+ const refill=refillHint()
+ if(s.tableWins.some(Boolean)||s.pairsGame||s.runesGame||refill||availableCup()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=openingCost())row('tavern',refill||(s.tav?houseName()+' · '+s.cash+' ⬡':t('innHint')),m.firstChild)
  if(s.load&&started())row('market',t('crate'+s.load.from)+' · '+(s.zone===s.load.from?marketName(topBuyer(s.load.from)):t('crateSell')+' '+offerAt(s.load.from,s.zone)+' ⬡'),m.firstChild)
  if(!started())row('market',t('weapon')+' · '+t('suit'),m.firstChild)
  else row('trade',[t('market'),t('forge'),t('banking')].join(' · '),m.firstChild)
@@ -2825,7 +2847,7 @@ function town(){
   else row('leisure',activities.map(t).join(' · '),m.firstChild)
  }
  if(s.turns||s.secret>=0)row('wild',s.secret>=0?t('trailSecret'):s.l>=1+3*s.zone?t('forest')+' · '+s.turns+'/13':t('hunt'),m.lastChild)
- else if(!ready()&&!lunchReady())line(t('guideRest'),'0/13')
+ else if(!ready()&&!refill)line(t('guideRest'),'0/13')
  if(s.property||s.peak>=2&&s.g>=80){
  const stock=s.larder.reduce((a,b)=>a+b,0)
  row('estate',(pubText('estateName')||t(s.property===3?'familyKeep':props[s.property||1]))+(stock?' · '+t('barn')+' ×'+stock:''),m.lastChild)
@@ -3822,11 +3844,12 @@ function pubSale(count){
  s.cupCredit%=100;s.cupSold+=n;s.cupGross+=cost+net;s.inCosts+=cost
  return net
 }
+D.refilled=D.reward
 let pubExpanded=false
 function taproom(){
  if(!started()&&!s.tav)return
  const host=document.createElement('details')
- host.open=pubExpanded;host.ontoggle=()=>{if(host.isConnected)pubExpanded=host.open}
+ host.open=pubExpanded||!!(!s.turns&&!lunchReady()&&availableCup(true));host.ontoggle=()=>{if(host.isConnected)pubExpanded=host.open}
  host.className='wide taproom';host.dataset.id='pubBoard'
  host.innerHTML='<summary>'+t('pubBoard')+' · '+t('pubSales')+' '+drinksToday().length+'/2</summary><small>'+t('pubDay')+'</small>'
  for(const j of [0,1,2]){
@@ -3849,7 +3872,7 @@ function taproom(){
  if(o.i===4)s.m=Math.min(3,s.m+drinkPower(4,o.lv))
  else s.turns+=drinkPower(5,o.lv)
  }else{s.tonic=o.i;s.brewLevel=o.lv;s.sips=drinkLength(o.lv)}
- pubExpanded=false;s.msg='reward';s.detail=(j===2?shortText(s['label'+o.i])||t('cup'+o.i):o.label)+' · '+drinkEffect(o.i,o.lv)+' · −'+o.price+' ⬡'
+ pubExpanded=false;s.msg=o.i===5?'refilled':'reward';s.detail=(j===2?shortText(s['label'+o.i])||t('cup'+o.i):o.label)+' · '+drinkEffect(o.i,o.lv)+' · −'+o.price+' ⬡'
  render()
  }
  card.append(el)
@@ -4327,7 +4350,7 @@ function rooms(){
  s.lunchDay=s.day;s.turns=3;s.msg='reward';s.detail=mealLabel()
  },false,' · +3 '+t('turns')+' · 0 ⬡')
  pastimeLink()
- if(['cheap','royal'].includes(s.msg)||s.lunchDay===s.day&&s.turns>0&&s.msg==='reward'&&D.supper.some(label=>s.detail?.startsWith(label+' · +3 '))){
+ if(['cheap','royal'].includes(s.msg)||s.turns>0&&(s.msg==='refilled'||s.lunchDay===s.day&&s.msg==='reward'&&D.supper.some(label=>s.detail?.startsWith(label+' · +3 ')))){
   const origin=trail[trail.length-1]
   row('guideContinue',origin?t(origin.place):t('square'))
   actions.lastChild.onclick=()=>origin?previousPage():openPage('square')
@@ -4398,6 +4421,8 @@ function tick(){if(moving)return;let d=Math.floor(Date.now()/period)
 }
 function render(){
  if(moving)return;lastMinute=Math.floor(Date.now()/60000);clock();clanDay();progressUI();document.documentElement.lang=['ru','uk','en','pl','de'][+L.value]
+ const games=$('tabletop')
+ if(games.open&&games.dataset.screen==='menu'&&games.dataset.day!==String(s.day))tableMenu()
  if(s.place!=='estate'||s.room)barnOpen=false
  if(s.place!=='tavern'||s.room)pubExpanded=false
  const p=s.place,busy=s.dead||!!s.e,foe=s.e&&(s.e.b?'boss':s.e.type)
@@ -4496,9 +4521,9 @@ function market(){
  const bonus=k==='p'?'+'+potionHP()+' HP · ×'+s.p:t(k==='a'?'suit':'weapon')+' · +'+n*(k==='a'?2:4)
  const label=productIcon(k,n)+'<span class="product">'+name+'<small>'+bonus+'</small></span><strong>'+price+' ⬡</strong>'
  if(!action)return '<div class="listing">'+label+'</div>'
- const el=document.createElement('button')
+ const el=document.createElement('button'),zone=s.zone
  el.className='listing';el.dataset.id=id;el.innerHTML=label;el.hidden=el.disabled=s.g<price
- el.onclick=()=>{if(s.e||s.dead||s.place!=='market'||s.g<price)return;clock();action();render()}
+ el.onclick=()=>{if(el.disabled||moving||s.e||s.dead||s.zone!==zone||s.place!=='market'||s.g<price||!Array.from(actions.children).includes(el))return;clock();el.disabled=true;action();render()}
  actions.append(el)
  }
  const price=(k,n)=>n*(k==='a'?20:25)

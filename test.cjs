@@ -1402,3 +1402,35 @@ test(function holdingViews(){
  openPage('wild');assert.equal(banner.dataset.view,'')
  console.log('PASS 16 holding views via actual upgrades, sprite bounds, field dialog, text mode, 5 languages and view reset')
 })
+
+test(function review052(){
+ motion=false
+ const modal=$('tabletop')
+ modal.showModal=()=>modal.open=true;modal.close=()=>modal.open=false
+ const list=n=>n.children.flatMap(x=>[x,...list(x)])
+ const rows=k=>(modal.open?list(modal):[...list(actions),...list($('menu'))]).filter(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
+ const tap=k=>{assert.equal(rows(k).length,1,k);const el=rows(k)[0];el.onclick();return el}
+ for(let lang=0;lang<5;lang++){
+ L.value=lang
+ for(let z=0;z<5;z++){
+ Object.assign(s,{peak:15,l:15,zone:z,g:14,m:3,turns:0,lunchDay:s.day,sips:0,cupsToday:[],cupDay:s.day})
+ s.h=max();openPage('square')
+ assert.equal(rows('tavern').length,1);assert.equal(rows('pastime').length,1)
+ assert.equal(!!refillHint(),[2,4].includes(z))
+ if(refillHint()){
+ openPage('wild');tap('tavern');assert(rows('pubBoard')[0].open)
+ const old=tap('drink1');assert.equal(s.g,0);assert(s.turns>0)
+ old.onclick();tap('guideContinue');assert.equal(s.place,'wild')
+ s.turns=0;s.g=14;assert(!refillHint())
+ }
+ }
+ }
+ Object.assign(s,{turns:0,lunchDay:s.day,g:0,jobs:0})
+ openPage('wild');tap('pastime');assert(!rows('resumeWild').length)
+ const realNow=Date.now,next=(s.day+1)*period+1000
+ try{Date.now=()=>next;tick()}finally{Date.now=realNow}
+ assert.equal(s.turns,13);tap('resumeWild');assert(!modal.open)
+ s.g=100;openPage('market');const buy=tap('buyPotion');buy.onclick();assert.equal(s.g,88)
+ tap('buyPotion');assert.equal(s.g,76)
+ console.log('PASS 25 city/language combinations, local refill, single links, daily rollover and stale purchase')
+})
