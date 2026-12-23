@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Драконія · Draconia Roads",
+  "short_name": "Драконія",
+  "description": "Міста, таверни й шлях від селянина до володаря драконів.",
+  "lang": "uk",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#102629",
+  "background_color": "#102629",
+  "icons": [
+    {"src":"/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"/icon-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
