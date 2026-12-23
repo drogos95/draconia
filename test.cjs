@@ -2256,6 +2256,10 @@ test(function outfits71(){
   const lady=sprite('a',i,r,1),man=sprite('a',i,r,0)
   assert(lady.includes('lady71')&&!man.includes('lady71'))
   assert(doll71(r,1,i,0).includes(lady))
+  const percent=Number(lady.match(/--height71:([0-9.]+)%/)[1])
+  const height=Math.round(88700/percent),boundary=r%2?887-height:height
+  const [min,max]=[[404,409],[425,437],[405,432]][Math.floor(r/2)]
+  assert(boundary>=min&&boundary<=max)
   seen.add(lady);seen.add(man)
  }
  assert.equal(seen.size,72)

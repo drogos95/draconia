@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.71.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.71.1</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -756,7 +756,8 @@ html[data-motion=yes] .fires62 .lit62:nth-child(even){animation-delay:-1.7s}
 #net67 .minor70{min-height:40px;font-size:13px;color:#d9c48c;background:none;border:none;box-shadow:none;padding:5px 8px;margin:2px;width:auto}
 #net67 .person70{display:flex;align-items:center;gap:13px;margin:12px 3px}
 
-.sprite.a.lady71{aspect-ratio:2/3!important;background-size:600% 200%;background-repeat:no-repeat}
+.sprite.a.lady71{aspect-ratio:var(--ratio71)!important;background-size:600% var(--height71);background-repeat:no-repeat}
+.doll>.sprite.a.lady71{height:94%;position:relative;top:3%}
 .doll:has(.lady71){background:radial-gradient(ellipse,#283234,#051014 76%)}
 #inbox71{width:100%;padding:6px 12px;border-radius:0;border:0;border-top:1px solid #d0ae5c55;background:#263a38;color:#ffe3a4;min-height:35px;font-size:14px}
 #inbox71[hidden],.notify71:empty{display:none}
@@ -771,7 +772,7 @@ html[data-motion=yes] .fires62 .lit62:nth-child(even){animation-delay:-1.7s}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 0.71.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 0.71.1 · Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -4234,7 +4235,11 @@ const sets=[["Латы льва", "Лати лева", "Lion plate", "Zbroja lwa
 const gearName=(k,i,r=s.r)=>k==='a'&&i>=3?sets[r*3+i-3][+L.value]:t(k+i+'x')
 const setPos=[[[227,0],[196,92]],[[219,0],[196,94.3]],[[219,0],[197,95]]];
 function sprite(k,i,r=s.r,sex=s.sex70){
- if(k==='a'&&sex===1)return '<i aria-hidden="true" class="sprite a lady71 pair'+Math.floor(r/2)+'" style="background-position:'+i*20+'% '+(r%2)*100+'%"></i>'
+ if(k==='a'&&sex===1){
+  // Use the actual gap between rows on each 1774 × 887 sheet.
+  const pair=Math.floor(r/2),split=[406,431,423][pair],height=r%2?887-split:split
+  return '<i aria-hidden="true" class="sprite a lady71 pair'+pair+'" style="--ratio71:'+1774/(6*height)+';--height71:'+88700/height+'%;background-position:'+i*20+'% '+(r%2)*100+'%"></i>'
+ }
  if(k==='a'&&i>=3){
  const col=r%3,row=Math.floor(r/3)
  const [sz,y]=setPos[i-3][row]
@@ -7281,7 +7286,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'0.71.0',state:s}
+   const data={app:'draconia',format:1,version:'0.71.1',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })
