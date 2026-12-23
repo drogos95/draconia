@@ -994,3 +994,53 @@ test(function farmyard(){
  console.log('PASS farmyard, one feed per cycle, apiary, kitchen, market, both horses, travel, freight and rebirth')
  }finally{Date.now=saved}
 })
+
+test(function balanceAndEvents(){
+ const old=Date.now
+ try{
+ let now=1200*period+1000
+ Date.now=()=>now;Math.random=()=>.1;motion=false
+ Object.assign(s,{peak:4,l:4,day:1200,g:2030,b:0,zone:0,turns:4})
+ const all=node=>node.children.flatMap(el=>[el,...all(el)])
+ const find=k=>all(actions).find(e=>e.dataset.id===k&&!e.disabled)
+ const tap=k=>{const a=find(k);assert(a,k);a.onclick();return a}
+ openPage('banking')
+ const big=actions.children.find(e=>e.dataset.id==='bank'&&e.textContent.includes('1000'))
+ big.onclick();big.onclick();assert.equal(s.b,1000);assert.equal(s.g,1030);assert.equal(depositYield(),0)
+ s.turns=3;assert.equal(depositYield(),20)
+ s.b=99999;now+=period;render();render();assert.equal(s.b,100039)
+ s.smith=99;const top=workPay();s.smith=10000;assert.equal(workPay(),top)
+ openPage('crew');const hire=panel.children[0];hire.onclick();hire.onclick();assert.equal(s.crew.length,1)
+ s.g=200;render();const send=panel.children[3].children[1];send.onclick();send.onclick()
+ assert.equal(s.g,199);now+=300000;render()
+ const claim=panel.children[3].children[1];claim.onclick();claim.onclick();assert.equal(s.g,201);assert.equal(s.crew[0].xp,1)
+ assert.equal(expeditionPay(5,5000),3);assert.equal(expeditionPay(120,20),44)
+ function defeat(deep=false){s.e={type:'wolf',full:20,h:1,deep};hit();render()}
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;art=lang%2===0
+ for(let k=0;k<4;k++){
+ now+=(4+k-Math.floor(now/period)%4)%4*period
+ s.zone=k===2?fairCity(Math.floor(now/period)):0
+ s.dishes=2;s.turns=3;s.load={from:1,day:Math.floor(now/period)}
+ openPage('square');assert(find('townEvent'))
+ if(k===1||k===3){
+ if(k===3){tap('liveInn');tap('liveListen')}
+ else tap('liveWild')
+ defeat(true);assert(!find('liveKeep'))
+ defeat()
+ if(k===1){
+ assert(!find('liveKeep'));s.zone=1;openPage('wild');defeat()
+ assert.equal(todayEvent().wins,1);s.zone=0;openPage('wild');defeat()
+ }
+ }
+ const give=lang%2,coins=s.g,fame=s.cityScore[s.zone],walks=s.turns
+ const btn=tap(give?'liveGive':'liveKeep');btn.onclick()
+ assert.equal(s.g,coins+(give?0:liveCoin(k)));assert.equal(s.cityScore[s.zone],fame+(give?3:0))
+ assert.equal(s.turns,walks-(k===0?1:0));assert.equal(s.dishes,k===2?0:2)
+ assert(!find('townEvent'));assert(s.load)
+ }
+ }
+ now+=period;openPage('square');const stale=find('liveKeep'),g=s.g;now+=period;stale.onclick();assert.equal(s.g,g)
+ console.log('PASS deposit, smith, crew, stale reports, 4 daily events, choices, languages and rollover')
+ }finally{Date.now=old}
+})
