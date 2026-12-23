@@ -1364,3 +1364,41 @@ test(function venuePictures(){
  assert.equal(s.house,'Три дуби');assert.equal(innAt(2).tav,1)
  console.log('PASS all 20 tavern levels, 5 image bands, 5 languages, city isolation, office, original cost and text mode')
 })
+
+test(function holdingViews(){
+ motion=false;art=true;L.value=1
+ const banner=$('banner'),vars={}
+ banner.style.setProperty=(k,v)=>vars[k]=v
+ const find=(id,parent=actions)=>parent.children.find(x=>x.dataset.id===id&&!x.disabled)
+ const tap=(id,parent)=>{const el=find(id,parent);assert(el,id);el.onclick()}
+ function check(key,level){
+ assert.equal(banner.dataset.view,key);assert.equal(banner.dataset.tier,String(level))
+ const land=['estate','farm'].includes(key),w=land?358:206,h=land?412:466
+ const l=(w-100)*parseFloat(vars['--viewX'])/100,top=(h-100)*parseFloat(vars['--viewY'])/100
+ const col=Number(['farm','fort'].includes(key))
+ assert(l>col*w/2&&l+100<(col+1)*w/2)
+ assert(top>level*h/4&&top+100<(level+1)*h/4)
+ }
+ Object.assign(s,{peak:15,property:0,g:50000,smith:40,shards:50,scales:6,k:10})
+ openPage('estate');check('estate',0)
+ for(let i=1;i<=3;i++){tap('build');check('estate',i)}
+ tap('land');check('farm',0)
+ for(let i=1;i<=3;i++){tap('gardenUp');check('farm',i)}
+ $('back').onclick();check('estate',3)
+ const modal=$('fields');modal.showModal=()=>modal.open=true;modal.close=()=>modal.open=false
+ tap('plots');assert(modal.children.some(el=>el.dataset.view==='farm'&&el.dataset.tier==='3'));tap('fieldsClose',modal)
+ openPage('forge');check('forge',0);tap('starShop')
+ for(let i=0;i<3;i++){tap('make'+i);check('forge',i+1)}
+ $('back').onclick();check('forge',3)
+ s.club=0;openPage('leisure');tap('seals');assert.equal(banner.dataset.view,'')
+ s.clanName='Грім';normalizeClan();s.clanOrders=6;s.vault=555;render();check('fort',0)
+ for(let i=1;i<=3;i++){tap('clanBuild',find('clanHall'));check('fort',i)}
+ assert.equal(s.vault,0)
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;art=!!(lang%2);render();assert.equal($('title').textContent,t('clanForts').split(',')[3]);check('fort',3)
+ }
+ openPage('leisure');tap('ring');assert.equal(banner.dataset.view,'')
+ openPage('tavern');assert.equal(banner.dataset.view,'')
+ openPage('wild');assert.equal(banner.dataset.view,'')
+ console.log('PASS 16 holding views via actual upgrades, sprite bounds, field dialog, text mode, 5 languages and view reset')
+})
