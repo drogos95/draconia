@@ -1777,3 +1777,40 @@ test(function review60(){
  console.log('PASS network demand, local tills, stale bank actions, combined reports, clan credit and accessible menu states')
  }finally{Date.now=real}
 })
+test(function harmony61(){
+ const real=Date.now
+ try{
+ Date.now=()=>430000*period+50
+ Object.assign(s,{day:430000,peak:4,l:3,g:500,roadEvent:-1,fable:null,crew:[],children:[]})
+ loadResidents();loadFamily();loadParty()
+ const faces=el=>el.children.filter(x=>x.dataset.sheet).map(x=>+x.dataset.portrait)
+ for(let j=0;j<5;j++){
+ L.value=j;s.zone=j;openPage('square')
+ const list=$('residents').firstChild
+ assert.deepEqual(faces(list),[0,1,2,3,4].map(i=>5*j+i))
+ list.children[1].onclick();assert.deepEqual(faces($('residents').firstChild),[5*j])
+ }
+ s.children=['Ліна','Остап'].map(name=>({name,born:s.day,skills:[3,3,3]}))
+ const family=()=>$('family56').firstChild
+ loadFamily();openPage('hero')
+ for(const [stage,days] of [0,3,9,18].entries()){
+ for(const c of s.children)c.born=s.day-days
+ render();assert.deepEqual(faces(family()),[stage,4+stage])
+ }
+ const tap=id=>family().children.find(x=>x.dataset.id==='fam'+id).onclick()
+ tap('Look0');tap('Look1');loadFamily();render();assert.deepEqual(faces(family()),[7,3])
+ tap('Join03');tap('Join14');openPage('crew')
+ for(let i=0;i<6;i++)panel.children.find(x=>x.dataset.id==='hire570').onclick()
+ assert.deepEqual(panel.children.flatMap(faces),[8,9,10,11,12,13,7,3])
+ art=false;render();assert.deepEqual(panel.children.flatMap(faces),[])
+ art=true;motion=true;window.matchMedia=()=>({matches:false})
+ const bar=$('banner'),layers=new Set()
+ bar.prepend=x=>layers.add(x);bar.animate=()=>{}
+ bar.cloneNode=deep=>{assert(!deep);return {classList:{add(){}},removeAttribute(){},setAttribute(){},remove(){layers.delete(this)},animate(){return {cancel(){this.oncancel()}}}}}
+ blend61();assert(!layers.size);bar.dataset.scene='forest';blend61();assert.equal(layers.size,1)
+ const anim=fade61;blend61();assert.strictEqual(fade61,anim)
+ bar.dataset.scene='field';blend61();assert.equal(layers.size,1);fade61.onfinish();assert(!layers.size)
+ bar.dataset.scene='town';blend61();motion=false;blend61();assert(!layers.size&&!snapshot61)
+ console.log('PASS portraits, child progression and saved choice, recruitment, reduced motion and interrupted fades')
+ }finally{Date.now=real}
+})
