@@ -1,5 +1,5 @@
 """Verify the channel without reading the private signing key."""
-import base64, hashlib, json, re, zipfile
+import sys, base64, hashlib, json, re, zipfile
 from pathlib import Path
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec, utils
@@ -29,9 +29,9 @@ for name in set(re.findall(r'@@([a-f0-9]{64}\.(?:webp|jpeg))@@', source.decode()
     asset = Path('assets', name).read_bytes()
     check(sha(asset) == name.split('.')[0], name)
     assets[name] = base64.b64encode(asset).decode()
-archive = Path('Draconia.zip')
-if not archive.exists():
-    archive = Path('dist/Draconia.zip')
+archive = Path(sys.argv[1]) if len(sys.argv)>1 else Path('dist/Draconia.zip')
+if len(sys.argv)==1 and not archive.exists():
+    archive = Path('Draconia.zip')
 with zipfile.ZipFile(archive) as z:
     check(z.namelist() == ['Draconia.html'], 'Unexpected ZIP contents')
     game = z.read('Draconia.html').decode()

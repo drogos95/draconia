@@ -2071,3 +2071,54 @@ test(function world65(){
  s.b=0;s.jobs=2;assert.equal(tips64().key,'forge')
  console.log('PASS 201 world transitions, 25 city events, ceremony, policies, prices, log cap, five languages, advice')
 })
+test(function townLife66(){
+ const original=Date.now
+ try{
+ let now=period*450000+50;Date.now=()=>now;motion=false
+ Object.assign(s,{day:450000,k:0,l:12,peak:12,g:200,zone:0,roadEvent:-1})
+ const list=node=>node.children.flatMap(e=>[e,...list(e)])
+ const get=id=>list(actions).find(e=>e.dataset.id===id&&!e.hidden&&!e.disabled)
+ openPage('tavern');assert(!get('affair660'))
+ s.k=4
+ for(let z=0;z<5;z++)for(let lang=0;lang<5;lang++)for(let pick=0;pick<4;pick++){
+ L.value=lang;s.zone=z;s.g=200;s.cities66=[];s.fame66=[];s.mem66=[];init66()
+ s.cities66[z].n=(lang+5-z)%5
+ openPage('tavern')
+ const btn=get('affair66'+pick),stale=get('affair66'+(pick+1)%4)
+ assert(btn&&stale);btn.onclick();btn.onclick();stale.onclick()
+ assert.equal(s.g,200-[4,7,0,0][pick]);assert.equal(s.cities66[z].pick,pick)
+ assert(!get('affair660'))
+ now+=period;render();assert.equal(name66(),-1)
+ init66();now+=period*(1+pick%2);render();render()
+ assert.equal(s.g,200-[4,7,0,0][pick]+coin66[pick]);assert.equal(name66(),pick)
+ assert.equal(s.mem66[z*5+lang],pick);assert(!news66(z).includes('undefined'))
+ assert.equal(stage66(z),pick===3?-1:1)
+ const gold=s.g;init66();render();assert.equal(s.g,gold)
+ openPage('market');assert.equal(!!get('herbs'),pick!==3)
+ if(pick===3){
+ openPage('forge');get('work').onclick();get('work').onclick()
+ assert.equal(s.cities66[z].pop,-1)
+ now+=period;render();get('work').onclick();assert.equal(stage66(z),0)
+ }
+ now+=period;openPage('tavern')
+ if(pick>=2){assert(get('fast66'));assert(!get('affair66'+pick))}
+ }
+ console.log('PASS 100 tavern choices, memory, 5 towns and languages, prices, cooldown, single resolution and recovery')
+ }finally{Date.now=original}
+})
+test(function screens66(){
+ const ids=['square','hero','bag','crew','travel','wild','yard','forge','market','estate','banking','tavern','tasks','leisure','fair']
+ const list=n=>n.children.flatMap(e=>[e,...list(e)])
+ let screens=0,links=0
+ for(const k of [0,1,4,8,20,200])for(let l=0;l<5;l++)for(let z=0;z<5;z++){
+ L.value=l;Object.assign(s,{zone:z,k,l:12,peak:12,g:5000,property:k>=10?3:k?1:0,beacons:5})
+ for(const p of ids){
+ openPage(p);assert.equal(s.place,p);screens++
+ for(const el of [actions,$('hub64'),$('residents'),$('path62')].flatMap(list)){
+ if(el.hidden||el.disabled||!el.dataset.id||typeof el.onclick!=='function')continue
+ links++;assert(!/undefined|NaN/.test(String(el.textContent||'')),p+' '+el.dataset.id)
+ }
+ }
+ }
+ console.log('PASS screen rendering',screens,'enabled controls inspected',links)
+})

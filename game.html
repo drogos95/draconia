@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.65.1</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.66.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -699,10 +699,15 @@ html[data-motion=yes] .fires62 .lit62:nth-child(even){animation-delay:-1.7s}
 .crown65{border-color:#dab570;background:radial-gradient(ellipse at top,#70532c55,transparent 70%),#16272c;box-shadow:inset 0 0 26px #bd955326}
 .crown65:before{content:'♛';display:block;color:#e8bd73;text-align:center;font:38px Georgia,serif}
 .pin[data-age65=yes]{outline:2px solid #ffce71;outline-offset:3px}
+#banner[data-city66="1"]{box-shadow:inset 0 -4px #dcb464,0 2px 18px #ce962a44}
+#banner[data-city66="-1"]{filter:saturate(.55) brightness(.9)}
+.affair66{border-top:1px solid #c3a46755;padding:10px 0 0;margin-top:10px}
+.affair66 summary{cursor:pointer;color:#f3d49a;min-height:36px}
+.affair66 button{display:block;width:100%;min-height:44px;margin:5px 0;white-space:normal;line-height:1.4}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.65.1 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.66.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -1328,6 +1333,7 @@ function scenic(){
  $('desc').textContent=started()?describeTown():''
  if(!started()){$('local').textContent='';if(s.tipsOff||!s.turns)$('desc').textContent=''}
  else if(s.cityScore[s.zone])$('local').textContent+=' · '+t('cityRep')+' '+s.cityScore[s.zone]
+ if(s.cities66[s.zone].n)$('local').textContent+=' · '+place66(s.zone)
  if(site64())$('local').textContent+=' · '+reward64(site64())
  }
  $('hud').style.setProperty('--health',s.h/max()*100+'%')
@@ -1374,7 +1380,9 @@ function drawMap(){
  info.innerHTML+='<p>'+text62((chosen?target:s.zone)<s.beacons?'lit':'dim')+' · '+skyText(chosen?target:s.zone)+' · '+t('perk'+(chosen?target:s.zone))+'</p>'+(!chosen&&s.beacons<5?'<small>'+chapterAction()+'</small>':'')
  if((access64('events')||todayEvent())&&liveKind()===2&&!todayEvent()?.done&&s.dishes>=2)info.innerHTML+='<small>◆ '+t('live2')+' · '+marketName(fairCity())+' · −2 '+t('dishes')+'</small>'
  const region=chosen?target:s.zone
- if(now65()?.z===region||policy65(region))info.innerHTML+='<small>✦ '+local65(region)+'</small>'
+ if(s.cities66[region].due)info.innerHTML+='<small>'+news66(region)+'</small>'
+ if(s.cities66[region].n)info.innerHTML+='<small>'+place66(region)+'</small>'
+ if(now65()?.z===region||policy65(region)||s.cities66[region].n)info.innerHTML+='<small>✦ '+local65(region)+'</small>'
  const localInn=innAt(chosen?target:s.zone)
  if(localInn)info.innerHTML+='<small>'+t('innMine')+' · '+shortText(localInn.house,28).replaceAll('&','&amp;')+' · ★ '+localInn.tav+' · '+localInn.cash+' ⬡</small>'
  if(s.clanName&&s.fort)info.innerHTML+='<small>◆ '+territory(chosen?target:s.zone)+'</small>'
@@ -1979,6 +1987,7 @@ function skyText(zone=s.zone){
 function landscape(){
  const banner=$('banner'),layer=$('weather')
  const outside=!s.e&&!s.dead&&['square','wild','estate','yard'].includes(s.place)&&!banner.dataset.opponent
+ banner.dataset.city66=outside&&s.place==='square'?String(stage66(s.zone)):'0'
  const sky=climate()
  banner.dataset.light=outside?String(phaseAt(new Date(Date.now()).getHours())):''
  layer.hidden=!outside||!art
@@ -3324,6 +3333,117 @@ function notes62(){
  else if(!count&&!job&&!started())actions.insertAdjacentHTML('beforeend','<p>'+t('firstSteps')+'</p>')
 }
 const already62=()=>s.beaconTrade?.[s.zone]===s.day
+// City affairs live inside the inn. One outstanding story per city.
+const lines66={}
+for(const row of `names|Благодетель,Купец,Защитник,Плут|Добродій,Торговець,Захисник,Пройдисвіт|Benefactor,Merchant,Guardian,Trickster|Dobroczyńca,Kupiec,Obrońca,Figlarz|Wohltäter,Händler,Wächter,Schelm
+craft|Кухня,Музыка,Картография,Ремесло,Почта|Куховарство,Музика,Картографія,Ремесло,Пошта|Cooking,Music,Cartography,Crafts,Post|Kuchnia,Muzyka,Kartografia,Rzemiosło,Poczta|Küche,Musik,Kartografie,Handwerk,Post
+traits|Щедрость,Любопытство,Осторожность,Упрямство,Находчивость|Щедрість,Допитливість,Обережність,Упертість,Кмітливість|Generous,Curious,Cautious,Stubborn,Inventive|Hojność,Ciekawość,Ostrożność,Upór,Pomysłowość|Großzügig,Neugierig,Vorsichtig,Stur,Einfallsreich
+rival|Соперник|Суперник|Rival|Rywal|Rivale
+help|Помочь соседям|Допомогти сусідам|Help neighbours|Pomóż sąsiadom|Nachbarn helfen
+trade|Заключить сделку|Укласти угоду|Make a deal|Zawrzyj umowę|Handel abschließen
+guard|Встать на стражу|Стати на варту|Stand watch|Stań na straży|Wache halten
+joke|Подстроить розыгрыш|Влаштувати розіграш|Play a trick|Zrób psikusa|Streich spielen
+a|Гуси заняли пекарню. Вожак требует булку и должность.|Гуси захопили пекарню. Ватажок вимагає булку й посаду.|Geese seized the bakery. Their chief demands a bun and a title.|Gęsi zajęły piekarnię. Wódz żąda bułki i tytułu.|Gänse besetzen die Bäckerei. Ihr Chef fordert Brötchen und Titel.
+b|Певцы потеряли голос. На сцену вышел осёл.|Співці втратили голос. На сцену вийшов віслюк.|The choir lost its voice. A donkey took the stage.|Chór stracił głos. Na scenę wszedł osioł.|Der Chor ist heiser. Ein Esel betritt die Bühne.
+c|Новая карта ведёт все обозы в баню.|Нова мапа веде всі обози до лазні.|The new map leads every caravan to the bathhouse.|Nowa mapa prowadzi karawany do łaźni.|Die neue Karte führt alle Wagen ins Badehaus.
+d|Статуя мэра по ночам меняет шляпы.|Статуя мера щоночі змінює капелюх.|The mayor’s statue changes hats every night.|Pomnik burmistrza co noc zmienia kapelusz.|Die Statue des Bürgermeisters wechselt nachts den Hut.
+e|Почтовый голубь вернулся с брачным контрактом.|Поштовий голуб повернувся зі шлюбною угодою.|A pigeon brought back a marriage contract.|Gołąb przyniósł umowę ślubną.|Eine Taube bringt einen Ehevertrag.
+x|Соседи открыли общую мастерскую.|Сусіди відкрили спільну майстерню.|Neighbours opened a shared workshop.|Sąsiedzi otworzyli warsztat.|Die Nachbarn eröffneten eine Werkstatt.
+y|Купцы продали билеты на это чудо.|Купці продали квитки на це диво.|Merchants sold tickets to the spectacle.|Kupcy sprzedali bilety na widowisko.|Händler verkauften Eintrittskarten.
+z|Ночью поймали шутника. Это был староста.|Уночі впіймали жартівника. Ним виявився староста.|You caught the prankster. It was the village elder.|Złapano żartownisia. To był sołtys.|Der Spaßvogel wurde gefasst. Es war der Dorfälteste.
+q|Шутку оценили все, кроме городского казначея.|Жарт сподобався всім, окрім міського скарбника.|Everyone laughed except the treasurer.|Wszyscy się śmiali oprócz skarbnika.|Alle lachten außer dem Schatzmeister.
+town|Запустение,Восстановление,Расцвет|Занепад,Відбудова,Розквіт|Decline,Recovery,Prosperity|Upadek,Odbudowa,Rozkwit|Niedergang,Wiederaufbau,Blüte
+people|Население|Населення|Population|Ludność|Einwohner
+memory|Помню твой выбор|Пам’ятаю твій вибір|I remember your choice|Pamiętam twój wybór|Ich erinnere mich an deine Wahl
+trust|Тебе доверяют|Тобі довіряють|People trust you|Ludzie ci ufają|Man vertraut dir
+warn|Кошельки прячут|Гаманці ховають|Purses stay hidden|Chowają sakiewki|Geldbeutel bleiben versteckt`.split('\n')){
+ const [k,...v]=row.split('|');lines66[k]=v.map(line=>['names','craft','traits','town'].includes(k)?line.split(','):[line])
+}
+const life66=(k,i=0)=>lines66[k][+L.value][i]
+const epilogue66=[
+ ['Гусь стал бургомистром на день.','Гусак став бургомістром на день.','The goose became mayor for a day.','Gąsior został burmistrzem na dzień.','Die Gans war einen Tag Bürgermeister.'],
+ ['Осла вызвали на бис.','Віслюка викликали на біс.','The donkey got an encore.','Osioł dostał bis.','Der Esel gab eine Zugabe.'],
+ ['У бани открыли постоялый двор.','Біля лазні відкрили заїзд.','An inn opened by the baths.','Przy łaźni otwarto zajazd.','Am Bad öffnete ein Gasthaus.'],
+ ['В шляпе поселились скворцы.','У капелюсі оселилися шпаки.','Starlings nested in the hat.','W kapeluszu zamieszkały szpaki.','Stare nisten im Hut.'],
+ ['Голубь улетел в медовый месяц.','Голуб полетів у весільну подорож.','The pigeon flew off on honeymoon.','Gołąb wyruszył w podróż poślubną.','Die Taube flog in die Flitterwochen.']]
+const coin66=[0,13,6,9]
+const picks66=['help','trade','guard','joke']
+const choice66=i=>life66(picks66[i])
+const index66=(i,n)=>Number.isInteger(i)&&i>=0&&i<n
+function init66(){
+ s.fame66=Array.from({length:4},(_,i)=>safeCount(s.fame66?.[i]))
+ s.mem66=Array.from({length:25},(_,i)=>index66(s.mem66?.[i],4)?s.mem66[i]:null)
+ s.cities66=Array.from({length:5},(_,z)=>{
+ const old=s.cities66?.[z],v={pop:Math.max(-5,Math.min(5,Number.isInteger(old?.pop)?old.pop:0)),n:safeCount(old?.n),shift:old?.shift===s.day?s.day:-1,cool:Math.min(s.day+3,safeCount(old?.cool))}
+ if(index66(old?.pick,4)&&index66(old.who,5)&&Number.isSafeInteger(old.due)&&old.due>=0&&old.due<=s.day+3)
+ Object.assign(v,{pick:old.pick,who:old.who,due:old.due})
+ return v
+ })
+}
+const name66=()=>s.fame66.indexOf(Math.max(...s.fame66,1))
+const stage66=z=>Math.sign(s.cities66?.[z]?.pop||0)
+function place66(z){
+ const c=s.cities66[z]
+ return life66('town',1+stage66(z))+' · '+life66('people')+' '+(400+z*90+c.pop*20)
+}
+function settle66(){
+ for(let z=0;z<5;z++){
+ const c=s.cities66[z]
+ if(!c.due||c.due>s.day)continue
+ const j=c.pick,id=z*5+c.who
+ c.due=0;c.n++;c.pop=Math.min(5,Math.max(-5,c.pop+[2,1,1,-2][j]))
+ s.mem66[id]=j;s.fame66[j]++
+ const r=s.residents[id]||{xp:0,step:0}
+ if(r.step!==3){r.xp=Math.max(0,Math.min(5,r.xp+[2,0,1,-1][j]+Number(j===(id+z)%4)));s.residents[id]=r}
+ s.g+=coin66[j]
+ }
+}
+function news66(z){
+ const c=s.cities66[z]
+ if(c.pick===undefined)return ''
+ return localName(z*5+c.who)+' · '+(c.due?t('laterDays')+' '+(c.due-s.day):words(...epilogue66[c.who])+' '+life66('xyzq'[c.pick])+(coin66[c.pick]?' +'+coin66[c.pick]+' ⬡':'')+' · '+place66(z))
+}
+let affairOpen66=-1
+function affair66(box){
+ if(!reached64(gate64.locals))return
+ const z=s.zone,c=s.cities66[z],d=s.day
+ if(c.due||c.n&&d<=c.cool)return
+ const who=(z+c.n)%5,id=5*z+who,actor=localName(id)
+ const fold=put65(box,'details','')
+ fold.className='affair66';fold.open=affairOpen66===z
+ fold.ontoggle=()=>{if(Array.from(actions.children).includes(box))affairOpen66=fold.open?z:-1}
+ put65(fold,'summary',actor+' · '+life66('craft',who)+' ›')
+ put65(fold,'p',life66('abcde'[who]))
+ const rep=name66()
+ if(rep>=0)put65(fold,'small',life66('names',rep)+' · '+(rep===3?life66('warn'):life66('trust')))
+ const favorite=(id+z)%4
+ put65(fold,'small',' ♦ '+localName(id)+' · '+choice66(favorite))
+ const costs=[4,7,0,0]
+ if(localState(id).step===3){put65(fold,'p',rt54('hurt'));return}
+ if(rep===2||rep===3){
+ const shortcut=put65(fold,'button',life66('names',rep)+' · '+choice66(rep)+' · '+t('laterDays')+' 1')
+ shortcut.dataset.id='fast66'
+ shortcut.onclick=()=>{
+ if(s.e||s.dead||s.room||moving||c.due||s.place!=='tavern'||s.zone!==z||!Array.from(actions.children).includes(box))return
+ clock();if(d!==s.day)return render()
+ c.pick=rep;c.who=who;c.due=d+1;c.cool=c.due;render()
+ }
+ }
+ for(let j=0;j<4;j++){
+ if(rep===j&&j>=2)continue
+ const price=Math.max(0,costs[j]-(rep===j?1:0))
+ if(price>s.g)continue
+ const btn=put65(fold,'button',choice66(j)+(price?' · −'+price+' ⬡':'')+' · '+t('laterDays')+' '+(2+j%2))
+ btn.dataset.id='affair66'+j
+ btn.onclick=()=>{
+ if(moving||s.dead||s.e||s.place!=='tavern'||s.room||s.zone!==z||c!==s.cities66[z]||c.due||s.g<price||!Array.from(actions.children).includes(box))return
+ clock();if(d!==s.day)return render()
+ s.g-=price;c.pick=j;c.who=who;c.due=d+2+j%2;c.cool=c.due
+ render()
+ }
+ }
+}
+
 function innStory62(){
  const box=document.createElement('div')
  box.className='wide news62'
@@ -3334,8 +3454,9 @@ function innStory62(){
  if(awake62())face61(label,'kin',14+visitor)
  box.append(label)
  const speech=document.createElement('p')
- speech.textContent='«'+rumor62()+'»'
+ speech.textContent='«'+(news66(s.zone)||(now65()?story65(now65()):rumor62()))+'»'
  box.append(speech)
+ affair66(box)
  if(awake62()){
  const story=document.createElement('details')
  story.innerHTML='<summary>'+t('saga')+' · '+city()+'</summary><p>'+t('story'+s.zone)+'</p><p>'+t('perk'+s.zone)+'</p>'
@@ -3583,11 +3704,13 @@ function policy65(z){
  return v===1||v===2?v:0
 }
 function effects65(z=s.zone){
- const a=now65(),here=a?.z===z,plan=policy65(z)
- return {price:12+(here?a.p:0),w:(here?a.w:0)+(plan===1?3:0),xp:(here?a.xp:0)+(plan===2?4:0)}
+ const a=now65(),here=a?.z===z,plan=policy65(z),stage=stage66(z),rep=s.fame66?name66():-1
+ return {price:Math.max(5,12+(here?a.p:0)-stage+(rep===3?1:rep===1?-1:0)),w:stage+(here?a.w:0)+(plan===1?3:0),xp:(here?a.xp:0)+(plan===2?4:0)}
 }
 function turn65(){
  s.age65=s.k;tab64=-1
+ const event=era65(),district=s.cities66[event.z]
+ if(district.n)district.pop=Math.max(-5,Math.min(5,district.pop+[-1,-1,1,-1,1][event.i]))
  s.logs65=(Array.isArray(s.logs65)?s.logs65:[]).filter(r=>Number.isInteger(r?.k)&&r.k>0&&r.k<s.k&&[0,1,2].includes(r.plan)).slice(-199)
  s.logs65.push({k:s.k,plan:0,old:policy65(era65().z)})
  s.towns65=Array.from({length:5},(_,i)=>policy65(i))
@@ -3709,6 +3832,7 @@ function tips64(){
  else if(s.beacons===1&&s.zone===1&&s.jobs)return tip('forge',chapterAction())
  else if(s.zone===s.beacons&&s.l>=chapterLevel()&&s.beacons!==1&&s.turns)return tip('wild',chapterAction())
  }
+ if(stage66(s.zone)<0&&s.cities66[s.zone].shift!==s.day&&s.jobs)return tip('forge',t('work')+' · '+life66('people')+' +20')
  if(s.k&&s.l>=4&&s.l<15&&s.turns){
  if(!s.a&&s.g>=20)return tip('market',t('suit')+' · 20 ⬡')
  if(!s.w&&s.g>=25)return tip('market',t('weapon')+' · 25 ⬡')
@@ -3802,10 +3926,11 @@ function hub64(){
  const group=create(host,'div','','group64')
  const active=tab64===i
  const toggle=button(group,'Group'+i,names[i]+(active?'  −':'  +'),()=>{
+ const leavingPeople=tab64===3
  tab64=active?-1:i
  if(tab64!==3){residentPage='';residentIndex=-1;visiting=null;playing=false;reply=''}
  hub64()
- if(tab64!==3)townsfolkReset64()
+ if(leavingPeople)townsfolkReset64()
  },'fold64')
  toggle.setAttribute('aria-expanded',String(active))
  if(!active)continue
@@ -4056,6 +4181,13 @@ function hero(){
  const equipment=['w','a'].map(k=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b></div>').join('')
  const canChoose=freeRace()
  actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong>'+ranks[+L.value][rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+t('wins')+' '+s.k+(next?' / '+next:'')+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
+ if(name66()>=0){
+ const fame=put65(actions,'details','');fame.className='wide taproom'
+ put65(fame,'summary',t('cityRep')+' · '+life66('names',name66()))
+ s.fame66.forEach((v,i)=>put65(fame,'p',life66('names',i)+' · '+v))
+ const best=name66()
+ put65(fame,'p',best===1?t('buyPotion')+' −1 ⬡':best===0?choice66(0)+' −1 ⬡':choice66(best)+' · '+t('laterDays')+' 1'+(best===3?' · '+t('buyPotion')+' +1 ⬡':''))
+ }
  if(!s.k&&s.l>=4&&s.l<15){
  const journal=barnGroup('training64',u64('progress')+' · '+t('level')+' '+s.l)
  const bits=s.study64?.level===s.l?s.study64.bits:0
@@ -5773,7 +5905,7 @@ function residentsUI(){
  if(i<base||i>=base+5){
  for(let j=base;j<base+5;j++){
  const r=localState(j)
- act(j,(art?'':['♨','♫','✧','♞','✉'][j%5]+'  ')+(s.romance?.id===j?'♥ ':'')+localName(j)+' · '+rt54(localRank(r))+(r.step===1?'  ⌕':r.step===2?'  !':r.step>=4?'  ◆':'')+(inn&&j===order&&r.served!==d?'  🍲':''),()=>{residentIndex=j})
+ act(j,(art?'':['♨','♫','✧','♞','✉'][j%5]+'  ')+(s.romance?.id===j?'♥ ':'')+localName(j)+' · '+(s.mem66[j]===3&&r.step!==3?life66('rival'):rt54(localRank(r)))+(r.step===1?'  ⌕':r.step===2?'  !':r.step>=4?'  ◆':'')+(inn&&j===order&&r.served!==d?'  🍲':''),()=>{residentIndex=j})
  face61(card.lastChild,'city',j)
  }
  return
@@ -5781,11 +5913,15 @@ function residentsUI(){
  const r=localState(i),n=i%5,rank=localRank(r)
  function change(fn){s.residents[i]=r;fn();r.xp=Math.min(5,r.xp)}
  act('List','‹ '+title,()=>{residentIndex=-1})
- face61(add('strong',localName(i)+' · '+rt54(rank)+' · ♦ '+r.xp+'/5'),'city',i)
+ face61(add('strong',localName(i)+' · '+(s.mem66[i]===3&&r.step!==3?life66('rival'):rt54(rank))+' · ♦ '+r.xp+'/5'),'city',i)
+ add('small',life66('craft',n)+' · '+life66('traits',(i+Math.floor(i/5))%5))
+ const remembered=s.mem66[i]
+ if(remembered!==null)add('p',life66('memory')+' · '+choice66(remembered))
+ if(remembered===3&&r.step!==3&&s.g>=5)act('Peace',rt54('fix')+' · 5 ⬡',()=>change(()=>{s.g-=5;s.mem66[i]=null;r.xp++}))
  add('blockquote',locals54[i][2+Number(L.value)])
  if(n===0||r.talk===d)add('p',rumor62())
  if(r.step===3){
- add('p',rt54('hurt'));act('Fix',rt54('fix')+' · 12 ⬡',()=>change(()=>{s.g-=12;r.step=5;r.xp=1}),s.g<12);return
+ add('p',rt54('hurt'));act('Fix',rt54('fix')+' · 12 ⬡',()=>change(()=>{s.g-=12;r.step=5;r.xp=1;s.mem66[i]=null}),s.g<12);return
  }
  if(r.step>=4){
  add('p',(r.step===5?rt54('debt')+' ':'')+rt54('thanks'+n))
@@ -5810,8 +5946,8 @@ function residentsUI(){
  }
  }else if(r.step===2){
  add('p','✓ '+rt54('item'+n))
- act('Return',rt54('back')+' · ♦ +2 · ◆',()=>change(()=>{r.step=4;r.xp+=2}))
- act('Sell',rt54('sell')+' · +10 ⬡ · '+rt54('enemy'),()=>change(()=>{r.step=3;r.xp=0;s.g+=10}))
+ act('Return',rt54('back')+' · ♦ +2 · ◆',()=>change(()=>{r.step=4;r.xp+=2;s.fame66[0]++;s.mem66[i]=0}))
+ act('Sell',rt54('sell')+' · +10 ⬡ · '+rt54('enemy'),()=>change(()=>{r.step=3;r.xp=0;s.g+=10;s.fame66[3]++;s.mem66[i]=null}))
  }
  if(inn&&i===order){
  if(r.served===d)add('p',rt54('served'))
@@ -5820,7 +5956,7 @@ function residentsUI(){
  act('Serve',rt54('serve')+' · −1 🍲 · +6 ⬡ · ♦ +1',()=>change(()=>{s.dishes--;s.g+=6;r.served=d;r.xp++}),!(s.dishes>=1))
  }
  }
- if(r.xp>=3&&s.localShop!==d)act('Buy',t('buyPotion')+' · 7 ⬡ · '+rt54('daily'),()=>{s.g-=7;s.p++;s.localShop=d},s.g<7)
+ if(remembered!==3&&r.xp>=3&&s.localShop!==d)act('Buy',t('buyPotion')+' · 7 ⬡ · '+rt54('daily'),()=>{s.g-=7;s.p++;s.localShop=d},s.g<7)
  if(rank==='close'){
  const loveBox=add('div','');loveBox.className='loveBox'
  dateUI(i,(tag,label)=>{const el=document.createElement(tag);el.textContent=label;loveBox.append(el);return el},(key,label,fn,off)=>act(key,label,fn,off,loveBox))
@@ -6331,9 +6467,10 @@ function updateFooter63(p,busy){
  }
 }
 function render(){
- if(moving)return;lastMinute=Math.floor(Date.now()/60000);clock();clanDay();progressUI();document.documentElement.lang=['ru','uk','en','pl','de'][+L.value]
+ if(moving)return;lastMinute=Math.floor(Date.now()/60000);clock();settle66();clanDay();progressUI();document.documentElement.lang=['ru','uk','en','pl','de'][+L.value]
  const games=$('tabletop')
  if(games.open&&games.dataset.screen==='menu'&&games.dataset.day!==String(s.day))tableMenu()
+ if(s.place!=='tavern'||s.room||s.cities66[s.zone].due)affairOpen66=-1
  if(s.place!=='estate'||s.room)barnOpen=false
  if(s.place!=='tavern'||s.room)pubExpanded=false
  const p=s.place,busy=s.dead||!!s.e,foe=s.e&&(s.e.b?'boss':s.e.type)
@@ -6439,7 +6576,7 @@ function market(){
  const id=k==='a'?'armor':k==='w'?'shop':'buyPotion'
  const name=k==='p'?t('buyPotion'):gearTitle(k,n)
  const bonus=k==='p'?'+'+potionHP()+' HP · ×'+s.p:t(k==='a'?'suit':'weapon')+' · +'+n*(k==='a'?2:4)
- const label=productIcon(k,n)+'<span class="product">'+name+'<small>'+bonus+'</small></span><strong>'+price+' ⬡</strong>'
+ const label=(action&&s.g<price?'':productIcon(k,n))+'<span class="product">'+name+'<small>'+bonus+'</small></span><strong>'+price+' ⬡</strong>'
  if(!action)return '<div class="listing">'+label+'</div>'
  const el=document.createElement('button'),zone=s.zone
  el.className='listing';el.dataset.id=id;el.innerHTML=label;el.hidden=el.disabled=s.g<price
@@ -6454,7 +6591,11 @@ function market(){
  if(!locked(n))rowItem(k,n,price(k,n),()=>equip(k,n))
  }
  if(!s.load)cargoMarket()
-
+ if(stage66(s.zone)>0&&s.herbDay66!==s.day&&s.g>=6){
+ const z=s.zone
+ b('herbs',()=>{if(s.herbDay66===s.day||s.zone!==z||s.g<6||stage66(z)<1)return
+ s.g-=6;s.herbs+=2;s.herbDay66=s.day;s.msg='reward';s.detail='+2 '+t('herbs')},false,' ×2 · 6 ⬡')
+ }
 }
 
 function smithy(){
@@ -6463,7 +6604,12 @@ function smithy(){
  const spent=words('Смены закончились. Новые через','Зміни закінчилися. Нові через','No shifts left. More in','Koniec zmian. Nowe za','Keine Schichten mehr. Neue in')
  const gain=workPay()
  actions.insertAdjacentHTML('beforeend','<div class="wide smithy"><div>'+icon('forge')+' '+t('forge')+'<b>'+s.smith+' XP</b></div><div>'+label+'<b>'+s.jobs+' / 5</b></div><div class="shifts" aria-hidden="true">'+Array.from({length:5},(_,i)=>'<i class="'+(i<s.jobs?'lit':'')+'"></i>').join('')+'</div></div>')
- b('work',()=>{if(s.jobs<=0||s.place!=='forge'||s.room||s.dead||s.e)return;trackLight('forge');s.jobs--;if(!s.jobs)news(31);s.g+=gain;s.msg='work';s.detail='+'+gain+' ⬡';practice(0);if(s.smith%5===0)s.detail+=' · +1 '+t('starMetal');clanCredit(1);mark64('work');learning64(1);advanceJob(1)},s.jobs<1)
+ b('work',()=>{if(s.jobs<=0||s.place!=='forge'||s.room||s.dead||s.e)return;trackLight('forge');s.jobs--;if(!s.jobs)news(31);s.g+=gain;s.msg='work';s.detail='+'+gain+' ⬡';
+ const district=s.cities66[s.zone]
+ if(district.pop<0&&district.shift!==s.day){
+ district.shift=s.day;district.pop++;s.detail+=' · '+life66('people')+' +20'
+ }
+ practice(0);if(s.smith%5===0)s.detail+=' · +1 '+t('starMetal');clanCredit(1);mark64('work');learning64(1);advanceJob(1)},s.jobs<1)
  const work=actions.lastChild,info=document.createElement('small')
  work.dataset.state=s.jobs?'ready':'spent'
  if(s.jobs){
@@ -6496,7 +6642,7 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  }
  }
  return}}}
-loadResidents();loadLove();loadFamily();loadParty();loadMarket59();loadWagon();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
+loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();loadWagon();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')
  checkpoint.id='saveInfo'
