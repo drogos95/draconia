@@ -16,17 +16,17 @@ for(let i=0;i<5;i++)takeLoot('wolf',false)
 assert.equal(s.loot[1],1)
 for(let i=0;i<5;i++)takeLoot('wolf',false)
 assert.equal(s.shards,1)
-s.loot.fill(1);s.g=1000;s.shards=12
+s.loot.fill(1);s.g=1000;s.shards=12;openPage('forge');assert(!btn('refine7'));s.k=2
 for(let lang=0;lang<5;lang++){L.value=lang;openPage('bag');openPage('forge');assert(btn('refine7'))}
-L.value=1;openPage('bag');tap('relic2');tap('relic6');assert.equal(max(),44);assert(btn('relic1').disabled)
+s.k=0;L.value=1;openPage('bag');tap('relic2');tap('relic6');assert.equal(max(),44);assert(btn('relic1').disabled)
 s.h=max();tap('relic6');assert.equal(s.h,40);tap('relic5')
-openPage('forge');s.jobs=4;s.smith=0;tap('work');assert.equal(s.g,1007)
+s.k=2;openPage('forge');s.jobs=4;s.smith=0;tap('work');assert.equal(s.g,1007)
 tap('refine0');tap('refine0');assert(btn('refine0').disabled)
-s.e={b:true,h:200,type:'ogre',phase:2,full:200};render();assert($('notice').textContent.includes('Полум’я'))
+s.k=0;s.e={b:true,h:200,type:'ogre',phase:2,full:200};render();assert($('notice').textContent.includes('Полум’я'))
 tap('shield');tap('attack');assert.equal(s.guard,1);assert(!danger())
 s.e.h=1;tap('attack');assert.equal(s.scales,1);assert.equal(s.q,2);assert(freeRace());assert.equal(s.worn.length,3)
 openPage('hero');tap(classes[1]);assert.equal(s.c,1)
-s.g=500;openPage('forge');tap('refine0');assert.equal(boost(0),4);assert.equal(s.scales,0);assert.equal(s.shards,0);assert.equal(s.g,185)
+s.k=2;s.g=500;openPage('forge');tap('refine0');assert.equal(boost(0),4);assert.equal(s.scales,0);assert.equal(s.shards,0);assert.equal(s.g,185)
 assert(!btn('refine0'));s.tav=1;s.rate=5;let chance=visitChance();s.rate=15;assert(visitChance()<chance)
 console.log('PASS loot, duplicates, equip limit, health clamp, forge, scale, breath, quest, class, tavern')
 })
@@ -42,7 +42,7 @@ function nextDay(){if(s.turns===0){now+=period;days++;render()}}
 openPage('tavern');assert(!actions.children.some(el=>el.dataset.id==='own'))
 for(let k=0;k<200;k++){
  assert(s.k===k)
- if(k===3){s.g+=openingCost();openPage('tavern');tap('own')}
+ if(k===gate64.own){s.g+=openingCost();openPage('tavern');tap('own')}
  openPage('market');tap('armor'); if(s.g>=25)tap('shop')
  while(s.l<15){
  if(CHOSEN>=0&&pendingTalent()){
@@ -116,7 +116,7 @@ test(function fiveBeacons(){
 })
 
 test(function household(){
- s.k=5 // rank required for these purchases
+ s.k=10 // unlocked for this scenario
  L.value=1;motion=false;Math.random=()=>.1
  let now=Date.now();Date.now=()=>now
  const get=id=>actions.children.find(e=>e.dataset.id===id)
@@ -165,8 +165,10 @@ test(function progression(){
  const fight=()=>{while(s.e)tap(s.m?'fire':'attack')}
  openPage('square')
  assert.deepEqual(ids(footer),['hero','square'])
- assert.deepEqual(ids($('path62')),['saga']);assert.deepEqual(ids($('menu').firstChild),['tavern','market','forge'])
- assert.deepEqual(ids($('menu').lastChild),['wild'])
+ assert.deepEqual(ids($('path62')),['saga']);const groups=()=>$('hub64').children.filter(e=>e.className==='group64')
+ groups()[1].firstChild.onclick()
+ assert.deepEqual(ids(groups()[1]),['hubGroup1','hubtavern','hubmarket','hubforge'])
+ groups()[0].firstChild.onclick();assert.deepEqual(ids(groups()[0]),['hubGroup0','hubwild'])
  openPage('wild');assert.deepEqual(ids(actions),['forest']);tap('forest');assert(footer.hidden);fight()
  assert(ids(footer).includes('bag'));assert(ids(actions).includes('claimLight'))
  tap('claimLight');assert(ids(footer).includes('crew')&&ids(footer).includes('travel'))
@@ -185,7 +187,7 @@ test(function progression(){
  now+=period;render();tap('cup');tap('flee');assert(!ids(actions).includes('cup'))
  tap('spar');s.h=1;tap('attack');assert.equal(s.h,1);assert(!s.dead);assert.equal(s.g,oldGold+111)
  $('back').onclick();assert(ids(actions).includes('ring'))
- s.l=5;render();assert(!ids(actions).includes('seals'));s.k=4;render();tap('seals');tap('club1');assert(!ids(actions).includes('club2'))
+ s.l=5;render();assert(!ids(actions).includes('seals'));s.k=6;render();tap('seals');tap('club1');assert(!ids(actions).includes('club2'))
  s.h=max();openPage('wild');tap('forest');fight();assert.equal(s.clubXP[1],1)
  s.zone=1;assert.equal(standing(),0)
  now+=period;openPage('leisure');tap('seals');tap('club2');assert.equal(s.club,2)
@@ -205,11 +207,11 @@ test(function progression(){
 test(function guidedJourney(){
  L.value=1;motion=false;Math.random=()=>.5
  let now=Date.now();Date.now=()=>now
- const controls=()=>[...actions.children,...$('path62').children,...($('menu').firstChild?.children||[]),...($('menu').lastChild?.children||[])]
+ const controls=()=>[...actions.children,...$('path62').children,...$('hub64').children.flatMap(el=>el.children)]
  const button=k=>controls().find(e=>e.dataset.id===k&&!e.disabled&&!e.hidden)
  function tap(k){assert(button(k),k);button(k).onclick()}
  function hint(k){assert.deepEqual(controls().filter(e=>e.dataset.suggest==='yes').map(e=>e.dataset.id),k?[k]:[])}
- openPage('square');hint('wild');tap('wild');hint('forest')
+ openPage('square');hint('hubTipwild');tap('hubTipwild');hint('forest')
  $('tips').onclick();hint(null);assert($('trailTip').hidden)
  $('tips').onclick();hint('forest');tap('forest');hint('fire');tap('fire');hint('claimLight')
  tap('claimLight');hint('travel')
@@ -221,9 +223,9 @@ test(function guidedJourney(){
  tap('saga');tap('forge');hint('work');tap('work');hint('claimLight')
  s.q=12;s.litReady=false;openPage('square')
  hint('quest');assert(button('quest').textContent.includes('100'));const g=s.g;tap('quest');assert.equal(s.q,2);assert.equal(s.g,g+100)
- s.x=need();openPage('square');hint('yard');tap('yard');tap('travel');assert.equal(target,0);assert.equal(s.zone,1)
+ s.x=need();openPage('square');hint('hubTipyard');tap('hubTipyard');tap('travel');assert.equal(target,0);assert.equal(s.zone,1)
  s.x=0;s.turns=0;s.tickets=0;s.g=0;s.h=max();s.m=3;s.tav=0
- openPage('square');hint('tavern');tap('tavern');hint('supper');tap('supper');assert.equal(s.turns,3);assert(!button('supper'))
+ openPage('square');hint('hubTiptavern');tap('hubTiptavern');hint('supper');tap('supper');assert.equal(s.turns,3);assert(!button('supper'))
  s.turns=0;render();assert(!button('supper'))
  now+=period;render();assert.equal(s.turns,13);s.turns=0;render();assert(button('supper'))
  s.turns=4;s.g=20;s.h=1;s.l=6;s.zone=0;openPage('wild');hint('tavern');tap('tavern');hint('royal');tap('royal');$('back').onclick();assert.equal(s.place,'wild')
@@ -457,7 +459,7 @@ test(function squareStories(){
  Date.now=()=>stamp;Math.random=()=>.5;motion=false
  const node=$('roadCard'),btn=id=>node.children.find(e=>e.dataset.id===id)
  s.peak=1;findFable();assert(!s.fable)
- s.l=s.peak=2;s.mailGap=2;s.e={h:1,full:10,type:'wolf'};hit();assert(s.fable)
+ s.k=6;s.l=s.peak=2;s.mailGap=2;s.e={h:1,full:10,type:'wolf'};hit();assert(s.fable)
  for(let lang=0;lang<5;lang++)for(let choice=0;choice<2;choice++){
   L.value=lang;art=lang%2===1;s.fable=null;s.mailSeen=0;s.roadEvent=0
   for(let j=0;j<4;j++){
@@ -479,7 +481,7 @@ test(function squareStories(){
 })
 
 test(function tavernBusiness(){
- s.k=3 // rank required for these purchases
+ s.k=5 // unlocked for this scenario
  const original=Date.now
  try{
  let now=Date.now();Date.now=()=>now;Math.random=()=>.999;motion=false;L.value=1
@@ -589,11 +591,11 @@ test(function legendaryWorkshop(){
  function tap(id){assert(btn(id),id);btn(id).onclick()}
  Object.assign(s,{smith:4,jobs:1,g:500,shards:40,scales:2,k:0,c:0,l:8,zone:0,r:0})
  openPage('forge');assert(!btn('starShop'));tap('work')
- assert.equal(ingots(),1);tap('starShop');const hp=max(),before=s.g,make=btn('make0')
+ assert.equal(ingots(),1);assert(!btn('starShop'));s.k=1;render();tap('starShop');const hp=max(),before=s.g,make=btn('make0')
  make.onclick();make.onclick();assert.equal(max(),hp+8);assert.equal(ingots(),0);assert.equal(s.g,before-30)
  s.smith=30;render();assert(!btn('make1'));assert(!actions.parts.join('').includes(t('star1')))
  const cast=btn('rune0');cast.onclick();cast.onclick();assert.equal(s.shards,38);assert.equal(potionHP(),35)
- s.k=1;s.smith=9;render();assert(!btn('make1'));s.smith=10;render()
+ s.k=2;s.smith=9;render();assert(!btn('make1'));s.smith=10;render()
  const damage=strikeBase(false),magic=strikeBase(true);tap('make1');assert.equal(strikeBase(false),damage+3);tap('rune1');assert.equal(strikeBase(true),magic+8)
  s.k=4;s.smith=30;render();assert(!btn('make2'))
  s.k=5;s.smith=19;render();assert(!btn('make2'));s.smith=20;s.scales=0;render();assert(!btn('make2'))
@@ -615,15 +617,14 @@ test(function simpleEstate(){
  try{
   L.value=1;motion=false;Math.random=()=>.5
   let now=Date.now();Date.now=()=>now
-  const btn=id=>[...actions.children,...$('path62').children,...($('menu').firstChild?.children||[]),...($('menu').lastChild?.children||[])].find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
+  const btn=id=>[...actions.children,...$('path62').children,...$('hub64').children.flatMap(el=>el.children)].find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
   function tap(id){assert(btn(id),id);btn(id).onclick()}
-  openPage('square');let focused=false;btn('wild').focus=()=>focused=true
-  $('trailTip').onclick();assert(focused&&s.place==='square')
+  openPage('square');const next=btn('hubTipwild');assert(next);next.onclick();assert.equal(s.place,'wild');$('back').onclick();assert.equal(s.place,'square')
   s.q=12;s.litReady=true;s.zone=0;s.beacons=0;openPage('wild')
   const gold=s.g,claim=btn('claimLight');assert(!btn('quest'));claim.onclick();claim.onclick()
   assert.equal(s.g,gold+100);assert.equal(s.q,2);assert.equal(s.beacons,1)
   s.q=5;openPage('square');tap('quest');assert.equal(s.place,'square');assert.equal(s.g,gold+150)
-  s.k=5;openPage('estate');s.g=4000;render();tap('build');tap('land');assert(!btn('pitBuild')&&!btn('farmer'))
+  s.k=10;openPage('estate');s.g=4000;render();tap('build');tap('land');assert(!btn('pitBuild')&&!btn('farmer'))
   $('back').onclick();tap('build');tap('harvest')
   const stock=s.grain;tap('land');assert(!btn('miner'))
   const build=btn('pitBuild');build.onclick();build.onclick();assert.equal(s.mineLv,1);assert(!btn('pitUp'))
@@ -651,11 +652,16 @@ for(let seed=1;seed<=15;seed++)test(function guidedCampaign(){
  function list(node){return node.children.flatMap(el=>[el,...list(el)])}
  openPage('square')
  for(let step=0;step<600&&!s.k;step++){
-  const all=[...list($('path62')),...list($('menu')),...list(actions),...list($('secretCard'))].filter(el=>el.dataset.id&&!el.hidden&&!el.disabled)
+  const all=[...list($('path62')),...list($('hub64')),...list(actions),...list($('secretCard'))].filter(el=>el.dataset.id&&!el.hidden&&!el.disabled)
   const hints=all.filter(el=>el.dataset.suggest==='yes')
   const msg=JSON.stringify([CHOSEN,step,s.place,s.zone,s.l,s.beacons,s.turns,s.h,s.m,s.g,s.dead,s.msg,s.secret,all.map(e=>e.dataset.id)])
   assert(hints.length<=1,msg)
   if(hints.length){hints[0].onclick();continue}
+  if(s.place==='hero'){
+   if(pendingTalent())all.filter(e=>/^talent[0-9]+$/.test(e.dataset.id))[CHOSEN%2].onclick()
+   else $('back').onclick()
+   continue
+  }
   if(s.secret>=0&&s.place==='wild'&&!s.e&&!s.dead){all.find(el=>el.dataset.id===(CHOSEN%2?'take':'aid')).onclick();continue}
   if(!s.turns&&!s.e&&!s.dead&&s.lunchDay===s.day){now+=period;render();continue}
   throw Error(msg)
@@ -722,13 +728,14 @@ test(function livingTowns(){
 console.log('PASS 15 profiles, 5 languages, time of day, daily trust, 3 errands, travel, rollover and single payouts')
 
 test(function commerce(){
+ s.k=0
  const saved=Date.now
  try{
  let now=period*100+1000;Date.now=()=>now;motion=false
  Object.assign(s,{day:100,g:1000,peak:1,l:1,visited:[0],zone:0,beacons:0})
  const find=id=>actions.children.find(e=>e.dataset.id===id&&!e.disabled)
  openPage('market');assert(!find('crateBuy'))
- s.peak=2;s.turns=s.tickets=0;render();assert(!find('crateBuy'))
+ s.k=3;s.peak=2;s.turns=s.tickets=0;render();assert(!find('crateBuy'))
  s.turns=1;s.g=1;render();assert(!find('crateBuy'))
  s.g=1000;render();const previous=find('crateBuy')
  now+=period;previous.onclick();assert.equal(s.g,1000);assert(!s.load)
@@ -756,7 +763,7 @@ test(function commerce(){
  const stale=find('crateSell');now+=period;stale.onclick();assert.equal(s.load,shipment)
  const sale=offerAt(shipment.from,s.zone)-loadCost(shipment)
  find('crateSell').onclick();assert(s.detail.includes('+'+sale+' ⬡'))
- s.k=3;s.g=1500;s.tav=0;openPage('tavern');find('own').onclick();assert.equal(s.inCity,s.zone)
+ s.k=5;s.g=1500;s.tav=0;openPage('tavern');find('own').onclick();assert.equal(s.inCity,s.zone)
  s.rate=7;s.inCity=fairCity();const fair=visitChance()
  s.inCity=(s.inCity+1)%5;assert(visitChance()<fair)
  const home=s.inCity;s.zone=(home+1)%5;assert.equal(home,s.inCity)
@@ -880,7 +887,7 @@ test(function pubBalance(){
 })
 
 test(function farming(){
- s.k=5 // rank required for these purchases
+ s.k=10 // unlocked for this scenario
  const saved=Date.now
  try{
  const hour=3600000,box=$('fields')
@@ -946,6 +953,7 @@ test(function harvestOrder(){
 })
 
 test(function farmyard(){
+ s.k=3
  const saved=Date.now
  try{
  const hour=3600000;let now=300*period+1000
@@ -1003,6 +1011,7 @@ test(function farmyard(){
 })
 
 test(function balanceAndEvents(){
+ s.k=7
  const old=Date.now
  try{
  let now=1200*period+1000
@@ -1017,7 +1026,7 @@ test(function balanceAndEvents(){
  s.turns=3;assert.equal(depositYield(),20)
  s.b=99999;now+=period;render();render();assert.equal(s.b,100039)
  s.smith=99;const top=workPay();s.smith=10000;assert.equal(workPay(),top)
- s.k=3;openPage('crew');const hire=panel.children[0];hire.onclick();hire.onclick();assert.equal(s.crew.length,1)
+ s.k=7;openPage('crew');const hire=panel.children[0];hire.onclick();hire.onclick();assert.equal(s.crew.length,1)
  s.g=200;render();const send=panel.children[3].children[1];send.onclick();send.onclick()
  assert.equal(s.g,199);now+=300000;render()
  const claim=panel.children[3].children[1];claim.onclick();claim.onclick();assert.equal(s.g,201);assert.equal(s.crew[0].xp,1)
@@ -1053,7 +1062,7 @@ test(function balanceAndEvents(){
 })
 
 test(function clans(){
- s.k=8 // rank required for these purchases
+ s.k=14 // unlocked for this scenario
  const old=Date.now
  try{
  let now=1200*period+1000
@@ -1180,6 +1189,7 @@ test(function secretPassages(){
 })
 
 test(function sixProfessions(){
+ s.k=3
  const real=Date.now
  try{
  let now=420*period+100
@@ -1238,7 +1248,7 @@ test(function pastime(){
  const modal=$('tabletop')
  modal.showModal=()=>modal.open=true;modal.close=()=>modal.open=false
  const list=n=>n.children.flatMap(x=>[x,...list(x)])
- const get=k=>(modal.open?list(modal):[...list(actions),...list($('path62')),...list($('menu'))]).find(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
+ const get=k=>(modal.open?list(modal):[...list(actions),...list($('path62')),...list($('hub64'))]).find(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
  const tap=k=>{const a=get(k);assert(a,k);a.onclick();return a}
  Object.assign(s,{day:500,lunchDay:500,turns:0,tickets:0,g:0,peak:1,jobs:0})
  openPage('wild');tap('pastime');assert(!get('freeforge')&&!get('freeleisure')&&!get('freetavern'))
@@ -1247,7 +1257,7 @@ test(function pastime(){
  const deck=s.pairsGame.deck
  const first=tap('tile0');first.onclick();assert.equal(s.pairsGame.steps,0)
  tap('tile'+deck.findIndex(x=>x!==deck[0]));assert.equal(s.pairsGame.steps,1)
- tap('tableClose');openPage('square');tap('pastime');tap('cardPairs')
+ tap('tableClose');openPage('square');if(!get('pastime'))tap('hubGroup0');tap('pastime');tap('cardPairs')
  assert.deepEqual(s.pairsGame.deck,deck)
  for(let i=0;i<6;i++){tap('tile'+deck.indexOf(i));const last=tap('tile'+deck.lastIndexOf(i));last.onclick()}
  assert.equal(s.g,5);assert.equal(s.tableBest[0],7);assert(!s.pairsGame)
@@ -1266,7 +1276,7 @@ test(function pastime(){
  assert.equal(s.tableWins[1],6);assert(s.tableBest[1]>=3);assert.equal(s.turns,0);assert.equal(s.tickets,0)
  tap('again');now+=period;solve();assert.equal(s.g,20);assert.equal(tablePaid(),1);assert.equal(s.turns,13)
  tap('tableClose');assert(!get('pastime'));openPage('tavern');tap('pastime');tap('tableClose')
- s.k=2;s.peak=4;s.turns=0;openPage('square');tap('pastime');assert(get('freeforge'));tap('freeleisure')
+ s.k=2;s.peak=4;s.turns=0;openPage('square');if(!get('pastime'))tap('hubGroup0');tap('pastime');assert(get('freeforge'));tap('freeleisure')
  assert.equal(s.room,'ring');assert(!modal.open)
  openPage('wild');s.e={type:'wolf',h:10,full:10};render();assert(!get('pastime'))
  console.log('PASS unlimited zero-resource play, all 512 rune masks, pairs, stale taps, 5 languages, prize cap and new day')
@@ -1274,7 +1284,7 @@ test(function pastime(){
 })
 
 test(function cityInns(){
- s.k=12 // rank required for these purchases
+ s.k=20 // unlocked for this scenario
  const real=Date.now
  try{
  let now=700*period+2000;Date.now=()=>now;Math.random=()=>0;L.value=1;motion=false
@@ -1345,7 +1355,7 @@ test(function hobbyTables(){
 })
 
 test(function venuePictures(){
- s.k=5 // rank required for these purchases
+ s.k=10 // unlocked for this scenario
  L.value=1;motion=false;art=true
  const banner=$('banner'),properties={}
  banner.style.setProperty=(k,v)=>{properties[k]=v}
@@ -1417,14 +1427,14 @@ test(function review052(){
  const modal=$('tabletop')
  modal.showModal=()=>modal.open=true;modal.close=()=>modal.open=false
  const list=n=>n.children.flatMap(x=>[x,...list(x)])
- const rows=k=>(modal.open?list(modal):[...list(actions),...list($('path62')),...list($('menu'))]).filter(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
+ const rows=k=>(modal.open?list(modal):[...list(actions),...list($('path62')),...list($('hub64'))]).filter(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
  const tap=k=>{assert.equal(rows(k).length,1,k);const el=rows(k)[0];el.onclick();return el}
  for(let lang=0;lang<5;lang++){
  L.value=lang
  for(let z=0;z<5;z++){
  Object.assign(s,{peak:15,l:15,zone:z,g:14,m:3,turns:0,lunchDay:s.day,sips:0,cupsToday:[],cupDay:s.day})
  s.h=max();openPage('square')
- assert.equal(rows('tavern').length,1);assert.equal(rows('pastime').length,1)
+ if(!rows('pastime').length)tap('hubGroup0');assert.equal(rows('tavern').length,1);assert.equal(rows('pastime').length,1)
  assert.equal(!!refillHint(),[2,4].includes(z))
  if(refillHint()){
  openPage('wild');tap('tavern');assert(rows('pubBoard')[0].open)
@@ -1445,6 +1455,7 @@ test(function review052(){
 })
 
 test(function festivals(){
+ s.k=0
  const real=Date.now
  try{
  let now=400000*period+2000;Date.now=()=>now
@@ -1454,7 +1465,7 @@ test(function festivals(){
  const tap=id=>{const el=find(id);assert(el,id);el.onclick();return el}
  Object.assign(s,{day:400000,peak:1,l:1,turns:0,g:0,roadEvent:-1,fable:null})
  openPage('square');assert(root.hidden)
- s.l=2
+ s.k=8;s.l=2
  for(const [name,vals] of Object.entries(D))if(/^(fest|spot\d|hint\d|seek\d|echo\d)/.test(name)){
  assert.equal(vals.length,5,name);assert(vals.every(x=>x.trim()),name)
  }
@@ -1499,6 +1510,7 @@ test(function festivals(){
 })
 
 test(function residents(){
+ s.k=4
  const real=Date.now
  try{
  let now=403000*period+40;Date.now=()=>now;motion=false
@@ -1538,6 +1550,7 @@ test(function residents(){
 })
 
 test(function romance(){
+ s.k=4
  const original=Date.now
  try{
  let now=410000*period+10;Date.now=()=>now;motion=false
@@ -1568,6 +1581,7 @@ test(function romance(){
 })
 
 test(function family(){
+ s.k=4
  const real=Date.now
  try{
  let now=420000*period+50;Date.now=()=>now;motion=false
@@ -1609,7 +1623,7 @@ test(function family(){
 })
 
 test(function companions(){
- s.k=3 // rank required for these purchases
+ s.k=5 // unlocked for this scenario
  const real=Date.now,rng=Math.random
  try{
  let now=430000*period+50;Date.now=()=>now;Math.random=()=>.45;motion=false
@@ -1654,7 +1668,7 @@ test(function companions(){
 })
 
 test(function caravans(){
- s.k=4 // rank required for these purchases
+ s.k=8 // unlocked for this scenario
  const real=Date.now,rng=Math.random
  try{
  let now=450000*period+100;Date.now=()=>now;motion=false
@@ -1707,6 +1721,7 @@ test(function caravans(){
 })
 
 test(function marketEconomy(){
+ s.k=3
  const real=Date.now
  try{
  let now=460000*period+100;Date.now=()=>now;motion=false
@@ -1753,7 +1768,7 @@ test(function review60(){
  const real=Date.now
  try{
  let now=490000*period+150;Date.now=()=>now;motion=false
- Object.assign(s,{day:490000,k:4,peak:5,g:500,zone:0,tav:1,tavAt:now,cash:80,guests:6,renown:2,rate:6})
+ Object.assign(s,{day:490000,k:8,peak:5,g:500,zone:0,tav:1,tavAt:now,cash:80,guests:6,renown:2,rate:6})
  const find=id=>actions.children.find(e=>e.dataset.id===id)
  const group=id=>panel.children.flatMap(e=>[e,...e.children]).find(e=>e.dataset.id===id)
  for(let j=0;j<5;j++){
@@ -1768,7 +1783,7 @@ test(function review60(){
  const inns=()=>Array.from({length:5},(_,i)=>innAt(i))
  s.tav=20;s.inHall=2;assert.equal(network60().factor,1)
  for(let i=1;i<5;i++)s.branches[i]=innSnapshot({tav:20,inHall:2,tavAt:now,guests:30,cash:i*10})
- assert.equal(network60().seats,35);assert.equal(network60().factor,60/88)
+ assert.equal(network60().seats,35);assert.equal(network60().factor,40/68)
  const tills=inns().map(h=>h.cash)
  openPage('tavern');const old=find('collect');render();old.onclick()
  assert.deepEqual(inns().map(h=>h.cash),tills)
@@ -1789,7 +1804,7 @@ test(function review60(){
  }finally{Date.now=real}
 })
 test(function harmony61(){
- s.k=3 // rank required for these purchases
+ s.k=5 // unlocked for this scenario
  const real=Date.now
  try{
  Date.now=()=>430000*period+50
@@ -1834,13 +1849,13 @@ test(function livingCities62(){
  Object.assign(s,{day:480000,l:5,peak:5,zone:0,beacons:0,herbs:20,roadEvent:-1,fable:null,crew:[],g:10})
  const link=id=>actions.children.find(e=>e.dataset.id===id),path=$('path62')
  const choose=id=>{const el=link(id);assert(el&&!el.disabled,id);el.onclick()}
- const cityMenu=()=>$('menu').firstChild.children.map(e=>e.dataset.id)
+ const cityMenu=()=>{const city=()=>$('hub64').children.filter(e=>e.className==='group64')[1];if(tab64!==1)city().firstChild.onclick();return city().children.map(e=>e.dataset.id)}
  art=true;motion=false
  for(const [k,labels] of Object.entries(labels62))assert(labels.length===5&&labels.every(Boolean),k)
  for(let i=0;i<5;i++){
  L.value=i;s.zone=i;s.beacons=i;s.litReady=false
  openPage('square')
- assert(!path.hidden&&!cityMenu().includes('saga')&&cityMenu().includes('trade'))
+ assert(!path.hidden&&!cityMenu().includes('saga')&&cityMenu().includes('hubmarket'))
  assert.equal((path.firstChild.innerHTML.match(/class="lit62"/g)||[]).length,i)
  assert.equal($('banner').dataset.glow,'dim')
  openPage('market');assert(!link('buyer62'))
@@ -1946,15 +1961,14 @@ test(function titlesAndHub64(){
  L.value=1
  openPage('square')
  assert.equal(ranks[1][rankIndex()],'Селянин')
- assert(!cityMenuFull())
- function cityMenuFull(){return $('main64').dataset.simple!=='yes'}
+ assert.equal($('main64').dataset.plaza,'yes');assert(!get(hub,'hubMode'))
  for(let i=0;i<5;i++){
  L.value=i;render()
  const groups=hub.children.filter(n=>n.className==='group64')
- assert.equal(groups.length,5)
+ assert.equal(groups.length,2)
  const tips=list(hub).filter(e=>e.dataset.id?.startsWith('hubTip'))
- assert(tips.length>0&&tips.length<=3)
- for(let j=0;j<5;j++){
+ assert(tips.length===1)
+ for(let j=0;j<2;j++){
  if(tab64===j)click(hub,'hubGroup'+j)
  click(hub,'hubGroup'+j)
  assert.equal(tab64,j)
@@ -1965,8 +1979,8 @@ test(function titlesAndHub64(){
  assert(book.children.length===7)
  assert(list(book).some(n=>n.textContent.includes(ranks[i][1])))
  }
- click(hub,'hubMode');assert(cityMenuFull());assert.equal(storage.roadMode64,'full')
- click(hub,'hubMode');assert(!cityMenuFull())
+ assert(!get(hub,'hubbanking')&&!get(hub,'hubfair')&&$('festival').hidden&&$('residents').hidden)
+ s.tipsOff=true;render();assert(!get(hub,'hubTiphero'));s.tipsOff=false;render()
  click(hub,'hubTiphero');assert.equal(s.place,'hero')
  for(const level of [1,12,15]){
  Object.assign(s,{k:0,l:level,peak:15})
@@ -1974,7 +1988,7 @@ test(function titlesAndHub64(){
  openPage('estate');assert(!get(actions,'build'))
  openPage('leisure');assert(!get(actions,'ring')&&!get(actions,'seals'))
  openPage('crew');assert(!get(panel,'hire570'))
- openPage('market');assert($('wagon58').hidden)
+ openPage('market');assert($('wagon58').hidden&&$('market59').hidden&&!get(actions,'crateBuy'))
  openPage('tavern');assert(!get(actions,'own'))
  openPage('wild');assert(!get(actions,'dungeon'))
  }
@@ -1985,14 +1999,17 @@ test(function titlesAndHub64(){
  s.k=n;assert(access64(id),id)
  }
  s.k=1;openPage('estate');click(actions,'build');assert.equal(s.property,1);assert(!get(actions,'build'))
- s.k=2;render();click(actions,'build');assert.equal(s.property,2);assert(!get(actions,'build'))
- s.k=5;render();click(actions,'build');assert.equal(s.property,3)
+ s.k=3;render();click(actions,'build');assert.equal(s.property,2);assert(!get(actions,'build'))
+ s.k=10;render();click(actions,'build');assert.equal(s.property,3)
  s.k=0;render();assert.equal(s.property,3);assert(get(actions,'land'))
+ s.b=800;s.smith=5;s.made=1;openPage('forge');assert(get(actions,'starShop'))
+ openPage('banking');assert(get(actions,'withdraw'));s.b=0
+ s.load={from:0};s.zone=1;openPage('market');assert(get(actions,'crateSell'));s.load=null;s.zone=0
  s.crew=[{name:'Ліна',role:0,lv:1,xp:0,trip:null}];openPage('crew')
  assert(get(panel,'escort570'));assert(!get(panel,'hire570'))
  s.tav=1;s.inCity=s.zone;openPage('tavern');assert(get(actions,'innOffice'))
  s.wagonLevel=1;openPage('market');assert(!$('wagon58').hidden);assert(!get($('wagon58'),'wagonBuy'))
- console.log('PASS peasant at levels 1, 12 and 15, independent rank gates, grandfathered property, five sections, tips, modes and handbook')
+ console.log('PASS peasant at levels 1, 12 and 15, independent rank gates, grandfathered property, two initial sections, one tip and handbook')
 })
 test(function townChoices64(){
  L.value=1;motion=false;Math.random=()=>.5
