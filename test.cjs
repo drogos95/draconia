@@ -1170,3 +1170,55 @@ test(function secretPassages(){
  hit();render();assert.deepEqual(s.passages,[2,2,2,2,2])
  console.log('PASS 5 hidden passages, 10 fights, hints, retreat, 5 trophy effects, normal vault isolation, languages, rebirth')
 })
+
+test(function sixProfessions(){
+ const real=Date.now
+ try{
+ let now=420*period+100
+ Date.now=()=>now;Math.random=()=>.2;motion=false;L.value=1
+ const get=k=>actions.children.find(e=>e.dataset.id===k&&!e.hidden&&!e.disabled)
+ const tap=k=>{const el=get(k);assert(el,k);el.onclick();return el}
+ Object.assign(s,{day:420,peak:6,l:6,property:2,g:1000,herbs:40,grain:40,turns:13,m:3,tickets:3})
+ openPage('hero');assert(!get('professions'))
+ openPage('forge')
+ for(let i=0;i<5;i++){assert(!get('skill0'));tap('work').onclick()}
+ assert.equal(s.smith,5);assert(get('skill0'))
+ openPage('wild')
+ for(let i=0;i<5;i++)tap('hunt').onclick()
+ assert.equal(s.huntXP,5);assert.equal(s.turns,8)
+ const pot=s.p;tap('skill3').onclick();assert.equal(s.p,pot+1);assert.equal(s.turns,7);assert.equal(s.huntXP,5)
+ openPage('estate')
+ for(let i=0;i<5;i++){tap('distill').onclick();tap('kitchen').onclick()}
+ assert.equal(s.brewXP,5);assert.equal(s.cookXP,5)
+ assert(!get('skill1'));s.m=2;render();const herbs=s.herbs;tap('skill1').onclick()
+ assert.equal(s.m,3);assert.equal(s.herbs,herbs-3);s.m=0;render();assert(!get('skill1'))
+ tap('harvest').onclick();assert.equal(s.farmXP,1)
+ s.batches=[2,2,0,0,0,0];s.dishes=4;render();tap('skill2').onclick()
+ assert.equal(s.turns,8);assert.equal(s.dishes,0);assert.equal(s.batches[0]+s.batches[1],0)
+ s.farmHand=true;now+=period;render();assert.equal(s.farmXP,1);s.farmHand=false
+ for(let i=0;i<4;i++){now+=period;render();tap('harvest')}
+ assert.equal(s.farmXP,5);const grain=s.grain,green=s.herbs
+ tap('skill5').onclick();assert.equal(s.grain,grain-1);assert.equal(s.herbs,green+2)
+ for(let i=0;i<3;i++){
+ now+=period;openPage('market');tap('crateBuy');s.zone=(s.zone+1)%5;render();tap('crateSell').onclick()
+ assert.equal(s.tradeXP,(i+1)*2)
+ }
+ assert(!get('skill4'));s.tickets=2;render();const money=s.g;tap('skill4').onclick()
+ assert.equal(s.tickets,3);assert.equal(s.g,money-10)
+ openPage('forge');const stale=get('skill0'),dust=s.shards;now+=period;stale.onclick();assert.equal(s.shards,dust)
+ tap('skill0').onclick();assert.equal(s.shards,dust+1)
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;openPage('hero');assert.equal(get('professions').parts.length,6)
+ for(const [i,[name,k,place]] of careers.entries()){
+ for(const xp of [5,10,15,20]){
+ s[k]=xp;s.skillDays[i]=-1;Object.assign(s,{m:0,turns:5,tickets:0,herbs:12,grain:12,dishes:12})
+ openPage(place);const plan=craftPlan(i);assert(plan.ready);assert(get('skill'+i).innerHTML.includes(t(name)))
+ s[plan.input]=plan.cost-1;render();assert(!get('skill'+i));s[plan.input]=100
+ }
+ }
+ }
+ s.e={type:'boss',b:true,h:1};hit();render()
+ for(const [,key] of careers)assert.equal(s[key],20)
+ console.log('PASS 6 professions, 120 recipe previews, XP from actions, caps, daily limits, stale clicks, worker isolation, quality and rebirth')
+ }finally{Date.now=real}
+})
