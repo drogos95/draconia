@@ -411,3 +411,37 @@ test(function vaultTests(){
  s.halls[4]=2;s.h=1;s.e.h=999;hit();assert(s.dead);assert.equal(s.halls[4],2)
  console.log('PASS 5 vaults, 5 languages, retry, defeat, rewards, ambush, boss effects')
 })
+
+test(function guardianCharms(){
+ L.value=1;motion=false;Math.random=()=>.5
+ const find=id=>actions.children.find(e=>e.dataset.id===id)
+ openPage('bag');assert(!find('amu0'))
+ Object.assign(s,{zone:0,l:5,c:0,r:0,h:30,w:0,a:0})
+ openPage('wild')
+ for(let i=1;i<=6;i++){
+  s.turns=5;s.halls[0]=2;enterDen();s.e.h=1;hit()
+  assert.equal(s.amulet,0);assert.equal(amuBonus(0),i<3?4:i<6?7:10)
+  assert.equal(s.detail.includes('✦'),[1,3,6].includes(i))
+ }
+ openPage('bag');assert(find('amu0')&&!find('amu1'));find('amu0').onclick();assert.equal(s.amulet,-1)
+ s.vaultWins=[6,3,1,6,3];s.worn=[0,1,2]
+ for(let lang=0;lang<5;lang++){
+  L.value=lang;art=!!(lang%2);render()
+  for(let i=0;i<5;i++){
+   const el=find('amu'+i);assert(el.innerHTML.includes(t('amu'+i)));el.onclick()
+   assert.equal(s.amulet,i);assert.deepEqual(s.worn,[0,1,2])
+  }
+ }
+ const enemy=()=>({type:'wolf',h:200,full:200})
+ s.e=enemy();s.amulet=-1
+ const base=strikeBase(false),fire=strikeBase(true)
+ s.amulet=1;assert.equal(strikeBase(false),base+10);hit();assert.equal(strikeBase(false),base)
+ s.amulet=4;assert.equal(strikeBase(true),fire+7);assert.equal(strikeBase(false),base)
+ s.h=30;s.amulet=-1;hit();const lost=30-s.h
+ s.amulet=3;s.h=30;hit();assert.equal(30-s.h,lost-3)
+ function win(id){s.amulet=id;s.e=enemy();s.e.h=1;const gold=s.g;hit();return s.g-gold}
+ s.cityScore[0]=50;s.rareGap=0;const gold=win(-1);assert.equal(win(0),gold+10)
+ s.h=5;win(2);assert.equal(s.h,8);s.h=max()-1;win(2);assert.equal(s.h,max())
+ s.e={type:'boss',b:true,h:1};hit();assert.equal(amuBonus(2),3)
+ console.log('PASS charm unlock, upgrades, five effects, five languages, swaps, healing cap and rebirth')
+})
