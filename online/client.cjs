@@ -3,11 +3,13 @@ const fs=require('node:fs')
 const src=fs.readFileSync(__dirname+'/../game.html','utf8').split('<script>')[1].split('</script>')[0]
 const stub=JSON.parse(fs.readFileSync(__dirname+'/../test.cjs','utf8').match(/^const stub=(.*)$/m)[1])
 async function flow(){
+ E.prototype.querySelector=function(){return fields()[0]}
  E.prototype.checkValidity=()=>true
  E.prototype.isConnected=true
  E.prototype.showModal=function(){this.open=true}
  E.prototype.close=function(){this.open=false;this.onclose?.()}
  window.localStorage=storage
+ let wallet={coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
  let count=0,profile={},save,restored,stale=false,online=true
  const calls=[]
  const fetchMock=async(url,o)=>{
@@ -15,6 +17,14 @@ async function flow(){
   count++
   const {op,arg}=JSON.parse(o.body)
   const reply=(v,ok=true)=>({ok,json:async()=>v})
+  if(url.endsWith('roads-enroll'))return reply({id:'12345678abcdef00'})
+  if(url.endsWith('roads_market')){
+   if(op==='wallet')return reply(wallet)
+   if(op==='list')return reply([{title:'Сова',id:8,pid:9,name:'Крук',visits:0}])
+   if(op==='meal'){assert.equal(arg.rev,1);assert.equal(arg.id,8);wallet={...wallet,rev:2,bonus:5,coins:6};return reply(wallet)}
+   if(op==='work'){assert.equal(arg.job,1);assert.equal(arg.rev,2);wallet={...wallet,rev:3,bonus:0,coins:21,mask:3};return reply(wallet)}
+   throw Error(op)
+  }
   if(!op)return reply({access_token:'only-memory',refresh_token:'dummy',expires_at:Date.now()/1000+600})
   assert.equal(o.headers.Authorization,'Bearer only-memory')
   calls.push(op)
@@ -47,6 +57,10 @@ async function flow(){
  assert.equal(count,0)
  fields()[0].value='test@example.invalid';fields()[1].value='dummy1234'
  await tap('Увійти');fields()[0].value='Крук';await tap('Вийти на площу онлайн')
+ await tap('Міська біржа · таверни й замки');await tap('Таверни · пообідати')
+ await tap('Нові');await tap('Пообідати · −4 ◇, потім +5 ◇')
+ await tap('Доставити зерно · +15 ◇');assert.equal(wallet.coins,21)
+ await tap('Мої володіння · 0/2');await tap('‹ Назад');await tap('‹ Назад')
  await tap('Герой у хмарі');await tap('Скопіювати героя в хмару')
  assert(save);assert(!JSON.stringify(save).includes('only-memory'))
  stale=true;await tap('Замінити хмарну копію');assert($('status67').textContent.includes('новіша'))
@@ -58,6 +72,10 @@ async function flow(){
  await tap('‹ Назад');await tap('‹ Назад')
  online=false;await tap('Герой у хмарі');assert($('status67').textContent.includes('Офлайн'))
  online=true;await tap('Вийти з акаунта');assert($('near67').hidden)
+ await tap('Створити ігровий номер');fields()[0].value=fields()[1].value='Example-Only-123'
+ await tap('Отримати номер');assert.equal(fields()[0].value,'1234-5678-abcd-ef00')
+ await tap('Зберіг номер · до входу');assert.equal(fields()[0].value,'1234-5678-abcd-ef00')
+ fields()[1].value='Example-Only-123';await tap('Увійти');assert($('gate67').textContent.includes('Крук'))
  assert(calls.includes('leave'));console.log('PASS online client',calls.join(','))
 }
 new Function('require','fetch',stub+'\n'+src+'\nreturn ('+flow.toString()+')()')(require,null).catch(e=>{console.error(e);process.exitCode=1})
