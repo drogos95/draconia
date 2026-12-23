@@ -2278,3 +2278,29 @@ test(function outfits71(){
  art=false;assert.equal(doll71(1,1,0,0),'')
  console.log('PASS 72 race and outfit combinations, 150 rank labels, Astra and text mode')
 })
+
+test(function scenery72(){
+ L.value=1;art=true
+ const cells=new Set()
+ for(let rank=0;rank<30;rank++){
+  const title=titles71(1)[rank]
+  Object.assign(s,{sex70:1,k:milestones[rank],l:1})
+  const frame=doll71(1,1,0,0)
+  assert(frame.includes('data-rank="'+rank+'"')&&frame.includes(title+' · ')&&frame.includes('>'+numerals72[rank]+'</i>'))
+  cells.add(frame.match(/realm[0-2]/)[0]+frame.match(/--point72:[^;]+/)[0])
+  s.l=15
+  assert.equal(doll71(1,1,0,0),frame)
+  s.k=0
+  assert.equal(doll71(1,1,0,0,rank),frame)
+  for(let race=0;race<6;race++)for(let sex=0;sex<2;sex++)for(let tier=0;tier<6;tier++){
+   const markup=doll71(race,sex,tier,tier,rank)
+   assert(!/undefined|NaN/.test(markup))
+   assert(markup.includes('data-rank="'+rank+'"'))
+  }
+ }
+ assert.equal(cells.size,30)
+ art=false;openPage('square')
+ assert.equal(document.documentElement.dataset.art72,'no')
+ assert.equal(doll71(0,0,0,0,1),'')
+ console.log('PASS 30 illustrated ranks, 2160 combinations, local vs peer rank, illustration toggle')
+})
