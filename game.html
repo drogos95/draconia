@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.59.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.60.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -571,10 +571,19 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #market59 strong{display:block;color:#ffd68e}#market59 button{padding:10px;height:auto;line-height:1.4}
 #market59 strong{padding:10px 0 6px;border-top:1px solid #927e505e}
 #market59 button:disabled{opacity:.55}
+#crew .reports60{grid-column:1/-1;order:-1;background:#375445;color:#fff0bb}
+#crew section[data-trips=closed] button[data-id^=send57]{display:none}
+#crew section button[data-id^=trips60]{grid-column:1/-1}
+#crew section[data-trips] button[data-id^=escort57]{grid-column:1/-1}
+#crew .ready60{order:-1;border-color:#b39258}
+#crew .archive60{grid-column:1/-1;overflow-wrap:anywhere}
+[data-id=ledger60] .line{display:flex;justify-content:space-between;gap:8px;padding:6px 0}
+[data-id=ledger60] .line b{white-space:nowrap}
+[data-id=ledger60] summary,.archive60 summary{min-height:46px;overflow-wrap:anywhere}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.59.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.60.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -932,6 +941,14 @@ function familyRecruit57(i,add,button){
  })
  }
 }
+function takeReport60(h,q){
+ if(!q?.done||h.trip!==q)return 0
+ const gold=q.win?expeditionPay(q.mins,h.lv):0,xp=q.win?Math.max(1,Math.round(q.mins/5)):1
+ s.g+=gold;gain57(h,xp);if(q.win)clanCredit(2)
+ s.exReports.unshift({name:h.name,win:q.win,gold,xp});s.exReports=s.exReports.slice(0,20);h.trip=null
+ return gold
+}
+let log60=false,expanded60=-1
 function expeditions(){
  const now=Date.now(),team=team57()
  for(const h of team){
@@ -962,6 +979,7 @@ function expeditions(){
  const box=document.createElement('section'),slot=h.role<3?s.crew.indexOf(h):6+s.kin57.indexOf(h)
  panel.append(box)
  if(h===active)box.className='active57'
+ else if(h.trip?.done)box.className='ready60'
  line((h===active?'✦ '+pt57('active')+' · ':'')+h.name+' · '+role57(h.role)+' · '+t('level')+' '+h.lv+' · XP '+h.xp+'/30',box)
  if(onWagon(h)){line('◈ '+cv('guard')+' · '+cv('title')+' · '+t('market'),box);continue}
  if(!h.trip){
@@ -969,26 +987,46 @@ function expeditions(){
  const cost=Math.ceil(mins/30)
  add('🌲 '+mins+' min · −'+cost+' ⬡ → '+Math.round(Math.min(.95,.75+h.lv*.025)*100)+'% · +'+expeditionPay(mins,h.lv)+' ⬡',()=>{
  if(h.trip||onWagon(h)||h===companion57()||s.g<cost)return
- s.g-=cost;h.trip={end:Date.now()+mins*60000,mins,roll:Math.random(),done:false}
+ expanded60=-1;s.g-=cost;h.trip={end:Date.now()+mins*60000,mins,roll:Math.random(),done:false}
  },s.g<cost,box,'send57'+slot+'_'+mins)
  }
  add((h===active?pt57('camp'):pt57('take'))+' · '+effect57(h),()=>{
  if(!h.trip&&!onWagon(h))s.escort57=companion57()===h?-1:slot
  },false,box,'escort57'+slot)
+ if(h!==active&&team.length>=3&&s.g>=1){
+ const open=expanded60===slot
+ box.dataset.trips=open?'open':'closed'
+ add((open?'▴ ':'▾ ')+words('Поход','Похід','Expedition','Wyprawa','Expedition')+' · 5 / 30 / 120 min',()=>{expanded60=open?-1:slot},false,box,'trips60'+slot)
+ box.lastChild.setAttribute('aria-expanded',String(open))
+ }
  }else if(!h.trip.done)line('⏳ '+Math.ceil((h.trip.end-now)/60000)+' min',box)
  else{
  const q=h.trip
  add(words('Получить отчёт','Отримати звіт','Claim report','Odbierz raport','Bericht abholen'),()=>{
- if(!q.done||q!==h.trip)return
- const gold=q.win?expeditionPay(q.mins,h.lv):0,xp=q.win?Math.max(1,Math.round(q.mins/5)):1
- s.g+=gold;gain57(h,xp);if(q.win)clanCredit(2)
- s.exReports.unshift({name:h.name,win:q.win,gold,xp});s.exReports=s.exReports.slice(0,20);h.trip=null
+ takeReport60(h,q)
  },false,box,'report57'+slot)
  }
  }
- line((active?'✦ '+active.name+' · '+effect57(active)+' · ':'')+pt57('guide')+' · '+s.crew.length+'/6 · '+ft('family')+' '+s.kin57.filter(Boolean).length+'/2')
+ line((!team.length?pt57('hire')+' · 30 ⬡ · ':active?'✦ '+active.name+' · '+effect57(active)+' · ':'')+pt57('guide')+' · '+s.crew.length+'/6 · '+ft('family')+' '+s.kin57.filter(Boolean).length+'/2')
  panel.lastChild.className='partyGuide'
- for(const r of s.exReports.slice(0,20))line(r.name+' — '+(r.win?words('Нашёл клад и вернулся.','Знайшов скарб і повернувся.','Found treasure and returned.','Znalazł skarb.','Schatz gefunden.'):words('Убежал от голодного огра.','Утік від голодного огра.','Escaped a hungry ogre.','Uciekł przed głodnym ogrem.','Vor einem Oger geflohen.'))+' +'+r.gold+' '+t('gold')+' / +'+r.xp+' XP')
+ const pending=team.filter(h=>h.trip?.done).map(h=>[h,h.trip])
+ if(pending.length>=2){
+ add(words('Забрать все отчёты','Забрати всі звіти','Claim all reports','Odbierz raporty','Alle Berichte abholen')+' ×'+pending.length,()=>{
+ s.msg='reward';s.detail=''
+ let sum=0
+ for(const [h,q] of pending)sum+=takeReport60(h,q)
+ s.detail='+'+sum+' ⬡'+s.detail
+ },false,panel,'allReports')
+ panel.lastChild.className='reports60'
+ }
+ if(!s.exReports.length)return
+ const archive=document.createElement('details'),title=document.createElement('summary')
+ archive.className='taproom archive60';archive.open=log60
+ title.textContent=words('Журнал походов','Журнал походів','Expedition log','Dziennik wypraw','Expeditionsbuch')+' · '+s.exReports.length+' · '+s.exReports[0].name+' +'+s.exReports[0].gold+' ⬡'
+ archive.append(title);panel.append(archive)
+ archive.ontoggle=()=>{if(archive.isConnected)log60=archive.open}
+ for(const r of s.exReports.slice(0,20))line(r.name+' — '+(r.win?words('Нашёл клад и вернулся.','Знайшов скарб і повернувся.','Found treasure and returned.','Znalazł skarb.','Schatz gefunden.'):words('Убежал от голодного огра.','Утік від голодного огра.','Escaped a hungry ogre.','Uciekł przed głodnym ogrem.','Vor einem Oger geflohen.'))+' +'+r.gold+' '+t('gold')+' / +'+r.xp+' XP',archive)
+
 }
 let partyEpoch=0
 s.visited=Array.isArray(s.visited)?s.visited:[0];
@@ -2116,12 +2154,21 @@ function relicPanel(forge){
  if(!forge&&s.loot.some(q=>q>0&&q<4&&s.g>=35*q*q&&s.shards>=q*2&&(q<3||s.scales)))row('forge',t('temper'))
 }
 const capacity=()=>1+Math.floor(s.tav/5)+s.inHall
+// Regulars retain their seats. Extra capacity competes for the same passing travellers.
+function network60(){
+ let seats=0
+ for(let z=0;z<5;z++){
+ const h=innAt(z)
+ if(h)seats+=1+Math.floor(h.tav/5)+h.inHall
+ }
+ return {seats,factor:1/(1+Math.max(0,seats-7)/60)}
+}
 function visitChance(day=s.day){
  const [cheap,royal]=rivalRates(day)
  const fair=5+Math.min(5,s.tav*.6+s.renown/100)
  const demand=(.55+s.tav*.055+Math.min(.21,s.renown/400))/(1+Math.pow(Math.max(0,s.rate-fair)/3,2))
  const share=Math.max(.4,1-.045*Math.max(0,s.rate-cheap)-.05*Math.max(0,s.rate-royal))
- return Math.min(.97,Math.min(.97,demand)*share+(employed(1)?.10:0)+(fairCity(day)===s.inCity?.08:0))
+ return network60().factor*Math.min(.97,Math.min(.97,demand)*share+(employed(1)?.10:0)+(fairCity(day)===s.inCity?.08:0))
 }
 for(const row of `wyrm3|Громоклык|Громикло|Stormfang|Gromokieł|Donnerzahn
 wyrm4|Кремень|Кремінь|Flint|Krzemień|Feuerstein
@@ -3948,7 +3995,11 @@ function pricesUI(){
  if(priceHere!==z){priceOrigin=s.load?.from??z;priceHere=z}
  const f=priceOrigin,card=document.createElement('details')
  root.hidden=false;root.append(card);card.className='taproom';card.open=pricesOpen
- card.ontoggle=()=>{if(root.firstChild===card)pricesOpen=card.open}
+ card.ontoggle=()=>{
+ if(root.firstChild!==card)return
+ pricesOpen=card.open
+ if(pricesOpen){wagonOpen=false;const other=$('wagon58').firstChild;if(other)other.open=false}
+ }
  function add(tag,msg){const b=document.createElement(tag);b.textContent=msg;card.append(b);return b}
  function button(id,msg,fn,off=false){
  const b=add('button',msg);b.disabled=off;b.dataset.id='price'+id
@@ -4063,8 +4114,12 @@ function wagonUI(){
  if(s.dead||s.e||s.room||!(p==='market'&&(canMap()||s.wagonLevel)||q&&p==='square'&&ready&&visiting===null))return
  root.hidden=false
  const card=document.createElement('details')
- root.append(card);card.className='taproom';card.open=wagonOpen||!!ready
- card.ontoggle=()=>{if(root.firstChild===card)wagonOpen=card.open}
+ root.append(card);card.className='taproom';card.open=wagonOpen||!!ready&&!pricesOpen
+ card.ontoggle=()=>{
+ if(root.firstChild!==card)return
+ wagonOpen=card.open
+ if(wagonOpen){pricesOpen=false;const other=$('market59').firstChild;if(other)other.open=false}
+ }
  function add(tag,text){const e=document.createElement(tag);e.textContent=text;card.append(e);return e}
  function button(id,label,run,off=false){
  const e=add('button',label);e.dataset.id='wagon'+id;e.disabled=off
@@ -4479,16 +4534,32 @@ function welcomeGuests(count,regular=0){
  s.guests+=count;s.renown+=count+(s.inMenu===1?sold:0);s.cash+=profit
  return profit
 }
+let ledger60=-1
 function books(){
- actions.insertAdjacentHTML('beforeend',heading('ledger'))
- if(s.carried)line(t('previousTill'),s.carried+' ⬡')
- line(t('sales'),(s.cash-s.carried+s.inCosts-s.inTips)+' ⬡')
- if(s.inTips)line(t('inTip'),s.inTips+' ⬡')
- line(t('expenses'),'−'+s.inCosts+' ⬡')
- if(s.cupSold)line(t('pubSales'),s.cupSold+' · '+s.cupGross+' ⬡')
- line(t('soldMeals'),s.served+' · '+s.inMeals+' ⬡')
- if(s.qualityPay)line(t('fieldSales'),s.qualityPay+' ⬡')
- line(t('income'),s.cash+' ⬡')
+ const z=s.zone,card=document.createElement('details'),title=document.createElement('summary')
+ card.dataset.id='ledger60';card.className='wide taproom';card.open=ledger60===z
+ title.textContent=t('ledger')+' · '+t('income')+' '+s.cash+' ⬡'
+ card.append(title);actions.append(card)
+ card.ontoggle=()=>{if(card.isConnected)ledger60=card.open?z:-1}
+ function item(label,value){
+ const row=document.createElement('div'),name=document.createElement('span'),amount=document.createElement('b')
+ row.className='line';name.textContent=label;amount.textContent=value;row.append(name,amount);card.append(row)
+ }
+ item(t('sim'),'★ '+s.tav);item(t('guests'),s.guests);item(t('seat'),'× '+capacity());item(t('chance'),Math.round(visitChance()*100)+'%')
+ item(t('rep'),s.renown);item(t('inFee'),guestCost()+' ⬡')
+ if(s.carried)item(t('previousTill'),s.carried+' ⬡')
+ item(t('sales'),(s.cash-s.carried+s.inCosts-s.inTips)+' ⬡')
+ if(s.inTips)item(t('inTip'),s.inTips+' ⬡')
+ item(t('expenses'),'−'+s.inCosts+' ⬡')
+ if(s.cupSold)item(t('pubSales'),s.cupSold+' · '+s.cupGross+' ⬡')
+ item(t('soldMeals'),s.served+' · '+s.inMeals+' ⬡')
+ if(s.qualityPay)item(t('fieldSales'),s.qualityPay+' ⬡')
+ if(innCount()>1){
+ const {seats,factor}=network60()
+ item(words('Места во всех залах','Місця в усіх залах','Seats across all inns','Miejsca w sieci','Plätze insgesamt'),seats)
+ if(factor<1)item(words('Поток путников','Потік подорожніх','Passing traffic','Ruch podróżnych','Laufkundschaft'),Math.round(factor*100)+'%')
+ for(let j=0;j<5;j++)if(innAt(j))item(marketName(j),innAt(j).cash+' ⬡')
+ }
  b('collect',()=>{s.g+=s.cash;s.detail='+'+s.cash+' ⬡';s.qualityPay=s.cupSold=s.cupGross=s.inMeals=s.inTips=s.inCosts=s.cash=s.served=s.stays=s.carried=0},!s.cash)
  if(s.property||s.peak>=2&&s.g>=80)row('estate',t('dishes')+' · '+s.dishes)
 
@@ -5344,11 +5415,14 @@ function rooms(){
  if(!s.tav)return offerInn()
  row('innOffice',houseName()+' · '+t('rate')+' '+s.rate+' ⬡')
  actions.lastChild.onclick=()=>{if(!s.tav||s.place!=='tavern'||s.e||s.dead)return;s.room='innOffice';s.msg='tavern';s.detail='';render();scrollTo(0,0)}
- line(t('seat'),'× '+capacity());line(t('chance'),Math.round(visitChance()*100)+'%');line(t('rep'),s.renown)
- line(t('inFee'),guestCost()+' ⬡')
  books()
  let price=s.tav*150,rep=4*s.tav
  if(s.tav>=20)return
+ if(s.g<price||s.renown<rep){
+ const hint=document.createElement('small');hint.className='wide tip';hint.dataset.id='nextInn60'
+ hint.textContent=t('level')+' '+(s.tav+1)+' · '+Math.min(s.g,price)+'/'+price+' ⬡ · '+Math.min(s.renown,rep)+'/'+rep+' ★'
+ actions.append(hint)
+ }
  if(s.g>=price&&s.renown>=rep&&recipeOpen(s.recipe)){
  const i=s.recipe
  actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('level')+' '+s.tav+' · '+drinkInfo(i)+'<br>↳ '+t('level')+' '+(s.tav+1)+' · '+drinkInfo(i,s.tav+1)+'</small>')
@@ -5383,7 +5457,12 @@ function b(k,fn,disabled=false,extra=''){
  if([classes[s.c],races[s.r],'attack'].includes(k))el.className='on'
  el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled;el.hidden=!!disabled
  const owner=s.e,originPage=s.place,originCity=s.zone
- el.onclick=()=>{if(el.disabled||owner!==s.e||originPage!==s.place)return;if(originPage==='tavern'&&(originCity!==s.zone||!Array.from(actions.children).includes(el)))return;if(['hunt','distill','kitchen','work','harvest'].includes(k)){if(!Array.from(actions.children).includes(el))return;el.disabled=true}if(k==='bank'||k==='withdraw')el.disabled=true;let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;if(enemy.b)s.lastWyrm=wyrm();s.lastEnemy=enemy.b?'boss':enemy.type;s.lastKeeper=keeper(enemy);s.lastRare=validKind(enemy.rare);s.lastPassage=secretRoom(enemy)?enemy.passage:-1;s.lastDen=inDen(enemy)?enemy.den:-1}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
+ const originRoom=s.room,originDay=s.day
+ el.onclick=()=>{
+ if(el.disabled||moving||owner!==s.e||originPage!==s.place||originRoom!==s.room||originCity!==s.zone||!Array.from(actions.children).includes(el))return
+ if(!owner&&Math.floor(Date.now()/period)>originDay){render();return}
+ el.disabled=true
+ let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;if(enemy.b)s.lastWyrm=wyrm();s.lastEnemy=enemy.b?'boss':enemy.type;s.lastKeeper=keeper(enemy);s.lastRare=validKind(enemy.rare);s.lastPassage=secretRoom(enemy)?enemy.passage:-1;s.lastDen=inDen(enemy)?enemy.den:-1}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
  s.detail=t(s.msg)+' '+s.detail;s.msg=s.msg==='lostRing'?'escaped':s.dead?'spirit':s.e?'combat':'reward'
  }
  if(fieldBattle(enemy)&&!s.e&&s.sips){s.sips--;if(!s.sips)s.tonic=-1}
@@ -5456,7 +5535,7 @@ function render(){
  else{
  townEvent()
  if(p==='banking')actions.insertAdjacentHTML('beforeend','<p>'+t('bankHint')+'</p>');if(p==='banking'){line(t('banking'),s.b);line(t('interest'),'+'+depositYield()+' ⬡')}
- if(p==='tavern'&&s.tav&&!s.room){line(t('sim'),'★ '+s.tav);line(t('guests'),s.guests)}
+ if(p!=='tavern')ledger60=-1
  if(!s.room&&['wild','forge','tasks'].includes(p))payout()
  if(p==='wild'&&s.zone===4&&s.l===15&&s.turns)line(t('dragon')+' №'+(s.k+1),t('wyrm'+wyrm())+' · '+t('drKind'+wyrm()))
  const currentJob=activeJob()
@@ -5473,7 +5552,7 @@ function render(){
  
  play();skillButtons()
  }
- if(!busy&&['banking','tavern','fair','leisure','market'].includes(p)&&!Array.from(actions.children).some(el=>el.dataset.id&&!el.disabled)){
+ if(!busy&&!(p==='market'&&canMap())&&['banking','tavern','fair','leisure','market'].includes(p)&&!Array.from(actions.children).some(el=>el.dataset.id&&!el.disabled)){
  actions.insertAdjacentHTML('beforeend','<small class="wide tip">'+t(p==='market'?'noStock':'quiet')+'</small>')
  if(p==='market'&&s.jobs)row('forge',t('work'))
  }

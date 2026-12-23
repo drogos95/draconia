@@ -20,16 +20,17 @@ function simulate(){
  record('bank'+v,()=>{s.turns=0;now+=period;clock()})
  }
  for(const mins of [5,30,120]){
- reset();s.place='crew';s.crew=Array.from({length:6},(_,i)=>({name:'N'+i,role:i%3,lv:1,xp:0,trip:null}))
+ reset();s.place='crew';panel.hidden=false;s.crew=Array.from({length:6},(_,i)=>({name:'N'+i,role:i%3,lv:1,xp:0,trip:null}))
  s.g=1000
  const paint=render;render=()=>{}
  record('crew'+mins,()=>{
  for(let n=0;n<240/mins;n++){
  expeditions()
- const group=panel.children.slice(3,9)
+ const group=panel.children.slice(3,9);if(group.length!==6)throw Error("Missing expedition controls")
  for(const box of group)box.children[1+[5,30,120].indexOf(mins)].onclick()
+ if(s.crew.some(h=>!h.trip||h.trip.mins!==mins))throw Error("Dispatch failed")
  now+=mins*60000;clock();expeditions()
- for(const box of panel.children.slice(3,9))box.children[1].onclick()
+ for(const box of panel.children.slice(3,9))box.children[1].onclick();if(s.crew.some(h=>h.trip)||!s.exReports.length)throw Error("Unclaimed expedition")
  }
  })
  render=paint;result['crew'+mins]=result['crew'+mins].map(v=>v-1000-180)
@@ -47,6 +48,29 @@ function simulate(){
  record('forest'+lv,()=>{for(let j=0;j<13;j++){
  spawn(false);if(s.e){s.e.h=1;hit(false)}
  }s.g+=questPay();s.q%=5;now+=period;clock()})
+ }
+ // Compare steady operation of fully funded businesses, with all fixed costs paid at day zero.
+ for(const size of [1,5])for(const lv of [1,5,10,15,20]){
+ reset()
+ s.branches=Array(5).fill(null);s.inCity=0
+ const fit=lv===1?0:2
+ const fixed=openingPrices.slice(0,size).reduce((a,b)=>a+b,0)+size*(75*lv*(lv-1)+(fit?130+420+70+120+280:0))
+ for(let z=0;z<size;z++){
+ const inn=innSnapshot({tav:lv,tavAt:now,inHall:fit,rate:lv===1?6:10,recipe:lv===1?-1:0,markup:4,inStaff:fit?7:0,guests:0,renown:0})
+ if(z)s.branches[z]=inn;else Object.assign(s,inn)
+ }
+ const daily=[];let paid=null
+ for(let n=1;n<=180;n++){
+ now+=period;clock()
+ const gross=Array.from({length:size},(_,z)=>innAt(z).cash).reduce((a,b)=>a+b,0)
+ if(gross>=fixed&&!paid)paid=n
+ if([6,42,180].includes(n))daily.push(gross-fixed)
+ }
+ result['chain'+size+'x'+lv]={fixed,paid,daily}
+ }
+ for(const qty of [1,2,3]){
+ reset();s.flows59=[];s.zone=0;s.g=-wagonPrice.slice(0,qty).reduce((a,b)=>a+b,0)
+ record('cart'+qty,()=>{const z=topBuyer(0);s.g+=qty*(offerAt(0,z)-costOfLoad(0));record59(0,0,qty);record59(0,z,qty);now+=period;clock()})
  }
  return result
 }

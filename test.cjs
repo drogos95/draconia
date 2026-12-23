@@ -1737,3 +1737,43 @@ test(function marketEconomy(){
  console.log('PASS market',runs,'routes, margin',low,high,'before risk and cart costs, 3 merchants, seasonal supply, stale actions, 0.58 contracts')
  }finally{Date.now=real}
 })
+
+test(function review60(){
+ const real=Date.now
+ try{
+ let now=490000*period+150;Date.now=()=>now;motion=false
+ Object.assign(s,{day:490000,peak:5,g:500,zone:0,tav:1,tavAt:now,cash:80,guests:6,renown:2,rate:6})
+ const find=id=>actions.children.find(e=>e.dataset.id===id)
+ const group=id=>panel.children.flatMap(e=>[e,...e.children]).find(e=>e.dataset.id===id)
+ for(let j=0;j<5;j++){
+ L.value=j;openPage('tavern');assert(find('nextInn60'));assert(!find('ledger60').open)
+ const card=find('ledger60');card.isConnected=true;card.open=true;card.ontoggle();render()
+ assert(find('ledger60').open)
+ openPage('market')
+ const m=$('market59').firstChild,w=$('wagon58').firstChild
+ w.open=true;w.ontoggle();assert(!m.open)
+ m.open=true;m.ontoggle();assert(!w.open)
+ }
+ const inns=()=>Array.from({length:5},(_,i)=>innAt(i))
+ s.tav=20;s.inHall=2;assert.equal(network60().factor,1)
+ for(let i=1;i<5;i++)s.branches[i]=innSnapshot({tav:20,inHall:2,tavAt:now,guests:30,cash:i*10})
+ assert.equal(network60().seats,35);assert.equal(network60().factor,60/88)
+ const tills=inns().map(h=>h.cash)
+ openPage('tavern');const old=find('collect');render();old.onclick()
+ assert.deepEqual(inns().map(h=>h.cash),tills)
+ const purse=s.g;find('collect').onclick();assert.equal(s.g,purse+80);assert.equal(innAt(3).cash,30)
+ openPage('banking');const stale=find('bank');render();const before=s.g;stale.onclick();assert.equal(s.g,before)
+ const rollover=find('bank');now+=period;rollover.onclick();assert.equal(s.g,before)
+ const merc=i=>({role:i%3,name:'F'+i,xp:29,lv:1,trip:{end:now,roll:i===1?.999:.1,mins:5,done:false}})
+ s.crew=[0,1,2].map(merc);s.exReports=[];s.clanName='Oak';s.clanPoints=0
+ openPage('crew');const staleOne=group('report570'),all=group('allReports'),total=s.g
+ all.onclick();all.onclick();staleOne.onclick()
+ assert.equal(s.exReports.length,3);assert.equal(s.g,total+2*expeditionPay(5,1));assert.equal(s.clanPoints,4)
+ assert(s.crew.every(h=>!h.trip&&h.lv===2&&h.xp===0))
+ assert(!group('allReports'));assert.equal(panel.children[3].dataset.trips,'closed')
+ group('trips600').onclick();assert.equal(panel.children[3].dataset.trips,'open')
+ group('trips602').onclick();assert.equal(panel.children[3].dataset.trips,'closed')
+ assert.equal(panel.children[5].dataset.trips,'open');group('send572_5').onclick();assert(s.crew[2].trip)
+ console.log('PASS network demand, local tills, stale bank actions, combined reports, clan credit and accessible menu states')
+ }finally{Date.now=real}
+})
