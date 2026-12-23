@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.41.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.42.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -439,11 +439,20 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 .pubCard button{width:100%;min-height:46px}
 #actions>.personalize{grid-column:1/-1;color:#ebce93;min-height:45px;padding:9px}
 #actions :is(.line,.landScene,.familiar,.starCard),#menu .row,.innRace{overflow-wrap:anywhere}
+#fields{padding:12px;max-height:86vh;max-height:86dvh;overflow:auto}
+#fields h3{margin:5px 0 10px}
+#fields button{display:block;width:100%;padding:11px;text-align:left;line-height:1.4;margin:7px 0;white-space:normal;overflow-wrap:anywhere;color:#f5d69e;background:#20363b;border:1px solid #98794f77}
+#fields .ripe,#fields [aria-pressed=true]{border-color:#8cca9a;color:#ccf5b9;background:#1d443a}
+#fields button.growing{opacity:1}
+#fields small{display:block;font:14px/1.38 system-ui;color:#c1d5d2;margin:5px 0}
+#fields progress{width:100%;height:6px;accent-color:#b8d488}
+#fields button[data-id=fieldsClose]{text-align:center}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.41.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.42.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
+<dialog id="fields"></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -459,7 +468,7 @@ Object.assign(D,{
 const cities=[['Центральный город','Центральне місто','Central City','Miasto centralne','Zentralstadt'],['Западный город','Західне місто','Western City','Miasto zachodnie','Weststadt'],['Южный город','Південне місто','Southern City','Miasto południowe','Südstadt'],['Северный город','Північне місто','Northern City','Miasto północne','Nordstadt'],['Восточный город','Східне місто','Eastern City','Miasto wschodnie','Oststadt']];
 s.place=s.place||'square';s.property=s.property||0;s.smith=s.smith||0;s.sp=s.sp||0;s.dead=s.dead||false;s.jobs=s.jobs??5;s.harvest=s.harvest??-1;s.contest=s.contest??-1;
 function go(k){s.room='';if(k==='square'&&s.place!=='square'){s.visits=(s.visits||0)+1;if(s.squareNews?.seen)delete s.squareNews;if(s.squareNews?.zone===s.zone)s.squareNews.seen=true} s.place=k;s.msg=k;s.detail=''}
-function clock(){let now=Date.now(),day=Math.floor(now/period);if(day>s.day){workers(day);if(s.turns<=3)s.b+=Math.floor(s.b*.02);s.day=day;s.roadCount=0;s.tickets=3;s.turns=13;s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}settle(now)}
+function clock(){let now=Date.now(),day=Math.floor(now/period);if(day>s.day){workers(day);if(s.turns<=3)s.b+=Math.floor(s.b*.02);s.day=day;s.roadCount=0;s.tickets=3;s.turns=13;s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}settle(now);fieldWork(now)}
 function remaining(){let n=Math.ceil((period-Date.now()%period)/60000);return Math.floor(n/60)+'h '+n%60+'m'}
 let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(deep&&!b)return enterDen();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};if(b)s.e.wyrmId=s.k%9;rollRare();s.e.full=s.e.h;s.msg=b?'boss':type;s.detail=''}
 for(const rec of `art0|Натиск|Натиск|Bulwark rush|Natarcie|Ansturm
@@ -2359,6 +2368,7 @@ function hero(){
 }
 function bag(){
  if(s.property||s.herbs||s.grain)pantryStock()
+ fieldStock()
  line(t('magic'),s.m+' / 3')
  row('market',t('buyPotion')+' · 12 ⬡')
 }
@@ -2450,6 +2460,167 @@ function workers(day){
  if(s.farmHand&&s.property>=2)gather(day,days)
  if(s.pitHand&&s.mineLv)dig(day,days)
 }
+for(const rec of `plots|Посевы|Посіви|Crops|Uprawy|Anbau
+bed|Грядка|Грядка|Plot|Grządka|Beet
+seed0|Пшеница|Пшениця|Wheat|Pszenica|Weizen
+seed1|Лечебные травы|Лікувальні трави|Medicinal herbs|Zioła lecznicze|Heilkräuter
+seed2|Ячмень|Ячмінь|Barley|Jęczmień|Gerste
+seed3|Хмель|Хміль|Hops|Chmiel|Hopfen
+seed4|Виноград|Виноград|Grapes|Winogrona|Trauben
+seed5|Редкие травы|Рідкісні трави|Rare herbs|Rzadkie zioła|Seltene Kräuter
+sow|Купить семена и посеять|Купити насіння й посіяти|Buy seeds and sow|Kup nasiona i zasiej|Saat kaufen und säen
+compost|Удобрить|Удобрити|Fertilise|Nawieź|Düngen
+fieldReady|Собрать|Зібрати|Harvest|Zbierz|Ernten
+fieldFree|Посеять|Посіяти|Sow|Zasiej|Säen
+fieldRepeat|Повторять|Повторювати|Repeat|Powtarzaj|Wiederholen
+fieldStop|Остановить после сбора|Зупинити після збору|Stop after harvest|Zatrzymaj po zbiorze|Nach Ernte stoppen
+fieldHand|Фермер собирает урожай и оставляет семена. Повтор бесплатный, без удобрения. Офлайн до 24 ч.|Фермер збирає врожай і залишає насіння. Повтор безплатний, без добрива. Офлайн до 24 год.|The farmer saves seed. Repeats are free without fertiliser. Up to 24 h offline.|Rolnik zachowuje nasiona. Powtórki bez opłat i nawozu. Do 24 h offline.|Der Bauer behält Saatgut. Wiederholung kostenlos ohne Dünger. Bis 24 Std. offline.
+fieldWait|Урожай не испортится.|Урожай не зіпсується.|Crops never spoil.|Plony się nie zepsują.|Die Ernte verdirbt nicht.
+fieldCraft|Обработка при сборе|Обробка під час збору|Processed at harvest|Przetwarzanie przy zbiorze|Verarbeitung bei der Ernte
+fieldBonus|За проданную порцию|За продану порцію|Per serving sold|Za sprzedaną porcję|Pro verkaufter Portion
+fieldSales|В том числе за качество|З них за якість|Including quality premium|W tym premia za jakość|Davon Qualitätsbonus
+fieldAuto|Автопосев|Автопосів|Auto-sow|Autosiew|Automatische Saat
+fieldDaily|Доход владения|Дохід володінь|Estate income|Dochód majątku|Gutseinkommen
+fieldHour|ч|год|h|godz.|Std.
+fieldRich|Отборный урожай|Добірний урожай|Prime harvest|Plon premium|Premiumernte`.split('\n')){
+ const [key,...v]=rec.split('|');D[key]=v
+}
+const fieldCount=()=>[0,1,2,4][s.property]||0
+const growth=i=>[2,3,4,6,8,12][i]*3600000
+const seedPrice=(i,rich)=>[3,4,5,5,8,9][i]+(rich?4:0)
+const fieldQty=(i,rich)=>Math.ceil([2,3,4,5,7,2][i]*(rich?1.5:1))
+const seedOpen=i=>Number.isInteger(i)&&i>=0&&i<6&&s.property>0&&(i<2||s.property>=2)&&(i!==3&&i!==4||recipeOpen(s.recipe))
+const validBed=f=>f&&Number.isInteger(f.i)&&f.i>=0&&f.i<6&&Number.isSafeInteger(f.end)&&f.end>0
+s.beds=Array.from({length:4},(_,j)=>{
+ const f=s.beds?.[j]
+ return j<fieldCount()&&validBed(f)?{i:f.i,end:f.end,rich:f.rich===true,auto:!!s.farmHand&&f.auto===true}:null
+})
+s.batches=Array.from({length:6},(_,i)=>safeCount(s.batches?.[i]))
+s.qualityPay=safeCount(s.qualityPay)
+s.firstGrain=Math.min(s.grain,safeCount(s.firstGrain))
+s.firstHerbs=Math.min(s.herbs,safeCount(s.firstHerbs))
+const fieldUnit=i=>['grain','herbs','dishes','pubSales','pubSales','potion'][i]
+const batchIndex=(i,rich)=>(i-2)*2+Number(rich)
+const unitTip=index=>1+Math.floor(index/2)+index%2
+function fieldYield(i,rich){
+ const n=fieldQty(i,rich)
+ return '+'+n+' '+t(fieldUnit(i))+(rich&&i<2?' · +1 '+t(i?'potion':'dishes'):'')+(i>=2&&i<=4?' · +'+unitTip(batchIndex(i,rich))+' ⬡ '+t('fieldBonus').toLowerCase():'')
+}
+function bringIn(f){
+ const n=fieldQty(f.i,f.rich)
+ if(f.i===0){s.grain+=n;if(f.rich)s.firstGrain+=n}
+ if(f.i===1){s.herbs+=n;if(f.rich)s.firstHerbs+=n}
+ if(f.i===2)s.dishes+=n
+ if(f.i===5)s.p+=n
+ if(f.i>=2&&f.i<=4)s.batches[batchIndex(f.i,f.rich)]+=n
+}
+function useBatches(n,drinks){
+ let extra=0
+ for(let i=drinks?5:1;i>=(drinks?2:0)&&n>0;i--){
+ const used=Math.min(n,s.batches[i])
+ s.batches[i]-=used;extra+=used*unitTip(i);n-=used
+ }
+ s.qualityPay+=extra
+ return extra
+}
+function fieldStock(){
+ if(s.firstGrain)line(t('grain')+' ✦ '+s.firstGrain,t('dishes')+' +1')
+ if(s.firstHerbs)line(t('herbs')+' ✦ '+s.firstHerbs,t('potion')+' +1')
+ for(let k=0;k<6;k++)if(s.batches[k])line(t('seed'+(2+Math.floor(k/2)))+' · '+t(k<2?'dishes':'pubSales'),s.batches[k]+' × +'+unitTip(k)+' ⬡')
+}
+function fieldWork(now,horizon=now){
+ if(!s.farmHand)return
+ for(let j=0;j<fieldCount();j++){
+ const f=s.beds[j]
+ if(!f||!f.auto||f.end>now)continue
+ const span=growth(f.i),cycles=1+Math.floor((horizon-f.end)/span)
+ f.end+=Math.max(0,cycles-86400000/span)*span
+ while(f.end<=now){bringIn(f);f.rich=false;f.end+=span}
+ }
+}
+function bedTime(f){
+ const m=Math.max(0,Math.ceil((f.end-Date.now())/60000))
+ return m?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):t('fieldReady')
+}
+const fieldHome=()=>!moving&&!s.dead&&!s.e&&s.place==='estate'&&!s.room&&fieldCount()>0
+let openBed=-1,richSeed=false
+function fieldDialog(j=-1){
+ if(!fieldHome()||j>=fieldCount())return
+ const box=$('fields')
+ box.replaceChildren();openBed=j
+ function item(tag,label,id,run){
+ const el=document.createElement(tag);el.textContent=label
+ if(run){
+ el.dataset.id=id
+ el.onclick=()=>{
+ if(el.disabled||!box.open||!fieldHome()||openBed!==j)return
+ el.disabled=true;clock();run();render()
+ }
+ }
+ box.append(el);return el
+ }
+ item('h3',j<0?t('plots'):t('bed')+' '+(j+1)+' · '+s.g+' ⬡')
+ if(j<0){
+ for(let k=0;k<fieldCount();k++){
+ const f=s.beds[k],ready=f&&f.end<=Date.now()
+ const el=item('button',t('bed')+' '+(k+1)+' · '+(f?t('seed'+f.i)+(f.rich?' ✦':'')+(f.auto?' ↻':'')+' · '+bedTime(f):t('fieldFree')+' ›'),'bed'+k,()=>{
+ if(s.beds[k]!==f)return fieldDialog()
+ if(!f){richSeed=false;return fieldDialog(k)}
+ if(ready&&Date.now()>=f.end){
+ bringIn(f);s.beds[k]=null;s.msg='reward';s.detail=t('seed'+f.i)+' · '+fieldYield(f.i,f.rich)
+ fieldDialog();return
+ }
+ if(s.farmHand&&f.end>Date.now()){f.auto=!f.auto;s.msg='estate';s.detail=''}
+ fieldDialog()
+ })
+ if(f){
+ el.className=ready?'ripe':'growing'
+ const note=document.createElement('small')
+ note.textContent=fieldYield(f.i,f.rich)+(s.farmHand&&!ready?' · '+(f.auto?t('fieldAuto')+' ✓ · '+t('fieldStop')+' ›':t('fieldRepeat')+' ↻'):'')
+ el.append(note);el.disabled=!ready&&!s.farmHand
+ if(!ready){
+ const bar=document.createElement('progress');bar.max=growth(f.i);bar.value=Math.max(0,bar.max-f.end+Date.now());el.append(bar)
+ }
+ }
+ }
+ if(s.msg==='reward'&&s.detail&&Array.from({length:6},(_,i)=>t('seed'+i)).some(n=>String(s.detail).startsWith(n+' · ')))item('small',s.detail)
+ item('small',t('fieldWait')+(s.farmHand?' '+t('fieldHand'):''))
+ }else{
+ item('small',t('sow')+' · '+t('fieldCraft')+(s.farmHand?' · '+t('fieldAuto')+' ✓':''))
+ if(s.g<3)item('small',t('missing')+' · 3 ⬡')
+ if(s.g>=7||richSeed){
+ const flag=item('button',(richSeed?'✓ ':'○ ')+t('compost')+' · +4 ⬡ · '+t('fieldRich'),'richSeed',()=>{richSeed=!richSeed;fieldDialog(j)})
+ flag.setAttribute('aria-pressed',String(richSeed));flag.disabled=!richSeed&&s.g<7
+ }
+ for(let i=0;i<6;i++)if(seedOpen(i)){
+ const rich=richSeed,fee=seedPrice(i,rich)
+ if(s.g<fee)continue
+ const el=item('button',t('seed'+i)+' · '+growth(i)/3600000+' '+t('fieldHour')+' · '+fee+' ⬡','sow'+i,()=>{
+ if(!s.beds[j]&&seedOpen(i)&&s.g>=fee&&j<fieldCount()){
+ s.g-=fee;s.beds[j]={i,rich,auto:!!s.farmHand,end:Date.now()+growth(i)}
+ s.msg='reward';s.detail=t('seed'+i)+' · −'+fee+' ⬡'
+ return fieldDialog()
+ }
+ fieldDialog(j)
+ })
+ const note=document.createElement('small');note.textContent=fieldYield(i,rich);el.append(note)
+ }
+ item('button','‹ '+t('plots'),'bedsBack',()=>fieldDialog())
+ }
+ item('button',t('close'),'fieldsClose',()=>box.close())
+ if(!box.open)box.showModal()
+ if(j!==-1)box.scrollTop=0
+}
+function fieldEntry(){
+ const el=document.createElement('button'),ready=s.beds.filter(f=>f&&f.end<=Date.now()).length
+ const planted=s.beds.filter(Boolean).length
+ el.dataset.id='plots';el.className='wide innChoice'
+ const next=s.beds.filter(Boolean).sort((a,b)=>a.end-b.end)[0]
+ el.innerHTML='<span><b>'+t('plots')+' · '+planted+'/'+fieldCount()+'</b><small>'+(ready?t('fieldReady')+' ×'+ready:next?t('seed'+next.i)+' · '+bedTime(next):t('sow'))+' ›</small></span>'
+ el.onclick=()=>{if(fieldHome()){clock();fieldDialog();render()}}
+ actions.append(el)
+}
+
 function landScene(i,title,note){
  actions.insertAdjacentHTML('beforeend','<div class="wide landScene">'+(art?'<i aria-hidden="true" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></i>':'')+'<div><b>'+title+'</b><small>'+note+'</small></div></div>')
 }
@@ -2468,7 +2639,10 @@ function plot(){
   pay(m?'pitUp':'pitBuild',m?350:180,()=>s.mineLv===m&&m<n-1,()=>s.mineLv++,' · +1 '+t('dust'))
   if(s.farmHand)line(t('autoCrop'),'✓')
   if(s.pitHand)line(t('autoPit'),'✓')
-  pay('farmer',120,()=>!s.farmHand,()=>{s.farmHand=true;if(s.harvest!==s.day)gather(s.day)})
+  pay('farmer',120,()=>!s.farmHand,()=>{s.farmHand=true
+   const now=Date.now()
+   for(const f of s.beds)if(f){f.auto=true;f.end=Math.max(now,f.end)}
+   if(s.harvest!==s.day)gather(s.day)})
   pay('miner',160,()=>!!s.mineLv&&!s.pitHand,()=>{s.pitHand=true;if(s.pitDay!==s.day)dig(s.day)})
   if(s.farmHand||s.pitHand||s.g>=120)actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('landHelp')+'</small>')
  }
@@ -2481,24 +2655,26 @@ function homeEstate(){
  const prices=[80,250,1000],n=s.property
  if(s.room==='land'&&n)return plot()
  const [greens,cereal,cash]=crop()
- const yieldText='+'+greens+' '+t('herbs')+(cereal?' · +'+cereal+' '+t('grain')+' · +'+cash+' ⬡':'')
+ const yieldText=t('fieldDaily')+' · +'+greens+' '+t('herbs')+(cereal?' · +'+cereal+' '+t('grain')+' · +'+cash+' ⬡':'')
  if(n)landScene(n-1,(pubText('estateName')||t(n===3?'familyKeep':props[n])),(pubText('motto')?pubText('motto')+' · ':'')+(s.farmHand?t('autoCrop'):t('onceDay'))+' · '+yieldText)
  if(!n||n<3&&s.g>=prices[n])b('build',()=>{if(s.property!==n||s.g<prices[n])return;s.g-=prices[n];s.property++;s.msg=props[n+1]},s.g<prices[n],' · '+prices[n]+' ⬡')
  if(!n)return
+ fieldEntry()
+ fieldStock()
  personal('pubEstate',t('pubEstate'),[['estateName',t('pubEstate'),28],['motto',t('pubMotto'),70]])
  b('atHome',()=>{s.restDay=s.day;s.h=max();s.m=3;s.detail='+ HP · MP'},s.restDay===s.day||s.h===max()&&s.m===3,' · HP + MP')
  b('harvest',()=>{if(s.harvest===s.day)return;gather(s.day);s.detail=yieldText},s.harvest===s.day)
  if(s.harvest===s.day&&!s.farmHand)line(t('harvest'),t('landRest'))
  if(s.mineLv&&!s.pitHand&&s.pitDay!==s.day)b('pitDig',()=>{if(s.pitDay===s.day)return;dig(s.day);s.msg='reward';s.detail='+'+s.mineLv+' '+t('dust')},false,' · +'+s.mineLv)
- if(n===3)b('tradeCart',()=>{if(s.cartDay===s.day||s.grain<5)return;s.cartDay=s.day;s.grain-=5;s.g+=65;s.detail='+65 ⬡'},s.cartDay===s.day||s.grain<5,' · 5 '+t('grain')+' → 65 ⬡')
+ if(n===3)b('tradeCart',()=>{if(s.cartDay===s.day||s.grain<5)return;s.cartDay=s.day;s.grain-=5;s.firstGrain=Math.min(s.grain,s.firstGrain);s.g+=65;s.detail='+65 ⬡'},s.cartDay===s.day||s.grain<5,' · 5 '+t('grain')+' → 65 ⬡')
  if(s.mineLv||s.farmHand||s.garden<3&&s.g>=60*(s.garden+1)||n>=2&&s.g>=120){
   row('land',t('gardenPlot')+' '+s.garden+'/3'+(s.mineLv?' · '+t('pit')+' '+s.mineLv:''))
   actions.lastChild.onclick=()=>{s.room='land';s.msg='estate';s.detail='';render();scrollTo(0,0)}
  }
  if(s.herbs||s.grain||s.dishes){actions.insertAdjacentHTML('beforeend',heading('pantry'));pantryStock()}
- const bottles=craftLv(s.brewXP),portions=3+craftLv(s.cookXP)
- b('distill',()=>{if(s.herbs<3)return;s.herbs-=3;s.p+=bottles;s.brewXP++;s.detail='+'+bottles+' '+t('potion')},s.herbs<3,' · 3 '+t('herbs')+' → '+bottles+' × '+t('potion'))
- b('kitchen',()=>{if(s.grain<2)return;s.grain-=2;s.dishes+=portions;s.cookXP++;s.detail='+'+portions+' '+t('dishes')},s.grain<2,' · 2 '+t('grain')+' → '+portions+' × '+t('dishes'))
+ const bottles=craftLv(s.brewXP)+Number(s.firstHerbs>0),portions=3+craftLv(s.cookXP)+Number(s.firstGrain>0)
+ b('distill',()=>{if(s.herbs<3)return;s.herbs-=3;s.firstHerbs=Math.max(0,s.firstHerbs-3);s.p+=bottles;s.brewXP++;s.detail='+'+bottles+' '+t('potion')},s.herbs<3,' · 3 '+t('herbs')+' → '+bottles+' × '+t('potion'))
+ b('kitchen',()=>{if(s.grain<2)return;s.grain-=2;s.firstGrain=Math.max(0,s.firstGrain-2);s.dishes+=portions;s.cookXP++;s.detail='+'+portions+' '+t('dishes')},s.grain<2,' · 2 '+t('grain')+' → '+portions+' × '+t('dishes'))
  if(s.tav||s.g>=100)row('tavern',t('dishes')+' · '+s.dishes)
 }
 for(const row of `innOffice|Управление|Керування|Manage inn|Zarządzanie|Verwaltung
@@ -2729,8 +2905,9 @@ function pubSale(count){
  if(!recipeOpen(s.recipe))return 0
  s.cupCredit+=count*buyers(s.markup)
  const n=Math.floor(s.cupCredit/100),cost=n*pubCost(s.recipe)
- s.cupCredit%=100;s.cupSold+=n;s.cupGross+=cost+n*s.markup;s.inCosts+=cost
- return n*s.markup
+ const net=n*s.markup+useBatches(n,true)
+ s.cupCredit%=100;s.cupSold+=n;s.cupGross+=cost+net;s.inCosts+=cost
+ return net
 }
 let pubExpanded=false
 function taproom(){
@@ -2833,6 +3010,7 @@ function personal(id,label,fields,mode=''){
  actions.append(button)
 }
 function pubEditor(){
+ fieldStock()
  actions.insertAdjacentHTML('beforeend','<div class="wide innChoice"><span><b>'+houseName()+'</b><small>'+(pubText('host')||t('hero'))+' · '+marketName(s.inCity)+'</small><small>'+pubText('bio',180)+'</small></span></div>')
  personal('pubStyle',t('pubStyle'),[['house',t('pubName'),28],['host',t('pubHost'),20],['bio',t('pubBio'),180]],'house')
  if(recipeOpen(s.recipe)){
@@ -2886,7 +3064,7 @@ function innOffice(){
 }
 function welcomeGuests(count,regular=0){
  const sold=Math.min(count,Math.floor(s.dishes/mealCost(s.inMenu)))
- const meals=sold*mealPrice(s.inMenu),costs=count*guestCost(),tips=regular*2
+ const meals=sold*mealPrice(s.inMenu)+useBatches(sold,false),costs=count*guestCost(),tips=regular*2
  const profit=count*s.rate-costs+meals+tips+pubSale(count)
  s.inMeals+=meals;s.inCosts+=costs;s.inTips+=tips
  s.dishes-=sold*mealCost(s.inMenu);s.served+=sold;s.stays+=count
@@ -2901,8 +3079,9 @@ function books(){
  line(t('expenses'),'−'+s.inCosts+' ⬡')
  if(s.cupSold)line(t('pubSales'),s.cupSold+' · '+s.cupGross+' ⬡')
  line(t('soldMeals'),s.served+' · '+s.inMeals+' ⬡')
+ if(s.qualityPay)line(t('fieldSales'),s.qualityPay+' ⬡')
  line(t('income'),s.cash+' ⬡')
- b('collect',()=>{s.g+=s.cash;s.detail='+'+s.cash+' ⬡';s.cupSold=s.cupGross=s.inMeals=s.inTips=s.inCosts=s.cash=s.served=s.stays=s.carried=0},!s.cash)
+ b('collect',()=>{s.g+=s.cash;s.detail='+'+s.cash+' ⬡';s.qualityPay=s.cupSold=s.cupGross=s.inMeals=s.inTips=s.inCosts=s.cash=s.served=s.stays=s.carried=0},!s.cash)
  if(s.property||s.peak>=2&&s.g>=80)row('estate',t('dishes')+' · '+s.dishes)
 
 }
@@ -3009,7 +3188,7 @@ function encounter(){
  if(s.place!=='square'||s.roadEvent!==id||s.e||s.dead||btn.disabled||s.grain<cost)return
  clock()
  if(s[key]>=cap){render();return}
- s.grain-=cost;s[key]=Math.min(cap,s[key]+num);s.roadEvent=-1;s.msg='reward';s.detail=btn.textContent;render()
+ s.grain-=cost;s.firstGrain=Math.min(s.grain,s.firstGrain);s[key]=Math.min(cap,s[key]+num);s.roadEvent=-1;s.msg='reward';s.detail=btn.textContent;render()
  }
  node.append(btn)
  }
@@ -3022,6 +3201,7 @@ function settle(now){
  const slots=capacity(),blocks=Math.min(144,elapsed)
  s.inSteps=(s.inSteps+elapsed-blocks)%6
  for(let j=elapsed-blocks+1;j<=elapsed;j++){
+  fieldWork(s.tavAt+j*600000,now)
   const day=Math.floor((s.tavAt+j*600000)/period),demand=visitChance(day)
   const regular=Number(s.inSteps%2===0&&s.inSteps/2<regulars())
   let guests=regular
@@ -3180,6 +3360,7 @@ function render(){
  if(k===(['hero','bag','crew','travel'].includes(p)?p:'square'))a.className='on'
  if(k==='hero'&&pendingTalent()){a.dataset.talent='yes';a.setAttribute('aria-label',t('hero')+' · '+t('pickTalent'))}
  foot.append(a)}
+ if($('fields').open&&openBed===-1)fieldDialog()
  if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();try{if(window.Roads)Roads.save(s,L.value);else{storage.road13=JSON.stringify(s);storage.road13Lang=L.value}}catch{$('warn').hidden=false;$('warn').textContent='⚠ Local storage unavailable'}
  tick()
 }

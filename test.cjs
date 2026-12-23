@@ -872,3 +872,68 @@ test(function pubBalance(){
  console.log('PASS 20 inn levels, 6 recipes, 120 sales scenarios, ledger, combat, daily limit, names and rebirth')
  }finally{Date.now=saved}
 })
+
+test(function farming(){
+ const saved=Date.now
+ try{
+ const hour=3600000,box=$('fields')
+ let now=period*222+1000;Date.now=()=>now;motion=false;Math.random=()=>0
+ box.showModal=()=>box.open=true;box.close=()=>box.open=false
+ const find=id=>(box.open?box:actions).children.find(el=>el.dataset.id===id)
+ const tap=id=>{const el=find(id);assert(el&&!el.disabled,id);el.onclick();return el}
+ Object.assign(s,{property:0,g:8000,day:222,peak:5})
+ openPage('estate');assert(!find('plots'))
+ tap('build');tap('plots');assert(!find('bed1'));tap('bed0')
+ assert(!find('sow2'));const coins=s.g;tap('richSeed');const buy=tap('sow0');buy.onclick();assert.equal(s.g,coins-7)
+ assert.equal(s.beds[0].end,now+2*hour);assert(find('bed0').disabled)
+ now+=2*hour-1;render();assert(find('bed0').disabled)
+ now+=period*40;render();const once=tap('bed0');once.onclick();assert.equal(s.grain,3);assert.equal(s.firstGrain,3)
+ tap('fieldsClose');tap('kitchen');assert.equal(s.dishes,5)
+ tap('build');assert.equal(fieldCount(),2)
+ tap('plots');tap('bed0');assert(!find('sow3'));tap('richSeed');tap('sow1')
+ now+=3*hour;render();tap('bed0');tap('fieldsClose')
+ const pots=s.p;tap('distill');assert.equal(s.p,pots+2)
+ tap('build');assert.equal(fieldCount(),4)
+ s.tav=1;s.recipe=0;s.tavAt=now
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;art=!!(lang%2);tap('plots');tap('bed0')
+ for(let i=0;i<6;i++){assert(find('sow'+i));assert(!fieldYield(i,true).includes('undefined'))}
+ tap('fieldsClose')
+ }
+ s.dishes=0;tap('plots')
+ for(let i=0;i<4;i++){tap('bed'+i);tap('richSeed');tap('sow'+(2+i))}
+ now+=12*hour;render()
+ for(let i=0;i<4;i++)tap('bed'+i)
+ tap('fieldsClose')
+ assert.equal(s.dishes,6);assert.equal(s.p,pots+5);assert.deepEqual(s.batches,[0,6,0,8,0,11])
+ s.cupCredit=0;const cash=s.cash,quality=s.qualityPay
+ const profit=welcomeGuests(100)
+ assert.equal(s.qualityPay-quality,6*2+8*3+11*4)
+ assert.equal(s.cash-cash,profit);assert(s.batches.every(n=>!n))
+ openPage('tavern');tap('collect');assert.equal(s.qualityPay,0)
+ openPage('estate');tap('plots');tap('bed0');tap('sow0');tap('fieldsClose')
+ now+=hour*48;render();tap('land')
+ const stock=s.grain
+ tap('farmer');assert.equal(s.grain,stock+crop()[1]+2)
+ $('back').onclick();tap('plots');tap('bed0');assert(!s.beds[0].auto)
+ now+=2*hour;render();tap('bed0');assert(!s.beds[0])
+ tap('bed0');tap('richSeed');tap('sow0');tap('fieldsClose')
+ const old=s.grain,balance=s.g
+ now+=period*10;render();render();assert.equal(s.grain,old+6*6+3+11*2);assert.equal(s.g,balance+270)
+ assert(s.beds[0].end>now&&!s.beds[0].rich)
+ const end=s.beds[0].end;s.e={type:'boss',h:1,b:true};hit();assert.equal(s.beds[0].end,end)
+ console.log('PASS fields, 6 crops, 5 languages, manual harvest, fertiliser, tier gates, quality, farmer rollover and rebirth')
+ }finally{Date.now=saved}
+})
+test(function harvestOrder(){
+ const saved=Date.now
+ try{
+ let now=period*123+1000;Date.now=()=>now;Math.random=()=>0
+ Object.assign(s,{property:2,tav:1,tavAt:now,farmHand:true,recipe:0,inMenu:0,day:123,dishes:0})
+ s.beds[0]={i:2,end:now+period,rich:true,auto:true}
+ now+=period-1;clock();assert.equal(s.served,0);assert(!s.qualityPay)
+ now++;clock();assert.equal(s.served,1);assert.equal(s.qualityPay,2);assert.equal(s.dishes,5)
+ clock();assert.equal(s.served,1);assert.equal(s.qualityPay,2)
+ console.log('PASS timed harvest before guest, no retroactive or duplicate sale')
+ }finally{Date.now=saved}
+})
