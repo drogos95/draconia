@@ -20,7 +20,7 @@ function simulate(){
  record('bank'+v,()=>{s.turns=0;now+=period;clock()})
  }
  for(const mins of [5,30,120]){
- reset();s.place='crew';panel.hidden=false;s.crew=Array.from({length:6},(_,i)=>({name:'N'+i,role:i%3,lv:1,xp:0,trip:null}))
+ reset();s.k=3;s.place="crew";panel.hidden=false;s.crew=Array.from({length:6},(_,i)=>({name:'N'+i,role:i%3,lv:1,xp:0,trip:null}))
  s.g=1000
  const paint=render;render=()=>{}
  record('crew'+mins,()=>{
