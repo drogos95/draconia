@@ -577,3 +577,30 @@ test(function dragonTrials(){
  assert.equal(wyrm(),2);assert.equal(dragonStage(),1);hit();assert.equal(breathIn(),2)
  console.log('PASS 9 species, 5 languages, 72 element pairs, phase timing, damage, legacy fight and victory portraits')
 })
+
+test(function legendaryWorkshop(){
+ motion=false;Math.random=()=>.5;L.value=1
+ const btn=id=>actions.children.find(el=>!el.disabled&&!el.hidden&&el.dataset.id===id)
+ function tap(id){assert(btn(id),id);btn(id).onclick()}
+ Object.assign(s,{smith:4,jobs:1,g:500,shards:40,scales:2,k:0,c:0,l:8,zone:0,r:0})
+ openPage('forge');assert(!btn('starShop'));tap('work')
+ assert.equal(ingots(),1);tap('starShop');const hp=max(),before=s.g,make=btn('make0')
+ make.onclick();make.onclick();assert.equal(max(),hp+8);assert.equal(ingots(),0);assert.equal(s.g,before-30)
+ s.smith=30;render();assert(!btn('make1'));assert(!actions.parts.join('').includes(t('star1')))
+ const cast=btn('rune0');cast.onclick();cast.onclick();assert.equal(s.shards,38);assert.equal(potionHP(),35)
+ s.k=1;s.smith=9;render();assert(!btn('make1'));s.smith=10;render()
+ const damage=strikeBase(false),magic=strikeBase(true);tap('make1');assert.equal(strikeBase(false),damage+3);tap('rune1');assert.equal(strikeBase(true),magic+8)
+ s.k=4;s.smith=30;render();assert(!btn('make2'))
+ s.k=5;s.smith=19;render();assert(!btn('make2'));s.smith=20;s.scales=0;render();assert(!btn('make2'))
+ s.scales=2;render();tap('make2');tap('rune2');assert.equal(ingots(),0);assert(!btn('cityOrder'));assert.equal(s.scales,0);assert.equal(s.shards,19)
+ s.smith=30;render();const order=btn('cityOrder'),gold=s.g,score=s.cityScore[0];order.onclick();order.onclick()
+ assert.equal(s.g,gold+95);assert.equal(s.cityScore[0],score+5);assert.equal(ingots(),1);assert(!btn('cityOrder'))
+ s.orderDay--;render();tap('cityOrder');assert.equal(ingots(),0)
+ $('back').onclick();assert.equal(s.place,'forge');assert(!s.room);assert.equal(workPay(),17)
+ for(let lang=0;lang<5;lang++){L.value=lang;art=!!(lang%2);openPage('forge');tap('starShop');openPage('hero');openPage('bag');assert(actions.parts.join('').includes(t('star2')))}
+ s.p=1;s.h=1;render();tap('potion');assert.equal(s.h,36)
+ s.e={h:500,full:500,type:'wolf'};s.h=50;hit();assert.equal(s.h,40)
+ s.e={b:true,h:1,type:'ogre'};const dragon=strikeBase(false);s.runes=3;assert.equal(dragon-strikeBase(false),8);s.runes=7;hit()
+ assert.equal(s.made,3);assert.equal(s.runes,7);assert.equal(ingots(),0);assert.equal(s.h,max())
+ console.log('PASS forge XP and ranks, supplies, double taps, 3 enchantments, orders, defense, potion and rebirth')
+})
