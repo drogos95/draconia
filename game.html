@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.54.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.55.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -528,10 +528,14 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #residents button{width:100%;min-height:46px;margin:0 0 9px;white-space:normal;touch-action:manipulation}
 #residents p{line-height:1.45;margin:2px 0 10px}
 #residents strong{display:block;color:#ffd68e}#residents button{padding:10px;height:auto;line-height:1.4}
+.loveBox{margin:12px 0;padding:12px 10px 3px;border:1px solid #bd837878;border-radius:12px;background:linear-gradient(120deg,#442a33,#242632)}
+#residents .loveBox strong{color:#ffc6b2;margin:0 0 8px}
+#residents .loveBox button{background:#603742;color:#fff0d4;border:1px solid #b77a77}
+#residents .loveBox button:disabled{opacity:.55}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=festival hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.54.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.55.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -4207,6 +4211,101 @@ function loadResidents(){
  return clean
  })
 }
+// A single courtship. Store only choices and dates so switching languages also translates memories.
+const loveWords=`
+ask|Пригласить на свидание|Запросити на побачення|Ask out|Zaproś na randkę|Zum Date einladen
+meet|Встретиться снова|Зустрітися знову|Meet again|Spotkaj się ponownie|Wiedersehen
+crush|Симпатия|Симпатія|Attraction|Sympatia|Zuneigung
+pair|Мы пара|Ми пара|Together|Jesteśmy parą|Ein Paar
+later|Следующая встреча завтра|Наступна зустріч завтра|Meet again tomorrow|Kolejne spotkanie jutro|Nächstes Treffen morgen
+rules|Одно свидание в игровой день. Без затрат. Только одна романтическая связь.|Одне побачення на ігровий день. Без витрат. Лише одні романтичні стосунки одночасно.|One free date per game day. One romance at a time.|Jedna darmowa randka na dzień gry. Jeden związek naraz.|Ein kostenloses Date pro Spieltag. Eine Beziehung zur Zeit.
+place0|На крыше пекарни остывает черепица. На площади зажигают фонари.|На даху пекарні холоне черепиця. На площі запалюють ліхтарі.|The bakery roof tiles cool as the square lights up.|Dach piekarni stygnie. Na placu zapalają latarnie.|Die Ziegel der Bäckerei kühlen ab. Unten gehen die Laternen an.
+place1|Над прудом мерцают светлячки. В камышах качается лодка.|Над ставком мерехтять світляки. В очереті гойдається човен.|Fireflies drift over the pond. A boat rocks in the reeds.|Nad stawem migają świetliki. W trzcinach kołysze się łódź.|Glühwürmchen tanzen über dem Teich. Ein Boot schaukelt im Schilf.
+place2|На молу пахнет солью. Издалека доносится скрипка.|На молі пахне сіллю. Здалеку долинає скрипка.|Salt hangs in the air on the pier. A distant fiddle plays.|Na molo pachnie solą. Z daleka słychać skrzypce.|Am Steg riecht es nach Salz. Aus der Ferne klingt eine Geige.
+place3|Над замёрзшим озером разгорается сияние. На двоих один плед.|Над замерзлим озером спалахує сяйво. На двох один плед.|Aurora lights the frozen lake. One blanket between you.|Zorza rozświetla jezioro. Jeden koc na dwoje.|Polarlicht über dem Eis. Eine Decke für zwei.
+place4|На башне звенят колокольчики. Под ногами целый город огней.|На вежі дзвенять дзвіночки. Під ногами ціле місто вогнів.|Bells chime in the tower. A city of lights lies below.|Na wieży dzwonią dzwonki. W dole miasto świateł.|Glöckchen am Turm. Unter euch ein Meer aus Lichtern.
+first|А если нам сегодня никуда не спешить?|А якщо нам сьогодні нікуди не поспішати?|What if we take our time tonight?|Może dziś nie będziemy się spieszyć?|Was, wenn wir uns heute Zeit lassen?
+a0|Попросить о танце|Запросити до танцю|Ask for a dance|Poproś do tańca|Zum Tanz bitten
+a1|Вдвоём смотреть на звёзды|Удвох дивитися на зорі|Watch the stars together|Patrzcie razem w gwiazdy|Gemeinsam Sterne zählen
+b0|Мы сбились с шага и смеялись до слёз. Сыграем ещё раз?|Ми збилися з кроку й сміялися до сліз. Повторимо?|We missed a step and laughed until we cried. Again?|Pomyliliśmy kroki i płakaliśmy ze śmiechu. Jeszcze raz?|Wir stolperten und lachten Tränen. Noch mal?
+b1|У нас теперь есть своё созвездие. Видишь тот маленький ковшик?|У нас тепер є власне сузір’я. Бачиш той маленький кухлик?|We have our own constellation now. See that little cup?|Mamy własny gwiazdozbiór. Widzisz ten kubeczek?|Jetzt haben wir ein eigenes Sternbild. Siehst du die kleine Tasse?
+wish0|Мечтаю открыть ночную пекарню для тех, кто поздно возвращается домой.|Мрію відкрити нічну пекарню для тих, хто пізно вертається додому.|I dream of a night bakery for people on their way home late.|Marzy mi się nocna piekarnia dla wracających późno do domu.|Ich träume von einer Nachtbäckerei für alle, die spät heimkommen.
+wish1|Хочу написать песню, которую будут напевать за сто лет после нас.|Хочу написати пісню, яку наспівуватимуть і через сто років після нас.|I want to write a song people will hum a century from now.|Chcę napisać piosenkę, którą ludzie zanucą za sto lat.|Ich will ein Lied schreiben, das man in hundert Jahren noch summt.
+wish2|Хочу нанести на карту места, где мы были счастливы.|Хочу позначити на мапі місця, де ми були щасливі.|I want to map the places where we were happy.|Chcę zaznaczyć na mapie miejsca naszego szczęścia.|Ich will jeden Ort einzeichnen, an dem wir glücklich waren.
+wish3|Хочу вырезать из дерева наш город. С каждого окна будет виден твой дом.|Хочу вирізьбити з дерева наше місто. З кожного вікна буде видно твій дім.|I want to carve our town in wood. Every window will look out on your home.|Chcę wyrzeźbić nasze miasto. Z każdego okna będzie widać twój dom.|Ich will unsere Stadt schnitzen. Von jedem Fenster sieht man dein Haus.
+wish4|Хочу написать нам письмо и открыть его вместе через десять лет.|Хочу написати нам листа й відкрити його разом за десять років.|I want to write us a letter and open it together in ten years.|Chcę napisać do nas list i otworzyć go razem za dziesięć lat.|Ich will uns einen Brief schreiben, den wir in zehn Jahren zusammen öffnen.
+a2|Предложить помощь|Запропонувати допомогу|Offer to help|Zaproponuj pomoc|Hilfe anbieten
+a3|Поделиться своей мечтой|Поділитися своєю мрією|Share your dream|Opowiedz o swoim marzeniu|Vom eigenen Traum erzählen
+b2|С тобой впервые кажется, что всё получится.|З тобою ця мрія вперше здається здійсненною.|With you here, it feels possible for the first time.|Przy tobie po raz pierwszy wydaje się to możliwe.|Mit dir scheint es zum ersten Mal möglich.
+b3|Теперь у нас две мечты. Начнём с твоей?|Тепер у нас дві мрії. Почнемо з твоєї?|Now we have two dreams. Shall we start with yours?|Teraz mamy dwa marzenia. Zaczniemy od twojego?|Jetzt haben wir zwei Träume. Fangen wir mit deinem an?
+question|Я жду каждой нашей встречи. Хочешь быть со мной?|Чекаю на кожну нашу зустріч. Хочеш бути зі мною?|I look forward to every meeting. Will you be with me?|Czekam na każde spotkanie. Chcesz być ze mną?|Ich freue mich auf jedes Treffen. Willst du mit mir zusammen sein?
+yes|Да, давай будем вместе|Так, будьмо разом|Yes, let’s be together|Tak, bądźmy razem|Ja, lass uns zusammen sein
+stop|Остаться друзьями|Залишитися друзями|Stay friends|Zostańmy przyjaciółmi|Freunde bleiben
+sure|Завершить роман? Дружба и рецепты останутся. Новая история начнётся с первого свидания.|Завершити роман? Дружба й рецепти залишаться. Нова історія почнеться з першого побачення.|End the romance? You keep friendship and recipes. A new romance starts at the first date.|Zakończyć romans? Przyjaźń i przepisy zostaną. Nowa historia zacznie się od pierwszej randki.|Romanze beenden? Freundschaft und Rezepte bleiben. Eine neue Geschichte beginnt beim ersten Date.
+end|Завершить роман|Завершити роман|End romance|Zakończ romans|Romanze beenden
+cancel|Отмена|Скасувати|Cancel|Anuluj|Abbrechen
+remember|Наши встречи|Наші зустрічі|Our dates|Nasze randki|Unsere Treffen
+stay|Сегодня побудем вдвоём?|Побудемо сьогодні вдвох?|Shall we spend today together?|Spędzimy dziś dzień razem?|Heute nur wir zwei?
+a4|Встретить рассвет|Зустріти світанок|Watch the sunrise|Powitaj świt|Sonnenaufgang ansehen
+a5|Прогуляться под дождём|Прогулятися під дощем|Walk in the rain|Spaceruj w deszczu|Im Regen spazieren
+b4|Рассвет застал нас за разговором. Даже чай остыл.|Світанок застав нас за розмовою. Навіть чай охолов.|We talked until dawn. Even the tea went cold.|Rozmawialiśmy do świtu. Nawet herbata wystygła.|Wir redeten bis zum Morgen. Sogar der Tee wurde kalt.
+b5|Мы вернулись мокрые до нитки, зато за руку.|Ми повернулися мокрі до нитки, зате за руку.|We came back soaked, hand in hand.|Wracamy przemoczeni, ale za rękę.|Wir kamen klatschnass zurück, Hand in Hand.
+`.trim().split('\n').reduce((dict,row)=>{const [key,...a]=row.split('|');dict[key]=a;return dict},{})
+const tr55=k=>loveWords[k][+L.value]
+let confirm55=-1
+function loadLove(){
+ const a=s.romance
+ if(!a||!Number.isInteger(a.id)||a.id<0||a.id>=25||localRank(localState(a.id))!=='close'||
+ !Array.isArray(a.picks)||a.picks.length>2||!a.picks.every(v=>v===0||v===1)){s.romance=null;return}
+ const pair=a.pair===true&&a.picks.length===2
+ s.romance={id:a.id,picks:a.picks.slice(),pair,open:a.open===true,extra:pair?safeCount(a.extra):0,last:a.last===1?1:0}
+}
+function loveTitle(){
+ const a=s.romance
+ return '♥ '+localName(a.id)+' · '+tr55(a.pair?'pair':'crush')+' · '+cities[Math.floor(a.id/5)][+L.value]
+}
+function dateUI(i,add,act){
+ const a=s.romance,day=s.day,z=Math.floor(i/5)
+ if(!a){
+ add('small',tr55('rules'))
+ act('Ask','♡ '+tr55('ask'),()=>{s.romance={id:i,picks:[],open:true,pair:false,extra:0,last:0}},s.dateDay===day)
+ if(s.dateDay===day)add('small',tr55('later'))
+ return
+ }
+ if(a.id!==i){add('small',loveTitle());return}
+ const n=a.picks.length,count=n+Number(a.pair)+a.extra
+ add('strong','♥ '+tr55(a.pair?'pair':'crush')+' · '+tr55('remember')+' '+count)
+ if(confirm55===i){
+ add('p',tr55('sure'))
+ act('End',tr55('end'),()=>{s.romance=null;confirm55=-1})
+ act('Cancel',tr55('cancel'),()=>{confirm55=-1})
+ return
+ }
+ const quote=k=>add('blockquote','«'+tr55(k)+'»')
+ if(n)add('small','♡ '+a.picks.map((v,j)=>tr55('a'+(2*j+v))).join(' · '))
+ if(a.open&&s.dateDay!==day){
+ add('p',tr55('place'+z))
+ if(n===2&&!a.pair){
+ quote('b'+a.picks[0])
+ quote('question')
+ act('Yes','♥ '+tr55('yes'),()=>{a.pair=true;a.open=false;s.dateDay=day})
+ }else{
+ quote(a.pair?'stay':n?'wish'+(i%5):'first')
+ for(let v=0;v<2;v++)act('Pick'+v,tr55('a'+(2*n+v)),()=>{
+ if(a.pair){a.extra++;a.last=v}else a.picks.push(v)
+ a.open=false;s.dateDay=day
+ })
+ }
+ }else{
+ if(a.extra)quote('b'+(4+a.last))
+ else if(a.pair)quote('yes')
+ else if(n)quote('b'+(2*(n-1)+a.picks[n-1]))
+ if(s.dateDay===day)add('small',tr55('later'))
+ else act('Meet','♡ '+tr55('meet'),()=>{a.open=true})
+ }
+ act('Stop',tr55('stop'),()=>{confirm55=i})
+}
+
 let residentPage='',residentIndex=-1,wrong54=-1
 function residentsUI(){
  const root=$('residents'),z=s.zone,p=s.place,d=s.day,inn=p==='tavern',base=z*5
@@ -4214,30 +4313,32 @@ function residentsUI(){
  if(s.peak<2||s.e||s.dead||s.room||!cityId(z)||(!inn&&(p!=='square'||visiting!==null||!$('roadCard').hidden))){
  residentPage='';residentIndex=wrong54=-1;return
  }
+ if(residentIndex!==confirm55||residentPage!==p+z)confirm55=-1
  const key=p+z,card=document.createElement('details')
  if(residentPage!==key)residentIndex=wrong54=-1
  root.hidden=false;root.append(card);card.className='taproom';card.open=residentPage===key
  card.ontoggle=()=>{if(root.firstChild===card){residentPage=card.open?key:'';if(!card.open)residentIndex=wrong54=-1}}
  const add=(tag,label)=>{const el=document.createElement(tag);el.textContent=label;card.append(el);return el}
- function act(id,label,fn,disabled=false){
- const el=add('button',label);el.dataset.id='local'+id;el.disabled=disabled
+ function act(id,label,fn,disabled=false,parent=card){
+ const el=document.createElement('button');parent.append(el);el.textContent=label;el.dataset.id='local'+id;el.disabled=disabled
  el.onclick=()=>{
  if(el.disabled||moving||root.firstChild!==card||s.zone!==z||s.place!==p||s.room||s.e||s.dead)return
  clock();if(s.day!==d)return render()
- el.disabled=true;residentPage=key;wrong54=-1
+ el.disabled=true;residentPage=key;wrong54=-1;if(id!=='Stop')confirm55=-1
  const next=fn()
  if(next==='square'||next==='tavern'){residentPage=next+z;followPage(next)}
  else render()
- root.scrollIntoView?.({block:'nearest'})
+ if(parent!==card||id===residentIndex&&s.romance?.id===residentIndex)root.querySelector?.('.loveBox')?.scrollIntoView?.({block:'center'})
+ else root.scrollIntoView?.({block:'nearest'})
  }
  }
  const i=residentIndex,tokens=s.residents.filter(r=>r?.step>=4).length
  const title=rt54(inn?'counter':'town'),order=base+(d+z)%5
- add('summary','✦ '+title+' · '+cities[z][+L.value]+' · '+tokens+'/25')
+ add('summary','✦ '+title+' · '+cities[z][+L.value]+' · '+tokens+'/25'+(s.romance&&Math.floor(s.romance.id/5)===z?'  ♥':''))
  if(i<base||i>=base+5){
  for(let j=base;j<base+5;j++){
  const r=localState(j)
- act(j,['♨','♫','✧','♞','✉'][j%5]+'  '+localName(j)+' · '+rt54(localRank(r))+(r.step===1?'  ⌕':r.step===2?'  !':r.step>=4?'  ◆':'')+(inn&&j===order&&r.served!==d?'  🍲':''),()=>{residentIndex=j})
+ act(j,['♨','♫','✧','♞','✉'][j%5]+'  '+(s.romance?.id===j?'♥ ':'')+localName(j)+' · '+rt54(localRank(r))+(r.step===1?'  ⌕':r.step===2?'  !':r.step>=4?'  ◆':'')+(inn&&j===order&&r.served!==d?'  🍲':''),()=>{residentIndex=j})
  }
  return
  }
@@ -4284,6 +4385,8 @@ function residentsUI(){
  }
  if(r.xp>=3&&s.localShop!==d)act('Buy',t('buyPotion')+' · 7 ⬡ · '+rt54('daily'),()=>{s.g-=7;s.p++;s.localShop=d},s.g<7)
  if(rank==='close'){
+ const loveBox=add('div','');loveBox.className='loveBox'
+ dateUI(i,(tag,label)=>{const el=document.createElement(tag);el.textContent=label;loveBox.append(el);return el},(key,label,fn,off)=>act(key,label,fn,off,loveBox))
  add('small',rt54('brew')+' · '+rt54('tea'+z)+' · '+rt54('daily'))
  const hp=[18,12,0,25,8][z],mp=[0,1,3,0,2][z]
  act('Brew',t('herbs')+' −1 › '+[hp?'+'+hp+' HP':'',mp?'+'+mp+' MP':''].join(' ')+(s.localBrew===d?' ✓':''),()=>{
@@ -4856,7 +4959,7 @@ function smithy(){
  if(s.smith>0&&s.smith<5)line(t('starMetal'),s.smith+'/5 XP')
 }
 
-function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=guardLength();s.msg='shield';s.detail=''},s.m<1||s.guard>0);b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h===max());classArt();b('flee',()=>{if(s.e.match)return ringResult(false);s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});}else{if(s.place==='hero'){hero();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){if(s.turns&&!ready()&&canMap()){
+function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=guardLength();s.msg='shield';s.detail=''},s.m<1||s.guard>0);b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h===max());classArt();b('flee',()=>{if(s.e.match)return ringResult(false);s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});}else{if(s.place==='hero'){hero();if(s.romance)line('♥',loveTitle().slice(2));return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){if(s.turns&&!ready()&&canMap()){
  const dest=goalCity()
  if(dest!==null&&dest!==s.zone&&(s.tickets||s.turns>1))routeRow(dest)
  else if(s.l<1+3*s.zone&&!(dest===s.zone&&s.beacons===2))routeRow(0)
@@ -4874,7 +4977,7 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  }
  }
  return}}}
-loadResidents();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
+loadResidents();loadLove();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')
  checkpoint.id='saveInfo'

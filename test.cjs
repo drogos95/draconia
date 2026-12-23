@@ -1527,3 +1527,33 @@ test(function residents(){
  console.log('PASS 125 resident quests, 5 languages, both endings, buyback, daily limits, double taps, combat')
  }finally{Date.now=real}
 })
+
+test(function romance(){
+ const original=Date.now
+ try{
+ let now=410000*period+10;Date.now=()=>now;motion=false
+ Object.assign(s,{day:410000,peak:2,l:2,roadEvent:-1,fable:null,g:0,turns:0})
+ const root=$('residents'),find=id=>root.firstChild?.children.flatMap(e=>e.className==="loveBox"?e.children:[e]).find(e=>e.dataset.id==='local'+id)
+ function tap(id){const b=find(id);assert(b&&!b.disabled,'local '+id);b.onclick();return b}
+ function tomorrow(){now+=period;render()}
+ function reload(){s.romance=JSON.parse(JSON.stringify(s.romance));loadResidents();loadLove();render()}
+ for(const a of Object.values(loveWords))assert(a.length===5&&a.every(Boolean))
+ for(let i=0;i<25;i++){
+ L.value=i%5;s.zone=Math.floor(i/5);s.residents[i]={xp:4,step:4}
+ openPage('square');tap(i);assert(!find('Ask'));s.residents[i].xp=5;render()
+ tap('Ask');reload();const stale=tap('Pick'+i%2);stale.onclick()
+ assert.deepEqual(s.romance.picks,[i%2]);assert(!find('Meet'))
+ openPage('hero');openPage('tavern');tap(i);tomorrow();tap('Meet')
+ reload();tap('Pick'+(1-i%2));tomorrow();tap('Meet');reload()
+ tap('Stop');tap('Cancel');tap('Yes');reload();assert(s.romance.pair);assert(!find('Meet'))
+ const other=s.zone*5+(i+1)%5;s.residents[other]={xp:5,step:4}
+ tap('List');tap(other);assert(!find('Ask'));tap('List');tap(i)
+ tomorrow();tap('Meet');const old=find('Pick0');now+=period;old.onclick();assert.equal(s.romance.extra,0)
+ tap('Pick1');reload();assert.equal(s.romance.extra,1)
+ tap('Stop');tap('End');assert(!s.romance);assert(find('Ask').disabled)
+ assert.equal(localRank(localState(i)),'close');tomorrow();tap('List')
+ }
+ for(const r of [{id:30,picks:[]},{id:0,picks:[7]},{id:1,picks:'x'}]){s.romance=r;loadLove();assert(!s.romance)}
+ console.log('PASS 25 romances, choices, reloads, couple status, exclusivity, breakup, rollover and damaged data')
+ }finally{Date.now=original}
+})
