@@ -108,3 +108,43 @@ test(function fiveBeacons(){
  const healed=counter(2,0,false);assert.equal(healed-counter(2,0,true),25)
  console.log('PASS all five chapters, travel, one-time rewards, pets, level-up, rebirth, three dragon counters')
 })
+
+test(function household(){
+ L.value=1;motion=false;Math.random=()=>.1
+ let now=Date.now();Date.now=()=>now
+ const get=id=>actions.children.find(e=>e.dataset.id===id)
+ function tap(id){const el=get(id);assert(el&&!el.disabled,id);el.onclick()}
+ s.g=4000;s.h=2;s.m=1;openPage('estate');tap('build');tap('atHome')
+ assert.equal(s.h,max());assert.equal(s.m,3);assert(get('atHome').disabled)
+ tap('gardenUp');tap('harvest');assert.equal(s.herbs,3);assert(get('harvest').disabled)
+ const old=s.p;tap('distill');assert.equal(s.p,old+1);assert(get('distill').disabled)
+ tap('build');assert(get('harvest').disabled);tap('build');assert.equal(s.property,3)
+ now+=period;render();tap('harvest');assert.equal(s.grain,7)
+ tap('tradeCart');assert(get('tradeCart').disabled);tap('kitchen');assert.equal(s.dishes,4)
+ assert.equal(s.grain,0);assert(get('kitchen').disabled)
+ openPage('tavern');tap('own');s.rate=6;now+=6*600000;render()
+ assert.equal(s.guests,6);assert.equal(s.cash,40);assert.equal(s.dishes,0);assert.equal(s.served,4)
+ render();assert.equal(s.cash,40);const purse=s.g;tap('collect');assert.equal(s.g,purse+40)
+ assert.equal(s.served+s.stays+s.cash,0);assert(get('collect').disabled)
+ s.renown=100;render();for(let i=0;i<4;i++)tap('upgrade')
+ assert.equal(capacity(),2);now+=600000;render();assert.equal(s.stays,2)
+ now+=48*3600000;render();assert.equal(s.stays,290);assert.equal(s.cash,1160)
+ s.herbs=18;s.grain=12;openPage('estate')
+ for(let i=0;i<6;i++){tap('distill');tap('kitchen')}
+ assert.equal(s.brewXP,7);assert.equal(s.dishes,26);assert.equal(s.p,old+9)
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;openPage('estate');openPage('tavern');openPage('hero')
+ for(let i=0;i<4;i++){
+ s.roadEvent=i;s.h=2;s.grain=2;s.turns=8;openPage('square')
+ const card=document.getElementById('roadCard');assert(!card.hidden)
+ const choice=card.children[lang%2];assert(!choice.disabled);choice.onclick()
+ assert.equal(s.roadEvent,-1);const after=JSON.stringify(s);choice.onclick();assert.equal(JSON.stringify(s),after)
+ }}
+ s.roadCount=0;for(let i=0;i<3;i++){rollRoad();assert.equal(s.roadEvent,0);s.roadEvent=-1}
+ rollRoad();assert.equal(s.roadEvent,-1)
+ s.roadEvent=2;s.turns=13;s.grain=0;render();assert(!document.getElementById('roadCard').children[1].disabled)
+ const keep=[s.grain,s.herbs,s.dishes,s.smith,s.cookXP,s.brewXP,s.cash,s.tav,s.property,s.garden]
+ s.e={b:true,h:1,full:200,type:'ogre'};hit();render()
+ assert.deepEqual(keep,[s.grain,s.herbs,s.dishes,s.smith,s.cookXP,s.brewXP,s.cash,s.tav,s.property,s.garden])
+ console.log('PASS estate, recipes, caravan, offline income, guest capacity, five languages, all road choices and rebirth')
+})
