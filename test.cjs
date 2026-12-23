@@ -1124,3 +1124,49 @@ test(function councilOrders(){
  console.log('PASS council, cost, clock boundary, stale clicks, city migration, banners, expiry, rebirth and 5 languages')
  }finally{Date.now=real}
 })
+
+test(function secretPassages(){
+ motion=false;L.value=1;Math.random=()=>.5
+ const btn=k=>actions.children.find(e=>e.dataset.id===k&&!e.hidden&&!e.disabled)
+ const tap=k=>{const a=btn(k);assert(a,k);a.onclick();return a}
+ openPage('wild')
+ const oldPotion=potionHP()
+ for(let z=0;z<5;z++){
+ Object.assign(s,{zone:z,l:vaultGate(z),turns:8,guard:0,m:3,w:3,a:3})
+ s.h=max();s.halls[z]=1;render();assert(!btn('hollow'))
+ s.vaultWins[z]=1;s.l--;render();assert(!btn('hollow'))
+ s.l++;render()
+ const stale=tap('hollow');assert.equal(s.turns,7);assert(secretRoom());assert.equal(archon(),-1)
+ while(s.e&&!s.dead)tap('attack')
+ assert(!s.dead);assert.equal(s.passages[z],1);stale.onclick();assert(!s.e)
+ tap('hollow');tap('flee');assert.equal(s.passages[z],1)
+ s.h=max();s.m=3;tap('hollow');assert.equal(archon(),z)
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;render();assert.equal($('title').textContent,passageName('archons',z));assert(denWarning());assert.equal($('banner').dataset.arch,'yes')
+ }
+ const save=JSON.stringify(s.e)
+ if(z===0)assert.deepEqual(weakSpot(),{magic:true,amount:16})
+ if(z===1){s.e.h-=10;assert.equal(denCounter(10,false),18);assert.equal(s.e.full-s.e.h,2);s.guard=1;assert.equal(denCounter(10,false),10)}
+ if(z===2){assert.equal(denCounter(10,true),20);assert.equal(denCounter(10,false),10)}
+ if(z===3){assert.equal(denCounter(10,false),10);assert.equal(denCounter(10,false),24);s.guard=1;s.e.beat=1;assert.equal(denCounter(10,false),10)}
+ if(z===4){assert.equal(denCounter(10,false),10);assert(weakSpot().magic);assert.equal(denCounter(10,false),22);assert.equal(denCounter(10,true),10)}
+ s.e=JSON.parse(save);s.guard=0;render()
+ for(let n=0;n<20&&s.e;n++){
+ const choice=actions.children.find(x=>x.dataset.suggest==='yes')
+ tap(choice?.dataset.id||'attack')
+ }
+ assert(!s.dead&&!s.e);assert(s.detail.includes(passageName('heirlooms',z)))
+ assert.equal(s.passages[z],2);assert(!btn('hollow'));assert.equal(s.halls[z],1);assert.equal(s.vaultWins[z],1)
+ }
+ openPage('bag');assert(btn('legacyBag'));assert.equal(potionHP(),oldPotion+5)
+ const reward=state=>{
+ s.passages[0]=state;s.zone=0;s.e={deep:true,type:'ogre',den:0,full:10,h:1};s.cityScore[0]=0
+ const g=s.g;hit();return s.g-g
+ }
+ assert.equal(reward(2)-reward(0),3);s.passages[0]=2
+ s.e={type:'ogre',deep:true,den:2,full:30,h:1};s.halls[0]=2;s.m=1;hit();assert.equal(s.m,2)
+ s.h=max();s.a=0;s.e={type:'wolf',full:500,h:500};let h=s.h;hit();const first=h-s.h;h=s.h;hit();assert.equal(h-s.h,first+3)
+ s.e={type:'boss',b:true,h:1,full:100};s.passages[4]=0;const old=strikeBase(false);s.passages[4]=2;assert.equal(strikeBase(false),old+6)
+ hit();render();assert.deepEqual(s.passages,[2,2,2,2,2])
+ console.log('PASS 5 hidden passages, 10 fights, hints, retreat, 5 trophy effects, normal vault isolation, languages, rebirth')
+})
