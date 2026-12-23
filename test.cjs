@@ -1335,3 +1335,32 @@ test(function hobbyTables(){
  tap('tableMenu');Math.random=()=>.99;tap('pondGame');tap('reel');tap('reel');tap('reel');assert.equal(s.tableWins[2],1);assert(get('again'))
  console.log('PASS 6 new hobbies, 3 progressive groups, 5 languages, resume, failure, collections and shared reward cap')
 })
+
+test(function venuePictures(){
+ L.value=1;motion=false;art=true
+ const banner=$('banner'),properties={}
+ banner.style.setProperty=(k,v)=>{properties[k]=v}
+ const get=id=>actions.children.find(x=>x.dataset.id===id&&!x.disabled)
+ Object.assign(s,{g:50000,peak:6,zone:0})
+ openPage('tavern');assert.equal(banner.dataset.inn,'')
+ get('own').onclick();s.renown=100;s.house='Три дуби';render()
+ const before=s.g
+ for(let n=1;n<=20;n++){
+ const idx=[5,10,15,20].filter(m=>m<=n).length
+ assert.equal(s.tav,n);assert.equal(banner.dataset.inn,'owned')
+ const top=parseFloat(properties['--innY'])*4.14
+ assert(top>idx*102.8&&top+100<(idx+1)*102.8)
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;render();assert.equal($('title').textContent,t('innLook'+idx));assert($('over').textContent.includes(String(n)))
+ }
+ if(n<20)get('upgrade').onclick()
+ }
+ assert(!get('upgrade'));assert.equal(before-s.g,28500)
+ get('innOffice').onclick();assert.equal(banner.dataset.inn,'owned');assert.equal($('title').textContent,t('innOffice'))
+ openPage('forge');assert.equal(banner.dataset.inn,'')
+ s.zone=2;openPage('tavern');assert.equal(banner.dataset.inn,'')
+ get('own').onclick();assert.equal($('title').textContent,t('innLook0'))
+ art=false;s.zone=0;render();assert.equal($('title').textContent,t('innLook4'));assert.equal(banner.className,'')
+ assert.equal(s.house,'Три дуби');assert.equal(innAt(2).tav,1)
+ console.log('PASS all 20 tavern levels, 5 image bands, 5 languages, city isolation, office, original cost and text mode')
+})

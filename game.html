@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.50.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.51.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -6,7 +6,7 @@ header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{p
 .brand{padding:1px 12px;color:#eec587;font:bold 19px Georgia;letter-spacing:3px}.brand span{display:flex;align-items:center;gap:9px}.brand svg{width:26px;height:26px}svg{vertical-align:middle}button,select{border:1px solid #40514d;background:linear-gradient(120deg,#243433,#192728);border-radius:10px;color:inherit;font:inherit;cursor:pointer;min-height:46px;padding:10px;overflow-wrap:anywhere;touch-action:manipulation}button:hover:not(:disabled),.on{background:#334944;border-color:#cfaa69}button:active:not(:disabled){transform:scale(.98)}button:disabled{opacity:.55;cursor:default}.plain,footer button{background:none;border:0;color:#bdc9bf;padding:4px;min-width:44px}
 #hud{padding:0 17px 10px;font:bold 14px system-ui;font-variant-numeric:tabular-nums}#hud span{display:flex;gap:5px;align-items:center}#hud svg{width:17px;height:17px;color:#e7bb75}#hud span:first-child svg{color:#ef8a79}#hud span:nth-child(3) svg{color:#94c6b3}
 main{padding:0 15px}#banner{position:relative;overflow:hidden;isolation:isolate;background:#1c302f;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 18px 13px;border-bottom:1px solid #b48e5550}
-#banner.art{aspect-ratio:2.25}#banner.art:before{content:'';position:absolute;inset:0;background-image:url(@@94bd8216669937a8e195762b9e71e8a3ee3e78090424135d34f2786967da91fa.jpeg@@);background-size:204% 309%;background-position:var(--pos);z-index:-2}
+#banner.art{aspect-ratio:2.25}#banner.art:before{content:'';position:absolute;inset:0;background-image:url(@@774aaf2725304b2ee2745ee74aefd705f2e2318d76cc534f92b712a3a8830a5d.webp@@);background-size:204% 309%;background-position:var(--pos);z-index:-2}
 #banner:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 26%,#08111130 45%,#081111f5);z-index:-1}
 h1{font:normal clamp(26px,6vw,36px)/1.15 Georgia;margin:4px 0;text-shadow:0 2px 5px #000}#over,h3{font:600 11px system-ui;letter-spacing:1.6px;text-transform:uppercase;color:#e7c186}h3{display:flex;align-items:center;gap:12px;margin:16px 0 9px}h3:after{content:'';height:1px;background:linear-gradient(90deg,#bc985468,transparent);flex:1}
 p{color:#ced4c9;margin:11px 0;font:16px/1.45 Georgia}.row{width:100%;gap:12px;text-align:left;padding:10px 13px;margin-bottom:7px}.row span{flex:1}.row svg{color:#e7bf7c}.row i{font:24px Georgia;color:#b59a69}small{display:block;color:#b4c2ba;font-size:12px;margin-top:1px}.row b{font:500 17px Georgia}
@@ -493,10 +493,17 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #tabletop .cols3{grid-template-columns:repeat(3,1fr);max-width:240px}
 #tabletop .hobbyGrid button{aspect-ratio:1;width:100%;min-width:0;padding:0;font:bold 24px Georgia,serif;touch-action:manipulation;opacity:1}
 #tabletop progress{accent-color:#e5b467}
+#banner.art:not(.opponent)[data-scene=tavern][data-inn=owned]:before{
+ background-image:url(@@d0357c6df8b0f799597341582aecbe6ca0d02d88bcbe51ddf43606965d3682c6.webp@@);
+ background-size:112% 514%;background-position:50% var(--innY);background-repeat:no-repeat
+}
+#banner[data-inn=owned] h1{overflow-wrap:anywhere;font-size:clamp(21px,6vw,32px);line-height:1.12}
+#banner[data-inn=owned] #over{letter-spacing:1px}
+#banner.art[data-inn=owned]:after{background:linear-gradient(0deg,#0d191efc,#0e171cc4 20%,transparent 58%),linear-gradient(65deg,#080f166b,transparent 60%)}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.50.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.51.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -911,7 +918,7 @@ function describeTown(hour=new Date(Date.now()).getHours()){
 function scenic(){
  $('motion').textContent=(motion?'✓ ':'○ ')+t('motion')
  document.documentElement.dataset.motion=animate()?'yes':'no'
- const key=[s.place,s.zone,$('banner').dataset.opponent,!!s.e,s.dead].join('/')
+ const key=[s.place,s.zone,$('banner').dataset.opponent,!!s.e,s.dead,s.place==='tavern'?innTier(s.tav):0].join('/')
  if(key!==lastScene&&animate()){
  $('banner').animate?.([{opacity:.4,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:300})
  $('menu').animate?.([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320})
@@ -4245,8 +4252,27 @@ function offerInn(){
  b('own',()=>{
  if(s.zone!==z||s.inCity!==z||s.tav||s.g<price||openingCost()!==price||s.room)return
  if(!window.confirm(t('own')+' · '+label+'?')){s.msg='tavern';return}
- s.g-=price;Object.assign(s,innSnapshot(null));s.tav=1;s.tavAt=Date.now();news(28)
+ s.g-=price;Object.assign(s,innSnapshot(null));s.tav=1;s.tavAt=Date.now();news(28);scrollTo(0,0)
  },false,' · '+label)
+}
+for(const rec of `innLook0|Деревянный шинок|Дерев’яний шинок|Timber tavern|Drewniana karczma|Holzschenke
+innLook1|Уютный трактир|Затишний заїзд|Hearthside inn|Przytulna gospoda|Gemütlicher Gasthof
+innLook2|Купеческий двор|Купецький двір|Merchants’ hall|Dwór kupiecki|Kaufmannshof
+innLook3|Дворянская зала|Шляхетська зала|Nobles’ hall|Sala szlachecka|Adelssaal
+innLook4|Королевская таверна|Королівська таверна|Royal tavern|Królewska karczma|Königliche Taverne`.split('\n')){
+ const [key,...v]=rec.split('|');D[key]=v
+}
+const innTier=lv=>Math.min(4,Math.floor(lv/5))
+function showInn(){
+ const bar=$('banner')
+ const owned=s.place==='tavern'&&s.zone===s.inCity&&s.tav>0&&!s.dead&&!s.e
+ bar.dataset.inn=owned?'owned':''
+ if(!owned)return
+ const tier=innTier(s.tav),name=t('innLook'+tier)
+ // Center each fifth of the sheet, keeping a small inset above and below.
+ bar.style.setProperty('--innY',((tier*102.8+1.4)/414*100)+'%')
+ $('over').textContent=city()+' · '+t('level')+' '+s.tav
+ $('title').textContent=s.room?t(s.room):name
 }
 function rooms(){
  if(s.tav&&s.room==='innOffice')return innOffice()
@@ -4276,7 +4302,10 @@ function rooms(){
  const i=s.recipe
  actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('level')+' '+s.tav+' · '+drinkInfo(i)+'<br>↳ '+t('level')+' '+(s.tav+1)+' · '+drinkInfo(i,s.tav+1)+'</small>')
  }
- b('upgrade',()=>{if(s.tav*150===price&&s.g>=price&&s.renown>=rep){s.g-=price;s.tav++}},s.tav>=20||s.g<price||s.renown<rep,' · '+price+' ⬡ / '+rep+' ★'+((s.tav+1)%5===0?' · ×'+(capacity()+1):''))
+ b('upgrade',()=>{if(s.tav*150===price&&s.g>=price&&s.renown>=rep){s.g-=price;s.tav++
+ if(s.tav%5===0){
+ s.detail='✦ '+t('innLook'+innTier(s.tav));scrollTo(0,0)
+ }}},s.tav>=20||s.g<price||s.renown<rep,' · '+price+' ⬡ / '+rep+' ★'+((s.tav+1)%5===0?' · ×'+(capacity()+1):''))
 }
 function yard(){
  line(t('home'),cities[s.home][+L.value]);line('XP',s.x+' / '+need())
@@ -4340,7 +4369,7 @@ function render(){
  $('banner').className=art&&(busy||!['hero','travel'].includes(p))?'art':''
  $('title').textContent=s.dead?t('after'):foe==='boss'?t('wyrm'+wyrm()):foe?t(foe):p==='square'?city():t(s.room||p)
  $('over').textContent=s.dead?'Draconia':foe?t('combat'):p==='square'?words('Городская площадь','Міська площа','Town square','Plac miejski','Marktplatz'):city()
- portrait(foe)
+ portrait(foe);showInn()
  $('desc').textContent=busy||s.room||['square','hero','bag','market'].includes(p)?'':['wild','estate','tasks'].includes(p)?'':descriptions[p]?words(...descriptions[p]):''
  $('notice').className=s.e?'duel':''
  $('notice').hidden=!busy&&[p,'welcome','square',...races,...classes].includes(s.msg)
