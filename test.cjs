@@ -2248,3 +2248,29 @@ test(function create70(){
  assert.equal(positions.size,12)
  console.log('PASS creator, 12 portraits, 5 languages, unlocks, cancel, validation, level 13 and saved appearance')
 })
+
+test(function outfits71(){
+ L.value=1;art=true
+ const seen=new Set()
+ for(let r=0;r<6;r++)for(let i=0;i<6;i++){
+  const lady=sprite('a',i,r,1),man=sprite('a',i,r,0)
+  assert(lady.includes('lady71')&&!man.includes('lady71'))
+  assert(doll71(r,1,i,0).includes(lady))
+  seen.add(lady);seen.add(man)
+ }
+ assert.equal(seen.size,72)
+ for(let lang=0;lang<5;lang++){
+  L.value=lang
+  assert.equal(titles71(1).length,30)
+  assert.deepEqual(titles71(0),ranks[lang])
+ }
+ L.value=1
+ Object.assign(s,{sex70:1,r:1,c:1,name70:'Астра',l:1,k:0,w:0,a:0})
+ openPage('hero')
+ assert.equal(titles71()[0],'Селянка')
+ assert.equal(titles71()[29],'Богиня')
+ assert.equal(description71(1,1,1),'Ельфійка · Магиня')
+ assert(actions.parts.join('').includes('lady71 pair0'))
+ art=false;assert.equal(doll71(1,1,0,0),'')
+ console.log('PASS 72 race and outfit combinations, 150 rank labels, Astra and text mode')
+})

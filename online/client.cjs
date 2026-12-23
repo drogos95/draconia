@@ -10,7 +10,7 @@ async function flow(){
  E.prototype.close=function(){this.open=false;this.onclose?.()}
  window.localStorage=storage
  let wallet={coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
- let notes=[],hidden=false
+ let notes=[],hidden=false,look71={armor:1,weapon:1,wins:0,fires:1},alerts=1,letters=[]
  let creates=0,failLogin=false
  let count=0,profile={},save,restored,stale=false,online=true
  const calls=[]
@@ -21,6 +21,13 @@ async function flow(){
   const reply=(v,ok=true)=>({ok,json:async()=>v})
   if(url.endsWith('roads-enroll')){creates++;return reply({id:'12345678abcdef00'})}
   if(failLogin&&url.includes('grant_type=password'))throw Error('interrupted')
+  if(url.endsWith('roads_social')){
+   if(op==='view')return reply({...look71,level:13,sex:1,race:1,job:1})
+   if(arg.look)look71=arg.look
+   if(op==='chat'||op==='send')alerts=0
+   if(op==='send')letters.push({mine:true,text:arg.text,at:Date.now()})
+   return reply({requests:0,unread:alerts?{8:1}:{},letters})
+  }
   if(url.endsWith('roads_chat')){
    if(op==='post')notes.push({id:2,author:7,name:'Крук',body:arg.body,sex:arg.sex,race:arg.race,profession:arg.profession,posted:Date.now()})
    if(op==='mute')hidden=true
@@ -73,8 +80,8 @@ async function flow(){
  await tap('Уже є акаунт? Увійти')
  fields()[0].value='test@example.invalid';fields()[1].value='dummy1234'
  await tap('Увійти');fields()[0].value='Крук';await tap('Вийти на площу онлайн')
- s.sex70=1;render()
- await tap('Чат')
+ L.value=1;s.sex70=1;render();await new Promise(resolve=>require('timers').setImmediate(resolve));syncSquare67()
+ await tap('Чат');assert.equal(look71.sex,1)
  assert(all().some(e=>e.textContent==='<i>Ринок</i>'&&!e.innerHTML))
  const message=()=>fields().find(e=>e.placeholder==='Повідомлення…')
  const author=async name=>{const a=all().find(e=>e.className==='author70'&&e.children.some(c=>c.textContent===name));assert(a,name);await a.onclick()}
@@ -98,7 +105,12 @@ async function flow(){
  stale=true;await tap('Замінити хмарну копію');assert($('status67').textContent.includes('новіша'))
  await tap('Відновити на пристрої');assert.deepEqual(save,restored)
  await tap('‹ Назад');await tap('Хто на площі');await tap('Наступні ›')
- await tap('Рута #9 · Запросити');await tap('Листування')
+ await tap('Рута #9 ›');assert(all().some(e=>e.textContent.includes('13')&&e.textContent.includes('Селянка')))
+ await tap('Запросити до друзів')
+ assert(!$('inbox71').hidden);await tap('Листування');assert($('inbox71').hidden)
+ fields()[0].value='чернетка';fields()[0].oninput()
+ await tap('Оновити листи');assert.equal(fields()[0].value,'чернетка')
+ await tap('Профіль · Рута');await tap('‹ Назад');assert.equal(fields()[0].value,'чернетка')
  fields()[0].value='<b>Привіт</b>';await tap('Надіслати')
  assert(all().some(el=>el.textContent==='<b>Привіт</b>'&&!el.innerHTML))
  await tap('‹ Назад');await tap('‹ Назад')

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.70.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.71.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -755,10 +755,23 @@ html[data-motion=yes] .fires62 .lit62:nth-child(even){animation-delay:-1.7s}
 #net67 .talk70 input{margin:0}
 #net67 .minor70{min-height:40px;font-size:13px;color:#d9c48c;background:none;border:none;box-shadow:none;padding:5px 8px;margin:2px;width:auto}
 #net67 .person70{display:flex;align-items:center;gap:13px;margin:12px 3px}
+
+.sprite.a.lady71{aspect-ratio:2/3!important;background-size:600% 200%;background-repeat:no-repeat}
+.doll:has(.lady71){background:radial-gradient(ellipse,#283234,#051014 76%)}
+#inbox71{width:100%;padding:6px 12px;border-radius:0;border:0;border-top:1px solid #d0ae5c55;background:#263a38;color:#ffe3a4;min-height:35px;font-size:14px}
+#inbox71[hidden],.notify71:empty{display:none}
+.notify71{color:#ffe3a4;font-size:14px;text-align:center;margin:8px 0}
+#net67 .peer71{background:#102629;border-color:#c9a86a55;color:#ffdf9e;font-size:16px;min-height:42px;padding:8px}
+.sheet71{text-align:center;line-height:1.45;font-size:16px}
+.sheet71 .person70{justify-content:center;color:#ffe0a7}
+.sheet71 .doll{margin:10px auto;height:clamp(190px,33svh,315px)}
+.sprite.a.lady71.pair0{background-image:url(@@14109b2486edaabe2825c9a35fa418de825b442a4bbc4f8693a84f045738bf60.webp@@)}
+.sprite.a.lady71.pair1{background-image:url(@@d578240028eb5c041983666b5da9f497bf6382e1a810abfa77ac25c38ee7b1ae.webp@@)}
+.sprite.a.lady71.pair2{background-image:url(@@312d7c4dbfe140f921464a9291c80deae35d6327b2af752f417145d578051bd1.webp@@)}
 </style>
-<header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
+<header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 0.70.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 0.71.0 · Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -1003,7 +1016,7 @@ function hit(magic=false,tech=false){
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
  if(s.r===5)s.h=Math.min(max(),s.h+3)
-s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.oldStep64=0;s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';s.k++;turn65();s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+ranks[+L.value][rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.oldStep64=0;s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';s.k++;turn65();s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+titles71()[rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  let gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
@@ -1903,7 +1916,7 @@ function interact(k){
 }
 $('folk').onclick=e=>{const b=e.target.closest('button[data-social]');if(b&&!b.disabled)interact(b.dataset.social)}
 function rankBook(rank){
- return '<details class="wide book"><summary>'+t('rank')+' · '+(rank+1)+' / 30'+'</summary>'+milestones.slice(0,rank+1).map((n,i)=>'<div class="line '+(i===rank?'now':'')+'"><span>'+(i<=rank?'✓ ':'')+ranks[+L.value][i]+'</span><b>'+n+'</b></div>').join('')+'</details>'
+ return '<details class="wide book"><summary>'+t('rank')+' · '+(rank+1)+' / 30'+'</summary>'+milestones.slice(0,rank+1).map((n,i)=>'<div class="line '+(i===rank?'now':'')+'"><span>'+(i<=rank?'✓ ':'')+titles71()[i]+'</span><b>'+n+'</b></div>').join('')+'</details>'
 }
 
 for(const rec of `relics|Трофеи|Трофеї|Trophies|Trofea|Trophäen
@@ -3695,7 +3708,7 @@ choose|Выбрать постройку|Обрати будівлю|Choose a bu
 restored|Восстановлено|Відбудовано|Rebuilt|Odbudowano|Wiederaufgebaut
 `.split('\n')){const [k,...v]=rec.split('|');lang64[k]=v}
 const u64=k=>words(...lang64[k])
-const rank64=n=>ranks[+L.value][milestones.indexOf(n)]+(n?' · '+t('wins')+' '+n:'')
+const rank64=n=>titles71()[milestones.indexOf(n)]+(n?' · '+t('wins')+' '+n:'')
 const lock64=(k,n=gate64[k])=>u64('need')+' · '+rank64(n)
 const unlockLabel64=k=>k==='locals'?rt54('town'):k==='events'?u64('events'):k==='festivals'?u64('festivals'):k==='hire'?pt57('hire'):k==='wagon'?cv('title'):k==='clan'?t('clanStart'):t(k)
 function lockLine64(k,n){
@@ -3834,8 +3847,8 @@ function chronicle65(root,front){
  card.className='wide age65'+(win&&title?' crown65':'')
  if(win){
  $('notice').hidden=true
- put65(card,'strong',title?'✦ '+ranks[+L.value][rankIndex()]+' ✦':t('dragon')+' №'+a.k)
- put65(card,'small',t('rebirth')+' · '+String(s.detail||'').replace('✦ '+ranks[+L.value][rankIndex()],'').replace(/^ · /,''))
+ put65(card,'strong',title?'✦ '+titles71()[rankIndex()]+' ✦':t('dragon')+' №'+a.k)
+ put65(card,'small',t('rebirth')+' · '+String(s.detail||'').replace('✦ '+titles71()[rankIndex()],'').replace(/^ · /,''))
  }else put65(card,'summary',chron65()+' · '+t('dragon')+' №'+a.k+' · '+cities[a.z][+L.value])
  if(!front||[2,8,35].includes(a.k)){
  const home=homeLetter65(a,log)
@@ -3963,7 +3976,7 @@ function book64(host,create){
  create(part,'summary',label);create(part,'p',body);return part
  }
  const steps=page(u64('path'),u64('how')+' '+u64('dragon')+' '+u64('learn'))
- for(const [k,n] of Object.entries(gate64))create(steps,'p',(access64(k)?'✓ ':'')+unlockLabel64(k)+' · '+ranks[+L.value][milestones.indexOf(n)]+' · '+t('wins')+' '+n)
+ for(const [k,n] of Object.entries(gate64))create(steps,'p',(access64(k)?'✓ ':'')+unlockLabel64(k)+' · '+titles71()[milestones.indexOf(n)]+' · '+t('wins')+' '+n)
  const names=chapterNames64()
  const costs=[
  t('forest')+' · 1 '+t('turns')+' · '+t('level')+' '+(1+3*s.zone)+'\n'+t('dungeon')+' · '+rank64(2)+' · '+t('level')+' '+vaultGate(s.zone)+'\n'+u64('north')+'\n'+t('ring')+' · '+rank64(2),
@@ -4063,6 +4076,22 @@ function town(){
  townsfolk()
  }
 
+}
+const women71=[
+ 'Крестьянка|Странница|Искательница приключений|Наёмница|Оруженосица|Воительница|Ветеранка|Дружинница|Рыцарка|Рыцарка короны|Баронесса|Виконтесса|Графиня|Маркиза|Герцогиня|Княгиня|Великая княгиня|Королева|Императрица|Властительница земель|Героиня|Победительница драконов|Великая победительница драконов|Живая легенда|Бессмертная|Избранница богов|Полубогиня|Небожительница|Архонтесса|Богиня',
+ 'Селянка|Мандрівниця|Шукачка пригод|Найманка|Зброєносиця|Воїнка|Ветеранка|Дружинниця|Лицарка|Лицарка корони|Баронеса|Віконтеса|Графиня|Маркіза|Герцогиня|Княгиня|Велика княгиня|Королева|Імператриця|Володарка земель|Героїня|Драконобориця|Велика драконобориця|Жива легенда|Безсмертна|Обраниця богів|Напівбогиня|Небожителька|Архонтка|Богиня',
+ 'Peasant|Wayfarer|Adventurer|Mercenary|Squire|Warrior|Veteran|Retainer|Knight|Crown Knight|Baroness|Viscountess|Countess|Marchioness|Duchess|Princess|Grand Princess|Queen|Empress|Lady of the Lands|Heroine|Dragonslayer|Grand Dragonslayer|Living Legend|Immortal|Chosen of the Gods|Demigoddess|Celestial|Archon|Goddess',
+ 'Chłopka|Wędrowniczka|Poszukiwaczka przygód|Najemniczka|Giermkini|Wojowniczka|Weteranka|Drużynniczka|Rycerka|Rycerka Korony|Baronowa|Wicehrabina|Hrabina|Markiza|Księżna|Kniahini|Wielka księżna|Królowa|Cesarzowa|Władczyni ziem|Bohaterka|Pogromczyni smoków|Wielka pogromczyni smoków|Żywa legenda|Nieśmiertelna|Wybranka bogów|Półbogini|Niebianka|Archontka|Bogini',
+ 'Bäuerin|Wanderin|Abenteurerin|Söldnerin|Knappin|Kriegerin|Veteranin|Gefolgsfrau|Ritterin|Kronritterin|Baronin|Vizegräfin|Gräfin|Markgräfin|Herzogin|Fürstin|Großfürstin|Königin|Kaiserin|Landesherrin|Heldin|Drachentöterin|Große Drachentöterin|Lebende Legende|Unsterbliche|Auserwählte der Götter|Halbgöttin|Himmlische|Archontin|Göttin'
+].map(row=>row.split('|'))
+function titles71(sex=s.sex70){return (sex===1?women71:ranks)[+L.value]}
+function description71(r,c,sex){
+ if(sex===1&&+L.value===1)return ['Людина','Ельфійка','Гномка','Орчиня','Чортиця','Вампірка'][r]+' · '+['Воїнка','Магиня','Розбійниця'][c]
+ return t(races[r])+' · '+t(classes[c])
+}
+function doll71(r,sex,armor,sword){
+ if(!art)return ''
+ return '<div class="doll" role="img" aria-label="'+gearName('a',armor,r)+' · '+gearName('w',sword,r)+'">'+sprite('a',armor,r,sex)+'<div class="hand">'+sprite('w',sword)+'</div></div>'
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -4171,7 +4200,7 @@ function starEntry(){
 
 const requiredRank=n=>gearRanks[Math.max(0,Math.min(6,n-1))]
 const locked=n=>rankIndex()<requiredRank(n)
-const tierLabel=n=>ranks[+L.value][requiredRank(n)]+' · '+t('wins')+' '+s.k+'/'+milestones[requiredRank(n)]
+const tierLabel=n=>titles71()[requiredRank(n)]+' · '+t('wins')+' '+s.k+'/'+milestones[requiredRank(n)]
 const visual=n=>n>=7?5:Math.min(n,4)
 const tier=i=>i===5?7:i
 const gearTitle=(k,n)=>gearName(k,visual(n))+(n===5||n===6||n>7?' +'+(n>7?n-7:n-4):'')
@@ -4202,17 +4231,18 @@ bundle|Цена включает предыдущие ступени.|Ціна �
 maxstyle|Дальше растёт бонус без смены облика.|Далі зростає бонус без зміни вигляду.|Further upgrades increase stats only.|Dalsze ulepszenia zwiększają tylko statystyki.|Weitere Stufen verbessern nur die Werte.`.split('\n')){const [key,...labels]=entry.split('|');D[key]=labels}
 const dressed=k=>Math.max(0,Math.min(visual(allowedTier()),visual(s[k]),s['look'+k]??visual(s[k])))
 const sets=[["Латы льва", "Лати лева", "Lion plate", "Zbroja lwa", "Löwenpanzer"], ["Клятва короны", "Присяга короні", "Crown’s oath", "Przysięga korony", "Kronenschwur"], ["Солнечный престол", "Сонячний престол", "Solar throne", "Słoneczny tron", "Sonnenthron"], ["Нефритовая листва", "Нефритове листя", "Jade leaves", "Jadeitowe liście", "Jadeblätter"], ["Сердце чащи", "Серце пралісу", "Wildwood heart", "Serce puszczy", "Waldherz"], ["Венец мирового древа", "Вінець світового дерева", "Worldtree crown", "Korona drzewa świata", "Weltenbaumkrone"], ["Медный кряж", "Мідний кряж", "Copper ridge", "Miedziana grań", "Kupfergrat"], ["Руны глубин", "Руни глибин", "Runes of the deep", "Runy głębin", "Tiefenrunen"], ["Корона Вечной кузни", "Корона Вічної кузні", "Crown of the Eternal Forge", "Korona Wiecznej Kuźni", "Krone der Ewigen Schmiede"], ["Кости великана", "Кістки велетня", "Giant bones", "Kości olbrzyma", "Riesenknochen"], ["Ярость предков", "Лють предків", "Ancestral fury", "Gniew przodków", "Ahnenzorn"], ["Трон клыков", "Трон іклів", "Throne of tusks", "Tron kłów", "Hauerthron"], ["Багровые шипы", "Багряні шипи", "Crimson barbs", "Karmazynowe kolce", "Purpurdornen"], ["Сердце пекла", "Серце пекла", "Hellfire core", "Serce piekła", "Höllenherz"], ["Крылья бездны", "Крила безодні", "Wings of the abyss", "Skrzydła otchłani", "Schwingen des Abgrunds"], ["Чёрный бархат", "Чорний оксамит", "Black velvet", "Czarny aksamit", "Schwarzer Samt"], ["Полночный двор", "Опівнічний двір", "Midnight court", "Dwór północy", "Mitternachtshof"], ["Корона кровавой луны", "Корона кривавого місяця", "Blood moon crown", "Korona krwawego księżyca", "Blutmondkrone"]]
-const gearName=(k,i)=>k==='a'&&i>=3?sets[s.r*3+i-3][+L.value]:t(k+i+'x')
+const gearName=(k,i,r=s.r)=>k==='a'&&i>=3?sets[r*3+i-3][+L.value]:t(k+i+'x')
 const setPos=[[[227,0],[196,92]],[[219,0],[196,94.3]],[[219,0],[197,95]]];
-function sprite(k,i){
+function sprite(k,i,r=s.r,sex=s.sex70){
+ if(k==='a'&&sex===1)return '<i aria-hidden="true" class="sprite a lady71 pair'+Math.floor(r/2)+'" style="background-position:'+i*20+'% '+(r%2)*100+'%"></i>'
  if(k==='a'&&i>=3){
- const col=s.r%3,row=Math.floor(s.r/3)
+ const col=r%3,row=Math.floor(r/3)
  const [sz,y]=setPos[i-3][row]
- return '<i aria-hidden="true" class="sprite a set'+i+' kind'+s.r+'" style="background-size:305% '+sz+'%;background-position:'+(1+49*col)+'% '+y+'%"></i>'
+ return '<i aria-hidden="true" class="sprite a set'+i+' kind'+r+'" style="background-size:305% '+sz+'%;background-position:'+(1+49*col)+'% '+y+'%"></i>'
  }
- const racial=k==='a'&&s.r>0
- const [size,pos]=racial&&s.r===3?["307% 221%",(i%3*49+1)+"% 0%"]:racial&&[1,4,5].includes(s.r)?['309% 231%',(i%3*49+1)+'% '+(i>2?77.8:0)+'%']:racial?['304% 202%',(i%3*49+1)+'% '+(i>2?99:1)+'%']:spriteData[k][i]
- return '<i aria-hidden="true" class="sprite '+k+(racial?' r'+s.r:'')+'" style="background-size:'+size+';background-position:'+pos+'"></i>'
+ const racial=k==='a'&&r>0
+ const [size,pos]=racial&&r===3?["307% 221%",(i%3*49+1)+"% 0%"]:racial&&[1,4,5].includes(r)?['309% 231%',(i%3*49+1)+'% '+(i>2?77.8:0)+'%']:racial?['304% 202%',(i%3*49+1)+'% '+(i>2?99:1)+'%']:spriteData[k][i]
+ return '<i aria-hidden="true" class="sprite '+k+(racial?' r'+r:'')+'" style="background-size:'+size+';background-position:'+pos+'"></i>'
 }
 function equip(k,to){
  const current=s[k],fee=(k==='a'?20:25)*(to*(to+1)-current*(current+1))/2
@@ -4332,8 +4362,8 @@ function character70(first=false){
  }
  function draw(){
   face70(pic,r,sex);pic.hidden=!art
-  heading.textContent=ranks[+L.value][rankIndex()]+' · '+t('level')+' '+s.l
-  job.textContent=t(races[r])+' · '+t(classes[c])
+  heading.textContent=titles71(sex)[rankIndex()]+' · '+t('level')+' '+s.l
+  job.textContent=description71(r,c,sex)
   repaint.forEach(update=>update())
  }
  draw();box.showModal();box.scrollTop=0
@@ -4344,7 +4374,7 @@ function identity70(){
  if(art&&hasSex70()){const avatar=document.createElement('i');face70(avatar,s.r,s.sex70);card.append(avatar)}
  const info=document.createElement('span'),heading=document.createElement('b'),sub=document.createElement('small')
  heading.textContent=personal70()||text70(hasSex70()?'change':'title')
- sub.textContent=[hasSex70()?text70(s.sex70?'f':'m'):text70('sex'),t(races[s.r]),t(classes[s.c])].join(' · ')
+ sub.textContent=[hasSex70()?text70(s.sex70?'f':'m'):text70('sex'),description71(s.r,s.c,s.sex70)].join(' · ')
  info.append(heading,sub);card.append(info)
  const arrow=document.createElement('i');arrow.textContent='›';card.append(arrow)
  card.onclick=()=>{if(s.place==='hero'&&Array.from(actions.children).includes(card))character70()}
@@ -4354,10 +4384,10 @@ function identity70(){
 function hero(){
  identity70()
  const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]
- const portraitHTML=art?'<div class="doll" role="img" aria-label="'+gearName('a',armor)+' · '+gearName('w',sword)+'">'+sprite('a',armor)+'<div class="hand">'+sprite('w',sword)+'</div></div>':''
+ const portraitHTML=doll71(s.r,s.sex70,armor,sword)
  const equipment=['w','a'].map(k=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b></div>').join('')
  const canChoose=freeRace()
- actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong>'+ranks[+L.value][rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+t('wins')+' '+s.k+(next?' / '+next:'')+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
+ actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong>'+titles71()[rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+t('wins')+' '+s.k+(next?' / '+next:'')+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
  if(name66()>=0){
  const fame=put65(actions,'details','');fame.className='wide taproom'
  put65(fame,'summary',t('cityRep')+' · '+life66('names',name66()))
@@ -4367,7 +4397,7 @@ function hero(){
  }
  const gains=Object.keys(gate64).filter(k=>gate64[k]===next).map(unlockLabel64)
  if(inns64.slice(1).includes(next))gains.push(t('tavern')+' ×'+(inns64.indexOf(next)+1))
- if(gains.length)line(ranks[+L.value][rank+1],gains.join(' · '))
+ if(gains.length)line(titles71()[rank+1],gains.join(' · '))
  if(!s.k&&s.l>=4&&s.l<15){
  const journal=barnGroup('training64',u64('progress')+' · '+t('level')+' '+s.l)
  const bits=s.study64?.level===s.l?s.study64.bits:0
@@ -6883,7 +6913,7 @@ function online67(){
   add(body,'h3',title);box.scrollTop=0
  }
  function clear(){
-  leaveRoom70();drafts70={};selected70='world';$('chat70').hidden=true
+  ++serial71;stamp71='';draft71={};badges71({});leaveRoom70();drafts70={};selected70='world';$('chat70').hidden=true
   forgetSession()
   epoch++;session=me=null;pendingName='';rev=offset=0;lastZone=null
   near.hidden=true;gate.textContent='Гра онлайн';login()
@@ -6961,9 +6991,10 @@ function online67(){
    await refreshing
    if(turn!==epoch)throw Error('Сеанс завершено.')
   }
+  const social=op.startsWith('social/')
   const isChat=op.startsWith('chat/')
   const isMarket=op.startsWith('market/')
-  const result=await request('/rest/v1/rpc/'+(isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
+  const result=await request('/rest/v1/rpc/'+(social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
   if(epoch!==turn)throw Error('Сеанс завершено.')
   return result
  }
@@ -7052,10 +7083,65 @@ function online67(){
    add(body,'small','Це буде твій нік для входу. Пароль залишається той самий.')
    button('Вийти на площу онлайн',async()=>{
     const v=nickname(name.value)
-    me=await rpc('join',{name:v});rememberNick();home();beat()
+    me=await rpc('join',{name:v});rememberNick();home();beat();sync71()
    })
    button('Вийти з акаунта',logout)
-  }else{me=p;rememberNick();home();beat()}
+  }else{me=p;rememberNick();home();beat();sync71()}
+ }
+ const social71=(op,arg={})=>rpc('social/'+op,arg)
+ let view71=null,unread71={},draft71={},stamp71='',working71=false,serial71=0
+ const inbox71=$('inbox71')
+ function look71(){
+  return hasSex70()?{sex:s.sex70,race:s.r,job:s.c,level:s.l,wins:s.k,armor:dressed('a'),weapon:dressed('w'),fires:s.beacons||0}:undefined
+ }
+ function badges71(data){
+  unread71=data.unread||{}
+  const mail=Object.values(unread71).reduce((a,b)=>a+b,0),pending=data.requests||0
+  const label=[pending?'Запити в друзі · '+pending:'',mail?'Нові листи · '+mail:''].filter(Boolean).join('   •   ')
+  inbox71.textContent=label;inbox71.hidden=!label
+  for(const el of body.querySelectorAll?.('.notify71')||[])el.textContent=label
+ }
+ async function sync71(){
+  if(!me||working71||document.hidden)return
+  const own=me,seq=++serial71,look=look71(),key=JSON.stringify(look)
+  working71=true
+  try{
+   const data=await social71('sync',key===stamp71?{}:{look})
+   if(seq!==serial71||own!==me)return
+   stamp71=key;badges71(data)
+   const thread=view71
+   if(thread&&unread71[thread.id]&&!busy&&box.open)await thread.refresh()
+  }catch{}finally{working71=false}
+ }
+ function summary71(){
+  const tag=add(body,'div',inbox71.textContent);tag.className='notify71'
+ }
+ async function showLook71(p,back,post){
+  const holder=add(body,'div','');holder.className='sheet71'
+  let a=p.id===me.id?look71():null
+  if(!a)try{a=await social71('view',{id:p.id})}catch{}
+  if(!holder.isConnected)return
+  if(a?.level){
+   const rank=milestones.filter(n=>a.wins>=n).length-1
+   const heading=add(holder,'div','');heading.className='person70'
+   if(art)face70(add(heading,'i',''),a.race,a.sex)
+   add(heading,'b',titles71(a.sex)[rank]+' · '+t('level')+' '+a.level)
+   add(holder,'div',description71(a.race,a.job,a.sex))
+   if(art)holder.insertAdjacentHTML('beforeend',doll71(a.race,a.sex,a.armor,a.weapon))
+   add(holder,'div',gearName('a',a.armor,a.race)+' · '+gearName('w',a.weapon,a.race))
+   add(holder,'small',t('wins')+' · '+a.wins+'   ✦   '+t('saga')+' · '+a.fires+'/5')
+  }else{
+   if(post?.sex!=null){
+    if(art)face70(add(holder,'i',''),post.race,post.sex)
+    add(holder,'b',description71(post.race,post.profession,post.sex))
+   }
+   add(holder,'small','Повний образ поки недоступний. Він з’явиться після входу гравця з вибраною статтю в оновленій грі.')
+  }
+ }
+ async function inspect71(p,back){
+  page(who(p),back)
+  await showLook71(p,back)
+  if(p.accepted)button('Листування',()=>chat(p))
  }
  const who=p=>p.name+' #'+p.id
  function home(){
@@ -7064,6 +7150,8 @@ function online67(){
   add(body,'small','Вхід за ніком · '+me.name+(device?' · Автовхід увімкнено':''))
   if(device)button('Забути мене на цьому пристрої',()=>{forgetSession();home();say('Після перезапуску знадобиться пароль.')})
   $('chat70').hidden=!onSquare()
+  summary71()
+  button('Мій профіль',()=>inspect71(me,home))
   button('Чат',()=>discuss70())
   button('Міська біржа · таверни й замки',exchange)
   button('Герой у хмарі',cloud)
@@ -7165,7 +7253,8 @@ function online67(){
   for(const v of rows.slice(0,8)){
    const block=add(body,'section','')
    add(block,'b',(v.fresh?'✦ ':'')+v.title)
-   add(block,'small',who({...v,id:v.pid})+' · '+(inn?'Обідів '+v.visits:crest(v.visits)+' · Замовлень '+v.fund))
+   button(who({...v,id:v.pid})+' ›',()=>inspect71({...v,id:v.pid},()=>directory(k,z,filter,start)),block).className='peer71'
+   add(block,'small',(inn?'Обідів '+v.visits:crest(v.visits)+' · Замовлень '+v.fund))
    const why=job<0?'Сьогодні роботи завершено':inn?w.meal?'Обід уже був':w.coins<4?'Потрібно 4 ◇':'':w.contract?'Замкову роботу вже виконано':!v.fund?'Немає замовлень':''
    if(why)add(block,'small',why)
    else button(inn?'Пообідати · −4 ◇, потім +5 ◇':jobs68[job]+' · +'+(17+w.bonus)+' ◇',async()=>{
@@ -7192,7 +7281,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'0.70.0',state:s}
+   const data={app:'draconia',format:1,version:'0.71.0',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })
@@ -7230,9 +7319,14 @@ function online67(){
   lastZone=z;offset=start
   page(city()+' · '+count(v.total),home)
   if(!v.total)add(body,'small','Зараз тут лише ти. Друзів можна знайти й в інших містах.')
-  for(const p of v.people)button(who(p)+' · Запросити',async()=>{
+  for(const p of v.people)button(who(p)+' ›',async()=>{
+   const peer=(await rpc('friends')).find(x=>x.id===p.id)
+   await inspect71(peer||p,()=>town(start))
+   if(peer){if(!peer.accepted)button('Друзі й листи',friends);return}
+   button('Запросити до друзів',async()=>{
    if(!window.confirm('Запросити '+who(p)+' до друзів?'))return
    await rpc('invite',{id:p.id});await friends()
+   })
   })
   if(offset)button('‹ Попередні',()=>town(Math.max(0,start-8)))
   if(start+8<v.total)button('Наступні ›',()=>town(start+8))
@@ -7243,7 +7337,7 @@ function online67(){
  let panel70=null,timer70=null,drafts70={},selected70='world'
  function leaveRoom70(){
   if(timer70!==null)clearInterval(timer70)
-  timer70=null;panel70=null
+  view71=null;timer70=null;panel70=null
  }
  function tiny70(label,fn,where=body){
   const el=button(label,fn,where);el.className='minor70';return el
@@ -7262,7 +7356,7 @@ function online67(){
    if(id===room)tab.className='on'
    if(id==='city'&&!onSquare()){tab.disabled=true;tab.textContent='Місто · на площі'}
   }
-  button('Приватні',friends,tabs)
+  button('Приватні',friends,tabs);summary71()
   add(body,'small',room==='city'?city()+' · лише на площі':room==='trade'?'Пропозиції й замовлення. Оплата через біржу.':room==='help'?'Запитай поради або допоможи новачку.':'Спільний канал п’яти міст.')
   const stream=add(body,'div','');stream.className='stream70';stream.setAttribute('role','log')
   const form=add(body,'div','');form.className='talk70'
@@ -7311,12 +7405,10 @@ function online67(){
    }catch(e){if(live()&&seq===state.serial)notice.textContent=e.message}
    finally{state.working=false}
   }
-  function showAuthor(n){
+  async function showAuthor(n){
    const own=n.author===me.id
    page(who({id:n.author,name:n.name}),back)
-   const card=add(body,'div','');card.className='person70'
-   if(n.sex!=null&&art)face70(add(card,'i',''),n.race,n.sex)
-   add(card,'b',[n.sex==null?'':text70(n.sex?'f':'m'),races[n.race]?t(races[n.race]):'',classes[n.profession]?t(classes[n.profession]):''].filter(Boolean).join(' · '))
+   await showLook71({id:n.author},back,n)
    add(body,'p',n.body)
    if(own){
     button('Видалити моє повідомлення',async()=>{
@@ -7363,11 +7455,14 @@ function online67(){
 
  async function friends(){
   const rows=await rpc('friends')
+  await sync71()
   page('Друзі й листи',home)
   if(!rows.length)add(body,'small','Запропонуй дружбу іншому герою на площі.')
   for(const p of rows){
    const group=add(body,'section',''),id=p.id
-   add(group,'b',who(p)+(p.zone!=null?' · '+cities[p.zone][+L.value]:''))
+   button(who(p)+' ›',()=>inspect71(p,friends),group).className='peer71'
+   if(p.zone!=null)add(group,'small',cities[p.zone][+L.value])
+   if(unread71[id])add(group,'b','Нові листи · '+unread71[id])
    if(p.accepted)button('Листування',()=>chat(p),group)
    else if(p.incoming)button('Прийняти',async()=>{await rpc('accept',{id});await friends()},group)
    else add(group,'small','Запрошення надіслано')
@@ -7378,21 +7473,42 @@ function online67(){
   }
   button('Оновити',friends)
  }
- async function chat(p,notes){
-  const id=p.id,rows=notes||await rpc('chat',{id})
+ async function chat(p){
+  const id=p.id
+  ++serial71
+  const data=await social71('chat',{id})
+  badges71(data)
   page(who(p),friends)
+  button('Профіль · '+p.name,()=>inspect71({...p,accepted:true},()=>chat(p))).className='peer71'
   add(body,'small','Останні 50 листів · до 240 символів. Не публікуй особисті дані.')
   const field=input('Новий лист','text',240)
+  field.value=draft71[id]||''
+  field.oninput=()=>draft71[id]=field.value
   button('Надіслати',async()=>{
    const text=field.value.trim()
-   if(text)await chat(p,await rpc('send',{id,text}))
+   if(text)await refresh(text)
   })
-  button('Оновити листи',async()=>{if(!field.value||window.confirm('Відкинути чернетку?'))await chat(p)})
-  for(const n of rows.slice().reverse()){
-   const row=add(body,'section','')
-   add(row,'small',(n.mine?'Я':p.name)+' · '+new Date(n.at).toLocaleString())
-   add(row,'p',n.text)
+  button('Оновити листи',()=>refresh())
+  const list=add(body,'div','')
+  const thread=view71={id,refresh}
+  function show(rows){
+   list.replaceChildren()
+   for(const n of rows.slice().reverse()){
+    const row=add(list,'section','')
+    const label=(n.mine?'Я':p.name)+' · '+new Date(n.at).toLocaleString('uk-UA')
+    if(n.mine)add(row,'small',label)
+    else button(label,()=>inspect71({...p,accepted:true},()=>chat(p)),row).className='peer71'
+    add(row,'p',n.text)
+   }
   }
+  async function refresh(text){
+   const seq=++serial71
+   const d=await social71(text?'send':'chat',text?{id,text}:{id})
+   if(view71!==thread||seq!==serial71)return
+   if(text&&field.value.trim()===text){field.value='';delete draft71[id]}
+   badges71(d);show(d.letters)
+  }
+  show(data.letters)
  }
  async function open(fn){
   if(busy)return
@@ -7414,12 +7530,17 @@ function online67(){
  $('chat70').textContent=text70('chat')+' ›'
  $('chat70').onclick=()=>open(()=>discuss70())
  box.onclose=()=>{leaveRoom70();if(!session)body.replaceChildren()}
+ inbox71.onclick=()=>open(friends)
+ inbox71.hidden=true
+ setInterval(()=>{if(!busy)sync71()},15000)
+ document.addEventListener?.('visibilitychange',()=>{if(!busy)sync71()})
  setInterval(beat,40000)
  document.addEventListener?.('visibilitychange',beat)
  let previous=''
  return ()=>{
   $('chat70').hidden=!me||!onSquare()
   $('chat70').textContent=text70('chat')+' ›'
+  if(me&&!busy&&JSON.stringify(look71())!==stamp71)sync71()
   const place=onSquare()?String(s.zone):'-'
   if(previous===place)return
   previous=place;near.hidden=true
