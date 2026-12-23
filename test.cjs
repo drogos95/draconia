@@ -22,7 +22,7 @@ L.value=1;openPage('bag');tap('relic2');tap('relic6');assert.equal(max(),44);ass
 s.h=max();tap('relic6');assert.equal(s.h,40);tap('relic5')
 openPage('forge');s.jobs=4;s.smith=0;tap('work');assert.equal(s.g,1007)
 tap('refine0');tap('refine0');assert(btn('refine0').disabled)
-s.e={b:true,h:200,type:'ogre',phase:2,full:200};render();assert($('notice').textContent.includes('повітря'))
+s.e={b:true,h:200,type:'ogre',phase:2,full:200};render();assert($('notice').textContent.includes('Полум’я'))
 tap('shield');tap('attack');assert.equal(s.guard,1);assert(!danger())
 s.e.h=1;tap('attack');assert.equal(s.scales,1);assert.equal(s.q,2);assert(freeRace());assert.equal(s.worn.length,3)
 openPage('hero');tap(classes[1]);assert.equal(s.c,1)
@@ -60,4 +60,51 @@ for(let k=0;k<200;k++){
 console.log({k:s.k,rank:ranks[1][rankIndex()],walks,healed,duels,hits,days,minHP,cash:s.cash,renown:s.renown})
 
 assert.equal(s.k,200)
+})
+
+test(function fiveBeacons(){
+ L.value=1;motion=false;Math.random=()=>.5
+ const btn=id=>actions.children.find(e=>e.dataset.id===id)
+ function tap(id){const el=btn(id);assert(el&&!el.disabled,id);el.onclick()}
+ function travel(to){
+  openPage('travel');actions.children[0].children[0].children[to].onclick()
+  actions.children[0].children[1].children[0].onclick();assert.equal(s.zone,to)
+ }
+ function claim(){
+  openPage('tasks');const prev=s.beacons;tap('claimLight')
+  assert.equal(s.beacons,prev+1);claimLight();assert.equal(s.beacons,prev+1)
+ }
+ openPage('square');document.getElementById('menu').firstChild.children.find(e=>e.dataset.id==='saga').onclick();assert.equal(s.place,'tasks')
+ function fight(id){
+  openPage('wild');tap(id);assert(s.e)
+  while(s.e)tap(s.m?'fire':'attack')
+  assert(!s.dead)
+ }
+ s.h=1;openPage('tavern');tap('cheap');assert.equal(s.h,35)
+ fight('forest');claim();assert.equal(s.familiar,0)
+ openPage('forge');tap('work');assert(!s.litReady)
+ travel(1);let g=s.g;openPage('forge');tap('work');assert.equal(s.g-g,8)
+ claim();assert.equal(s.shards,4)
+ travel(2);g=s.g;openPage('wild');tap('hunt');assert.equal(s.g-g,14)
+ claim();openPage('crew');tap('pet1');assert.equal(s.familiar,1)
+ travel(3);s.l=10;s.h=max();s.m=3;s.x=0
+ fight('dungeon');assert.equal(s.x,Math.round((2+8+40+6+10)*1.36*1.04*1.25))
+ claim();assert.equal(s.scales,2)
+ travel(4);s.l=15;s.h=max();s.m=3;s.w=1;s.a=1;s.famXP[1]=14
+ fight('dragon');assert.equal(s.beacons,5);assert.equal(s.zone,0)
+ assert.equal(s.scales,3);assert.equal(petLv(1),2)
+ openPage('crew');tap('pet2');assert.equal(s.familiar,2)
+ for(let lang=0;lang<5;lang++){
+  L.value=lang
+  for(let n=0;n<=5;n++){s.beacons=n;openPage('tasks');openPage('crew')}
+ }
+ function counter(k,guard,magic){
+  Object.assign(s,{k,guard,m:3,h:100,r:0,c:0,familiar:-1,e:{b:true,h:200,full:300,phase:2,type:'ogre'}})
+  render();assert($('notice').textContent.includes(t('warn'+k)))
+  tap(magic?'fire':'attack');assert(!danger());return s.e.h
+ }
+ counter(0,0,false);const burned=s.h;counter(0,1,false);assert(s.h>burned)
+ counter(1,0,false);assert.equal(s.m,2);counter(1,1,false);assert.equal(s.m,3)
+ const healed=counter(2,0,false);assert.equal(healed-counter(2,0,true),25)
+ console.log('PASS all five chapters, travel, one-time rewards, pets, level-up, rebirth, three dragon counters')
 })

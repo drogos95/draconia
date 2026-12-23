@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.21.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.22.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -246,10 +246,23 @@ footer button.on svg{filter:drop-shadow(0 0 6px #f3b64052)}
 .stock,.stock span{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .stock{gap:6px 16px;font-size:14px;color:#e8d5af}
 .stock .relicArt{width:25px;height:25px}
+
+#banner.art.opponent[data-opponent=boss]:before,.petArt{background-image:url(@@10c2fc8984d88c43c465b57b6cc94c73521080e60f77d115bca155a9676bf448.webp@@);background-size:300% 200%;background-position:var(--beast,0%) 0}
+#banner.art.opponent[data-opponent=boss]:before{aspect-ratio:1;right:4%;border-radius:8px;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 91%,transparent)}
+#actions>button.familiar{display:flex;align-items:center;text-align:left;gap:14px;padding:11px}
+.petArt{display:block;width:66px;height:66px;flex:none;border-radius:50%;border:2px solid #ad925f;background-origin:border-box}
+.familiar b,.beacon b{font:600 17px Georgia,serif;color:#f1d19a}
+#actions .familiar small,.familiar em{display:block;margin-top:4px;font:14px/1.35 system-ui;color:#c9d9d6}
+.familiar em{color:#f0ca85}
+.beacon{background:linear-gradient(125deg,#2c382e,#13252b);border:1px solid #756346;border-radius:12px;padding:15px}
+#actions .beacon p{margin:6px 0 0}
+#actions button[data-id=claimLight]{grid-column:1/-1;color:#f8d391;border:1px solid #c09454!important}
+#local{display:block;color:#ecc78c;font-size:14px;margin-top:6px}
+#local:empty{display:none}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
-<div id=banner><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><div role=status id=notice></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.21.0 · Offline</small></dialog>
+<div id=banner><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.22.0 · Offline</small></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -267,19 +280,25 @@ s.place=s.place||'square';s.property=s.property||0;s.smith=s.smith||0;s.sp=s.sp|
 function go(k){if(k==='square'&&s.place!=='square'){s.visits=(s.visits||0)+1;if(s.squareNews?.seen)delete s.squareNews;if(s.squareNews?.zone===s.zone)s.squareNews.seen=true} s.place=k;s.msg=k;s.detail=''}
 function clock(){let now=Date.now(),day=Math.floor(now/period);if(day>s.day){if(s.turns<=3)s.b+=Math.floor(s.b*.02);s.day=day;s.tickets=3;s.turns=13;s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}settle(now)}
 function remaining(){let n=Math.ceil((period-Date.now()%period)/60000);return Math.floor(n/60)+'h '+n%60+'m'}
-let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};s.e.full=s.e.h;s.msg=b?'boss':type;s.detail=''}function hit(magic=false){if(magic)s.m--;let d=(magic?10+(s.r===1?5:0):0)+5+s.l*2+s.w*4+Math.min(15,s.k)+(s.c===0?3:0)+(magic&&s.c===1?7:0)+(s.c===2&&Math.random()<0.25?9:0)+Math.floor(Math.random()*5);d+=boost(0)*2+(magic?boost(7)*4:0);if(!magic&&s.r===3)d+=4;if(magic&&s.r===4)d+=s.h*2<=max()?8:3;if(s.r===5)s.h=Math.min(max(),s.h+3);s.e.h-=d;if(s.e.h<=0){if(s.e.mentor){s.x-=need();s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){navGroup='city';s.k++;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+ranks[+L.value][rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1"}else{
- s.q++
+let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};s.e.full=s.e.h;s.msg=b?'boss':type;s.detail=''}function hit(magic=false){if(magic)s.m--;let d=(magic?10+(s.r===1?5:0):0)+5+s.l*2+s.w*4+Math.min(15,s.k)+(s.c===0?3:0)+(magic&&s.c===1?7:0)+(s.c===2&&Math.random()<0.25?9:0)+Math.floor(Math.random()*5);d+=boost(0)*2+(magic?boost(7)*4:0);if(!magic&&s.r===3)d+=4;if(magic&&s.r===4)d+=s.h*2<=max()?8:3;if(s.r===5)s.h=Math.min(max(),s.h+3);d+=bond(0)+(magic?3*bond(2):0)+(s.e.b&&s.zone===4?5:0);s.e.h-=d;if(s.e.h<=0){if(s.e.mentor){s.x-=need();s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';s.k++;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+ranks[+L.value][rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+ trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  const gg=Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
- const xp=Math.round(((s.r===0?2:0)+8+s.l*4+tough*2+(s.e.deep?10:0))*benefit()*(1+.08*boost(3)))
+ const xp=Math.round(((s.r===0?2:0)+8+s.l*4+tough*2+(s.e.deep?10:0))*benefit()*(1+.08*boost(3)+.04*bond(1))*(s.e.deep&&s.zone===3?1.25:1))
  const prev=s.x
  s.g+=gg;s.x+=xp
  if(s.l===15)s.x=Math.min(s.x,need())
  const drop=takeLoot(s.e.type,s.e.deep),potion=Math.random()<.18
  if(potion)s.p++
  s.msg='victory';s.detail='+'+gg+' ⬡ · +'+(s.x-prev)+' XP'+(potion?' · '+t('potion')+' +1':'')+(drop?'\n'+drop:'')
- }s.e=null;s.guard=0;return}let a=(s.e.b?10+Math.min(18,s.k)+Math.floor(s.k*.14):2+s.l+Math.floor(Math.max(0,foes.indexOf(s.e.type))*.7))+Math.floor(Math.random()*4);
- if(s.e.b){if(danger())a+=Math.ceil(a*.55);s.e.phase=(s.e.phase||0)+1}
+ }
+ if(s.familiar>=0){const i=s.familiar,old=petLv(i);s.famXP[i]=Math.min(60,s.famXP[i]+(s.e.b?5:1));if(petLv(i)>old)s.detail+='\n'+t('pet'+i)+' · '+t('level')+' '+petLv(i)}
+ s.e=null;s.guard=0;return}let a=(s.e.b?10+Math.min(18,s.k)+Math.floor(s.k*.14):2+s.l+Math.floor(Math.max(0,foes.indexOf(s.e.type))*.7))+Math.floor(Math.random()*4);
+ if(s.e.b){if(danger()){
+ if(wyrm()===0)a+=Math.ceil(a*.55)
+ if(wyrm()===1&&!s.guard)s.m=Math.max(0,s.m-1)
+ if(wyrm()===2&&!magic)s.e.h=Math.min(s.e.full,s.e.h+Math.ceil(s.e.full*.05))
+ }s.e.phase=(s.e.phase||0)+1}
  a=Math.max(1,a-s.a*2-boost(4)+(s.e.deep?3:0));if(s.guard>0){a=Math.max(1,Math.floor(a/3));s.guard--;}s.h-=a;s.detail=`−${d} / −${a} HP`;if(s.h<=0){if(s.e.mentor){s.e=null;s.h=1;s.guard=0;s.msg='lost';s.detail='';return}s.e=null;s.guard=0;s.g=Math.floor(s.g/2);s.h=0;s.dead=true;s.sp=0;s.msg='dead';s.detail=''}}
 const words=(...a)=>a[+L.value];
 s.crew=s.crew||[];s.exReports=s.exReports||[];
@@ -357,6 +376,7 @@ function portrait(foe){
  const kind=foe||(post?s.lastEnemy:null)
  const i=foes.indexOf(kind),bar=$('banner')
  bar.dataset.opponent=i<0?'':kind
+ if(kind==='boss')bar.style.setProperty('--beast',((s.msg==='rebirth'&&!s.e?(s.k+2)%3:wyrm())*50)+'%')
  if(i<0)return
  if(art)bar.className='art opponent'+(post?' result':'')
  const coords=[['1.49254% 0.60218%', '206.34921% 428.17460%'], ['98.50746% 0.60218%', '206.34921% 428.17460%'], ['1.49254% 33.11971%', '206.34921% 428.17460%'], ['98.50746% 33.11971%', '206.34921% 428.17460%'], ['1.49254% 65.83797%', '206.34921% 428.17460%'], ['98.50746% 65.83797%', '206.34921% 428.17460%'], ['1.49254% 98.55623%', '206.34921% 428.17460%'], ['98.50746% 98.55623%', '206.34921% 428.17460%']][i];bar.style.setProperty('--portraitPos',coords[0]);bar.style.setProperty('--portraitSize',coords[1])
@@ -395,6 +415,7 @@ function scenic(){
  }
  lastScene=key
  if(s.place!=='travel')target=null
+ $('local').textContent=s.place==='square'&&!s.dead&&!s.e?'◆ '+t('perk'+s.zone):''
  if(s.place==='square'&&!s.dead&&!s.e)$('desc').textContent=describeTown()
  $('hud').style.setProperty('--health',s.h/max()*100+'%')
  $('hud').style.setProperty('--xp',Math.min(1,s.x/need())*100+'%')
@@ -436,6 +457,7 @@ function drawMap(){
  box.append(pad)
  const info=document.createElement('div');info.className='plan'
  info.innerHTML='<div class="line"><span>'+t('ticket')+' <b>'+s.tickets+'/3</b></span><span>'+t('visited')+' <b>'+s.visited.length+'/5</b></span></div><p>'+(chosen?city()+' → '+cities[target][+L.value]:t('here')+' · '+city())+'</p><small>'+(!have?t('noRoute'):chosen?t('forest')+' · '+t('level')+' '+(1+target*3)+' &nbsp; / &nbsp; '+t('costs')+' · 1 '+cost:t('choose'))+'</small>'
+ info.innerHTML+='<p>◆ '+t('perk'+(chosen?target:s.zone))+'</p>'+(s.beacons<5?'<small>'+t('saga')+' → '+cities[s.beacons][+L.value]+'</small>':'')
  let start=document.createElement('button');start.className='on';start.textContent=chosen?t('leave')+' → '+t('n'+target):t('square');start.disabled=chosen&&!have
  start.onclick=()=>{
  if(moving||s.place!=='travel'||s.e||s.dead)return
@@ -500,7 +522,7 @@ const city=()=>cities[s.zone][+L.value], props=['estate','cottage','farm','castl
 const line=(label,val)=>actions.insertAdjacentHTML('beforeend','<div class="line"><span>'+label+'</span><b>'+val+'</b></div>')
 const heading=k=>'<h3>'+t(k)+'</h3>'
 function openPage(k){if(moving||s.e||s.dead)return;go(k);render();scrollTo(0,0)}
-function row(k,h='',parent=actions){let a=document.createElement('button');a.className='row';a.dataset.id=k;a.innerHTML=icon(k)+'<span><b>'+t(k)+'</b><small>'+h+'</small></span><i>›</i>';a.onclick=()=>openPage(k);parent.append(a)}
+function row(k,h='',parent=actions){let a=document.createElement('button');a.className='row';a.dataset.id=k;a.innerHTML=icon(k==='saga'?'tasks':k)+'<span><b>'+t(k)+'</b><small>'+h+'</small></span><i>›</i>';a.onclick=()=>openPage(k==='saga'?'tasks':k);parent.append(a)}
 const people=[["Рута", "Ruta", "Скидка? Сначала подружимся.", "Знижка? Спершу потоваришуймо.", "A discount? Let's be friends first.", "Rabat? Najpierw się zaprzyjaźnijmy.", "Rabatt? Erst werden wir Freunde."], ["Ясен", "Yasen", "За мной шёл волк. До первого кабана.", "За мною йшов вовк. До першого кабана.", "A wolf followed me until it spotted a boar.", "Wilk szedł za mną, aż zobaczył dzika.", "Ein Wolf folgte mir, bis er einen Eber sah."], ["Ная", "Naya", "На юге швартуемся прямо у рынка.", "На півдні швартуємось біля самого ринку.", "Down south we moor beside the market.", "Na południu cumujemy przy targu.", "Im Süden legen wir am Markt an."], ["Ульф", "Ulf", "На севере даже у ветра есть борода.", "На півночі навіть вітер має бороду.", "Up north even the wind has a beard.", "Na północy nawet wiatr ma brodę.", "Im Norden hat sogar der Wind einen Bart."], ["Грета", "Greta", "За пять смен у горна я начинаю слышать музыку.", "За п’ять змін біля горна я починаю чути музику.", "Five shifts at the forge and I hear music.", "Po pięciu zmianach w kuźni słyszę muzykę.", "Nach fünf Schichten höre ich Musik."], ["Арден", "Arden", "Наставник ждёт тебя в родном городе.", "Наставник чекає на тебе в рідному місті.", "Your mentor waits in your home city.", "Mistrz czeka w rodzinnym mieście.", "Dein Meister wartet in deiner Heimatstadt."], ["Лея", "Lea", "У западных сосен есть память. И уши.", "Західні сосни мають пам’ять. І вуха.", "Western pines have memories. And ears.", "Zachodnie sosny mają pamięć. I uszy.", "Die Kiefern im Westen haben Ohren."], ["Самір", "Samir", "Мой корабль быстрее слухов. Почти.", "Мій корабель швидший за чутки. Майже.", "My ship outruns gossip. Almost.", "Mój statek wyprzedza plotki. Prawie.", "Mein Schiff ist schneller als Gerüchte. Fast."], ["Фрея", "Freya", "Проверим, кто быстрее? Без синяков.", "Перевіримо, хто спритніший? Без синців.", "A friendly match? No bruises.", "Sparing bez siniaków?", "Ein Duell ohne blaue Flecken?"], ["Оран", "Oran", "Пещера дракона на востоке. Дождись 15 уровня.", "Печера дракона на сході. Дочекайся 15 рівня.", "The dragon waits in the east at level 15.", "Smok czeka na wschodzie od poziomu 15.", "Im Osten wartet ab Stufe 15 der Drache."], ["Левко", "Levko", "За ужин спою. За два помолчу.", "За вечерю заспіваю. За дві помовчу.", "One meal buys a song. Two buy silence.", "Za kolację śpiewam. Za dwie milczę.", "Für ein Essen singe ich. Für zwei schweige ich."], ["Крук", "Kruk", "Сова знает дорогу. Я просто иду следом.", "Сова знає дорогу. Я просто йду слідом.", "The owl knows the way. I just follow.", "Sowa zna drogę. Ja tylko idę za nią.", "Die Eule kennt den Weg. Ich folge ihr."], ["Зара", "Zara", "Зелье лечит раны. От похмелья не поможет.", "Зілля лікує рани. Від похмілля не врятує.", "Potions heal wounds, not hangovers.", "Eliksiry leczą rany, kaca nie.", "Tränke heilen Wunden, keinen Kater."], ["Сивий", "Siv", "Северное сияние? Я просто чихнул.", "Північне сяйво? Я просто чхнув.", "The northern lights? I sneezed.", "Zorza polarna? Tylko kichnąłem.", "Nordlicht? Ich habe nur geniest."], ["Варг", "Varg", "Мои латы ещё помнят жар вулкана.", "Мої лати досі пам’ятають жар вулкана.", "My armour remembers the volcano’s heat.", "Moja zbroja pamięta żar wulkanu.", "Meine Rüstung erinnert sich an den Vulkan."]]
 const citizenRanks=[10,6,2,7,5,9,15,12,8,23,1,3,4,26,21]
 let visiting=null,reply='',playing=false
@@ -648,12 +670,91 @@ function visitChance(){
  return Math.min(.97,(.55+s.tav*.055+Math.min(.21,s.renown/400))/(1+Math.pow(Math.max(0,s.rate-fair)/3,2)))
 }
 const danger=()=>!!s.e?.b&&(s.e.phase||0)%3===2
-const bossLife=()=>150+Math.min(240,s.k*9)+Math.round(1.35*s.k)
+const bossLife=()=>190+Math.min(200,s.k*9)+Math.round(1.35*s.k)
 const benefit=()=>1+s.zone*.12+Math.min(.55,s.k*.018)
+
+for(const rec of `saga|Пять огней|П’ять вогнів|Five Beacons|Pięć ogni|Fünf Leuchtfeuer
+petList|Спутники|Вихованці|Familiars|Chowańce|Begleiter
+pet0|Серый волк|Сірий вовк|Grey wolf|Szary wilk|Grauwolf
+pet1|Сипуха|Сипуха|Barn owl|Płomykówka|Schleiereule
+pet2|Дракончик|Драконя|Hatchling|Smoczątko|Drachenjunges
+follow|Взять с собой|Взяти з собою|Take along|Zabierz|Mitnehmen
+chapter|Глава|Розділ|Chapter|Rozdział|Kapitel
+claimLight|Зажечь огонь|Запалити вогонь|Light the beacon|Rozpal ogień|Feuer entzünden
+wyrm0|Жарокрыл|Жарокрил|Emberwing|Żaroskrzydły|Glutflügel
+wyrm1|Иней|Іній|Rime|Szron|Raureif
+wyrm2|Терновник|Терен|Briar|Cierń|Dorn
+warn0|Пламя • +55% урона. Подними щит.|Полум’я • +55% шкоди. Підніми щит.|Flame • +55% damage. Raise a shield.|Ogień • +55% obrażeń. Unieś tarczę.|Feuer • +55% Schaden. Schild heben.
+warn1|Стужа • потеря 1 MP. Щит спасёт ману.|Мороз • втрата 1 MP. Щит збереже ману.|Frost • lose 1 MP unless shielded.|Mróz • tracisz 1 MP bez tarczy.|Frost • ohne Schild verlierst du 1 MP.
+warn2|Корни лечат дракона. Атакуй огнём.|Коріння лікує дракона. Атакуй вогнем.|Roots heal the dragon. Use fire.|Korzenie leczą smoka. Użyj ognia.|Wurzeln heilen den Drachen. Nutze Feuer.
+perk0|Сонная сова • +35 HP за 3 ⬡|Сонна сова • +35 HP за 3 ⬡|Sleepy Owl • +35 HP for 3 ⬡|Senna Sowa • +35 HP za 3 ⬡|Schlafende Eule • +35 HP für 3 ⬡
+perk1|Кузница • +3 ⬡ за работу|Кузня • +3 ⬡ за роботу|Forge • +3 ⬡ per job|Kuźnia • +3 ⬡ za pracę|Schmiede • +3 ⬡ je Auftrag
+perk2|Охота • двойная плата|Полювання • подвійна плата|Hunt • double pay|Polowanie • podwójna zapłata|Jagd • doppelter Lohn
+perk3|Подземелье • +25% XP|Підземелля • +25% XP|Dungeon • +25% XP|Lochy • +25% XP|Verlies • +25% XP
+perk4|Пещера • +5 урона дракону|Печера • +5 шкоди дракону|Cave • +5 damage against dragons|Jaskinia • +5 obrażeń smokom|Höhle • +5 Schaden gegen Drachen
+story0|В полночь погасли сигнальные огни. Верни из леса фитиль, который унёс волк.|Опівночі згасли сигнальні вогні. Поверни з лісу ґніт, який потягнув вовк.|At midnight the beacons went dark. Recover the wick a wolf stole in the forest.|O północy zgasły ognie. Odzyskaj knot zabrany przez wilka w lesie.|Um Mitternacht erloschen die Feuer. Hol den Docht vom Wolf im Wald zurück.
+story1|У западного маяка сломана чаша. Помоги кузнецу выковать новую.|У західного маяка тріснула чаша. Допоможи ковалю викувати нову.|The western beacon bowl cracked. Help the smith forge a new one.|Czara pękła. Pomóż kowalowi wykuć nową.|Die westliche Feuerschale ist geborsten. Hilf dem Schmied.
+story2|Следы от маяка ведут в камыши. Найди на охоте потерянную карту.|Сліди від маяка ведуть в очерет. Знайди на полюванні загублену мапу.|Tracks lead into the reeds. Find the missing map on a hunt.|Ślady prowadzą w trzciny. Odnajdź mapę na polowaniu.|Spuren führen ins Schilf. Finde die Karte auf der Jagd.
+story3|На карте отмечен ледяной тайник. Одолей его стража в подземелье.|На мапі позначено крижану схованку. Здолай її вартового в підземеллі.|The map marks a frozen cache. Defeat its dungeon guardian.|Mapa wskazuje lodowy skarb. Pokonaj strażnika lochu.|Die Karte zeigt ein Eisversteck. Besiege den Wächter im Verlies.
+story4|В тайнике — яйцо. Согрей его у последнего огня. Сначала победи дракона.|У схованці яйце. Зігрій його біля останнього вогню. Спершу здолай дракона.|An egg! Warm it at the last beacon after defeating the dragon.|Jajo! Ogrzej je przy ostatnim ogniu po pokonaniu smoka.|Ein Ei! Besiege den Drachen und wärme es am letzten Feuer.
+story5|Пять огней горят. Из яйца вылупился новый хранитель дорог.|Усі п’ять вогнів горять. З яйця вилупився новий вартовий доріг.|All five beacons burn. A new guardian of the roads has hatched.|Płonie pięć ogni. Wykluł się nowy strażnik dróg.|Alle fünf Feuer brennen. Ein neuer Wächter ist geschlüpft.`.split('\n')){
+ const [key,...v]=rec.split('|');D[key]=v
+}
+s.beacons=Math.min(5,safeCount(s.beacons))
+s.litReady=s.litReady===true&&s.beacons<4
+s.famXP=Array.from({length:3},(_,i)=>Math.min(60,safeCount(s.famXP?.[i])))
+const petGate=[1,3,5]
+if(!Number.isInteger(s.familiar)||!(s.beacons>=petGate[s.familiar]))s.familiar=-1
+const petLv=i=>1+Math.floor(s.famXP[i]/15)
+const bond=i=>s.familiar===i?petLv(i):0
+const wyrm=()=>s.k%3
+const petText=i=>[t('bonusHit')+' +'+petLv(i),'XP +'+petLv(i)*4+'%',t('fire')+' +'+petLv(i)*3][i]
+const petIcon=i=>art?'<i class="petArt" style="background-position:'+50*i+'% 100%"></i>':''
+function pets(){
+ actions.insertAdjacentHTML('beforeend',heading('petList'))
+ if(!s.beacons){row('tasks',t('saga')+' · '+t('pet0'));return}
+ for(let i=0;i<3;i++){
+ const active=s.familiar===i,locked=petGate[i]>s.beacons
+ const el=document.createElement('button')
+ el.className='wide familiar';el.dataset.id='pet'+i;el.disabled=locked
+ const xp=s.famXP[i]
+ el.innerHTML=petIcon(i)+'<span><b>'+(active?'✓ ':'')+t('pet'+i)+'</b><small>'+(locked?t('saga')+' · '+t('chapter')+' '+petGate[i]:petText(i)+' · '+t('level')+' '+petLv(i)+' · '+(xp===60?'MAX':xp%15+'/15 XP'))+'</small>'+(locked?'':'<em>'+t(active?'unequip':'follow')+'</em>')+'</span>'
+ el.onclick=()=>{if(!locked&&s.place==='crew'&&!s.dead&&!s.e){s.familiar=active?-1:i;render()}}
+ actions.append(el)
+ if(locked)break
+ }
+}
+const taskKey=['forest','forge','hunt','dungeon','dragon']
+const lightReward=()=>[t('pet0'),'4 '+t('dust'),t('pet1'),'2 '+t('scale'),t('pet2')][s.beacons]
+function trackLight(k){
+ if(s.beacons!==s.zone||taskKey[s.beacons]!==k||s.litReady)return
+ if(k==='dragon'){s.beacons=5;return}
+ s.litReady=true
+}
+function claimLight(){
+ const i=s.beacons
+ if(!s.litReady||s.zone!==i||i>=4||s.place!=='tasks'||s.e||s.dead)return
+ s.detail=lightReward()
+ s.litReady=false;s.beacons++;s.msg='reward'
+ if(i===0)s.familiar=0
+ if(i===1)s.shards+=4
+ if(i===3)s.scales+=2
+}
+function saga(){
+ const n=s.beacons,here=n===s.zone
+ actions.insertAdjacentHTML('beforeend',heading('saga')+'<div class="wide beacon"><b>'+[0,1,2,3,4].map(i=>i<n?'◆':'◇').join('  ')+' · '+n+'/5</b><p>'+t('story'+n)+'</p></div>')
+ if(n===5){row('crew',t('pet2'));return}
+ line(cities[n][+L.value],t(taskKey[n]))
+ line(t('reward'),lightReward())
+ if(!here)row('travel',cities[n][+L.value])
+ else if(s.litReady)b('claimLight',claimLight)
+ else row(n===1?'forge':'wild',t(taskKey[n])+(n>=3?' · '+t('level')+' '+(n===3?10:15):''))
+}
 
 function town(){
  townsfolk()
  let m=$('menu');m.innerHTML='<div>'+heading('life')+'</div><div>'+words('<h3>Окрестности</h3>','<h3>Околиці</h3>','<h3>Outskirts</h3>','<h3>Okolice</h3>','<h3>Umland</h3>')+'</div>'
+ if(s.beacons<5)row('saga',(s.litReady?'✓ ': '')+cities[s.beacons][+L.value]+' · '+(s.beacons+1)+'/5',m.firstChild)
  row('yard',ready()?t('ready'):'XP '+s.x+' / '+need(),m.firstChild);row('tavern',t('innHint'),m.firstChild);row('trade',[t('market'),t('forge'),t('banking')].join(' · '),m.firstChild);row('leisure',t('tasks')+' · '+t('fair'),m.firstChild)
  row('wild',t('wildHint'),m.lastChild);row('estate',props.slice(1).map(t).join(' · '),m.lastChild)
 }
@@ -754,6 +855,7 @@ function hero(){
  actions.insertAdjacentHTML('beforeend',rankBook(rank));
  line('XP',s.x+' / '+need())
  if(s.worn.length)line(t('relics'),s.worn.map(i=>t('tr'+i)).join(' · '))
+ if(s.familiar>=0)line(t('pet'+s.familiar),petText(s.familiar))
  optionsRace()
 }
 function bag(){
@@ -800,7 +902,7 @@ function settle(now){
 }
 function rooms(){
  const full=s.h===max()&&s.m===3
- b('cheap',()=>{s.g-=3;s.h=Math.min(max(),s.h+25)},s.g<3||s.h>=max(),' · 3 ⬡ / +25 HP')
+ b('cheap',()=>{s.g-=3;s.h=Math.min(max(),s.h+(s.zone===0?35:25))},s.g<3||s.h>=max(),' · 3 ⬡ / +'+(s.zone===0?35:25)+' HP')
  b('royal',()=>{s.g-=5;s.h=max();s.m=3},s.g<5||full,' · 5 ⬡ / HP + MP')
  if(!s.tav){b('own',()=>{s.g-=100;s.tav=1;news(28);s.tavAt=Date.now()},s.g<100,' · 100 ⬡');return}
  line(t('rate'),s.rate+' ⬡');line(t('chance'),Math.round(visitChance()*100)+'%');line(t('rep'),s.renown)
@@ -829,13 +931,13 @@ const parents={market:'trade',banking:'trade',forge:'trade',tasks:'leisure',fair
 let journal=[],lastMinute=0
 function b(k,fn,disabled=false,extra=''){
  let el=document.createElement('button');el.dataset.id=k
- let hint={dragon:cities[4][+L.value]+' · '+t('level')+' 15',forest:t('level')+' '+(1+s.zone*3),dungeon:t('level')+' '+Math.max(4,1+s.zone*3),fire:'−1 MP'+(boost(7)?' · +'+boost(7)*4:'')+(s.r===4?' · +'+(s.h*2<=max()?8:3):s.r===1?' · +5':''),shield:'−1 MP',potion:'+25 HP · ×'+s.p,flee:'−5 HP',attack:'⚔ '+(5+boost(0)*2+(s.r===3?4:0)+s.l*2+s.w*4+Math.min(15,s.k)+(s.c===0?3:0))+'+',build:t(props[s.property+1]||'castle'),hunt:'+7 '+t('gold'),work:'+'+(5+boost(5)*2+Math.floor((s.smith+1)/5))+' '+t('gold')}[k]
+ let hint={dragon:cities[4][+L.value]+' · '+t('level')+' 15',forest:t('level')+' '+(1+s.zone*3),dungeon:t('level')+' '+Math.max(4,1+s.zone*3),fire:'−1 MP'+(boost(7)||bond(2)?' · +'+(boost(7)*4+3*bond(2)):'')+(s.r===4?' · +'+(s.h*2<=max()?8:3):s.r===1?' · +5':''),shield:'−1 MP',potion:'+25 HP · ×'+s.p,flee:'−5 HP',attack:'⚔ '+(5+bond(0)+(s.e?.b&&s.zone===4?5:0)+boost(0)*2+(s.r===3?4:0)+s.l*2+s.w*4+Math.min(15,s.k)+(s.c===0?3:0))+'+',build:t(props[s.property+1]||'castle'),hunt:'+'+(s.zone===2?14:7)+' '+t('gold'),work:'+'+(5+(s.zone===1?3:0)+boost(5)*2+Math.floor((s.smith+1)/5))+' '+t('gold')}[k]
  if(races.includes(k))hint=skillOf(races.indexOf(k));if(k==='human'||k==='warrior')actions.insertAdjacentHTML('beforeend',heading(k==='human'?'race':'cls'))
  if([classes[s.c],races[s.r],'attack'].includes(k))el.className='on'
  el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled
- el.onclick=()=>{let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy)s.lastEnemy=enemy.b?'boss':enemy.type;fn();if(ready()&&!s.e&&s.msg==='victory')s.msg='ready'
+ el.onclick=()=>{let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy)s.lastEnemy=enemy.b?'boss':enemy.type;fn();if(s.litReady&&s.zone===s.beacons&&['victory','work','hunt'].includes(s.msg))s.detail+='\n◆ '+t('saga')+' → '+t('tasks');if(ready()&&!s.e&&s.msg==='victory')s.msg='ready'
  if(!enemy&&s.e)journal=[]
- if(enemy)journal.unshift(t(k)+'   ·   '+t(enemy.b?'boss':enemy.type)+' −'+Math.min(enemy.full||999,Math.max(0,previous-Math.max(0,enemy.h)))+' HP   ·   '+t('hero')+' '+(s.h>=old?'+':'')+(s.h-old)+' HP')
+ if(enemy)journal.unshift(t(k)+'   ·   '+t(enemy.b?'wyrm'+((s.k+(s.msg==='rebirth'?2:0))%3):enemy.type)+' −'+Math.min(enemy.full||999,Math.max(0,previous-Math.max(0,enemy.h)))+' HP   ·   '+t('hero')+' '+(s.h>=old?'+':'')+(s.h-old)+' HP')
  if(s.e)s.e.before=s.e.h
  
  render();fx(k,enemy?Math.max(0,previous-Math.max(0,enemy.h)):0,s.h-old,s.g-oldGold);if(!!enemy!==!!s.e||wasDead!==s.dead)scrollTo(0,0)}
@@ -857,14 +959,14 @@ function render(){
  const picture=s.dead?'underworld':scenes[p]
  $('banner').dataset.scene=picture
  $('banner').className=art&&(busy||!['hero','travel'].includes(p))?'art':''
- $('title').textContent=s.dead?t('after'):foe?t(foe):p==='square'?city():t(p)
+ $('title').textContent=s.dead?t('after'):foe==='boss'?t('wyrm'+wyrm()):foe?t(foe):p==='square'?city():t(p)
  $('over').textContent=s.dead?'Draconia':foe?t('combat'):p==='square'?words('Городская площадь','Міська площа','Town square','Plac miejski','Marktplatz'):city()
  portrait(foe)
  $('desc').textContent=busy||['square','hero','bag','market'].includes(p)?'':p==='wild'?t('out'):descriptions[p]?words(...descriptions[p]):''
  $('notice').className=s.e?'duel':''
  $('notice').hidden=!busy&&[p,'welcome','square',...races,...classes].includes(s.msg)
  $('notice').textContent=s.e?'HP '+s.e.h+' / '+(s.e.full||s.e.h)+'    •    MP '+s.m+'/3    •    '+t('shield')+' ×'+s.guard:(t(s.msg)||'')+' '+s.detail
- if(danger())$('notice').textContent+='\n🔥 '+t('breath')
+ if(danger())$('notice').textContent+='\n'+['🔥 ','❄ ','❧ '][wyrm()]+t('warn'+wyrm())
  if(s.e)$('notice').insertAdjacentHTML('beforeend','<progress aria-label="'+t(foe)+' HP" max="'+(s.e.full||s.e.h)+'" value="'+s.e.h+'"></progress>')
  $('folk').hidden=true;if(p!=='square'||busy){visiting=null;reply='';playing=false}
  $('menu').replaceChildren();actions.replaceChildren();panel.hidden=p!=='crew'||busy
@@ -875,7 +977,10 @@ function render(){
  else{
  if(p==='banking')actions.insertAdjacentHTML('beforeend','<p>'+t('bankHint')+'</p>');if(p==='banking')line(t('banking'),s.b)
  if(p==='tavern'&&s.tav){line(t('sim'),'★ '+s.tav);line(t('guests'),s.guests);line(t('income'),s.cash)}
+ if(p==='wild'&&s.zone===4)line(t('dragon'),t('wyrm'+wyrm()))
  if(p==='wild'&&ready())row('yard',t('ready'));if(p==='wild'&&!s.turns)line(t('rest'),'0/13')
+ if(p==='crew')pets()
+ if(p==='tasks'){saga();actions.insertAdjacentHTML('beforeend',heading('quest'))}
  if(p==='tasks')line(t('reward'),50*Math.max(1,Math.floor(s.q/5))+' '+t('gold'))
  play()
  }
@@ -922,13 +1027,13 @@ function market(){
 function smithy(){
  const label=words('Работа на сегодня','Робота на сьогодні','Work left today','Praca na dziś','Arbeit heute')
  const spent=words('Горн остыл до завтра','Горно вистигло до завтра','The forge is closed until tomorrow','Kuźnia zamknięta do jutra','Die Schmiede öffnet morgen')
- const gain=5+boost(5)*2+Math.floor((s.smith+1)/5)
+ const gain=5+(s.zone===1?3:0)+boost(5)*2+Math.floor((s.smith+1)/5)
  actions.insertAdjacentHTML('beforeend','<div class="wide smithy"><div>'+icon('forge')+' '+t('forge')+'<b>'+s.smith+' XP</b></div><div>'+label+'<b>'+s.jobs+' / 5</b></div><div class="shifts" aria-hidden="true">'+Array.from({length:5},(_,i)=>'<i class="'+(i<s.jobs?'lit':'')+'"></i>').join('')+'</div></div>')
- b('work',()=>{s.jobs--;s.smith++;if(!s.jobs)news(31);s.g+=gain;s.msg='work';s.detail='+'+gain+' ⬡'},s.jobs<1)
+ b('work',()=>{trackLight('forge');s.jobs--;s.smith++;if(!s.jobs)news(31);s.g+=gain;s.msg='work';s.detail='+'+gain+' ⬡'},s.jobs<1)
  if(!s.jobs)actions.lastChild.textContent=spent
 }
 
-function play(){if(s.dead){b('spirit',()=>{s.sp++;s.msg='spirit';s.detail=s.sp+'/3'},s.sp>=3);b('revive',()=>{s.dead=false;s.sp=0;s.h=max();go('square')},s.sp<3);return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=2;s.msg='shield';s.detail=''},s.m<1||s.guard>0);b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());b('flee',()=>{s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});}else{if(s.place==='hero'){hero();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);b('dungeon',()=>spawn(false,true),s.l<Math.max(4,1+s.zone*3)||s.turns<1);b('hunt',()=>{s.turns--;s.g+=7;s.msg='hunt';s.detail='+7'},s.turns<1);b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){smithy();relicPanel(true);return}if(s.place==='estate'){let prices=[80,250,1000];if(s.property)b(['cottage','farm','castle'][s.property-1],()=>{},true);if(s.property<3)b('build',()=>{s.g-=prices[s.property];s.property++;s.msg=['cottage','farm','castle'][s.property-1];s.detail=''},s.g<prices[s.property],' ('+prices[s.property]+')');b('harvest',()=>{s.harvest=s.day;s.g+=s.property*15;s.msg='harvest';s.detail='+'+s.property*15},s.property<2||s.harvest===s.day);return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());relicPanel(false);return}if(s.place==='market'){market();return}if(s.place==='banking'){b('bank',()=>{s.g-=10;s.b+=10},s.g<10,' (10)');let amount=Math.min(10,s.b);b('withdraw',()=>{s.g+=amount;s.b-=amount},!amount,' ('+(amount||10)+')');return}if(s.place==='tasks'){b('quest',()=>{const batches=Math.floor(s.q/5);s.q%=5;s.g+=50*batches;s.msg='reward';s.detail='+'+(50*batches)},s.q<5,' ('+s.q+'/5)');}}}
+function play(){if(s.dead){b('spirit',()=>{s.sp++;s.msg='spirit';s.detail=s.sp+'/3'},s.sp>=3);b('revive',()=>{s.dead=false;s.sp=0;s.h=max();go('square')},s.sp<3);return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=2;s.msg='shield';s.detail=''},s.m<1||s.guard>0);b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());b('flee',()=>{s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});}else{if(s.place==='hero'){hero();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);b('dungeon',()=>spawn(false,true),s.l<Math.max(4,1+s.zone*3)||s.turns<1);b('hunt',()=>{s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay},s.turns<1);b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){smithy();relicPanel(true);return}if(s.place==='estate'){let prices=[80,250,1000];if(s.property)b(['cottage','farm','castle'][s.property-1],()=>{},true);if(s.property<3)b('build',()=>{s.g-=prices[s.property];s.property++;s.msg=['cottage','farm','castle'][s.property-1];s.detail=''},s.g<prices[s.property],' ('+prices[s.property]+')');b('harvest',()=>{s.harvest=s.day;s.g+=s.property*15;s.msg='harvest';s.detail='+'+s.property*15},s.property<2||s.harvest===s.day);return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+25);s.msg='heal';s.detail=''},s.p<1||s.h===max());relicPanel(false);return}if(s.place==='market'){market();return}if(s.place==='banking'){b('bank',()=>{s.g-=10;s.b+=10},s.g<10,' (10)');let amount=Math.min(10,s.b);b('withdraw',()=>{s.g+=amount;s.b-=amount},!amount,' ('+(amount||10)+')');return}if(s.place==='tasks'){b('quest',()=>{const batches=Math.floor(s.q/5);s.q%=5;s.g+=50*batches;s.msg='reward';s.detail='+'+(50*batches)},s.q<5,' ('+s.q+'/5)');}}}
 render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')
