@@ -1222,3 +1222,45 @@ test(function sixProfessions(){
  console.log('PASS 6 professions, 120 recipe previews, XP from actions, caps, daily limits, stale clicks, worker isolation, quality and rebirth')
  }finally{Date.now=real}
 })
+
+test(function pastime(){
+ const real=Date.now
+ try{
+ let now=500*period+1000;Date.now=()=>now;motion=false;L.value=1
+ const modal=$('tabletop')
+ modal.showModal=()=>modal.open=true;modal.close=()=>modal.open=false
+ const list=n=>n.children.flatMap(x=>[x,...list(x)])
+ const get=k=>(modal.open?list(modal):[...list(actions),...list($('menu'))]).find(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
+ const tap=k=>{const a=get(k);assert(a,k);a.onclick();return a}
+ Object.assign(s,{day:500,lunchDay:500,turns:0,tickets:0,g:0,peak:1,jobs:0})
+ openPage('wild');tap('pastime');assert(!get('freeforge')&&!get('freeleisure')&&!get('freetavern'))
+ for(let i=0;i<512;i++)assert.equal(runeBoard(i)===511,i===0)
+ tap('cardPairs')
+ const deck=s.pairsGame.deck
+ const first=tap('tile0');first.onclick();assert.equal(s.pairsGame.steps,0)
+ tap('tile'+deck.findIndex(x=>x!==deck[0]));assert.equal(s.pairsGame.steps,1)
+ tap('tableClose');openPage('square');tap('pastime');tap('cardPairs')
+ assert.deepEqual(s.pairsGame.deck,deck)
+ for(let i=0;i<6;i++){tap('tile'+deck.indexOf(i));const last=tap('tile'+deck.lastIndexOf(i));last.onclick()}
+ assert.equal(s.g,5);assert.equal(s.tableBest[0],7);assert(!s.pairsGame)
+ tap('tableMenu');tap('lightRunes');tap('tableHint')
+ assert(list(modal).some(el=>el.className?.includes('choice')))
+ function solve(){
+ let steps=0
+ while(s.runesGame&&steps++<10){
+ const mask=s.runesGame.solution
+ const prev=tap('tile'+Math.log2(mask&-mask));prev.onclick()
+ }
+ assert(!s.runesGame)
+ }
+ solve();assert.equal(s.g,10);assert.equal(s.tableBest[1],0)
+ for(let i=0;i<5;i++){L.value=i;tap('again');solve();assert.equal(s.g,15)}
+ assert.equal(s.tableWins[1],6);assert(s.tableBest[1]>=3);assert.equal(s.turns,0);assert.equal(s.tickets,0)
+ tap('again');now+=period;solve();assert.equal(s.g,20);assert.equal(tablePaid(),1);assert.equal(s.turns,13)
+ tap('tableClose');assert(!get('pastime'));openPage('tavern');tap('pastime');tap('tableClose')
+ s.peak=4;s.turns=0;openPage('square');tap('pastime');assert(get('freeforge'));tap('freeleisure')
+ assert.equal(s.room,'ring');assert(!modal.open)
+ openPage('wild');s.e={type:'wolf',h:10,full:10};render();assert(!get('pastime'))
+ console.log('PASS unlimited zero-resource play, all 512 rune masks, pairs, stale taps, 5 languages, prize cap and new day')
+ }finally{Date.now=real}
+})

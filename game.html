@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.48.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.49.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -469,12 +469,26 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 .career small{grid-column:1/-1;line-height:1.45;color:#c3d6d1}
 #actions>.skillAction{border-left:3px solid #88bca3}
 #actions>.skillAction small:last-child{font-size:13px;color:#abd7c5}
+#tabletop{padding:16px;max-height:88dvh;overflow:auto;text-align:center;background:radial-gradient(ellipse at top,#263f41,#0e1d24 75%)}
+#tabletop h3{width:auto;margin:6px 28px 14px;color:#f8d598;line-height:1.25}
+#tabletop small{display:block;color:#c4dbd6;font:14px/1.4 system-ui;margin:6px 0;white-space:normal}
+#tabletop button{min-height:44px;color:#f9dfae;font-size:17px;border:1px solid #b69a635e;background:#1e3439;border-radius:10px;white-space:normal}
+#tabletop>button{width:100%;margin-top:8px;padding:10px}
+#tabletop button[data-id=tableClose]{position:absolute;right:3px;top:3px;margin:0;width:44px;font-size:24px;line-height:1;background:transparent;border:0}
+#tabletop .pairGrid,#tabletop .runeGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px auto}
+#tabletop .runeGrid{grid-template-columns:repeat(3,1fr);max-width:252px}
+#tabletop .pairGrid button,#tabletop .runeGrid button{aspect-ratio:1;min-width:0;width:100%;display:grid;place-items:center;padding:0;touch-action:manipulation;font:28px Georgia,serif}
+#tabletop .dim{color:#93b5b4;background:linear-gradient(130deg,#25414a,#12252d);box-shadow:inset 0 0 0 4px #0d1b244d}
+#tabletop .lit{color:#ffe5ac;background:radial-gradient(#8c5f2e,#38261c);border-color:#ffd692;box-shadow:inset 0 0 12px #ffb84857}
+#tabletop .matched{color:#9bdfca;opacity:1;background:#173937;border-color:#488277}
+#tabletop .choice{outline:3px dashed #97efdc;outline-offset:-6px}
+#tabletop svg{width:28px;height:28px}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.48.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.49.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
-<dialog id="fields"></dialog>
+<dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -2401,15 +2415,179 @@ function shades(){
  }
  trialButton('ferry',()=>{s.sp=3;s.trial=null;s.verdict=''})
 }
+function saveRoads(){try{if(window.Roads)Roads.save(s,L.value);else{storage.road13=JSON.stringify(s);storage.road13Lang=L.value}}catch{$('warn').hidden=false;$('warn').textContent='⚠ Local storage unavailable'}}
+for(const rec of `pastime|Досуг|Дозвілля|Pastimes|Rozrywka|Zeitvertreib
+freePlay|Без золота и походов · играй сколько хочешь|Без золота й ходів · грай досхочу|No gold or energy needed · unlimited play|Bez złota i energii · graj bez limitu|Ohne Gold und Energie · unbegrenzt spielen
+cardPairs|Парные знаки|Парні знаки|Matching sigils|Pary znaków|Zeichenpaare
+lightRunes|Зажги руны|Запали руни|Light the runes|Zapal runy|Runenlicht
+pairRule|Открой два знака. Найди все шесть пар.|Відкрий два знаки. Знайди всі шість пар.|Reveal two sigils. Find all six pairs.|Odkryj dwa znaki. Znajdź sześć par.|Decke zwei Zeichen auf. Finde alle sechs Paare.
+runeRule|Зажги все руны. Касание меняет руну и соседние по вертикали и горизонтали.|Засвіти всі руни. Дотик перемикає руну й сусідні по вертикалі та горизонталі.|Light every rune. Tap to toggle it and its horizontal and vertical neighbours.|Zapal wszystkie runy. Dotyk przełącza runę i jej sąsiadów w pionie i poziomie.|Entzünde alle Runen. Tippen schaltet auch die direkten Nachbarn oben, unten, links und rechts um.
+playPrize|Победы с наградой сегодня|Перемоги з нагородою сьогодні|Rewarded wins today|Nagrodzone wygrane dziś|Prämiensieg heute
+playBest|Рекорд|Рекорд|Best|Rekord|Bestwert
+playSteps|Попытки|Спроби|Attempts|Próby|Versuche
+playAgain|Ещё раз|Ще раз|Play again|Zagraj ponownie|Nochmal
+playHint|Показать ход|Показати хід|Show a move|Pokaż ruch|Zug anzeigen
+playResume|Продолжить|Продовжити|Resume|Wznów|Fortsetzen
+playLit|Горит|Світиться|Lit|Świeci|An
+playDim|Не горит|Не світиться|Unlit|Zgaszona|Aus
+playScore|Побед|Перемог|Wins|Wygrane|Siege`.split('\n')){
+ const [key,...v]=rec.split('|');D[key]=v
+}
+const tableKeys=['cardPairs','lightRunes']
+const sigils=['square','tavern','wild','bag','hp','coin']
+const bitCount=n=>n.toString(2).split('1').length-1
+function runeBoard(solution){
+ let lights=511
+ for(let i=0;i<9;i++)if(solution&(1<<i)){
+ for(let j=0;j<9;j++)if(Math.abs(i%3-j%3)+Math.abs(Math.floor(i/3)-Math.floor(j/3))<=1)lights^=1<<j
+ }
+ return lights
+}
+function loadTables(){
+ s.tableWins=tableKeys.map((_,i)=>safeCount(s.tableWins?.[i]))
+ s.tableBest=tableKeys.map((_,i)=>safeCount(s.tableBest?.[i]))
+ s.tablePaid=s.tableDay===s.day?Math.min(3,safeCount(s.tablePaid)):0
+ s.tableDay=s.day
+ const a=s.pairsGame,r=s.runesGame
+ if(a&&Array.isArray(a.deck)&&a.deck.length===12&&sigils.every((_,i)=>a.deck.filter(x=>x===i).length===2)){
+ const found=safeCount(a.found)&63
+ const valid=j=>Number.isInteger(j)&&j>=0&&j<12&&!(found&(1<<a.deck[j]))
+ const first=valid(a.first)?a.first:-1
+ const second=first>=0&&valid(a.second)&&a.deck[a.second]!==a.deck[first]?a.second:-1
+ s.pairsGame=found===63?null:{deck:a.deck,found,steps:safeCount(a.steps),first,second}
+ }else s.pairsGame=null
+ s.runesGame=r&&Number.isInteger(r.solution)&&r.solution>0&&r.solution<=511?{solution:r.solution,steps:safeCount(r.steps),helped:r.helped===true}:null
+}
+loadTables()
+const tableFree=()=>!s.dead&&!s.e&&!moving&&!s.room&&['square','wild','tavern'].includes(s.place)
+const tablePaid=()=>s.tableDay===s.day?s.tablePaid:0
+let tableEpoch=0
+function pastimeLink(parent=actions){
+ if(!tableFree())return
+ const el=document.createElement('button')
+ el.className='row wide';el.dataset.id='pastime'
+ el.innerHTML=icon('brand')+'<span><b>'+t('pastime')+'</b><small>'+t('freePlay')+'</small></span><i>›</i>'
+ el.onclick=()=>{if(!tableFree()||$('tabletop').open)return;tableMenu();$('tabletop').showModal()}
+ parent.append(el)
+}
+function tablePage(title){
+ const box=$('tabletop'),epoch=++tableEpoch
+ box.replaceChildren()
+ function add(tag,txt,id,fn,parent=box){
+ const el=document.createElement(tag);el.textContent=txt
+ if(id)el.dataset.id=id
+ if(fn)el.onclick=()=>{
+ if(epoch!==tableEpoch||!box.open||!tableFree()||el.disabled)return
+ fn()
+ }
+ parent.append(el);return el
+ }
+ add('h3',title)
+ add('button','×','tableClose',()=>{box.close();render()}).setAttribute('aria-label',t('close'))
+ return add
+}
+function tableMenu(){
+ const add=tablePage(t('pastime'))
+ add('small',t('freePlay'))
+ tableKeys.forEach((k,i)=>{
+ const ongoing=i?s.runesGame:s.pairsGame
+ const b=add('button',t(k)+(ongoing?' · '+t('playResume'):''),k,()=>startTable(i))
+ b.insertAdjacentHTML('beforeend','<small>'+t('playScore')+' '+s.tableWins[i]+(s.tableBest[i]?' · '+t('playBest')+' '+s.tableBest[i]:'')+'</small>')
+ })
+ add('p',t('playPrize')+' · '+tablePaid()+'/3'+(tablePaid()<3?' · +5 ⬡':''))
+ function link(page,hint,room=''){
+ add('button',t(room||page)+' · '+hint+' ›','free'+page,()=>{
+ $('tabletop').close();followPage(page)
+ if(room){s.room=room;render()}
+ })
+ }
+ if(!s.turns){
+ if(s.place!=='tavern'&&lunchReady())link('tavern',mealLabel())
+ if(s.jobs)link('forge',t('work')+' ×'+s.jobs)
+ if(s.peak>=3&&(s.ringUsed<3||s.ringWins>=3&&!s.cupDone))link('leisure',s.ringUsed<3?t('spar'):t('cup'),'ring')
+ if(craftPlan(2)?.ready)link('estate',t('skill2'))
+ if(s.crew.some(h=>h.trip?.done))link('crew','✓')
+ }
+}
+function startTable(i){
+ if(i===0&&!s.pairsGame){
+ const deck=[0,1,2,3,4,5,0,1,2,3,4,5]
+ for(let n=11;n>0;n--){const j=Math.floor(Math.random()*(n+1));[deck[n],deck[j]]=[deck[j],deck[n]]}
+ s.pairsGame={deck,first:-1,second:-1,steps:0,found:0}
+ }
+ if(i===1&&!s.runesGame){
+ const masks=Array.from({length:511},(_,j)=>j+1).filter(m=>bitCount(m)>=3&&bitCount(m)<=6)
+ s.runesGame={solution:masks[Math.floor(Math.random()*masks.length)],steps:0,helped:false}
+ }
+ saveRoads();drawTable(i)
+}
+function tableWin(i,round){
+ if(round!==(i?s.runesGame:s.pairsGame))return
+ clock()
+ s.tableWins[i]++
+ if(!round.helped&&(!s.tableBest[i]||round.steps<s.tableBest[i]))s.tableBest[i]=round.steps
+ const paid=tablePaid()
+ s.tableDay=s.day;s.tablePaid=Math.min(3,paid+1)
+ if(paid<3)s.g+=5
+ if(i)s.runesGame=null
+ else s.pairsGame=null
+ render()
+ const add=tablePage(t(tableKeys[i]))
+ add('h3','✦ '+t('victory')+(paid<3?' · +5 ⬡':''))
+ add('p',t('playSteps')+' '+round.steps+(round.helped?' · '+t('playHint')+' ✓': ' · '+t('playBest')+' '+s.tableBest[i]))
+ add('small',t('playPrize')+' · '+s.tablePaid+'/3')
+ add('button',t('playAgain'),'again',()=>startTable(i))
+ add('button',t('pastime'),'tableMenu',tableMenu)
+}
+function drawTable(i,hint=-1){
+ const add=tablePage(t(tableKeys[i])),r=i?s.runesGame:s.pairsGame
+ add('small',t(i?'runeRule':'pairRule'))
+ const board=add('div','','board');board.className=i?'runeGrid':'pairGrid'
+ const lights=i?runeBoard(r.solution):0
+ for(let j=0;j<(i?9:12);j++){
+ const tile=add('button','','tile'+j,()=>{
+ if(i){
+ r.steps++;r.solution^=1<<j
+ if(!r.solution)return tableWin(i,r)
+ }else{
+ if(r.second!==-1){r.first=-1;r.second=-1}
+ if(j===r.first||r.found&(1<<r.deck[j]))return
+ if(r.first<0)r.first=j
+ else{
+ r.steps++
+ if(r.deck[r.first]===r.deck[j]){
+ r.found|=1<<r.deck[j];r.first=-1
+ if(r.found===63)return tableWin(i,r)
+ }else r.second=j
+ }
+ }
+ saveRoads();drawTable(i)
+ },board)
+ if(i){
+ const lit=!!(lights&(1<<j))
+ tile.textContent=lit?'✦':'◇';tile.className=(lit?'lit':'dim')+(j===hint?' choice':'')
+ tile.setAttribute('aria-label',(j+1)+' · '+t(lit?'playLit':'playDim'))
+ }else{
+ const matched=!!(r.found&(1<<r.deck[j])),shown=matched||j===r.first||j===r.second
+ tile.innerHTML=shown?icon(sigils[r.deck[j]]):'❖'
+ tile.className=matched?'matched':shown?'lit':'dim';tile.disabled=matched
+ tile.setAttribute('aria-label',(j+1)+(shown?' · '+(r.deck[j]+1):''))
+ }
+ }
+ add('small',t('playSteps')+' '+r.steps+' · '+(i?bitCount(lights)+'/9':bitCount(r.found)+'/6'))
+ if(i)add('button',t('playHint'),'tableHint',()=>{r.helped=true;saveRoads();drawTable(i,Math.log2(r.solution&-r.solution))})
+ add('button',t('pastime'),'tableMenu',tableMenu)
+}
 function town(){
  if(started()||activeJob()){
  townsfolk()
  }
  let m=$('menu');m.innerHTML='<div>'+heading('life')+'</div><div>'+words('<h3>Окрестности</h3>','<h3>Околиці</h3>','<h3>Outskirts</h3>','<h3>Okolice</h3>','<h3>Umland</h3>')+'</div>'
+ if(!s.turns)pastimeLink(m.firstChild)
  payout(m.firstChild)
  if(s.beacons<5&&!chapterReady())row('saga',chapterAction(),m.firstChild)
  if(ready()||s.l===15)row('yard',ready()?t('ready'):t('level')+' 15',m.firstChild)
- if(lunchReady()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=100)row('tavern',lunchReady()?mealLabel():s.tav?houseName()+' · '+s.cash+' ⬡':t('innHint'),m.firstChild)
+ if(s.tableWins.some(Boolean)||s.pairsGame||s.runesGame||lunchReady()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=100)row('tavern',lunchReady()?mealLabel():s.tav?houseName()+' · '+s.cash+' ⬡':t('innHint'),m.firstChild)
  if(s.load&&started())row('market',t('crate'+s.load.from)+' · '+(s.zone===s.load.from?marketName(topBuyer(s.load.from)):t('crateSell')+' '+offerAt(s.load.from,s.zone)+' ⬡'),m.firstChild)
  if(!started())row('market',t('weapon')+' · '+t('suit'),m.firstChild)
  else row('trade',[t('market'),t('forge'),t('banking')].join(' · '),m.firstChild)
@@ -3811,6 +3989,7 @@ function rooms(){
  if(!lunchReady())return
  s.lunchDay=s.day;s.turns=3;s.msg='reward';s.detail=mealLabel()
  },false,' · +3 '+t('turns')+' · 0 ⬡')
+ pastimeLink()
  if(['cheap','royal'].includes(s.msg)||s.lunchDay===s.day&&s.turns>0&&s.msg==='reward'&&D.supper.some(label=>s.detail?.startsWith(label+' · +3 '))){
   const origin=trail[trail.length-1]
   row('guideContinue',origin?t(origin.place):t('square'))
@@ -3935,7 +4114,7 @@ function render(){
  if(currentJob&&!s.room&&p===(errands[currentJob.id]===1?'forge':'wild'))line(pname(currentJob.id),jobText(currentJob.id,currentJob.n))
  if(p==='wild'){
   if(ready())row('yard',t('ready'))
-  if(!s.turns)restLink()
+  if(!s.turns){restLink();pastimeLink()}
   if((needsRest()||prepareBoss())&&!Array.from(actions.children).some(el=>el.dataset.id==='tavern'))row('tavern',t('heal'))
  }
  if(s.sips&&['wild','tavern','hero'].includes(p)&&!s.room)line(drinkEffect(s.tonic),t('pubRun')+' ×'+s.sips)
@@ -3957,7 +4136,7 @@ function render(){
  if(k==='hero'&&pendingTalent()){a.dataset.talent='yes';a.setAttribute('aria-label',t('hero')+' · '+t('pickTalent'))}
  foot.append(a)}
  if($('fields').open&&openBed===-1)fieldDialog()
- if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();try{if(window.Roads)Roads.save(s,L.value);else{storage.road13=JSON.stringify(s);storage.road13Lang=L.value}}catch{$('warn').hidden=false;$('warn').textContent='⚠ Local storage unavailable'}
+ if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();saveRoads()
  tick()
 }
 
