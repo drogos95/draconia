@@ -2213,3 +2213,38 @@ test(function idle68(){
  console.log('PASS 1200 idle ticks, expedition, inn, farm, crop, hidden tab and day change')
  }finally{Date.now=real}
 })
+test(function create70(){
+ const box=$('create70')
+ box.showModal=()=>box.open=true;box.close=()=>box.open=false
+ const walk=n=>n.children.flatMap(e=>[e,...walk(e)])
+ const button=value=>walk(box).find(el=>el.textContent===value&&el.onclick)
+ const choose=value=>{const el=button(value);assert(el&&!el.disabled,value);el.onclick()}
+ const positions=new Set()
+ for(let lang=0;lang<5;lang++){
+  L.value=lang
+  Object.assign(s,{l:1,k:0,r:0,c:0,x:0,sex70:undefined})
+  openPage('square')
+  character70(true);assert(box.open)
+  assert(!button(t('devil'))&&!button(t('vampire')))
+  choose(text70('f'));choose(t('dwarf'));choose(t('mage'))
+  choose(text70('later'));assert(!hasSex70()&&!s.c&&!s.r)
+  for(let r=0;r<6;r++)for(let sex=0;sex<2;sex++){
+   s.k=5;s.h=max();character70()
+   choose(text70(sex?'f':'m'));choose(t(races[r]));choose(t(classes[r%3]))
+   positions.add(walk(box).find(e=>e.className==='avatar70').style.backgroundPosition)
+   const field=walk(box).find(e=>e.maxLength===18)
+   field.value='<b>bad</b>';choose(text70('save'));assert(box.open)
+   field.value='Зоря';choose(text70('save'))
+   assert.equal(s.sex70,sex);assert.equal(s.name70,'Зоря');assert.equal(s.r,r);assert.equal(s.c,r%3);assert.equal(s.h,max())
+   assert.equal(JSON.parse(storage.road13).sex70,sex)
+  }
+  Object.assign(s,{l:13,k:0,r:1,c:2,x:45,h:48,g:76,w:1,sex70:undefined})
+  openPage('hero')
+  actions.children.find(e=>e.dataset.id==='character70').onclick()
+  assert(!button(t('dwarf'))&&button(t('elf')).disabled&&button(t('rogue')).disabled)
+  choose(text70('f'));choose(text70('save'))
+  assert.deepEqual([s.l,s.k,s.r,s.c,s.x,s.h,s.g,s.w,s.sex70],[13,0,1,2,45,48,76,1,1])
+ }
+ assert.equal(positions.size,12)
+ console.log('PASS creator, 12 portraits, 5 languages, unlocks, cancel, validation, level 13 and saved appearance')
+})

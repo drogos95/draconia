@@ -21,9 +21,11 @@ async function test(){
  const run=x=>vm.runInContext(x,context)
  run(stub.replace('localStorage={setItem(){}}','localStorage=storageMock').split('const window=')[0]+'globalThis.window=globalThis;window.addEventListener=()=>{};E.prototype.prepend=function(x){this.children.unshift(x)};document.open=()=>{};document.close=()=>{};document.body=new E;document.readyState="complete"')
  const get=id=>run("document.getElementById('"+id+"')")
+ run('E.prototype.showModal=function(){this.open=true};E.prototype.close=function(){this.open=false}')
  get('builtin').textContent=raw
  run('document').write=s=>{assert(s.includes('rel="manifest"'));assert(!s.includes('@@'));run(s.split('<script>')[1].split('</script>')[0])}
  await run(code.split('</script>')[0])
+ assert.equal(get('create70').open,true)
  assert.equal(run('document.body.textContent'),undefined)
  assert.equal(run('document.documentElement.lang'),'uk')
  assert.equal(JSON.parse(storage.road13).l,1)

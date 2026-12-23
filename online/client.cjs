@@ -10,6 +10,7 @@ async function flow(){
  E.prototype.close=function(){this.open=false;this.onclose?.()}
  window.localStorage=storage
  let wallet={coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
+ let notes=[],hidden=false
  let creates=0,failLogin=false
  let count=0,profile={},save,restored,stale=false,online=true
  const calls=[]
@@ -20,6 +21,15 @@ async function flow(){
   const reply=(v,ok=true)=>({ok,json:async()=>v})
   if(url.endsWith('roads-enroll')){creates++;return reply({id:'12345678abcdef00'})}
   if(failLogin&&url.includes('grant_type=password'))throw Error('interrupted')
+  if(url.endsWith('roads_chat')){
+   if(op==='post')notes.push({id:2,author:7,name:'Крук',body:arg.body,sex:arg.sex,race:arg.race,profession:arg.profession,posted:Date.now()})
+   if(op==='mute')hidden=true
+   if(op==='unmute')hidden=false
+   if(op==='muted')return reply(hidden?[{id:8,name:'Рута'}]:[])
+   if(op==='erase')notes=notes.filter(m=>m.id!==arg.id)
+   const peer={id:1,name:'Рута',author:8,sex:1,profession:0,race:3,posted:Date.now(),body:'<i>Ринок</i>'}
+   return reply(arg.room==='world'?[...hidden?[]:[peer],...notes]:[])
+  }
   if(url.endsWith('roads_market')){
    if(op==='wallet')return reply(wallet)
    if(op==='list')return reply([{title:'Сова',id:8,pid:9,name:'Крук',visits:0}])
@@ -63,6 +73,22 @@ async function flow(){
  await tap('Уже є акаунт? Увійти')
  fields()[0].value='test@example.invalid';fields()[1].value='dummy1234'
  await tap('Увійти');fields()[0].value='Крук';await tap('Вийти на площу онлайн')
+ s.sex70=1;render()
+ await tap('Чат')
+ assert(all().some(e=>e.textContent==='<i>Ринок</i>'&&!e.innerHTML))
+ const message=()=>fields().find(e=>e.placeholder==='Повідомлення…')
+ const author=async name=>{const a=all().find(e=>e.className==='author70'&&e.children.some(c=>c.textContent===name));assert(a,name);await a.onclick()}
+ message().value='Моя чернетка';message().oninput()
+ await tap('Торгівля');assert(!message().value)
+ await tap('Місто');await tap('Допомога');await tap('Загальний')
+ assert.equal(message().value,'Моя чернетка')
+ await author('Рута');await tap('Відповісти в чаті')
+ assert.equal(message().value,'@Рута Моя чернетка')
+ await tap('Надіслати');assert.equal(notes[0].sex,1);assert(!message().value)
+ await author('Крук · я');await tap('Видалити моє повідомлення');assert.equal(notes.length,0)
+ await author('Рута');await tap('Приховати в публічних каналах');assert(hidden)
+ await tap('Приховані');await tap('Рута #8 · Показати');assert(!hidden)
+ await tap('Приватні');await tap('‹ Назад')
  await tap('Міська біржа · таверни й замки');await tap('Таверни · пообідати')
  await tap('Нові');await tap('Пообідати · −4 ◇, потім +5 ◇')
  await tap('Доставити зерно · +15 ◇');assert.equal(wallet.coins,21)
