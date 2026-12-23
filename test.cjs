@@ -1434,3 +1434,57 @@ test(function review052(){
  tap('buyPotion');assert.equal(s.g,76)
  console.log('PASS 25 city/language combinations, local refill, single links, daily rollover and stale purchase')
 })
+
+test(function festivals(){
+ const real=Date.now
+ try{
+ let now=400000*period+2000;Date.now=()=>now
+ motion=false
+ const root=$('festival')
+ const find=id=>root.firstChild?.children.find(e=>e.dataset.id===id)
+ const tap=id=>{const el=find(id);assert(el,id);el.onclick();return el}
+ Object.assign(s,{day:400000,peak:1,l:1,turns:0,g:0,roadEvent:-1,fable:null})
+ openPage('square');assert(root.hidden)
+ s.l=2
+ for(const [name,vals] of Object.entries(D))if(/^(fest|spot\d|hint\d|seek\d|echo\d)/.test(name)){
+ assert.equal(vals.length,5,name);assert(vals.every(x=>x.trim()),name)
+ }
+ for(let lang=0;lang<5;lang++){
+ L.value=lang
+ for(let z=0;z<5;z++){
+ const kinds=new Set()
+ for(let n=0;n<24;n++){
+ now+=period;clock()
+ Object.assign(s,{zone:z,turns:0,g:0,lunchDay:s.day,tickets:0})
+ openPage('square');assert(!root.hidden)
+ const {answer,story}=festState(),rep=s.cityScore[z]
+ kinds.add(story+':'+answer)
+ assert.equal(Math.floor(answer/2),z);assert.equal(Math.floor(story/2),z)
+ const old=find('festSpot'+answer)
+ tap('festListen');assert.equal(s.place,'tavern');assert(root.firstChild.open)
+ assert(root.firstChild.children.some(a=>a.textContent.includes(t('hint'+answer))))
+ tap('festBack');assert.equal(s.place,'square');assert(root.firstChild.open)
+ assert(!find('festListen'));old.onclick();assert.equal(s.g,0)
+ if(n%2){
+ const wrong=tap('festSpot'+(answer^1));wrong.onclick()
+ assert(!find('festSpot'+(answer^1)));assert.equal(s.g,0)
+ s.zone=(z+1)%5;render();assert(root.hidden)
+ s.zone=z;render();assert(festState().miss)
+ }
+ const win=tap('festSpot'+answer);win.onclick()
+ assert.equal(s.g,n%2?5:8);assert.equal(s.cityScore[z],rep+2)
+ assert(root.hidden);assert.equal(s.turns,0)
+ s.zone=(z+1)%5;render();assert(root.hidden)
+ s.zone=z;now+=period;render()
+ assert.equal($('desc').textContent,t('echo'+z))
+ }
+ assert.equal(kinds.size,4)
+ }
+ }
+ const stale=find('festSpot'+festState().answer),gold=s.g
+ now+=period;stale.onclick();assert.equal(s.g,gold);assert(festState())
+ s.roadEvent=2;render();assert(root.hidden)
+ s.roadEvent=-1;openPage('tavern');s.room='innOffice';render();assert(root.hidden)
+ console.log('PASS 600 festival searches, all stories, clues, payouts, travel, local echoes, 5 languages and stale taps')
+ }finally{Date.now=real}
+})

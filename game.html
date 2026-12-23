@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.52.1</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.53.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -432,6 +432,12 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #personal button{width:100%;margin-top:8px;min-height:46px}
 #personal button:first-of-type{background:#dcbc80;color:#17282d}
 .taproom{grid-column:1/-1;border:1px solid #927e505e;border-radius:12px;background:#11252a;padding:0 12px}
+#festival{margin:10px 0;overflow-wrap:anywhere}
+#festival details{background:linear-gradient(112deg,#2b302b,#14292d 80%);border-color:#c8a55b70}
+#festival summary{line-height:1.4;min-height:46px}
+#festival blockquote{border-left:2px solid #d8b272;margin:10px 0;padding:4px 12px;font:italic 17px/1.4 Georgia,serif;color:#f4dbab}
+#festival button{width:100%;min-height:46px;margin:0 0 9px;white-space:normal;touch-action:manipulation}
+#festival p{line-height:1.45;margin:2px 0 10px}
 .taproom summary{padding:14px 0;color:#f9d99a;cursor:pointer}
 .pubCard{padding:12px 0;border-top:1px solid #957f593f;font-size:15px;overflow-wrap:anywhere}
 .pubCard b{font:600 18px Georgia,serif;color:#f6ce91}
@@ -517,8 +523,8 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #banner[data-view]:not([data-view=""]) #over{letter-spacing:1px}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
-<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.52.1 · Offline</small></dialog>
+<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=festival hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.53.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -925,6 +931,7 @@ function describeTown(hour=new Date(Date.now()).getHours()){
  if(s.l===15&&s.zone===4&&s.turns>0)alerts.push(35)
  if(s.cash>0&&s.tav)alerts.push(36)
  if(fresh)id=n.id
+ else if(s.festHistory?.[s.zone]===s.day-1)return t('echo'+s.zone)
  else if(alerts.length)id=[...alerts,id][(s.visits||0)%(alerts.length+1)]
  const text=i=>t('scene'+i)
  return text(s.zone*4+phase)+' '+(id<27&&(s.visits||0)%2?t('buzz'+phase):text(id))
@@ -2836,8 +2843,8 @@ function town(){
  payout(m.firstChild)
  if(s.beacons<5&&!chapterReady())row('saga',chapterAction(),m.firstChild)
  if(ready()||s.l===15)row('yard',ready()?t('ready'):t('level')+' 15',m.firstChild)
- const refill=refillHint()
- if(s.tableWins.some(Boolean)||s.pairsGame||s.runesGame||refill||availableCup()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=openingCost())row('tavern',refill||(s.tav?houseName()+' · '+s.cash+' ⬡':t('innHint')),m.firstChild)
+ const refill=refillHint(),fest=festState()
+ if(s.tableWins.some(Boolean)||s.pairsGame||s.runesGame||refill||(fest&&!fest.miss)||availableCup()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=openingCost())row('tavern',refill||(s.tav?houseName()+' · '+s.cash+' ⬡':t('innHint')),m.firstChild)
  if(s.load&&started())row('market',t('crate'+s.load.from)+' · '+(s.zone===s.load.from?marketName(topBuyer(s.load.from)):t('crateSell')+' '+offerAt(s.load.from,s.zone)+' ⬡'),m.firstChild)
  if(!started())row('market',t('weapon')+' · '+t('suit'),m.firstChild)
  else row('trade',[t('market'),t('forge'),t('banking')].join(' · '),m.firstChild)
@@ -4049,6 +4056,125 @@ liveGive|Отдать городу|Віддати місту|Donate to town|Odda
 liveListen|Узнать тайник|Дізнатися про схованку|Get the clue|Weź wskazówkę|Hinweis holen`.split('\n')){
  const [key,...v]=row.split('|');D[key]=v
 }
+for(const line of `festAsk|Спросить в таверне|Розпитати в таверні|Ask at the inn|Zapytaj w karczmie|Im Gasthaus fragen
+festHeard|Слух из таверны|Чутка з таверни|Tavern rumour|Plotka z karczmy|Gerücht im Gasthaus
+festRule|Один поиск в день. Со второй попытки|Один пошук на день. З другої спроби|One search per day. Second try|Jedno poszukiwanie dziennie. Druga próba|Eine Suche pro Tag. Zweiter Versuch
+festMiss|Здесь пусто. Осталось одно место.|Тут порожньо. Лишилося одне місце.|Nothing here. One place left.|Tu nic nie ma. Zostało jedno miejsce.|Hier ist nichts. Ein Ort bleibt noch.
+fest0|День пекарей|День пекарів|Bakers’ Day|Dzień Piekarzy|Tag der Bäcker
+fest1|Ночь светлячков|Ніч світляків|Firefly Night|Noc Świetlików|Nacht der Glühwürmchen
+fest2|Гонки под парусом|Вітрильні перегони|Harbour Regatta|Regaty portowe|Hafenregatta
+fest3|Праздник льда|Свято криги|Ice Festival|Święto Lodu|Eisfest
+fest4|Огни цитадели|Вогні цитаделі|Citadel Lights|Światła Cytadeli|Lichter der Zitadelle
+seek0|Пропал главный каравай. Куда ведут крошки?|Зник святковий коровай. Куди ведуть крихти?|The festival loaf is missing. Where do the crumbs lead?|Zniknął świąteczny bochen. Dokąd prowadzą okruszki?|Der Festlaib ist weg. Wohin führen die Krümel?
+seek1|Кто унёс мешок корицы? За ним тянется рыжая дорожка.|Хто поцупив мішок кориці? На бруківці рудий слід.|Someone took the cinnamon sack. Follow the rusty trail.|Kto zabrał worek cynamonu? Na bruku widać rudy ślad.|Der Zimtsack ist weg. Eine braune Spur führt über das Pflaster.
+seek2|Ветер унёс бумажный месяц. Где он застрял?|Вітер забрав паперовий місяць. Де він застряг?|The wind took the paper moon. Where did it snag?|Wiatr porwał papierowy księżyc. Gdzie utknął?|Der Wind riss den Papiermond fort. Wo hängt er fest?
+seek3|Совёнок удрал с фонариком. Где мерцает огонёк?|Совеня втекло з ліхтариком. Де блимає вогник?|An owlet flew off with a lantern. Where is that flicker?|Sówka uciekła z latarenką. Gdzie migocze światło?|Eine kleine Eule hat die Laterne stibitzt. Wo flackert es?
+seek4|Чайка стащила стартовый флаг. Где искать?|Мартин поцупив стартовий прапорець. Де шукати?|A gull stole the starting flag. Where did it land?|Mewa porwała flagę startową. Gdzie szukać?|Eine Möwe hat die Startflagge geklaut. Wo ist sie gelandet?
+seek5|Юнга потерял медный свисток. Где он звякнул?|Юнга загубив мідний свисток. Де він дзенькнув?|The cabin boy lost his brass whistle. Where did it clink?|Chłopiec okrętowy zgubił gwizdek. Gdzie zabrzęczał?|Der Schiffsjunge verlor seine Pfeife. Wo hat es geklirrt?
+seek6|Снежному королю нужна корона. Куда её укатило?|Сніговому королю бракує корони. Куди вона закотилася?|The snow king needs his crown. Where did it roll?|Król śniegu zgubił koronę. Dokąd się potoczyła?|Dem Schneekönig fehlt die Krone. Wohin ist sie gerollt?
+seek7|Пропал ледяной дракончик. Найдёшь, пока не растаял?|Зник крижаний дракончик. Знайдеш, поки не розтанув?|A little ice dragon is missing. Find it before it melts!|Zaginął lodowy smoczek. Znajdź go, zanim stopnieje!|Der kleine Eisdrache ist weg. Finde ihn, bevor er schmilzt!
+seek8|Ветер сорвал знамя цитадели. Куда его занесло?|Вітер зірвав стяг цитаделі. Куди його занесло?|The citadel banner blew away. Where did it fall?|Wiatr zerwał chorągiew cytadeli. Gdzie spadła?|Der Wind riss das Banner los. Wo ist es gelandet?
+seek9|Страж уснул на посту. Куда делся ключ от башни?|Вартовий задрімав. Куди подівся ключ від вежі?|The guard nodded off. Where is the tower key?|Strażnik przysnął. Gdzie jest klucz do wieży?|Die Wache schlief ein. Wo ist der Turmschlüssel?
+spot0|У фонтана|Біля фонтана|By the fountain|Przy fontannie|Am Brunnen
+spot1|У мельницы|Біля млина|By the mill|Przy młynie|An der Mühle
+spot2|На старом дубе|На старому дубі|In the old oak|Na starym dębie|In der alten Eiche
+spot3|На крыше лесника|На даху лісника|On the ranger’s roof|Na dachu leśniczówki|Auf dem Dach des Försters
+spot4|На маяке|На маяку|At the lighthouse|Przy latarni morskiej|Am Leuchtturm
+spot5|На причале|На причалі|On the pier|Na molo|Am Steg
+spot6|Под санями|Під саньми|Under the sleigh|Pod saniami|Unter dem Schlitten
+spot7|У проруби|Коло ополонки|By the ice hole|Przy przeręblu|Am Eisloch
+spot8|На крепостной стене|На мурі|On the ramparts|Na murach|Auf der Mauer
+spot9|У ворот|Коло брами|At the gate|Przy bramie|Am Tor
+hint0|Поищи там, где бросают монетки.|Пошукай там, куди кидають монетки.|Look where people toss coins for luck.|Szukaj tam, gdzie wrzucają monety na szczęście.|Such dort, wo man Münzen fürs Glück hinwirft.
+hint1|Мельник сегодня чихает без остановки.|Мірошник сьогодні чхає без упину.|The miller hasn’t stopped sneezing.|Młynarz dziś bez przerwy kicha.|Der Müller niest heute unentwegt.
+hint2|Белки ругаются и бросают жёлуди.|Білки сваряться й кидаються жолудями.|The squirrels are squabbling and throwing acorns.|Wiewiórki kłócą się i rzucają żołędziami.|Die Eichhörnchen streiten und werfen Eicheln.
+hint3|Лесник уже тащит лестницу к дому.|Лісник уже тягне драбину до хати.|The ranger is carrying a ladder home.|Leśniczy niesie drabinę do domu.|Der Förster trägt eine Leiter zum Haus.
+hint4|Смотритель видел что-то у большого фонаря.|Доглядач щось бачив біля великого ліхтаря.|The keeper saw something by the great light.|Latarnik coś widział przy wielkiej lampie.|Der Wärter sah etwas beim großen Leuchtfeuer.
+hint5|Ищи среди канатов, где швартуют лодки.|Шукай серед канатів, де швартують човни.|Check the ropes where the boats tie up.|Sprawdź liny przy cumujących łodziach.|Schau bei den Tauen, wo die Boote anlegen.
+hint6|Олени не хотят сдвинуться с места.|Олені вперлися й не хочуть рушати.|The reindeer refuse to budge.|Renifery nie chcą ruszyć z miejsca.|Die Rentiere wollen nicht loslaufen.
+hint7|Рыбак едва не уронил удочку в воду.|Рибалка ледь не впустив вудку у воду.|The angler nearly dropped his rod in the water.|Wędkarz omal nie upuścił wędki do wody.|Der Angler ließ fast die Rute ins Wasser fallen.
+hint8|Дозорные спорят, кому лезть на зубцы.|Дозорці сперечаються, кому лізти на зубці.|The watch is arguing over who climbs the battlements.|Strażnicy się kłócą, kto wejdzie na blanki.|Die Wachen streiten, wer auf die Zinnen steigt.
+hint9|Привратник просил передать, что нашёл кое-что.|Брамник просив переказати, що дещо знайшов.|The gatekeeper says he found something.|Odźwierny mówi, że coś znalazł.|Der Torwächter hat etwas gefunden.
+festEnd0|Пекарь снова в деле. За тобой первый горячий пирожок!|Пекар знову до роботи. Перший гарячий пиріжок твій!|The baker is back in business. The first hot pie is yours!|Piekarz wraca do pracy. Pierwszy pierożek jest twój!|Der Bäcker legt los. Die erste Pastete gehört dir!
+festEnd1|Лес вспыхнул тысячей огоньков. Сова требует повторить.|Ліс засяяв тисячею вогників. Сова вимагає повтору.|A thousand lights fill the forest. The owl demands an encore.|Las rozbłysnął tysiącem świateł. Sowa żąda bisu.|Tausend Lichter im Wald. Die Eule verlangt eine Zugabe.
+festEnd2|Паруса раскрылись. Чайки вышли вперёд!|Вітрила напнулися. Мартини вирвалися вперед!|Sails fill with wind. The gulls take the lead!|Żagle łapią wiatr. Mewy na prowadzeniu!|Die Segel blähen sich. Die Möwen führen!
+festEnd3|Дети хлопают. Снеговик тоже пытался, но уронил руку.|Діти плескають. Сніговик теж спробував, але загубив руку.|The children clap. The snowman tried, but his arm fell off.|Dzieci klaszczą. Bałwan też próbował, ale odpadła mu ręka.|Die Kinder klatschen. Der Schneemann verlor dabei einen Arm.
+festEnd4|На башнях зажгли огни. Даже стража улыбнулась.|На вежах спалахнули вогні. Навіть варта усміхнулася.|The towers blaze with light. Even the guards smile.|Na wieżach zapłonęły światła. Nawet straż się uśmiecha.|Die Türme erstrahlen. Sogar die Wachen lächeln.
+echo0|В честь вчерашней находки пекари испекли пряники с твоим портретом. Нос вышел великоват.|На згадку про вчорашню знахідку пекарі спекли пряники з твоїм портретом. Ніс трохи завеликий.|The bakers put your face on gingerbread for saving the feast. The nose is a bit big.|Za uratowanie święta piekarze ozdobili pierniki twoją podobizną. Nos jest trochę za duży.|Zum Dank für gestern gibt es Lebkuchen mit deinem Gesicht. Die Nase ist etwas groß.
+echo1|После вчерашнего праздника светлячки провожают тебя до ворот.|Після вчорашнього свята світляки проводжають тебе до брами.|After last night’s festival, fireflies escort you to the gate.|Po wczorajszym święcie świetliki odprowadzają cię do bramy.|Seit dem Fest begleiten dich Glühwürmchen zum Tor.
+echo2|Вчера гонка состоялась благодаря тебе. Сегодня в гавани есть лодка с твоим именем.|Учора завдяки тобі відбулися перегони. Сьогодні в гавані вже є човен із твоїм ім’ям.|You saved the regatta. Today a boat bears your name.|Dzięki tobie odbyły się regaty. Dziś jedna łódź nosi twoje imię.|Du hast die Regatta gerettet. Jetzt trägt ein Boot deinen Namen.
+echo3|Дети вылепили тебя из снега в знак благодарности. Местный пёс уже оценил.|Діти на знак подяки зліпили тебе зі снігу. Місцевий пес уже оцінив.|The children built a snow statue of you in thanks. A dog has already visited.|Dzieci ulepiły cię ze śniegu w podzięce. Pies już to docenił.|Die Kinder haben dir einen Schneemann gebaut. Ein Hund war schon da.
+echo4|За вчерашнюю помощь тебе разрешили зажечь первый огонь цитадели.|За вчорашню допомогу тобі доручили запалити перший вогонь цитаделі.|For helping yesterday, you get to light the citadel’s first beacon.|Za wczorajszą pomoc zapalisz pierwszy ogień cytadeli.|Für deine Hilfe gestern darfst du das erste Licht der Zitadelle entzünden.`.split('\n')){
+ const [key,...values]=line.split('|');D[key]=values
+}
+let festOpen=''
+function festState(){
+ if(s.peak<2||s.dead||s.e||s.room||!['square','tavern'].includes(s.place)||!cityId(s.zone))return null
+ const z=s.zone,d=s.day,run=s.festRun?.day===d?s.festRun:null
+ if(run&&(run.done||run.zone!==z))return null
+ // Keep the same mystery through reloads without consuming combat randomness.
+ const seed=Math.imul(d+1+z*739,2654435761)>>>0
+ const answer=z*2+((seed^(seed>>>15)^(seed>>>23))&1)
+ const story=z*2+((seed>>>29)&1)
+ return {z,d,answer,story,miss:!!run?.miss,heard:s.festClue?.day===d&&s.festClue.zone===z}
+}
+function festival(){
+ const root=$('festival')
+ root.replaceChildren();root.hidden=true
+ const f=festState(),p=s.place
+ if(!f||p==='square'&&(visiting!==null||!$('roadCard').hidden&&!f.heard&&!f.miss)){festOpen='';return}
+ const {z,d,answer,story,heard,miss}=f,inn=p==='tavern',key=[p,d,z].join('/')
+ if(inn&&miss){festOpen='';return}
+ root.hidden=false
+ const card=document.createElement('details')
+ root.append(card);card.className='taproom';card.open=festOpen===key||miss
+ card.ontoggle=()=>{if(root.firstChild===card)festOpen=card.open?key:''}
+ const add=(tag,text)=>{
+ const el=document.createElement(tag);el.textContent=text;card.append(el);return el
+ }
+ function button(id,label,fn){
+ const el=add('button',label);el.dataset.id=id
+ el.onclick=()=>{
+ if(el.disabled||moving||root.firstChild!==card||s.place!==p||s.zone!==z)return
+ clock()
+ const now=festState()
+ if(!now||now.d!==d||now.miss!==miss)return render()
+ el.disabled=true;fn()
+ }
+ }
+ add('summary','◆ '+t('fest'+z)+(inn||heard?' · '+t('festHeard'):''))
+ add('p',t('seek'+story))
+ if(inn||heard&&!miss)add('blockquote','«'+t('hint'+answer)+'»')
+ function jump(to){
+ festOpen=[to,d,z].join('/')
+ followPage(to)
+ if(!root.hidden)root.scrollIntoView?.({block:'center'})
+ }
+ if(inn){
+ button('festBack',t('square')+' ›',()=>{s.festClue={day:d,zone:z};jump('square')})
+ return
+ }
+ if(miss)add('small',t('festMiss'))
+ else{
+ add('small',t('festRule')+' +5 ⬡')
+ if(!heard)button('festListen',t('festAsk')+' ›',()=>jump('tavern'))
+ }
+ const prize=miss?5:8
+ add('small','+'+prize+' ⬡ · +2 '+t('cityRep'))
+ for(const i of [z*2,z*2+1]){
+ if(miss&&i!==answer)continue
+ button('festSpot'+i,t('spot'+i),()=>{
+ festOpen=key
+ if(i!==answer){s.festRun={day:d,zone:z,miss:true};render();return}
+ s.festRun={day:d,zone:z,done:true}
+ if(!Array.isArray(s.festHistory)||s.festHistory.length!==5)s.festHistory=Array(5).fill(null)
+ s.festHistory[z]=d
+ s.g+=prize;s.cityScore[z]+=2;s.msg='reward'
+ s.detail=t('festEnd'+z)+'\n+'+prize+' ⬡ · +2 '+t('cityRep')
+ render()
+ })
+ }
+}
 const liveKind=()=>s.day%4
 const liveGoal=k=>k===1?2:k===3?1:0
 const liveCoin=k=>[16,25,18,20][k]
@@ -4501,7 +4627,7 @@ function render(){
  if(k==='hero'&&pendingTalent()){a.dataset.talent='yes';a.setAttribute('aria-label',t('hero')+' · '+t('pickTalent'))}
  foot.append(a)}
  if($('fields').open&&openBed===-1)fieldDialog()
- if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();saveRoads()
+ if(p==='square')trail.length=0;scenic();landscape();directions();mailHint();festival();saveRoads()
  tick()
 }
 
