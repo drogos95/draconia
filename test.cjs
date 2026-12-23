@@ -9,9 +9,9 @@ const btn=id=>actions.children.find(e=>e.dataset.id===id)
 const tap=id=>{let e=btn(id);assert(e&&!e.disabled,id);e.onclick()}
 Object.assign(s,{q:11,k:0,x:0,l:1,r:0,e:{h:1,type:'wolf',full:10}})
 hit();assert.equal(s.x,14);assert.equal(s.loot[0],1);assert(s.detail.includes('Ікло'))
-let before=s.g;openPage('tasks');tap('quest');assert.equal(s.g,before+100);assert.equal(s.q,2)
+let before=s.g;openPage('tasks');tap(chapterReady()?'claimLight':'quest');assert.equal(s.g,before+100);assert.equal(s.q,2)
 openPage('bag');tap('relic0');assert.equal(boost(0),1)
-s.e={type:'wolf',h:100};let hp=s.h;hit();assert.equal(s.e.h,86);s.e=null
+s.e={type:'wolf',h:100};let hp=s.h;hit();assert.equal(s.familiar,0);assert.equal(s.e.h,85);s.e=null
 for(let i=0;i<5;i++)takeLoot('wolf',false)
 assert.equal(s.loot[1],1)
 for(let i=0;i<5;i++)takeLoot('wolf',false)
@@ -49,7 +49,7 @@ for(let k=0;k<200;k++){
  tap('talent'+next[(s.c+s.talentPaths[s.c].length)%2])
  }
  nextDay()
- if(s.q>=5){openPage('tasks');tap('quest')}
+ if(s.q>=5){openPage('tasks');tap(chapterReady()?'claimLight':'quest')}
  if(s.g<20){openPage('forge');if(s.jobs>0)tap('work');if(s.cash>=10){openPage('tavern');tap('collect')}}
  if(s.g>=65&&!s.w){openPage('market');tap('shop')}
  rest()
@@ -121,7 +121,7 @@ test(function household(){
  function tap(id){const el=get(id);assert(el&&!el.disabled,id);el.onclick()}
  s.g=4000;s.h=2;s.m=1;openPage('estate');tap('build');tap('atHome')
  assert.equal(s.h,max());assert.equal(s.m,3);assert(get('atHome').disabled)
- tap('gardenUp');tap('harvest');assert.equal(s.herbs,3);assert(get('harvest').disabled)
+ tap('land');tap('gardenUp');$('back').onclick();tap('harvest');assert.equal(s.herbs,3);assert(get('harvest').disabled)
  const old=s.p;tap('distill');assert.equal(s.p,old+1);assert(get('distill').disabled)
  tap('build');assert(get('harvest').disabled);tap('build');assert.equal(s.property,3)
  now+=period;render();tap('harvest');assert.equal(s.grain,7)
@@ -166,8 +166,8 @@ test(function progression(){
  assert.deepEqual(ids($('menu').firstChild),['saga','market'])
  assert.deepEqual(ids($('menu').lastChild),['wild'])
  openPage('wild');assert.deepEqual(ids(actions),['forest']);tap('forest');assert(footer.hidden);fight()
- assert(ids(footer).includes('bag'));assert(ids(actions).includes('saga'))
- tap('saga');tap('claimLight');assert(ids(footer).includes('crew')&&ids(footer).includes('travel'))
+ assert(ids(footer).includes('bag'));assert(ids(actions).includes('claimLight'))
+ tap('claimLight');assert(ids(footer).includes('crew')&&ids(footer).includes('travel'))
  openPage('crew');assert(!ids(actions).includes('pet1'))
  openPage('leisure');assert(!ids(actions).includes('ring'))
  s.l=2;s.h=max();s.x=need();openPage('yard');tap('duel');fight()
@@ -208,15 +208,15 @@ test(function guidedJourney(){
  function hint(k){assert.deepEqual(controls().filter(e=>e.dataset.suggest==='yes').map(e=>e.dataset.id),k?[k]:[])}
  openPage('square');hint('wild');tap('wild');hint('forest')
  $('tips').onclick();hint(null);assert($('trailTip').hidden)
- $('tips').onclick();hint('forest');tap('forest');hint(null);tap('fire');hint('saga')
- tap('saga');hint('claimLight');tap('claimLight');hint('travel')
+ $('tips').onclick();hint('forest');tap('forest');hint('fire');tap('fire');hint('claimLight')
+ tap('claimLight');hint('travel')
  let tickets=s.tickets;tap('travel');assert.equal(target,1);assert.equal(s.tickets,tickets)
  $('back').onclick();assert.equal(s.place,'tasks');$('back').onclick();assert.equal(s.place,'wild')
  $('back').onclick();assert.equal(s.place,'square')
  tap('saga');tap('travel');actions.children[0].children[1].children[0].onclick()
  assert.equal(s.zone,1);assert.equal(s.tickets,tickets-1);assert.equal(trail.length,0)
- tap('saga');tap('forge');hint('work');tap('work');hint('saga')
- s.q=12;s.litReady=false;openPage('square');hint('leisure');tap('leisure');hint('tasks');tap('tasks')
+ tap('saga');tap('forge');hint('work');tap('work');hint('claimLight')
+ s.q=12;s.litReady=false;openPage('square')
  hint('quest');assert(button('quest').textContent.includes('100'));const g=s.g;tap('quest');assert.equal(s.q,2);assert.equal(s.g,g+100)
  s.x=need();openPage('square');hint('yard');tap('yard');tap('travel');assert.equal(target,0);assert.equal(s.zone,1)
  s.x=0;s.turns=0;s.tickets=0;s.g=0;s.h=max();s.m=3;s.tav=0
@@ -603,4 +603,35 @@ test(function legendaryWorkshop(){
  s.e={b:true,h:1,type:'ogre'};const dragon=strikeBase(false);s.runes=3;assert.equal(dragon-strikeBase(false),8);s.runes=7;hit()
  assert.equal(s.made,3);assert.equal(s.runes,7);assert.equal(ingots(),0);assert.equal(s.h,max())
  console.log('PASS forge XP and ranks, supplies, double taps, 3 enchantments, orders, defense, potion and rebirth')
+})
+
+test(function simpleEstate(){
+ const oldClock=Date.now
+ try{
+  L.value=1;motion=false;Math.random=()=>.5
+  let now=Date.now();Date.now=()=>now
+  const btn=id=>[...actions.children,...($('menu').firstChild?.children||[]),...($('menu').lastChild?.children||[])].find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
+  function tap(id){assert(btn(id),id);btn(id).onclick()}
+  openPage('square');let focused=false;btn('wild').focus=()=>focused=true
+  $('trailTip').onclick();assert(focused&&s.place==='square')
+  s.q=12;s.litReady=true;s.zone=0;s.beacons=0;openPage('wild')
+  const gold=s.g,claim=btn('claimLight');assert(!btn('quest'));claim.onclick();claim.onclick()
+  assert.equal(s.g,gold+100);assert.equal(s.q,2);assert.equal(s.beacons,1)
+  s.q=5;openPage('square');tap('quest');assert.equal(s.place,'square');assert.equal(s.g,gold+150)
+  openPage('estate');s.g=4000;render();tap('build');tap('land');assert(!btn('pitBuild')&&!btn('farmer'))
+  $('back').onclick();tap('build');tap('harvest')
+  const stock=s.grain;tap('land');assert(!btn('miner'))
+  const build=btn('pitBuild');build.onclick();build.onclick();assert.equal(s.mineLv,1);assert(!btn('pitUp'))
+  $('back').onclick();const initial=s.shards;tap('pitDig');tap('land');tap('farmer');tap('miner')
+  assert.equal(s.grain,stock);assert.equal(s.shards,initial+1)
+  $('back').onclick();tap('build');tap('land');tap('pitUp');assert.equal(s.mineLv,2)
+  const purse=s.g;now+=10*period;render();render()
+  assert.equal(s.grain,stock+36);assert.equal(s.g,purse+270);assert.equal(s.shards,initial+13)
+  for(let lang=0;lang<5;lang++){
+   L.value=lang;art=!!(lang%2);openPage('estate');assert(!btn('harvest')&&!btn('pitDig'));tap('land')
+   assert(!btn('pitUp')&&!btn('miner')&&!btn('farmer'));$('back').onclick();assert.equal(s.place,'estate')
+  }
+  s.e={b:true,type:'ogre',h:1};hit();assert(s.farmHand&&s.pitHand&&s.mineLv===2&&s.property===3)
+  console.log('PASS focused hint, combined direct payout, unlocks, mine and farmer, 6-day cap and rebirth')
+ }finally{Date.now=oldClock}
 })

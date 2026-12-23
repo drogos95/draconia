@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.35.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.36.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -378,10 +378,17 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #actions>.starCard b{color:#f0d19b;font:600 17px Georgia,serif}
 #actions>.starCard small,#actions>.starAction small{display:block;font:14px/1.45 system-ui;margin-top:4px;color:#c6dcdb}
 #actions>.starAction{grid-column:1/-1;white-space:normal;border-color:#bd914b;color:#ffe0aa}
-</style>
+.landScene i{display:block;flex:none;width:clamp(74px,22vw,110px);aspect-ratio:1;border-radius:10px;background:url(@@fbbe7f0f66db1ec91cd46bdae663310f4ce04775ceeed2f938b83e3dee2419f9.webp@@) 0 0/200% 200%;box-shadow:0 0 0 1px #ab987966}
+#actions>.landScene{display:flex;align-items:center;gap:12px;grid-column:1/-1;padding:12px;border-radius:13px;background:linear-gradient(110deg,#243635,#13262b);border:1px solid #9b835655;overflow-wrap:anywhere}
+.landScene b{color:#f0d19b;font:600 18px Georgia,serif}
+#actions>.landScene small{display:block;font:14px/1.45 system-ui;margin-top:4px;color:#c6dcdb}
+#trailTip:not([hidden]){width:100%;text-align:left;min-height:44px;border:1px solid #bba26f55;border-radius:12px;padding:10px;background:#233332}
+#trailTip:after{content:"↓";margin-left:auto}
+#actions .payout,#menu .payout{display:block;grid-column:1/-1;width:100%;padding:14px;background:#234236;border:1px solid #9bba87;color:#fce4ab;font-weight:bold;white-space:normal}
+.lore{grid-column:1/-1;color:#bbcfcf}.lore summary{cursor:pointer;color:#efcd90;padding:10px 0}</style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
-<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><div id=trailTip hidden></div><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.35.0 · Offline</small></dialog>
+<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.36.0 · Offline</small></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -397,7 +404,7 @@ Object.assign(D,{
 const cities=[['Центральный город','Центральне місто','Central City','Miasto centralne','Zentralstadt'],['Западный город','Західне місто','Western City','Miasto zachodnie','Weststadt'],['Южный город','Південне місто','Southern City','Miasto południowe','Südstadt'],['Северный город','Північне місто','Northern City','Miasto północne','Nordstadt'],['Восточный город','Східне місто','Eastern City','Miasto wschodnie','Oststadt']];
 s.place=s.place||'square';s.property=s.property||0;s.smith=s.smith||0;s.sp=s.sp||0;s.dead=s.dead||false;s.jobs=s.jobs??5;s.harvest=s.harvest??-1;s.contest=s.contest??-1;
 function go(k){s.room='';if(k==='square'&&s.place!=='square'){s.visits=(s.visits||0)+1;if(s.squareNews?.seen)delete s.squareNews;if(s.squareNews?.zone===s.zone)s.squareNews.seen=true} s.place=k;s.msg=k;s.detail=''}
-function clock(){let now=Date.now(),day=Math.floor(now/period);if(day>s.day){if(s.turns<=3)s.b+=Math.floor(s.b*.02);s.day=day;s.roadCount=0;s.tickets=3;s.turns=13;s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}settle(now)}
+function clock(){let now=Date.now(),day=Math.floor(now/period);if(day>s.day){workers(day);if(s.turns<=3)s.b+=Math.floor(s.b*.02);s.day=day;s.roadCount=0;s.tickets=3;s.turns=13;s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}settle(now)}
 function remaining(){let n=Math.ceil((period-Date.now()%period)/60000);return Math.floor(n/60)+'h '+n%60+'m'}
 let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(deep&&!b)return enterDen();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};if(b)s.e.wyrmId=s.k%9;rollRare();s.e.full=s.e.h;s.msg=b?'boss':type;s.detail=''}
 for(const rec of `art0|Натиск|Натиск|Bulwark rush|Natarcie|Ansturm
@@ -759,7 +766,7 @@ function describeTown(hour=new Date(Date.now()).getHours()){
  const fresh=n&&n.zone===s.zone&&n.day===s.day&&Date.now()<n.expires&&n.id>=27&&n.id<=31
  let id=20+[0,1,8,20,23,26,29].filter(i=>rankIndex()>=i).length-1
  const alerts=[]
- if(s.q>=5)alerts.push(32)
+ 
  if(s.crew.some(h=>h.trip?.done))alerts.push(33)
  if(ready()&&s.zone===s.home)alerts.push(34)
  if(s.l===15&&s.zone===4&&s.turns>0)alerts.push(35)
@@ -782,7 +789,7 @@ function scenic(){
  if(s.place!=='travel')target=null
  $('local').textContent=s.place==='square'&&!s.dead&&!s.e?'◆ '+t('perk'+s.zone):''
  if(s.place==='square'&&!s.dead&&!s.e){
- $('desc').textContent=started()?describeTown():t('firstSteps')
+ $('desc').textContent=started()?describeTown():''
  if(!started()){$('local').textContent='';if(s.tipsOff||!s.turns)$('desc').textContent=''}
  else if(s.cityScore[s.zone])$('local').textContent+=' · '+t('cityRep')+' '+s.cityScore[s.zone]
  }
@@ -915,6 +922,7 @@ function followPage(page,destination=null){
 }
 function previousPage(){
  if(moving||s.e||s.dead||s.place==='square')return
+ if(s.room==='land')return openPage('estate')
  if(s.room==='starShop')return openPage('forge')
  if(s.room==='innOffice')return openPage('tavern')
  if(s.room)return openPage('leisure')
@@ -936,24 +944,98 @@ function restLink(){
  else line(t('rest'),'0/13')
 }
 const questPay=()=>Math.floor(s.q/5)*50
-const questText=()=>s.q>=5?t('claimAll')+' · '+questPay()+' ⬡':t('quest')+' · '+s.q+'/5'
+for(const row of `aim0|Победи в лесу|Переможи в лісі|Win a forest fight|Wygraj w lesie|Siege im Wald
+aim1|Поработай в кузнице|Попрацюй у кузні|Work at the forge|Pracuj w kuźni|Arbeite in der Schmiede
+aim2|Сходи на охоту|Сходи на полювання|Go hunting|Idź na polowanie|Geh auf die Jagd
+aim3|Выиграй бой в подземелье|Виграй бій у підземеллі|Win a dungeon fight|Wygraj walkę w lochu|Siege im Verlies
+aim4|Победи дракона|Переможи дракона|Defeat the dragon|Pokonaj smoka|Besiege den Drachen
+aimRank|Сначала достигни уровня|Спершу досягни рівня|Reach level|Osiągnij poziom|Erreiche Stufe
+aimFight|Огонь сильнее, но тратит ману.|Вогонь сильніший, але витрачає ману.|Fire hits harder but costs mana.|Ogień jest silniejszy, ale zużywa manę.|Feuer trifft härter, kostet aber Mana.
+aimClick|Показать действие|Показати дію|Show action|Pokaż akcję|Aktion anzeigen
+aimGo|Отправляйся|Вирушай|Travel to|Wyrusz do|Reisen nach
+aimPay|Каждые 5 побед|Кожні 5 перемог|Every 5 wins|Co 5 zwycięstw|Je 5 Siege
+aimReady|Награда готова|Нагорода готова|Reward ready|Nagroda czeka|Belohnung bereit
+land|Участок|Ділянка|Land|Działka|Grundstück
+familyKeep|Родовой замок|Родовий замок|Ancestral castle|Rodowy zamek|Stammburg
+pit|Шахта|Шахта|Mine|Kopalnia|Mine
+pitDig|Добыть осколки|Видобути уламки|Mine shards|Wydobądź odłamki|Splitter abbauen
+pitUp|Расширить шахту|Розширити шахту|Expand mine|Rozbuduj kopalnię|Mine ausbauen
+pitBuild|Открыть шахту|Відкрити шахту|Open a mine|Otwórz kopalnię|Mine eröffnen
+farmer|Нанять фермера|Найняти фермера|Hire farmer|Zatrudnij rolnika|Bauer einstellen
+miner|Нанять шахтёра|Найняти шахтаря|Hire miner|Zatrudnij górnika|Bergmann einstellen
+autoCrop|Фермер собирает урожай|Фермер збирає врожай|Farmer gathers harvests|Rolnik zbiera plony|Bauer erntet
+autoPit|Шахтёр добывает осколки|Шахтар видобуває уламки|Miner gathers shards|Górnik wydobywa odłamki|Bergmann sammelt Splitter
+landHelp|Платишь один раз. Работники собирают запасы за 6 игровых дней отсутствия.|Платиш один раз. Працівники збирають запаси за 6 ігрових днів відсутності.|Pay once. Workers gather supplies for up to 6 game days away.|Płacisz raz. Pracownicy zbierają zapasy do 6 dni gry poza grą.|Einmal zahlen. Arbeiter sammeln bis zu 6 Spieltage in deiner Abwesenheit.
+landRest|Снова завтра|Знову завтра|Back tomorrow|Ponownie jutro|Morgen wieder
+landTip|Собери урожай для зелий и таверны.|Збери врожай для зілля й таверни.|Harvest supplies for potions and the inn.|Zbierz plony na mikstury i do karczmy.|Ernte für Tränke und Gasthaus.
+landMake|Приготовить|Приготувати|Prepare|Przygotuj|Zubereiten`.split('\n')){
+ const [k,...v]=row.split('|');D[k]=v
+}
+const chapterReady=()=>s.litReady&&s.beacons===s.zone&&s.beacons<4
+const chapterLevel=()=>[1,1,1,10,15][s.beacons]||1
+function chapterAction(){
+ if(s.beacons>=5)return t('story5')
+ if(chapterReady())return t('aimReady')
+ if(!s.litReady&&s.l<chapterLevel())return t('aimRank')+' '+chapterLevel()
+ if(s.zone!==s.beacons)return t('aimGo')+' · '+cities[s.beacons][+L.value]
+ if(s.beacons===1&&!s.jobs)return t('nextSun')
+ return t('aim'+s.beacons)
+}
+function payout(parent=actions){
+ const light=chapterReady(),gold=questPay(),n=s.beacons,page=s.place
+ if(!light&&!gold)return
+ const el=document.createElement('button')
+ el.className='wide payout';el.dataset.id=light?'claimLight':'quest'
+ el.textContent=[t('claimAll'),light?lightReward():'',gold?gold+' ⬡':''].filter(Boolean).join(' · ')
+ el.onclick=()=>{
+  if(el.disabled||s.dead||s.e||moving||s.place!==page||s.beacons!==n||chapterReady()!==light||questPay()!==gold)return
+  el.disabled=true;clock()
+  if(light&&page!=='tasks'){
+   trail.push({place:page,room:s.room,y:window.scrollY||0})
+   go('tasks')
+  }
+  s.msg='reward';s.detail=''
+  if(light)claimLight()
+  if(gold){s.q%=5;s.g+=gold;s.detail+=(light?' · ':'')+'+'+gold+' ⬡'}
+  render();scrollTo(0,0)
+ }
+ parent.append(el)
+}
 function directions(){
  const p=s.place,goal=s.beacons,local=goal===s.zone
  const box=$('trailTip')
- box.hidden=true;box.textContent=''
+ box.hidden=true;box.textContent='';box.onclick=null
  $('tips').textContent=(s.tipsOff?'○ ':'✓ ')+t('tips')
  $('tips').onclick=()=>{s.tipsOff=!s.tipsOff;render()}
- if(s.tipsOff||s.dead||s.e||visiting!==null||s.place==='wild'&&s.secret>=0)return
+ if(s.tipsOff||s.dead||visiting!==null)return
  const groups=p==='square'?[$('menu').firstChild,$('menu').lastChild,actions]:[actions]
  function mark(k,text){
  for(const group of groups){
  const el=Array.from(group.children).find(e=>e.dataset.id===k&&!e.disabled&&!e.hidden)
  if(!el)continue
  el.dataset.suggest='yes'
- if(text){box.textContent=text;box.hidden=false}
+ if(text){
+ box.textContent=text;box.hidden=false;box.setAttribute('aria-label',t('aimClick')+' · '+text)
+ box.onclick=()=>{el.scrollIntoView?.({block:'center',behavior:animate()?'smooth':'auto'});el.focus?.({preventScroll:true})}
+ }
  return true
  }
  return false
+ }
+ if(s.e){
+  if(s.h*3<=max()&&mark('potion',t('potion')+' · +'+potionHP()+' HP'))return
+  if(danger()&&[0,1,5].includes(element())&&mark('shield'))return
+  if(!started()&&s.m>0)mark('fire',t('aimFight'))
+  return
+ }
+ if(chapterReady()&&mark('claimLight'))return
+ if(s.q>=5&&mark('quest'))return
+ if(p==='wild'&&s.secret>=0)return
+ if(p==='estate'&&!s.room){
+  if(s.h*3<=max()&&mark('atHome'))return
+  if(mark('harvest',t('landTip'))||mark('pitDig'))return
+  if(!s.property)mark('build')
+  return
  }
  if(p==='tavern'){
  if(lunchReady())mark('supper',t('mealHint'))
@@ -961,8 +1043,6 @@ function directions(){
  return
  }
  if(p==='tasks'){
- if(s.litReady&&local&&mark('claimLight'))return
- if(s.q>=5&&mark('quest'))return
  if(goal<5)for(const key of ['travel','yard','forge','wild','tavern'])if(mark(key))return
  }
  if(p==='yard'){
@@ -970,28 +1050,25 @@ function directions(){
  if(ready()&&mark('duel'))return
  for(const key of ['travel','wild','tavern'])if(mark(key))return
  }
- if(p==='leisure'&&!s.room&&s.q>=5){mark('tasks');return}
  if(!['square','wild','forge'].includes(p))return
- if(s.litReady&&local&&mark('saga',t('goLight')))return
  if(p==='forge'){if(goal===1&&local)mark('work',t('goStory')+' · '+t('saga'));return}
  if(needsRest()&&mark('tavern',t('goHeal')))return
  if(ready()&&mark('yard',t('goTrain')))return
  if(lunchReady()&&mark('tavern',t('mealHint')))return
- if(!started()){mark(p==='square'?'wild':'forest');return}
- if(p==='square'&&s.q>=5&&mark('leisure'))return
+ if(!started()){mark(p==='square'?'wild':'forest',t('firstSteps'));return}
  if(!s.turns)return
- if(s.l===15&&mark(p==='square'?(s.zone===4?'wild':'yard'):'dragon',t('goDragon')))return
+ if(s.l===15&&(s.zone===4||goal>=5)&&mark(p==='square'?(s.zone===4?'wild':'yard'):'dragon',t('goDragon')))return
  const step=goal<5&&[true,s.jobs>0,true,s.l>=10,s.l===15][goal]
  if(step&&(!s.litReady||!local)&&(local||s.tickets||s.turns>1)){
- if(p==='square'&&mark('saga',t('goStory')+' · '+t(taskKey[goal])))return
- if(local&&mark(taskKey[goal],t('saga')))return
+ if(p==='square'&&mark('saga'))return
+ if(local&&mark(taskKey[goal],chapterAction()))return
  }
  if(s.l<1+3*s.zone){if(!mark('travel',t('goCamp')))mark('wild',t('goCamp'));return}
  mark(p==='square'?'wild':'forest',t('goXP')+' · '+Math.max(0,need()-s.x)+' XP')
 }
 
 function openPage(k){if(moving||s.e||s.dead)return;if(k==='square')trail.length=0;go(k);render();scrollTo(0,0)}
-function row(k,h='',parent=actions){let a=document.createElement('button');a.className='row';a.dataset.id=k;a.innerHTML=icon(({starShop:'forge',innOffice:'tavern',saga:'tasks',ring:'yard',seals:'crew'})[k]||k)+'<span><b>'+t(k)+'</b><small>'+h+'</small></span><i>›</i>';a.onclick=()=>followPage(k==='saga'?'tasks':k);parent.append(a)}
+function row(k,h='',parent=actions){let a=document.createElement('button');a.className='row';a.dataset.id=k;a.innerHTML=icon(({land:'estate',starShop:'forge',innOffice:'tavern',saga:'tasks',ring:'yard',seals:'crew'})[k]||k)+'<span><b>'+t(k)+'</b><small>'+h+'</small></span><i>›</i>';a.onclick=()=>followPage(k==='saga'?'tasks':k);parent.append(a)}
 const people=[["Рута", "Ruta", "Скидка? Сначала подружимся.", "Знижка? Спершу потоваришуймо.", "A discount? Let's be friends first.", "Rabat? Najpierw się zaprzyjaźnijmy.", "Rabatt? Erst werden wir Freunde."], ["Ясен", "Yasen", "За мной шёл волк. До первого кабана.", "За мною йшов вовк. До першого кабана.", "A wolf followed me until it spotted a boar.", "Wilk szedł za mną, aż zobaczył dzika.", "Ein Wolf folgte mir, bis er einen Eber sah."], ["Ная", "Naya", "На юге швартуемся прямо у рынка.", "На півдні швартуємось біля самого ринку.", "Down south we moor beside the market.", "Na południu cumujemy przy targu.", "Im Süden legen wir am Markt an."], ["Ульф", "Ulf", "На севере даже у ветра есть борода.", "На півночі навіть вітер має бороду.", "Up north even the wind has a beard.", "Na północy nawet wiatr ma brodę.", "Im Norden hat sogar der Wind einen Bart."], ["Грета", "Greta", "За пять смен у горна я начинаю слышать музыку.", "За п’ять змін біля горна я починаю чути музику.", "Five shifts at the forge and I hear music.", "Po pięciu zmianach w kuźni słyszę muzykę.", "Nach fünf Schichten höre ich Musik."], ["Арден", "Arden", "Наставник ждёт тебя в родном городе.", "Наставник чекає на тебе в рідному місті.", "Your mentor waits in your home city.", "Mistrz czeka w rodzinnym mieście.", "Dein Meister wartet in deiner Heimatstadt."], ["Лея", "Lea", "У западных сосен есть память. И уши.", "Західні сосни мають пам’ять. І вуха.", "Western pines have memories. And ears.", "Zachodnie sosny mają pamięć. I uszy.", "Die Kiefern im Westen haben Ohren."], ["Самір", "Samir", "Мой корабль быстрее слухов. Почти.", "Мій корабель швидший за чутки. Майже.", "My ship outruns gossip. Almost.", "Mój statek wyprzedza plotki. Prawie.", "Mein Schiff ist schneller als Gerüchte. Fast."], ["Фрея", "Freya", "Проверим, кто быстрее? Без синяков.", "Перевіримо, хто спритніший? Без синців.", "A friendly match? No bruises.", "Sparing bez siniaków?", "Ein Duell ohne blaue Flecken?"], ["Оран", "Oran", "Пещера дракона на востоке. Дождись 15 уровня.", "Печера дракона на сході. Дочекайся 15 рівня.", "The dragon waits in the east at level 15.", "Smok czeka na wschodzie od poziomu 15.", "Im Osten wartet ab Stufe 15 der Drache."], ["Левко", "Levko", "За ужин спою. За два помолчу.", "За вечерю заспіваю. За дві помовчу.", "One meal buys a song. Two buy silence.", "Za kolację śpiewam. Za dwie milczę.", "Für ein Essen singe ich. Für zwei schweige ich."], ["Крук", "Kruk", "Сова знает дорогу. Я просто иду следом.", "Сова знає дорогу. Я просто йду слідом.", "The owl knows the way. I just follow.", "Sowa zna drogę. Ja tylko idę za nią.", "Die Eule kennt den Weg. Ich folge ihr."], ["Зара", "Zara", "Зелье лечит раны. От похмелья не поможет.", "Зілля лікує рани. Від похмілля не врятує.", "Potions heal wounds, not hangovers.", "Eliksiry leczą rany, kaca nie.", "Tränke heilen Wunden, keinen Kater."], ["Сивий", "Siv", "Северное сияние? Я просто чихнул.", "Північне сяйво? Я просто чхнув.", "The northern lights? I sneezed.", "Zorza polarna? Tylko kichnąłem.", "Nordlicht? Ich habe nur geniest."], ["Варг", "Varg", "Мои латы ещё помнят жар вулкана.", "Мої лати досі пам’ятають жар вулкана.", "My armour remembers the volcano’s heat.", "Moja zbroja pamięta żar wulkanu.", "Meine Rüstung erinnert sich an den Vulkan."]]
 const citizenRanks=[10,6,2,7,5,9,15,12,8,23,1,3,4,26,21]
 let visiting=null,reply='',playing=false
@@ -1151,7 +1228,7 @@ function landscape(){
  banner.dataset.light=outside?String(phaseAt(new Date(Date.now()).getHours())):''
  layer.hidden=!outside||!art
  layer.dataset.sky=outside?String(sky):''
- if(outside&&s.place==='wild'&&s.l>=2&&!s.tipsOff&&s.secret<0&&s.promiseKind<0&&(sky===2||banner.dataset.light==='3'))$('desc').textContent=t('rareTip')
+ 
  if(outside)$('over').textContent=(s.place==='square'?'':city()+' · ')+skyText()
 }
 function rollRare(){
@@ -1570,14 +1647,13 @@ function claimLight(){
 }
 function saga(){
  const n=s.beacons,here=n===s.zone
- actions.insertAdjacentHTML('beforeend',heading('saga')+'<div class="wide beacon"><b>'+[0,1,2,3,4].map(i=>i<n?'◆':'◇').join('  ')+' · '+n+'/5</b><p>'+t('story'+n)+'</p></div>')
+ actions.insertAdjacentHTML('beforeend','<div class="wide beacon"><b>'+t('saga')+' · '+Math.min(n+1,5)+'/5</b><p>'+chapterAction()+'</p>'+(n<5&&!chapterReady()?'<small>'+t('reward')+' · '+lightReward()+'</small>':'')+'</div>')
  if(n===5){row('crew',t('pet2'));return}
+ actions.insertAdjacentHTML('beforeend','<details class="wide lore"><summary>'+t('details')+'</summary><p>'+t('story'+n)+'</p></details>')
  if(n>=3&&s.l<(n===3?10:15)&&!s.litReady){row('yard',t('level')+' '+(n===3?10:15));return}
- line(cities[n][+L.value],t(taskKey[n]))
- line(t('reward'),lightReward())
  if(!here)routeRow(n)
- else if(s.litReady)b('claimLight',claimLight)
- else if(n===1&&!s.jobs)line(t('forge'),t('nextSun'))
+ else if(s.litReady)return
+ else if(n===1&&!s.jobs)return
  else if(n!==1&&!s.turns)restLink()
  else row(n===1?'forge':'wild',t(taskKey[n])+(n>=3?' · '+t('level')+' '+(n===3?10:15):''))
 }
@@ -1615,7 +1691,7 @@ s.clubXP=Array.from({length:3},(_,i)=>Math.min(40,safeCount(s.clubXP?.[i])))
 s.club=[0,1,2].includes(s.club)?s.club:-1
 for(const k of ['ringWins','cups','ringUsed','rounds','lostPurse'])s[k]=safeCount(s[k])
 s.rounds=Math.min(3,s.rounds);if(s.rounds===3)s.cupDone=true
-s.room=s.place==='forge'&&s.smith>=5&&s.room==='starShop'?'starShop':s.place==='tavern'&&s.tav&&s.room==='innOffice'?'innOffice':['ring','seals'].includes(s.room)&&s.place==='leisure'?s.room:''
+s.room=s.place==='estate'&&s.property&&s.room==='land'?'land':s.place==='forge'&&s.smith>=5&&s.room==='starShop'?'starShop':s.place==='tavern'&&s.tav&&s.room==='innOffice'?'innOffice':['ring','seals'].includes(s.room)&&s.place==='leisure'?s.room:''
 const standing=()=>Math.min(5,Math.floor(s.cityScore[s.zone]/10))
 const guildLv=i=>1+Math.floor(s.clubXP[i]/10)
 const guildBonus=i=>i===s.club?guildLv(i):0
@@ -1795,15 +1871,17 @@ function shades(){
 function town(){
  if(started())townsfolk()
  let m=$('menu');m.innerHTML='<div>'+heading('life')+'</div><div>'+words('<h3>Окрестности</h3>','<h3>Околиці</h3>','<h3>Outskirts</h3>','<h3>Okolice</h3>','<h3>Umland</h3>')+'</div>'
- if(s.beacons<5)row('saga',(s.litReady?'✓ ': '')+cities[s.beacons][+L.value]+' · '+(s.beacons+1)+'/5',m.firstChild)
+ payout(m.firstChild)
+ if(s.beacons<5&&!chapterReady())row('saga',chapterAction(),m.firstChild)
  if(ready()||s.l===15)row('yard',ready()?t('ready'):t('level')+' 15',m.firstChild)
  if(lunchReady()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=100)row('tavern',lunchReady()?mealLabel():s.tav?t('income')+' · '+s.cash+' ⬡':t('innHint'),m.firstChild)
  if(!started())row('market',t('weapon')+' · '+t('suit'),m.firstChild)
  else row('trade',[t('market'),t('forge'),t('banking')].join(' · '),m.firstChild)
- if(s.peak>=2||s.q>=5)row('leisure',s.q>=5?questText():[s.peak>=3?t('ring'):'',s.peak>=5?t('seals'):'',s.q||s.beacons<5?t('tasks'):t('fair')].filter(Boolean).join(' · '),m.firstChild)
+ const activities=[s.peak>=3?'ring':'',s.peak>=5?'seals':'',s.contest!==s.day?'fair':''].filter(Boolean)
+ if(s.peak>=2&&activities.length)row('leisure',activities.map(t).join(' · '),m.firstChild)
  if(s.turns||s.secret>=0)row('wild',s.secret>=0?t('trailSecret'):s.l>=1+3*s.zone?t('forest')+' · '+s.turns+'/13':t('hunt'),m.lastChild)
  else if(!ready()&&!lunchReady())line(t('rest'),'0/13')
- if(s.property||s.peak>=2&&s.g>=80)row('estate',t(props[s.property||1]),m.lastChild)
+ if(s.property||s.peak>=2&&s.g>=80)row('estate',t(s.property===3?'familyKeep':props[s.property||1]),m.lastChild)
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -2087,27 +2165,69 @@ function professions(){if(!s.smith&&!s.brewXP&&!s.cookXP)return
  line(t(key),t('level')+' '+lv+' · '+(lv===5&&key!=='smithJob'?'MAX':xp%5+'/5 XP'))
  }
 }
+s.mineLv=s.property>=2?Math.min(s.property-1,safeCount(s.mineLv)):0
+s.pitDay=Number.isInteger(s.pitDay)?s.pitDay:-1
+s.farmHand=s.property>=2&&s.farmHand===true
+s.pitHand=s.mineLv>0&&s.pitHand===true
+const crop=()=>[s.property+1+s.garden,s.property<2?0:2*s.property+s.garden,s.property===1?0:s.property*15]
+function gather(day,days=1){
+ const [h,g,c]=crop();s.herbs+=h*days;s.grain+=g*days;s.g+=c*days;s.harvest=day
+}
+function dig(day,days=1){s.shards+=s.mineLv*days;s.pitDay=day}
+function workers(day){
+ const days=Math.min(6,day-s.day)
+ if(days<=0)return
+ if(s.farmHand&&s.property>=2)gather(day,days)
+ if(s.pitHand&&s.mineLv)dig(day,days)
+}
+function landScene(i,title,note){
+ actions.insertAdjacentHTML('beforeend','<div class="wide landScene">'+(art?'<i aria-hidden="true" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></i>':'')+'<div><b>'+title+'</b><small>'+note+'</small></div></div>')
+}
+function plot(){
+ const n=s.property,m=s.mineLv
+ line(t('gardenPlot'),s.garden+'/3')
+ if(m)landScene(3,t('pit')+' · '+m,'+'+m+' '+t('dust')+' · '+t('onceDay'))
+ if(m)line(t('dust'),s.shards)
+ const pay=(id,price,valid,fn,extra='')=>{
+  if(!valid()||s.g<price)return
+  b(id,()=>{if(s.g<price||!valid()||s.e||s.dead||s.place!=='estate'||s.room!=='land')return
+   s.g-=price;fn();s.msg='reward';s.detail=t(id)+' · −'+price+' ⬡'
+  },false,' · '+price+' ⬡'+extra)
+ }
+ if(n>=2){
+  pay(m?'pitUp':'pitBuild',m?350:180,()=>s.mineLv===m&&m<n-1,()=>s.mineLv++,' · +1 '+t('dust'))
+  if(s.farmHand)line(t('autoCrop'),'✓')
+  if(s.pitHand)line(t('autoPit'),'✓')
+  pay('farmer',120,()=>!s.farmHand,()=>{s.farmHand=true;if(s.harvest!==s.day)gather(s.day)})
+  pay('miner',160,()=>!!s.mineLv&&!s.pitHand,()=>{s.pitHand=true;if(s.pitDay!==s.day)dig(s.day)})
+  if(s.farmHand||s.pitHand||s.g>=120)actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('landHelp')+'</small>')
+ }
+ if(s.garden<3){
+  const old=s.garden
+  pay('gardenUp',60*(old+1),()=>s.garden===old,()=>s.garden++,' · '+(old+1)+'/3')
+ }
+}
 function homeEstate(){
  const prices=[80,250,1000],n=s.property
- actions.insertAdjacentHTML('beforeend','<div class="wide beacon"><b>'+t(props[n])+'</b><p>'+[t('atHome'),t('grain'),t('tradeCart')].slice(0,Math.max(1,n)).join(' · ')+'</p></div>')
- if(n<3)b('build',()=>{s.g-=prices[n];s.property++;s.msg=props[n+1]},s.g<prices[n],' · '+prices[n]+' ⬡')
- if(!n)return
- actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('onceDay')+' · '+t('atHome')+(n===3?' · '+t('tradeCart'):'')+'</small>')
- const greens=n+1+s.garden,cereal=n<2?0:2*n+s.garden,cash=n===1?0:n*15
- b('atHome',()=>{s.restDay=s.day;s.h=max();s.m=3;s.detail='+ HP · MP'},s.restDay===s.day||s.h===max()&&s.m===3,' · HP + MP')
- actions.insertAdjacentHTML('beforeend',heading('pantry'));pantryStock()
- const plotPrice=60*(s.garden+1)
- line(t('gardenPlot'),s.garden+'/3')
- if(s.garden<3)b('gardenUp',()=>{s.g-=plotPrice;s.garden++},s.g<plotPrice,' · '+plotPrice+' ⬡')
+ if(s.room==='land'&&n)return plot()
+ const [greens,cereal,cash]=crop()
  const yieldText='+'+greens+' '+t('herbs')+(cereal?' · +'+cereal+' '+t('grain')+' · +'+cash+' ⬡':'')
- actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('onceDay')+' · '+yieldText+'</small>')
- b('harvest',()=>{s.harvest=s.day;s.g+=cash;s.grain+=cereal;s.herbs+=greens;s.detail=yieldText},s.harvest===s.day)
- if(n===3)b('tradeCart',()=>{s.cartDay=s.day;s.grain-=5;s.g+=65;s.detail='+65 ⬡'},s.cartDay===s.day||s.grain<5,' · 5 '+t('grain')+' → 65 ⬡')
- professions()
- actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('recipeInfo')+'</small>')
+ if(n)landScene(n-1,t(n===3?'familyKeep':props[n]),(s.farmHand?t('autoCrop'):t('onceDay'))+' · '+yieldText)
+ if(!n||n<3&&s.g>=prices[n])b('build',()=>{if(s.property!==n||s.g<prices[n])return;s.g-=prices[n];s.property++;s.msg=props[n+1]},s.g<prices[n],' · '+prices[n]+' ⬡')
+ if(!n)return
+ b('atHome',()=>{s.restDay=s.day;s.h=max();s.m=3;s.detail='+ HP · MP'},s.restDay===s.day||s.h===max()&&s.m===3,' · HP + MP')
+ b('harvest',()=>{if(s.harvest===s.day)return;gather(s.day);s.detail=yieldText},s.harvest===s.day)
+ if(s.harvest===s.day&&!s.farmHand)line(t('harvest'),t('landRest'))
+ if(s.mineLv&&!s.pitHand&&s.pitDay!==s.day)b('pitDig',()=>{if(s.pitDay===s.day)return;dig(s.day);s.msg='reward';s.detail='+'+s.mineLv+' '+t('dust')},false,' · +'+s.mineLv)
+ if(n===3)b('tradeCart',()=>{if(s.cartDay===s.day||s.grain<5)return;s.cartDay=s.day;s.grain-=5;s.g+=65;s.detail='+65 ⬡'},s.cartDay===s.day||s.grain<5,' · 5 '+t('grain')+' → 65 ⬡')
+ if(s.mineLv||s.farmHand||s.garden<3&&s.g>=60*(s.garden+1)||n>=2&&s.g>=120){
+  row('land',t('gardenPlot')+' '+s.garden+'/3'+(s.mineLv?' · '+t('pit')+' '+s.mineLv:''))
+  actions.lastChild.onclick=()=>{s.room='land';s.msg='estate';s.detail='';render();scrollTo(0,0)}
+ }
+ if(s.herbs||s.grain||s.dishes){actions.insertAdjacentHTML('beforeend',heading('pantry'));pantryStock()}
  const bottles=craftLv(s.brewXP),portions=3+craftLv(s.cookXP)
- b('distill',()=>{s.herbs-=3;s.p+=bottles;s.brewXP++;s.detail='+'+bottles+' '+t('potion')},s.herbs<3,' · 3 '+t('herbs')+' → '+bottles+' × '+t('potion'))
- b('kitchen',()=>{s.grain-=2;s.dishes+=portions;s.cookXP++;s.detail='+'+portions+' '+t('dishes')},s.grain<2,' · 2 '+t('grain')+' → '+portions+' × '+t('dishes'))
+ b('distill',()=>{if(s.herbs<3)return;s.herbs-=3;s.p+=bottles;s.brewXP++;s.detail='+'+bottles+' '+t('potion')},s.herbs<3,' · 3 '+t('herbs')+' → '+bottles+' × '+t('potion'))
+ b('kitchen',()=>{if(s.grain<2)return;s.grain-=2;s.dishes+=portions;s.cookXP++;s.detail='+'+portions+' '+t('dishes')},s.grain<2,' · 2 '+t('grain')+' → '+portions+' × '+t('dishes'))
  if(s.tav||s.g>=100)row('tavern',t('dishes')+' · '+s.dishes)
 }
 for(const row of `innOffice|Управление|Керування|Manage inn|Zarządzanie|Verwaltung
@@ -2404,7 +2524,7 @@ function b(k,fn,disabled=false,extra=''){
  el.onclick=()=>{if(el.disabled)return;let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;if(enemy.b)s.lastWyrm=wyrm();s.lastEnemy=enemy.b?'boss':enemy.type;s.lastRare=validKind(enemy.rare);s.lastDen=inDen(enemy)?enemy.den:-1}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
  s.detail=t(s.msg)+' '+s.detail;s.msg=s.msg==='lostRing'?'escaped':s.dead?'spirit':s.e?'combat':'reward'
  }
- if(s.litReady&&s.zone===s.beacons&&['victory','work','hunt'].includes(s.msg))s.detail+='\n◆ '+t('saga')+' → '+t('tasks');if(enemy?.crit&&!s.e&&s.msg==='victory')s.detail+=' · '+t('critical');if(ready()&&!s.e&&s.msg==='victory')s.msg='ready'
+ if(enemy?.crit&&!s.e&&s.msg==='victory')s.detail+=' · '+t('critical');if(ready()&&!s.e&&s.msg==='victory')s.msg='ready'
  if(!enemy&&s.e)journal=[]
  if(enemy)journal.unshift(t(k)+(enemy.crit?' · '+t('critical'):'')+(k==='art2'&&enemy.h>0?' · '+t('evaded'):'')+'   ·   '+t(inDen(enemy)?'den'+enemy.den:validKind(enemy.rare)>=0?'rare'+enemy.rare:enemy.b?'wyrm'+s.lastWyrm:enemy.type)+' −'+Math.min(enemy.full||999,Math.max(0,previous-Math.max(0,enemy.h)))+' HP   ·   '+t('hero')+' '+(s.h>=old?'+':'')+(s.h-old)+' HP')
  if(s.e)s.e.before=s.e.h
@@ -2436,7 +2556,7 @@ function render(){
  $('title').textContent=s.dead?t('after'):foe==='boss'?t('wyrm'+wyrm()):foe?t(foe):p==='square'?city():t(s.room||p)
  $('over').textContent=s.dead?'Draconia':foe?t('combat'):p==='square'?words('Городская площадь','Міська площа','Town square','Plac miejski','Marktplatz'):city()
  portrait(foe)
- $('desc').textContent=busy||s.room||['square','hero','bag','market'].includes(p)?'':p==='wild'?(started()||s.tipsOff||!s.turns?'':t('firstSteps')):descriptions[p]?words(...descriptions[p]):''
+ $('desc').textContent=busy||s.room||['square','hero','bag','market'].includes(p)?'':['wild','estate','tasks'].includes(p)?'':descriptions[p]?words(...descriptions[p]):''
  $('notice').className=s.e?'duel':''
  $('notice').hidden=!busy&&[p,'welcome','square',...races,...classes].includes(s.msg)
  $('notice').textContent=s.e?'HP '+s.e.h+' / '+(s.e.full||s.e.h)+'    •    MP '+s.m+'/3    •    '+t('shield')+' ×'+s.guard:(t(s.msg)||'')+' '+s.detail
@@ -2458,18 +2578,19 @@ function render(){
  else{
  if(s.peak>=3)showRoom('ring')
  if(s.peak>=5)showRoom('seals')
- if(s.q||s.beacons<5)row('tasks',questText())
+
  if(s.contest!==s.day)row('fair',t('contest'))
  }
  }
  else{
  if(p==='banking')actions.insertAdjacentHTML('beforeend','<p>'+t('bankHint')+'</p>');if(p==='banking')line(t('banking'),s.b)
  if(p==='tavern'&&s.tav&&!s.room){line(t('sim'),'★ '+s.tav);line(t('guests'),s.guests)}
- if(!s.room&&s.litReady&&s.zone===s.beacons&&['wild','forge'].includes(p))row('saga','✓ '+t('claimLight'))
+ if(!s.room&&['wild','forge','tasks'].includes(p))payout()
  if(p==='wild'&&s.zone===4&&s.l===15&&s.turns)line(t('dragon')+' №'+(s.k+1),t('wyrm'+wyrm())+' · '+t('drKind'+wyrm()))
  if(p==='wild'&&ready())row('yard',t('ready'));if(p==='wild'&&!s.turns)restLink();else if(p==='wild'&&needsRest())row('tavern',t('heal'))
  if(p==='crew')pets()
- if(p==='tasks'){if(s.beacons<5||!s.q)saga();if(s.q&&s.q<5)line(t('quest'),s.q+'/5')}
+ if(p==='tasks')saga()
+ if((p==='tasks'||p==='wild')&&s.q>0&&s.q<5)line(t('aimPay')+' · 50 ⬡',s.q+'/5')
  
  play()
  }
@@ -2527,7 +2648,7 @@ function smithy(){
 }
 
 function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=guardLength();s.msg='shield';s.detail=''},s.m<1||s.guard>0);b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h===max());classArt();b('flee',()=>{if(s.e.match)return ringResult(false);s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});}else{if(s.place==='hero'){hero();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){if(s.turns&&s.l<1+3*s.zone&&canMap())routeRow(0);b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);vaultButton();b('hunt',()=>{s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){if(s.room==='starShop')return starWorkshop();smithy();starEntry();relicPanel(true);return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();b('potion',()=>{s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h===max());if(s.made){actions.insertAdjacentHTML('beforeend',heading('starName'));for(let i=0;i<s.made;i++)starCard(i)}
- amuBag();relicPanel(false);return}if(s.place==='market'){market();return}if(s.place==='banking'){b('bank',()=>{s.g-=10;s.b+=10},s.g<10,' (10)');let amount=Math.min(10,s.b);b('withdraw',()=>{s.g+=amount;s.b-=amount},!amount,' ('+(amount||10)+')');return}if(s.place==='tasks'){b('quest',()=>{const batches=Math.floor(s.q/5);s.q%=5;s.g+=50*batches;s.msg='reward';s.detail='+'+(50*batches)},s.q<5,' · '+questPay()+' ⬡');if(s.q>=5)actions.lastChild.textContent=questText();}}}
+ amuBag();relicPanel(false);return}if(s.place==='market'){market();return}if(s.place==='banking'){b('bank',()=>{s.g-=10;s.b+=10},s.g<10,' (10)');let amount=Math.min(10,s.b);b('withdraw',()=>{s.g+=amount;s.b-=amount},!amount,' ('+(amount||10)+')');return}}}
 render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  const checkpoint=document.createElement('small')
