@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.32.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.33.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -362,10 +362,17 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #actions>div.innChoice{background:#142b2c;border-left:3px solid #78bca2}
 #actions>.innChoice b{font:600 18px Georgia,serif;color:#f1d198}
 #actions>.innChoice small{display:block;margin-top:5px;font:14px/1.4 system-ui;color:#d1dfdc}
+.grimPic{display:block;flex:none;width:clamp(76px,24vw,128px);aspect-ratio:1;border-radius:12px;background:url(@@11af875f31a0cc0a39d5da2a531049b5d77794139be3a02e4a67b9400b8b86fb.webp@@) 0 0/200% 200%;box-shadow:0 0 0 1px #b9cfcd66}
+#actions>.grimCard{display:flex;align-items:center;gap:13px;grid-column:1/-1;background:linear-gradient(115deg,#254045,#122228);border:1px solid #567e82;border-radius:14px;padding:12px;overflow-wrap:anywhere}
+#actions>.grimCard b{font:600 19px Georgia,serif;color:#f1d198}
+#actions>.grimCard p{margin:6px 0;color:#deebed;font:16px/1.4 system-ui}
+#actions>.grimCard small{font:14px/1.35 system-ui;color:#b4dcd9}
+#actions>button.grimBtn{grid-column:1/-1;min-height:46px;white-space:normal}
+#actions>button.grimBtn[data-id=ferry]{color:#b2d7d7;border-color:#577274}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><div id=trailTip hidden></div><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.32.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.33.0 · Offline</small></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -579,6 +586,7 @@ function artProfile(){
 function hit(magic=false,tech=false){
  if(!s.e||s.dead||(tech&&(!artReady()||magic!==(s.c===1)))||(!tech&&magic&&s.m<1))return
  const dodge=tech&&s.c===2,rush=tech&&s.c===0
+ s.e.savedHit=false
  const base=strikeBase(magic,tech)
  s.e.struck=true
  if(magic&&!tech)s.m--
@@ -628,7 +636,8 @@ s.e.h-=d;if(s.e.h<=0){if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=n
  if(rush)a=Math.ceil(a/2)
  else if(s.c===0&&trainedArt())s.e.technique=0
  a=Math.max(1,a-amuBonus(3))
- s.h-=a;s.detail=`−${d} / −${a} HP`;if(s.h<=0){if(s.e.match)return ringResult(false);if(s.e.mentor){s.e=null;s.h=1;s.guard=0;s.msg='lost';s.detail='';return}s.e=null;s.guard=0;s.lostPurse=Math.ceil(s.g/2);s.g=Math.floor(s.g/2);s.h=0;s.dead=true;s.sp=0;s.msg='dead';s.detail=''}}
+ s.h-=a;s.detail=`−${d} / −${a} HP`;if(s.h<=0){if(s.e.match)return ringResult(false);if(s.e.mentor){s.e=null;s.h=1;s.guard=0;s.msg='lost';s.detail='';return}if(s.reprieve){s.reprieve=false;s.h=1;s.e.savedHit=true;return}
+ s.e=null;s.guard=0;s.lostPurse=Math.ceil(s.g/2);s.g=Math.floor(s.g/2);s.h=0;s.dead=true;s.sp=0;s.msg='dead';s.detail=''}}
 const words=(...a)=>a[+L.value];
 s.crew=s.crew||[];s.exReports=s.exReports||[];
 const roles=[['⚔️','Воин','Воїн','Warrior','Wojownik','Krieger'],['🏹','Следопыт','Слідопит','Scout','Zwiadowca','Späher'],['🔮','Маг','Маг','Mage','Mag','Magier']];
@@ -1585,16 +1594,112 @@ function ringPage(){
  }else if(s.ringUsed>=3)actions.insertAdjacentHTML('beforeend','<p>'+t('nextSun')+'</p>')
  if(s.h<max()||s.m<3)row('tavern',t('heal'))
 }
+for(const row of `grim0|Смерть|Смерть|Death|Śmierć|Der Tod
+grim1|Белый олень|Білий олень|White stag|Biały jeleń|Weißer Hirsch
+grim2|Ворон ключника|Крук ключника|Keeper’s raven|Kruk klucznika|Rabe des Wächters
+grim3|Хранительница реки|Хранителька ріки|River keeper|Strażniczka rzeki|Flusshüterin
+grimOffer|«У меня обед. Ответишь на две загадки из трёх — вычеркну тебя из списка ещё раз».|«У мене обід. Відгадаєш дві загадки з трьох — викреслю тебе зі списку ще раз».|“I’m on lunch. Solve two of three riddles and I’ll cross you off my list one more time.”|„Mam przerwę. Rozwiąż dwie z trzech zagadek, a jeszcze raz skreślę cię z listy”.|„Ich habe Mittagspause. Löse zwei von drei Rätseln und ich streiche dich noch einmal von der Liste.“
+grimStart|Принять вызов|Прийняти виклик|Take the challenge|Podejmij wyzwanie|Herausforderung annehmen
+grimRight|Верно|Правильно|Correct|Dobrze|Richtig
+grimWrong|Правильный ответ|Правильна відповідь|Correct answer|Poprawna odpowiedź|Richtige Antwort
+grimWin|«Вот тебе отсрочка. Покажи при следующей встрече».|«Тримай відстрочку. Покажеш при наступній зустрічі».|“Here’s a reprieve. Show it to me next time.”|„Oto odroczenie. Pokaż mi je następnym razem”.|„Hier ist dein Aufschub. Zeig ihn mir beim nächsten Mal.“
+grimLoss|«Ладно, плыви. Паромщик уже завёл вёсла».|«Гаразд, пливи. Перевізник уже завів весла».|“Off you go. The ferryman’s already started the oars.”|„Płyń. Przewoźnik już odpalił wiosła”.|„Fahr schon. Der Fährmann hat die Ruder angeworfen.“
+grimGift|Второй шанс|Другий шанс|Second chance|Druga szansa|Zweite Chance
+grimHelp|Один раз переживёшь смертельный удар с 1 HP.|Один раз переживеш смертельний удар з 1 HP.|Survive one fatal hit with 1 HP.|Przetrwasz jeden śmiertelny cios z 1 HP.|Überlebe einen tödlichen Treffer mit 1 HP.
+grimSave|Смерть забрала отсрочку. Остался 1 HP.|Смерть забрала відстрочку. Залишився 1 HP.|Death collected the reprieve. 1 HP left.|Śmierć zabrała odroczenie. Został 1 HP.|Der Aufschub ist verbraucht. Noch 1 HP.
+grimQ0|Что идёт за мной в полдень и исчезает в полной темноте?|Що йде за мною опівдні й зникає в цілковитій темряві?|What follows me at noon and vanishes in total darkness?|Co idzie za mną w południe i znika w zupełnej ciemności?|Was folgt mir mittags und verschwindet in völliger Dunkelheit?
+grimQ1|Чем больше земли из неё берёшь, тем больше она сама.|Що більше землі з неї береш, то більшою вона стає.|The more earth you take from it, the bigger it gets.|Im więcej ziemi z niego wybierasz, tym większy się staje.|Je mehr Erde man herausnimmt, desto größer wird es.
+grimQ2|Я расту на голове оленя и каждый год падаю на землю. Что я?|Росту на голові оленя і щороку падаю на землю. Що я?|I grow on a stag’s head and fall to the ground each year. What am I?|Rosnę na głowie jelenia i co roku spadam na ziemię. Czym jestem?|Ich wachse auf dem Kopf eines Hirsches und falle jedes Jahr ab. Was bin ich?
+grimQ3|Что отвечает твоим голосом, но никогда не говорит первым?|Що відповідає твоїм голосом, але ніколи не озивається першим?|What answers in your voice but never speaks first?|Co odpowiada twoim głosem, ale nigdy nie mówi pierwsze?|Was antwortet mit deiner Stimme, spricht aber nie zuerst?
+grimQ4|У меня есть зубцы. Я поворачиваюсь в замке. Что я?|Маю зубці. Повертаюся в замку. Що я?|I have teeth and turn in a lock. What am I?|Mam ząbki i obracam się w zamku. Czym jestem?|Ich habe Zähne und drehe mich im Schloss. Was bin ich?
+grimQ5|У меня много страниц, а крыльев нет. Что я?|Маю багато сторінок, а крил немає. Що я?|I have many pages and no wings. What am I?|Mam wiele stron, ale nie mam skrzydeł. Czym jestem?|Ich habe viele Seiten, aber keine Flügel. Was bin ich?
+grimQ6|Что зимой держит путника на воде, а весной само становится водой?|Що взимку тримає подорожнього на воді, а навесні саме стає водою?|What holds a traveller above water in winter and turns to water in spring?|Co zimą utrzymuje wędrowca na wodzie, a wiosną samo staje się wodą?|Was trägt im Winter Wanderer übers Wasser und wird im Frühling selbst zu Wasser?
+grimQ7|Что можно нарушить одним словом?|Що можна порушити одним словом?|What can a single spoken word break?|Co można przerwać jednym słowem?|Was kann ein einziges Wort brechen?
+grimQ8|Что бежит между двумя берегами без ног?|Що біжить між двома берегами без ніг?|What runs between two banks without legs?|Co biegnie między dwoma brzegami bez nóg?|Was läuft ohne Beine zwischen zwei Ufern?
+grimA0|Тень|Тінь|Shadow|Cień|Schatten
+grimA1|Яма|Яма|Hole|Dół|Loch
+grimA2|Рог|Ріг|Antler|Poroże|Geweih
+grimA3|Эхо|Луна|Echo|Echo|Echo
+grimA4|Ключ|Ключ|Key|Klucz|Schlüssel
+grimA5|Книга|Книга|Book|Księga|Buch
+grimA6|Лёд|Крига|Ice|Lód|Eis
+grimA7|Тишина|Тиша|Silence|Cisza|Stille
+grimA8|Река|Річка|River|Rzeka|Fluss`.split('\n')){
+ const [key,...v]=row.split('|');D[key]=v
+}
+s.reprieve=!s.dead&&s.reprieve===true
+s.grimDay=Number.isSafeInteger(s.grimDay)&&s.grimDay<=s.day?s.grimDay:-1
+function restoreTrial(){
+ const r=s.trial
+ if(!s.dead||s.sp!==2||!r||!Number.isInteger(r.seed)||r.seed<0||r.seed>=162||!Number.isInteger(r.step)||r.step<0||r.step>2||!Number.isInteger(r.score)||r.score<0||r.score>r.step){
+  s.trial=null
+  if(s.dead&&s.sp===2)s.sp=1
+ }
+ if(!s.dead||s.sp!==3||!['won','lost'].includes(s.verdict))s.verdict=''
+}
+restoreTrial()
+function spiritCard(tile,body,sub=''){
+ const pic=art?'<i aria-hidden="true" class="grimPic" style="background-position:'+tile%2*100+'% '+Math.floor(tile/2)*100+'%"></i>':''
+ actions.insertAdjacentHTML('beforeend','<div class="wide grimCard">'+pic+'<div><b>'+t('grim'+tile)+'</b><p>'+body+'</p>'+(sub?'<small>'+sub+'</small>':'')+'</div></div>')
+}
+function trialButton(id,fn,extra=''){
+ const step=s.sp,trial=s.trial,index=trial?.step
+ b(id,fn,false,extra)
+ const el=actions.lastChild,run=el.onclick
+ el.className='wide grimBtn'
+ el.onclick=()=>{
+  if(!s.dead||s.e||s.sp!==step||trial!==s.trial||index!==trial?.step||el.disabled)return
+  run();el.disabled=true
+ }
+}
+function trialRiddle(){
+ const {seed,step}=s.trial
+ const q=step*3+Math.floor(seed/3**step)%3
+ const list=[step*3,step*3+1,step*3+2]
+ const permutation=Math.floor(seed/27)
+ if(permutation>=3)list.reverse()
+ const shift=(permutation+step)%3
+ return {q,choices:list.slice(shift).concat(list.slice(0,shift))}
+}
 function shades(){
  if(s.sp<1){
  actions.insertAdjacentHTML('beforeend','<p>'+t('veil')+'</p>')
  const refund=Math.ceil(s.lostPurse/2)
- if(refund)b('coinsPath',()=>{s.sp=1;s.g+=refund;s.lostPurse=0;s.detail='+'+refund+' ⬡'},false,' · +'+refund+' ⬡')
- b('springPath',()=>{s.sp=1;s.m=3;s.p++;s.lostPurse=0;s.detail='+1 · MP 3/3'},false,' · +1 '+t('potion')+' · MP')
- }else if(s.sp<3)b('ferry',()=>{s.sp=3})
- else b('revive',()=>{s.dead=false;s.sp=0;s.h=max();s.lostPurse=0;go('square')})
+ if(refund)trialButton('coinsPath',()=>{s.sp=1;s.g+=refund;s.lostPurse=0;s.detail='+'+refund+' ⬡'},' · +'+refund+' ⬡')
+ trialButton('springPath',()=>{s.sp=1;s.m=3;s.p++;s.lostPurse=0;s.detail='+1 · MP 3/3'},' · +1 '+t('potion')+' · MP')
+ return
+ }
+ if(s.sp===1){
+ if(s.grimDay!==s.day){
+  spiritCard(0,t('grimOffer'),t('grimHelp'))
+  trialButton('grimStart',()=>{
+   s.grimDay=s.day;s.trial={seed:Math.floor(Math.random()*162),step:0,score:0}
+   s.sp=2;s.msg='spirit'
+  })
+ }
+ }else if(s.sp===2&&s.trial){
+ const r=s.trial,{q,choices}=trialRiddle()
+ spiritCard(r.step+1,t('grimQ'+q),(r.step+1)+'/3 · ✓ '+r.score+'/2')
+ for(const choice of choices)trialButton('grimA'+choice,()=>{
+  const right=choice===q
+  if(right)r.score++
+  r.step++;s.msg='spirit';s.detail=t(right?'grimRight':'grimWrong')+' · '+t('grimA'+q)
+  if(r.score>=2||r.step-r.score>=2){
+   s.verdict=r.score>=2?'won':'lost';s.sp=3;s.trial=null
+  }
+ })
+ }else{
+ if(s.verdict)spiritCard(0,t(s.verdict==='won'?'grimWin':'grimLoss'),s.verdict==='won'?t('grimHelp'):'')
+ trialButton('revive',()=>{
+  const won=s.verdict==='won'
+  s.dead=false;s.sp=0;s.h=max();s.lostPurse=0;s.verdict='';s.trial=null;s.reprieve=won
+  go('square')
+  if(won){s.msg='reward';s.detail=t('grimGift')+' · '+t('grimHelp')}
+ })
+ return
+ }
+ trialButton('ferry',()=>{s.sp=3;s.trial=null;s.verdict=''})
 }
-
 function town(){
  if(started())townsfolk()
  let m=$('menu');m.innerHTML='<div>'+heading('life')+'</div><div>'+words('<h3>Окрестности</h3>','<h3>Околиці</h3>','<h3>Outskirts</h3>','<h3>Okolice</h3>','<h3>Umland</h3>')+'</div>'
@@ -1702,6 +1807,7 @@ function hero(){
  const equipment=['w','a'].map(k=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b></div>').join('')
  const canChoose=freeRace()
  actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong>'+ranks[+L.value][rank]+'</strong><span>'+t('wins')+' '+s.k+(next?' / '+next:'')+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
+ if(s.reprieve)spiritCard(0,t('grimGift'),t('grimHelp'))
  talentTree()
  actions.insertAdjacentHTML('beforeend',rankBook(rank));
  line('XP',s.x+' / '+need())
@@ -2145,6 +2251,8 @@ function render(){
  $('notice').textContent=s.e?'HP '+s.e.h+' / '+(s.e.full||s.e.h)+'    •    MP '+s.m+'/3    •    '+t('shield')+' ×'+s.guard:(t(s.msg)||'')+' '+s.detail
  if(validKind(s.e?.rare)>=0&&!(s.e.rare===1&&learned(12))&&(s.e.rare===2||s.e.strikes<(s.e.rare===0?2:1)))$('notice').textContent+='\n'+t('trick'+s.e.rare)
  if(danger()&&!(wyrm()===1&&learned(12)))$('notice').textContent+='\n'+['🔥 ','❄ ','❧ '][wyrm()]+t('warn'+wyrm())
+ if(s.e&&s.e.savedHit)$('notice').textContent+='\n'+t('grimSave')
+ else if(s.e&&s.reprieve&&!s.e.mentor&&!s.e.match)$('notice').textContent+='\n✦ '+t('grimGift')
  if(s.e&&denWarning())$('notice').textContent+='\n'+denWarning()
  if(s.e)$('notice').insertAdjacentHTML('beforeend','<progress aria-label="'+t(inDen()?'den'+s.e.den:foe)+' HP" max="'+(s.e.full||s.e.h)+'" value="'+s.e.h+'"></progress>')
  $('folk').hidden=true;if(p!=='square'||busy){visiting=null;reply='';playing=false}

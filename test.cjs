@@ -504,3 +504,34 @@ test(function tavernBusiness(){
  console.log('PASS staged tavern, unique hires, menu stock, variable costs, tips, rivals, navigation, payout')
  }finally{Date.now=original}
 })
+
+test(function underworldTrial(){
+ const find=id=>actions.children.find(e=>e.dataset.id===id&&!e.disabled)
+ function tap(id){const el=find(id);assert(el,id);el.onclick()}
+ function answer(right){
+  const {q,choices}=trialRiddle()
+  tap('grimA'+choices.find(i=>(i===q)===right))
+ }
+ motion=false;Math.random=()=>.4
+ const seen=new Set()
+ for(let seed=0;seed<162;seed++)for(let step=0;step<3;step++){
+  s.trial={seed,step,score:0};const {q,choices}=trialRiddle()
+  assert.equal(new Set(choices).size,3);assert(choices.includes(q));seen.add(q)
+ }
+ assert.equal(seen.size,9)
+ for(let lang=0;lang<5;lang++){
+  L.value=lang;art=lang%2===0
+  Object.assign(s,{place:'wild',h:0,dead:true,e:null,trial:null,sp:0,grimDay:-1,lostPurse:11})
+  render();const coins=find('coinsPath'),spring=find('springPath'),old=s.g,p=s.p
+  coins.onclick();coins.onclick();spring.onclick();assert.equal(s.g,old+6);assert.equal(s.p,p)
+  tap('grimStart');const stale=find('ferry');answer(true);assert.equal(s.msg,'spirit');stale.onclick();assert.equal(s.sp,2)
+  answer(false);answer(true);assert.equal(s.verdict,'won');tap('revive');assert(s.reprieve&&s.h===max());assert.equal(s.msg,'reward')
+  openPage('hero');openPage('wild');s.h=1;s.e={type:'rook',mentor:true,h:999,full:999};hit();assert(s.reprieve&&!s.dead)
+  s.e={type:'wolf',h:999,full:999};render();tap('attack');assert.equal(s.h,1);assert(!s.dead&&!s.reprieve&&s.e.savedHit)
+  tap('attack');assert(s.dead);tap('springPath');assert(!find('grimStart'));tap('ferry');tap('revive');assert(!s.reprieve)
+  s.dead=true;s.h=0;s.sp=1;s.grimDay--;render();tap('grimStart');answer(false);answer(false);assert.equal(s.verdict,'lost');tap('revive');assert(!s.dead&&!s.reprieve)
+  s.dead=true;s.h=0;s.sp=1;s.grimDay--;render();tap('grimStart');answer(true);tap('ferry');tap('revive');assert(!s.dead&&!s.reprieve&&!s.trial)
+ }
+ s.dead=true;s.sp=2;s.trial={seed:-1};restoreTrial();assert.equal(s.sp,1);render();tap('ferry');tap('revive')
+ console.log('PASS 162 trial layouts, five languages, stale clicks, ferry, loss, success, daily lock, mentor and fatal hit')
+})
