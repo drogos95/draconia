@@ -27,7 +27,7 @@ tap('shield');tap('attack');assert.equal(s.guard,1);assert(!danger())
 s.e.h=1;tap('attack');assert.equal(s.scales,1);assert.equal(s.q,2);assert(freeRace());assert.equal(s.worn.length,3)
 openPage('hero');tap(classes[1]);assert.equal(s.c,1)
 s.g=500;openPage('forge');tap('refine0');assert.equal(boost(0),4);assert.equal(s.scales,0);assert.equal(s.shards,0);assert.equal(s.g,185)
-assert(btn('refine0').disabled);s.tav=1;s.rate=5;let chance=visitChance();s.rate=15;assert(visitChance()<chance)
+assert(!btn('refine0'));s.tav=1;s.rate=5;let chance=visitChance();s.rate=15;assert(visitChance()<chance)
 console.log('PASS loot, duplicates, equip limit, health clamp, forge, scale, breath, quest, class, tavern')
 })
 test(function campaign(){
@@ -147,4 +147,49 @@ test(function household(){
  s.e={b:true,h:1,full:200,type:'ogre'};hit();render()
  assert.deepEqual(keep,[s.grain,s.herbs,s.dishes,s.smith,s.cookXP,s.brewXP,s.cash,s.tav,s.property,s.garden])
  console.log('PASS estate, recipes, caravan, offline income, guest capacity, five languages, all road choices and rebirth')
+})
+
+test(function progression(){
+ L.value=1;motion=false;Math.random=()=>.5
+ let now=Date.now();Date.now=()=>now
+ const ids=node=>Array.from(node.children).filter(e=>e.dataset.id&&!e.hidden).map(e=>e.dataset.id)
+ const footer=document.querySelector('footer')
+ const tap=k=>{const e=actions.children.find(e=>e.dataset.id===k);assert(e&&!e.disabled&&!e.hidden,k);e.onclick()}
+ const fight=()=>{while(s.e)tap(s.m?'fire':'attack')}
+ openPage('square')
+ assert.deepEqual(ids(footer),['hero','square'])
+ assert.deepEqual(ids($('menu').firstChild),['saga','market'])
+ assert.deepEqual(ids($('menu').lastChild),['wild'])
+ openPage('wild');assert.deepEqual(ids(actions),['forest']);tap('forest');assert(footer.hidden);fight()
+ assert(ids(footer).includes('bag'));assert(ids(actions).includes('saga'))
+ tap('saga');tap('claimLight');assert(ids(footer).includes('crew')&&ids(footer).includes('travel'))
+ openPage('crew');assert(!ids(actions).includes('pet1'))
+ openPage('leisure');assert(!ids(actions).includes('ring'))
+ s.l=2;s.h=max();s.x=need();openPage('yard');tap('duel');fight()
+ assert.equal(s.l,3);assert(s.detail.includes(t('ring')))
+ openPage('leisure');assert(!ids(actions).includes('seals'));tap('ring');assert(!ids(actions).includes('cup'))
+ const q=s.q;const oldGold=s.g
+ for(let n=0;n<3;n++){s.h=max();s.m=3;tap('spar');fight()}
+ assert.equal(s.ringWins,3);assert.equal(s.q,q);assert(!ids(actions).includes('spar'));assert(ids(actions).includes('cup'))
+ for(let n=0;n<3;n++){s.h=max();s.m=3;tap('cup');fight()}
+ assert.equal(s.cups,1);assert.equal(s.g,oldGold+111);assert(!ids(actions).includes('cup'))
+ assert.equal(s.cityScore[0],19);assert.equal(standing(),1)
+ now+=period;render();tap('cup');tap('flee');assert(!ids(actions).includes('cup'))
+ tap('spar');s.h=1;tap('attack');assert.equal(s.h,1);assert(!s.dead);assert.equal(s.g,oldGold+111)
+ $('back').onclick();assert(ids(actions).includes('ring'))
+ s.l=5;render();tap('seals');tap('club1');assert(!ids(actions).includes('club2'))
+ s.h=max();openPage('wild');tap('forest');fight();assert.equal(s.clubXP[1],1)
+ s.zone=1;assert.equal(standing(),0)
+ now+=period;openPage('leisure');tap('seals');tap('club2');assert.equal(s.club,2)
+ s.g=100;s.h=1;s.m=0;s.e={type:'ogre',h:200,full:200};render();tap('attack')
+ assert(s.dead);assert.equal(s.g,50);tap('coinsPath');assert.equal(s.g,75);assert(!ids(actions).includes('springPath'))
+ tap('ferry');tap('revive');assert(!s.dead&&s.h===max())
+ s.dead=true;s.sp=0;s.lostPurse=0;const p=s.p;render();assert.deepEqual(ids(actions),['springPath'])
+ tap('springPath');tap('ferry');tap('revive');assert.equal(s.p,p+1);assert.equal(s.m,3)
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;openPage('leisure');tap('ring');$('back').onclick();tap('seals')
+ }
+ s.e={b:true,h:1,full:200,type:'ogre'};s.zone=4;openPage('square');hit();render()
+ openPage('leisure');assert(ids(actions).includes('seals')&&ids(actions).includes('ring'))
+ console.log('PASS beginner menu, unlocks, arena, daily cup, defeat, guilds, local fame, underworld and rebirth')
 })
