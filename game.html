@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.33.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.34.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -369,10 +369,14 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #actions>.grimCard small{font:14px/1.35 system-ui;color:#b4dcd9}
 #actions>button.grimBtn{grid-column:1/-1;min-height:46px;white-space:normal}
 #actions>button.grimBtn[data-id=ferry]{color:#b2d7d7;border-color:#577274}
+#banner.art.opponent[data-opponent=boss][data-elder=yes]:before{background-image:url(@@42aac0ebb750c4af60e20437eec54e34b8aeeb6901b4b2e39eca6633379f2f93.webp@@);background-position:var(--beast) var(--elderY)}
+#banner[data-opponent=boss] h1{font-size:clamp(18px,5.5vw,30px);overflow-wrap:anywhere}
+#banner[data-opponent=boss] #over{letter-spacing:.6px;line-height:1.5}
+#notice.duel[data-pulse=yes]{border-color:#d59b52;box-shadow:inset 0 0 16px #b968211a}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><div id=trailTip hidden></div><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.33.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.34.0 · Offline</small></dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 let storage={}
@@ -390,7 +394,7 @@ s.place=s.place||'square';s.property=s.property||0;s.smith=s.smith||0;s.sp=s.sp|
 function go(k){s.room='';if(k==='square'&&s.place!=='square'){s.visits=(s.visits||0)+1;if(s.squareNews?.seen)delete s.squareNews;if(s.squareNews?.zone===s.zone)s.squareNews.seen=true} s.place=k;s.msg=k;s.detail=''}
 function clock(){let now=Date.now(),day=Math.floor(now/period);if(day>s.day){if(s.turns<=3)s.b+=Math.floor(s.b*.02);s.day=day;s.roadCount=0;s.tickets=3;s.turns=13;s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}settle(now)}
 function remaining(){let n=Math.ceil((period-Date.now()%period)/60000);return Math.floor(n/60)+'h '+n%60+'m'}
-let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(deep&&!b)return enterDen();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};rollRare();s.e.full=s.e.h;s.msg=b?'boss':type;s.detail=''}
+let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(deep&&!b)return enterDen();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};if(b)s.e.wyrmId=s.k%9;rollRare();s.e.full=s.e.h;s.msg=b?'boss':type;s.detail=''}
 for(const rec of `art0|Натиск|Натиск|Bulwark rush|Natarcie|Ansturm
 art1|Эхо пламени|Відлуння полум’я|Flame echo|Echo płomienia|Flammenecho
 art2|Шаг в тень|Крок у тінь|Shadow step|Krok w cień|Schattenschritt
@@ -562,7 +566,7 @@ function strikeBase(magic,tech=false){
  }else if(s.r===3)n+=4
  if(tech&&s.c===0)n+=4+Math.ceil(s.l/2)+2*s.a
  const weak=weakSpot();if(weak&&weak.magic===magic)n+=weak.amount
- return n+talentDamage(magic,tech)+(s.e&&!s.e.struck?amuBonus(1):0)+(magic?amuBonus(4):0)
+ return n-scaleGuard(magic)+talentDamage(magic,tech)+(s.e&&!s.e.struck?amuBonus(1):0)+(magic?amuBonus(4):0)
 }
 function strikeHint(magic,tech=false){
  const base=strikeBase(magic,tech)
@@ -586,6 +590,7 @@ function artProfile(){
 function hit(magic=false,tech=false){
  if(!s.e||s.dead||(tech&&(!artReady()||magic!==(s.c===1)))||(!tech&&magic&&s.m<1))return
  const dodge=tech&&s.c===2,rush=tech&&s.c===0
+ const move=s.e.b?dragonMove():null
  s.e.savedHit=false
  const base=strikeBase(magic,tech)
  s.e.struck=true
@@ -621,17 +626,13 @@ s.e.h-=d;if(s.e.h<=0){if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=n
  if(s.familiar>=0){const i=s.familiar,old=petLv(i);s.famXP[i]=Math.min(60,s.famXP[i]+(s.e.b?5:1));if(petLv(i)>old)s.detail+='\n'+t('pet'+i)+' · '+t('level')+' '+petLv(i)}
  s.e=null;s.guard=0;return}
  if(dodge){
- if(s.e.b)s.e.phase=safeCount(s.e.phase)+1
+ if(move)tickDragon(move,magic)
  if(inDen())s.e.beat=safeCount(s.e.beat)+1
  if(validKind(s.e.rare)>=0)s.e.strikes=safeCount(s.e.strikes)+1
  s.detail=t('evaded');return
  }
  let a=(s.e.b?10+Math.min(18,s.k)+Math.floor(s.k*.14):2+s.l+Math.floor(Math.max(0,foes.indexOf(s.e.type))*.7))+Math.floor(Math.random()*4);
- if(s.e.b){if(danger()){
- if(wyrm()===0)a+=Math.ceil(a*.55)
- if(wyrm()===1&&!s.guard&&!learned(12))s.m=Math.max(0,s.m-1)
- if(wyrm()===2&&!magic)s.e.h=Math.min(s.e.full,s.e.h+Math.ceil(s.e.full*.05))
- }s.e.phase=(s.e.phase||0)+1}
+ if(move)a=dragonCounter(a,move,magic)
  a=denCounter(rareCounter(a),magic);if(s.e.match)a=3+s.l+Math.min(2,safeCount(s.e.stage))*2+Math.floor(s.k*.12);a=Math.max(1,a-s.a*2-boost(4)+(s.e.deep?3:0)-(learned(1)||learned(21)?2:0)-(s.e.b&&learned(7)?4:0));if(s.guard>0){a=Math.max(1,Math.floor(a/3));s.guard--;}
  if(rush)a=Math.ceil(a/2)
  else if(s.c===0&&trainedArt())s.e.technique=0
@@ -728,13 +729,20 @@ function portrait(foe){
  $('over').textContent=t('rareMark')
  if(s.e)$('title').textContent=t('rare'+elite)
  }
- if(kind==='boss')bar.style.setProperty('--beast',((s.msg==='rebirth'&&!s.e?(s.k+2)%3:wyrm())*50)+'%')
+ bar.dataset.elder=''
+ if(kind==='boss'){
+  const id=s.e?wyrm():dragonId(s.lastWyrm)?s.lastWyrm:(s.k+2)%3
+  bar.dataset.elder=id>=3?'yes':''
+  bar.style.setProperty('--beast',id%3*50+'%')
+  bar.style.setProperty('--elderY',id>=6?'100%':'0%')
+  if(s.e)$('over').textContent=t('drWave')+' '+dragonStage()+'/3 · '+t('drKind'+element())
+ }
  if(i<0)return
  if(art)bar.className='art opponent'+(post?' result':'')
  const coords=[['1.49254% 0.60218%', '206.34921% 428.17460%'], ['98.50746% 0.60218%', '206.34921% 428.17460%'], ['1.49254% 33.11971%', '206.34921% 428.17460%'], ['98.50746% 33.11971%', '206.34921% 428.17460%'], ['1.49254% 65.83797%', '206.34921% 428.17460%'], ['98.50746% 65.83797%', '206.34921% 428.17460%'], ['1.49254% 98.55623%', '206.34921% 428.17460%'], ['98.50746% 98.55623%', '206.34921% 428.17460%']][i];bar.style.setProperty('--portraitPos',coords[0]);bar.style.setProperty('--portraitSize',coords[1])
  if(post){
  $('over').textContent=t(s.msg==='ready'?'victory':s.msg)
- $('title').textContent=t(kind)
+ $('title').textContent=t(kind==='boss'&&dragonId(s.lastWyrm)?'wyrm'+s.lastWyrm:kind)
  }
 }
 function news(id){
@@ -1404,7 +1412,85 @@ function visitChance(day=s.day){
  const share=Math.max(.4,1-.045*Math.max(0,s.rate-cheap)-.05*Math.max(0,s.rate-royal))
  return Math.min(.97,Math.min(.97,demand)*share+(employed(1)?.10:0))
 }
-const danger=()=>!!s.e?.b&&(s.e.phase||0)%3===2
+for(const row of `wyrm3|Громоклык|Громикло|Stormfang|Gromokieł|Donnerzahn
+wyrm4|Кремень|Кремінь|Flint|Krzemień|Feuerstein
+wyrm5|Морок|Морок|Gloom|Mrok|Dämmer
+wyrm6|Прибой|Прибій|Surge|Przypływ|Brandung
+wyrm7|Златогрив|Золотогрив|Goldmane|Złotogrzywy|Goldmähne
+wyrm8|Затмение|Затемнення|Eclipse|Zaćmienie|Finsternis
+warn3|Молния. Магия вызовет ответ на 12 сильнее.|Блискавка. Магія посилить удар у відповідь на 12.|Lightning. Magic adds 12 to the counter.|Piorun. Magia wzmacnia kontrę o 12.|Blitz. Magie verstärkt den Konter um 12.
+warn4|Каменная чешуя. Удар без магии слабее на 14.|Кам’яна луска. Удар без магії слабший на 14.|Stone scales. Non-magic hits lose 14 damage.|Kamienne łuski. Cios bez magii traci 14 obrażeń.|Steinschuppen. Ohne Magie 14 Schaden weniger.
+warn5|Тень. Без щита дракон вернёт себе 12 HP.|Тінь. Без щита дракон відновить 12 HP.|Shadow. Without a shield the dragon heals 12 HP.|Cień. Bez tarczy smok odzyska 12 HP.|Schatten. Ohne Schild heilt der Drache 12 HP.
+warn6|Волна смоет щит после удара.|Хвиля змиє щит після удару.|The tide washes your shield away after the hit.|Fala zmyje tarczę po ciosie.|Die Flut spült den Schild nach dem Schlag fort.
+warn7|Вспышка. Огонь отменит +12 к удару дракона.|Спалах. Вогонь скасує +12 до удару дракона.|Solar flare. Fire prevents 12 extra damage.|Rozbłysk. Ogień zapobiegnie 12 dodatkowym obrażeniom.|Sonnenblitz. Feuer verhindert 12 Zusatzschaden.
+warn8|Эхо. Повтор того же типа удара слабее на 16.|Відлуння. Повтор того самого типу удару слабший на 16.|Echo. Repeat the same attack type and lose 16 damage.|Echo. Powtórzenie typu ataku zmniejsza obrażenia o 16.|Echo. Gleiche Angriffsart kostet 16 Schaden.
+drWave|Фаза|Фаза|Phase|Faza|Phase
+drNext|До особого удара|До особливого удару|Special in|Do specjalnego ataku|Spezialangriff in
+drKind0|Огонь|Вогонь|Fire|Ogień|Feuer
+drKind1|Лёд|Лід|Ice|Lód|Eis
+drKind2|Корни|Коріння|Roots|Korzenie|Wurzeln
+drKind3|Гроза|Гроза|Storm|Burza|Sturm
+drKind4|Камень|Камінь|Stone|Kamień|Stein
+drKind5|Тень|Тінь|Shadow|Cień|Schatten
+drKind6|Волна|Хвиля|Tide|Fala|Flut
+drKind7|Солнце|Сонце|Sun|Słońce|Sonne
+drKind8|Пустота|Порожнеча|Void|Pustka|Leere`.split('\n')){
+ const [key,...labels]=row.split('|');D[key]=labels
+}
+const dragonId=n=>Number.isInteger(n)&&n>=0&&n<9
+// Fights saved before 0.34 keep their old species and three-hit rhythm.
+const modernDragon=()=>!!s.e?.b&&dragonId(s.e.wyrmId)
+const wyrm=()=>s.e?.b?(modernDragon()?s.e.wyrmId:s.k%3):s.k%9
+function dragonStage(){
+ if(!modernDragon())return 1
+ const e=s.e
+ return Math.max([1,2,3].includes(e.wave)?e.wave:1,e.h*3<=e.full?3:e.h*3<=2*e.full?2:1)
+}
+function element(){
+ const id=wyrm(),stage=dragonStage()
+ if(s.k<9||stage===1||(stage===3&&s.e.lastBreath!==id))return id
+ return (id+1+(Math.floor(s.k/9)-1)%8)%9
+}
+const breathIn=()=>modernDragon()&&[0,1,2].includes(s.e.wait)?s.e.wait:2-safeCount(s.e?.phase)%3
+const danger=()=>!!s.e?.b&&breathIn()===0
+function scaleGuard(magic){
+ if(!danger())return 0
+ const kind=element()
+ return kind===4&&!magic?14:kind===8&&s.e.lastMagic===magic?16:0
+}
+function dragonMove(){
+ return {kind:element(),stage:dragonStage(),wait:breathIn()}
+}
+function tickDragon(move,magic){
+ const e=s.e
+ e.phase=safeCount(e.phase)+1
+ if(!modernDragon())return
+ e.lastMagic=magic
+ e.wave=Math.max(move.stage,dragonStage())
+ if(!move.wait)e.lastBreath=move.kind
+ e.wait=Math.min(move.wait?move.wait-1:2,e.wave===3?1:2)
+}
+function dragonCounter(a,move,magic){
+ const {kind,stage,wait}=move
+ a+=stage-1
+ if(!wait){
+  if(kind===0)a+=Math.ceil(a*.55)
+  if(kind===1&&!s.guard&&!learned(12))s.m=Math.max(0,s.m-1)
+  if(kind===2&&!magic)s.e.h=Math.min(s.e.full,s.e.h+Math.ceil(s.e.full*.05))
+  if(kind===3&&magic||kind===7&&!magic)a+=12
+  if(kind===5&&!s.guard)s.e.h=Math.min(s.e.full,s.e.h+12)
+  if(kind===6&&s.guard)s.guard=1
+ }
+ tickDragon(move,magic)
+ return a
+}
+function breathHint(){
+ const kind=element()
+ if(!danger())return t('drNext')+' · '+(breathIn()+1)
+ if(kind===1&&learned(12))return t('drKind1')+' · '+t('shield')+' ✓'
+ return ['🔥 ','❄ ','❧ ','ϟ ','◆ ','☾ ','≈ ','☀ ','◉ '][kind]+t('warn'+kind)
+}
+
 const bossLife=()=>190+Math.min(200,s.k*9)+Math.round(1.35*s.k)
 const benefit=()=>1+s.zone*.12+Math.min(.55,s.k*.018)
 
@@ -1442,7 +1528,7 @@ const petGate=[1,3,5]
 if(!Number.isInteger(s.familiar)||!(s.beacons>=petGate[s.familiar]))s.familiar=-1
 const petLv=i=>1+Math.floor(s.famXP[i]/15)
 const bond=i=>s.familiar===i?petLv(i):0
-const wyrm=()=>s.k%3
+
 const petText=i=>[t('bonusHit')+' +'+petLv(i),'XP +'+petLv(i)*4+'%',t('fire')+' +'+petLv(i)*3][i]
 const petIcon=i=>art?'<i class="petArt" style="background-position:'+50*i+'% 100%"></i>':''
 function pets(){
@@ -2210,12 +2296,12 @@ function b(k,fn,disabled=false,extra=''){
  if(classes.includes(k))hint=t('pass'+classes.indexOf(k));if(races.includes(k))hint=skillOf(races.indexOf(k));if(k==='human'||k==='warrior')actions.insertAdjacentHTML('beforeend',heading(k==='human'?'race':'cls'))
  if([classes[s.c],races[s.r],'attack'].includes(k))el.className='on'
  el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled;el.hidden=!!disabled
- el.onclick=()=>{if(el.disabled)return;let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;s.lastEnemy=enemy.b?'boss':enemy.type;s.lastRare=validKind(enemy.rare);s.lastDen=inDen(enemy)?enemy.den:-1}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
+ el.onclick=()=>{if(el.disabled)return;let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;if(enemy.b)s.lastWyrm=wyrm();s.lastEnemy=enemy.b?'boss':enemy.type;s.lastRare=validKind(enemy.rare);s.lastDen=inDen(enemy)?enemy.den:-1}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
  s.detail=t(s.msg)+' '+s.detail;s.msg=s.msg==='lostRing'?'escaped':s.dead?'spirit':s.e?'combat':'reward'
  }
  if(s.litReady&&s.zone===s.beacons&&['victory','work','hunt'].includes(s.msg))s.detail+='\n◆ '+t('saga')+' → '+t('tasks');if(enemy?.crit&&!s.e&&s.msg==='victory')s.detail+=' · '+t('critical');if(ready()&&!s.e&&s.msg==='victory')s.msg='ready'
  if(!enemy&&s.e)journal=[]
- if(enemy)journal.unshift(t(k)+(enemy.crit?' · '+t('critical'):'')+(k==='art2'&&enemy.h>0?' · '+t('evaded'):'')+'   ·   '+t(inDen(enemy)?'den'+enemy.den:validKind(enemy.rare)>=0?'rare'+enemy.rare:enemy.b?'wyrm'+((s.k+(s.msg==='rebirth'?2:0))%3):enemy.type)+' −'+Math.min(enemy.full||999,Math.max(0,previous-Math.max(0,enemy.h)))+' HP   ·   '+t('hero')+' '+(s.h>=old?'+':'')+(s.h-old)+' HP')
+ if(enemy)journal.unshift(t(k)+(enemy.crit?' · '+t('critical'):'')+(k==='art2'&&enemy.h>0?' · '+t('evaded'):'')+'   ·   '+t(inDen(enemy)?'den'+enemy.den:validKind(enemy.rare)>=0?'rare'+enemy.rare:enemy.b?'wyrm'+s.lastWyrm:enemy.type)+' −'+Math.min(enemy.full||999,Math.max(0,previous-Math.max(0,enemy.h)))+' HP   ·   '+t('hero')+' '+(s.h>=old?'+':'')+(s.h-old)+' HP')
  if(s.e)s.e.before=s.e.h
  if(journal.length>4)journal.length=4
  
@@ -2250,7 +2336,8 @@ function render(){
  $('notice').hidden=!busy&&[p,'welcome','square',...races,...classes].includes(s.msg)
  $('notice').textContent=s.e?'HP '+s.e.h+' / '+(s.e.full||s.e.h)+'    •    MP '+s.m+'/3    •    '+t('shield')+' ×'+s.guard:(t(s.msg)||'')+' '+s.detail
  if(validKind(s.e?.rare)>=0&&!(s.e.rare===1&&learned(12))&&(s.e.rare===2||s.e.strikes<(s.e.rare===0?2:1)))$('notice').textContent+='\n'+t('trick'+s.e.rare)
- if(danger()&&!(wyrm()===1&&learned(12)))$('notice').textContent+='\n'+['🔥 ','❄ ','❧ '][wyrm()]+t('warn'+wyrm())
+ $('notice').dataset.pulse=danger()?'yes':''
+ if(s.e?.b)$('notice').textContent+='\n'+breathHint()
  if(s.e&&s.e.savedHit)$('notice').textContent+='\n'+t('grimSave')
  else if(s.e&&s.reprieve&&!s.e.mentor&&!s.e.match)$('notice').textContent+='\n✦ '+t('grimGift')
  if(s.e&&denWarning())$('notice').textContent+='\n'+denWarning()
@@ -2274,7 +2361,7 @@ function render(){
  if(p==='banking')actions.insertAdjacentHTML('beforeend','<p>'+t('bankHint')+'</p>');if(p==='banking')line(t('banking'),s.b)
  if(p==='tavern'&&s.tav&&!s.room){line(t('sim'),'★ '+s.tav);line(t('guests'),s.guests)}
  if(s.litReady&&s.zone===s.beacons&&['wild','forge'].includes(p))row('saga','✓ '+t('claimLight'))
- if(p==='wild'&&s.zone===4&&s.l===15&&s.turns)line(t('dragon'),t('wyrm'+wyrm()))
+ if(p==='wild'&&s.zone===4&&s.l===15&&s.turns)line(t('dragon')+' №'+(s.k+1),t('wyrm'+wyrm())+' · '+t('drKind'+wyrm()))
  if(p==='wild'&&ready())row('yard',t('ready'));if(p==='wild'&&!s.turns)restLink();else if(p==='wild'&&needsRest())row('tavern',t('heal'))
  if(p==='crew')pets()
  if(p==='tasks'){if(s.beacons<5||!s.q)saga();if(s.q&&s.q<5)line(t('quest'),s.q+'/5')}

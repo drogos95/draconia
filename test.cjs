@@ -535,3 +535,45 @@ test(function underworldTrial(){
  s.dead=true;s.sp=2;s.trial={seed:-1};restoreTrial();assert.equal(s.sp,1);render();tap('ferry');tap('revive')
  console.log('PASS 162 trial layouts, five languages, stale clicks, ferry, loss, success, daily lock, mentor and fatal hit')
 })
+
+test(function dragonTrials(){
+ motion=false;Math.random=()=>.5
+ function fight(k){
+  Object.assign(s,{e:null,zone:4,place:'wild',l:15,k,h:500,w:3,a:1,m:3,c:0,r:0,guard:0,turns:2})
+  spawn(true);assert.equal(wyrm(),k%9);s.e.h=s.e.full=900
+ }
+ for(let lang=0;lang<5;lang++)for(let i=0;i<9;i++){
+  L.value=lang;fight(i);render()
+  assert.equal($('title').textContent,t('wyrm'+i))
+  assert.equal($('banner').dataset.elder,i>=3?'yes':'')
+  assert.equal(breathIn(),2);hit();hit();assert(danger())
+  render();assert($('notice').textContent.includes(t('warn'+i)))
+  const before=s.h,prev=s.e.h
+  const damage=strikeBase(false)+2;hit()
+  assert.equal(prev-s.e.h,damage-(i===2?45:i===5?12:0))
+  assert(s.h<before&&!danger())
+  s.e.h=1;render();actions.children.find(e=>e.dataset.id==='attack').onclick()
+  assert.equal(s.lastWyrm,i);assert.equal($('title').textContent,t('wyrm'+i));assert.equal(s.k,i+1)
+ }
+ function special(k,magic,guard=0){
+  fight(k);s.guard=guard;s.e.wait=0;s.e.lastMagic=false
+  const before=s.h;hit(magic);return before-s.h
+ }
+ assert.equal(special(3,true)-special(3,false),12)
+ fight(4);const normal=strikeBase(false);s.e.wait=0;assert.equal(strikeBase(false),normal-14)
+ special(5,false,1);assert.equal(900-s.e.h,strikeBase(false)+2)
+ special(6,false,3);assert.equal(s.guard,0);assert.equal(special(7,false)-special(7,true),12)
+ fight(8);s.e.lastMagic=true;const fire=strikeBase(true);s.e.wait=0;assert.equal(strikeBase(true),fire-16)
+ const pairs=new Set()
+ for(let k=9;k<81;k++){
+  fight(k);assert.equal(dragonStage(),1);s.e.h=600;assert.equal(dragonStage(),2)
+  const second=element();assert.notEqual(second,wyrm());pairs.add(wyrm()+'/'+second)
+  s.e.wait=0;hit();s.e.h=300;assert.equal(dragonStage(),3);assert.equal(element(),wyrm())
+  s.e.wait=0;hit();assert.equal(breathIn(),1);assert.equal(element(),second)
+  hit();assert(danger());hit();assert.equal(element(),wyrm())
+ }
+ assert.equal(pairs.size,72)
+ fight(98);delete s.e.wyrmId;s.e.phase=2;s.e.h=110
+ assert.equal(wyrm(),2);assert.equal(dragonStage(),1);hit();assert.equal(breathIn(),2)
+ console.log('PASS 9 species, 5 languages, 72 element pairs, phase timing, damage, legacy fight and victory portraits')
+})
