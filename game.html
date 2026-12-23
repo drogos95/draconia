@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.49.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.50.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -483,10 +483,20 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 #tabletop .matched{color:#9bdfca;opacity:1;background:#173937;border-color:#488277}
 #tabletop .choice{outline:3px dashed #97efdc;outline-offset:-6px}
 #tabletop svg{width:28px;height:28px}
+#tabletop details>small{padding:0 12px;white-space:pre-line}#tabletop details{margin:6px 0;text-align:left;border:1px solid #ae915946;border-radius:10px;background:#0d202658}
+#tabletop summary{padding:13px;color:#f4d193;cursor:pointer;overflow-wrap:anywhere}
+#tabletop summary small{padding-left:16px;margin-bottom:0}
+#tabletop details button{display:block;width:calc(100% - 14px);margin:6px 7px;padding:9px;text-align:left}
+#tabletop details button small{margin:3px 0 0}
+#tabletop .hobbyGrid{display:grid;gap:7px;margin:12px auto;max-width:310px}
+#tabletop .cols4{grid-template-columns:repeat(4,1fr)}
+#tabletop .cols3{grid-template-columns:repeat(3,1fr);max-width:240px}
+#tabletop .hobbyGrid button{aspect-ratio:1;width:100%;min-width:0;padding:0;font:bold 24px Georgia,serif;touch-action:manipulation;opacity:1}
+#tabletop progress{accent-color:#e5b467}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.49.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.50.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
 <script>
@@ -956,6 +966,8 @@ function drawMap(){
  info.innerHTML='<div class="line"><span>'+t('ticket')+' <b>'+s.tickets+'/'+ticketCap()+'</b></span><span>'+t('visited')+' <b>'+s.visited.length+'/5</b></span></div><p>'+(chosen?city()+' → '+cities[target][+L.value]:t('here')+' · '+city())+'</p><small>'+(!have?t('noRoute'):chosen?mapReason(target)+' · '+t('guideTrip')+' · 1 '+cost:t('choose'))+'</small>'
  info.innerHTML+='<p>'+skyText(chosen?target:s.zone)+' · '+t('perk'+(chosen?target:s.zone))+'</p>'+(!chosen&&s.beacons<5?'<small>'+chapterAction()+'</small>':'')
  if(s.peak>=3&&liveKind()===2&&!todayEvent()?.done&&s.dishes>=2)info.innerHTML+='<small>◆ '+t('live2')+' · '+marketName(fairCity())+' · −2 '+t('dishes')+'</small>'
+ const localInn=innAt(chosen?target:s.zone)
+ if(localInn)info.innerHTML+='<small>'+t('innMine')+' · '+shortText(localInn.house,28).replaceAll('&','&amp;')+' · ★ '+localInn.tav+' · '+localInn.cash+' ⬡</small>'
  if(s.clanName&&s.fort)info.innerHTML+='<small>◆ '+territory(chosen?target:s.zone)+'</small>'
  if(hasPen(4))info.innerHTML+='<small>♞ '+mountName(0)+' · +1 '+t('ticket')+(hasPen(5)?' · '+mountName(1)+' +7 ⬡':s.rides<5?' · '+s.rides+'/5':'')+'</small>'
  if(s.load&&chosen&&target!==s.load.from)info.innerHTML+='<p>'+t('crate'+s.load.from)+' · '+quote(s.load,target)+'</p>'
@@ -2433,7 +2445,169 @@ playDim|Не горит|Не світиться|Unlit|Zgaszona|Aus
 playScore|Побед|Перемог|Wins|Wygrane|Siege`.split('\n')){
  const [key,...v]=rec.split('|');D[key]=v
 }
-const tableKeys=['cardPairs','lightRunes']
+for(const rec of `outdoors|Природа|Природа|Outdoors|Przyroda|Natur
+sideTrips|Приключения|Пригоди|Adventures|Przygody|Abenteuer
+otherJobs|Ещё дела|Інші справи|Other activities|Inne zajęcia|Weitere Aktivitäten
+pondGame|Рыбалка|Риболовля|Fishing|Wędkowanie|Angeln
+fifteenGame|Карты · 15|Карти · 15|Cards · 15|Karty · 15|Karten · 15
+chestGame|Поиск сокровищ|Пошук скарбів|Treasure hunt|Poszukiwanie skarbu|Schatzsuche
+leavesGame|Сбор трав|Збирання трав|Herb gathering|Zbieranie ziół|Kräutersuche
+diceGame|Кости|Кості|Dice|Kości|Würfel
+ruinGame|Раскопки|Розкопки|Excavation|Wykopaliska|Ausgrabung
+albumTitle|Коллекция|Колекція|Collection|Kolekcja|Sammlung
+pondRule|Подтяни рыбу 5 раз. Ослабь леску перед перегрузкой, иначе рыба уйдёт.|Підтягни рибу 5 разів. Послаб волосінь до перевантаження, інакше риба зірветься.|Reel in 5 times. Ease the line before it overloads or you lose the fish.|Przyciągnij rybę 5 razy. Poluzuj żyłkę przed przeciążeniem, inaczej ryba ucieknie.|Ziehe 5-mal ein. Lockere die Schnur vor Überlastung, sonst entkommt der Fisch.
+reelIn|Подтянуть|Підтягнути|Reel in|Zwijaj|Einholen
+slacken|Ослабить|Послабити|Ease line|Poluzuj|Lockern
+strain|Натяжение|Натяг|Tension|Napięcie|Spannung
+fifteenRule|Выбери три карты с суммой 15. Коснись ещё раз, чтобы снять выбор.|Вибери три карти із сумою 15. Торкнись ще раз, щоб зняти вибір.|Select three cards totalling 15. Tap again to deselect.|Wybierz trzy karty o sumie 15. Dotknij ponownie, aby odznaczyć.|Wähle drei Karten mit Summe 15. Erneut tippen zum Abwählen.
+chestRule|Найди клад. Число показывает расстояние по клеткам без диагоналей.|Знайди скарб. Число показує відстань у клітинках без діагоналей.|Find the treasure. Numbers show the distance in squares, without diagonals.|Znajdź skarb. Liczby podają odległość w polach bez przekątnych.|Finde den Schatz. Die Zahlen zeigen die Entfernung in Feldern ohne Diagonalen.
+leavesRule|Запомни цветы, спрячь их и собери все четыре. Ошибка откроет их снова.|Запам’ятай квіти, сховай їх і збери всі чотири. Помилка відкриє їх знову.|Remember the flowers, hide them and pick all four. A mistake reveals them again.|Zapamiętaj kwiaty, ukryj je i zbierz wszystkie cztery. Błąd odkryje je ponownie.|Merke dir die Blumen, verdecke sie und pflücke alle vier. Ein Fehler deckt sie wieder auf.
+coverHerbs|Скрыть цветы|Сховати квіти|Hide flowers|Ukryj kwiaty|Blumen verdecken
+diceRule|Набери 13 или больше за три броска. Коснись костей, которые хочешь оставить.|Набери 13 або більше за три кидки. Торкнися костей, які хочеш залишити.|Score at least 13 in three rolls. Tap dice to keep them.|Zdobądź 13 lub więcej w trzech rzutach. Dotknij kości, które chcesz zatrzymać.|Erreiche mindestens 13 in drei Würfen. Tippe Würfel an, um sie zu behalten.
+diceRoll|Бросить|Кинути|Roll|Rzuć|Würfeln
+ruinRule|Собери плиту от 1 до 9 слева направо, ряд за рядом. Коснись двух частей, чтобы поменять их местами.|Склади плиту від 1 до 9 зліва направо, ряд за рядом. Торкнися двох уламків, щоб поміняти їх місцями.|Restore the tablet from 1 to 9, left to right in rows. Tap two pieces to swap them.|Ułóż tablicę od 1 do 9 rzędami od lewej. Dotknij dwóch części, aby je zamienić.|Ordne die Tafel von 1 bis 9 zeilenweise von links. Tippe zwei Teile zum Tauschen an.
+retryFree|Попробуй ещё раз бесплатно|Спробуй ще раз безкоштовно|Try again for free|Spróbuj ponownie za darmo|Kostenlos erneut versuchen
+set0|Ключ,Печать,Чаша,Диадема,Корона|Ключ,Печатка,Чаша,Діадема,Корона|Key,Seal,Chalice,Diadem,Crown|Klucz,Pieczęć,Kielich,Diadem,Korona|Schlüssel,Siegel,Kelch,Diadem,Krone
+set1|Искра,Уголь,Пламя,Заря,Солнце|Іскра,Жарина,Полум’я,Зоря,Сонце|Spark,Ember,Flame,Dawn,Sun|Iskra,Żar,Płomień,Świt,Słońce|Funke,Glut,Flamme,Morgenrot,Sonne
+set2|Карась,Окунь,Линь,Щука,Золотой карп|Карась,Окунь,Лин,Щука,Золотий короп|Crucian,Perch,Tench,Pike,Golden carp|Karaś,Okoń,Lin,Szczupak,Złoty karp|Karausche,Barsch,Schleie,Hecht,Goldkarpfen
+set3|Паж,Шут,Рыцарь,Дама,Король|Паж,Блазень,Лицар,Дама,Король|Page,Jester,Knight,Queen,King|Paź,Błazen,Rycerz,Dama,Król|Page,Narr,Ritter,Dame,König
+set4|Монета,Брошь,Перстень,Скипетр,Сапфир|Монета,Брошка,Перстень,Скіпетр,Сапфір|Coin,Brooch,Ring,Sceptre,Sapphire|Moneta,Brosza,Pierścień,Berło,Szafir|Münze,Brosche,Ring,Zepter,Saphir
+set5|Мята,Чабрец,Шалфей,Вереск,Цвет папоротника|М’ята,Чебрець,Шавлія,Верес,Цвіт папороті|Mint,Thyme,Sage,Heather,Fern flower|Mięta,Tymianek,Szałwia,Wrzos,Kwiat paproci|Minze,Thymian,Salbei,Heidekraut,Farnblüte
+set6|Кость,Медь,Янтарь,Серебро,Хрусталь|Кістка,Мідь,Бурштин,Срібло,Кришталь|Bone,Copper,Amber,Silver,Crystal|Kość,Miedź,Bursztyn,Srebro,Kryształ|Knochen,Kupfer,Bernstein,Silber,Kristall
+set7|Черепок,Кувшин,Маска,Барельеф,Идол|Черепок,Глечик,Маска,Барельєф,Ідол|Potsherd,Jug,Mask,Relief,Idol|Skorupa,Dzban,Maska,Płaskorzeźba,Idol|Scherbe,Krug,Maske,Relief,Idol`.split('\n')){
+ const [key,...v]=rec.split('|');D[key]=v
+}
+const tableKeys=['cardPairs','lightRunes','pondGame','fifteenGame','chestGame','leavesGame','diceGame','ruinGame']
+const tableGroups=[[0,1,3,6],[2,5],[4,7]]
+const groupNames=['tavern','outdoors','sideTrips']
+const tableTotal=()=>s.tableWins.reduce((a,b)=>a+b,0)
+const tableOpen=i=>!!tableKeys[i]&&i<=1+tableTotal()
+const albumRanks=[1,2,4,7,10]
+const albumSize=i=>albumRanks.filter(n=>s.tableWins[i]>=n).length
+const albumItems=i=>t('set'+i).split(',').slice(0,albumSize(i))
+const randomInt=n=>Math.floor(Math.random()*n)
+function hobbyShuffle(n){
+ const a=Array.from({length:n},(_,j)=>j)
+ for(let j=n-1;j>0;j--){const k=randomInt(j+1);[a[j],a[k]]=[a[k],a[j]]}
+ return a
+}
+const hands15=[[1,5,9],[1,6,8],[2,4,9],[2,5,8],[2,6,7],[3,4,8],[3,5,7],[4,5,6]]
+const totalHand=a=>a.reduce((v,n)=>v+n,0)
+function newHobby(i){
+ const base={steps:0}
+ if(i===2)return {...base,line:0,caught:0,pull:1+randomInt(3)}
+ if(i===3){
+ const trio=hands15[randomInt(hands15.length)]
+ const cards=trio.concat(hobbyShuffle(9).map(v=>v+1).filter(v=>!trio.includes(v)).slice(0,3))
+ return {...base,cards:hobbyShuffle(6).map(j=>cards[j]),selected:0}
+ }
+ if(i===4)return {...base,hidden:randomInt(16),dug:0}
+ if(i===5)return {...base,flowers:hobbyShuffle(16).slice(0,4).reduce((v,j)=>v|(1<<j),0),picked:0,preview:true}
+ if(i===6)return {...base,dice:[0,0,0],locked:0}
+ const pieces=hobbyShuffle(9)
+ if(pieces.every((n,j)=>n===j))pieces.push(pieces.shift())
+ return {...base,pieces,first:-1}
+}
+function validHobby(i,r){
+ const num=(n,max,min=0)=>Number.isInteger(n)&&n>=min&&n<=max
+ const unique=(a,n,lo,hi)=>Array.isArray(a)&&a.length===n&&new Set(a).size===n&&a.every(v=>num(v,hi,lo))
+ if(!tableOpen(i)||!num(r?.steps,1e9))return false
+ switch(i){
+ case 2:return num(r.line,6)&&num(r.caught,4)&&num(r.pull,3,1)
+ case 3:return unique(r.cards,6,1,9)&&hands15.some(a=>a.every(n=>r.cards.includes(n)))&&num(r.selected,63)&&bitCount(r.selected)<=3
+ case 4:return num(r.hidden,15)&&num(r.dug,65535)&&!(r.dug&(1<<r.hidden))
+ case 5:return num(r.flowers,65535)&&bitCount(r.flowers)===4&&num(r.picked,65535)&&(r.picked&r.flowers)===r.picked&&r.picked!==r.flowers&&typeof r.preview==='boolean'
+ case 6:return r.steps<=2&&num(r.locked,7)&&Array.isArray(r.dice)&&r.dice.length===3&&r.dice.every(x=>r.steps?num(x,6,1):x===0)
+ case 7:return unique(r.pieces,9,0,8)&&num(r.first,8,-1)
+ default:return false
+ }
+}
+function playHobby(i){
+ const r=s.hobbyRounds[i],add=tablePage(t(tableKeys[i]))
+ const button=(label,id,fn,p)=>add('button',label,id,fn,p)
+ const refresh=()=>{saveRoads();playHobby(i)}
+ function lose(){
+ s.hobbyRounds[i]=null;saveRoads()
+ const a=tablePage(t(tableKeys[i]))
+ a('p',t('retryFree'))
+ a('button',t('playAgain'),'again',()=>startTable(i))
+ a('button',t('pastime'),'tableMenu',tableMenu)
+ }
+ const win=()=>tableWin(i,r)
+ function grid(n,cols,label,action){
+ const b=add('div','','tiles');b.className='hobbyGrid cols'+cols
+ for(let j=0;j<n;j++){
+ const [text,on,disabled]=label(j)
+ const tile=button(String(text),'cell'+j,()=>action(j),b)
+ tile.className=on?'lit':'dim';tile.disabled=!!disabled
+ tile.setAttribute('aria-label',(j+1)+' · '+text)
+ tile.setAttribute('aria-pressed',String(!!on))
+ }
+ }
+ add('small',t(['pondRule','fifteenRule','chestRule','leavesRule','diceRule','ruinRule'][i-2]))
+ if(i===2){
+ add('h3','◆'.repeat(r.caught)+'◇'.repeat(5-r.caught))
+ add('p',t('strain')+' · '+r.line+'/6')
+ const bar=add('progress','','lineMeter');bar.max=6;bar.value=r.line
+ button(t('reelIn')+' · +'+r.pull+(r.line+r.pull>6?' ⚠':''),'reel',()=>{
+ r.steps++;r.line+=r.pull
+ if(r.line>6)return lose()
+ if(++r.caught===5)return win()
+ r.pull=1+randomInt(3);refresh()
+ })
+ if(r.line)button(t('slacken')+' · −'+Math.min(4,r.line),'ease',()=>{r.line=Math.max(0,r.line-4);r.steps++;refresh()})
+ }else if(i===3){
+ const score=()=>totalHand(r.cards.filter((_,j)=>r.selected&(1<<j)))
+ add('h3',score()+' / 15 · '+bitCount(r.selected)+'/3')
+ grid(6,3,j=>[r.cards[j],r.selected&(1<<j)],j=>{
+ if(bitCount(r.selected)===3&&!(r.selected&(1<<j)))r.selected=0
+ r.selected^=1<<j
+ if(bitCount(r.selected)===3){r.steps++;if(score()===15)return win()}
+ refresh()
+ })
+ }else if(i===4){
+ const distance=j=>Math.abs(j%4-r.hidden%4)+Math.abs((j>>2)-(r.hidden>>2))
+ grid(16,4,j=>r.dug&(1<<j)?[distance(j),true,true]:['·'],j=>{
+ r.steps++;if(j===r.hidden)return win()
+ r.dug|=1<<j;refresh()
+ })
+ }else if(i===5){
+ grid(16,4,j=>{
+ const done=r.picked&(1<<j),show=r.preview&&(r.flowers&(1<<j))
+ return [done?'✓':show?'✿':'·',done||show,r.preview||done]
+ },j=>{
+ r.steps++
+ if(!(r.flowers&(1<<j))){r.picked=0;r.preview=true}
+ else r.picked|=1<<j
+ if(r.picked===r.flowers)return win()
+ refresh()
+ })
+ if(r.preview)button(t('coverHerbs'),'cover',()=>{r.preview=false;refresh()})
+ }else if(i===6){
+ add('h3',totalHand(r.dice)+' / 13')
+ grid(3,3,j=>[r.dice[j]||'◇',r.locked&(1<<j),!r.steps],j=>{r.locked^=1<<j;refresh()})
+ const roll=button(t('diceRoll')+' · '+(3-r.steps)+'/3','roll',()=>{
+ r.steps++;r.dice=r.dice.map((v,j)=>r.locked&(1<<j)?v:1+randomInt(6))
+ if(totalHand(r.dice)>=13)return win()
+ if(r.steps===3)return lose()
+ refresh()
+ })
+ roll.disabled=r.locked===7
+ }else{
+ grid(9,3,j=>[r.pieces[j]+1,r.first===j||r.pieces[j]===j,r.pieces[j]===j],j=>{
+ if(r.first<0)r.first=j
+ else{
+ const a=r.first;r.first=-1
+ if(j!==a){r.steps++;[r.pieces[a],r.pieces[j]]=[r.pieces[j],r.pieces[a]]}
+ if(r.pieces.every((v,n)=>v===n))return win()
+ }
+ refresh()
+ })
+ }
+ add('small',t('playSteps')+' · '+r.steps)
+ button(t('pastime'),'tableMenu',tableMenu)
+}
+
 const sigils=['square','tavern','wild','bag','hp','coin']
 const bitCount=n=>n.toString(2).split('1').length-1
 function runeBoard(solution){
@@ -2446,6 +2620,7 @@ function runeBoard(solution){
 function loadTables(){
  s.tableWins=tableKeys.map((_,i)=>safeCount(s.tableWins?.[i]))
  s.tableBest=tableKeys.map((_,i)=>safeCount(s.tableBest?.[i]))
+ s.hobbyRounds=tableKeys.map((_,i)=>validHobby(i,s.hobbyRounds?.[i])?s.hobbyRounds[i]:null)
  s.tablePaid=s.tableDay===s.day?Math.min(3,safeCount(s.tablePaid)):0
  s.tableDay=s.day
  const a=s.pairsGame,r=s.runesGame
@@ -2472,7 +2647,7 @@ function pastimeLink(parent=actions){
 }
 function tablePage(title){
  const box=$('tabletop'),epoch=++tableEpoch
- box.replaceChildren()
+ box.replaceChildren();box.scrollTop=0
  function add(tag,txt,id,fn,parent=box){
  const el=document.createElement(tag);el.textContent=txt
  if(id)el.dataset.id=id
@@ -2489,17 +2664,39 @@ function tablePage(title){
 function tableMenu(){
  const add=tablePage(t('pastime'))
  add('small',t('freePlay'))
- tableKeys.forEach((k,i)=>{
- const ongoing=i?s.runesGame:s.pairsGame
- const b=add('button',t(k)+(ongoing?' · '+t('playResume'):''),k,()=>startTable(i))
- b.insertAdjacentHTML('beforeend','<small>'+t('playScore')+' '+s.tableWins[i]+(s.tableBest[i]?' · '+t('playBest')+' '+s.tableBest[i]:'')+'</small>')
+ function section(key,items){
+ const el=add('details','',key)
+ el.setAttribute('name','pastimeSections')
+ const title=add('summary',t(key),null,null,el)
+ if(items&&tableTotal())title.insertAdjacentHTML('beforeend','<small>'+items.map(i=>t(tableKeys[i])).join(' · ')+'</small>')
+ return el
+ }
+ tableGroups.forEach((ids,g)=>{
+ const available=ids.filter(tableOpen)
+ if(!available.length)return
+ const group=section(groupNames[g],available)
+ group.open=tableTotal()===0
+ for(const i of available){
+ const k=tableKeys[i],ongoing=i===0?s.pairsGame:i===1?s.runesGame:s.hobbyRounds[i]
+ const b=add('button',t(k)+(ongoing?' · '+t('playResume'):''),k,()=>startTable(i),group)
+ if(s.tableWins[i])b.insertAdjacentHTML('beforeend','<small>'+t('level')+' '+albumSize(i)+' · '+t('playScore')+' '+s.tableWins[i]+(s.tableBest[i]?' · '+t('playBest')+' '+s.tableBest[i]:'')+'</small>')
+ }
  })
- add('p',t('playPrize')+' · '+tablePaid()+'/3'+(tablePaid()<3?' · +5 ⬡':''))
+ add('small',t('playPrize')+' · '+tablePaid()+'/3'+(tablePaid()<3?' · +5 ⬡':''))
+ if(tableTotal()){
+ const book=section('albumTitle')
+ tableKeys.forEach((key,i)=>{
+ if(!albumSize(i))return
+ add('small',t(key)+' · '+albumSize(i)+'/5\n'+albumItems(i).join(' · '),null,null,book)
+ })
+ }
+ let links
  function link(page,hint,room=''){
+ if(!links)links=section('otherJobs')
  add('button',t(room||page)+' · '+hint+' ›','free'+page,()=>{
  $('tabletop').close();followPage(page)
  if(room){s.room=room;render()}
- })
+ },links)
  }
  if(!s.turns){
  if(s.place!=='tavern'&&lunchReady())link('tavern',mealLabel())
@@ -2510,6 +2707,11 @@ function tableMenu(){
  }
 }
 function startTable(i){
+ if(!tableOpen(i))return
+ if(i>=2){
+ if(!s.hobbyRounds[i])s.hobbyRounds[i]=newHobby(i)
+ saveRoads();return playHobby(i)
+ }
  if(i===0&&!s.pairsGame){
  const deck=[0,1,2,3,4,5,0,1,2,3,4,5]
  for(let n=11;n>0;n--){const j=Math.floor(Math.random()*(n+1));[deck[n],deck[j]]=[deck[j],deck[n]]}
@@ -2522,19 +2724,23 @@ function startTable(i){
  saveRoads();drawTable(i)
 }
 function tableWin(i,round){
- if(round!==(i?s.runesGame:s.pairsGame))return
+ if(!round||round!==(i>=2?s.hobbyRounds[i]:i?s.runesGame:s.pairsGame))return
  clock()
  s.tableWins[i]++
  if(!round.helped&&(!s.tableBest[i]||round.steps<s.tableBest[i]))s.tableBest[i]=round.steps
  const paid=tablePaid()
  s.tableDay=s.day;s.tablePaid=Math.min(3,paid+1)
  if(paid<3)s.g+=5
- if(i)s.runesGame=null
+ if(i>=2)s.hobbyRounds[i]=null
+ else if(i)s.runesGame=null
  else s.pairsGame=null
  render()
  const add=tablePage(t(tableKeys[i]))
  add('h3','✦ '+t('victory')+(paid<3?' · +5 ⬡':''))
  add('p',t('playSteps')+' '+round.steps+(round.helped?' · '+t('playHint')+' ✓': ' · '+t('playBest')+' '+s.tableBest[i]))
+ if(albumRanks.includes(s.tableWins[i]))add('p','✦ '+albumItems(i).at(-1)+' · '+t('level')+' '+albumSize(i))
+ const opened=tableTotal()+1
+ if(opened<tableKeys.length)add('small',t('foundNew')+' · '+t(groupNames[tableGroups.findIndex(group=>group.includes(opened))])+' → '+t(tableKeys[opened]))
  add('small',t('playPrize')+' · '+s.tablePaid+'/3')
  add('button',t('playAgain'),'again',()=>startTable(i))
  add('button',t('pastime'),'tableMenu',tableMenu)
@@ -2587,7 +2793,7 @@ function town(){
  payout(m.firstChild)
  if(s.beacons<5&&!chapterReady())row('saga',chapterAction(),m.firstChild)
  if(ready()||s.l===15)row('yard',ready()?t('ready'):t('level')+' 15',m.firstChild)
- if(s.tableWins.some(Boolean)||s.pairsGame||s.runesGame||lunchReady()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=100)row('tavern',lunchReady()?mealLabel():s.tav?houseName()+' · '+s.cash+' ⬡':t('innHint'),m.firstChild)
+ if(s.tableWins.some(Boolean)||s.pairsGame||s.runesGame||lunchReady()||canHeal()||s.m<3&&s.g>=5||s.tav||started()&&s.g>=openingCost())row('tavern',lunchReady()?mealLabel():s.tav?houseName()+' · '+s.cash+' ⬡':t('innHint'),m.firstChild)
  if(s.load&&started())row('market',t('crate'+s.load.from)+' · '+(s.zone===s.load.from?marketName(topBuyer(s.load.from)):t('crateSell')+' '+offerAt(s.load.from,s.zone)+' ⬡'),m.firstChild)
  if(!started())row('market',t('weapon')+' · '+t('suit'),m.firstChild)
  else row('trade',[t('market'),t('forge'),t('banking')].join(' · '),m.firstChild)
@@ -3354,7 +3560,7 @@ function homeEstate(){
  const bottles=craftLv(s.brewXP)+Number(s.firstHerbs>0),portions=3+craftLv(s.cookXP)+Number(s.firstGrain>0)
  b('distill',()=>{if(s.herbs<3)return;s.herbs-=3;s.firstHerbs=Math.max(0,s.firstHerbs-3);s.p+=bottles;s.detail='+'+bottles+' '+t('potion');practice(1)},s.herbs<3,' · 3 '+t('herbs')+' → '+bottles+' × '+t('potion'))
  b('kitchen',()=>{if(s.grain<2)return;s.grain-=2;s.firstGrain=Math.max(0,s.firstGrain-2);s.dishes+=portions;s.detail='+'+portions+' '+t('dishes');practice(2)},s.grain<2,' · 2 '+t('grain')+' → '+portions+' × '+t('dishes'))
- if(s.tav||s.g>=100)row('tavern',t('dishes')+' · '+s.dishes)
+ if(s.tav||s.g>=openingCost())row('tavern',t('dishes')+' · '+s.dishes)
 }
 for(const row of `innOffice|Управление|Керування|Manage inn|Zarządzanie|Verwaltung
 inTeam|Персонал|Персонал|Staff|Personel|Personal
@@ -3494,12 +3700,13 @@ function innPic(tile){
  return art?'<i class="innPic" aria-hidden="true" style="background-position:'+tile%3*50+'% '+Math.floor(tile/3)*100+'%"></i>':''
 }
 function innAction(id,title,detail,tile,price,apply){
+ const z=s.zone
  if(s.g<price)return
  const el=document.createElement('button')
  el.className='wide innChoice';el.dataset.id=id
  el.innerHTML=(tile>=0?innPic(tile):'')+'<span><b>'+title+'</b><small>'+detail+'</small></span>'
  el.onclick=()=>{
-  if(s.dead||s.e||s.place!=='tavern'||!s.tav||s.room!=='innOffice'||s.g<price)return
+  if(z!==s.zone||s.dead||s.e||s.place!=='tavern'||!s.tav||s.room!=='innOffice'||s.g<price)return
   clock()
   if(!apply())return
   s.g-=price;s.msg='tavern';s.detail='';render()
@@ -3625,10 +3832,10 @@ function taproom(){
  actions.append(host)
 }
 function personal(id,label,fields,mode='',parent=actions){
- const button=document.createElement('button'),p=s.place,r=s.room
+ const button=document.createElement('button'),p=s.place,r=s.room,z=s.zone
  button.className='wide personalize';button.dataset.id=id;button.textContent='✎ '+label
  button.onclick=()=>{
- if(s.place!==p||s.room!==r||s.e||s.dead)return
+ if(s.place!==p||s.room!==r||s.zone!==z||s.e||s.dead)return
  const box=$('personal'),inputs=[]
  box.replaceChildren()
  const add=(tag,title)=>{
@@ -3685,7 +3892,7 @@ function personal(id,label,fields,mode='',parent=actions){
  name.oninput()
  }
  ok.onclick=()=>{
- if(ok.disabled||s.place!==p||s.room!==r||s.dead||s.e)return
+ if(ok.disabled||s.place!==p||s.room!==r||s.zone!==z||s.dead||s.e)return
  if(recipe&&(!recipeOpen(+recipe.value)||!buyers(+margin.value)))return
  clock()
  for(const [key,el,len] of inputs){
@@ -3966,22 +4173,80 @@ function encounter(){
  }
 }
 
+// The selected city's inn stays in the original save fields. Other cities use
+// one record each. Hero drink limits and farm produce belong to the hero.
+const openingPrices=[1500,4000,8000,14000,22000]
+const innLabels=['house','host','bio',...pubPrices.map((_,i)=>'label'+i)]
+const innNumbers='tav tavAt cash guests renown rate inHall inStaff inMenu inTips inMeals inCosts inSteps stays served carried qualityPay recipe logo markup cupCredit cupSold cupGross poolDay'.split(' ')
+const innAt=z=>z===s.inCity?(s.tav?s:null):s.branches[z]
+const innCount=()=>s.branches.filter(Boolean).length+Number(!!s.tav)
+const openingCost=()=>openingPrices[innCount()]
+function innSnapshot(data){
+ const inn={}
+ for(const k of innNumbers)inn[k]=Number.isSafeInteger(data?.[k])?Math.max(0,data[k]):0
+ inn.tav=Math.min(20,inn.tav)
+ inn.tavAt=inn.tavAt||Date.now()
+ inn.rate=Math.min(15,Math.max(3,inn.rate||6))
+ inn.inHall=Math.min(2,inn.inHall);inn.inStaff&=7;inn.inSteps%=6;inn.inMenu=Math.min(2,inn.inMenu)
+ inn.recipe=pubIndex(data?.recipe)&&inn.tav>=pubLevels[data.recipe]?data.recipe:-1
+ inn.logo=pubIndex(inn.logo)?inn.logo:0;inn.markup=Math.min(6,inn.markup||3)
+ inn.cupCredit%=100
+ for(const k of innLabels)inn[k]=shortText(data?.[k],k==='bio'?180:28)
+ inn.pool=Array.from({length:3},(_,j)=>safeCount(data?.pool?.[j]))
+ return inn
+}
+s.branches=Array.from({length:5},(_,z)=>{
+ const data=s.branches?.[z]
+ return z!==s.inCity&&safeCount(data?.tav)?innSnapshot(data):null
+})
+function selectInn(z){
+ if(s.inCity===z)return
+ s.branches[s.inCity]=s.tav?innSnapshot(s):null
+ Object.assign(s,s.branches[z]||innSnapshot(null))
+ s.branches[z]=null;s.inCity=z
+}
 function settle(now){
- if(!s.tav)return
- const elapsed=Math.floor((now-s.tavAt)/600000)
- if(elapsed<=0)return
- const slots=capacity(),blocks=Math.min(144,elapsed)
- s.inSteps=(s.inSteps+elapsed-blocks)%6
- for(let j=elapsed-blocks+1;j<=elapsed;j++){
-  fieldWork(s.tavAt+j*600000,now)
-  const day=Math.floor((s.tavAt+j*600000)/period),demand=visitChance(day)
-  const regular=Number(s.inSteps%2===0&&s.inSteps/2<regulars())
-  let guests=regular
-  for(let i=regular;i<slots;i++)if(contested(day,demand))guests++
-  if(guests)welcomeGuests(guests,regular)
-  s.inSteps=(s.inSteps+1)%6
+ if(s.inCity!==s.zone){
+ selectInn(s.zone)
+ if(s.room==='innOffice')s.room=''
  }
- s.tavAt+=elapsed*600000
+ const queue=[]
+ for(let z=0;z<5;z++){
+ const inn=innAt(z)
+ if(!inn)continue
+ const elapsed=Math.floor((now-inn.tavAt)/600000)
+ if(elapsed<=0)continue
+ const skip=Math.max(0,elapsed-144)
+ inn.inSteps=(inn.inSteps+skip)%6
+ for(let j=skip+1;j<=elapsed;j++)queue.push([inn.tavAt+j*600000,z])
+ }
+ // Process all venues chronologically so one serving can only be sold once.
+ queue.sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+ try{
+ for(const [stamp,z] of queue){
+ selectInn(z);fieldWork(stamp,now)
+ const day=Math.floor(stamp/period),demand=visitChance(day)
+ const regular=Number(s.inSteps%2===0&&s.inSteps/2<regulars())
+ let guests=regular
+ for(let i=regular;i<capacity();i++)if(contested(day,demand))guests++
+ if(guests)welcomeGuests(guests,regular)
+ s.inSteps=(s.inSteps+1)%6;s.tavAt=stamp
+ }
+ }finally{selectInn(s.zone)}
+}
+function offerInn(){
+ const z=s.zone,price=openingCost()
+ if(!price)return
+ const label=marketName(z)+' · '+price+' ⬡'
+ if(s.g<price){
+ if(started()||innCount())line(t('own'),label)
+ return
+ }
+ b('own',()=>{
+ if(s.zone!==z||s.inCity!==z||s.tav||s.g<price||openingCost()!==price||s.room)return
+ if(!window.confirm(t('own')+' · '+label+'?')){s.msg='tavern';return}
+ s.g-=price;Object.assign(s,innSnapshot(null));s.tav=1;s.tavAt=Date.now();news(28)
+ },false,' · '+label)
 }
 function rooms(){
  if(s.tav&&s.room==='innOffice')return innOffice()
@@ -3999,7 +4264,7 @@ function rooms(){
  b('cheap',()=>{s.g-=3;s.h=Math.min(max(),s.h+(s.zone===0?35:25))},s.g<3||s.h>=max(),' · 3 ⬡ / +'+(s.zone===0?35:25)+' HP')
  b('royal',()=>{s.g-=5;s.h=max();s.m=3},s.g<5||full,' · 5 ⬡ / HP + MP')
  taproom()
- if(!s.tav){b('own',()=>{s.g-=100;s.tav=1;s.inCity=s.zone;news(28);s.tavAt=Date.now()},s.g<100,' · 100 ⬡');return}
+ if(!s.tav)return offerInn()
  row('innOffice',houseName()+' · '+t('rate')+' '+s.rate+' ⬡')
  actions.lastChild.onclick=()=>{if(!s.tav||s.place!=='tavern'||s.e||s.dead)return;s.room='innOffice';s.msg='tavern';s.detail='';render();scrollTo(0,0)}
  line(t('seat'),'× '+capacity());line(t('chance'),Math.round(visitChance()*100)+'%');line(t('rep'),s.renown)
@@ -4037,8 +4302,8 @@ function b(k,fn,disabled=false,extra=''){
  if(classes.includes(k))hint=t('pass'+classes.indexOf(k));if(races.includes(k))hint=skillOf(races.indexOf(k));if(k==='human'||k==='warrior')actions.insertAdjacentHTML('beforeend',heading(k==='human'?'race':'cls'))
  if([classes[s.c],races[s.r],'attack'].includes(k))el.className='on'
  el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled;el.hidden=!!disabled
- const owner=s.e,originPage=s.place
- el.onclick=()=>{if(el.disabled||owner!==s.e||originPage!==s.place)return;if(['hunt','distill','kitchen','work','harvest'].includes(k)){if(!Array.from(actions.children).includes(el))return;el.disabled=true}if(k==='bank'||k==='withdraw')el.disabled=true;let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;if(enemy.b)s.lastWyrm=wyrm();s.lastEnemy=enemy.b?'boss':enemy.type;s.lastKeeper=keeper(enemy);s.lastRare=validKind(enemy.rare);s.lastPassage=secretRoom(enemy)?enemy.passage:-1;s.lastDen=inDen(enemy)?enemy.den:-1}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
+ const owner=s.e,originPage=s.place,originCity=s.zone
+ el.onclick=()=>{if(el.disabled||owner!==s.e||originPage!==s.place)return;if(originPage==='tavern'&&(originCity!==s.zone||!Array.from(actions.children).includes(el)))return;if(['hunt','distill','kitchen','work','harvest'].includes(k)){if(!Array.from(actions.children).includes(el))return;el.disabled=true}if(k==='bank'||k==='withdraw')el.disabled=true;let enemy=s.e,previous=enemy?.h,old=s.h,oldGold=s.g,wasDead=s.dead;clock();s.detail='';s.msg=k;if(enemy){enemy.crit=false;if(enemy.b)s.lastWyrm=wyrm();s.lastEnemy=enemy.b?'boss':enemy.type;s.lastKeeper=keeper(enemy);s.lastRare=validKind(enemy.rare);s.lastPassage=secretRoom(enemy)?enemy.passage:-1;s.lastDen=inDen(enemy)?enemy.den:-1}fn();if(['club0','club1','club2','champ','coinsPath','springPath','ferry','lostRing','spar','cup'].includes(s.msg)){
  s.detail=t(s.msg)+' '+s.detail;s.msg=s.msg==='lostRing'?'escaped':s.dead?'spirit':s.e?'combat':'reward'
  }
  if(fieldBattle(enemy)&&!s.e&&s.sips){s.sips--;if(!s.sips)s.tonic=-1}

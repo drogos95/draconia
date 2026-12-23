@@ -1,7 +1,7 @@
 // Run with node test.cjs (Node 24). No network or actual player data.
 const fs=require('node:fs')
 const game=fs.readFileSync(__dirname+'/game.html','utf8').split('<script>')[1].split('</script>')[0]
-const stub="const assert=require('assert')\nclass E{\nsetAttribute(){}\nconstructor(){this.dataset={};this.style={setProperty(){}};this.children=[]}\nappend(...a){this.children.push(...a)}\nreplaceChildren(){this.parts=[];this.children=[]}\nset innerHTML(h){this.html=h;this.children=[];if(h.startsWith('<div><h3>'))this.children=[new E,new E]}\nget innerHTML(){return this.html||''}\nget firstChild(){return this.children[0]}\nget lastChild(){return this.children.at(-1)}\ninsertAdjacentHTML(pos,h){(this.parts??=[]).push(h);if(h.includes('undefined'))throw Error(h)}\n}\nconst store={},localStorage={setItem(){}},document={getElementById:id=>store[id]??=new E,createElement:()=>new E,documentElement:{dataset:{}},querySelector:k=>store[k]??=new E},scrollTo=()=>{},setInterval=()=>{}\nconst window={matchMedia:()=>({matches:true})}\n"
+const stub="const assert=require('assert')\nclass E{\nsetAttribute(){}\nconstructor(){this.dataset={};this.style={setProperty(){}};this.children=[]}\nappend(...a){this.children.push(...a)}\nreplaceChildren(){this.parts=[];this.children=[]}\nset innerHTML(h){this.html=h;this.children=[];if(h.startsWith('<div><h3>'))this.children=[new E,new E]}\nget innerHTML(){return this.html||''}\nget firstChild(){return this.children[0]}\nget lastChild(){return this.children.at(-1)}\ninsertAdjacentHTML(pos,h){(this.parts??=[]).push(h);if(h.includes('undefined'))throw Error(h)}\n}\nconst store={},localStorage={setItem(){}},document={getElementById:id=>store[id]??=new E,createElement:()=>new E,documentElement:{dataset:{}},querySelector:k=>store[k]??=new E},scrollTo=()=>{},setInterval=()=>{}\nconst window={confirm:()=>true,matchMedia:()=>({matches:true})}\n"
 function test(scenario,chosen=-1){new Function('require','CHOSEN',stub+'\n'+game+'\n;('+scenario.toString()+')()')(require,chosen)}
 test(function trophies(){
 ;L.value=1;motion=false;Math.random=()=>.5
@@ -39,7 +39,7 @@ function tap(k){const el=actions.children.find(a=>a.dataset.id===k);if(!el||el.d
 function rest(){if(s.h<max()||s.m<3){openPage('tavern');tap('royal');healed++}}
 function combat(){let i=0;while(s.e){if(CHOSEN>=0&&artReady()){tap('art'+s.c);uses++}else tap(s.m?'fire':'attack');hits++;if(s.dead)throw Error("dead "+s.k);if(s.e)minHP=Math.min(s.h/max(),minHP);assert(++i<50)}}
 function nextDay(){if(s.turns===0){now+=period;days++;render()}}
-openPage('tavern');tap('own')
+s.g+=openingCost()-100;openPage('tavern');tap('own')
 for(let k=0;k<200;k++){
  assert(s.k===k)
  openPage('market');tap('armor'); if(s.g>=25)tap('shop')
@@ -119,7 +119,7 @@ test(function household(){
  let now=Date.now();Date.now=()=>now
  const get=id=>actions.children.find(e=>e.dataset.id===id)
  function tap(id){const el=get(id);assert(el&&!el.disabled,id);el.onclick()}
- s.g=4000;s.h=2;s.m=1;openPage('estate');tap('build');tap('atHome')
+ s.g=5400;s.h=2;s.m=1;openPage('estate');tap('build');tap('atHome')
  assert.equal(s.h,max());assert.equal(s.m,3);assert(get('atHome').disabled)
  tap('land');tap('gardenUp');$('back').onclick();tap('harvest');assert.equal(s.herbs,3);assert(get('harvest').disabled)
  const old=s.p;tap('distill');assert.equal(s.p,old+1);assert(get('distill').disabled)
@@ -480,7 +480,7 @@ test(function tavernBusiness(){
  let now=Date.now();Date.now=()=>now;Math.random=()=>.999;motion=false;L.value=1
  const find=id=>actions.children.find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
  function tap(id){assert(find(id),id);find(id).onclick()}
- Object.assign(s,{tav:0,g:100,rate:6,guests:0,renown:0})
+ Object.assign(s,{tav:0,g:1500,rate:6,guests:0,renown:0})
  openPage('tavern');assert(!find('innOffice'));tap('own');tap('innOffice')
  assert(!find('hire0')&&!find('hire1')&&!find('hallUp')&&!find('dish2'))
  s.g=3000;s.dishes=8;s.property=2;render()
@@ -751,12 +751,13 @@ test(function commerce(){
  const stale=find('crateSell');now+=period;stale.onclick();assert.equal(s.load,shipment)
  const sale=offerAt(shipment.from,s.zone)-loadCost(shipment)
  find('crateSell').onclick();assert(s.detail.includes('+'+sale+' ⬡'))
- s.tav=0;openPage('tavern');find('own').onclick();assert.equal(s.inCity,s.zone)
+ s.g=1500;s.tav=0;openPage('tavern');find('own').onclick();assert.equal(s.inCity,s.zone)
  s.rate=7;s.inCity=fairCity();const fair=visitChance()
  s.inCity=(s.inCity+1)%5;assert(visitChance()<fair)
  const home=s.inCity;s.zone=(home+1)%5;assert.equal(home,s.inCity)
  s.guests=0;s.inHall=0;s.tavAt=now;s.pool=[];s.rate=5
  for(const roll of [0,.75,.999]){Math.random=()=>roll;now+=600000;render()}
+ assert(!find('innOffice'));assert.equal(s.tav,0);s.zone=home;render()
  assert.equal(s.pool.reduce((a,b)=>a+b),3);assert(s.pool[0]&&s.pool[2])
  assert.equal(s.pool[0],s.guests);const pool=s.pool.slice()
  welcomeGuests(1);render();assert.deepEqual(s.pool,pool)
@@ -854,7 +855,7 @@ test(function pubBalance(){
  assert.equal(s.cupSold-old,buyers(m,lv));assert.equal(paid,m*buyers(m,lv))
  }
  }
- s.tav=20;s.inCity=s.zone=0;s.peak=s.l=5
+ s.zone=0;render();s.tav=20;s.peak=s.l=5
  for(let i=0;i<4;i++){
  now+=period;s.recipe=i;s.sips=0;s.h=max();openPage('tavern');tap('drink2')
  assert.equal(s.sips,6);assert.equal(s.brewLevel,20)
@@ -1263,4 +1264,74 @@ test(function pastime(){
  openPage('wild');s.e={type:'wolf',h:10,full:10};render();assert(!get('pastime'))
  console.log('PASS unlimited zero-resource play, all 512 rune masks, pairs, stale taps, 5 languages, prize cap and new day')
  }finally{Date.now=real}
+})
+
+test(function cityInns(){
+ const real=Date.now
+ try{
+ let now=700*period+2000;Date.now=()=>now;Math.random=()=>0;L.value=1;motion=false
+ const find=id=>actions.children.find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
+ const tap=k=>{const el=find(k);assert(el,k);el.onclick();return el}
+ Object.assign(s,{day:700,tav:0,zone:0,peak:15,g:1499,jobs:0,dishes:1})
+ openPage('tavern');assert(!find('own'));s.g=60000;render()
+ window.confirm=()=>false;tap('own');assert.equal(s.g,60000);assert(!s.tav)
+ window.confirm=()=>true
+ for(let z=0;z<5;z++){
+ s.zone=z;openPage('tavern');assert(!s.tav&&!find('collect')&&!find('innOffice'))
+ const g=s.g;tap('own').onclick()
+ assert.equal(s.g,g-openingPrices[z]);assert.equal(innCount(),z+1);assert(!find('own'))
+ assert(!s.inStaff&&!s.house&&!s.cash&&s.recipe===-1)
+ s.house='Дім '+z;s.bio='Місто '+z;s.tav=1+z;s.recipe=0;s.label0='Напій '+z;s.inStaff=z;s.rate=z+5
+ }
+ now+=600000;openPage('travel')
+ assert.equal(s.dishes,0);assert.equal(innAt(0).served,1)
+ let cash=0
+ for(let z=0;z<5;z++){
+ const inn=innAt(z);assert.equal(inn.guests,capacityFor(z));assert(inn.cash>0)
+ assert.equal(inn.inStaff,z);assert.equal(inn.house,'Дім '+z);assert.equal(inn.label0,'Напій '+z)
+ if(z)assert.equal(inn.served,0)
+ cash+=inn.cash
+ }
+ function capacityFor(z){return z===4?2:1}
+ openPage('tavern');const old=find('collect');s.zone=1;openPage('tavern');const g=s.g;old.onclick();assert.equal(g,s.g)
+ for(let z=0;z<5;z++){
+ s.zone=z;openPage('tavern');assert.equal(pubOffer(2).label,'Напій '+z)
+ tap('collect').onclick();assert.equal(s.cash,0);assert(!find('own'))
+ }
+ assert.equal(s.g,g+cash);assert.equal(innCount(),5)
+ s.e={type:'boss',b:true,h:1};hit();render();assert.equal(innCount(),5)
+ console.log('PASS 5 independent inns, purchase confirmation, shared meals, offline ticks, stale till, local names, prices and rebirth')
+ }finally{Date.now=real}
+})
+test(function hobbyTables(){
+ L.value=1;motion=false
+ const modal=$('tabletop')
+ modal.showModal=()=>modal.open=true;modal.close=()=>modal.open=false
+ const list=n=>n.children.flatMap(x=>[x,...list(x)])
+ const get=k=>list(modal.open?modal:actions).find(e=>e.dataset.id===k&&!e.disabled&&!e.hidden)
+ const tap=k=>{const el=get(k);assert(el,k);el.onclick();return el}
+ Object.assign(s,{g:0,turns:0,tickets:0,peak:1,jobs:0,lunchDay:s.day})
+ openPage('wild');tap('pastime');assert(!get('outdoors')&&!get('sideTrips'))
+ s.tableWins[0]=1;tableMenu()
+ for(let i=2;i<=7;i++){
+ for(let j=i+1;j<=7;j++)assert(!get(tableKeys[j]))
+ tap(tableKeys[i]);const r=s.hobbyRounds[i]
+ assert(validHobby(i,r));tap('tableMenu');tap(tableKeys[i]);assert.equal(s.hobbyRounds[i],r)
+ if(i===2){for(let j=0;j<5;j++){if(r.line+r.pull>6)tap('ease');tap('reel')}}
+ if(i===3){const h=hands15.find(ns=>ns.every(n=>r.cards.includes(n)));for(const n of h)tap('cell'+r.cards.indexOf(n))}
+ if(i===4){tap('cell'+((r.hidden+1)%16));tap('cell'+r.hidden)}
+ if(i===5){tap('cover');for(let j=0;j<16;j++)if(r.flowers&(1<<j))tap('cell'+j)}
+ if(i===6){Math.random=()=>.5;tap('roll');tap('cell0');Math.random=()=>.99;tap('roll');assert.equal(r.dice[0],4)}
+ if(i===7)for(let j=0;j<9;j++)if(r.pieces[j]!==j){tap('cell'+j);tap('cell'+r.pieces.indexOf(j))}
+ assert.equal(s.tableWins[i],1);assert(!s.hobbyRounds[i]);assert.equal(albumSize(i),1)
+ tap('tableMenu')
+ }
+ assert.equal(s.g,15);assert.equal(s.turns,0);assert.equal(s.tickets,0)
+ for(let lang=0;lang<5;lang++){
+ L.value=lang;tableMenu()
+ for(let i=0;i<8;i++){assert.equal(t('set'+i).split(',').length,5);assert(get(tableKeys[i]))}
+ }
+ Math.random=()=>0;tap('diceGame');tap('roll');tap('roll');tap('roll');assert.equal(s.tableWins[6],1);tap('again')
+ tap('tableMenu');Math.random=()=>.99;tap('pondGame');tap('reel');tap('reel');tap('reel');assert.equal(s.tableWins[2],1);assert(get('again'))
+ console.log('PASS 6 new hobbies, 3 progressive groups, 5 languages, resume, failure, collections and shared reward cap')
 })
