@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.45.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.46.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -456,10 +456,13 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 [data-id=clanHall] .pubCard{display:block;overflow-wrap:anywhere;line-height:1.45}
 [data-id=clanHall] small{display:block;margin-top:5px}
 [data-id=clanHall] svg{margin-right:4px}
+.standards{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.standards span{font:14px/1.6 system-ui;color:#a7bfbe;background:#102327;border:1px solid #738f8a55;border-radius:5px;padding:2px 7px}
+.standards .won{color:#ffe1a3;background:#342e20;border-color:#bd954e99}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=folk hidden></div><div id=menu></div><div id=actions></div><div id=crew></div><div id=time></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.45.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=motion></button><button id=tips></button><button id=toggle></button><div id="service"></div><small>Draconia Reborn · Roads · 0.46.0 · Offline</small></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog>
 <script>
@@ -702,7 +705,7 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  const prev=s.x
  if(tonic(2))xp+=Math.round(xp*drinkPower(2)/100)
  if(tonic(3))gg+=Math.min(coinLimit(s.brewLevel),Math.round(gg*drinkPower(3)/100))
- if(!s.e.ambush&&held(s.zone))gg+=s.fort
+ if(!s.e.ambush&&held(s.zone))gg+=clanPay()
  s.g+=gg;s.x+=xp;s.cityScore[s.zone]++;if(s.club>=0)s.clubXP[s.club]=Math.min(40,s.clubXP[s.club]+1)
  if(s.l===15)s.x=Math.min(s.x,need())
  const drop=takeLoot(s.e.type,s.e.deep),potion=Math.random()<.18
@@ -2031,9 +2034,58 @@ clanPrize|За победу во владениях|За перемогу у в�
 }
 const fortCosts=[75,180,300],fortOrders=[1,3,6]
 let clanOpen=false
+for(const rec of `banners|Знамёна городов|Міські знамена|City banners|Chorągwie miast|Stadtbanner
+bannerTip|Займи каждый город хотя бы раз|Займи кожне місто хоча б раз|Hold each city at least once|Zajmij każde miasto choć raz|Halte jede Stadt mindestens einmal
+clanCouncil|Один приказ в день из казны|Один наказ на день зі скарбниці|One treasury order per day|Jeden rozkaz dziennie ze skarbca|Ein Befehl pro Tag aus der Clankasse
+scoutOrder|Разведка|Розвідка|Scouts|Zwiad|Erkundung
+siegePoints|к захвату|до захоплення|capture progress|do zajęcia|Eroberungsfortschritt
+guardOrder|Дозор|Варта|Patrol|Straż|Wache
+marchOrder|Провиант|Провіант|Provisions|Prowiant|Proviant
+holdToday|До конца дня|До кінця дня|Until nightfall|Do końca dnia|Bis Tagesende
+holdTomorrow|До конца завтрашнего дня|До кінця завтрашнього дня|Through tomorrow|Do końca jutrzejszego dnia|Bis morgen Abend
+extraDay|+1 день контроля|+1 день контролю|+1 day of control|+1 dzień kontroli|+1 Tag Kontrolle`.split('\n')){
+ const [key,...v]=rec.split('|');D[key]=v
+}
+const hasBanner=z=>!!(s.standards&(1<<z))
+const clanPay=()=>s.fort+Number(s.standards===31)
+function takeCity(z){
+ s.holds[z]=s.day+1
+ s.standards|=1<<z
+}
+const mandates=['scoutOrder','guardOrder','marchOrder']
+function mandateValue(k,z){
+ if(!s.clanName||!s.fort||s.mandate||s.vault<40||z!==s.zone)return 0
+ if(k==='scoutOrder'&&!held(z))return Math.max(0,Math.min(s.fort,siegeGoal(z)-1-s.sieges[z]))
+ if(k==='guardOrder'&&s.fort>=2&&held(z)&&s.holds[z]===s.day)return 1
+ if(k==='marchOrder'&&s.fort===3&&s.turns<=11)return 2
+ return 0
+}
+function council(z,note,button){
+ const towns=cities.map((_,i)=>'<span class="'+(hasBanner(i)?'won':'')+'">'+(hasBanner(i)?'⚑ ':'· ')+t('n'+i)+'</span>')
+ const n=towns.filter((_,i)=>hasBanner(i)).length
+ note(t('banners')+' · '+n+'/5<div class="standards">'+towns.join('')+'</div>'+(n===5?'':('<small>'+t('bannerTip')+' → '+t('clanPrize')+' +1 ⬡</small>')))
+ if(s.mandate){
+ note('✓ '+t(s.mandate.key)+' · '+t('n'+s.mandate.zone)+' · −40 ⬡')
+ return
+ }
+ const today=s.day,available=mandates.filter(k=>mandateValue(k,z))
+ if(available.length)note(t('clanCouncil'))
+ for(const k of available){
+ const amount=mandateValue(k,z)
+ const hint=k==='guardOrder'?t('extraDay'):'+'+amount+' '+t(k==='marchOrder'?'turns':'siegePoints')
+ button(k,t(k)+' · '+hint+' · −40 ⬡',()=>{
+ clanDay()
+ if(today!==s.day||mandateValue(k,z)!==amount)return
+ s.vault-=40;s.mandate={key:k,zone:z}
+ if(k==='scoutOrder')s.sieges[z]+=amount
+ else if(k==='guardOrder')s.holds[z]++
+ else s.turns+=amount
+ })
+ }
+}
 function clanDay(){
  if(!s.clanName||s.clanDay===s.day)return
- s.clanDay=s.day;s.clanPoints=0;s.sieges=[0,0,0,0,0]
+ s.clanDay=s.day;s.mandate=null;s.clanPoints=0;s.sieges=[0,0,0,0,0]
 }
 function normalizeClan(){
  s.clanName=shortText(s.clanName,24)
@@ -2043,6 +2095,9 @@ function normalizeClan(){
  for(const k of ['vault','clanOrders'])s[k]=limit(s[k],1e12)
  s.clanPoints=limit(s.clanPoints,5)
  s.holds=Array.from({length:5},(_,i)=>limit(s.holds?.[i],s.day+1))
+ s.standards=limit(s.standards,31)
+ for(let i=0;i<5;i++)if(s.fort&&s.holds[i]>0)s.standards|=1<<i
+ if(!mandates.includes(s.mandate?.key)||!Number.isInteger(s.mandate.zone)||!cities[s.mandate.zone])s.mandate=null
  s.sieges=Array.from({length:5},(_,i)=>limit(s.sieges?.[i],8))
  clanDay()
 }
@@ -2055,7 +2110,7 @@ const rival=z=>(s.day+z)%3
 const siegeGoal=z=>8+rival(z)-s.fort
 const held=z=>!!s.clanName&&s.fort>0&&s.holds[z]>=s.day
 function territory(z){
- return held(z)?t('clanOwned')+' · '+pubText('clanName',24)+' · +'+s.fort+' ⬡':t('clanWar')+' · '+t('clanRivals').split(',')[rival(z)]+' · '+s.sieges[z]+'/'+siegeGoal(z)
+ return held(z)?t('clanOwned')+' · '+pubText('clanName',24)+' · +'+clanPay()+' ⬡ · '+t(s.holds[z]===s.day?'holdToday':'holdTomorrow'):t('clanWar')+' · '+t('clanRivals').split(',')[rival(z)]+' · '+s.sieges[z]+'/'+siegeGoal(z)
 }
 function clanCredit(amount,battle=false){
  if(!s.clanName)return
@@ -2069,7 +2124,7 @@ function clanCredit(amount,battle=false){
  }
  const z=s.zone
  if(battle&&s.fort&&!held(z)&&++s.sieges[z]>=siegeGoal(z)){
- s.holds[z]=s.day+1;s.detail+='\n◆ '+city()+' · '+t('clanOwned')
+ const fresh=!hasBanner(z);takeCity(z);s.detail+='\n◆ '+city()+' · '+t('clanOwned')+(fresh?' · ⚑ '+t('n'+z):'')
  }
 }
 function clanHall(){
@@ -2089,13 +2144,14 @@ function clanHall(){
  }
  if(s.clanMotto)note('«'+pubText('clanMotto',60)+'»')
  note(t('clanTask')+' · '+s.clanPoints+'/5 '+(s.clanPoints===5?'✓':'→ +'+(50+10*f)+' ⬡')+(s.clanPoints===5?'':'<small>'+t('clanHint')+(s.crew.length?' · '+t('clanTeam'):'')+'</small>'))
- if(f)note(city()+' · '+territory(z)+'<small>'+(held(z)?'':t('clanRule')+' ')+t('clanPrize')+' +'+f+' ⬡</small>')
+ if(f)note(city()+' · '+territory(z)+'<small>'+(held(z)?'':t('clanRule')+' '+t('clanPrize')+' +'+clanPay()+' ⬡')+'</small>')
  const price=fortCosts[f],orders=fortOrders[f]
- note(t('clanVault')+' · '+s.vault+' ⬡'+(price?'<small>→ '+forts[f+1]+' · '+price+' ⬡ · '+t('clanCount')+' '+s.clanOrders+'/'+orders+'<br>'+t('clanPrize')+' +'+(f+1)+' ⬡</small>':''))
+ note(t('clanVault')+' · '+s.vault+' ⬡'+(price?'<small>→ '+forts[f+1]+' · '+price+' ⬡ · '+t('clanCount')+' '+s.clanOrders+'/'+orders+'<br>'+t('clanPrize')+' +'+(clanPay()+1)+' ⬡</small>':''))
  if(price&&s.vault<price){
  const gift=Math.min(25,price-s.vault)
  if(s.g>=gift)button('clanGift',t('clanGift')+' · −'+gift+' ⬡',()=>{if(s.g>=gift&&s.vault+gift<=price){s.g-=gift;s.vault+=gift}})
- }else if(price&&s.clanOrders>=orders)button('clanBuild',t('clanBuild')+' · −'+price+' ⬡',()=>{if(s.fort===f&&s.vault>=price&&s.clanOrders>=orders){s.vault-=price;s.fort++;for(let i=0;i<5;i++)if(!held(i)&&s.sieges[i]>=siegeGoal(i))s.holds[i]=s.day+1}})
+ }else if(price&&s.clanOrders>=orders)button('clanBuild',t('clanBuild')+' · −'+price+' ⬡',()=>{if(s.fort===f&&s.vault>=price&&s.clanOrders>=orders){s.vault-=price;s.fort++;for(let i=0;i<5;i++)if(!held(i)&&s.sieges[i]>=siegeGoal(i))takeCity(i)}})
+ if(f)council(z,note,button)
  edit(box)
 }
 function guildHall(){

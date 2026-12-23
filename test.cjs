@@ -1086,3 +1086,41 @@ test(function clans(){
  console.log('PASS clan editor, treasury, stale clicks, forge isolation, expedition credit, 3 fort upgrades, territory, languages, rebirth')
  }finally{Date.now=old}
 })
+
+test(function councilOrders(){
+ const real=Date.now
+ try{
+ let now=1250*period+1000
+ Date.now=()=>now;motion=false;Math.random=()=>.1
+ Object.assign(s,{day:1250,peak:15,l:15,club:1,zone:0,clanName:'Вітер',fort:1,vault:39,holds:[0,1249,0,0,0]})
+ normalizeClan();assert(hasBanner(1));assert(!held(1))
+ const hall=()=>{openPage('leisure');s.room='seals';render()}
+ const find=id=>actions.children.find(x=>x.dataset.id==='clanHall').children.find(x=>x.dataset.id===id)
+ hall();assert(!find('scoutOrder'))
+ s.vault=200;render();assert(!find('guardOrder'));assert(!find('marchOrder'))
+ const g=s.g,scout=find('scoutOrder')
+ scout.onclick();scout.onclick()
+ assert.equal(s.g,g);assert.equal(s.vault,160);assert.equal(s.sieges[0],1);assert(!find('scoutOrder'))
+ s.sieges[0]=siegeGoal(0)-1;clanCredit(1,true);assert(held(0)&&hasBanner(0))
+ now+=period;s.fort=2;render()
+ const patrol=find('guardOrder');patrol.onclick();patrol.onclick()
+ assert.equal(s.holds[0],s.day+1);assert.equal(s.vault,120)
+ now+=period;s.fort=3;render();assert(!find('marchOrder'))
+ s.turns=11;render();const other=find('guardOrder')
+ find('marchOrder').onclick();other.onclick()
+ assert.equal(s.holds[0],s.day);assert.equal(s.turns,13);assert.equal(s.vault,80)
+ s.zone=2;render();assert(!find('scoutOrder'))
+ now+=period;render();assert(!held(0)&&hasBanner(0))
+ const stale=find('scoutOrder');now+=period;stale.onclick();assert.equal(s.vault,80);assert(!s.mandate)
+ s.sieges[2]=siegeGoal(2)-2;render();find('scoutOrder').onclick()
+ assert(!held(2));assert.equal(s.sieges[2],siegeGoal(2)-1)
+ for(let z=2;z<5;z++){
+ s.zone=z;s.sieges[z]=siegeGoal(z)-1;clanCredit(1,true);assert(hasBanner(z))
+ }
+ assert.equal(clanPay(),4)
+ for(let i=0;i<5;i++){L.value=i;hall();assert(!find('scoutOrder'));openPage('travel')}
+ now+=period*3;render();assert(!held(4));assert.equal(s.standards,31)
+ s.e={type:'boss',b:true,h:1};hit();render();assert.equal(s.standards,31)
+ console.log('PASS council, cost, clock boundary, stale clicks, city migration, banners, expiry, rebirth and 5 languages')
+ }finally{Date.now=real}
+})
