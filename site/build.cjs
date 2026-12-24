@@ -35,9 +35,13 @@ src=src.replace('document.close()',()=> 'document.close()\n'+read('site/install.
 assert(!src.includes('</script>'))
 const page='<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+meta+'<title>Draconia Reborn</title><body style="background:#102629;color:#efd39a;text-align:center;padding-top:24vh">♔　DRACONIA REBORN<noscript> Увімкни JavaScript, щоб почати гру.</noscript><script id="builtin" type="application/json">'+pack+'</script><script>'+src+'</script></body></html>'
 new Function(src)
-fs.writeFileSync(out+'index.html',page)
+
 const paths=['/',...files.map(f=>'/'+f),...Object.values(assets)]
 const worker=read('site/sw.js').replace('__PATHS__',JSON.stringify(paths))
 const rev=hash(page+worker+files.map(f=>hash(fs.readFileSync(out+f))).join(''))
+const published=page.replace('__SITE_BUILD__',rev)
+fs.writeFileSync(out+'index.html',published)
+// A first visit via /play bypasses legacy workers that cached the home page.
+fs.writeFileSync(out+'play.html',published)
 fs.writeFileSync(out+'sw.js',worker.replace('__REV__',rev))
 console.log('Signed Draconia',info.version,'assets',Object.keys(assets).length,'index bytes',Buffer.byteLength(page))

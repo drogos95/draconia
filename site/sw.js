@@ -9,10 +9,17 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await self.clients.claim()
  for(const key of await caches.keys())if(key.startsWith('draconia-site-')&&key!==version)await caches.delete(key)
 })()))
+self.addEventListener('message',event=>{
+ if(event.data!=='roads-build')return
+ event.waitUntil((async()=>{
+  const page=await (await caches.open(version)).match(home)
+  if(page)event.source?.postMessage({roadsBuild:version.slice('draconia-site-'.length)})
+ })())
+})
 self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url)
  if(req.method!=='GET'||url.origin!==self.location.origin)return
- const root=req.mode==='navigate'&&['/','/index.html'].includes(url.pathname)
+ const root=req.mode==='navigate'&&['/','/index.html','/play','/play.html','/play/'].includes(url.pathname)
  if(!root&&!paths.includes(url.pathname))return
  event.respondWith((async()=>{
   const cache=await caches.open(version)

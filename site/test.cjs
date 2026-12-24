@@ -14,6 +14,12 @@ async function test(){
  for(const p of paths)assert(fs.statSync('dist/site'+(p==='/'?'/index.html':p)).isFile())
  for(const p of Object.values(app.assets))assert(paths.includes(p))
  assert.equal(await new Promise(resolve=>handlers.fetch({request:{url:origin+'/?start',method:'GET',mode:'navigate'},respondWith:resolve})),origin+'/')
+ assert.equal(fs.readFileSync('dist/site/play.html','utf8'),html)
+ assert.equal(await new Promise(resolve=>handlers.fetch({request:{url:origin+'/play',method:'GET',mode:'navigate'},respondWith:resolve})),origin+'/')
+ let announced
+ await new Promise(resolve=>handlers.message({data:'roads-build',source:{postMessage:m=>announced=m.roadsBuild},waitUntil:resolve}))
+ assert.match(announced,/^[a-f0-9]{64}$/)
+ assert(html.includes(announced))
  for(const req of [{method:'POST',url:origin},{method:'GET',url:'https://example.com/'}])handlers.fetch({request:req,respondWith:()=>assert.fail('unexpected cache')})
  const stub=JSON.parse(fs.readFileSync('test.cjs','utf8').match(/^const stub=(.*)$/m)[1])
  const storage={getItem(k){return this[k]??null},setItem(k,v){this[k]=v}}
@@ -31,6 +37,11 @@ async function test(){
  assert.equal(JSON.parse(storage.road13).l,1)
  assert.equal(get('service').firstChild.firstChild.textContent,'На головний екран')
  assert.equal(typeof get('gate67').onclick,'function')
+ assert.equal(run('typeof Roads.canRefresh'),'function')
+ assert.equal(run('s.e={};Roads.canRefresh()'),false)
+ assert.equal(run('s.e=null;moving=true;Roads.canRefresh()'),false)
+ assert.equal(run('moving=false;Roads.canRefresh()'),true)
+ assert.equal(run('accountSave176=()=>{};Roads.canRefresh()'),false)
  console.log('PASS site bootstrap, Ukrainian, service controls, saved game, offline routes, cache files',paths.length)
 }
 test().catch(e=>{console.error(e);process.exitCode=1})

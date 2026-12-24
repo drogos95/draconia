@@ -31,16 +31,61 @@
    await navigator.clipboard.writeText(url);hint.textContent='Посилання скопійовано.'
   }catch(e){if(e.name!=='AbortError')hint.textContent=url}
  }
- if('serviceWorker' in navigator){
-  state.textContent='Зберігаю гру для запуску без мережі…'
-  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(async reg=>{
-   const ready=await navigator.serviceWorker.ready
-   if(ready.active)state.textContent='Гра доступна офлайн. Для біржі та хмари потрібен інтернет.'
-   const worker=reg.installing
-   if(worker)worker.addEventListener('statechange',()=>{
-    if(worker.state==='activated')state.textContent='Версію сайту оновлено. Відкрий гру знову, коли буде зручно.'
-    if(worker.state==='redundant')state.textContent='Не вдалося оновити офлайн-копію. Перевір мережу та вільне місце.'
-   })
-  }).catch(()=>{state.textContent='Офлайн-копія недоступна в цьому браузері.'})
+ if(!('serviceWorker' in navigator))return
+ const build='__SITE_BUILD__',sw=navigator.serviceWorker
+ const indicator=item('small','Автооновлення · перевіряю версію…')
+ indicator.style.display='block'
+ service.before(indicator)
+ let next='',lastAction=Date.now(),registration,checking=false,timer
+ const idle=()=>{lastAction=Date.now()}
+ for(const name of ['pointerdown','keydown','input','scroll','touchmove'])
+  document.addEventListener(name,idle,{capture:true,passive:true})
+ function refresh(){
+  if(!next)return
+  clearTimeout(timer)
+  timer=setTimeout(refresh,2500)
+  if(document.hidden||!navigator.onLine||Date.now()-lastAction<6000||
+     document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return
+  try{
+   if(!ok||!store||corrupt||conflict||!window.Roads?.canRefresh?.())return
+   // One attempt for each transition, even if a proxy returns the stale document.
+   const key='roads.refresh',transition=build+'>'+next
+   if(sessionStorage.getItem(key)===transition){
+    indicator.textContent='Очікую на нову копію гри'
+    return
+   }
+   sessionStorage.setItem(key,transition)
+   clearTimeout(timer)
+   location.reload()
+  }catch{indicator.textContent='Оновлення зачекає на збереження'}
  }
+ function ask(){sw.controller?.postMessage('roads-build')}
+ sw.addEventListener('message',e=>{
+  const id=e.data?.roadsBuild
+  if(e.source!==sw.controller||typeof id!=='string'||!/^[a-f0-9]{64}$/.test(id))return
+  next=id===build?'':id
+  indicator.textContent=next?'Оновлення готове · застосую після збереження':'Автооновлення увімкнено · '+ver
+  if(next)refresh()
+  else try{sessionStorage.removeItem('roads.refresh')}catch{}
+ })
+ sw.addEventListener('controllerchange',ask)
+ async function checkSite(){
+  if(!registration||document.hidden||!navigator.onLine||checking)return
+  checking=true
+  try{await registration.update();ask()}
+  catch{indicator.textContent='Автооновлення · повторю перевірку згодом'}
+  finally{checking=false}
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){idle();checkSite()}})
+ window.addEventListener('online',checkSite)
+ window.addEventListener('pageshow',ask)
+ sw.register('/sw.js',{updateViaCache:'none'}).then(reg=>{
+  registration=reg
+  ask()
+  setInterval(checkSite,5*60*1000)
+  return sw.ready
+ }).then(()=>{
+  state.textContent='Гра доступна офлайн. Для біржі та хмари потрібен інтернет.'
+  ask()
+ }).catch(()=>{indicator.textContent='Автооновлення тимчасово недоступне'})
 })()
