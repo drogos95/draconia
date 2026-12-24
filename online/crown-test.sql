@@ -14,7 +14,7 @@ begin
  end loop;
  p:=ids[1];q:=ids[2];b:=ids[3];
  insert into roads.venue(pid,kind,zone,title) values(p,'keep',0,'Fort');
- insert into roads.cult(patron,title) values(p,'God'||p);
+ insert into roads.cult(patron,title,sphere,law,rite) values(p,'God'||p,4,1,0);
  update roads.citizen set stock='{3,3,3}',home=2,mate=case when pid=p then q else p end,born=d-10 where pid in(p,q);
  insert into roads.deed(pid,kind,peer,day,place) values(q,'vote',p,wk-1,0),(q,'rogue',null,d,0);
  insert into roads.warrant values(q,d,false);
@@ -30,7 +30,8 @@ begin
  b:=(v#>>'{rows,0,id}')::int;
  perform pg_temp.cmd13('heirs','teach',b,0);
  perform pg_temp.cmd13('jobs','make',null,0);
- perform pg_temp.cmd13('altar','open',null,1);
+ v:=pg_temp.cmd13('altar','open',null,1);
+ if v#>>'{extra,mySphere}' is distinct from '4' or not exists(select from jsonb_array_elements(v->'rows') el where (el->>'pid')::int=p and el->>'sphere'='4') then raise exception 'sphere';end if;
  perform pg_temp.cmd13('altar','miracle',null,0);
  perform pg_temp.cmd13('drakes','search');
  perform set_config('request.jwt.claim.sub',us[2]::text,true);
@@ -52,6 +53,7 @@ begin
  perform set_config('request.jwt.claim.sub',us[1]::text,true);
  perform pg_temp.cmd13('fort','accept',q);
  perform pg_temp.cmd13('inbox','read');
+ if jsonb_array_length(public.roads_crown('altar')#>'{extra,myParty}') is distinct from 7 then raise exception 'seals';end if;
  if public.roads_crown('altar')#>>'{extra,active}' is distinct from 'false' then raise exception 'fall';end if;
  reset role;
  if not exists(select from roads.flag13 where msg=n) or not exists(select from roads.copy13 where pid=p) then raise exception 'flag or copy';end if;

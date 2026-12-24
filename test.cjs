@@ -2304,7 +2304,7 @@ test(function scenery72(){
   Object.assign(s,{sex70:1,k:milestones[rank],l:1})
   const frame=doll71(1,1,0,0)
   assert(frame.includes('data-rank="'+rank+'"')&&frame.includes(title+' · ')&&frame.includes('>'+numerals72[rank]+'</i>'))
-  cells.add(frame.match(/realm[0-2]/)[0]+frame.match(/--point72:[^;]+/)[0])
+  cells.add(frame.match(/data-race="1"/)[0]+frame.match(/--point72:[^;]+/)[0])
   s.l=15
   assert.equal(doll71(1,1,0,0),frame)
   s.k=0
@@ -2596,4 +2596,26 @@ test(function simpleCups13(){
  assert.equal(buy.textContent,'Випити 8 ⬡')
  buy.onclick();buy.onclick();assert.equal(s.g,1025);assert.equal(s.sips,4)
  console.log('PASS compact drink list, one price and safe repeat tap')
+})
+
+test(function lands14Test(){
+ art=true;L.value=1
+ const scenes=new Set()
+ for(let r=0;r<6;r++)for(let k=0;k<30;k++){
+  for(let sex=0;sex<2;sex++){
+   Object.assign(s,{r,k:milestones[k],sex70:sex})
+   const frame=doll71(r,sex,0,0)
+   assert(frame.includes(lands14[r])&&frame.includes(point14(k))&&frame.includes(titles71(sex)[k]+' · '))
+   scenes.add(lands14[r]+point14(k))
+   for(const p of ['hero','estate']){
+    s.place=p;s.room='';personalLand14()
+    assert.equal($('banner').dataset.land14,'yes')
+   }
+  }
+ }
+ assert.equal(scenes.size,180)
+ for(const page of ['square','market','tavern']){
+  s.place=page;personalLand14();assert.equal($('banner').dataset.land14,'')
+ }
+ console.log('PASS lands for 360 characters, separate common locations')
 })

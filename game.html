@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 1.3.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 1.3.1</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -878,7 +878,7 @@ dialog button#close,#net67 button#leave67{margin:0 0 6px auto;width:auto;display
 #net67 .stream70 .author70{color:#ffda92}
 #net67 .stream70 .author70 .avatar70{margin-right:4px}
 .sprite.a.figure72{aspect-ratio:var(--ratio71);background-size:var(--width72) var(--height71);background-repeat:no-repeat}
-.profile .doll.stage72,.sheet71 .doll.stage72{position:relative;isolation:isolate;background:#112125;overflow:hidden;container-type:inline-size;border-block:1px solid #cfac6f66}
+.profile .doll.stage72,.sheet71 .doll.stage72,.world90 .doll.stage72{position:relative;isolation:isolate;background:#112125;overflow:hidden;container-type:inline-size;border-block:1px solid #cfac6f66}
 .stage72:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--scene72);background-position:var(--point72);background-size:204% 530%}
 .stage72:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 91%,#050903b8 0%,#05090385 9%,transparent 26%) 50% 50%/100% 100%,linear-gradient(0deg,#0714197a,transparent 21%,transparent 86%,#0b142149),linear-gradient(90deg,#0a151d47,transparent 35%,transparent 65%,#09151c52)}
 .stage72 .figure72{position:relative;top:4%;height:89%;mask-image:none;filter:drop-shadow(0 2px 3px #0c0906ab) drop-shadow(0 0 6px #0b111365)}
@@ -890,7 +890,7 @@ dialog button#close,#net67 button#leave67{margin:0 0 6px auto;width:auto;display
 .seal72:before{content:"";position:absolute;inset:0 4px;border-inline:1px solid #eac2828c}
 @container (max-width:420px){.stage72:before{inset-inline:-25%}.stage72 .figure72{max-width:64%}}
 @container (min-width:580px){.stage72 .hand{width:60px;right:8%}}
-@media(max-width:360px){.profile .doll.stage72,.sheet71 .doll.stage72{height:min(73vw,32svh)}}
+@media(max-width:360px){.profile .doll.stage72,.sheet71 .doll.stage72,.world90 .doll.stage72{height:min(73vw,32svh)}}
 #actions .tabs button,#actions .rail button,#actions .cards button,#crew section button{border-color:#b897624f;background:linear-gradient(120deg,#223d3f,#11252a);color:#ebdfc9}
 #actions .tabs button.activeTab,#actions .rail button.picked,#crew section button.on{background:linear-gradient(120deg,#514328,#233431);color:#ffdea3;border-color:#d6ad65}
 #actions .rail button .figure72{max-height:92px;max-width:100%;margin-inline:auto}
@@ -929,9 +929,6 @@ dialog button#close,#net67 button#leave67{margin:0 0 6px auto;width:auto;display
 .avatar70[data-portrait76="man72 pair0"],.sprite.a.man72.pair0{background-image:url(@@1995a49bc3f5d4e8ea0f7f3d5690e8bdc125c22ef1d8b9de50a0e9ab551bc729.webp@@)}
 .avatar70[data-portrait76="man72 pair1"],.sprite.a.man72.pair1{background-image:url(@@cbf1b39ec8c50c8723c93f8c16e52a53305c595f17bf46bd401cfff0ab751bd1.webp@@)}
 .avatar70[data-portrait76="man72 pair2"],.sprite.a.man72.pair2{background-image:url(@@56e8aa69c19cac368ffcad4fde010cb36ad4d6c8dab8b6da2ab722b4e407dd85.webp@@)}
-.realm0{--scene72:url(@@166cc7d51aa2bd033e85ce6042edbc57c26369fb03029288e9c6f6653ace9cb1.webp@@)}
-.realm1{--scene72:url(@@71379ca6340efea1af10824a25e1c392aedc197d21ceecc66f2abc514fcd7e2f.webp@@)}
-.realm2{--scene72:url(@@f9ab0be6fe6e0076d8ef693243ad10f14274487027730d5a754ea07ad53d4aff.webp@@)}
 :root{--tiles72:url(@@3059b163de510aee53fc7d7386eb37e9a0e97e7cef17d6f0efbe162d7e8bd66d.webp@@)}
 [data-id=tavern],[data-id=innOffice]{--tile72:0.97% 1.05%}
 [data-id=market],[data-id=trade],[data-id=wagon]{--tile72:33.65% 1.05%}
@@ -1080,10 +1077,28 @@ html[data-era78]:not([data-era78="0"]) #banner:not(.opponent){box-shadow:inset 0
 #net67 .world90 details>button b{font-size:16px}
 #net67 .world90 .bar90>small{align-self:center;text-align:center}
 #net67 .world90 input{max-width:100%;box-sizing:border-box}
+#net67 .world90 .sanct14{--aura:#ddbc7f;border-color:color-mix(in srgb,var(--aura) 43%,#132326);background:linear-gradient(165deg,color-mix(in srgb,var(--aura) 16%,#142729),#0e2124 92%);overflow:hidden}
+#net67 .world90 .sanct14 b{color:var(--aura)}
+#net67 .world90 .vista14{display:block;position:relative;margin:-12px -12px 10px;aspect-ratio:2.55;background:url(@@a827e80515d5fa0866e2de1701942535e058783972c412e5f5b264d649391b0c.webp@@) var(--art14) / 202% 515%;border-bottom:1px solid var(--aura);box-shadow:inset 0 -12px 22px #08151a80}
+#net67 .world90 .vista14 em{position:absolute;bottom:6px;left:9px;padding:3px 9px;font:600 13px Georgia,serif;color:var(--aura);background:#06151be8;border-radius:12px;border:1px solid #fff3}
+#net67 .world90 .seals14{display:flex;justify-content:space-evenly;align-items:center;padding:4px 0}
+.seals14 i{display:grid;place-items:center;width:clamp(18px,6vw,28px);aspect-ratio:1;border-radius:50%;background:#0d191e;color:var(--aura);border:1px solid;box-shadow:0 0 7px color-mix(in srgb,var(--aura) 45%,transparent);font:normal 15px Georgia}
+.seals14 i:before{content:'◆'}
+.seals14 i.broken14{color:#aa8273;box-shadow:none;border-style:dashed}
+.seals14 i.broken14:before{content:'╱';font-size:13px}
+#net67 .world90 .fallen14 .vista14{filter:saturate(.2) brightness(.75)}
+#net67 .world90 .sanct14 button{margin-block:4px}
+.stage72[data-race]:before{background-size:515% 626%}
+#banner[data-land14=yes][data-view]:not([data-stage=hall]):not(.opponent):before{display:block;content:"";position:absolute;inset:0;z-index:-2;background-image:var(--land14);background-size:515% 626%;background-position:var(--point72);opacity:1}
+#banner[data-land14=yes][data-view]:not([data-stage=hall]):not(.opponent):after{background:linear-gradient(75deg,#071719f2,#08191c85 48%,transparent 88%),linear-gradient(0deg,#0d2124ba,transparent 65%)}
+#banner[data-land14=yes][data-view]:not([data-stage=hall]):not(.opponent) #over{color:var(--gem14)}
+#main64[data-page74=hero] #actions .profile,#main64[data-page74=estate] #actions .taproom{border-color:var(--gem14,#b89566)}
+#main64[data-page74=hero] .identity strong,#main64[data-page74=estate] #actions h3{color:var(--gem14,#ffe0a1)}
+#main64[data-page74=hero] .identity,#main64[data-page74=estate] #actions .taproom{background:linear-gradient(115deg,var(--veil14,transparent),transparent)}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 1.3.0 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 1.3.1 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -4867,13 +4882,29 @@ function description71(r,c,sex){
  return t(races[r])+' · '+t(classes[c])
 }
 const numerals72='I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII XXIV XXV XXVI XXVII XXVIII XXIX XXX'.split(' ')
+const lands14=['url(@@eedb5d8b91dafd2c812cf06bbf8373d28c8f6bb841df60c5dc435ea9af423cd8.webp@@)','url(@@31f6625544c2f562954bab753e2286b0d3879a1614327ebbc044e62618d39cb5.webp@@)','url(@@f0ec7d7599bd75ea61ba417699011c9ad97a13eae85b88d9ec8f61a52a6a84f1.webp@@)','url(@@432b72871793882bac97d2e21d288d8e1efc5820ca7ed628c6ee262674a7a24f.webp@@)','url(@@ae48b7b6e47062aaaebf75f26dbf84116f3eb26dcbe96000c73da94a26aa1b96.webp@@)','url(@@790cab936e07f30768c8e825e418ad0175a5bb6784b84bed41e24e84d7a69f45.webp@@)']
+const silks14=['#62421f','#174b38','#32435d','#783624','#641d25','#472746']
+const gems14=['#ffe0a1','#b0ecc3','#c0e2ff','#ffbc83','#ffa68a','#efb8eb']
+function point14(rank){
+ const center=(n,size,cells)=>((n+.5)*size/cells-50)/(size-100)*100+'%'
+ return center(rank%5,515,5)+' '+center(Math.floor(rank/5),626,6)
+}
+function personalLand14(){
+ const bar=$('banner'),main=$('main64'),enabled=art&&!s.e&&!s.dead&&(s.place==='hero'||s.place==='estate'&&s.room!=='land')
+ bar.dataset.land14=enabled?'yes':''
+ if(!enabled){main.style.setProperty('--gem14','');main.style.setProperty('--veil14','');return}
+ const r=s.r,rank=rankIndex()
+ bar.style.setProperty('--land14',lands14[r])
+ bar.style.setProperty('--point72',point14(rank))
+ bar.style.setProperty('--gem14',gems14[r])
+ main.style.setProperty('--gem14',gems14[r])
+ main.style.setProperty('--veil14',silks14[r]+(55+rank*3).toString(16))
+}
 function doll71(r,sex,armor,sword,rank=rankIndex()){
  if(!art)return ''
- const point=(rank%2?99:1)+'% '+(.7+Math.floor(rank%10/2)*24.65)+'%'
- const silk=['#305049','#5c3429','#773947','#563969','#28456a','#574928'][Math.floor(rank/5)]
- const style='--point72:'+point+';--silk72:'+silk
+ const style='--point72:'+point14(rank)+';--silk72:'+silks14[r]+';--scene72:'+lands14[r]
  const label=titles71(sex)[rank]+' · '+gearName('a',armor,r,rank)+' · '+gearName('w',sword,r)
- return '<div class="doll stage72 realm'+Math.floor(rank/10)+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+'"><i class="seal72" aria-hidden="true">'+numerals72[rank]+'</i>'+sprite('a',armor,r,sex,rank)+'<div class="hand">'+sprite('w',sword)+'</div></div>'
+ return '<div class="doll stage72" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+'"><i class="seal72" aria-hidden="true">'+numerals72[rank]+'</i>'+sprite('a',armor,r,sex,rank)+'<div class="hand">'+sprite('w',sword)+'</div></div>'
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -7709,7 +7740,7 @@ function render(){
  if(back!=='square'&&back!==p||s.room)$('over').textContent=city()+' · '+t(back)
  $('back').setAttribute('aria-label',t('back')+' · '+t(back))
  }
- portrait(foe);showInn();showHoldings()
+ portrait(foe);showInn();showHoldings();personalLand14()
  $('desc').textContent=busy||s.room||['square','hero','bag','market'].includes(p)?'':['wild','estate','tasks'].includes(p)?'':descriptions[p]?words(...descriptions[p]):''
  $('notice').className=s.e?'duel':''
  $('notice').hidden=!busy&&[p,'welcome','square',...races,...classes].includes(s.msg)
@@ -8224,6 +8255,26 @@ function online67(){
   const field=(parent,label,len)=>{
    const e=add(parent,'input','');e.placeholder=label;e.maxLength=len;e.setAttribute('aria-label',label);return e
   }
+  const spheres14=['Смерть','Природа','Удача','Знання','Хаос']
+  function sacred14(row,sphere,throne=false){
+   row.className='sanct14'
+   if(!Number.isInteger(sphere)||!spheres14[sphere])return row
+   row.style.setProperty('--aura',['#afe6ef','#c1e99d','#ffda85','#b9d5ff','#ffb58d'][sphere])
+   if(art){
+    const artBox=document.createElement('div')
+    artBox.className='vista14'
+    artBox.style.setProperty('--art14',(throne?'99.55% ':'0.45% ')+(.35+sphere*24.83)+'%')
+    add(artBox,'em',spheres14[sphere])
+    if(row.prepend)row.prepend(artBox);else row.append(artBox)
+   }else hint(spheres14[sphere],row)
+   return row
+  }
+  function seals14(row,party=[],fallen=false){
+   const count=fallen?7:Math.min(7,party.length),types=new Set(party).size
+   const band=add(row,'div','');band.className='seals14';band.setAttribute('aria-hidden','true')
+   for(let n=0;n<7;n++)add(band,'i','').className=n<count?'broken14':''
+   hint(fallen?'Усі сім печаток розбито':'Розбито печаток '+count+'/7 · Прийоми '+types+'/3',row)
+  }
   const run=(what,params={})=>world90(tab,opts,{do:what,rev:a.rev,date:a.date,...params},origin)
   const act=(label,what,params={},parent=wrap)=>link(label,()=>run(what,params),parent)
   const choices=(items,what,params={},parent=wrap)=>choose(items,'',i=>run(what,{...params,pick:+i}),parent)
@@ -8430,22 +8481,31 @@ function online67(){
    }
   }else if(tab==='altar'){
    const roles=['Розбити печать','Погасити вогонь','Відвести тінь']
-   hint('Сім різних смертних за тиждень мають застосувати всі три прийоми. Кожен бере участь раз, незалежно від звання.')
+   hint('За тиждень потрібні 7 смертних і всі 3 прийоми. Кожен завдає одного удару.')
    if(x.prophecy!=null)hint('Пророцтво · '+eras120[x.prophecy])
    if(x.god){
+    const own=rows.find(v=>v.pid===a.me),party=x.myParty||own?.party||[]
+    const row=sacred14(block(x.active?'Божественний трон':x.return?'Трон спить':'Трон повалено'),x.mySphere??own?.sphere,true)
+    if(!x.active)row.className+=' fallen14'
+    if(x.active||!x.return)seals14(row,party,!x.active)
     if(x.active){
-     const row=block('Божественний трон','Чудо раз на тиждень додає камінь храму. Пророцтво впливає на епоху лише за нічиєї. Після 28 днів без благословення або чуда трон засинає.')
+     if(!x.foretold)hint('Обери епоху. Чудо додасть камінь храму й вирішить нічию у голосуванні.',row)
+     else hint('Чудо здійснено. Наступне — нового тижня.',row)
      if(!x.foretold)choices(eras120.slice(0,3),'miracle',{},row)
-     if(!used13('open')&&!rows.some(v=>v.pid===a.me&&v.party.length))link(x.arena?'Закрити виклик до першого удару':'Викликати смертних',()=>{if(x.arena||window.confirm('Відкрити битву? Після першого удару відступити до понеділка не можна. У разі поразки трон і чудеса будуть недоступні сім днів.'))return run('open',{pick:x.arena?0:1})},row)
-    }else if(x.return)act('Повернутися на трон','return')
+     if(!used13('open')&&!party.length)link(x.arena?'Закрити виклик до першого удару':'Викликати смертних',()=>{if(x.arena||window.confirm('Відкрити битву? Після першого удару відступити до понеділка не можна. У разі поразки трон і чудеса будуть недоступні сім днів.'))return run('open',{pick:x.arena?0:1})},row)
+     if(x.arena)hint('Виклик відкрито',row)
+     hint('Без благословення чи чуда трон засне за 28 днів.',row)
+    }else if(x.return)act('Повернутися на трон','return',{},row)
     else hint('Трон повалено. Повернення через сім днів після поразки.')
    }else if(a.k<200&&!x.qualified){
     const row=block('Випробування · священна реліквія',['Потрібен знак, що світить удень.','Потрібен знак, що керує припливами.','Потрібен дороговказ мореплавця на півночі.'][x.sign])
     choices(['Сонце','Місяць','Полярна зоря'],'trial',{},row)
    }else if(x.qualified)hint('✦ Реліквія тижня здобута')
-   if(!rows.length)hint('Зараз немає відкритих викликів.')
+   if(!rows.length&&!x.god)hint('Зараз немає відкритих викликів.')
    for(const v of rows){
-    const row=block(v.name+' · '+v.title,'Смертних '+v.party.length+'/7 · прийоми '+new Set(v.party).size+'/3')
+    if(x.god&&v.pid===a.me)continue
+    const row=sacred14(block(v.name+' · '+v.title),v.sphere,true)
+    seals14(row,v.party)
     if(x.qualified&&!x.fought&&a.k<200)roles.forEach((label,pick)=>link((v.party.includes(pick)?'✓ ':'')+label,()=>{if(window.confirm('Витратити єдиний удар тижня проти '+v.name+'?'))return run('strike',{id:v.pid,pick})},row))
    }
   }else if(tab==='inbox'){
@@ -8612,7 +8672,7 @@ function online67(){
    for(const v of rows)block(v.title+' №'+v.id,v.day+' · '+v.owners)
   }else if(tab==='divine'){
    const spheres=['Смерть','Природа','Удача','Знання','Хаос'],rites=['Запалити свічку','Посадити дерево','Загадати бажання'],laws=['Бережи слабких','Дотримуйся слова','Шукай істину']
-   const temple=c=>block(c.title+' · '+spheres[c.sphere],laws[c.law]+' · ярус '+Math.floor(c.stones/10)+' · '+c.stones%10+'/10')
+   const temple=c=>sacred14(block(c.title,laws[c.law]+' · ярус '+Math.floor(c.stones/10)+' · '+c.stones%10+'/10'),c.sphere)
    if(x.lives)hint('Попередніх життів · '+x.lives)
    if(x.temple&&a.k>=200){
     if(x.temple.sphere==null){
@@ -8899,7 +8959,7 @@ function online67(){
    if(x.last!=null)hint('Учорашнє рішення містян · '+(x.last?'шанс легендарного виробу зріс з 8 до 10%':'ціна доставки сюди вища на 1 ◇, максимум 7 ◇'))
    if(x.banner)hint('Прапор міста · '+x.banner)
   }else if(tab==='gods'){
-   hint('Покровителя можна обрати раз на добу, а піти будь-коли. Віра не змінює силу, прибутки чи рейтинг героя.')
+   if(!x.elder)hint('Обирай покровителя раз на добу, виходь будь-коли. Віра не дає переваг у бою чи торгівлі.')
    if(x.tokens)block('✦ Знаки благословення · '+x.tokens,'Пам’ятні відзнаки залишаться з тобою навіть після зміни покровителя.')
    if(a.k>=200&&!x.elder){
     const row=block('Заснувати культ'),title=field(row,'Назва храму',22)
@@ -8912,12 +8972,12 @@ function online67(){
     if(x.blessed&&!done('token'))act('Прийняти благословення ✦','token',{},row)
     act('Залишити культ','leave',{},row)
    }
-   if(rows.length)hint('Храми змагаються за кількістю будівничих. Обряди мають окремий залік.')
+   if(rows.length>1)hint('Першість за кількістю будівничих цього тижня.')
    if(!rows.length)block('Порожній Пантеон','Герой, який переможе 200 драконів, зможе заснувати перший культ.')
    for(const v of rows){
-    const row=block(v.title+' · '+v.name,'Послідовники · '+v.followers+' / активні за тиждень · '+v.support)
+    const row=sacred14(block(v.title+' · '+v.name,'Послідовники '+v.followers+' · активні '+v.support),v.sphere)
     hint('Ярус '+Math.floor(v.stones/10)+' · камені '+v.stones%10+'/10',row)
-    if(v.sphere!=null)hint(['Смерть','Природа','Удача','Знання','Хаос'][v.sphere]+' · '+['Бережи слабких','Дотримуйся слова','Шукай істину'][v.law],row)
+    if(v.sphere!=null)hint(['Бережи слабких','Дотримуйся слова','Шукай істину'][v.law],row)
     if(!done('vow')&&v.patron!==a.me&&v.patron!==x.patron)act('Обрати покровителя','vow',{id:v.patron},row)
    }
   }else if(tab==='secret'){
@@ -9102,7 +9162,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'1.3.0',state:s}
+   const data={app:'draconia',format:1,version:'1.3.1',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })
