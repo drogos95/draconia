@@ -2619,3 +2619,25 @@ test(function lands14Test(){
  }
  console.log('PASS lands for 360 characters, separate common locations')
 })
+
+test(function classStyles140(){
+ art=true
+ for(let lang=0;lang<5;lang++){
+  L.value=lang
+  const names=new Set(),icons=new Set()
+  for(let job=0;job<3;job++)for(let i=0;i<6;i++){
+   Object.assign(s,{c:(job+1)%3,k:200,w:7})
+   const icon=sprite('w',i,4,1,29,job),name=gearName('w',i,4,29,job)
+   const owner=doll71(4,1,3,i,29,job)
+   assert(name&&owner.includes(name)&&owner.includes(icon)&&!owner.includes('undefined'))
+   names.add(name);icons.add(icon)
+   s.c=job
+   assert.equal(sprite('w',i),icon)
+   assert.equal(gearName('w',i),name)
+   assert.equal(s.w,7)
+  }
+  assert.equal(names.size,18);assert.equal(icons.size,18)
+ }
+ for(let r=0;r<6;r++){s.r=r;render();assert.equal(+document.documentElement.dataset.race140,r)}
+ console.log('PASS 18 class looks, own and peer profiles, 5 languages and 6 themes')
+})

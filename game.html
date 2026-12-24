@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 1.3.1</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.4.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -1095,10 +1095,57 @@ html[data-era78]:not([data-era78="0"]) #banner:not(.opponent){box-shadow:inset 0
 #main64[data-page74=hero] #actions .profile,#main64[data-page74=estate] #actions .taproom{border-color:var(--gem14,#b89566)}
 #main64[data-page74=hero] .identity strong,#main64[data-page74=estate] #actions h3{color:var(--gem14,#ffe0a1)}
 #main64[data-page74=hero] .identity,#main64[data-page74=estate] #actions .taproom{background:linear-gradient(115deg,var(--veil14,transparent),transparent)}
+/* Race palettes. Keep the familiar brass, status colours and independent temple spheres. */
+html[data-race140="0"]{--base140:#08181e;--mid140:#122e32;--high140:#244649;--edge140:#efc487;--glint140:#ffdfa4}
+html[data-race140="1"]{--base140:#071b17;--mid140:#112f25;--high140:#27503a;--edge140:#b5d993;--glint140:#d4edb0}
+html[data-race140="2"]{--base140:#101923;--mid140:#1e3042;--high140:#324860;--edge140:#bacfe9;--glint140:#d2eaff}
+html[data-race140="3"]{--base140:#1f1512;--mid140:#37241b;--high140:#543823;--edge140:#e5a265;--glint140:#ffce8a}
+html[data-race140="4"]{--base140:#170f15;--mid140:#32191f;--high140:#50262b;--edge140:#ef8b64;--glint140:#ffba8b}
+html[data-race140="5"]{--base140:#140f21;--mid140:#291b35;--high140:#452b4e;--edge140:#d7a0d5;--glint140:#f6c6ea}
+html[data-race140]{--surface:linear-gradient(112deg,var(--high140),var(--mid140) 90%);--night72:var(--base140);--line72:color-mix(in srgb,var(--edge140) 35%,transparent);--bright72:var(--glint140);--gold:var(--edge140);background-color:var(--base140);color-scheme:dark}
+html[data-race140] body{background:linear-gradient(155deg,var(--mid140),var(--base140)) fixed}
+html[data-art72=yes][data-race140] body:before{background-image:linear-gradient(color-mix(in srgb,var(--mid140) 88%,transparent),color-mix(in srgb,var(--mid140) 66%,transparent) 40%,color-mix(in srgb,var(--base140) 91%,transparent)),url(@@f1b8eb96b93e8fd185544ec9876de4e09bc49a0a3116fa14724c3f7f532e1d1b.webp@@)}
+html[data-race140] :is(header,footer){background:linear-gradient(110deg,var(--base140),var(--mid140) 49%,var(--base140))}
+header .brand span{gap:7px;color:var(--glint140)}
+header .brand b{font:600 clamp(14px,4.4vw,18px)/1.08 Georgia,serif;text-align:center;letter-spacing:.17em}
+header .brand em{display:block;font:600 10px/1.25 Georgia,serif;letter-spacing:.46em;padding-left:.35em;color:var(--edge140)}
+header .brand span:after,header .brand span:before{background:linear-gradient(90deg,transparent,var(--edge140))}
+footer button.on:before{background:linear-gradient(90deg,transparent,var(--glint140),transparent)}
+footer button.on{background:radial-gradient(ellipse at top,var(--line72),transparent 85%)}
+html[data-race140] dialog{background:radial-gradient(ellipse at top,var(--high140),var(--mid140) 55%,var(--base140));border-color:var(--edge140)}
+html[data-race140] :is(#menu,#actions,#net67,#crew,#folk) h3{color:var(--glint140)}
+html[data-race140] :is(#menu,#actions,#net67,#crew,#folk) h3:before{background:var(--edge140);border-color:var(--glint140)}
+html[data-race140] :is(#menu,#actions,#net67,#crew,#folk) h3:after{background:linear-gradient(90deg,var(--line72),transparent)}
+html[data-race140] :is(#menu .row,#actions button.row):not([data-suggest=yes]),html[data-race140] :is(#actions .identity70,#chat70,#near67,#innTabs74,#net67 .world90 section:not(.sanct14),#net67 .world90 details,#actions .listing:not(.sealed),#actions .stay74,#actions .taproom,#actions .cups13,#crew section){background:var(--surface);border-color:var(--line72)}
+html[data-race140] :is(#menu,#actions) button.row>svg{background:linear-gradient(145deg,var(--high140),var(--base140));border-color:var(--line72);color:var(--glint140)}
+html[data-race140] :is(#menu,#actions) button.row[data-suggest=yes]{background:linear-gradient(105deg,color-mix(in srgb,var(--edge140) 20%,var(--mid140)),var(--mid140));border-color:var(--edge140);box-shadow:inset 3px 0 var(--edge140)}
+html[data-race140] :is(#actions .equipped,#actions .profile,#innTabs74 button:not([aria-pressed=true])){background:var(--mid140)}
+html[data-race140] :is(#actions .equipped b,#menu .row>i,#actions .row>i){color:var(--glint140)}
+html[data-race140] :is(#net67,#create70,dialog) button:not(.on,.minor70,.back74,.author70,.name90):not(:disabled):not([aria-pressed=true]){background-color:var(--mid140);border-color:var(--line72)}
+.sprite.w.relic140{background-image:url(@@eac248d9d03b2a95721d2702f20d1374c24273246661a98d23068dbfb34b0d4a.webp@@);aspect-ratio:204/508;background-repeat:no-repeat}
+.sprite.w.relic140.job2{aspect-ratio:178/464}
+.stage72 .hand .relic140{width:88%;height:auto;max-height:84%}
+#actions .listing .product{min-width:0;overflow-wrap:anywhere}
+@media(max-width:330px){header .brand{padding-inline:5px}header .brand span{gap:3px}header .brand svg{width:20px}}
+html[data-race140] #main64 #actions .line,html[data-race140] #main64 #actions>.tip{background:color-mix(in srgb,var(--base140) 70%,transparent)}
+html[data-race140] #innTabs74:not([hidden]),html[data-race140] :is(#actions .profile .heroLevel,#main64 .taproom,#create70 .intro70,#net67 .stream70 section){background:var(--surface);border-color:var(--line72)}
+html[data-race140] #innTabs74 button[aria-pressed=true],html[data-race140] #net67 .rooms70 button.on,html[data-race140] .panel70 .choice70 button[aria-pressed=true]{border-color:var(--edge140);background:linear-gradient(125deg,var(--line72),var(--mid140));color:var(--glint140)}
+html[data-race140] #actions .profile .heroLevel{color:var(--glint140);background:var(--base140)}
+html[data-race140] #main64 .taproom>summary{color:var(--glint140)}
+html[data-race140] #main64 .taproom>summary:focus-visible{outline:2px solid var(--glint140);outline-offset:2px}
+#main64[data-page74=bag] .line>span:has(.gear140){display:flex;align-items:center;gap:10px;flex:1}
+.gear140{display:grid;flex:none;place-items:center;width:39px;height:52px;border:1px solid var(--line72);background:radial-gradient(var(--high140),var(--base140));border-radius:9px}
+.gear140 .sprite{height:45px;max-width:100%;transform:rotate(18deg)}
+.gear140 .figure72{height:48px;transform:none}
+#main64[data-page74=bag] .line>b{max-width:44%}
+.stage72 .hand:has(.relic140){width:18%;right:2.8%;background:radial-gradient(ellipse,#151a21c9,#060c16df)}
+.stage72 .hand .relic140{width:auto;height:81%;max-width:100%;filter:drop-shadow(0 0 3px #fff4d455)}
+.stage72 .hand .relic140.job2{height:69%}
+#main64[data-page74=hero] #banner[data-land14=yes]:before{height:auto;aspect-ratio:1.8;inset:50% 0 auto;transform:translateY(-50%)}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 1.3.1 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.4.0 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -4900,11 +4947,11 @@ function personalLand14(){
  main.style.setProperty('--gem14',gems14[r])
  main.style.setProperty('--veil14',silks14[r]+(55+rank*3).toString(16))
 }
-function doll71(r,sex,armor,sword,rank=rankIndex()){
+function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c){
  if(!art)return ''
  const style='--point72:'+point14(rank)+';--silk72:'+silks14[r]+';--scene72:'+lands14[r]
- const label=titles71(sex)[rank]+' · '+gearName('a',armor,r,rank)+' · '+gearName('w',sword,r)
- return '<div class="doll stage72" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+'"><i class="seal72" aria-hidden="true">'+numerals72[rank]+'</i>'+sprite('a',armor,r,sex,rank)+'<div class="hand">'+sprite('w',sword)+'</div></div>'
+ const label=titles71(sex)[rank]+' · '+gearName('a',armor,r,rank)+' · '+gearName('w',sword,r,rank,job)
+ return '<div class="doll stage72" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+'"><i class="seal72" aria-hidden="true">'+numerals72[rank]+'</i>'+sprite('a',armor,r,sex,rank)+'<div class="hand">'+sprite('w',sword,r,sex,rank,job)+'</div></div>'
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -5078,7 +5125,32 @@ const regalia73=[
  'Winny aksamit|Skrzydła nocy|Onyksowy zmierzch|Srebro księżyca|Krwawy księżyc',
  'Weinroter Samt|Nachtflügel|Onyxdämmerung|Mondsilber|Blutmond'
 ].map(row=>row.split('|'))
-function gearName(k,i,r=s.r,rank=rankIndex()){
+// Appearance is derived from the equipped look and the owner's class, never saved as a new item.
+const weaponNames140=[
+ [],
+ [
+ 'Дубовый посох|Медный жезл|Лунный серп|Изумрудный корень|Сердце пепла|Солнце магов',
+ 'Дубовий посох|Мідний жезл|Місячний серп|Смарагдовий корінь|Серце попелу|Сонце магів',
+ 'Oak staff|Copper rod|Moon crescent|Emerald root|Heart of ash|Sun of mages',
+ 'Dębowa laska|Miedziana różdżka|Sierp księżyca|Szmaragdowy korzeń|Serce popiołu|Słońce magów',
+ 'Eichenstab|Kupferstab|Mondsichel|Smaragdwurzel|Aschenherz|Magiers Sonne'
+ ].map(v=>v.split('|')),
+ [
+ 'Бронзовый кинжал|Серебряный шип|Ледяной зуб|Тёрн|Осколок ночи|Звёздная тень',
+ 'Бронзовий кинджал|Срібний шип|Крижаний зуб|Терен|Уламок ночі|Зоряна тінь',
+ 'Bronze dagger|Silver spike|Ice tooth|Blackthorn|Shard of night|Starshadow',
+ 'Brązowy sztylet|Srebrny kolec|Lodowy kieł|Tarnina|Odłamek nocy|Gwiezdny cień',
+ 'Bronzedolch|Silberdorn|Eiszahn|Schlehe|Nachtsplitter|Sternenschatten'
+ ].map(v=>v.split('|'))
+]
+function classIcon140(i,job){
+ const mage=job===1,width=mage?204:178,height=mage?508:464
+ const x=(mage?[157,405,645,893,1138,1382]:[157,400,641,884,1135,1381])[i]-width/2
+ const y=mage?2:526
+ return '<i aria-hidden="true" class="sprite w relic140 job'+job+'" style="background-size:'+153600/width+'% '+102400/height+'%;background-position:'+x*100/(1536-width)+'% '+y*100/(1024-height)+'%"></i>'
+}
+function gearName(k,i,r=s.r,rank=rankIndex(),job=s.c){
+ if(k==='w'&&(job===1||job===2))return weaponNames140[job][+L.value][i]
  if(k!=='a')return t(k+i+'x')
  return rank<25?armorNames73[+L.value][rank]:regalia73[r*5+Number(L.value)][rank-25]
 }
@@ -5143,7 +5215,8 @@ function body76({key,W,H,x,y,w,h}){
  const classes=(key.startsWith('atlas73_')?'figure73 ':'')+key
  return '<i aria-hidden="true" class="sprite a figure72 '+classes+'" style="'+size+'background-position:'+100*x/(W-w)+'% '+100*y/(H-h)+'%"></i>'
 }
-function sprite(k,i,r=s.r,sex=s.sex70,rank=rankIndex()){
+function sprite(k,i,r=s.r,sex=s.sex70,rank=rankIndex(),job=s.c){
+ if(k==='w'&&(job===1||job===2))return classIcon140(i,job)
  return k==='a'?body76(look76(r,sex,rank)):baseSprite73(k,i,r,sex)
 }
 function baseSprite73(k,i,r=s.r,sex=s.sex70){
@@ -5363,8 +5436,9 @@ function bag(){
   tabs.push([key,label])
  }
  section('gear',words('Экипировка','Спорядження','Gear','Ekwipunek','Ausrüstung'),()=>{
-  line(gearName('w',dressed('w')),t('weapon')+' +'+s.w*4)
-  line(gearName('a',dressed('a')),t('defence')+' +'+s.a*2)
+  const wornIcon=k=>art?'<i aria-hidden="true" class="gear140">'+sprite(k,dressed(k))+'</i>':''
+  line(wornIcon('w')+gearName('w',dressed('w')),t('weapon')+' +'+s.w*4)
+  line(wornIcon('a')+gearName('a',dressed('a')),t('defence')+' +'+s.a*2)
   if(s.amulet>=0)line(t('amu'+s.amulet),t('amulets'))
   for(const i of s.worn)line(t('tr'+i),charmStat(i)+' +'+charms[i]*s.loot[i]+([1,3].includes(i)?'%':''))
  })
@@ -7594,7 +7668,7 @@ function yard(){
 }
 
 let art=storage.road13Art!=='off'
-$('brand').innerHTML=icon('brand')+'DRACONIA'
+$('brand').innerHTML=icon('brand')+'<b>DRACONIA<em>REBORN</em></b>'
 $('back').innerHTML=icon('back')
 $('gear').innerHTML=icon('gear');$('gear').onclick=()=>dialog.showModal()
 $('close').onclick=()=>dialog.close()
@@ -7715,7 +7789,7 @@ function render(){
  const tabs74=$('innTabs74'),main74=$('main64')
  if(s.place!=='bag')bagPage77=s.p&&s.h*3<=max()?'stock':'gear'
  tabs74.replaceChildren();tabs74.hidden=true
- document.documentElement.dataset.era78=age78();main74.dataset.page74=s.place;main74.dataset.pane74=''
+ document.documentElement.dataset.race140=s.r;document.documentElement.dataset.era78=age78();main74.dataset.page74=s.place;main74.dataset.pane74=''
  if(s.place!=='tavern'||s.dead||s.e||s.zone!==innZone74){
   tavern74=office74='';innZone74=s.zone
  }
@@ -7734,7 +7808,7 @@ function render(){
  $('banner').dataset.scene=picture
  $('banner').className=art&&(busy||!['hero','travel'].includes(p))?'art':''
  $('title').textContent=s.dead?t('after'):foe==='boss'?t('wyrm'+wyrm()):foe?t(foe):p==='square'?city():t(s.room||p)
- $('over').textContent=s.dead?'Draconia':foe?t('combat'):p==='square'?words('Городская площадь','Міська площа','Town square','Plac miejski','Marktplatz'):city()
+ $('over').textContent=s.dead?'Draconia Reborn':foe?t('combat'):p==='square'?words('Городская площадь','Міська площа','Town square','Plac miejski','Marktplatz'):city()
  if(!busy){
  const back=backTo68()
  if(back!=='square'&&back!==p||s.room)$('over').textContent=city()+' · '+t(back)
@@ -7834,7 +7908,7 @@ function market(){
  function rowItem(k,n,price,action){
  const id=k==='a'?'armor':k==='w'?'shop':'buyPotion'
  const name=k==='p'?t('buyPotion'):gearTitle(k,n)
- const bonus=k==='p'?'+'+potionHP()+' HP · ×'+s.p:k==='a'?t('defence')+' +'+s.a*2+' → +'+n*2:t('weapon')+' · +'+n*4
+ const bonus=k==='p'?'+'+potionHP()+' HP · ×'+s.p:k==='a'?t('defence')+' +'+s.a*2+' → +'+n*2:t('weapon')+' +'+s.w*4+' → +'+n*4
  const label=(action&&s.g<price?'':productIcon(k,n))+'<span class="product">'+name+'<small>'+bonus+'</small></span><strong>'+price+' ⬡</strong>'
  if(!action)return '<div class="listing">'+label+'</div>'
  const el=document.createElement('button'),zone=s.zone
@@ -8163,8 +8237,8 @@ function online67(){
    if(art)face70(add(heading,'i',''),a.race,a.sex,rank)
    add(heading,'b',titles71(a.sex)[rank]+' · '+t('level')+' '+a.level)
    add(holder,'div',description71(a.race,a.job,a.sex))
-   if(art)holder.insertAdjacentHTML('beforeend',doll71(a.race,a.sex,a.armor,a.weapon,rank))
-   add(holder,'div',gearName('a',a.armor,a.race,rank)+' · '+gearName('w',a.weapon,a.race))
+   if(art)holder.insertAdjacentHTML('beforeend',doll71(a.race,a.sex,a.armor,a.weapon,rank,a.job??0))
+   add(holder,'div',gearName('a',a.armor,a.race,rank)+' · '+gearName('w',a.weapon,a.race,rank,a.job??0))
    add(holder,'small',t('wins')+' · '+a.wins+'   ✦   '+t('saga')+' · '+a.fires+'/5')
   }else{
    if(post?.sex!=null){
@@ -8353,7 +8427,7 @@ function online67(){
    if(!x.name)return hint('Герой недоступний.')
    block(x.name,x.title?'Клан «'+x.title+'»':'')
    const g=x.guise,rank=rankFromWins77(g.wins)
-   if(art)wrap.insertAdjacentHTML('beforeend',doll71(g.race,g.sex,g.armor,g.weapon,rank))
+   if(art)wrap.insertAdjacentHTML('beforeend',doll71(g.race,g.sex,g.armor,g.weapon,rank,g.job??0))
    hint(titles71(g.sex)[rank]+' · рівень '+g.level+' · дракони '+g.wins)
    if(mine)link('Життєпис ›',jump('life',{who:opts.id}))
    if(mine&&opts.id!==a.me){
@@ -9162,7 +9236,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'1.3.1',state:s}
+   const data={app:'draconia',format:1,version:'1.4.0',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })

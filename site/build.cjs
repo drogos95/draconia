@@ -21,7 +21,7 @@ for(const [,name] of game.matchAll(/@@([a-f0-9]{64}\.(?:jpeg|webp))@@/g)){
 }
 const files=['manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
 for(const file of files)fs.copyFileSync('site/'+file,out+file)
-const meta='<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="theme-color" content="#102629"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Драконія"><meta name="description" content="Драконія — пригодницька рольова гра. Розвивай героя, відкривай міста, засновуй таверни та замки.">'
+const meta='<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="theme-color" content="#102629"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Draconia Reborn"><meta name="description" content="Draconia Reborn — пригодницька рольова гра. Розвивай героя, відкривай міста, засновуй таверни та замки.">'
 const pack=JSON.stringify({html:game,assets}).replaceAll('<','\\u003c')
 let src=read('launcher.js').replace('__BASE__',info.version).replace('__PUB__',pub)
 const a=src.indexOf('html=html.replace(/@@'),b=src.indexOf('document.open();',a)
@@ -33,7 +33,7 @@ try{if(store&&get('road13Lang')===null)put('road13Lang','1')}catch{}
 `+src.slice(b)
 src=src.replace('document.close()',()=> 'document.close()\n'+read('site/install.js'))
 assert(!src.includes('</script>'))
-const page='<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+meta+'<title>Драконія · Draconia Roads</title><body style="background:#102629;color:#efd39a;text-align:center;padding-top:24vh">♔　D R A C O N I A<noscript> Увімкни JavaScript, щоб почати гру.</noscript><script id="builtin" type="application/json">'+pack+'</script><script>'+src+'</script></body></html>'
+const page='<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+meta+'<title>Draconia Reborn</title><body style="background:#102629;color:#efd39a;text-align:center;padding-top:24vh">♔　DRACONIA REBORN<noscript> Увімкни JavaScript, щоб почати гру.</noscript><script id="builtin" type="application/json">'+pack+'</script><script>'+src+'</script></body></html>'
 new Function(src)
 fs.writeFileSync(out+'index.html',page)
 const paths=['/',...files.map(f=>'/'+f),...Object.values(assets)]

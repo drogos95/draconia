@@ -15,7 +15,7 @@
  }
  let deferred
  install.hidden=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.textContent='Встановити Драконію'})
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.textContent='Встановити Draconia Reborn'})
  window.addEventListener('appinstalled',()=>{deferred=null;install.hidden=true;hint.textContent='Гру встановлено.'})
  install.onclick=async()=>{
   if(deferred){
@@ -27,7 +27,7 @@
  share.onclick=async()=>{
   const url=location.origin+'/'
   try{
-   if(navigator.share){await navigator.share({title:'Драконія',url});return}
+   if(navigator.share){await navigator.share({title:'Draconia Reborn',url});return}
    await navigator.clipboard.writeText(url);hint.textContent='Посилання скопійовано.'
   }catch(e){if(e.name!=='AbortError')hint.textContent=url}
  }

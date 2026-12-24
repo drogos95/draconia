@@ -137,7 +137,7 @@ async function install(){
 }
 function ready(state,lang){
  const block=el('service')
- block.innerHTML='<b>Draconia · '+ver+'</b><small id="rsStatus"></small><button id="rsCheck">Перевірити оновлення</button><button class="on" hidden id="rsApply">Оновити гру</button><button id="rsReturn" hidden>Попередня версія гри</button><button id="rsExport">Зберегти героя у файл</button><button id="rsImport">Завантажити героя з файлу</button><input hidden type="file" id="rsFile"><details><summary>Відновлення та код героя</summary><button id="rsCopy">Показати код героя</button><textarea id="rsCode" placeholder="Код героя"></textarea><button id="rsPaste">Застосувати код</button><div id="rsBackups"></div></details>'
+ block.innerHTML='<b>Draconia Reborn · '+ver+'</b><small id="rsStatus"></small><button id="rsCheck">Перевірити оновлення</button><button class="on" hidden id="rsApply">Оновити гру</button><button id="rsReturn" hidden>Попередня версія гри</button><button id="rsExport">Зберегти героя у файл</button><button id="rsImport">Завантажити героя з файлу</button><input hidden type="file" id="rsFile"><details><summary>Відновлення та код героя</summary><button id="rsCopy">Показати код героя</button><textarea id="rsCode" placeholder="Код героя"></textarea><button id="rsPaste">Застосувати код</button><div id="rsBackups"></div></details>'
  const run=fn=>async()=>{try{await fn()}catch(e){status('Помилка. '+e.message)}}
  el('rsCheck').onclick=()=>check(false)
  el('rsApply').onclick=install
@@ -171,4 +171,4 @@ if(store&&goodVersion(active)&&newer(active,BASE)){
 html=html.replace(/@@([a-f0-9]{64}\.(?:jpeg|webp))@@/g,(_,n)=>'data:image/'+n.split('.')[1]+';base64,'+(pack.assets[n]||b64(live.extra[n])))
 document.open();document.write(html);document.close()
 if(!ok&&ver!==BASE){put('roads.active',BASE);location.reload()}
-})().catch(e=>{document.body.textContent='Draconia · '+e.message})
+})().catch(e=>{document.body.textContent='Draconia Reborn · '+e.message})
