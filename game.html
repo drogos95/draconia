@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.7.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.8.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1367,12 +1367,32 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 #actions .market170>div>div{min-width:0;overflow-wrap:anywhere}
 #main64 #actions .market170 button{display:block;flex:none;min-height:44px;padding:7px 9px;width:auto;color:var(--glint140);background:var(--base140);border:1px solid var(--line72)}
 #main64 #actions .market170 button:disabled,#main64 #actions .listing:disabled{display:flex;opacity:.78}
+#actions .profile .stage72{min-height:238px}
+#actions .profile .stage72 .seal72{display:none}
+#actions .profile .stage72 .pal163{left:24%}
+#main64 #actions .profile .stage72 .slot180{position:absolute;inset:auto;top:calc(9px + var(--pos180) * (var(--sz180) + 8px));--sz180:clamp(44px,14cqw,56px);width:var(--sz180);height:var(--sz180);min-height:0;padding:5px;display:grid;place-items:center;z-index:4;background:linear-gradient(#100d0b55,#100d0b99),var(--surface);border:1px solid var(--line72);border-radius:10px;box-shadow:inset 0 0 0 2px #110e0e88,0 2px 6px #0008;color:var(--glint140)}
+#main64 #actions .stage72 .slot180[data-side=left]{left:8px}
+#main64 #actions .stage72 .slot180[data-side=right]{right:8px}
+#main64 #actions .profile .slot180[aria-pressed=true]{border-color:var(--glint140);box-shadow:0 0 9px var(--edge140),inset 0 0 9px var(--edge140)}
+#actions .slot180 span{position:absolute;bottom:-3px;right:-3px;font:600 12px/16px system-ui;min-width:17px;background:var(--base140);border:1px solid var(--edge140);border-radius:6px}
+#actions .slot180 svg,#actions .piece180 svg{height:100%;width:100%;filter:drop-shadow(0 1px 2px #0009)}
+#actions .slot180[data-tier="0"] svg{opacity:.66;filter:saturate(.42)}
+#actions .kit180 .piece180 i{flex:0 0 32px;height:32px}
+#main64 #actions .focus180{background:var(--surface);padding:9px 12px 12px;border:1px solid var(--line72);border-radius:12px}
+#actions .kit180.focus180>small{display:block;color:var(--glint140);font:500 13px/1.45 system-ui;margin-bottom:6px}
+#main64 #actions .kit180 .piece180{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:left}
+#main64 #actions .kit180 .piece180>div{flex:1;min-width:0;overflow-wrap:anywhere}
+#actions .piece180 small{display:block;color:var(--muted);font:400 13px/1.4 system-ui;margin-top:3px}
+#actions .piece180 small+small{color:var(--edge140)}
+#main64 #actions .focus180 .piece180[data-selected=false]{display:none}
+#main64 #actions .kit180 .piece180 button{display:block;flex:none;width:auto;padding:8px;min-height:44px;color:var(--glint140);background:var(--base140);border:1px solid var(--edge140);border-radius:10px}
+#main64 #actions .kit180 .piece180 button:disabled{opacity:.65}
 #actions .market170 small+small,#actions .listing small+small{color:var(--edge140)}
 </style>
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.7.0 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.8.0 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -1437,7 +1457,107 @@ const hallPrices170=[
  [800,2600,7400,16500]
 ]
 const hallGates170=[[0,1,3,8,20,50],[0,2,5,12,30,70],[1,4,10,25]]
-const D={level:['Уровень','Рівень','Level','Poziom','Stufe'],gold:['Золото','Золото','Gold','Złoto','Gold'],rank:['Звание','Звання','Rank','Ranga','Rang'],wins:['Драконы','Дракони','Dragons','Smoki','Drachen'],forest:['Лес','Ліс','Forest','Las','Wald'],attack:['Атаковать','Атакувати','Attack','Atakuj','Angreifen'],inn:['Таверна: лечение','Таверна: лікування','Inn: heal','Karczma: leczenie','Gasthaus: heilen'],shop:['Купить оружие','Купити зброю','Buy weapon','Kup broń','Waffe kaufen'],dragon:['Пещера дракона','Печера дракона','Dragon cave','Jaskinia smoka','Drachenhöhle'],welcome:['Ты стоишь у ворот Драконии.','Ти стоїш біля воріт Драконії.','You stand at the gates of Draconia.','Stoisz u bram Draconii.','Du stehst vor den Toren Draconias.'],enemy:['Лесной зверь','Лісовий звір','Forest beast','Leśna bestia','Waldtier'],boss:['Дракон','Дракон','Dragon','Smok','Drache'],victory:['Победа!','Перемога!','Victory!','Zwycięstwo!','Sieg!'],death:['Тебя спасли. Потеря — до 100 монет.','Тебе врятували. Втрата — до 100 монет.','Rescued. You lose up to 100 coins.','Ocalono cię. Tracisz do 100 monet.','Gerettet. Du verlierst bis zu 100 Münzen.'],rebirth:['Дракон повержен! Новая жизнь начинается.','Дракона переможено! Починається нове життя.','Dragon defeated! A new life begins.','Smok pokonany! Zaczyna się nowe życie.','Drache besiegt! Ein neues Leben beginnt.'],heal:['Здоровье восстановлено.','Здоров’я відновлено.','Health restored.','Zdrowie odnowione.','Gesundheit wiederhergestellt.'],bought:['Оружие улучшено.','Зброю покращено.','Weapon upgraded.','Broń ulepszona.','Waffe verbessert.']};let s={l:1,x:0,g:300,h:35,w:0,k:0,a:0,r:0,m:3,b:0,q:0,e:null,msg:'welcome',detail:''};Object.assign(s,window.Roads?Roads.load():JSON.parse(storage.road13||"{}"));Object.assign(s,{a:s.a||0,r:s.r||0,m:s.m??3,b:s.b||0,q:s.q||0});const L=document.getElementById('lang');L.value=storage.road13Lang||0;const t=k=>k==='dead'&&s.sex70===1&&+L.value<2?D[k][+L.value].replace('помер','померла').replace('умер','умерла'):D[k][+L.value];const max=()=>30+s.l*5+s.k*3+(s.r===2?10:0)+boost(2)*5+boost(6)*4+(s.made>=1?8:0);const cost=()=>25*(s.w+1);const need=()=>s.l*20+(s.l<4||s.l>=15||s.oldStep64===s.l?0:s.k?4*s.l:2*(s.l-3)**2);
+// Accessories have a single persistent tier per slot. Only the selected detail is local UI state.
+const kitGates180=[0,1,4,12,35,90,150]
+const kitPrices180=[180,450,1100,2600,5500,11000,21500]
+const kitIds180=[0,1,2,3,4,5]
+let selected180=0
+function kitLevel180(i){
+ const v=s.kit180?.[i]
+ return Array.isArray(s.kit180)&&Number.isInteger(v)&&v>0&&v<=kitGates180.length?v:0
+}
+function kitSet180(){return s.kit180?Math.min(...kitIds180.map(kitLevel180)):0}
+function kitName180(i){
+ return [
+  words('Пояс стража','Пояс вартового','Guard’s belt','Pas strażnika','Wachgürtel'),
+  words('Рукавицы кузнеца','Рукавиці коваля','Smith’s gloves','Rękawice kowala','Schmiedehandschuhe'),
+  words('Сапоги гонца','Чоботи гінця','Courier’s boots','Buty gońca','Kurierstiefel'),
+  words('Кольцо мудрости','Перстень мудрості','Ring of wisdom','Pierścień mądrości','Ring der Weisheit'),
+  words('Кольцо удачи','Перстень удачі','Ring of luck','Pierścień szczęścia','Glücksring'),
+  words('Брошь лекаря','Брошка цілителя','Healer’s brooch','Brosza uzdrowiciela','Heilerbrosche')
+ ][i]
+}
+function kitEffect180(i,n,short=false){
+ const amount=[3,2,3,2,1,3][i]*n
+ const cargo=words('Продажа груза','Продаж вантажу','Cargo sale','Sprzedaż towaru','Frachtverkauf')
+ const label=['HP',t('work'),cargo,t('forest'),t('forest'),t('potion')][i]
+ return (short?'':label+' ')+'+'+amount+['',' ⬡',' ⬡','% XP',' ⬡',' HP'][i]
+}
+function kitQuote180(i,n=kitLevel180(i)){
+ return (kitPrices180[n]||0)*[10,10,10,15,15,12][i]/10
+}
+function kitIcon180(i){
+ const shape=[
+ '<path d="M4 14Q20 8 36 14v13Q20 22 4 27Z" fill="#713b29"/><path d="M4 17Q20 11 36 17M4 24Q20 19 36 24"/><rect x="13" y="11" width="14" height="15" rx="2" fill="#ac743b"/><path d="m20 14 4 5-4 5-4-5Z" fill="#ff8263"/>',
+ '<path d="m12 29-7-12q-1-4 3-3l5 5-3-11q0-4 4-2l3 9-1-11q2-3 4 0l2 11 1-10q2-3 4 1v10l3-7q3-2 3 2l-4 17Z" fill="#936043"/><path d="m12 26 17-2 1 9-17 2Z" fill="#673629"/><path d="m16 22 4-6 5 5-4 4Z" fill="#e1a84f"/>',
+ '<path d="M8 6h17l-4 14q0 4 12 7 5 3 1 6H7l2-13Z" fill="#754232"/><path d="M6 5h21l-2 6H8ZM8 19l14-2-1 5-13 2Z" fill="#ca9450"/><path d="M7 30h28M14 13h4m-4 3h3"/>',
+ ...['#77bfff','#5beab4'].map((c,j)=>'<ellipse cx="20" cy="24" rx="11" ry="12" stroke="'+(j?'#e3ae50':'#ccd7ff')+'" stroke-width="4" fill="none"/><path d="m10 11 5-7h10l5 7-10 10Z" fill="'+c+'"/><path d="M10 11h20M15 4l5 17 5-17" stroke="#ffffffaa"/>'),
+ '<path d="m20 3 6 10 11 2-7 9 1 9-11-4-11 4 1-9-7-9 11-2Z" fill="#9d6334"/><path d="M20 8 29 19 20 31 11 19Z" fill="#ba255a"/><path d="m20 12-5 7 5 6Z" fill="#ff98ac"/>'
+ ][i]
+ return '<svg viewBox="0 0 40 40" aria-hidden="true" stroke="#ffda92" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none">'+shape+'</svg>'
+}
+function buyKit180(i,n,price){
+ const place=s.place
+ return ()=>{
+  const valid=()=>s.place===place&&!s.dead&&!s.e&&!moving&&!s.room&&kitLevel180(i)===n&&s.k>=kitGates180[n]&&price===kitQuote180(i)&&price>0&&Number.isSafeInteger(s.g)&&s.g>=price
+  clock()
+  if(!valid())return
+  const title=kitName180(i)+' · '+(n+1)+'/7'
+  if(!window.confirm(title+'\n'+kitEffect180(i,n)+' → '+kitEffect180(i,n+1,true)+'\n'+t('gold')+' · '+s.g+' → '+(s.g-price)+' ⬡'))return
+  clock()
+  if(!valid())return
+  const old=max()
+  s.kit180=kitIds180.map(kitLevel180)
+  s.kit180[i]++
+  s.g-=price
+  s.h+=max()-old
+  s.msg='reward';s.detail=title+' · −'+price+' ⬡'
+ }
+}
+function kitPanel180(profile=false){
+ const stage=profile&&art&&actions.lastChild?.querySelector?.('.stage72')
+ const box=put65(actions,stage?'div':'details','')
+ box.className='wide kit180'+(stage?' focus180':' market170')
+ const set=kitSet180(),count=kitIds180.filter(i=>kitLevel180(i)>set).length
+ const title=words('Комплект','Комплект','Set','Zestaw','Set')+' '+(set===7?'MAX':(set+1)+' · '+count+'/6')+' · HP +'+set*4+(set===7?'':' → +'+(set+1)*4)
+ const head=put65(box,stage?'small':'summary',stage?title:words('Аксессуары','Аксесуари','Accessories','Akcesoria','Accessoires'))
+ if(!stage)put65(head,'small',title)
+ const slots=[],rows=[]
+ function select(i){
+  selected180=i
+  slots.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)))
+  rows.forEach((row,j)=>row.dataset.selected=String(i===j))
+ }
+ for(const i of kitIds180){
+  const n=kitLevel180(i),name=kitName180(i),price=kitQuote180(i,n)
+  const icon=kitIcon180(i)
+  if(stage){
+   const slot=put65(stage,'button','')
+   slot.type='button';slot.className='slot180'
+   slot.style.setProperty('--pos180',i%3)
+   slot.dataset.side=i<3?'left':'right'
+   slot.dataset.tier=n
+   slot.innerHTML=icon+'<span>'+(n||'+')+'</span>'
+   slot.setAttribute('aria-label',name+' · '+kitEffect180(i,n))
+   slot.addEventListener('click',()=>select(i))
+   slots.push(slot)
+  }
+  const row=put65(box,'div','');row.className='piece180';rows.push(row)
+  if(!stage&&art)put65(row,'i','').innerHTML=icon
+  const copy=put65(row,'div','')
+  put65(copy,'b',name+' · '+n+'/7')
+  put65(copy,'small',kitEffect180(i,n)+(price?' → '+kitEffect180(i,n+1,true):' ✓'))
+  if(!price)continue
+  const locked=s.k<kitGates180[n]
+  if(locked||s.g<price)put65(copy,'small',locked?t('wins')+' · '+s.k+'/'+kitGates180[n]:shortage170(price))
+  const id='kit180_'+s.place+'_'+i+'_'+n+'_'+price
+  const btn=option78(row,id,price+' ⬡',buyKit180(i,n,price))
+  btn.disabled=locked||s.g<price
+  btn.setAttribute('aria-label',name+' · '+(n+1)+' · '+price+' ⬡')
+ }
+ if(stage)select(selected180)
+}
+const D={level:['Уровень','Рівень','Level','Poziom','Stufe'],gold:['Золото','Золото','Gold','Złoto','Gold'],rank:['Звание','Звання','Rank','Ranga','Rang'],wins:['Драконы','Дракони','Dragons','Smoki','Drachen'],forest:['Лес','Ліс','Forest','Las','Wald'],attack:['Атаковать','Атакувати','Attack','Atakuj','Angreifen'],inn:['Таверна: лечение','Таверна: лікування','Inn: heal','Karczma: leczenie','Gasthaus: heilen'],shop:['Купить оружие','Купити зброю','Buy weapon','Kup broń','Waffe kaufen'],dragon:['Пещера дракона','Печера дракона','Dragon cave','Jaskinia smoka','Drachenhöhle'],welcome:['Ты стоишь у ворот Драконии.','Ти стоїш біля воріт Драконії.','You stand at the gates of Draconia.','Stoisz u bram Draconii.','Du stehst vor den Toren Draconias.'],enemy:['Лесной зверь','Лісовий звір','Forest beast','Leśna bestia','Waldtier'],boss:['Дракон','Дракон','Dragon','Smok','Drache'],victory:['Победа!','Перемога!','Victory!','Zwycięstwo!','Sieg!'],death:['Тебя спасли. Потеря — до 100 монет.','Тебе врятували. Втрата — до 100 монет.','Rescued. You lose up to 100 coins.','Ocalono cię. Tracisz do 100 monet.','Gerettet. Du verlierst bis zu 100 Münzen.'],rebirth:['Дракон повержен! Новая жизнь начинается.','Дракона переможено! Починається нове життя.','Dragon defeated! A new life begins.','Smok pokonany! Zaczyna się nowe życie.','Drache besiegt! Ein neues Leben beginnt.'],heal:['Здоровье восстановлено.','Здоров’я відновлено.','Health restored.','Zdrowie odnowione.','Gesundheit wiederhergestellt.'],bought:['Оружие улучшено.','Зброю покращено.','Weapon upgraded.','Broń ulepszona.','Waffe verbessert.']};let s={l:1,x:0,g:300,h:35,w:0,k:0,a:0,r:0,m:3,b:0,q:0,e:null,msg:'welcome',detail:''};Object.assign(s,window.Roads?Roads.load():JSON.parse(storage.road13||"{}"));Object.assign(s,{a:s.a||0,r:s.r||0,m:s.m??3,b:s.b||0,q:s.q||0});const L=document.getElementById('lang');L.value=storage.road13Lang||0;const t=k=>k==='dead'&&s.sex70===1&&+L.value<2?D[k][+L.value].replace('помер','померла').replace('умер','умерла'):D[k][+L.value];const max=()=>30+3*kitLevel180(0)+4*kitSet180()+s.l*5+s.k*3+(s.r===2?10:0)+boost(2)*5+boost(6)*4+(s.made>=1?8:0);const cost=()=>25*(s.w+1);const need=()=>s.l*20+(s.l<4||s.l>=15||s.oldStep64===s.l?0:s.k?4*s.l:2*(s.l-3)**2);
 if(!s.paced64&&s.k){s.oldStep64=s.x>0?s.l:0}
 s.paced64=true
 if(s.oldStep64===undefined)s.oldStep64=s.x>0?s.l:0
@@ -1910,6 +2030,7 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  const prev=s.x
  gg+=bonus57(1);xp+=bonus57(3)
  if(!s.e.ambush&&!s.e.deep){
+  gg+=kitLevel180(4)
   xp+=effects65().xp
   if(gift78(3))xp+=giftPower78(3)
   if(gift78(4))s.m=Math.min(3,s.m+1)
@@ -1926,7 +2047,7 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  if(!s.e.ambush&&held(s.zone))gg+=clanPay()
  if(!s.e.ambush&&!s.e.deep&&s.l<15){
   const lesson=Number.isInteger(s.lessons170)&&s.lessons170>0&&s.lessons170<=10
-  xp+=Math.round(xp*(3*hall170(1)+(lesson?50:0))/100)
+  xp+=Math.round(xp*(3*hall170(1)+2*kitLevel180(3)+(lesson?50:0))/100)
   if(lesson)s.lessons170--
  }
  s.g+=gg;s.x+=xp;s.cityScore[s.zone]++;if(s.club>=0)s.clubXP[s.club]=Math.min(40,s.clubXP[s.club]+1)
@@ -5779,10 +5900,10 @@ s.orders=safeCount(s.orders)
 s.orderDay=Number.isInteger(s.orderDay)&&s.orderDay<=s.day?s.orderDay:-1
 const ingots=()=>Math.max(0,Math.floor(s.smith/5)-[0,1,2,4][s.made]-s.orders)
 const hasRune=i=>!!(s.runes&(1<<i))
-const potionHP=()=>4*hall170(0)+(district78(s.zone)===4?8:0)+(hasRune(0)?35:25)+(inherited(1)?5:0)
+const potionHP=()=>3*kitLevel180(5)+4*hall170(0)+(district78(s.zone)===4?8:0)+(hasRune(0)?35:25)+(inherited(1)?5:0)
 const starStat=i=>['HP +8',t('bonusHit')+' +3',t('defence')+' +2'][i]
 const starTitle=i=>i<s.made&&pubText('craft'+i)?pubText('craft'+i)+' · '+t('star'+i):t('star'+i)
-const workPay=()=>5+effects65().w+(site64()===1?3:0)+gift(2)+(s.zone===1?3:0)+boost(5)*2+Math.min(20,Math.floor((s.smith+1)/5))+2*s.made
+const workPay=()=>5+2*kitLevel180(1)+effects65().w+(site64()===1?3:0)+gift(2)+(s.zone===1?3:0)+boost(5)*2+Math.min(20,Math.floor((s.smith+1)/5))+2*s.made
 const starIcon=i=>art?'<i class="starIcon" aria-hidden="true" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></i>':''
 function starCard(i,extra=''){
  const title=i===3?t('starMetal')+' · '+ingots():starTitle(i)
@@ -6235,6 +6356,7 @@ function hero(){
   if(scene){scene.setAttribute('role','group');scene.append(button)}
   else actions.append(button)
  }
+ kitPanel180(true)
  line('XP',s.x+' / '+need())
  identity70()
  if(s.k)legacy78()
@@ -6281,6 +6403,7 @@ function bag(){
   const wornIcon=k=>art?'<i role="button" tabindex="0" aria-label="'+t('tryon')+' · '+gearName(k,dressed(k))+'" class="gear140" data-view176="'+k+'">'+sprite(k,dressed(k),s.r,s.sex70,rankIndex(),s.c,dressed('w'))+'</i>':''
   line(wornIcon('w')+gearName('w',dressed('w')),t('weapon')+' +'+s.w*4)
   line(wornIcon('a')+gearName('a',dressed('a')),t('defence')+' +'+s.a*2)
+  kitPanel180()
   if(s.amulet>=0)line(t('amu'+s.amulet),t('amulets'))
   for(const i of s.worn)line(t('tr'+i),charmStat(i)+' +'+charms[i]*s.loot[i]+([1,3].includes(i)?'%':''))
  })
@@ -6980,7 +7103,7 @@ function bid59(f,z,d,supplied){
  return {stock,need,gap,other,price:clamp59(25+gap+(z===fairCity(d)?5:0),22,38)}
 }
 const costOfLoad=(f,d=s.day)=>stock59(f,d,flow59(f,f,d)).cost
-const offerAt=(f,z,d=s.day)=>f===z?0:bid59(f,z,d,flow59(f,z,d)).price+freight()
+const offerAt=(f,z,d=s.day)=>f===z?0:bid59(f,z,d,flow59(f,z,d)).price+freight()+3*kitLevel180(2)
 function locked59(q){
  const {from:f,to:z,day:d,qty:n}=q
  if(q.v59===undefined)return q.cost===n*oldCost59(f,d)&&[0,7].some(b=>q.pay===n*(oldOffer59(f,z,d)+b))
@@ -8875,6 +8998,7 @@ function market(){
  const n=s[k]+1
  if(!locked(n))rowItem(k,n,price(k,n),()=>equip(k,n))
  }
+ kitPanel180()
  goldMarket170()
  if(!s.load)cargoMarket()
  workshop16()
@@ -9157,7 +9281,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.7.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.8.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
