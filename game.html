@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.9</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.10</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -1277,28 +1277,31 @@ html[data-motion=yes][data-art72=yes] #banner[data-vista165=yes] .air165{display
  #weather[data-sky="1"]:before{inset:-142px -62px -2px;opacity:.69}
 }
 body:has(dialog[open]) :is(#weather,.air165,.chart):before,body:has(dialog[open]) :is(#weather,.air165):after{animation-play-state:paused!important}
-/* Co-locate the entire pose in one square. A hand has layers on both sides of the prop. */
+/* All poses use the same square, with an anchor at the centre of the face. */
 .stage72 .bearer166{position:absolute;left:50%;top:4.3%;height:89%;width:auto;aspect-ratio:1;transform:translateX(-50%);pointer-events:none;filter:var(--ambient163)}
-.doll.stage72 .bearer166 .figure73.person16{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;width:auto;max-width:none;filter:brightness(var(--shine16)) saturate(var(--sat16)) hue-rotate(var(--dye16))}
-.bearer166 :is(.grip167,.held166){position:absolute;left:calc(50% + var(--gx));top:var(--gy);display:block;width:var(--cuff)}
-.bearer166 .held166{width:auto;height:var(--length);transform-origin:50% var(--grip);transform:translate(-50%,calc(0% - var(--grip))) rotate(var(--angle));filter:drop-shadow(0 1px 1px #190c0788)}
+.doll.stage72 .bearer166 .figure73.person16{position:absolute;left:50%;top:0;transform:translateX(var(--center169));height:100%;width:auto;max-width:none;filter:brightness(var(--shine16)) saturate(var(--sat16)) hue-rotate(var(--dye16))}
+.bearer166 .held166{position:absolute;left:calc(50% + var(--gx));top:var(--gy);display:block}
+.bearer166 .held166{width:auto;height:var(--length);transform-origin:var(--pivot) var(--grip);transform:translate(calc(0% - var(--pivot)),calc(0% - var(--grip))) rotate(var(--angle));filter:drop-shadow(0 1px 1px #190c0788)}
 .bearer166 .held166 .sprite.w{height:100%;width:auto;max-width:none;max-height:none}
 
 /* A mage's hand, sleeve and shoulder are painted in a single pose. */
 .stage72 .bearer166[data-class="1"]{top:calc(93.3% - var(--standing));height:var(--standing)}
-.doll.stage72 .bearer166[data-class="1"] .figure73.person16{transform:translateX(var(--center169))}
+
 /* Two regions of the same sprite meet under the palm. Shorten the crown
    independently of the shaft so each hand rests on a narrow section. */
 .bearer166[data-class="1"] .held166 .sprite.w{position:relative;top:calc(var(--grip) - var(--cut));transform-origin:50% var(--cut);transform:scale(.65,var(--upper));clip-path:inset(0 0 calc(100% - var(--cut)) 0)}
 .bearer166[data-class="1"] .held166 .sprite.w+.sprite.w{position:absolute;left:0;transform:scale(.65,var(--lower));clip-path:inset(var(--cut) 0 0 0)}
-/* Blades sit in front of the original lowered wrist. */
-.bearer166 .grip167{aspect-ratio:1199/1312;background:url(@@21109b414d88f80850a2ce19b3fdbde7e0282b62edfd035dac59ea6d166e5067.webp@@) center/100% 100% no-repeat;transform:translate(-50%,-66%) rotate(6deg);mask-image:linear-gradient(transparent 2%,#000 26%);filter:var(--skin168,brightness(.77) saturate(.76))}
-.stage72[data-race="1"]{--skin168:brightness(.83) saturate(.56) hue-rotate(-12deg)}
-.stage72[data-race="2"]{--skin168:brightness(.72) saturate(.83)}
-.stage72[data-race="3"]{--skin168:brightness(.64) saturate(.75) hue-rotate(44deg)}
-.stage72[data-race="4"]{--skin168:brightness(.56) saturate(2.1) hue-rotate(-26deg)}
-.stage72[data-race="5"]{--skin168:brightness(.86) saturate(.28) hue-rotate(-28deg)}
-.stage72[data-race="2"] .bearer166[data-class="0"] .grip167{transform:translate(-50%,-66%) rotate(6deg) scaleX(1.13)}
+/* Show the original painted fingers in front of the item and the cape
+   behind it. Older browsers without masks still put the fist in front. */
+.bearer166{--pivot:50%}
+@supports (mask-image:radial-gradient(black,transparent)) or (-webkit-mask-image:radial-gradient(black,transparent)){
+ .bearer166:not([data-class="1"]) .held166{
+  z-index:1;
+  --palm:radial-gradient(ellipse calc(4 * var(--cover)) var(--cover) at var(--pivot) var(--grip),transparent 92%,black 100%);
+  -webkit-mask-image:var(--palm);mask-image:var(--palm)
+ }
+}
+.sprite.w.crest170{background-repeat:no-repeat}
 .sprite.w.dusk167{aspect-ratio:356/1254;background-image:url(@@e713b2d33f625e7aa3d194c4056569d9420aba0526c1dae8bd73bcccce661911.webp@@);background-size:352.2472% 100%;background-repeat:no-repeat}
 .world90 .camp15{width:100%;aspect-ratio:1.55;background-size:var(--scale15);background-position:var(--point72)}
 .stage72 .pal163,.petArt.pal163{background-image:url(@@be02d2909e5cae1247a94ea302a15c4ac15a3f3dc9cd453099daef96e28f1264.webp@@);background-size:400% 200%;background-position:0 0}
@@ -1313,9 +1316,10 @@ body:has(dialog[open]) :is(#weather,.air165,.chart):before,body:has(dialog[open]
 .doll.stage72 .pal163:before{inset:88% -6% -4% -15%;background:radial-gradient(ellipse,#0d100ced 9%,#0b0b0990 40%,transparent 70%)}
 .doll.stage72:has(.pal163) .pal163:after{left:6%;bottom:1%;width:92%;height:9%;background:radial-gradient(ellipse,#120e0ba6,transparent 70%)}
 </style>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="ink170"><feComponentTransfer><feFuncA type="linear" slope="1.276" intercept="-0.276"/></feComponentTransfer></filter></defs></svg>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.9 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.10 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -5642,22 +5646,13 @@ function look15(r,rank,home){
  const pos=personal?base:stage?(parseFloat(base)+(stage%2?1:-1)*(local-3)*.30).toFixed(2)+'% '+base.split(' ')[1]:(44+local*12)+'% center'
  return '--tone15:'+(.95+rank%7*.016)+';--light15:'+['#ffc16375','#a0ffcf70','#9ddaff80','#ff984e80','#ff492fa6','#df9eff80'][r]+';--scale15:'+size+';--point72:'+pos+';--scene72:'+image
 }
-// Right side of the illustration, in units of 1/200 of figure height.
-// Each pair measures the centre of the painted hand relative to the centreline and top.
-// Four warrior outfits and two rogue outfits. Mages use measured pose rectangles below.
-const wrists166=[
- [[25,98],[25,99],[21,98],[23,99],[36,110],[38,103],[29,103],[31,101],[26,101],[25,98],[22,98],[22,98]],
- [[25,100],[26,100],[23,99],[24,99],[37,113],[36,108],[30,101],[32,101],[30,101],[26,98],[23,99],[25,100]],
- [[26,99],[24,99],[25,101],[25,101],[39,113],[38,107],[34,102],[35,102],[29,101],[29,101],[23,99],[23,99]],
- [[26,100],[26,100],[25,102],[25,102],[35,119],[36,117],[36,107],[34,107],[31,101],[29,100],[21,101],[22,98]],
- [[26,100],[25,102],[25,102],[23,101],[28,108],[31,106],[29,103],[26,102],[25,102],[24,99],[23,101],[24,101]],
- [[27,102],[25,102],[27,103],[25,101],[27,107],[32,106],[29,103],[26,102],[27,103],[26,100],[24,102],[24,101]]
-]
+// Hero, outfit and prop must always belong to the same profile, including
+// when inspecting another player. Normalized coordinates scale with the body.
 function pose166(r,sex,rank,job,armor,sword){
  const {sheet,frame}=costume16(r,sex,rank,job,armor)
+ const {h,center,handX,handY,y,span}=poseFrame170(sheet,frame)
+ const gx=(handX-center)/h,gy=(handY-y)/h
  if(job===1){
-  const {h,center,handX,handY,y}=mageFrame169(sheet,frame)
-  const gx=(handX-center)/h,gy=(handY-y)/h
   // Keep the staff's ferrule on the same baseline as the boots. Allow room
   // for the headpiece even when the raised hand is above the chest.
   const angle=-1.6,cos=Math.cos(angle*Math.PI/180)
@@ -5668,23 +5663,25 @@ function pose166(r,sex,rank,job,armor,sword){
   const standing=Math.min(.89,.899/(length*grip+1-gy))
   return '--gx:'+100*gx+'%;--gy:'+100*gy+'%;--grip:'+100*grip+'%;--angle:'+angle+'deg;--length:'+100*length+'%;--standing:'+100*standing+'%;--cut:'+100*cut+'%;--upper:'+grip/cut+';--lower:'+(tip-grip)/(tip-cut)
  }
- const [x,y]=wrists166[frame+(sheet>=12?2:0)][sheet%12]
- const size=(r===2&&job===0?1.50:r===2||r===3?1.18:1)*(sex===1 ? .92 : 1)
- const order=Math.floor(rank/7)
- const offset=job===2 ? (r===0||r===5?0:.75):r===2?(sex?0:0.25):r===4?0:r===5&&sex?-1:1
- const dy=job===0?[4.5,5.7,5.9,4.5,5.4,4.5][r]:[5.7,5.7,4.5,4.5,4.5,5.7][r]
- const gx=x+offset*size,gy=y+dy*size
- const angle=(job===2?124:143)-order*2
- const grip=job===2 ? .775 : .843
- const length=job===2?68:Math.min(120,(195-gy)/(-grip*Math.cos(angle*Math.PI/180)))
- return '--gx:'+gx/2+'%;--gy:'+gy/2+'%;--cuff:'+size*8.6+'%;--grip:'+grip*100+'%;--angle:'+angle+'deg;--length:'+length/2+'%'
+ // All six grades have one appearance per race and class. The item
+ // icons below share their measurements with the profile and the shop.
+ const variant=heritage170(job,r,sword)
+ const grip=variant?variant.frame[5]:job===2?[.759,.759,.766,.756,.756,.750][sword]:
+  sword===5&&r>=4?[.836,.840][r-4]:[.848,.843,.842,.835,.843,.844][sword]
+ const pivot=variant?variant.frame[4]:job===2?[50.28,50,50.84,52.5,50.28,50.28][sword]:
+  sword===5&&r>=4?50:[50,50.62,50.71,49.91,50.62,50.09][sword]
+ const angle=(job===2?124:143)-Math.floor(rank/7)*2
+ const rad=angle*Math.PI/180
+ const length=Math.min(job===2 ? .34 : .60,(.978-gy)/(-grip*Math.cos(rad)),(.58-gx)/(grip*Math.sin(rad)))
+ const cover=Math.min(span*.49/h/length,job===2 ? .105 : .078)
+ return '--gx:'+100*gx+'%;--gy:'+100*gy+'%;--pivot:'+pivot+'%;--grip:'+100*grip+'%;--cover:'+100*cover+'%;--angle:'+angle+'deg;--length:'+100*length+'%'
 }
 function bearer166(r,sex,rank,job,armor,sword){
  const pose=pose166(r,sex,rank,job,armor,sword)
  const body=sprite('a',armor,r,sex,rank,job)
  const prop=sprite('w',sword,r,sex,rank,job)
  const held='<div class="held166">'+prop+(job===1?prop:'')+'</div>'
- const layers=job===1?held+body:body+held+'<i class="grip167"></i>'
+ const layers=held+body
  return '<div class="bearer166" aria-hidden="true" data-class="'+job+'" data-weapon="'+sword+'" style="'+pose+'">'+layers+'</div>'
 }
 function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet){
@@ -5920,16 +5917,46 @@ const mageSheets169=[
  ["url(@@bfccbda6b0deea07d0a612e46b3d90c1194d729a34a62ec988dda0666bea6fa5.webp@@)",1254,1254,[[22,6,566,1243,259,557,338],[588,7,623,1242,860,1177,338]]],
  ["url(@@e46524c0db2e051c4b621b056b67e664e3168a9f3a8d5d2acb32a1d937ba11f3.webp@@)",1254,1254,[[77,11,514,1235,292,557,366],[598,11,587,1235,868,1151,366]]]
 ]
-function mageFrame169(sheet,frame){
- const [image,W,H,rects]=mageSheets169[sheet-12]
- const [x,y,w,h,center,handX,handY]=rects[frame]
- return {image,W,H,x,y,w,h,center,handX,handY}
+// A frame is [left,top,width,height,faceX,palmX,palmY,palmWidth,optional outline].
+// Source pixels are measured on each full painting. The last two values
+// only apply to lowered arms, where a cloak may sit behind the hand.
+const warriors170=[
+ ["url(@@870938fc4bfbe7bff19eca967b77f3f22694cf023b53143973d3127451cd8ff7.webp@@)",1536,1024,[[27,17,328,975,192,325,478,50,"polygon(0% -1.74%,0% 103.28%,100% 103.28%,99.39% 74.77%,99.39% 74.26%,100.61% 44.72%,100.61% 43.28%,100% -1.74%)"],[355,17,432,974,576,700,476,50,"polygon(0% -1.75%,0.46% 43.33%,0.46% 44.76%,-0.46% 74.33%,-0.46% 74.85%,0% 103.39%,100% 103.39%,100% -1.75%)"],[787,17,349,974,962,1099,478,50,"polygon(0% -1.75%,0% 103.39%,99.28% 103.39%,98.57% 86.34%,98.57% 82.65%,100% 45.59%,100% 44.25%,99.28% -1.75%)"],[1131,6,397,986,1346,1482,477,50,"polygon(0.63% -0.61%,1.26% 44.83%,1.26% 46.15%,0% 82.76%,0% 86.41%,0.63% 103.25%,100% 103.25%,100% -0.61%)"]]],
+ ["url(@@3765f419c98b8c5826d97898b67297ff835ecf45c9f707bafb623da422c1dbfc.webp@@)",1536,1024,[[42,18,323,976,192,341,481,42],[373,18,398,976,575,721,481,42],[785,18,333,977,932,1094,481,42],[1156,8,353,987,1326,1486,480,42]]],
+ ["url(@@e49594473c2495ca84508ed9ded103bc5868150cdeffb6fa946f7d9f8b8d9de9.webp@@)",1536,1024,[[22,41,311,946,168,300,492,42],[345,38,341,949,520,661,493,42],[691,11,371,975,875,1037,491,42],[1074,5,461,981,1308,1472,491,42]]],
+ ["url(@@4d8c598ba8591920e48bb349253c137929505bbb8ed35df92e95d5ff89127063.webp@@)",1536,1024,[[46,46,302,922,191,323,482,43],[385,46,332,922,549,691,480,43],[743,15,352,953,921,1069,481,43],[1105,11,422,958,1318,1468,480,43]]],
+ ["url(@@fa3f6ea7edc9e6a348d7f7376b91db22d8f4744e479826d135fe131d554635cc.webp@@)",1536,1024,[[3,143,351,754,177,320,569,62],[355,143,368,754,544,690,569,61],[728,144,383,753,920,1072,569,60],[1117,61,410,836,1328,1490,569,60]]],
+ ["url(@@2432c0f6b7c646c6cad4903def15e75fb9f916f071a7a78cdbe43d8cb8dfed44.webp@@)",1536,1024,[[2,129,358,813,190,329,547,54],[360,127,369,816,549,697,547,54],[729,129,388,815,921,1086,547,54],[1128,23,406,921,1336,1504,547,54]]],
+ ["url(@@82cdfa931d5102c84cc0d3135b246113d884ce8a086a88e1181f42b6b39055f0.webp@@)",1536,1024,[[6,59,345,929,180,318,528,60],[353,60,362,929,533,681,531,61,"polygon(95.304% 0%,95.304% 35.091%,98.895% 35.091%,98.895% 49.193%,100% 49.193%,100% 100%,0% 100%,0% 0%)"],[699,50,396,940,909,1061,530,62,"polygon(94.192% 0%,94.192% 27.872%,93.939% 27.872%,93.939% 28.936%,94.192% 28.936%,94.192% 29.043%,94.444% 29.043%,94.444% 34.362%,99.495% 34.362%,99.495% 50.213%,100% 50.213%,100% 96.277%,94.949% 96.277%,94.949% 100%,5.556% 100%,5.556% 49.681%,3.03% 49.681%,3.03% 35.745%,0% 35.745%,0% 0%)"],[1071,4,464,986,1321,1493,528,62,"polygon(100% 0%,100% 100%,0.862% 100%,0.862% 96.45%,5.603% 96.45%,5.603% 52.535%,4.741% 52.535%,4.741% 37.424%,0.431% 37.424%,0.431% 32.353%,0.216% 32.353%,0.216% 32.252%,0% 32.252%,0% 31.237%,0.216% 31.237%,0.216% 0%)"]]],
+ ["url(@@a77a4257477cf5352459633c50f2ee7215fda9bd26c1acdc08f58177829486d9.webp@@)",1536,1024,[[10,41,356,958,186,336,514,55],[374,40,359,959,550,702,515,55,"polygon(98.886% 0%,98.886% 45.464%,100% 45.464%,100% 100%,0% 100%,0% 0%)"],[730,40,394,959,924,1094,514,55,"polygon(94.67% 0%,94.67% 36.496%,99.239% 36.496%,99.239% 48.592%,100% 48.592%,100% 62.774%,93.401% 62.774%,93.401% 100%,2.03% 100%,2.03% 45.464%,0% 45.464%,0% 0%)"],[1104,3,425,996,1317,1499,514,55,"polygon(100% 0%,100% 100%,0% 100%,0% 64.157%,4.941% 64.157%,4.941% 50.502%,4% 50.502%,4% 38.855%,0% 38.855%,0% 0%)"]]],
+ ["url(@@0204643f6b11ae271b5a287e6eef4b78707c56c4e626bc452d1663db05528c74.webp@@)",1536,1024,[[15,10,327,964,175,311,492,53,"polygon(97.248% 0%,97.248% 40.664%,100% 40.664%,100% 60.062%,90.826% 60.062%,90.826% 100%,0% 100%,0% 0%)"],[320,10,374,964,510,663,492,53,"polygon(95.989% 0%,95.989% 34.751%,100% 34.751%,100% 83.091%,91.979% 83.091%,91.979% 100%,0% 100%,0% 60.062%,6.15% 60.062%,6.15% 40.664%,3.476% 40.664%,3.476% 0%)"],[680,10,376,964,869,1023,492,52,"polygon(100% 0%,100% 82.78%,90.691% 82.78%,90.691% 100%,0% 100%,0% 83.091%,3.989% 83.091%,3.989% 34.751%,0% 34.751%,0% 0%)"],[1028,5,489,971,1287,1459,491,53,"polygon(100% 0%,100% 100%,0% 100%,0% 82.698%,5.93% 82.698%,5.93% 0%)"]]],
+ ["url(@@82b70614ed2024e2159aef0d6180c7df332a7820a1943c3446a8c01ed7e2d1c6.webp@@)",1536,1024,[[30,18,314,954,185,320,469,42],[388,18,329,954,545,692,468,43,"polygon(99.392% 0%,99.392% 46.436%,100% 46.436%,100% 58.491%,89.666% 58.491%,89.666% 100%,0% 100%,0% 0%)"],[697,18,388,954,905,1060,469,43,"polygon(100% 0%,100% 93.501%,87.371% 93.501%,87.371% 100%,0% 100%,0% 58.491%,5.412% 58.491%,5.412% 46.436%,4.639% 46.436%,4.639% 0%)"],[1085,0,442,971,1314,1479,468,43,"polygon(100% 0%,100% 100%,0% 100%,0% 93.718%,0.226% 93.718%,0.226% 0%)"]]],
+ ["url(@@d19c3bddcdabeec83c1637dd25e6f0d63687cfb26618ba93168773fb1a6cdb40.webp@@)",1536,1024,[[24,21,316,979,181,311,493,45],[350,22,359,980,544,684,493,45],[718,21,381,981,918,1065,493,45,"polygon(100% 0%,100% 94.699%,91.076% 94.699%,91.076% 100%,0% 100%,0% 0%)"],[1079,0,457,1003,1314,1465,493,45,"polygon(100% 0%,100% 100%,0% 100%,0% 94.716%,4.595% 94.716%,4.595% 0%)"]]],
+ ["url(@@6379a0967d7ae80ce9ad5689edb42f6acd0c21688d94ab4570571588a0b07880.webp@@)",1536,1024,[[23,29,325,983,179,326,478,37],[363,30,345,982,540,684,476,37],[717,30,354,982,891,1049,476,37],[1081,2,455,1016,1309,1479,475,37]]]
+]
+const rogues170=[
+ ["url(@@b6da404d22b747fc4e3638447ee7256ad82ae74172134a1da3af8cd9e8f538a7.webp@@)",1254,1254,[[140,8,443,1239,352,543,621,64],[665,8,478,1239,901,1102,621,65]]],
+ ["url(@@c10fbee429ba39db46abdc69f6c98dcf6f18d6b80e96f685fb1513551f09640c.webp@@)",1254,1254,[[176,16,420,1227,376,564,619,57],[662,18,445,1223,874,1074,619,57]]],
+ ["url(@@51b48cd318b6c926bdacc9a13c092ecc6b5c78389f8a0d0760a08c34e45ee2ba.webp@@)",1254,1254,[[121,14,442,1223,329,528,614,59],[651,13,498,1225,903,1114,614,59]]],
+ ["url(@@294fc0bd1321606b32822a8d063e3d283bf86b90a554cde140e66405cc529821.webp@@)",1254,1254,[[172,14,407,1235,359,545,600,54],[659,14,470,1235,899,1094,600,53]]],
+ ["url(@@3ce7ad98cb476791d9c4b514786d2e938c8de7fd6b4e91eab58d917ab04ebf9b.webp@@)",1254,1254,[[89,11,518,1231,337,556,647,75],[666,11,547,1231,920,1159,647,76]]],
+ ["url(@@857e8b4847ca29c73c9ef35becede987050d70613eb06a35bc119a6a96012a87.webp@@)",1254,1254,[[96,11,521,1237,343,576,633,72],[667,12,536,1236,918,1162,633,72]]],
+ ["url(@@7f4904095e991ee2cf528761b67962ac3d6b5c4f7dfc540114b50f3910b429f6.webp@@)",1254,1254,[[87,7,508,1237,328,552,628,74],[659,7,527,1237,913,1140,628,74]]],
+ ["url(@@4759dcbf28b08f39fc29a254d8595abad6fa4f65768e3a4ab58f8d6816eadd56.webp@@)",1254,1254,[[125,4,463,1242,347,552,606,62],[666,5,500,1241,902,1127,608,63]]],
+ ["url(@@d827e606e022759912e2ec310ca20ef20c84946e0718e8b06b972a4e3b8258e5.webp@@)",1254,1254,[[161,8,423,1236,364,544,617,62],[666,8,463,1236,891,1089,616,62]]],
+ ["url(@@e8fdfb992343b2712681f0dd00c6bbca51d8d1796e1d92a4e9cacc9aff669637.webp@@)",1254,1254,[[175,4,385,1238,355,529,594,52],[652,4,462,1239,894,1075,594,52]]],
+ ["url(@@89575c77fced50bef28d088b5fef21c7b184dd96eb1c4cc7602d206c40c0e38c.webp@@)",1254,1254,[[147,10,426,1233,344,532,611,61],[655,10,479,1233,894,1094,611,62]]],
+ ["url(@@6a95d3c3fb64d0bbd33a7b9b7c1f42699137a051b490eff06a83e9df33749f00.webp@@)",1254,1254,[[173,10,417,1241,363,559,615,53],[658,11,474,1241,893,1096,615,53]]]
+]
+function poseFrame170(sheet,frame){
+ const [image,W,H,rects]=sheet<12?warriors170[sheet]:(frame<2?mageSheets169:rogues170)[sheet-12]
+ const [x,y,w,h,center,handX,handY,span,outline]=rects[sheet<12?frame:frame%2]
+ return {image,W,H,x,y,w,h,center,handX,handY,span,outline}
 }
 function clothing16(r,sex,rank,job,i){
- const base=costume16(r,sex,rank,job,i)
- const {sheet,frame}=base
- const {image,W,H,x,y,w,h,center}=job===1?mageFrame169(sheet,frame):base
- const anchor=job===1?'--center169:'+100*(x-center)/w+'%;':''
+ const {sheet,frame}=costume16(r,sex,rank,job,i)
+ const {image,W,H,x,y,w,h,center,outline}=poseFrame170(sheet,frame)
+ const anchor='--center169:'+100*(x-center)/w+'%;'+(outline?'clip-path:'+outline+';':'')
  const grade=rank<3?0:rank<7?1:rank<10?2:rank<15?3:rank<20?4:rank<25?5:6
  const hue=[0,-6,7,-10,8,-3,0][grade]
  const light=0.98+Math.min(5,i)*.025
@@ -5951,8 +5978,29 @@ function suit16(i,r,rank,job){
  return label+' '+(rank>=25?'«'+title+'»':title)+(rank>0&&rank<25?' · '+numerals72[rank]:'')
 }
 
+// Item ids, prices and bonuses stay shared. Only the final design has
+// a local name. Columns are the same five languages as weaponNames140.
+const heirloomNames170=[
+ [
+  null,
+  ['Песнь рощи','Пісня гаю','Grove Song','Pieśń gaju','Hainlied'],
+  ['Сердце горы','Серце гори','Mountain Heart','Serce góry','Bergherz'],
+  ['Клык вождя','Ікло вождя','Chieftain’s Fang','Kieł wodza','Häuptlingszahn'],
+  ['Сердце лавы','Серце лави','Lava Heart','Serce lawy','Lavaherz'],
+  ['Кровавая луна','Кривавий місяць','Blood Moon','Krwawy księżyc','Blutmond']
+ ],
+ null,
+ [
+  null,
+  ['Тень листвы','Тінь листя','Leafshadow','Cień liści','Blattschatten'],
+  ['Синяя руна','Синя руна','Blue Rune','Błękitna runa','Blaue Rune'],
+  ['Зуб охотника','Зуб мисливця','Hunter’s Tooth','Ząb łowcy','Jägerzahn'],
+  ['Искра бездны','Іскра безодні','Abyssal Spark','Iskra otchłani','Funke des Abgrunds'],
+  ['Капля крови','Крапля крові','Drop of Blood','Kropla krwi','Blutstropfen']
+ ]
+]
 function gearName(k,i,r=s.r,rank=rankIndex(),job=s.c){
- if(k==='w'&&job===0&&i===5&&(r===4||r===5))return (r===4?['Сердце лавы','Серце лави','Lava Heart','Serce lawy','Lavaherz']:['Кровавая луна','Кривавий місяць','Blood Moon','Krwawy księżyc','Blutmond'])[+L.value]
+ if(k==='w'&&i===5&&heirloomNames170[job]?.[r])return heirloomNames170[job][r][+L.value]
  if(k==='w'&&(job===1||job===2))return weaponNames140[job][+L.value][i]
  if(k!=='a')return t(k+i+'x')
  return suit16(i,r,rank,job)
@@ -6018,7 +6066,41 @@ function body76({key,W,H,x,y,w,h}){
  const classes=(key.startsWith('atlas73_')?'figure73 ':'')+key
  return '<i aria-hidden="true" class="sprite a figure72 '+classes+'" style="'+size+'background-position:'+100*x/(W-w)+'% '+100*y/(H-h)+'%"></i>'
 }
+// Sprite, dimensions, then [x,y,w,h,axis in %,palm fraction].
+const heraldry170=[
+ ["url(@@ceb5b71e72345c07b4caea3fe3155de109b2dd047d8e57929809e8fdfedbacb3.webp@@)",1254,1254,[[128,8,264,1220,50,0.841],[505,8,246,1220,50.02,0.841],[871,8,246,1220,50.41,0.841]]],
+ ["url(@@e4910114548c6c607a3a2c8da820ad7a3cf513da4bd01dc40d71f38191f4e536.webp@@)",1536,1024,[[63,8,230,986,50.24,0.8296],[356,8,236,986,50.1,0.8073],[649,8,242,986,50.02,0.8164],[951,8,223,986,50.33,0.8134],[1232,8,243,986,49.67,0.8286]]]
+]
+const swords170=[
+ ["url(@@5ef52ccbd28986af7894898520b7e02753c7b15a84ed68f5ee3c8c74a0a1f146.webp@@)",1536,1024,[[90,12,207,967,49.54,0.8335],[367,11,231,968,50.3,0.8295],[653,11,233,968,50.66,0.8295],[938,10,237,975,50.2,0.8205],[1226,12,239,974,50.2,0.8244]]],
+ ["url(@@43fa16490cc405c13f60b851d024e08ed67f55e6ac5bf8420181255db10d8db9.webp@@)",1536,1024,[[91,6,188,991,50,0.8254],[392,7,184,995,49.73,0.8161],[663,6,212,991,49.86,0.8264],[947,7,220,994,50.23,0.8189],[1236,6,229,996,50,0.8213]]],
+ ["url(@@2717513c717bb70c13a50529b2b61a288a348e6a6d0c115467a75034132bf9a6.webp@@)",1536,1024,[[88,4,204,1003,51.03,0.8175],[364,4,235,1003,50.12,0.8086],[656,5,226,1002,50.8,0.8184],[943,5,230,1003,50.26,0.8086],[1227,4,245,1004,50.24,0.8287]]],
+ ["url(@@dd926dba970b5fc61083a3fafba547c91e22b5bd7b422487c6d991b1b6435691.webp@@)",1536,1024,[[109,14,177,965,50.33,0.8352],[399,14,179,970,50.56,0.8237],[668,14,200,971,50.84,0.8177],[936,14,227,971,50.81,0.8177],[1224,14,232,970,50.36,0.8289]]],
+ ["url(@@0c08080a966dd4cbdd00cff237ceaff0050108d1106454adafc4ac4040d7209c.webp@@)",1536,1024,[[105,10,196,972,49.74,0.82],[387,11,198,973,49.9,0.8191],[661,9,216,976,50.22,0.8135],[934,11,237,975,49.96,0.8123],[1223,11,228,975,50.85,0.8144]]]
+]
+const knives170=[
+ ["url(@@2604fb4cf47148c26c7c8099dd467075aef91fc150d4e7aecd79458599d35644.webp@@)",1774,887,[[120,26,212,823,50.23,0.753],[460,25,209,824,50.16,0.754],[769,25,236,824,50.85,0.756],[1093,26,234,823,50.2,0.756],[1435,26,226,823,49.88,0.756]]],
+ ["url(@@192a1cec807e2d2b03cb1acf1848314899e6648f503cea6faeedbc8e3bd0746f.webp@@)",1774,887,[[140,15,155,836,50.62,0.744],[472,14,153,838,50.21,0.744],[801,14,169,840,50.62,0.736],[1131,14,172,837,49.57,0.735],[1467,14,175,839,50.21,0.735]]],
+ ["url(@@08c55f3948cc927572e80cbc0886884fae353f6ab24091bfa52e36f0b447ff01.webp@@)",1774,887,[[109,14,201,852,50.1,0.752],[439,14,212,852,51.4,0.748],[768,14,240,852,49.8,0.747],[1100,14,246,852,50.1,0.749],[1447,14,235,852,50.6,0.755]]],
+ ["url(@@2864413fd4df72e9b18ff086906df8fa84b8e5701c4f29ec5b182efa474872d1.webp@@)",1774,887,[[104,14,189,838,50.03,0.752],[448,14,194,838,50.16,0.751],[789,14,199,838,50.41,0.75],[1124,14,207,838,50,0.758],[1468,15,203,837,50.23,0.763]]],
+ ["url(@@2e17a6a8951d20f591f69eb70674a2647c2209237a4b929345d2be687d503e42.webp@@)",1774,887,[[97,25,204,825,49.95,0.755],[434,25,207,825,50.7,0.753],[778,25,218,826,50.01,0.753],[1105,25,239,825,50.7,0.754],[1461,25,228,825,50.3,0.755]]]
+]
+function heritage170(job,r,i){
+ if(r<1||r>5||!(job===0||job===2)||i<0||i>5)return null
+ // Humans keep the original series. The final devil and vampire swords
+ // already have their own art on the dusk167 sheet.
+ if(job===0&&r>=4&&i===5)return null
+ const [image,W,H,frames]=i===5?heraldry170[job===2?1:0]:(job===2?knives170:swords170)[r-1]
+ return {image,W,H,frame:frames[i===5?r-1:i]}
+}
 function sprite(k,i,r=s.r,sex=s.sex70,rank=rankIndex(),job=s.c){
+ const variant=k==='w'&&heritage170(job,r,i)
+ if(variant){
+  const {image,W,H,frame:[x,y,w,h]}=variant
+  // Two sheets contain a faint wash outside the painted edges.
+  const ink=job===0&&r>=4&&i<5?'filter:url(#ink170);':''
+  return '<i aria-hidden="true" class="sprite w crest170" style="'+ink+'aspect-ratio:'+w+'/'+h+';background-image:'+image+';background-size:'+100*W/w+'% '+100*H/h+'%;background-position:'+100*x/(W-w)+'% '+100*y/(H-h)+'%"></i>'
+ }
  if(k==='w'&&job===0&&i===5&&(r===4||r===5))return '<i aria-hidden="true" class="sprite w dusk167" style="background-position:'+(r===4?148:747)*100/898+'% 0"></i>'
  if(k==='w'&&(job===1||job===2))return classIcon140(i,job)
  return k==='a'?clothing16(r,sex,rank,job,i):baseSprite73(k,i,r,sex)
@@ -10080,7 +10162,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'1.6.9',state:s}
+   const data={app:'draconia',format:1,version:'1.6.10',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })

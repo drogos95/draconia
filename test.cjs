@@ -2735,16 +2735,17 @@ test(function poses166(){
    assert(html.includes(sprite('a',a,r,sex,rank,job))&&html.includes(sprite('w',w,r,sex,rank,job)))
    assert(html.includes(gearName('w',w,r,rank,job))&&!/NaN|Infinity|undefined/.test(html))
    assert(!html.includes('glove166')&&!html.includes('bracer166'))
-   assert.equal(html.split('class="grip167"').length-1,job===1?0:1)
+   assert(!html.includes('grip167'))
+   const css=pose166(r,sex,rank,job,a,w)
+   const value=k=>parseFloat(css.split("--"+k+":")[1])
+   assert(html.indexOf('class="held166"')<html.indexOf('class="sprite a figure72'))
+   const m=poseFrame170(frame.sheet,frame.frame)
+   assert(html.includes(m.image)&&m.handX>m.center&&m.handX<m.x+m.w&&m.handY>m.y&&m.handY<m.y+m.h)
+   assert(m.x>=0&&m.y>=0&&m.x+m.w<=m.W&&m.y+m.h<=m.H)
+   assert(Math.abs(value("gx")*m.h/100+m.center-m.handX)<.01)
+   assert(Math.abs(value("gy")*m.h/100+m.y-m.handY)<.01)
    if(job===1){
-    const css=pose166(r,sex,rank,job,a,w)
-    const value=k=>parseFloat(css.split("--"+k+":")[1])
-    assert(html.indexOf('class="held166"')<html.indexOf('class="sprite a figure72'))
-    const m=mageFrame169(frame.sheet,frame.frame)
-    assert(html.includes(m.image)&&m.handX>m.center&&m.handX<m.x+m.w&&m.handY>m.y&&m.handY<m.y+m.h)
     assert(Math.abs(value("angle"))<=2)
-    assert(Math.abs(value("gx")*m.h/100+m.center-m.handX)<.01)
-    assert(Math.abs(value("gy")*m.h/100+m.y-m.handY)<.01)
     assert(value("standing")*(1+value("length")*value("grip")/10000-value("gy")/100)<93.3)
     const tip=[499,499,499,499,500,501][w]/508
     assert(Math.abs(value("cut")*value("upper")-value("grip"))<.01)
@@ -2752,8 +2753,32 @@ test(function poses166(){
     assert(value("grip")>=24&&value("grip")<=50)
     assert(Math.abs(value("gy")+(tip-value("grip")/100)*value("length")*Math.cos(value("angle")*Math.PI/180)-99.5)<.01)
    }
+   if(job!==1){
+    const rad=value("angle")*Math.PI/180,d=value("length")*value("grip")/100
+    assert(m.span>0&&value("cover")>0&&value("pivot")>35&&value("pivot")<65)
+    assert(value("gx")+d*Math.sin(rad)<=58.001)
+    assert(value("gy")-d*Math.cos(rad)<=97.801)
+    if(m.outline)assert(html.includes('clip-path:'+m.outline))
+   }
+   assert.equal(html.includes('crest170'),r>0&&(job===2||job===0&&(w<5||r<=3)))
    assert.equal(html.includes('dusk167'),job===0&&w===5&&r>=4)
    count++
+  }
+ }
+ for(const job of [0,2]){
+  const looks=new Set()
+  for(let r=0;r<6;r++)for(let i=0;i<6;i++){
+   s.r=r;s.c=job;s.w=tier(i);s.lookw=i
+   const icon=sprite('w',i,r,0,29,job)
+   assert.equal(icon,sprite('w',i,r,1,0,job))
+   assert(productIcon('w',tier(i)).includes(icon))
+   assert(gearTitle('w',tier(i)).includes(gearName('w',i,r,29,job)))
+   looks.add(icon)
+  }
+  assert.equal(looks.size,36)
+  for(let lang=0;lang<5;lang++){
+   L.value=lang
+   assert.equal(new Set(races.map((_,r)=>gearName('w',5,r,29,job))).size,6)
   }
  }
  assert.equal(used.size,96);assert.equal(count,38880)
