@@ -11,6 +11,7 @@ async function flow(){
  window.localStorage=storage
  let wallet={coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
  let notes=[],hidden=false,look71={armor:1,weapon:1,wins:0,fires:1},alerts=1,letters=[{mine:false,at:Date.now(),text:'Тест'}]
+ let inscribed=false
  let creates=0,failLogin=false
  let count=0,profile={},save,restored,stale=false,online=true
  const calls=[]
@@ -21,6 +22,11 @@ async function flow(){
   const reply=(v,ok=true)=>({ok,json:async()=>v})
   if(url.endsWith('roads-enroll')){creates++;return reply({id:'12345678abcdef00'})}
   if(failLogin&&url.includes('grant_type=password'))throw Error('interrupted')
+  if(url.endsWith('roads_legends')){
+   if(op==='inscribe'){assert.equal(look71.wins,200);inscribed=true}
+   if(op==='hide')inscribed=false
+   return reply({mine:inscribed,items:inscribed?[{entry:1,name:'Крук',race:1,sex:1,law:2,inscribed:'2026-12-24'}]:[]})
+  }
   if(url.endsWith('roads_social')){
    if(op==='view')return reply({...look71,level:13,sex:1,race:1,job:1})
    if(arg.look)look71=arg.look
@@ -81,6 +87,12 @@ async function flow(){
  fields()[0].value='test@example.invalid';fields()[1].value='dummy1234'
  await tap('Увійти');fields()[0].value='Крук';await tap('Вийти на площу онлайн')
  L.value=1;s.sex70=1;render();await new Promise(resolve=>require('timers').setImmediate(resolve));syncSquare67()
+ await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
+ await tap('‹ Назад')
+ s.k=200;await tap('Зала легенд');assert(!inscribed)
+ await tap('Додати мою легенду');assert(inscribed&&all().some(e=>e.textContent==='Крук · Богиня'))
+ await tap('Прибрати мій запис із зали');assert(!inscribed)
+ await tap('‹ Назад');s.k=0;look71.wins=0
  await tap('Чат');assert.equal(look71.sex,1)
  assert(all().some(e=>e.textContent==='<i>Ринок</i>'&&!e.innerHTML))
  assert(all().some(e=>e.dataset.portrait76===look76(3,1,29).key))

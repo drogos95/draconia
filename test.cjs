@@ -37,7 +37,13 @@ let now=Date.now();Date.now=()=>now;motion=false;L.value=1
 let spent=0,healed=0,days=0,duels=0,walks=0,hits=0,gearcount=0,minHP=1,banked=0
 function tap(k){const el=actions.children.find(a=>a.dataset.id===k);if(!el||el.disabled)throw Error([k,s.place,s.k,s.l,s.h,s.g,s.turns]);el.onclick()}
 function rest(){if(s.h<max()||s.m<3){openPage('tavern');tap('royal');healed++}}
-function combat(){let i=0;while(s.e){if(CHOSEN>=0&&artReady()){tap('art'+s.c);uses++}else tap(s.m?'fire':'attack');hits++;if(s.dead)throw Error("dead "+s.k);if(s.e)minHP=Math.min(s.h/max(),minHP);assert(++i<50)}}
+function combat(){let i=0;while(s.e){
+ if(s.e.b){
+  if(danger()&&actions.children.some(a=>a.dataset.id==='cover78'))tap('cover78')
+  if(s.h<max()*.7&&s.p&&s.h+25<=max())tap('potion')
+  if(s.e.crown78&&s.e.lastMagic&&s.m){tap('attack');hits++;assert(!s.dead);continue}
+ }
+ if(CHOSEN>=0&&artReady()){tap('art'+s.c);uses++}else tap(s.m?'fire':'attack');hits++;if(s.dead)throw Error("dead "+s.k);if(s.e)minHP=Math.min(s.h/max(),minHP);assert(++i<50)}}
 function nextDay(){if(s.turns===0){now+=period;days++;render()}}
 openPage('tavern');assert(!actions.children.some(el=>el.dataset.id==='own'))
 for(let k=0;k<200;k++){
@@ -61,7 +67,10 @@ for(let k=0;k<200;k++){
  nextDay();rest();openPage('market')
  while(s.w<allowedTier()&&s.g>=25*(s.w+1))tap('shop')
  while(s.a<allowedTier()&&s.g>=20*(s.a+1))tap('armor')
- openPage('travel');actions.children[0].children[0].children[4].onclick();actions.children[0].children[1].children[0].onclick();openPage('wild');tap('dragon');combat()
+ openPage('travel');actions.children[0].children[0].children[4].onclick();actions.children[0].children[1].children[0].onclick();openPage('wild')
+ const charm=actions.children.flatMap(el=>el.children).find(el=>el.dataset.id==='charm78')
+ if(charm)charm.onclick()
+ tap('dragon');combat()
 }
 if(CHOSEN>=0)assert(uses>0);console.log({classId:CHOSEN,uses,k:s.k,rank:ranks[1][rankIndex()],walks,healed,duels,hits,days,minHP,cash:s.cash,renown:s.renown})
 
@@ -147,7 +156,7 @@ test(function household(){
  const choice=card.children[lang%2];assert(!choice.disabled);choice.onclick()
  assert.equal(s.roadEvent,-1);const after=JSON.stringify(s);choice.onclick();assert.equal(JSON.stringify(s),after)
  }}
- s.roadCount=0;for(let i=0;i<3;i++){rollRoad();assert.equal(s.roadEvent,0);s.roadEvent=-1}
+ s.roadCount=0;for(let i=0;i<3;i++){const prior=s.lastRoad78;rollRoad();assert.notEqual(s.roadEvent,prior);assert(s.roadEvent>=0&&s.roadEvent<4);s.roadEvent=-1}
  rollRoad();assert.equal(s.roadEvent,-1)
  s.roadEvent=2;s.turns=13;s.grain=0;render();assert(!document.getElementById('roadCard').children[1].disabled)
  const keep=[s.grain,s.herbs,s.dishes,s.smith,s.cookXP,s.brewXP,s.cash,s.tav,s.property,s.garden]
@@ -343,7 +352,7 @@ test(function talentPaths(){
  tap('relearn');tap('talent'+(base+1-root));tap('noEdit');assert.deepEqual(s.talentPaths[c],pick)
  tap('relearn');tap('talent'+(base+1-root));openPage('square');assert.deepEqual(s.talentPaths[c],pick)
  s.l=15;s.zone=4;s.h=max();s.m=3;s.w=3;s.a=3;s.turns=4;openPage('wild');tap('dragon')
- let count=0;while(s.e){tap(artReady()?'art'+c:s.m?'fire':'attack');assert(++count<30)}
+ let count=0;while(s.e){if(btn('cover78'))tap('cover78');tap(artReady()?'art'+c:s.m?'fire':'attack');assert(++count<30)}
  assert(!s.dead);assert.equal(s.l,1);assert.deepEqual(s.talentPaths[c],pick);assert(!learned(pick[0]))
  openPage('hero');tap(classes[(c+1)%3]);assert.equal(s.c,(c+1)%3);tap(classes[c]);s.l=7;render()
  assert(learned(pick[0])&&learned(pick[1])&&!learned(pick[2]));tested++
@@ -567,7 +576,7 @@ test(function dragonTrials(){
  }
  assert.equal(special(3,true)-special(3,false),12)
  fight(4);const normal=strikeBase(false);s.e.wait=0;assert.equal(strikeBase(false),normal-14)
- special(5,false,1);assert.equal(900-s.e.h,strikeBase(false)+2)
+ special(5,false,1);assert.equal(900-s.e.h,strikeBase(false)+2+12+rankIndex())
  special(6,false,3);assert.equal(s.guard,0);assert.equal(special(7,false)-special(7,true),12)
  fight(8);s.e.lastMagic=true;const fire=strikeBase(true);s.e.wait=0;assert.equal(strikeBase(true),fire-16)
  const pairs=new Set()
@@ -2500,4 +2509,55 @@ test(function menuAndTurns77(){
  assert.equal(relic.dataset.fold74,'no');relic.onclick()
  assert(s.worn.includes(0));assert.equal(bagPage77,'relics')
  console.log('PASS 25 turns, one-time upgrade, first level with XP, 30 chat ranks, estate, crew and bag tabs')
+})
+
+test(function legends78(){
+ const deep=n=>n.children.flatMap(el=>[el,...deep(el)])
+ const find=id=>deep(actions).find(el=>el.dataset.id===id)
+ function tap(id){const el=find(id);assert(el&&!el.disabled,id);el.onclick();return el}
+ const all=()=>deep(actions).map(el=>el.textContent||'').join(' ')
+ L.value=1;motion=false;Math.random=()=>.5
+ Object.assign(s,{k:1,beacons:5,sex70:1,name70:'Астра',r:1,c:1,turns:25,zone:0,g:800})
+ openPage('hero')
+ const old=find('gift781')
+ tap('gift782');old.onclick();assert.equal(s.bless78,2);assert(!find('gift783'))
+ for(let i=0;i<5;i++){
+  L.value=i
+  for(let r=1;r<30;r++){
+   s.k=milestones[r];s.bless78=0;turn65();openPage('hero')
+   assert(!all().includes('undefined'));assert(newRank78(r))
+   assert.equal(!!find('gift784'),s.k>=5)
+   assert.equal(!!find('gift785'),s.k>=50)
+   assert.equal(!!find('gift786'),s.k>=100)
+   assert.equal(!!find('seat7842'),s.k>=30)
+   assert.equal(!!find('edict781'),s.k>=35)
+   assert.equal(!!find('law781'),s.k>=200)
+   if(age78())assert.equal(new Set(cities.map((_,j)=>district78(j))).size,5)
+  }
+  openPage('tasks');assert(all().includes(txt78('final'))&&all().includes('Астра'))
+  assert(!rankGoal75().progress.includes('201'))
+ }
+ L.value=1;s.k=35;turn65();openPage('hero')
+ const prev=effects65(4).xp
+ tap('seat7842');assert.equal(effects65(4).xp,prev+6)
+ tap('edict781');assert(freeRoad78())
+ const passes=s.tickets;openPage('travel')
+ actions.children[0].children[0].children[4].onclick();actions.children[0].children[1].children[0].onclick()
+ assert.equal(s.zone,4);assert.equal(s.tickets,passes);assert(!freeRoad78())
+ Object.assign(s,{k:199,l:15,x:0,h:500,zone:4,g:1200,m:3,w:5,a:5,bless78:5})
+ openPage('wild')
+ const cost=s.g;tap('charm78');assert(s.g<cost)
+ const inheritance=Math.floor(s.g/5)
+ tap('dragon');assert(s.e.charm78&&s.e.crown78&&!s.charm78)
+ const oldPower=strikeBase(true);s.e.lastMagic=true;assert(strikeBase(true)<oldPower)
+ s.e.wait=0;render();tap('cover78');assert(s.e.cover78);assert(!find('cover78'))
+ s.e.h=1;tap('attack')
+ assert.equal(s.k,200);assert.equal(s.g,20+inheritance);assert.equal(s.bless78,0)
+ assert.equal(s.place,'tasks');assert(all().includes(txt78('final')));assert(law78(2))
+ tap('law781');assert(law78(1));assert.equal(JSON.parse(storage.road13).law78,1)
+ tap('continue78');assert.equal(s.place,'wild')
+ s.l=4;render();tap('forest');const hp=s.e.full
+ tap('flee');openPage('hero');tap('law782');openPage('wild');tap('forest')
+ assert.equal(hp-s.e.full,20)
+ console.log('PASS 30 titles, 5 languages, realm, free trip, charm, mirror, inheritance, constellation and laws')
 })
