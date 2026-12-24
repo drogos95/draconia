@@ -2758,7 +2758,7 @@ test(function poses166(){
    const detail=sprite('w',w,r,sex,rank,job,0,a)
    assert(detail.includes('data-item="'+job+'-'+r+'-'+w+'"')&&detail.includes('data-art="'+set+'"'))
    assert(!/undefined|NaN|Infinity|<svg/.test(detail)&&detail.includes(m.image))
-   assert(detail.includes('detail182')&&!detail.includes('grip176')&&detail.split('background-image:').length===2)
+   assert(detail.includes('detail182')&&!detail.includes('grip176')&&(m.mount ? (detail.match(/class="mount196"/g)||[]).length===3 : detail.split('background-image:').length===2))
    assert.equal(!!m.gem,job===1)
    if(job!==1){const [ax,ay,bx,by,ix,iy,iw,ih,cut]=m.edge;assert(iw>0&&ih>0&&ix>=m.x&&iy>=m.y&&ix+iw<=m.x+m.w&&iy+ih<=m.y+m.h&&cut.length>=2);assert(bx>=ix&&bx<=ix+iw&&by>=iy&&by<=iy+ih)}
    if(job===1)assert(m.gem[0]>m.x&&m.gem[0]<m.x+m.w&&m.gem[1]>=m.y&&m.gem[1]<m.y+m.h&&m.gem[2]>0)

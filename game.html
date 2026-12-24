@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.9.5</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.9.6</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1447,11 +1447,12 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 .avatar70[data-masked="yes"]{position:relative;overflow:hidden}
 .avatar70[data-masked="yes"]::after{content:""}
 .person16>.scarf195,.avatar70[data-masked="yes"]::after{background-image:url(@@b702be020fe89c12525988adff6d30cbf5432518a6dd0eb20db1557f7774fb3c.webp@@);background-size:200% 300%;background-position:var(--sx195) var(--sy195);width:var(--sw195);height:var(--sh195);top:var(--st195);left:var(--sl195);filter:brightness(var(--sb195))}
+.mount196{position:absolute;display:block;inset:0;background-image:var(--art196);background-repeat:no-repeat;pointer-events:none}
 </style>
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.9.5 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.9.6 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -6190,17 +6191,34 @@ function costume16(r,sex,rank,job,i,sword=0){
  const sheet=role*40+Number(sex===1)*20+[0,2,5,9,14][stage]+slot
  const frame=Number.isInteger(r)&&r>=0&&r<6?r:0
  const [image,W,H,frames,details]=figures171[sheet]
- const [x,y,w,h,center,eye,base,outline='',mirror=0]=frames[frame]
+ const mount=mount196({sheet,frame})
+ const [x0,y0,w0,h0,center,eye,base,outline='',mirror=0]=frames[frame]
+ const [bx,by,bw,bh]=mount?figures171[mount.base][3][frame]:frames[frame]
+ const x=Math.min(x0,bx),y=mount?Math.max(Math.floor(frame/2)*582,Math.min(by,mount.cy-mount.ry-1)):y0
+ const w=Math.max(bx+bw,x0+w0,mount?mount.cx+mount.rx+1:0)-x,h=Math.max(y0+h0,by+bh)-y
  const d=Math.round(base*(frame===4?1.48:1.15))
  const l=Math.min(W-d,Math.max(0,Math.round(center-d/2)))
  const t=Math.max(Math.floor(y/582)*582,Math.round(eye-d*(frame===4?.49:.44)))
- return {image,W,H,x,y,w,h,center,eye,d,outline,mirror,l,t,sheet,frame,gem:role===1?details[frame]:null,edge:role===1?null:details[frame]}
+ return {image,W,H,x,y,w,h,center,eye,d,outline,mirror,l,t,sheet,frame,mount,gem:mount?[mount.cx,mount.cy,17]:role===1?details[frame]:null,edge:role===1?null:details[frame]}
+}
+// Anchor each crown to the shaft just above the hand, in atlas pixels.
+function mount196(m){
+ if(m.sheet<40||m.sheet>=80)return null
+ const r=m.frame,k=m.sheet%20
+ const base=m.sheet-k+(k<2?0:k<5?2:k<9?5:k<14?9:14)
+ if(base===m.sheet)return null
+ // Keep a continuous painting from the hand to the crystal. Only the setting changes.
+ const [cx,cy]=figures171[base][4][r]
+ const [sx,sy]=figures171[m.sheet][4][r]
+ const radius=k===19?51:k===18?44:k===17?42:37
+ return {base,cx,cy,sx,sy,rx:radius,ry:radius+3}
 }
 function swatch171(m,x,y,w,h){
  let style='--ratio71:'+w/h+';--height71:'+100*m.H/h+'%;--width72:'+100*m.W/w+'%;background-image:'+m.image+';background-position:var(--point171);--point171:'+100*x/(m.W-w)+'% '+100*y/(m.H-h)+'%;'
  return style
 }
 // Tint the same part of a painting at every zoom, in atlas coordinates.
+function surface196(m,x,y,w,h){return m.mount?'':swatch171(m,x,y,w,h)}
 function metal190(m,i,x,y,w,h){
  const n=visual(i),r=m.frame
  let mask
@@ -6217,6 +6235,14 @@ function metal190(m,i,x,y,w,h){
  const tint='grayscale(1) sepia(1) saturate('+strength+') hue-rotate('+hues[r][n]+'deg) brightness('+light+')'
  const glow=['#ffd779','#56ed9b','#52ccff','#bcdd43','#ff581c','#ff274f'][r]
  const halo=m.gem||n<5?'none':'drop-shadow(0 0 '+[1.2,2,3][n-5]+'px '+glow+')'
+ if(m.mount){
+  const {cx,cy,base,sx,sy,rx,ry}=m.mount,src=m.sheet
+  const pt=(a,b)=>100*(a-x)/w+'% '+100*(b-y)/h+'%'
+  const layer=(sheet,dx,dy,clip,filter='none')=>'<span class="mount196" style="--art196:'+figures171[sheet][0]+';background-position:'+100*(x+dx)/(m.W-w)+'% '+100*(y+dy)/(m.H-h)+'%;background-size:'+100*m.W/w+'% '+100*m.H/h+'%;clip-path:'+clip+';filter:'+filter+'"></span>'
+  const body=layer(base,0,0,'none')
+  const crown=layer(src,sx-cx,sy-cy,'ellipse('+100*rx/w+'% '+100*ry/h+'% at '+pt(cx,cy)+')')
+  return body+crown+layer(src,sx-cx,sy-cy,'ellipse('+100*21/w+'% '+100*31/h+'% at '+pt(cx,cy)+')',tint)
+ }
  return '<span class="aura190" style="--metal190:'+m.image+';filter:'+halo+'"><span class="metal190" style="clip-path:'+mask+';filter:'+tint+'"></span></span>'
 }
 // Bounds in the original 1536 × 1024 paintings. Rows are not equal halves.
@@ -6286,7 +6312,7 @@ function clothing16(r,sex,rank,job,i,sword=0,m=costume16(r,sex,rank,job,i,sword)
  const style='--ratio71:'+w/h+';--center171:'+(-mid)+'%;--mid190:'+mid+'%;--shine16:'+[.98,1,.96,1,1.04,1.11,1.08,1.15][a]+';--sat16:'+ [.77,.88,.65,.94,1.16,1.24,1.17,1.29][a]+';--tone171:1.03'
  const trim=a===7&&frame===4?asurTrim193(m,job,sex):outline?'clip-path:'+outline+';':''
  const wings=back191(m,a,job)
- const body='<span class="body190" style="'+trim+swatch171(m,x,y,w,h)+'">'+metal190(m,sword,x,y,w,h)+'</span>'
+ const body='<span class="body190" style="'+trim+surface196(m,x,y,w,h)+'">'+metal190(m,sword,x,y,w,h)+'</span>'
  const wide=[.402,.367,.53,.49,.43,.38][frame]*(sex===1?.89:1)*(job===0?1:.92)*(a===2?.87:1)
  const top=(eye-y)/h+[.061,.055,.074,.065,.043,.056][frame]-(wide-.4)*.17
  const pauldrons=job===2?rogue195(m,sex,a):a===2||a===5?'<span class="plates190" style="top:'+100*top+'%;width:'+100*wide*h/w+'%;background-position:'+frame%2*100+'% '+Math.floor(frame/2)*50+'%;filter:'+(a===2?'grayscale(.94) brightness(.78)':'saturate(1.14)')+'"></span>':''
@@ -6344,7 +6370,7 @@ function itemIcon173(r,job,i,sex,rank,armor){
  }else{
   trim='transform:scale(.92);clip-path:polygon(0 0,100% 0,100% 100%,67% 100%,0 39%);'
  }
- return '<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" data-art="'+m.sheet+'-'+m.frame+'" style="--ratio71:.74"><span class="detail182" style="'+trim+swatch171(m,x,y,w,h)+'">'+metal190(m,i,x,y,w,h)+'</span></i>'
+ return '<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" data-art="'+m.sheet+'-'+m.frame+'" style="--ratio71:.74"><span class="detail182" style="'+trim+surface196(m,x,y,w,h)+'">'+metal190(m,i,x,y,w,h)+'</span></i>'
 }
 function sprite(k,i,r=s.r,sex=s.sex70,rank=rankIndex(),job=s.c,sword=0,armor=dressed('a')){
  if(k==='w')return itemIcon173(r,job,i,sex,rank,armor)
@@ -9444,7 +9470,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.9.5',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.9.6',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
