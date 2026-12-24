@@ -2643,3 +2643,33 @@ test(function classStyles140(){
  for(let r=0;r<6;r++){s.r=r;render();assert.equal(+document.documentElement.dataset.race140,r)}
  console.log('PASS 18 class looks, own and peer profiles, 5 languages and 6 themes')
 })
+
+test(function companions162(){
+ L.value=1;art=true
+ Object.assign(s,{beacons:1,familiar:0,famXP:[14,20,50],k:1})
+ restorePets162()
+ assert.deepEqual(s.famXP,[14,20,50,0])
+ openPage('crew')
+ const pet=i=>actions.children.find(b=>b.dataset.id==='pet'+i)
+ assert(pet(0)&&pet(3)&&!pet(1)&&!pet(2))
+ const wolf=strikeBase(false)
+ pet(3).onclick()
+ assert.equal(s.familiar,3)
+ assert.equal(strikeBase(false),wolf)
+ assert.equal(bond(1)+bond(2),0)
+ s.famXP[3]=60;restorePets162()
+ assert.equal(bond(0),5);assert.equal(s.famXP[0],14)
+ assert.equal(s.familiar,3)
+ assert(dragonGoal162(2).includes('1 дракона'))
+ for(let r=0;r<6;r++){
+  const scenes=new Set()
+  for(let h=0;h<=7;h++){
+   const frame=doll71(r,0,0,0,1,1,h,4)
+   assert(frame.includes('companion162 cat162')&&frame.includes(view15(r,h)[0]))
+   assert(!/NaN|undefined/.test(frame))
+   scenes.add(look15(r,1,h))
+  }
+  assert.equal(scenes.size,8)
+ }
+ console.log('PASS cat, legacy pet XP, first beacon, no stacking, 48 residence views')
+})

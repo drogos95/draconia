@@ -26,11 +26,18 @@ function simulate(){
  record('crew'+mins,()=>{
  for(let n=0;n<240/mins;n++){
  expeditions()
- const group=panel.children.slice(3,9);if(group.length!==6)throw Error("Missing expedition controls")
- for(const box of group)box.children[1+[5,30,120].indexOf(mins)].onclick()
+ const buttons=panel.children.flatMap(box=>box.children)
+ for(let slot=0;slot<6;slot++){
+  const b=buttons.find(x=>x.dataset.id==='send57'+slot+'_'+mins)
+  if(!b||b.disabled)throw Error('Missing expedition control '+slot)
+  b.onclick()
+ }
  if(s.crew.some(h=>!h.trip||h.trip.mins!==mins))throw Error("Dispatch failed")
  now+=mins*60000;clock();expeditions()
- for(const box of panel.children.slice(3,9))box.children[1].onclick();if(s.crew.some(h=>h.trip)||!s.exReports.length)throw Error("Unclaimed expedition")
+ const claim=panel.children.find(x=>x.dataset.id==='allReports')
+ if(!claim||claim.disabled)throw Error('Missing expedition reports')
+ claim.onclick()
+ if(s.crew.some(h=>h.trip)||!s.exReports.length)throw Error("Unclaimed expedition")
  }
  })
  render=paint;result['crew'+mins]=result['crew'+mins].map(v=>v-1000-180)
