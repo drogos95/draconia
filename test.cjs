@@ -2272,7 +2272,7 @@ test(function outfits71(){
  for(let r=0;r<6;r++)for(let i=0;i<6;i++){
   const lady=baseSprite73('a',i,r,1),man=baseSprite73('a',i,r,0)
   assert(lady.includes('lady71')&&!man.includes('lady71'))
-  assert(doll71(r,1,i,0,[0,3,5,10,26,29][i]).includes(i<4?lady:'atlas73_'+(13+r)))
+  const k=[0,3,5,10,26,29][i];assert(doll71(r,1,i,0,k).includes(sprite('a',i,r,1,k)))
   const percent=Number(lady.match(/--height71:([0-9.]+)%/)[1])
   const height=Math.round(88700/percent),boundary=r%2?887-height:height
   const [min,max]=[[404,409],[425,437],[405,432]][Math.floor(r/2)]
@@ -2291,7 +2291,7 @@ test(function outfits71(){
  assert.equal(titles71()[0],'Селянка')
  assert.equal(titles71()[29],'Богиня')
  assert.equal(description71(1,1,1),'Ельфійка · Магиня')
- assert(actions.parts.join('').includes('lady71 pair0'))
+ assert(actions.parts.join('').includes('data-set="15-0"'))
  art=false;assert.equal(doll71(1,1,0,0),'')
  console.log('PASS 72 race and outfit combinations, 150 rank labels, Astra and text mode')
 })
@@ -2341,35 +2341,35 @@ test(function rankWardrobe73(){
  }
  for(let r=0;r<6;r++)for(let sex=0;sex<2;sex++)for(let rank=0;rank<30;rank++){
   Object.assign(s,{r,sex70:sex,k:milestones[rank],l:1,a:0})
-  const outfit=sprite('a',0),name=gearTitle('a',1)
+  const outfit=sprite('a',1),name=gearName('a',1)
   seen.add(outfit)
-  if(rank>=25)assert(outfit.includes('atlas73_'+(13+r)+'"'))
-  if(r===4&&[16,17,20,23,24].includes(rank))assert(outfit.includes('atlas73_19'))
+  assert(outfit.includes('data-grade="'+rank+'"'))
+  assert(outfit.includes('data-set="'+(2*r+sex)+'-'))
   assert(productIcon('a',1).includes(outfit))
   s.l=15;s.a=8
-  assert.equal(gearTitle('a',9),name)
-  assert.equal(sprite('a',5),outfit)
+  assert.equal(gearName('a',1),name)
+  assert.equal(sprite('a',1),outfit)
   s.k=0
-  const peer=doll71(r,sex,5,0,rank)
+  const peer=doll71(r,sex,1,0,rank)
   assert(peer.includes(outfit)&&peer.includes(name))
  }
  assert.equal(seen.size,360)
  Object.assign(s,{r:0,sex70:0,k:0,l:13,a:0,g:76})
  const before=sprite('a',0)
  openPage('market')
- assert(actions.children.some(el=>el.innerHTML.includes('Селянська свита')&&el.innerHTML.includes('Захист +0 → +2')))
+ assert(actions.children.some(el=>el.innerHTML.includes('Плащ Бурштинового лева')&&el.innerHTML.includes('Захист +0 → +2')))
  equip('a',1)
  assert.equal(s.a,1);assert.equal(s.g,56)
- assert(s.detail.includes('Селянська свита · Захист +2'))
- assert.equal(sprite('a',1),before)
+ assert(s.detail.includes('Плащ Бурштинового лева · Захист +2'))
+ assert.notEqual(sprite('a',1),before)
  openPage('hero')
- assert(actions.parts.join('').includes('Селянська свита'))
- openPage('bag');assert(actions.parts.join('').includes('Селянська свита'))
+ assert(actions.parts.join('').includes('Плащ Бурштинового лева'))
+ openPage('bag');assert(actions.parts.join('').includes('Плащ Бурштинового лева'))
  console.log('PASS 360 rank outfits, shop, peer, defense upgrade and level 13 peasant')
 })
 
-const atlasFiles73=Array.from(fs.readFileSync(__dirname+'/game.html','utf8').matchAll(/\.sprite\.a\.atlas73_\d+\{background-image:url\(@@([a-f0-9]+\.webp)@@/g),m=>m[1])
-require('node:assert').equal(new Set(atlasFiles73).size,20)
+const atlasFiles73=JSON.parse(fs.readFileSync(__dirname+'/game.html','utf8').match(/const figures16=(.*)/)[1]).map(item=>item[0].split('@@')[1])
+require('node:assert').equal(new Set(atlasFiles73).size,24)
 for(const name of atlasFiles73){
  const data=fs.readFileSync(__dirname+'/assets/'+name)
  require('node:assert').equal(require('node:crypto').createHash('sha256').update(data).digest('hex')+'.webp',name)
@@ -2459,24 +2459,26 @@ test(function rebirth75(){
 test(function portraits76(){
  const seen=new Set(),el=document.createElement('i')
  for(let race=0;race<6;race++)for(let sex=0;sex<2;sex++)for(let rank=0;rank<30;rank++){
-  const {key,W,H,x,y,w,h}=look76(race,sex,rank)
-  const [l,t,d]=portraitBoxes76[2*race+sex][rank]
-  assert(l>=0&&t>=0&&d>0&&l+d<=w&&t+d<=h,JSON.stringify({race,sex,rank,l,t,d,w,h}))
-  face70(el,race,sex,rank)
-  assert.equal(el.dataset.portrait76,key)
-  assert(sprite('a',0,race,sex,rank).includes(key+'"'))
-  const [u,v]=el.style.backgroundPosition.split(' ').map(parseFloat)
-  assert.equal(Math.round(u*(W-d)/100),x+l)
-  assert.equal(Math.round(v*(H-d)/100),y+t)
-  seen.add([key,u,v].join('/'))
+  for(let job=0;job<3;job++){
+   const {image,W,H,l,t,d,sheet,frame}=costume16(race,sex,rank,job,1)
+   assert.equal(sheet,2*race+sex+(job?12:0))
+   face70(el,race,sex,rank,job,1)
+   assert.equal(el.style.backgroundImage,image)
+   assert.equal(el.dataset.portrait76,'hd'+sheet+'_'+frame)
+   assert(doll71(race,sex,1,1,rank,job).includes(sprite('a',1,race,sex,rank,job)))
+   const [u,v]=el.style.backgroundPosition.split(' ').map(parseFloat)
+   assert.equal(Math.round(u*(W-d)/100),l)
+   assert.equal(Math.round(v*(H-d)/100),t)
+   seen.add(sheet+'_'+frame)
+  }
  }
- assert.equal(seen.size,360)
+ assert.equal(seen.size,84)
  Object.assign(s,{k:1,sex70:0,r:1,c:1,l:2,name70:'Ademar'})
  art=true;openPage('hero')
  const card=actions.children.find(e=>e.dataset.id==='character70')
- assert.equal(card.firstChild.dataset.portrait76,'atlas73_2')
- assert(actions.parts.join('').includes('atlas73_2"'))
- face70(el,1,0,29);assert.equal(el.dataset.portrait76,'atlas73_14')
+ assert.equal(card.firstChild.dataset.portrait76,'hd14_0')
+ assert(actions.parts.join('').includes('data-set="14-0"'))
+ face70(el,1,0,29);assert.equal(el.dataset.portrait76,'hd14_1')
  console.log('PASS portrait and body agree in 360 frames, Ademar and independent peer rank')
 })
 

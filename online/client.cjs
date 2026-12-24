@@ -158,7 +158,7 @@ async function flow(){
  await tap('‹ Назад');guard79=null;s.k=0;look71.wins=0
  await tap('Чат');assert.equal(look71.sex,1)
  assert(all().some(e=>e.textContent==='<i>Ринок</i>'&&!e.innerHTML))
- assert(all().some(e=>e.dataset.portrait76===look76(3,1,29).key))
+ assert(all().some(e=>e.dataset.portrait76==='hd7_3'))
  const message=()=>fields().find(e=>e.placeholder==='Повідомлення…')
  const author=async name=>{const a=all().find(e=>e.className==='author70'&&e.children.some(c=>c.textContent===name));assert(a,name);await a.onclick()}
  message().value='Моя чернетка';message().oninput()
@@ -184,7 +184,7 @@ async function flow(){
  await tap('Рута #9 ›');assert(all().some(e=>e.textContent.includes('13')&&e.textContent.includes('Селянка')))
  await tap('Запросити до друзів')
  assert(!$('inbox71').hidden);await tap('Листування');assert($('inbox71').hidden)
- assert(all().some(e=>e.className==='peer71 private77'&&e.children.some(n=>n.dataset.portrait76===look76(1,1,0).key)))
+ assert(all().some(e=>e.className==='peer71 private77'&&e.children.some(n=>n.dataset.portrait76==='hd15_0')))
  fields()[0].value='чернетка';fields()[0].oninput()
  await tap('Оновити листи');assert.equal(fields()[0].value,'чернетка')
  await tap('Профіль · Рута');await tap('‹ Назад');assert.equal(fields()[0].value,'чернетка')
