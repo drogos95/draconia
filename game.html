@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.1</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -1166,10 +1166,34 @@ html[data-race140] #main64 .taproom>summary:focus-visible{outline:2px solid var(
 #banner.art.opponent[data-creature16=yes]:before{background-image:url(@@f0739cccc8b0afbfacc8f45f30c246b1d5eb31f3f8c274966468f298539d942e.webp@@)!important;background-position:var(--x16) var(--y16)!important;background-size:316% 428%!important}
 .doll.stage72 .figure72.person16{filter:brightness(var(--shine16)) saturate(var(--sat16)) hue-rotate(var(--dye16)) drop-shadow(0 4px 3px #100a07b8) drop-shadow(-1px 0 2px var(--light15))}
 .camp15[data-craft16]{display:flex;align-items:end;justify-content:center;padding-bottom:10px;font-size:23px;letter-spacing:.45em;text-shadow:0 0 6px #ff932e,0 2px 2px black;color:#ffe9a0}
+#path62 .quest62.road75>span{display:grid;gap:4px;font:14px/1.35 system-ui;color:#e5ece5;min-width:0;overflow-wrap:anywhere}
+#path62 .quest62.road75>span>b{display:block;line-height:1.2}
+html[data-race140] #tabletop{padding:15px;border:1px solid var(--edge140);background:linear-gradient(155deg,var(--mid140),var(--base140) 88%);color:#faf2dd;line-height:1.4;scroll-padding:16px}
+html[data-race140] #tabletop h3{font:650 16px/1.35 system-ui;letter-spacing:.045em;margin:6px 32px 14px;color:var(--glint140)}
+html[data-race140] #tabletop small{font:14px/1.4 system-ui;color:#d6e3df}
+html[data-race140] #tabletop p{color:#fff2d6;line-height:1.45}
+html[data-race140] #tabletop details{background:color-mix(in srgb,var(--base140) 76%,transparent);border:1px solid var(--line72);margin:8px 0}
+html[data-race140] #tabletop summary{font:600 16px/1.4 system-ui;padding:11px 13px;color:var(--glint140)}
+html[data-race140] #tabletop summary small{margin:3px 0 0;padding-left:0}
+html[data-race140] #tabletop:is([data-screen=menu],[data-screen=road15])>button:not([data-id=tableClose]){background:var(--surface);color:#fff1cf;border-color:var(--line72);font:550 16px/1.32 system-ui;text-align:left;padding:11px 13px}
+html[data-race140] #tabletop button[data-id=tableClose]{background:transparent;color:var(--glint140)}
+html[data-race140] #tabletop button[data-id=road15]{border-color:var(--edge140);text-align:center}
+html[data-race140] #tabletop [data-id=journeyexit]{color:#dce7e3;text-align:center;background:none}
+html[data-race140] #tabletop[data-screen=road15] p{font:17px/1.48 Georgia;text-align:left;margin:10px 0}
+html[data-race140] #tabletop .camp15{height:clamp(86px,15vh,158px)}
+html[data-race140] #tabletop .campMeta{font-size:15px;color:var(--glint140);margin:10px 0 6px;font-weight:600}
+html[data-race140] #tabletop .build161{background:var(--base140);border-radius:10px;padding:10px 12px;text-align:left;margin:10px 0 3px;border:1px solid var(--line72)}
+#tabletop .build161 b{font:600 16px/1.3 system-ui;color:var(--glint140)}
+#tabletop .build161 progress{width:100%;height:7px;display:block;margin:7px 0;accent-color:var(--edge140)}
+#tabletop .build161 small{margin:4px 0}
+#tabletop .campStory161 summary{font-size:15px}
+html[data-race140] #tabletop .campStory161 p{padding:0 12px;font-size:16px}
+html[data-race140] #tabletop .campStory161 small{padding:0 12px 10px}
+#tabletop button:focus-visible{outline:2px solid var(--glint140);outline-offset:1px}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.0 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.1 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -3232,12 +3256,12 @@ perk1|Кузница • +3 ⬡ за работу|Кузня • +3 ⬡ за р�
 perk2|Охота • двойная плата|Полювання • подвійна плата|Hunt • double pay|Polowanie • podwójna zapłata|Jagd • doppelter Lohn
 perk3|Подземелье • +25% XP|Підземелля • +25% XP|Dungeon • +25% XP|Lochy • +25% XP|Verlies • +25% XP
 perk4|Пещера • +5 урона дракону|Печера • +5 шкоди дракону|Cave • +5 damage against dragons|Jaskinia • +5 obrażeń smokom|Höhle • +5 Schaden gegen Drachen
-story0|В полночь погасли сигнальные огни. Верни из леса фитиль, который унёс волк.|Опівночі згасли сигнальні вогні. Поверни з лісу ґніт, який потягнув вовк.|At midnight the beacons went dark. Recover the wick a wolf stole in the forest.|O północy zgasły ognie. Odzyskaj knot zabrany przez wilka w lesie.|Um Mitternacht erloschen die Feuer. Hol den Docht vom Wolf im Wald zurück.
-story1|У западного маяка сломана чаша. Помоги кузнецу выковать новую.|У західного маяка тріснула чаша. Допоможи ковалю викувати нову.|The western beacon bowl cracked. Help the smith forge a new one.|Czara pękła. Pomóż kowalowi wykuć nową.|Die westliche Feuerschale ist geborsten. Hilf dem Schmied.
-story2|Следы от маяка ведут в камыши. Найди на охоте потерянную карту.|Сліди від маяка ведуть в очерет. Знайди на полюванні загублену мапу.|Tracks lead into the reeds. Find the missing map on a hunt.|Ślady prowadzą w trzciny. Odnajdź mapę na polowaniu.|Spuren führen ins Schilf. Finde die Karte auf der Jagd.
-story3|На карте отмечен ледяной тайник. Одолей его стража в подземелье.|На мапі позначено крижану схованку. Здолай її вартового в підземеллі.|The map marks a frozen cache. Defeat its dungeon guardian.|Mapa wskazuje lodowy skarb. Pokonaj strażnika lochu.|Die Karte zeigt ein Eisversteck. Besiege den Wächter im Verlies.
-story4|В тайнике — яйцо. Согрей его у последнего огня. Сначала победи дракона.|У схованці яйце. Зігрій його біля останнього вогню. Спершу здолай дракона.|An egg! Warm it at the last beacon after defeating the dragon.|Jajo! Ogrzej je przy ostatnim ogniu po pokonaniu smoka.|Ein Ei! Besiege den Drachen und wärme es am letzten Feuer.
-story5|Пять огней горят. Из яйца вылупился новый хранитель дорог.|Усі п’ять вогнів горять. З яйця вилупився новий вартовий доріг.|All five beacons burn. A new guardian of the roads has hatched.|Płonie pięć ogni. Wykluł się nowy strażnik dróg.|Alle fünf Feuer brennen. Ein neuer Wächter ist geschlüpft.`.split('\n')){
+story0|В полночь погасли сигнальные огни. Верни из леса фитиль, который унёс волк.|Уночі згасли п’ять маяків. Вовк потягнув ґніт від першого. Вирушай у ліс і поверни його.|At midnight the beacons went dark. Recover the wick a wolf stole in the forest.|O północy zgasły ognie. Odzyskaj knot zabrany przez wilka w lesie.|Um Mitternacht erloschen die Feuer. Hol den Docht vom Wolf im Wald zurück.
+story1|У западного маяка сломана чаша. Помоги кузнецу выковать новую.|У другого маяка тріснула чаша для олії. Зайди до кузні й допоможи Ясену зробити нову.|The western beacon bowl cracked. Help the smith forge a new one.|Czara pękła. Pomóż kowalowi wykuć nową.|Die westliche Feuerschale ist geborsten. Hilf dem Schmied.
+story2|Следы от маяка ведут в камыши. Найди на охоте потерянную карту.|Доглядач загубив мапу біля третього маяка. Вирушай на полювання й обшукай очерет.|Tracks lead into the reeds. Find the missing map on a hunt.|Ślady prowadzą w trzciny. Odnajdź mapę na polowaniu.|Spuren führen ins Schilf. Finde die Karte auf der Jagd.
+story3|На карте отмечен ледяной тайник. Одолей его стража в подземелье.|На мапі позначено схованку під четвертим маяком. Спустися в підземелля й здолай вартового.|The map marks a frozen cache. Defeat its dungeon guardian.|Mapa wskazuje lodowy skarb. Pokonaj strażnika lochu.|Die Karte zeigt ein Eisversteck. Besiege den Wächter im Verlies.
+story4|В тайнике — яйцо. Согрей его у последнего огня. Сначала победи дракона.|У схованці лежить драконяче яйце. Щоб зігріти його біля п’ятого маяка, спершу здолай дракона.|An egg! Warm it at the last beacon after defeating the dragon.|Jajo! Ogrzej je przy ostatnim ogniu po pokonaniu smoka.|Ein Ei! Besiege den Drachen und wärme es am letzten Feuer.
+story5|Пять огней горят. Из яйца вылупился новый хранитель дорог.|Усі п’ять маяків знову горять. З яйця вилупився дракончик і вже гріє лапи біля вогню.|All five beacons burn. A new guardian of the roads has hatched.|Płonie pięć ogni. Wykluł się nowy strażnik dróg.|Alle fünf Feuer brennen. Ein neuer Wächter ist geschlüpft.`.split('\n')){
  const [key,...v]=rec.split('|');D[key]=v
 }
 s.beacons=Math.min(5,safeCount(s.beacons))
@@ -3283,47 +3307,43 @@ function claimLight(){
  if(i===3)s.scales+=2
 }
 // A single story slot in the existing journal. Choices belong to the soul.
-const book16=[
- ['Сліди в попелі','Хтось витягнув із маяка серце вогню. Рута знайшла дві пари слідів. Друга — твоя, хоча ти тут уперше.','Повірити Руті','Перевірити сліди з Левком'],
- ['Друга підкова','На західному тракті ти бачиш слід роздвоєної підкови. У кузні таку форму знає тільки Ясен.','Дати Ясену відбиток','Сховати його в сідлі'],
- ['Пташина пошта','Сипуха скинула записку. «Не вір тому, хто першим добіжить до башти». Крук уже на даху.','Свиснути Крукові','Піти по карнизу'],
- ['Дзвін без язика','Дзвін на вежі мовчить. На іншому березі відповідає точна копія твого голосу.','Гукнути власне ім’я','Ударити об перило'],
- ['Борг човняра','Човняр уже отримав плату за твою переправу. На монеті викарбуване завтрашнє число.','Віддати монету Руті','Взяти її на експертизу'],
- ['Біла тінь','По той бік ріки стоїть знайомий силует. Коли ти завмираєш, він продовжує йти.','Залишити для нього хліб','Підсипати крейди на міст'],
- ['Лист з-під снігу','Зі снігу стирчить рукавиця. Всередині перстень із написом «Наглядачеві сьомого вогню».','Приміряти перстень','Віднести його ковалю'],
- ['Ненаписане ім’я','На камені шість імен різних народів. Сьоме місце порожнє. З-під каменя чути стукіт.','Зрушити камінь разом','Відповісти стуком'],
- ['Рада біля переправи','Одні хочуть закрити міст, інші чекають рідних. З криги встають довгі білі постаті.','Залишитися з людьми','Обійти лід і знайти джерело'],
- ['Варта Півночі','Біля входу в підземелля наглядач простягає ліхтар. На його склі той самий подвійний слід.','Взяти ліхтар','Запам’ятати знак'],
- ['Чужа весна','За крижаними дверима яблуня в цвіту. На кожній гілці висить ключ від іншого життя.','Залишити ключ наступнику','Підібрати ключ до башти'],
- ['Попіл на долоні','Іскра показує тобі себе в іншій подобі. Ви обоє затуляєте полум’я від вітру.','З’єднати долоні','Намалювати карту в попелі'],
- ['Порожня брама','Східний маяк спалахує щоразу, коли дракон робить вдих. Він гріє місто від першої зими.','Попередити містян','Вивчити ритм дихання'],
- ['Два світанки','Якщо вогонь зникне, місто замерзне. Сусідні маяки можуть поділитися теплом лише раз.','Скликати варту маяків','Замкнути коло ліхтарів'],
- ['Сьомий вогонь','П’ятий вогонь у драконі. Шостий у твоєму відображенні. Сьомий можна запалити тільки для іншого.','Віддати його місту','Залишити наступній подобі']
-]
-const echoes16=[
- ['Рута впізнала слід на попелі.','Левко знайшов під сажею білу сіль.'],
- ['Ясен показав підкову без цвяхів.','Уночі відбиток у сідлі засвітився.'],
- ['Крук лишив тобі мотузку.','З карниза добре видно той берег.'],
- ['Відлуння відповідає вже двома голосами.','Вібрація вказує на підземну течію.'],
- ['Рута повернула монету разом із листом.','Це не срібло, а застиглий місячний промінь.'],
- ['Половина хліба повернулася ще теплою.','Білі сліди ведуть просто по воді.'],
- ['Перстень зігріває пальці.','Ясен знайшов у персні таємний напис.'],
- ['Під каменем спить малий вогник.','Сім ударів. Із криги відповідають сімома.'],
- ['Люди зустрічають тебе на березі.','Джерело веде до північної печери.'],
- ['З ліхтарем видно двері в кризі.','Знак повторюється на крижаних дверях.'],
- ['На порожній гілці виросла іскра.','Ключ розсипається іскрами.'],
- ['Дві долоні відкинули одну тінь.','На карті з’явилася східна брама.'],
- ['Місто готує запас дров.','Ти помічаєш паузу між спалахами.'],
- ['Варта тримає полум’я для тебе.','Коло замкнулось. Місто переживе ніч.'],
- ['В усіх вікнах спалахнули свічки.','У попелі залишається тепле зерно.']
-]
+const book16=[["Сліди в попелі", "Уночі згасли всі п’ять маяків. Біля першого Рута знайшла два однакові відбитки чобота. На обох видно, що в підборі бракує цвяха. Як і у твоєму чоботі.", "Розпитати Руту", "Попросити Левка оглянути сліди"],
+ ["Тріснута підкова", "На західному тракті валяється половинка підкови. Коваль Ясен клянеться, що вчора вже віддав її тобі.", "Показати Ясену знахідку", "Оглянути місце, де впала підкова"],
+ ["Листоноша з крилами", "Крук прив’язує листа до лапки сипухи. На конверті твоє ім’я. «Адреса правильна? Мені б дуже не хотілося втретє ловити цю птицю».", "Забрати лист у Крука", "Дати сипусі доставити лист"],
+ ["Знайома незнайомка", "На дзвіниці стоїть Лада. На ній твій плащ, а на підборі бракує цвяха. «І плащ, і чоботи позичила на одну ніч. Слово честі».", "Спитати, навіщо їй плащ", "Попросити повернути чоботи"],
+ ["Два квитки", "Поромник питає, чи ви з Ладою ті двоє, яких він учора вже перевіз. «Бо за третє коло в мене знижка».", "Розпитати його про пасажирів", "Перевірити записи про переправу"],
+ ["Сліди на воді", "На протилежному березі хтось у твоєму одязі йде просто по воді. Лада свистить. Постать озирається, і ти бачиш власне обличчя.", "Покликати двійника", "Простежити, куди він іде"],
+ ["Перстень доглядача", "Усередині персня викарбувано сім рисок. Лада нарахувала лише п’ять маяків. Дві риски хтось додав пізніше.", "Приміряти перстень", "Показати перстень Ясену"],
+ ["Під мостом", "З-під мосту чути стукіт. Дошками забито вхід до комірчини. У шпарині блимає вогник.", "Підважити дошки разом із Ладою", "Постукати у відповідь"],
+ ["Нічна варта", "На ліхтарі записка. «Коли замерзне ріка, віднесіть мене до північного маяка». На березі вже тріщить лід.", "Попросити варту провести людей", "Знайти безпечний обхід"],
+ ["Північний маяк", "Під маяком двоє дверей. Одні вмерзли в кригу, другі сторожить похмурий гном. «Без черги тільки пожежа».", "Показати гномові ліхтар", "Піднести ліхтар до криги"],
+ ["Яблуня з ключами", "На дереві замість яблук висять ключі. Один підходить до ліхтаря. На іншому написано твоє ім’я.", "Відкрити ліхтар", "Зняти ключ зі своїм ім’ям"],
+ ["Старий борг", "«Я вже прожив це життя», — каже двійник. «Минулого разу ми запалили маяки, але місто замерзло». Лада вперше за весь шлях мовчить.", "Спитати, що сталося з містом", "Спитати, як урятувати людей"],
+ ["Подих дракона", "На сході ви бачите, як з кожним видихом дракона червоніють труби в місті. До бою треба знайти людям інше джерело тепла.", "Попередити мешканців", "Дослідити старі теплові канали"],
+ ["Розпалити печі", "Дров вистачить на ніч. Щоб дотягнути до весни, треба провести тепло від маяків до кожної хати.", "Розставити вартових біля печей", "Провести тепло під площею"],
+ ["Сьомий вогонь", "П’ять рисок на персні позначали маяки. Шоста — ліхтар двійника. Останню іскру можна лишити в місті або передати тому, хто прийде після тебе.", "Залишити іскру в міській печі", "Сховати її в ліхтарі для наступника"]]
+const echoes16=[["Рута бачила, як утікач сів на коня й подався на захід.", "Левко знайшов поряд слід підкови з тріщиною."],
+ ["Ясен пригадав дівчину в твоєму плащі. Вона шукала Крука.", "Підкову загорнули в записку для Крука."],
+ ["Крук віддає лист. Усередині запрошення на дзвіницю.", "Сипуха летить на дзвіницю. Там на неї вже чекають."],
+ ["Лада вдавала з себе доглядача, щоб потрапити до переправи.", "У чоботі щось муляє. Там жетон поромника."],
+ ["За словами поромника, один пасажир не відкидав тіні.", "У книзі є твій підпис. Чорнило ще мокре."],
+ ["Двійник кидає на берег перстень і зникає.", "Сліди обриваються біля дороговказа. На ній висить перстень."],
+ ["Перстень теплішає, коли ти повертаєш на північ.", "Ясен читає дрібний напис під обідком. «Північний міст»."],
+ ["За дошками ви знаходите ліхтар із запискою.", "Дошка відсувається. Чиясь рука простягає ліхтар."],
+ ["Варта вивела людей з мосту до того, як крига зірвала опори.", "Стежка вздовж ріки привела всіх до печери під маяком."],
+ ["«А, пожежа. Прошу». Гном пропускає вас до саду.", "Лід тане. За дверима всупереч зимі квітне яблуня."],
+ ["Із ліхтаря виходить твій двійник.", "Щойно ключ торкається долоні, поруч з’являється двійник."],
+ ["Місто гріло дихання дракона. Без нього печі згасли.", "Двійник показав, як з’єднати міські печі з маяками."],
+ ["Мешканці запасли дрова й розчистили печі.", "Лада знайшла під площею старий хід до маяків."],
+ ["Вартові беруться за діло. У вікнах з’являється світло.", "Труби загуркотіли. «Сподіваюся, то труби», — шепоче Лада."],
+ ["Пекар уже гріє воду. До ранку буде свіжий хліб.", "У ліхтарі жевріє іскра. Поруч Лада кладе запасні чоботи."]]
 function soul16(){
  if(!s.soul16||!Array.isArray(s.soul16.choices))s.soul16={choices:[],wins:0,signal:0,seen:[],duels:0,solved:[],found:[],visits:0}
  return s.soul16
 }
 function bookHint16(){
  const a=s.soul16,n=a?.choices?.length||0
- if(n<15&&(n<s.l||s.k))return book16[n][0]+' · '+(n+1)+'/15'
+ if(n<15&&(n<s.l||s.k))return 'Журнал · '+(n+1)+'/15 · '+book16[n][0]
  return ready()?t('goTrain'):s.turns?t('level')+' '+Math.min(15,s.l+1)+' · '+Math.max(0,need()-s.x)+' XP':t('pastime')+' · '+t('freePlay')
 }
 function journal16(){
@@ -3348,7 +3368,7 @@ function journal16(){
   line(bookHint16())
  }else{
   title(a.signal>=8?'Варта семи вогнів':'Хранитель відлунь')
-  line((a.signal>=8?'Міста прийняли присягу.':'За брамою залишилась твоя друга тінь.')+(s.k?' Ти впізнаєш її навіть у новому тілі.':' Переможи дракона, щоб побачити, хто залишив другий слід.'))
+  line(a.choices[14]===0?'Зранку біля пекарні вишикувалася черга. Уперше за зиму люди прийшли по хліб, а не погрітися.':'Біля брами знову видно сліди. Цього разу вони ведуть від ліхтаря до міста.')
  }
  rival16(card,a)
  archive16(card,a)
@@ -3391,8 +3411,8 @@ function rival16(card,a){
  const note=x=>put65(box,'p',x)
  if(a.rumor!=null){
   const i=a.rumor
-  note(['Хто вирізав твоє ім’я на корі?','Кому залишити хліб на стежці?','Який бік маски повернути до сонця?','Тінь відстала. Що робиш?','Кому довірити таємницю криниці?','Куди відправити лист?'][i])
-  ;[['Покликати Руту','Звірити з міткою Лади'],['Дітям','Крукові'],['Срібний','Чорний'],['Почекати','Позичити їй ліхтар'],['Ясену','Руті'],['До вчорашнього міста','До себе в майбутнє']][i].forEach((x,j)=>option78(box,'rumor16_'+i+j,x,()=>{
+  note(['На дереві два знайомі ініціали. Як дізнатися, хто їх вирізав?','Від каравану відстали діти й Крук. Кому залишиш останній окраєць?','На березі лежить маска. Яким боком повернеш її до сонця?','Тінь відстала. Що робиш?','З криниці чути тихий спів. Кого покличеш послухати?','Лада дає тобі марку, яка дозволяє надіслати лист у минуле чи майбутнє. Кому напишеш?'][i])
+  ;[['Покликати Руту','Звірити з міткою Лади'],['Дітям','Крукові'],['Срібний','Чорний'],['Почекати','Позичити їй ліхтар'],['Ясену','Руті'],['Мешканцям зниклого міста','До себе в майбутнє']][i].forEach((x,j)=>option78(box,'rumor16_'+i+j,x,()=>{
    a.thread=i*2+j;delete a.rumor
    const r=s.bonds[[0,11,1,10,1,11][i]]??={xp:0};r.tale16={i,j,r:s.r};a.replyDay=s.day
   }))
@@ -3400,16 +3420,16 @@ function rival16(card,a){
  if(a.thread!=null)note(echo16(a.thread))
  note(a.last||(a.signal*2>=n?'Лада затрималась біля переправи, допомагаючи людям. Тепер хоче перевірити твоє вміння.':'Лада вже вивчила твої сліди. «Спробуєш обігнати мене без підказок?»'))
  const goal=a.challenge?.goal??a.duels%3
- note(['Виграй без магії','Переможи без зілля','Відкрий бій звичайною атакою'][goal]+' у двох із трьох наступних переможних боїв у лісі. Без ставки, у власному темпі.')
+ note('Лада рахує три наступні перемоги в лісі. '+['Щонайменше двічі переможи без магії.','Щонайменше двічі переможи без зілля.','Принаймні два бої почни зі звичайної атаки.'][goal]+' Ставок немає.')
  if(a.challenge)note('Виконано '+a.challenge.score+'/2 · залишилось боїв '+a.challenge.left)
  else option78(box,'race16','Прийняти виклик',()=>{a.challenge={goal,left:3,score:0}})
 }
 function echo16(i){
- return ['Рута виявила на корі ім’я свого батька.','Лада носить другу половину тієї самої мітки.','Діти намалювали на мосту таємну стежку.','Крук залишив крихти до самої брами.','Маска відкрила відображення міста під водою.','У затінку маски засвітилися зорі.','Тінь наздогнала тебе й вклонилася.','Тінь тепер освітлює тобі шлях.','Ясен чув із криниці голос своєї матері.','Рута впізнала стару пісню переправи.','Лист повернувся з печаткою зниклого міста.','На листі вже є відповідь твоєю рукою.'][i]||''
+ return ['Рута впізнала батьків підпис. Він теж ходив цією стежкою.','Лада носить другу половину тієї самої мітки.','Діти намалювали на мосту таємну стежку.','Крук залишив крихти до самої брами.','Маска відкрила відображення міста під водою.','У затінку маски засвітилися зорі.','Тінь наздогнала тебе й вклонилася.','Тінь тепер освітлює тобі шлях.','Ясен чув із криниці голос своєї матері.','Рута впізнала стару пісню переправи.','Лист повернувся з печаткою зниклого міста.','На листі вже є відповідь твоєю рукою.'][i]||''
 }
 function witness16(i){
  const r=s.bonds[i],v=r?.vow16,m=r?.tale16
- if(m)return (witness16(i)?witness16(i)+' ':'')+'«'+(m.r!==s.r?'Змінилася подоба, але я впізнаю кроки. ':'')+echo16(m.i*2+m.j)+'»'
+ if(m&&echo16(m.i*2+m.j))return '«'+(m.r!==s.r?'Змінилася подоба, але я впізнаю кроки. ':'')+echo16(m.i*2+m.j)+'»'
  if(v&&echoes16[v.n]?.[v.i])return '«'+(s.day>v.day?'Досі згадую нашу пригоду. ':'')+(v.r!==s.r?'Я знаю тебе в обох подобах. ':'')+echoes16[v.n][v.i]+'»'
  return ''
 }
@@ -3437,11 +3457,13 @@ function workshop16(){
 function trek16(a,note,say,act,page,log){
  const trip=a.trip16,day=s.day
  if(!trip){
-  say('Пройди шість перевалів із чотирма зорями. Збережи хоча б одну іскру й не витрать більше харчів, ніж маєш.')
-  note('Новий маршрут кожного ігрового дня. Одна дошка за перше проходження. Повторні спроби безкоштовні.')
+  say('Донеси ліхтар до вежі за 6 переходів. Збери хоча б 4 зорі. Якщо вогонь згасне або забракне їжі, доведеться почати спочатку.')
+  note('Кожна дія займає один перехід, навіть збір ягід. Спроб стільки, скільки захочеш.')
+  if(a.home<7)note(a.passage16===day?'Сьогодні нагорода за маршрут уже твоя.':'За перше проходження сьогодні отримаєш дошку.')
   act('go16','Запалити ліхтар',()=>{a.trip16={step:0,food:6,fire:2,star:0,seed:day%9};a.reply=''})
  }else{
-  note('Перевал '+(trip.step+1)+'/6 · харчі '+trip.food+' · вогонь '+trip.fire+' · зорі '+trip.star)
+  note('Перехід '+(trip.step+1)+'/6 · харчі '+trip.food+' · вогонь '+trip.fire+' · зорі '+trip.star+'/4')
+  note('Залиш хоча б одну іскру. Кожна дія займає один перехід.')
   const deck=[
    ['На перевалі завірюха.','Перечекати в печері','Іти проти вітру'],
    ['Голодна лисиця йде за тобою.','Поділитися їжею','Відігнати смолоскипом'],
@@ -3466,7 +3488,7 @@ function trek16(a,note,say,act,page,log){
     a.reply='Довелося повернутися. Збережи бодай одну іскру й харчі до останнього переходу.';delete a.trip16
    }else if(trip.step===6){
     const win=trip.star>=4
-    a.reply=win?'Вогонь дістався вежі. Зорі склалися у знак.':'Вежу знайдено. Потрібно чотири зорі для відкриття брами.'
+    a.reply=win?'Ліхтар досі горить. Варта впізнає зоряний знак і відчиняє браму.':'Брама не відчинилася. Наступного разу двічі обери дію, що дає зорі.'
     if(win&&a.passage16!==day){
      a.passage16=day;a.treks=(a.treks||0)+1;if(a.home<7){a.build++;a.reply+=' +1 дошка'}
      log(a.reply)
@@ -3474,16 +3496,16 @@ function trek16(a,note,say,act,page,log){
     delete a.trip16
    }else a.reply=['Ліхтар горить яскравіше.','Над стежкою дві зорі.','Ти знаходиш ягоди й відпочиваєш.'][kind]
   }
-  act('food16',room[1]+' · −2 харчів, +1 вогонь',()=>step(0))
-  act('fire16',room[2]+' · −1 харчів, −1 вогонь, +2 зорі',()=>step(1))
-  act('rest16','Збирати ягоди · +1 харчів',()=>{trip.food+=2;step(2)})
+  act('food16',room[1]+' · −2 їжі, +1 вогонь',()=>step(0))
+  act('fire16',room[2]+' · −1 їжа, −1 вогонь, +2 зорі',()=>step(1))
+  act('rest16','Зібрати ягоди · +1 їжа',()=>{trip.food+=2;step(2)})
  }
  page('walk','‹ На стежку')
 }
 const legends16=[
- ['Дзеркало','Хто повторює твої кроки без чобіт?','Тінь','Коваль','Перша тінь відділилась від хранителя.'],
+ ['Дзеркало','Хто повторює твої кроки на сонці й зникає в темряві?','Тінь','Коваль','Перша тінь відділилась від хранителя.'],
  ['Підкова','Чого стає більше, коли ти йдеш?','Слідів','Харчів','Підкови вели з міста, якого тоді не існувало.'],
- ['Дзвіниця','Що повертає голос, але не слова від себе?','Луна','Сніг','Лада почула відповідь через сто років.'],
+ ['Дзвіниця','Хто відгукується в горах твоїм же голосом?','Луна','Сніг','Лада почула відповідь через сто років.'],
  ['Міст','Що зникає, коли його вимовляєш?','Тиша','Камінь','Під мостом тиша зберігала голоси зниклих.'],
  ['Полум’я','Що можна передати, не згасивши своє?','Вогонь','Попіл','Ясен підпалив від однієї іскри ціле небо.'],
  ['Крига','Яка ріка не намочить долонь?','Намальована','Гірська','Карта виявилась ще одним світом.'],
@@ -3909,11 +3931,11 @@ function shades(){
 }
 function saveRoads(){if(guard79)return;try{if(window.Roads)Roads.save(s,L.value);else{const raw=JSON.stringify(s);if(storage.road13!==raw)storage.road13=raw;if(storage.road13Lang!==L.value)storage.road13Lang=L.value}}catch{$('warn').hidden=false;$('warn').textContent='⚠ Local storage unavailable'}}
 for(const rec of `pastime|Досуг|Дозвілля|Pastimes|Rozrywka|Zeitvertreib
-freePlay|Без золота и походов · играй сколько хочешь|Без золота й ходів · грай досхочу|No gold or energy needed · unlimited play|Bez złota i energii · graj bez limitu|Ohne Gold und Energie · unbegrenzt spielen
+freePlay|Без золота и походов · играй сколько хочешь|Грай безкоштовно, навіть коли ходи закінчилися.|No gold or energy needed · unlimited play|Bez złota i energii · graj bez limitu|Ohne Gold und Energie · unbegrenzt spielen
 cardPairs|Парные знаки|Парні знаки|Matching sigils|Pary znaków|Zeichenpaare
 lightRunes|Зажги руны|Запали руни|Light the runes|Zapal runy|Runenlicht
-pairRule|Открой два знака. Найди все шесть пар.|Відкрий два знаки. Знайди всі шість пар.|Reveal two sigils. Find all six pairs.|Odkryj dwa znaki. Znajdź sześć par.|Decke zwei Zeichen auf. Finde alle sechs Paare.
-runeRule|Зажги все руны. Касание меняет руну и соседние по вертикали и горизонтали.|Засвіти всі руни. Дотик перемикає руну й сусідні по вертикалі та горизонталі.|Light every rune. Tap to toggle it and its horizontal and vertical neighbours.|Zapal wszystkie runy. Dotyk przełącza runę i jej sąsiadów w pionie i poziomie.|Entzünde alle Runen. Tippen schaltet auch die direkten Nachbarn oben, unten, links und rechts um.
+pairRule|Открой два знака. Найди все шесть пар.|Відкривай по два знаки. Однакові залишаться відкритими. Знайди всі 6 пар.|Reveal two sigils. Find all six pairs.|Odkryj dwa znaki. Znajdź sześć par.|Decke zwei Zeichen auf. Finde alle sechs Paare.
+runeRule|Зажги все руны. Касание меняет руну и соседние по вертикали и горизонтали.|Запали всі руни. Кожен дотик перемикає обрану руну та її сусідок зверху, знизу, ліворуч і праворуч.|Light every rune. Tap to toggle it and its horizontal and vertical neighbours.|Zapal wszystkie runy. Dotyk przełącza runę i jej sąsiadów w pionie i poziomie.|Entzünde alle Runen. Tippen schaltet auch die direkten Nachbarn oben, unten, links und rechts um.
 playPrize|Победы с наградой сегодня|Перемоги з нагородою сьогодні|Rewarded wins today|Nagrodzone wygrane dziś|Prämiensieg heute
 playBest|Рекорд|Рекорд|Best|Rekord|Bestwert
 playSteps|Попытки|Спроби|Attempts|Próby|Versuche
@@ -3929,23 +3951,23 @@ for(const rec of `outdoors|Природа|Природа|Outdoors|Przyroda|Natur
 sideTrips|Приключения|Пригоди|Adventures|Przygody|Abenteuer
 otherJobs|Ещё дела|Інші справи|Other activities|Inne zajęcia|Weitere Aktivitäten
 pondGame|Рыбалка|Риболовля|Fishing|Wędkowanie|Angeln
-fifteenGame|Карты · 15|Карти · 15|Cards · 15|Karty · 15|Karten · 15
+fifteenGame|Карты · 15|Три карти|Cards · 15|Karty · 15|Karten · 15
 chestGame|Поиск сокровищ|Пошук скарбів|Treasure hunt|Poszukiwanie skarbu|Schatzsuche
 leavesGame|Сбор трав|Збирання трав|Herb gathering|Zbieranie ziół|Kräutersuche
 diceGame|Кости|Кості|Dice|Kości|Würfel
 ruinGame|Раскопки|Розкопки|Excavation|Wykopaliska|Ausgrabung
 albumTitle|Коллекция|Колекція|Collection|Kolekcja|Sammlung
-pondRule|Подтяни рыбу 5 раз. Ослабь леску перед перегрузкой, иначе рыба уйдёт.|Підтягни рибу 5 разів. Послаб волосінь до перевантаження, інакше риба зірветься.|Reel in 5 times. Ease the line before it overloads or you lose the fish.|Przyciągnij rybę 5 razy. Poluzuj żyłkę przed przeciążeniem, inaczej ryba ucieknie.|Ziehe 5-mal ein. Lockere die Schnur vor Überlastung, sonst entkommt der Fisch.
+pondRule|Подтяни рыбу 5 раз. Ослабь леску перед перегрузкой, иначе рыба уйдёт.|Підтягни рибу 5 разів. Стеж за натягом. Якщо він перевищить 6, риба зірветься. Вчасно послаблюй волосінь.|Reel in 5 times. Ease the line before it overloads or you lose the fish.|Przyciągnij rybę 5 razy. Poluzuj żyłkę przed przeciążeniem, inaczej ryba ucieknie.|Ziehe 5-mal ein. Lockere die Schnur vor Überlastung, sonst entkommt der Fisch.
 reelIn|Подтянуть|Підтягнути|Reel in|Zwijaj|Einholen
 slacken|Ослабить|Послабити|Ease line|Poluzuj|Lockern
 strain|Натяжение|Натяг|Tension|Napięcie|Spannung
-fifteenRule|Выбери три карты с суммой 15. Коснись ещё раз, чтобы снять выбор.|Вибери три карти із сумою 15. Торкнись ще раз, щоб зняти вибір.|Select three cards totalling 15. Tap again to deselect.|Wybierz trzy karty o sumie 15. Dotknij ponownie, aby odznaczyć.|Wähle drei Karten mit Summe 15. Erneut tippen zum Abwählen.
-chestRule|Найди клад. Число показывает расстояние по клеткам без диагоналей.|Знайди скарб. Число показує відстань у клітинках без діагоналей.|Find the treasure. Numbers show the distance in squares, without diagonals.|Znajdź skarb. Liczby podają odległość w polach bez przekątnych.|Finde den Schatz. Die Zahlen zeigen die Entfernung in Feldern ohne Diagonalen.
-leavesRule|Запомни цветы, спрячь их и собери все четыре. Ошибка откроет их снова.|Запам’ятай квіти, сховай їх і збери всі чотири. Помилка відкриє їх знову.|Remember the flowers, hide them and pick all four. A mistake reveals them again.|Zapamiętaj kwiaty, ukryj je i zbierz wszystkie cztery. Błąd odkryje je ponownie.|Merke dir die Blumen, verdecke sie und pflücke alle vier. Ein Fehler deckt sie wieder auf.
+fifteenRule|Выбери три карты с суммой 15. Коснись ещё раз, чтобы снять выбор.|Знайди три карти, які разом дають 15. Щоб відкласти вибрану карту, торкнися її ще раз.|Select three cards totalling 15. Tap again to deselect.|Wybierz trzy karty o sumie 15. Dotknij ponownie, aby odznaczyć.|Wähle drei Karten mit Summe 15. Erneut tippen zum Abwählen.
+chestRule|Найди клад. Число показывает расстояние по клеткам без диагоналей.|Торкнися клітинки. Число покаже, скільки кроків звідси до скарбу. Рахуй лише кроки вгору, вниз і вбік.|Find the treasure. Numbers show the distance in squares, without diagonals.|Znajdź skarb. Liczby podają odległość w polach bez przekątnych.|Finde den Schatz. Die Zahlen zeigen die Entfernung in Feldern ohne Diagonalen.
+leavesRule|Запомни цветы, спрячь их и собери все четыре. Ошибка откроет их снова.|Запам’ятай, де ростуть чотири квітки. Сховай їх і торкнися цих місць. Якщо помилишся, квіти знову стануть видимі.|Remember the flowers, hide them and pick all four. A mistake reveals them again.|Zapamiętaj kwiaty, ukryj je i zbierz wszystkie cztery. Błąd odkryje je ponownie.|Merke dir die Blumen, verdecke sie und pflücke alle vier. Ein Fehler deckt sie wieder auf.
 coverHerbs|Скрыть цветы|Сховати квіти|Hide flowers|Ukryj kwiaty|Blumen verdecken
-diceRule|Набери 13 или больше за три броска. Коснись костей, которые хочешь оставить.|Набери 13 або більше за три кидки. Торкнися костей, які хочеш залишити.|Score at least 13 in three rolls. Tap dice to keep them.|Zdobądź 13 lub więcej w trzech rzutach. Dotknij kości, które chcesz zatrzymać.|Erreiche mindestens 13 in drei Würfen. Tippe Würfel an, um sie zu behalten.
+diceRule|Набери 13 или больше за три броска. Коснись костей, которые хочешь оставить.|Маєш три кидки, щоб набрати хоча б 13 очок. Торкнися костей, які хочеш залишити. Решту кинь ще раз.|Score at least 13 in three rolls. Tap dice to keep them.|Zdobądź 13 lub więcej w trzech rzutach. Dotknij kości, które chcesz zatrzymać.|Erreiche mindestens 13 in drei Würfen. Tippe Würfel an, um sie zu behalten.
 diceRoll|Бросить|Кинути|Roll|Rzuć|Würfeln
-ruinRule|Собери плиту от 1 до 9 слева направо, ряд за рядом. Коснись двух частей, чтобы поменять их местами.|Склади плиту від 1 до 9 зліва направо, ряд за рядом. Торкнися двох уламків, щоб поміняти їх місцями.|Restore the tablet from 1 to 9, left to right in rows. Tap two pieces to swap them.|Ułóż tablicę od 1 do 9 rzędami od lewej. Dotknij dwóch części, aby je zamienić.|Ordne die Tafel von 1 bis 9 zeilenweise von links. Tippe zwei Teile zum Tauschen an.
+ruinRule|Собери плиту от 1 до 9 слева направо, ряд за рядом. Коснись двух частей, чтобы поменять их местами.|Розклади числа від 1 до 9 по рядках, починаючи з лівого верхнього кута. Торкнися двох плиток, щоб поміняти їх місцями.|Restore the tablet from 1 to 9, left to right in rows. Tap two pieces to swap them.|Ułóż tablicę od 1 do 9 rzędami od lewej. Dotknij dwóch części, aby je zamienić.|Ordne die Tafel von 1 bis 9 zeilenweise von links. Tippe zwei Teile zum Tauschen an.
 retryFree|Попробуй ещё раз бесплатно|Спробуй ще раз безкоштовно|Try again for free|Spróbuj ponownie za darmo|Kostenlos erneut versuchen
 set0|Ключ,Печать,Чаша,Диадема,Корона|Ключ,Печатка,Чаша,Діадема,Корона|Key,Seal,Chalice,Diadem,Crown|Klucz,Pieczęć,Kielich,Diadem,Korona|Schlüssel,Siegel,Kelch,Diadem,Krone
 set1|Искра,Уголь,Пламя,Заря,Солнце|Іскра,Жарина,Полум’я,Зоря,Сонце|Spark,Ember,Flame,Dawn,Sun|Iskra,Żar,Płomień,Świt,Słońce|Funke,Glut,Flamme,Morgenrot,Sonne
@@ -4151,12 +4173,12 @@ const stages15=['Намет','Табір','Хатина','Дім','Маєток'
 const beasts15=['Ворон','Вовченя','Бісеня','Дракончик']
 const scenesRoad15=['Розбите колесо','Ключ без дверей','Гість у шкаралупі','Шість відбитків','Податок на чудеса','Брама без варти']
 const forms15=[
- ['На міській печатці знайомий почерк. Твоя рука сама виводить забутий підпис.','Підписати грамоту','Міський архів відкриває книгу з твоїм ім’ям на кожній сторінці.'],
+ ['У книзі мешканців притулку бракує одного підпису. Поряд із порожнім рядком стоїть твоє ім’я.','Розписатися в книзі','Писар звіряє підпис зі старим записом. «Збігається. За сто років почерк анітрохи не змінився».'],
  ['Дуб шепоче ім’я того, хто вирізав першу руну. Воно твоє.','Відповісти дубові','З коріння виринає ключ від саду, який ти колись посадив у чужій подобі.'],
- ['Твій пульс збігається з ударами ковадла під горою.','Викувати відсутню ланку','Майстер упізнає твій удар молота й повертає родове тавро.'],
- ['Старий барабан скликає загін, який присягав тобі в іншому житті.','Вибити ритм перемир’я','Загони з обох берегів складають барабани в перший міст.'],
- ['Побачивши роги, священник збирає валізу. «Знов перевірка знизу?»','Запропонувати придбати храм','Він продає тобі дзвін. Чек виписаний на твоє ім’я за сто років до народження.'],
- ['Ти не відбиваєшся в озері. Зате з води дивиться колишнє обличчя.','Обмінятися спогадами','Відображення дарує тобі свій останній схід сонця.']
+ ['Коваль ніяк не може підвісити печатку. У ланцюжку бракує однієї ланки.','Викувати відсутню ланку','Майстер упізнає твій удар молота й повертає родове тавро.'],
+ ['Старий барабан скликає загін, який присягав тобі в іншому житті.','Вибити ритм перемир’я','На другому березі відповідають тим самим ритмом. Обидва загони пропускають дітей до переправи.'],
+ ['Побачивши роги, священник збирає валізу. «Знов перевірка знизу?»','Попросити старий дзвін для притулку','Священник дістає стару розписку. «Ви за нього ще сто років тому заплатили. Забирайте вже».'],
+ ['Ти не відбиваєшся в озері. Зате з води дивиться колишнє обличчя.','Показати відображенню мітку','З води піднімається долоня з такою самою міткою. На березі залишається мокра печатка.']
 ]
 const memories15={gift:'Твоє зілля врятувало мене в дорозі.',inn:'Досі згадую той вечір у твоїй таверні.',job:'Ти тримаєш слово. Я пам’ятаю виконане доручення.',wheel:'Без тебе мій віз досі стояв би в багнюці.',trail:'Я пам’ятаю, як ти пішов слідом за злодієм. Колесо довелось лагодити самій.',mercy:'Ти дав мені другий шанс біля мосту. Тепер я охороняю його.',jail:'Після тієї ночі у в’язниці я навчився ходити без брязкоту ключів.',bell:'Твій дзвін досі кличе нас до брами.',garden:'Під нашою яблунею вже ночують подорожні.'}
 function remember15(i,key){
@@ -4166,8 +4188,9 @@ function remember15(i,key){
 }
 function recall15(i){
  const past=s.bonds[i]?.past15,m=past?.at?.(-1)
- if(!m||!Object.hasOwn(memories15,m.key))return witness16(i)
- return '«'+(m.r!==s.r?'Інше обличчя, та голос той самий. ':'')+memories15[m.key]+'»'
+ const recent=witness16(i)
+ if(!m||!Object.hasOwn(memories15,m.key))return recent
+ return '«'+(m.r!==s.r?'Інше обличчя, та голос той самий. ':'')+memories15[m.key]+'»'+(recent?' '+recent:'')
 }
 function caption15(){
  const a=s.road15
@@ -4183,7 +4206,7 @@ function start15(){
 function journey15(){
  const a=s.road15,box=$('tabletop')
  table79=-1
- const add=tablePage(a.page==='camp'?'Вогні за брамою':a.page==='walk'?'Вільна стежка':a.page==='book'?'Книга вогню':caption15())
+ const add=tablePage(a.page==='camp'?'Вогні за брамою':a.page==='walk'?'Вільна стежка':a.page==='book'?'Спогади':a.page==='trek16'?'Стежка ліхтаря':scenesRoad15[a.chapter])
  box.dataset.screen='road15'
  const note=x=>add('small',x),say=x=>add('p',x)
  const log=x=>{a.log=[x,...a.log].slice(0,12)}
@@ -4201,42 +4224,44 @@ function journey15(){
   say('Рута завмирає. «Покажи долоню… Та сама мітка! Я впізнала б тебе й у подобі гусака».')
   act('recognize','Розповісти про переродження',()=>{log(raceName(a.before)+' → '+raceName(s.r)+' · мітка залишилася');delete a.before})
  }else if(a.page==='plot'&&a.chapter<6){
-  note('Розділ '+(a.chapter+1)+' з 6 · '+stages15[a.home]+' · доля залежить від вибору')
+  note('Розділ '+(a.chapter+1)+' з 6 · За цей розділ отримаєш дошку.')
   if(a.chapter===0){
-   say('На мосту перекинувся віз Рути. Між дошками блимає яйце, а хлопець у чужих чоботях тікає з ключем. «Лови! Тільки не яйце!»')
+   say('На мосту тріснуло колесо. Руту придавило возом, з кошика викотилося велике тепле яйце. Поки ти ловиш його, якийсь хлопець хапає ключ із Рутиного пояса й дає драла.')
    choice('wheel','Витягнути Руту з-під воза',()=>{a.help=true;memory(0,'wheel')})
    choice('chase','Наздогнати хлопця',()=>{a.help=false;memory(0,'trail')})
   }else if(a.chapter===1){
-   say(a.help?'Рута показує короткий шлях. Під мостом Крук гріє руки над порожнім казанком.':'Хлопець перечіплюється через завеликі чоботи. Це Крук. З мосту долинає сердите бурчання Рути.')
-   say('«Ключ від сиротинця. Вони замкнули його ззовні». На ключі вигравірувано твою мітку.')
+   say(a.help?'Рута обтрушує спідницю. «Та це ж Крук із притулку! Ходімо, знаю, де він ховається». Під мостом хлопець сам простягає вам ключ.':'Хлопець перечіплюється через завеликі чоботи. «Я Крук, із притулку. Тільки послухай!» На мосту візники вже допомагають Руті.')
+   say('«Сторож замкнув дітей у притулку й десь подівся. А в Рути є запасний ключ». На ключі та сама мітка, що й у тебе на долоні.')
    choice('mercy','Повірити Крукові й відчинити двері разом',()=>{a.mercy=true;memory(11,'mercy')})
    choice('jail','Покликати варту й забрати ключ',()=>{a.mercy=false;memory(11,'jail')})
   }else if(a.chapter===2){
-   say((a.mercy?'Крук виводить малечу.':'Варта звільняє дітей і забирає Крука.')+' Яйце розколюється на чотири тіні. Лише одна стане твоїм супутником.')
-   beasts15.forEach((x,i)=>choice('pet'+i,x+' · '+['підказує шлях','читає сліди','розуміє жарти духів','освітлює руїни'][i],()=>{a.pet=i;log('Зі шкаралупи виринає '+x)}))
+   say((a.mercy?'Крук виводить малечу.':'Варта звільняє дітей і забирає Крука.')+' У тебе в руках тріскає яйце. На стіні з’являються чотири тіні. Діти навперебій радять, кого взяти з собою. Кого покличеш?')
+   note('Супутник підкаже відповідь у своїх випробуваннях.')
+   beasts15.forEach((x,i)=>choice('pet'+i,x+' · '+['полювання й підземелля','руїни','тренування','загадки привидів'][i],()=>{a.pet=i;log('Зі шкаралупи виринає '+x)}))
   }else if(a.chapter===3){
-   say('На дверях шість слідів однієї долоні. Клятва звучить мовою твого теперішнього народу.')
+   say('На дверях притулку шість заглибин для печаток. Рута прикладає ключ до однієї з них. «Кожен народ залишає тут свій знак. Твоя черга».')
    say(forms15[s.r][0])
    choice('mark',forms15[s.r][1],()=>{a.marks|=1<<s.r;log(forms15[s.r][2])})
    choice('seal','Залишити двері відчиненими для інших',()=>{a.open=true;log('Прихисток для всіх подоб')})
   }else if(a.chapter===4){
    say(a.open?'За тобою заходить ціла черга змерзлих духів.':a.log[0])
-   say('Збирач податків вимагає мито за диво. «Птахів не рахуємо, але якщо дихає вогнем — то вже кузня».')
+   say('Поки ви ставите намети, писар уже дістав рахівницю. «За табір платять усі. Звільнені лише храми й сади». Рута коситься на саджанець яблуні.')
    choice('bell','Оголосити табір храмом',()=>{a.bell=true;memory(1,'bell')})
-   choice('garden','Посадити яблуню й записати духів садівниками',()=>{a.bell=false;memory(1,'garden')})
+   choice('garden','Посадити яблуню й записати табір як сад',()=>{a.bell=false;memory(1,'garden')})
   }else{
-   say((a.mercy?'Крук тримає браму проти тіней.':'Крук утік із в’язниці й вимагає ключ в обмін на допомогу.')+(a.help?' Рута приводить караван.':' Віз Рути досі на мосту.')+(a.bell?' За стінами б’є дзвін.':' Духи ховають дітей у саду.'))
+   say((a.mercy?'Уночі з річки лізуть тіні. Крук підпирає браму плечем і просить ключ, щоб замкнути її.':'Із річки лізуть тіні. Крук утік з-під варти й пропонує замкнути браму. Чи довіриш йому ключ?')+(a.help?' Рута приводить караван.':' Віз досі без колеса, зате біля берега є пліт.')+(a.bell?' Дзвін будить увесь табір.':' Діти чекають під яблунею.'))
    choice('gate',a.mercy?'Довірити Крукові варту':'Повернути Крукові ключ',()=>{a.guard=true;log(a.mercy?'Варта Крука врятувала міст':'Примирення біля брами');remember15(11,'mercy')})
    choice('boat',a.help?'Вивезти дітей караваном':'Переправити дітей плотом',()=>{a.guard=false;a.breachDay=s.day;a.breachWins=soul16().wins;log(a.help?'Дорога Рути':'Братство ріки')})
   }
-  page('camp','До табору · дощок '+a.build)
+  page('camp','До табору · Дошки у запасі — '+a.build)
  }else if(a.page==='book'){
   if(a.pet!=null)note(beasts15[a.pet]+' · '+['показує шлях у лісі','винюхує прохід у руїнах','бачить хитрощі на тренуванні','відгадує загадки привидів'][a.pet])
   for(const i of [0,1,11])if(recall15(i))note(pname(i)+' · '+recall15(i))
+  note('Після переродження повернися до табору в іншій подобі. Кожен народ має свою печатку. Зібрані залишаться з тобою.')
   note('Перша подоба · '+raceName(a.origin)+' · печатки '+bitCount(a.marks)+'/6')
   races.forEach((_,i)=>{if(a.forms&(1<<i))note(raceName(i)+(a.marks&(1<<i)?' ✓':''))})
   for(const x of a.log)say(x)
-  page('camp','‹ До вогню')
+  page('camp','‹ До табору')
  }else if(a.page==='trek16'){
   if(a.reply)say(a.reply)
   trek16(a,note,say,act,page,log)
@@ -4244,65 +4269,83 @@ function journey15(){
   if(a.reply)say(a.reply)
   if(a.trial!=null){
    const puzzles=[
-    ['Полювання','Після дощу на глині лишилися парні копитця. Далі суха трава прим’ята до струмка.',['Стежити за гіллям','Іти до води','Шукати пір’я'],1,'Козуля виводить тебе до схованки лісника.'],
-    ['Руїни','Руна велить пройти крізь те, що росте, коли сонце сідає.',['Тінь','Ворота','Дим'],0,'За тінню від стіни є ціла вулиця.'],
-    ['Тренування','Суперник стомився, проте зумисне залишив бік відкритим.',['Кинутись уперед','Заплющити очі','Виманити його хибним рухом'],2,'Вчитель вклоняється. Тепер твоя черга викладати.'],
-    ['Нічна зустріч','Привид просить назвати те, що можна віддати й дотримати.',['Обіцянку','Чобіт','Мідяк'],0,'Привид обіцяє повернути лівий чобіт.'],
-    ['Підземелля','На стіні ключі з двома, трьома та п’ятьма зубцями. Далі сума двох останніх.',['Сім','Вісім','Десять'],1,'У скрині лежить перше перо літописця.']]
+    ['Полювання','Козуля залишила сліди на мокрій глині. Далі видно лише смугу прим’ятої трави аж до струмка. Куди підеш?',['Стежити за гіллям','Іти до води','Шукати пір’я'],1,'Козуля виводить тебе до схованки лісника.'],
+    ['Руїни','На воротах написано «Шукай прохід там, де під вечір довшає те, що відкидає стіна». Що це?',['Тінь','Ворота','Дим'],0,'За тінню від стіни є ціла вулиця.'],
+    ['Тренування','Суперник удає, що стомився. Він чекає, поки ти кинешся вперед. Як змусити його видати задум?',['Кинутись уперед','Заплющити очі','Виманити його хибним рухом'],2,'Вчитель вклоняється. Тепер твоя черга викладати.'],
+    ['Нічна зустріч','Привид загородив дорогу. «Що можна дати, а потім виконати? Відгадаєш — пропущу».',['Обіцянку','Чобіт','Мідяк'],0,'Привид обіцяє повернути лівий чобіт.'],
+    ['Підземелля','На стіні висять ключі з 2, 3 і 5 зубцями. На кожному наступному стільки зубців, скільки на двох попередніх разом. Скільки на четвертому?',['Сім','Вісім','Десять'],1,'У скрині лежить перше перо літописця.']]
    const q=puzzles[a.trial]
    note(q[0]);say(q[1])
    if(a.pet!=null&&(a.pet===a.trial%4||bitCount(a.trials)+(a.care||0)>=6))note(beasts15[a.pet]+' підказує · '+q[2][q[3]])
    q[2].forEach((x,i)=>act('answer'+i,x,()=>{
     if(i!==q[3]){a.reply='Не спрацювало. Спробуй інакше.';return}
-    a.reply=q[4];if(!(a.trials&1<<a.trial)){a.trials|=1<<a.trial;a.build++;log(q[4])}delete a.trial
+    a.reply=q[4];if(!(a.trials&1<<a.trial)){a.trials|=1<<a.trial;a.build++;a.reply+=' +1 дошка';log(q[4])}delete a.trial
    }))
   }else{
+   note('За кожне з п’яти випробувань отримаєш дошку один раз. Пройдені позначено ✓. Стежка ліхтаря має окрему щоденну нагороду.')
    page('trek16',a.trip16?'Продовжити перехід':'Стежка ліхтаря · 6 переходів')
    ;['Полювання','Руїни','Тренування','Зустріч','Підземелля'].forEach((x,i)=>act('trail'+i,x+(a.trials&1<<i?' ✓':' · +1 дошка'),()=>{a.trial=i;a.reply=''}))
   }
-  page('camp','‹ До вогню')
+  page('camp','‹ До табору')
  }else{
   const cost=costs15[a.home]
   if(art){
    const el=add('div','');campPic15(el,s.r,a.home)
    if(s.soul16?.craft){el.dataset.craft16=s.soul16.craft;el.textContent=['','✧    ✦    ✧','✧    ♜    ✧','✧    ♜    ✧    ✵'][s.soul16.craft]}
   }
-  note(stages15[a.home]+' · дощок '+a.build+(a.pet!=null?' · '+beasts15[a.pet]:''))
-  if(a.chapter===6)say((a.guard?'Крук тримає варту.':a.help?'Рута водить каравани.':'Діти заснували Братство ріки.')+(a.bell?' Щовечора лунає дзвін.':' Сад приймає мандрівників.'))
+  const age=bitCount(a.trials)+(a.care||0)
+  note(stages15[a.home]+(a.pet==null?'':' · '+beasts15[a.pet]+' ('+(age<2?'маля':age<6?'слідопит':'вірний провідник')+')')).className='campMeta'
   if(a.chapter<6)page('plot','Продовжити · '+scenesRoad15[a.chapter])
   if(a.reply)say(a.reply)
   if(a.pet!=null){
    const grown=bitCount(a.trials)+(a.care||0)
    const animal=beasts15[a.pet]
-   note(animal+' · '+(grown<2?'маля':grown<6?'слідопит':'вірний провідник'))
+
    if(a.fed!==s.day&&grown<6)act('tend',['Навчити ворона свистіти','Погратися з вовченям','Розповісти бісеняті небилицю','Навчити дракончика запалювати вогонь'][a.pet],()=>{
     a.fed=s.day;a.care=(a.care||0)+1;a.reply=animal+' тепер довіряє тобі більше.'
    })
   }
-  if(cost>a.build)note('Далі · '+stages15[a.home+1]+' · потрібно дощок '+cost+'. Обирай Вільну стежку або інші розваги. До 3 дощок за перемоги в іграх на ігровий день.')
   const progress=groundwork16(a)
-  if(cost&&progress<stages16[a.home])note('Розвиток '+progress+'/'+stages16[a.home]+' · проходь історії, досліджуй стежки або здобувай перемоги.')
-  if(a.build>=cost&&progress>=stages16[a.home])act('build','Збудувати · '+stages15[a.home+1]+' · дощок '+cost,()=>{a.build-=cost;a.home++;a.reply='Готово · '+stages15[a.home]})
+  if(cost){
+   const block=add('div','');block.className='build161'
+   add('b',stages15[a.home+1]+' · Дошки '+a.build+'/'+cost,null,null,block)
+   const bar=add('progress','',null,null,block);bar.max=cost;bar.value=Math.min(cost,a.build);bar.setAttribute('aria-label','Дошки для будівництва')
+   const info=x=>add('small',x,null,null,block)
+   if(a.build<cost){
+    const left=3-(a.woodDay===s.day?a.paid||0:0)
+    if(a.trials!==31)info('За кожне нове випробування на Вільній стежці дають дошку.')
+    if(left)info('По дошці за перемогу в мінііграх. На сьогодні лишилося '+left+'.')
+    else if(a.passage16!==s.day)info('Обери «Стежку ліхтаря» і дістанься вежі, щоб отримати ще одну дошку.')
+    else if(a.trials===31)info(a.chapter<6?'Продовж історію, щоб отримати дошку.':'Нові завдання й нагороди за ігри з’являться наступного ігрового дня.')
+   }
+   if(progress<stages16[a.home])info('Розвиток '+progress+'/'+stages16[a.home]+'. +1 за нове випробування, розділ або 4 перемоги в лісі.')
+  }
+  if(a.build>=cost&&progress>=stages16[a.home])act('build','Збудувати · '+stages15[a.home+1]+' · дощок '+cost,()=>{a.build-=cost;a.home++;a.reply='Будівництво завершено!'})
   if(a.chapter>=4&&!(a.marks&1<<s.r)){
    say(forms15[s.r][0]);act('echo',forms15[s.r][1],()=>{a.marks|=1<<s.r;a.reply=forms15[s.r][2];log(a.reply)})
   }
   const news=[
-   ['Розлилася ріка. Кому віддати човен?','Рута','Крук','Караван привіз хліб','Варта врятувала переправу'],
-   ['На площі зникла тінь ратуші.','Шукати під ліжком мера','Розпитати духів','Мер повернув навіть зайву тінь','Духи відкрили театр тіней'],
-   ['З гір котиться грім. Під мостом дракон.','Дати йому ім’я','Влаштувати концерт','Дракон став листоношею','У місті з’явився басист'],
-   ['До брами стукає нічний караван.','Запросити під дах','Запалити маяк','На площі відкрився нічний базар','До міста повернулись рибалки']]
+   ['Річка затопила переправу. Рута просить човен для пекаря, а Крук хоче забрати з острова вартових. Кому допоможеш?','Перевезти хліб для Рути','Забрати вартових','Рута роздала хліб усім, хто застряг біля переправи.','Крук зняв вартових з острова перед самою повінню.'],
+   ['З ратуші зникла тінь. Мер каже, що вночі під його ліжком хтось чхав.','Зазирнути під ліжко мера','Розпитати духів','З-під ліжка вилізли дві тіні. Другу мер просить не записувати в протокол.','Духи позичили тінь для вистави. Увесь перший ряд уже викупила міська рада.'],
+   ['Під мостом реве дракон. Бідолаха застряг між двома опорами, а коли хтось підходить, починає панікувати.','Заспокоїти й допомогти вибратися','Зіграти йому на сопілці','Дракон вибрався й тепер обходить міст стороною. Надто вже вузький.','Дракон виліз на звук сопілки. Тепер у міському хорі є бас.'],
+   ['Біля брами торговці з нічного каравану. У тумані вони загубили останні два вози.','Прихистити торговців до ранку','Запалити маяк для тих, хто відстав','Поки торговці чекали на решту возів, на площі відкрився нічний базар.','На світло вийшли обидва вози й троє рибалок, яких шукали з четверга.']]
   const event=news[s.day%news.length]
-  if(a.decision)note('Вісті · '+a.decision)
   if(a.chapter===6&&!a.guard&&!a.mercy&&a.rivalDay!==s.day){
    say(a.rival?'Крук знову зібрав зграю. На мосту вимагають мито.':'На воротах записка від Крука. «Ти замкнув мене в клітці. Твоя черга».')
    if(s.day>(a.breachDay??-1)||soul16().wins>=(a.breachWins||0)+4)act('parley','Запросити Крука за спільний стіл',()=>{a.guard=true;a.rival=false;memory(11,'mercy');a.reply='Крук знімає каптур. Міст знову вільний.'})
    if(s.day===a.breachDay&&soul16().wins<(a.breachWins||0)+4)note('Крук поки не готовий говорити. Дай йому добу або здобудь 4 перемоги в лісі.')
    act('rival','Провести караван в обхід',()=>{a.rival=true;a.rivalDay=s.day;a.reply='Сьогодні караван у безпеці. Крук зник у тумані.'})
   }
-  if(a.newsDay!==s.day){say(event[0]);for(let i=1;i<=2;i++)act('news'+i,event[i],()=>{a.lastDay=a.newsDay=s.day;if(a.home<7)a.build++;a.decision=event[i+2];log(a.decision);a.reply=''})}
-  page('walk','Вільна стежка · '+bitCount(a.trials)+'/5')
+  if(a.newsDay!==s.day){say(event[0]);if(a.home<7)note('За будь-який вибір отримаєш дошку.');for(let i=1;i<=2;i++)act('news'+i,event[i],()=>{a.lastDay=a.newsDay=s.day;if(a.home<7)a.build++;a.decision=event[i+2];log(a.decision);a.reply=a.decision+(a.home<7?' +1 дошка':'')})}
+  page('walk','Вільна стежка · Випробування '+bitCount(a.trials)+'/5')
   if(a.chapter===6&&a.marks===63)note('✦ Шість облич, одна душа · усі народи визнали варту брами.')
-  page('book','Спогади · '+bitCount(a.marks)+'/6 печаток')
+  page('book','Спогади · Печатки '+bitCount(a.marks)+'/6')
+  if(a.chapter===6||a.decision){
+   const d=add('details','');d.className='campStory161'
+   add('summary','Новини поселення',null,null,d)
+   if(a.chapter===6)add('p',(a.guard?'Крук щоночі обходить браму з ключем на шиї.':a.help?'Рута знову водить каравани через міст.':'Діти навчилися в’язати плоти й назвали себе Братством ріки.')+(a.bell?' На заході сонця дзвін скликає всіх до вечері.':' Під яблунею тепер ночують подорожні.'),null,null,d)
+   if(a.decision)add('small',a.decision,null,null,d)
+  }
  }
  act('exit','‹ Інші розваги',()=>{a.page='';a.reply=''})
  saveRoads()
@@ -4315,7 +4358,7 @@ function tableMenu(){table79=-1;
  $('tabletop').dataset.screen='menu'
  $('tabletop').dataset.day=String(s.day)
  if(s.turns&&s.place!=='tavern')add('button',t('wild')+' · '+s.turns+'/'+dailyTurns77,'resumeWild',()=>{$('tabletop').close();openPage('wild')})
- add('small',t('freePlay'));add('button',caption15(),'road15',()=>start15())
+ add('small',t('freePlay'));add('button',s.road15?.chapter===6?'Повернутися в табір':(s.road15?.chapter?'Продовжити · ':'')+scenesRoad15[s.road15?.chapter||0],'road15',()=>start15())
  function section(key,items){
  const el=add('details','',key)
  el.setAttribute('name','pastimeSections')
@@ -4334,7 +4377,8 @@ function tableMenu(){table79=-1;
  if(s.tableWins[i])b.insertAdjacentHTML('beforeend','<small>'+t('level')+' '+albumSize(i)+' · '+t('playScore')+' '+s.tableWins[i]+(s.tableBest[i]?' · '+t('playBest')+' '+s.tableBest[i]:'')+'</small>')
  }
  })
- add('small',t('playPrize')+' · '+tablePaid()+'/3'+(tablePaid()<3?' · +5 ⬡':''))
+ if(+L.value===1)add('small',tablePaid()<3?'За перші три перемоги в іграх дають по 5 ⬡. Перемог із нагородою — '+tablePaid()+' з 3.':'Сьогодні всі три нагороди золотом уже твої. Можна грати далі.')
+ else add('small',t('playPrize')+' · '+tablePaid()+'/3'+(tablePaid()<3?' · +5 ⬡':''))
  if(tableTotal()){
  const book=section('albumTitle')
  tableKeys.forEach((key,i)=>{
@@ -4395,7 +4439,8 @@ function tableWin(i,round){
  if(albumRanks.includes(s.tableWins[i]))add('p','✦ '+albumItems(i).at(-1)+' · '+t('level')+' '+albumSize(i))
  const opened=tableTotal()+1
  if(opened<tableKeys.length)add('small',t('foundNew')+' · '+t(groupNames[tableGroups.findIndex(group=>group.includes(opened))])+' → '+t(tableKeys[opened]))
- add('small',t('playPrize')+' · '+s.tablePaid+'/3')
+ if(+L.value===1)add('small',tablePaid()<3?'За перші три перемоги в іграх дають по 5 ⬡. Перемог із нагородою — '+tablePaid()+' з 3.':'Сьогодні всі три нагороди золотом уже твої. Можна грати далі.')
+ else add('small',t('playPrize')+' · '+s.tablePaid+'/3')
  add('button',t('playAgain'),'again',()=>startTable(i))
  add('button',t('pastime'),'tableMenu',tableMenu)
 }
@@ -6014,10 +6059,10 @@ expenses|Расходы|Витрати|Expenses|Koszty|Kosten
 seat|Проверка каждые 10 мин|Перевірка кожні 10 хв|Every 10 min|Co 10 min|Alle 10 Min.
 mealInfo|Гость покупает одну порцию за 4 монеты, пока есть еда. Запасы пополняются во владениях.|Гість купує одну порцію за 4 монети, поки є їжа. Готуй у володіннях.|Each guest buys one meal for 4 coins while supplies last. Cook at your estate.|Gość kupuje porcję za 4 monety do wyczerpania zapasów. Gotuj w posiadłości.|Jeder Gast kauft eine Portion für 4 Münzen, solange der Vorrat reicht. Koche im Anwesen.
 roadTitle|Встреча в пути|Зустріч у дорозі|On the road|W drodze|Unterwegs
-road0|У торговца сломалась ось. Он предлагает на выбор травы или деньги за помощь.|У купця зламалася вісь. За допомогу він пропонує трави або гроші.|A merchant broke an axle. For your help he offers herbs or coin.|Kupiec złamał oś. Za pomoc daje zioła lub monety.|Ein Händler hat Achsbruch. Für Hilfe bietet er Kräuter oder Münzen.
-road1|Белый олень зовёт к источнику. В траве блестит осколок.|Білий олень веде до джерела. У траві блищить уламок.|A white stag leads you to a spring. A shard glints in the grass.|Biały jeleń prowadzi do źródła. W trawie błyszczy odłamek.|Ein weißer Hirsch führt zur Quelle. Ein Splitter glänzt im Gras.
-road2|Путница готова обменять зелье на зерно или показать тайную тропу.|Подорожня пропонує зілля за зерно або може показати таємну стежку.|A traveller offers a potion for grain or directions to a hidden path.|Wędrowczyni oferuje miksturę za zboże lub wskazuje tajny szlak.|Eine Reisende bietet einen Trank für Getreide oder zeigt einen Geheimpfad.
-road3|Под аркой сундук с двумя замками. Единственный ключ рассыплется после поворота.|Під аркою скриня з двома замками. Єдиний ключ розсиплеться після оберту.|A chest has two locks. Its only key will crumble after one turn.|Skrzynia ma dwa zamki. Jedyny klucz rozpadnie się po obrocie.|Eine Truhe mit zwei Schlössern. Der einzige Schlüssel zerfällt nach einer Drehung.`.split('\n')){
+road0|У торговца сломалась ось. Он предлагает на выбор травы или деньги за помощь.|Купець сидить біля зламаного воза. «Допоможеш з віссю? Можу заплатити грішми або дати трав».|A merchant broke an axle. For your help he offers herbs or coin.|Kupiec złamał oś. Za pomoc daje zioła lub monety.|Ein Händler hat Achsbruch. Für Hilfe bietet er Kräuter oder Münzen.
+road1|Белый олень зовёт к источнику. В траве блестит осколок.|Білий олень зупиняється біля джерела. Під його копитом у траві блищить уламок.|A white stag leads you to a spring. A shard glints in the grass.|Biały jeleń prowadzi do źródła. W trawie błyszczy odłamek.|Ein weißer Hirsch führt zur Quelle. Ein Splitter glänzt im Gras.
+road2|Путница готова обменять зелье на зерно или показать тайную тропу.|«Маєш трохи зерна? Дам за нього зілля. А як поспішаєш, покажу коротку дорогу», — каже подорожня.|A traveller offers a potion for grain or directions to a hidden path.|Wędrowczyni oferuje miksturę za zboże lub wskazuje tajny szlak.|Eine Reisende bietet einen Trank für Getreide oder zeigt einen Geheimpfad.
+road3|Под аркой сундук с двумя замками. Единственный ключ рассыплется после поворота.|Під аркою стоїть скриня з двома замками. Ключ уже тріснув і витримає лише один поворот. Який замок відкриєш?|A chest has two locks. Its only key will crumble after one turn.|Skrzynia ma dwa zamki. Jedyny klucz rozpadnie się po obrocie.|Eine Truhe mit zwei Schlössern. Der einzige Schlüssel zerfällt nach einer Drehung.`.split('\n')){
  const [key,...v]=rec.split('|');D[key]=v
 }
 for(const k of ['grain','herbs','dishes','cookXP','brewXP','served','stays','roadCount'])s[k]=safeCount(s[k])
@@ -9551,10 +9596,10 @@ function online67(){
    link('Далекі землі ›',jump('lands'))
    if(!done('story')){
     const [intro,left,right]=[
-     ['Гусак викрав у мера печатку й тепер видає дозволи на політ.','Підкупити хлібом','Визнати мером'],
-     ['Гном продає невидимого коня. Каже, що вже двічі губив.','Пошукати сліди','Придбати повідець'],
-     ['Привид не може заснути. У сусідній могилі хропуть.','Заспівати','Розбудити сусіда'],
-     ['Дракон просить охороняти золото. Він уперше йде у відпустку.','Стати на варту','Порадити банк']
+     ['Гусак украв у мера печатку. Біля ставка вже черга по дозволи на політ. Як повернеш печатку?','Підкупити хлібом','Визнати гусака мером'],
+     ['Гном простягає тобі порожню вуздечку. «Кінь невидимий. Учора ще точно був тут».','Пошукати сліди','Купити вуздечку'],
+     ['Привид третю ніч блукає містом. Каже, у сусідній могилі так хропуть, що аж плита дрижить.','Заспівати колискову','Розбудити сусіда'],
+     ['Дракон уже спакував валізу, та від печери не відходить. «Поки я на морі, хто за золотом нагляне?»','Стати на варту','Порадити банк']
     ][x.story]
     const encounter=block('Пригода дня',intro)
     choices([left,right],'story',{},encounter)
@@ -9729,7 +9774,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'1.6.0',state:s}
+   const data={app:'draconia',format:1,version:'1.6.1',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })
