@@ -1885,7 +1885,7 @@ test(function livingCities62(){
  s.residents[0].step=2;openPage('tasks');choose('errand620')
  assert.equal(s.place,'square');assert.equal(residentIndex,0)
  s.zone=2;openPage('tasks');choose('errand620');assert.equal(target,0);assert.equal(s.place,'travel')
- art=false;openPage('square');assert(!path.firstChild.innerHTML.includes('<svg'));assert(path.firstChild.innerHTML.includes('5/5'))
+ art=false;openPage('square');assert(!path.firstChild.innerHTML.includes('<svg'));assert(path.firstChild.innerHTML.includes(rankGoal75().title)&&!path.firstChild.innerHTML.includes(t('saga')))
  s.e={type:'wolf',h:5,full:5};render();assert(path.hidden&&!path.children.length)
  console.log('PASS 5 beacon states, trade limits, clock rollover, journal links, map, combat, finale and 5 languages')
  }finally{Date.now=real}
@@ -2400,4 +2400,41 @@ test(function menus74(){
   s.tav=0;openPage('tavern');assert(!tab('owner')&&tab('stories'))
  }
  console.log('PASS 5 languages, cargo route, inn tabs, owner and guest separation, return and stale controls')
+})
+
+test(function rebirth75(){
+ L.value=1;motion=false;Math.random=()=>.5
+ const box=$('create70'),list=n=>n.children.flatMap(e=>[e,...list(e)])
+ let opened=0
+ box.showModal=()=>{box.open=true;opened++};box.close=()=>{box.open=false}
+ const find=title=>list(box).find(el=>el.textContent===title&&el.onclick)
+ const choose=title=>{const el=find(title);assert(el&&!el.disabled,title);el.onclick()}
+ Object.assign(s,{k:0,l:15,x:120,h:80,zone:4,beacons:4,place:'wild',sex70:0,name70:'Адемар',turns:4,e:{b:true,h:1,type:'ogre'}})
+ render();actions.children.find(el=>el.dataset.id==='attack').onclick()
+ assert.equal(s.k,1);assert(box.open);assert.equal(opened,1)
+ assert(find(t('orc'))&&!find(t('devil')))
+ choose(text70('later'));render();assert.equal(opened,1)
+ Object.assign(s,{l:2,x:12,g:38,turns:3,h:26})
+ openPage('hero')
+ actions.children.find(el=>el.dataset.id==='character70').onclick()
+ choose(t('orc'));choose(t('mage'));choose(text70('save'))
+ assert.deepEqual([s.r,s.c,s.l,s.x,s.g,s.turns,s.h,s.k],[3,1,2,12,38,3,26,1])
+ assert.equal(JSON.parse(storage.road13).r,3)
+ s.l=5;s.x=need();assert(freeRace())
+ const deficit=max()-s.h
+ switchRace(2);assert.equal(s.r,2);assert.equal(max()-s.h,deficit)
+ s.l=6;s.x=0;assert(!freeRace());switchRace(0);assert.equal(s.r,2)
+ character70();assert(!find(t('orc')));choose(t('close'))
+ s.l=2;s.k=0;assert(!freeRace())
+ for(let lang=0;lang<5;lang++)for(const k of [1,3,5,9,199,200,204]){
+  L.value=lang;s.k=k;turn65();s.beacons=5
+  openPage('square')
+  const a=$('path62').firstChild
+  assert(!a.innerHTML.includes(t('saga'))&&!a.innerHTML.includes('undefined'))
+  a.onclick();assert.equal(s.place,'tasks')
+  const labels=list(actions).filter(el=>el.className==='label75').map(el=>el.textContent)
+  assert.deepEqual(labels,['gains','world','council','goal'].map(l75))
+  assert(!/undefined|NaN/.test(rewards75(k)))
+ }
+ console.log('PASS dragon dialog once, orc on level 2, HP deficit, level 5/6 boundary, complete quest, max rank and chronicle')
 })

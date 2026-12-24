@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.74.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.75.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -936,7 +936,9 @@ dialog button#close,#net67 button#leave67{margin:0 0 6px auto;width:auto;display
 [data-id=saga],[data-id=tasks],[data-id=project]{--tile72:99.01% 98.95%}
 /* Shared valley, quieter edges and readable action labels */
 html[data-art72=yes] body{isolation:isolate;background:#0d2026}
-html[data-art72=yes] body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#0a1e24b5,#0b222889 32%,#07181ee0),url(@@f1b8eb96b93e8fd185544ec9876de4e09bc49a0a3116fa14724c3f7f532e1d1b.webp@@) center 40%/cover no-repeat}
+/* Keep the landscape crop stable while Android browser controls slide in and out. */
+html,body{overscroll-behavior-y:none}
+html[data-art72=yes] body:before{content:"";position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:-1;transform:translateZ(0);background:linear-gradient(#0a1e24b5,#0b222889 32%,#07181ee0),url(@@f1b8eb96b93e8fd185544ec9876de4e09bc49a0a3116fa14724c3f7f532e1d1b.webp@@) center 40%/cover no-repeat}
 #main64{padding-inline:clamp(12px,4vw,22px)}
 #main64 :is(button,summary,.line,.listing,.row,.innChoice),#net67 :is(button,summary),dialog button{overflow-wrap:anywhere;white-space:normal}
 #main64 :is(.row,.listing,.line,.innChoice)>:is(span,b,small,.product),#net67 button>span{min-width:0}
@@ -1003,10 +1005,19 @@ html[data-art72=yes] :is(#menu .row,#actions button.row):is([data-id=wagon],[dat
 #main64[data-page74=tavern] #actions>button.stay74[data-suggest=yes]{border-color:#d6ad68;box-shadow:inset 3px 0 #dfb96f}
 #actions .row small:empty,#innTabs74[hidden]{display:none}
 
+#path62 .road75>span{flex:1}
+#path62 .road75>i{color:#ffdc9a;font:24px Georgia}
+#path62 .road75 svg{color:#f2c579;flex:none}
+#actions .age65 .label75,.panel70 .label75{display:block;margin:12px 0 5px;color:#f4cb85;font:600 15px/1.4 Georgia,serif}
+#actions .age65 .label75+p{margin-top:0}
+#actions .age65 p{white-space:pre-line}
+#actions .age65 summary{line-height:1.4}
+#actions .identity70 small{white-space:normal;overflow-wrap:anywhere}
+.panel70 .label75{margin:0 0 10px}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 0.74.0 · Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 0.75.0 · Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -1251,7 +1262,7 @@ function hit(magic=false,tech=false){
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
  if(s.r===5)s.h=Math.min(max(),s.h+3)
-s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.oldStep64=0;s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';s.k++;turn65();s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+titles71()[rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.oldStep64=0;s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';s.k++;turn65();pendingBirth75=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+titles71()[rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  let gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
@@ -1884,7 +1895,7 @@ function mapReason(i){
 const chapterReady=()=>s.litReady&&s.beacons===s.zone&&s.beacons<4
 const chapterLevel=()=>[1,1,1,10,15][s.beacons]||1
 function chapterAction(){
- if(s.beacons>=5)return t('story5')
+ if(s.beacons>=5)return rankGoal75().step
  if(chapterReady())return t('aimReady')
  if(!s.litReady&&s.l<chapterLevel())return t('aimRank')+' '+chapterLevel()
  if(s.zone!==s.beacons)return t('aimGo')+' · '+cities[s.beacons][+L.value]
@@ -2179,7 +2190,7 @@ breath|Дракон набирает воздух. Следующий ответ
 chance|Шанс визита|Шанс візиту|Visit chance|Szansa wizyty|Besuchschance
 bonusHit|Урон|Шкода|Damage|Obrażenia|Schaden
 earned|За победу|За перемогу|Per win|Za zwycięstwo|Pro Sieg
-classReset|В начале каждой жизни можно сменить расу и класс.|На початку кожного життя можна змінити расу й клас.|Choose a race and class at the start of each life.|Na początku każdego życia wybierz rasę i klasę.|Wähle zu Beginn jedes Lebens Volk und Klasse.
+classReset|После победы над драконом можно сменить расу и класс до конца 5-го уровня.|Після перемоги над драконом расу й клас можна змінити до кінця 5-го рівня.|After defeating a dragon, change race and class through level 5.|Po pokonaniu smoka możesz zmieniać rasę i klasę do końca 5. poziomu.|Nach einem Drachensieg kannst du Volk und Klasse bis einschließlich Stufe 5 ändern.
 `.trim().split('\n')){const [key,...v]=rec.split('|');D[key]=v}
 const safeCount=n=>Number.isSafeInteger(n)&&n>0?Math.min(n,1e9):0
 s.loot=Array.from({length:8},(_,i)=>Math.min(4,safeCount(s.loot?.[i])))
@@ -2834,8 +2845,17 @@ function claimLight(){
 }
 function saga(){
  const n=s.beacons,here=n===s.zone
+ if(n>=5){
+  const goal=rankGoal75()
+  actions.insertAdjacentHTML('beforeend','<div class="wide beacon"><b>'+goal.title+'</b><p>'+goal.progress+'</p><small>'+goal.step+'</small></div>')
+  chronicle65(actions,false)
+  if(s.l<15)row('yard',ready()?t('ready'):t('level')+' '+s.l+'/15')
+  else if(s.zone!==4)routeRow(4)
+  else if(s.turns)row('wild',t('dragon'))
+  else restLink()
+  return
+ }
  actions.insertAdjacentHTML('beforeend','<div class="wide beacon"><b>'+t('saga')+' · '+n+'/5</b>'+(n<5?'<div>'+t('chapter')+' '+(n+1)+' · '+cities[n][+L.value]+'</div>':'')+'<p>'+chapterAction()+'</p>'+(n<5&&!chapterReady()?'<small>'+t('reward')+' · '+lightReward()+'</small>':'')+'</div>')
- if(n===5){row('crew',t('pet2'));return}
  if(!chapterReady())actions.insertAdjacentHTML('beforeend','<h3>'+text62('next')+'</h3>')
  actions.insertAdjacentHTML('beforeend','<details class="wide lore"><summary>'+t('details')+'</summary><p>'+t('story'+n)+'</p></details>')
  if(n>=3&&s.l<chapterLevel()&&!s.litReady){
@@ -3618,22 +3638,61 @@ function flames62(){
  if(!art)return ''
  return fires68[s.beacons]??='<span class="fires62" aria-hidden="true">'+cities.slice(0,5).map((_,i)=>'<svg viewBox="0 0 24 32" class="'+(i<s.beacons?'lit62':i===s.beacons?'next62':'')+'"><path d="M12 2Q23 13 19 18Q17 23 12 23Q3 22 5 14L8 10L9 15Q13 10 12 2Z"/><path d="M12 13Q18 21 12 22Q7 21 12 13Z"/><path d="M3 23H21L17 26H14V29H17V30H7V29H10V26H7Z"/></svg>').join('')+'</span>'
 }
+let pendingBirth75=false
+const labels75={
+ birth:['Перерождение','Переродження','Rebirth','Odrodzenie','Wiedergeburt'],
+ window:['Расу и класс можно менять до конца 5-го уровня.','Расу й клас можна змінювати до кінця 5-го рівня.','Change race and class through level 5.','Rasę i klasę możesz zmieniać do końca 5. poziomu.','Volk und Klasse sind bis einschließlich Stufe 5 frei wählbar.'],
+ next:['Следующее звание','Наступне звання','Next rank','Następna ranga','Nächster Rang'],
+ top:['Высшее звание','Найвище звання','Highest rank','Najwyższa ranga','Höchster Rang'],
+ goal:['Следующая цель','Наступна мета','Next goal','Następny cel','Nächstes Ziel'],
+ win:['Победа над драконом','Перемога над драконом','Dragon defeated','Pokonano smoka','Drache besiegt'],
+ world:['Изменения в городе','Зміни в місті','Town changes','Zmiany w mieście','Veränderungen in der Stadt'],
+ gains:['Награды и открытия','Нагороди й відкриття','Rewards and unlocks','Nagrody i odkrycia','Belohnungen und Freischaltungen'],
+ council:['Решение совета','Рішення ради','Council decision','Decyzja rady','Ratsbeschluss'],
+ nextDragon:['Следующий дракон','Наступний дракон','Next dragon','Następny smok','Nächster Drache'],
+ challenge:['Достигни 15-го уровня','Досягни 15-го рівня','Reach level 15','Osiągnij poziom 15','Erreiche Stufe 15'],
+}
+const l75=k=>labels75[k][+L.value]
+function rankGoal75(){
+ const i=rankIndex()+1,n=milestones[i]
+ const title=n?l75('next')+' · '+titles71()[i]:l75('top')+' · '+titles71()[i-1]
+ const progress=n?t('wins')+' '+s.k+'/'+n:l75('nextDragon')+' №'+(s.k+1)
+ const step=s.l>=15?(s.zone===4?t('dragon'):t('travel')+' → '+marketName(4)):ready()?t('goTrain'):l75('challenge')
+ return {title,progress,step}
+}
+function rewards75(k){
+ const items=[t('scale')+' +1'],i=milestones.indexOf(k)
+ if(i>0)items.push(titles71()[i])
+ if(unlocks.includes(k))items.push(t('race')+' · '+t(races[unlocks.indexOf(k)]))
+ items.push(...Object.keys(gate64).filter(id=>gate64[id]===k).map(unlockLabel64))
+ if(inns64.slice(1).includes(k))items.push(t('tavern')+' ×'+(inns64.indexOf(k)+1))
+ return items.join(' · ')
+}
+
 function path62(){
  const root=$('path62')
  if(root.firstChild)root.replaceChildren();root.hidden=s.place!=='square'||!!s.e||!!s.dead||visiting!==null
  if(root.hidden)return
  const a=document.createElement('button')
  a.dataset.id='saga';a.className='quest62'
- a.innerHTML=flames62()+'<span><small>'+text62('log')+' ›</small><b>'+t('saga')+' · '+s.beacons+'/5</b><span>'+(s.beacons===5?text62('done'):chapterAction())+'</span></span>'
+ if(s.beacons>=5){
+  const goal=rankGoal75()
+  a.className+=' road75'
+  a.innerHTML=(art?icon('level'):'')+'<span><b>'+goal.title+'</b><span>'+goal.progress+' · '+goal.step+'</span></span><i>›</i>'
+ }else a.innerHTML=flames62()+'<span><small>'+text62('log')+' ›</small><b>'+t('saga')+' · '+s.beacons+'/5</b><span>'+chapterAction()+'</span></span>'
  a.onclick=()=>{if(root.firstChild===a&&s.place==='square')followPage('tasks')}
  root.append(a)
  payout(root)
 }
 function notes62(){
- chronicle65(actions,false)
+ if(s.beacons<5)chronicle65(actions,false)
  const history=document.createElement('details')
  history.className='wide taproom'
- history.innerHTML='<summary>'+text62('history')+' · '+s.beacons+'/5</summary>'+cities.slice(0,5).map((names,i)=>'<p><b>'+names[+L.value]+' · '+text62(i<s.beacons?'lit':'dim')+'</b>'+(i<s.beacons?'<br>'+words(...tales62[5+i]):i===s.beacons?'<br>'+t('story'+i):'')+'</p>').join('')
+ history.innerHTML='<summary>'+(s.beacons>=5?t('saga'):text62('history'))+' · '+s.beacons+'/5</summary>'+cities.slice(0,5).map((names,i)=>'<p><b>'+names[+L.value]+' · '+text62(i<s.beacons?'lit':'dim')+'</b>'+(i<s.beacons?'<br>'+words(...tales62[5+i]):i===s.beacons?'<br>'+t('story'+i):'')+'</p>').join('')
+ if(s.beacons>=5){
+  const link=put65(history,'button',t('crew')+' · '+t('pet2')+' ›')
+  link.onclick=()=>{if(s.place==='tasks')followPage('crew')}
+ }
  actions.append(history)
  const job=activeJob()
  if(job||access64('locals')||!started())actions.insertAdjacentHTML('beforeend','<h3>'+text62('local')+'</h3>')
@@ -4085,13 +4144,23 @@ function chronicle65(root,front){
  $('notice').hidden=true
  put65(card,'strong',title?'✦ '+titles71()[rankIndex()]+' ✦':t('dragon')+' №'+a.k)
  put65(card,'small',t('rebirth')+' · '+String(s.detail||'').replace('✦ '+titles71()[rankIndex()],'').replace(/^ · /,''))
- }else put65(card,'summary',chron65()+' · '+t('dragon')+' №'+a.k+' · '+cities[a.z][+L.value])
+ }else put65(card,'summary',chron65()+' · '+l75('win')+' №'+a.k)
+ function section(key){
+  if(!front)put65(card,'b',l75(key)).className='label75'
+ }
+ if(!front){
+  card.open=true
+  section('gains')
+  put65(card,'p',rewards75(a.k))
+ }
+ section('world')
  if(!front||[2,8,35].includes(a.k)){
  const home=homeLetter65(a,log)
  if(home)put65(card,'p','✉ '+home)
  }
  put65(card,'p',letter65(a,last.old))
  put65(card,'small',local65(a.z))
+ section('council')
  if(!last.plan){
  const old=policy65(a.z)
  if(old)put65(card,'p','↺ '+decision65(old))
@@ -4107,6 +4176,11 @@ function chronicle65(root,front){
  }
  }
  }else put65(card,'p','✓ '+decision65(last.plan))
+ if(!front){
+  section('goal')
+  const goal=rankGoal75()
+  put65(card,'p',s.beacons<5?chapterAction():goal.step+' · '+l75('nextDragon')+' №'+(s.k+1))
+ }
  if(!front&&log.length>1){
  const older=put65(card,'details','')
  put65(older,'summary',text62('history')+' · '+(log.length-1))
@@ -4115,7 +4189,7 @@ function chronicle65(root,front){
  for(const r of log.slice(0,-1).reverse()){
  if(!Number.isSafeInteger(r?.k)||r.k<1||![0,1,2].includes(r.plan))continue
  const e=era65(r.k)
- put65(older,'p','№'+r.k+' · '+story65(e)+(r.plan?' · '+decision65(r.plan):''))
+ put65(older,'p','№'+r.k+' · '+story65(e)+'\n'+rewards75(r.k)+(r.plan?' · '+decision65(r.plan):''))
  }
  }
 }
@@ -4660,7 +4734,7 @@ Object.assign(D,{
  birth:['Новая раса','Нова раса','New race','Nowa rasa','Neues Volk']
 })
 const unlocks=[0,0,0,1,3,5]
-const freeRace=()=>s.l===1&&!s.x
+const freeRace=()=>s.k>0?s.l>=1&&s.l<=5:s.l===1&&!s.x
 function skillOf(i){
  return [
  words('+2 XP за монстра','+2 XP за монстра','+2 XP per monster','+2 XP za potwora','+2 XP je Monster'),
@@ -4676,7 +4750,6 @@ function switchRace(i){
  s.r=i;s.h=Math.max(1,max()-deficit);s.msg='hero';s.detail=''
 }
 function optionsRace(){
- const i=unlocks.findIndex(n=>n>s.k)
  if(freeRace()){
  actions.insertAdjacentHTML('beforeend','<p>'+t('classReset')+'</p>')
  races.forEach((key,n)=>{if(s.k>=unlocks[n])b(key,()=>switchRace(n))})
@@ -4711,7 +4784,7 @@ function face70(el,r,sex){
  el.style.backgroundPosition=(cell%4*100/3)+'% '+Math.floor(cell/4)*50+'%'
  el.setAttribute('aria-hidden','true')
 }
-function character70(first=false){
+function character70(first=false,birth=false){
  const box=$('create70')
  if(moving||s.e||s.dead||box.open||typeof box.showModal!=='function')return
  const edit=freeRace()
@@ -4721,7 +4794,9 @@ function character70(first=false){
   const el=document.createElement(tag);el.className=cls;el.textContent=value;parent.append(el);return el
  }
  const panel=put(box,'div','','panel70')
- const heading70=put(panel,'h2',text70(first?'title':'change'));heading70.tabIndex=-1;heading70.autofocus=true
+ const heading70=put(panel,'h2',birth?l75('birth'):text70(first?'title':'change'));heading70.tabIndex=-1;heading70.autofocus=true
+ if(birth)put(panel,'small',l75('win')+' №'+s.k+' · '+rewards75(s.k))
+ if(edit&&s.k)put(panel,'p',l75('window'),'label75')
  const top=put(panel,'div','','intro70'),pic=put(top,'i'),about=put(top,'div')
  const heading=put(about,'strong'),job=put(about,'small')
  const name=put(about,'input')
@@ -4752,14 +4827,19 @@ function character70(first=false){
  if(!edit)put(panel,'small',t('classReset'))
  const error=put(panel,'small','','bad70');error.setAttribute('role','alert')
  const controls=put(panel,'div','','buttons70')
- const cancel=put(controls,'button',first?text70('later'):t('close'))
+ const cancel=put(controls,'button',first||birth?text70('later'):t('close'))
  const apply=put(controls,'button',text70(first?'go':'save'),'on')
  cancel.onclick=()=>box.close()
  apply.onclick=()=>{
   if(!box.open||moving||s.e||s.dead||box.firstChild!==panel)return
   const value=name.value.trim().replace(/ +/g,' ')
   if(value&&!goodName70(value)){error.textContent=text70('invalid');return}
-  if(edit&&freeRace()&&s.k>=unlocks[r]){if(s.r!==r)switchRace(r);s.c=c}
+  if(edit&&freeRace()&&s.k>=unlocks[r]){
+   const msg=s.msg,detail=s.detail
+   if(s.r!==r)switchRace(r)
+   s.c=c
+   if(msg==='rebirth'){s.msg=msg;s.detail=detail}
+  }
   s.name70=value;s.sex70=sex
   box.close();render()
  }
@@ -4777,7 +4857,7 @@ function identity70(){
  if(art&&hasSex70()){const avatar=document.createElement('i');face70(avatar,s.r,s.sex70);card.append(avatar)}
  const info=document.createElement('span'),heading=document.createElement('b'),sub=document.createElement('small')
  heading.textContent=personal70()||text70(hasSex70()?'change':'title')
- sub.textContent=[hasSex70()?text70(s.sex70?'f':'m'):text70('sex'),description71(s.r,s.c,s.sex70)].join(' · ')
+ sub.textContent=[hasSex70()?text70(s.sex70?'f':'m'):text70('sex'),description71(s.r,s.c,s.sex70)].join(' · ')+(s.k&&freeRace()?' · '+l75('window'):'')
  info.append(heading,sub);card.append(info)
  const arrow=document.createElement('i');arrow.textContent='›';card.append(arrow)
  card.onclick=()=>{if(s.place==='hero'&&Array.from(actions.children).includes(card))character70()}
@@ -4788,7 +4868,6 @@ function hero(){
  const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]
  const portraitHTML=doll71(s.r,s.sex70,armor,sword)
  const equipment=['w','a'].map(k=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b></div>').join('')
- const canChoose=freeRace()
  actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong>'+titles71()[rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+t('wins')+' '+s.k+(next?' / '+next:'')+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
  line('XP',s.x+' / '+need())
  identity70()
@@ -7233,6 +7312,10 @@ function render(){
  if(p==='square')trail.length=0;scenic();landscape();atmosphere62();blend61();path62();directions();mailHint();festival();residentsUI()
 
  familyUI();pricesUI();wagonUI();hub64();schedule68(frameTime);saveRoads();syncSquare67?.()
+ if(pendingBirth75&&!busy&&p==='square'){
+  pendingBirth75=false
+  character70(false,true)
+ }
  tick()
 }
 
@@ -7723,7 +7806,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'0.74.0',state:s}
+   const data={app:'draconia',format:1,version:'0.75.0',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })
