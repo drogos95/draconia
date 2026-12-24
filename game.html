@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.8.4</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.9.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1399,22 +1399,29 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 #purchase182 section{margin-top:18px;display:flex;align-items:stretch;gap:8px}
 #purchase182 section button{margin:0;padding:10px 7px;min-height:48px;flex:1;width:auto;font:600 15px/1.3 system-ui;border:1px solid var(--line72);border-radius:11px}
 #purchase182 section button.on{flex:1.5;background:var(--glint140);color:var(--base140)}
-#main64 #actions .trophies183{padding:10px 12px 12px;background:var(--surface);border:1px solid var(--line72);border-radius:14px;cursor:pointer}
-#main64 #actions .trophies183>button{display:flex;width:100%;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;min-height:36px;background:none;box-shadow:none;border:0;padding:0;color:var(--glint140);font:15px/1.3 system-ui}
-#actions .trophies183 aside{display:flex;align-items:center;gap:10px;padding-top:5px}
-#actions .trophies183 aside i{width:40px}
+#main64 #actions .amulet190{padding:10px 12px 12px;background:var(--surface);border:1px solid var(--line72);border-radius:14px;cursor:pointer}
+#main64 #actions .amulet190>button{display:flex;width:100%;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;min-height:36px;background:none;box-shadow:none;border:0;padding:0;color:var(--glint140);font:15px/1.3 system-ui}
+#actions .amulet190 aside{display:flex;align-items:center;gap:10px;padding-top:5px}
+#actions .amulet190 aside i{width:40px}
 #actions .gem184{display:block;margin-top:5px;color:var(--glint140);font:13px/1.4 system-ui;overflow-wrap:anywhere}
 #actions .slot180[data-enhanced=yes]:before{content:'◆';position:absolute;top:-4px;left:-3px;color:var(--glint140);font:14px/1 system-ui;text-shadow:0 1px 4px #000}
 #actions div.enhanced184{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border:1px solid var(--line72);border-left:3px solid var(--rare);border-radius:12px;text-align:left;overflow-wrap:anywhere}
-#actions .trophies183 small{display:block;font:13px/1.48 system-ui;color:var(--muted);text-align:left}
+#actions .amulet190 small{display:block;font:13px/1.48 system-ui;color:var(--muted);text-align:left}
 #actions .relic .art182{display:block;flex:none;width:56px}
 #actions .piece180 small.link183,#actions .relic small.link183{color:var(--glint140)}
 .profile .identity .dragonTotal183{display:block;color:var(--glint140);font:600 15px/1.45 system-ui;margin:2px 0}
+.person16>.body190,.body190>.aura190,.detail182>.aura190,.aura190>.metal190{position:absolute;display:block;inset:0;min-width:0;margin:0;padding:0;background-size:var(--width72) var(--height71);background-repeat:no-repeat}
+.body190>.aura190,.detail182>.aura190,.aura190>.metal190{background-position:inherit;pointer-events:none}
+.aura190>.metal190{background-image:var(--metal190)}
+.person16>.wings190,.person16>.plates190{position:absolute;display:block;left:var(--mid190);transform:translateX(-50%);pointer-events:none;min-width:0;margin:0;padding:0;background-repeat:no-repeat}
+.person16>.wings190{top:-2%;height:84%;background-image:url(@@1177db41fd1dfbb52d141c5264052cc1fb146593f11114306e8a93da3bea1e34.webp@@);background-size:300% 200%;clip-path:inset(0 1% 2% 1%)}
+.person16>.plates190{aspect-ratio:2.32;background-image:url(@@8d96f195e23a45111cd8121e30a50daad524e8f29f405fc11eebdb443bccfa38.webp@@);background-size:200% 300%;clip-path:inset(1% 0 3%)}
+#actions .amulet190 button .amuPic{width:38px}
 </style>
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.8.4 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.9.0 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -3048,13 +3055,13 @@ function rankBook(rank){
  return '<details class="wide book"><summary>'+t('rank')+' · '+(rank+1)+' / 30'+'</summary>'+milestones.slice(0,rank+1).map((n,i)=>'<div class="line '+(i===rank?'now':'')+'"><span>'+(i<=rank?'✓ ':'')+titles71()[i]+(i?'<small>'+newRank78(i)+'</small>':'')+'</span><b>'+n+'</b></div>').join('')+'</details>'
 }
 
-for(const rec of `relics|Трофеи|Трофеї|Trophies|Trofea|Trophäen
+for(const rec of `relics|Усиление снаряжения|Підсилення спорядження|Gear enhancements|Ulepszenia wyposażenia|Ausrüstungsverstärkung
 dust|Осколки|Уламки|Shards|Odłamki|Splitter
 scale|Чешуя дракона|Луска дракона|Dragon scale|Smocza łuska|Drachenschuppe
 equipItem|Надеть|Одягнути|Equip|Załóż|Anlegen
 unequip|Снять|Зняти|Remove|Zdejmij|Ablegen
-dropHint|Первый трофей за победу в лесу. В подземельях находки чаще.|Перший трофей за перемогу в лісі. У підземеллях знахідки частіші.|Win a forest fight for your first trophy. Dungeons have better odds.|Wygraj w lesie. W lochach szanse są większe.|Siege im Wald. In Verliesen ist die Chance höher.
-keepKit|Трофеи автоматически усиливают снаряжение. Повторы дают осколки.|Трофеї автоматично підсилюють спорядження. Повтори дають уламки.|Trophies automatically enhance gear. Duplicates give shards.|Trofea automatycznie wzmacniają ekwipunek. Duplikaty dają odłamki.|Trophäen verstärken Ausrüstung automatisch. Duplikate geben Splitter.
+dropHint|Победы усиливают снаряжение.|Перемоги підсилюють спорядження.|Victories improve gear.|Zwycięstwa wzmacniają sprzęt.|Siege stärken Ausrüstung.
+keepKit|Повторы дают осколки.|Повторні знахідки дають уламки для кузні.|Duplicates yield forge shards.|Duplikaty dają odłamki.|Duplikate geben Splitter.
 q0x|Обычный|Звичайний|Common|Zwykłe|Normal
 q1x|Редкий|Рідкісний|Rare|Rzadkie|Selten
 q2x|Эпический|Епічний|Epic|Epickie|Episch
@@ -3350,24 +3357,16 @@ function extra183(slot){
  const i=linked183(slot),q=boost(i)
  if(!q)return ''
  const grade=['','I','II','III','IV'][q]
- const title=t('tr'+i)
  const included=slot===0||slot===1
- return '◆ '+title+' '+grade+' · '+(included?words('из них','з них','included','w tym','davon')+' +'+charms[i]*q+(slot?' ⬡':' HP'):relicStat183(i))
+ return '◆ '+grade+' · '+(included?words('из них','з них','included','w tym','davon')+' +'+charms[i]*q+(slot?' ⬡':' HP'):relicStat183(i))
 }
-function trophyStrip183(){
- if(!s.loot.some(Boolean)&&!s.vaultWins.some(Boolean))return
+function amulet190(){
+ if(!s.vaultWins.some(Boolean))return
  const box=put65(actions,'div','')
- box.className='wide trophies183'
- const go=option78(box,'trophies183','',()=>{
-  bagPage77='relics'
-  followPage('bag')
- })
- go.innerHTML='<b>'+t('relics')+' · '+s.loot.filter(Boolean).length+'/8</b><span>'+t('amulets').split(' · ')[0]+' · '+Number(s.amulet>=0)+'/1 ›</span>'
- if(s.amulet>=0){
-  const line=put65(box,'aside','')
-  line.innerHTML=amuIcon183(s.amulet)+'<small>'+t('amu'+s.amulet)+' '+['','I','II','III'][amuTier(s.amulet)]+' · '+amuStat183(s.amulet)+'</small>'
- }
- box.addEventListener?.('click',e=>{if(!go.contains(e.target))go.click()})
+ box.className='wide amulet190'
+ const go=option78(box,'amulet190','',()=>{bagPage77='gear';followPage('bag');actions.querySelector?.('.amu')?.scrollIntoView?.({block:'center'})})
+ const i=s.amulet
+ go.innerHTML=i<0?t('amulets')+' ›':amuIcon183(i)+'<span>'+t('amu'+i)+' · '+amuStat183(i)+' ›</span>'
 }
 function amuCard(i,bagView){
  const epoch=render78
@@ -3410,7 +3409,7 @@ const secondBeat=()=>safeCount(s.e?.beat)%2===1
 for(const rec of `hollow|Тайный проход|Таємний прохід|Secret passage|Tajne przejście|Geheimgang
 hollows|Затопленный монетный двор,Сад шипов,Зеркальный колодец,Ущелье метелей,Колокольня затмения|Затоплений монетний двір,Сад тернів,Дзеркальна криниця,Ущелина хуртовин,Дзвіниця затемнення|Flooded Mint,Thorn Garden,Mirror Well,Blizzard Pass,Eclipse Belfry|Zalana mennica,Ogród cierni,Lustrzana studnia,Wąwóz zamieci,Dzwonnica zaćmienia|Versunkene Münze,Dornengarten,Spiegelbrunnen,Schneepass,Finsternisturm
 archons|Жук-чеканщик,Терновый старец,Змея миражей,Барс вьюги,Певчая горгулья|Жук-карбівник,Терновий старець,Змія міражів,Барс хуртовини,Співоча гаргулья|The Mint Beetle,Thorn Elder,Mirage Serpent,Blizzard Leopard,Singing Gargoyle|Żuk mincerz,Cierniowy starzec,Wąż miraży,Lampart zamieci,Śpiewający gargulec|Münzkäfer,Dornenältester,Trugschlange,Sturmleopard,Singender Gargoyle
-legacies|Легендарные трофеи|Легендарні трофеї|Legendary trophies|Legendarne trofea|Legendäre Trophäen
+legacies|Наследие|Спадщина|Legacy|Dziedzictwo|Vermächtnis
 heirlooms|Первая монета,Живой шип,Капля миража,Снежный клык,Осколок колокола|Перша монета,Жива колючка,Крапля міражу,Снігове ікло,Уламок дзвона|First Coin,Living Thorn,Mirage Drop,Snow Fang,Bell Shard|Pierwsza moneta,Żywy cierń,Kropla mirażu,Śnieżny kieł,Odłamek dzwonu|Erste Münze,Lebender Dorn,Trugtropfen,Schneezahn,Glockenscherbe
 legacy0|Победа в подземелье +3 ⬡|Перемога в підземеллі +3 ⬡|Dungeon win +3 ⬡|Wygrana w lochu +3 ⬡|Sieg im Verlies +3 ⬡
 legacy1|Зелье +5 HP|Зілля +5 HP|Potion +5 HP|Mikstura +5 HP|Trank +5 HP
@@ -3561,33 +3560,27 @@ function takeLoot(type,deep){
  if(s.loot[i]>=quality){s.shards+=quality;return t('dust')+' +'+quality}
  s.shards+=s.loot[i]
  s.loot[i]=quality
- return (Number.isInteger(s.e?.creature16)?words('На тропе','На стежці','On the trail','Na szlaku','Am Weg')+' · ':'')+'◆ '+t('tr'+i)+' · '+t('q'+(quality-1)+'x')
+ return (Number.isInteger(s.e?.creature16)?words('На тропе','На стежці','On the trail','Na szlaku','Am Weg')+' · ':'')+'◆ '+target184(i)+' · '+relicStat183(i)
 }
 function relicIcon(i){
  if(i===5&&art)return kitIcon180(1)
  return art?'<i class="relicArt" aria-hidden="true" style="background-position:'+(i%3*50)+'% '+Math.floor(i/3)*50+'%"></i>':''
 }
-function relicPanel(forge){
- const qty=s.loot.filter(Boolean).length
- if(!qty)return
- const canForge=access64('temper')&&s.loot.some(q=>q>0&&q<4&&s.g>=35*q*q&&s.shards>=q*2&&(q<3||s.scales))
- if(forge&&!canForge)return
- actions.insertAdjacentHTML('beforeend',heading('relics')+'<div class="wide stock"><span>◆ '+qty+'/8</span><span>'+t('dust')+' '+s.shards+'</span><span>'+relicIcon(8)+t('scale')+' '+s.scales+'</span></div><small class="wide">'+t('keepKit')+'</small>')
- if(!forge&&canForge)row('forge',t('temper'))
+function gearForge190(){
+ if(!access64('temper')||!s.loot.some(q=>q>0&&q<4&&s.g>=35*q*q&&s.shards>=q*2&&(q<3||s.scales)))return
+ actions.insertAdjacentHTML('beforeend',heading('relics')+'<div class="wide stock"><span>'+t('dust')+' '+s.shards+'</span><span>'+relicIcon(8)+t('scale')+' '+s.scales+'</span></div><small class="wide">'+t('keepKit')+'</small>')
  for(let i=0;i<8;i++){
-  const q=boost(i);if(!q)continue
+  const q=boost(i);if(!q||q>=4)continue
   const epoch=render78,cost=35*q*q,shards=q*2,scale=q===3?1:0
-  const item=document.createElement(forge?'button':'div')
-  item.dataset.id=(forge?'refine':'relic')+i
+  const item=document.createElement('button')
+  item.dataset.id='refine'+i
   item.className='wide relic enhanced184'
-  const locked=q===4||s.g<cost||s.shards<shards||s.scales<scale
-  const op=q===4?'MAX':(forge?t('temper'):t('forge'))+' · '+cost+' ⬡ · '+shards+' '+shard172(shards)+(scale?' · '+t('scale'):'')
+  item.hidden=item.disabled=s.g<cost||s.shards<shards||s.scales<scale
+  const op=t('temper')+' · '+cost+' ⬡ · '+shards+' '+shard172(shards)+(scale?' · '+t('scale'):'')
   item.style.setProperty('--rare',rarity[q-1])
-  const next=q<4?' → +'+charms[i]*(q+1)+([1,3].includes(i)?'%':i===5?' ⬡':''):''
-  const source=t('tr'+i)
-  item.innerHTML=relicIcon(i)+'<span><b>'+source+' · '+['','I','II','III','IV'][q]+'</b><small>'+t('q'+(q-1)+'x')+' · '+relicStat183(i)+(forge?next:'')+'</small><small class="link183">◆ '+target184(i)+'</small><em>'+op+'</em></span>'
-  if(forge){
-   item.hidden=item.disabled=locked
+  const next=' → +'+charms[i]*(q+1)+([1,3].includes(i)?'%':i===5?' ⬡':'')
+  const slot=kitIds180.find(j=>linked183(j)===i)
+  item.innerHTML=(art&&slot!=null?kitIcon180(slot):'')+'<span><b>'+target184(i)+' · '+['','I','II','III'][q]+'</b><small>'+relicStat183(i)+next+'</small><em>'+op+'</em></span>'
    item.onclick=()=>{
     if(epoch!==render78||item.disabled||s.dead||s.e||s.place!=='forge'||s.room||moving||boost(i)!==q)return
     clock()
@@ -3595,7 +3588,6 @@ function relicPanel(forge){
     s.g-=cost;s.shards-=shards;s.scales-=scale;s.loot[i]++
     s.msg='reward';s.detail=target184(i)+' · '+relicStat183(i);render()
    }
-  }
   actions.append(item)
  }
 }
@@ -6081,9 +6073,9 @@ function starEntry(){
 const requiredRank=n=>gearRanks[Math.max(0,Math.min(6,n-1))]
 const locked=n=>rankIndex()<requiredRank(n)
 const tierLabel=n=>titles71()[requiredRank(n)]+' · '+t('wins')+' '+s.k+'/'+milestones[requiredRank(n)]
-const visual=n=>n>=7?5:Math.min(n,4)
-const tier=i=>i===5?7:i
-const gearTitle=(k,n)=>gearName(k,visual(n))+(k==='a'?'':n===5||n===6||n>7?' +'+(n>7?n-7:n-4):'')
+const visual=n=>Math.min(7,Math.max(0,Number.isInteger(n)?n:0))
+const tier=visual
+const gearTitle=(k,n)=>gearName(k,visual(n))+(n>7?' +'+(n-7):'')
 for(const entry of `w0x|Старый клинок|Старий клинок|Worn blade|Stary miecz|Alte Klinge
 w1x|Стальной шип|Гарнізонний меч|Steel thorn|Stalowy cierń|Stahldorn
 w2x|Иней|Іній|Rime|Szron|Raureif
@@ -6102,7 +6094,8 @@ armory|Снаряжение|Спорядження|Equipment|Ekwipunek|Ausrüstu
 cosmetic|Меняется только внешний вид. Бонус сохраняется.|Змінюється лише вигляд. Бонус зберігається.|Appearance only. Your bonus stays.|Zmienia się tylko wygląd. Premia zostaje.|Nur das Aussehen ändert sich. Der Bonus bleibt.
 bundle|Цена включает предыдущие ступени.|Ціна включає попередні щаблі.|Price includes earlier tiers.|Cena obejmuje wcześniejsze poziomy.|Preis inklusive früherer Stufen.
 maxstyle|Дальше растёт бонус без смены облика.|Далі зростає бонус без зміни вигляду.|Further upgrades increase stats only.|Dalsze ulepszenia zwiększają tylko statystyki.|Weitere Stufen verbessern nur die Werte.`.split('\n')){const [key,...labels]=entry.split('|');D[key]=labels}
-const dressed=k=>Math.max(0,Math.min(visual(allowedTier()),visual(s[k]),s['look'+k]??visual(s[k])))
+// Legacy looka/lookw compressed levels 4–6. Use the purchased levels in every view.
+const dressed=k=>Math.min(allowedTier(),visual(s[k]))
 const regalia73=[
  'Львиная стража|Бронзовый рёв|Полуденное солнце|Чёрный лев|Венец рассвета',
  'Левова варта|Бронзовий рик|Полуденне сонце|Чорний лев|Вінець світанку',
@@ -6161,9 +6154,9 @@ const figures171=[["url(@@4dddb0a3d1ae7f659c589b3128174d75f73afc8d73d5754a17bc25
 // Ranks and weapon skins are zero-based. Lookups for visitors never borrow local equipment.
 
 function costume16(r,sex,rank,job,i,sword=0){
- const slot=Number.isInteger(sword)&&sword>=0&&sword<=5?sword:0
  const role=job===1||job===2?job:0
- const stage=Math.max(rank>=25?4:rank>=14?3:rank>=8?2:rank>=5?1:0,slot-1)
+ const stage=[0,1,1,2,3,3,4,4][visual(i)]
+ const slot=Math.min(stage+1,[0,1,2,3,4,4,4,5][visual(sword)])
  const sheet=role*40+Number(sex===1)*20+[0,2,5,9,14][stage]+slot
  const frame=Number.isInteger(r)&&r>=0&&r<6?r:0
  const [image,W,H,frames,details]=figures171[sheet]
@@ -6177,12 +6170,35 @@ function swatch171(m,x,y,w,h){
  let style='--ratio71:'+w/h+';--height71:'+100*m.H/h+'%;--width72:'+100*m.W/w+'%;background-image:'+m.image+';background-position:var(--point171);--point171:'+100*x/(m.W-w)+'% '+100*y/(m.H-h)+'%;'
  return style
 }
+// Tint the same part of a painting at every zoom, in atlas coordinates.
+function metal190(m,i,x,y,w,h){
+ const n=visual(i),r=m.frame
+ let mask
+ if(m.gem){
+  const [cx,cy,radius]=m.gem
+  mask='ellipse('+100*Math.max(26,radius*2.1)/w+'% '+100*Math.max(33,radius*2.5)/h+'% at '+100*(cx-x)/w+'% '+100*(cy-y)/h+'%)'
+ }else{
+  const [,,,,left,top,,,points]=m.edge
+  mask='polygon('+points.map(([u,v])=>100*(u+left-x)/w+'% '+100*(v+top-y)/h+'%').join(',')+')'
+ }
+ const hues=[[0,165,174,175,9,3,0,0],[0,30,87,66,104,85,91,87],[0,0,165,155,160,165,150,155],[0,0,12,44,50,60,45,56],[0,-24,-39,-43,-28,-42,-35,-29],[0,-55,-60,-58,-48,-58,-51,-56]]
+ const strength=[.22,.55,1.85,2.2,3.1,3.9,4.4,5.2][n]*(r===0?.42:1)
+ const tint='grayscale(1) sepia(1) saturate('+strength+') hue-rotate('+hues[r][n]+'deg) brightness('+[.82,1,.89,.96,1.12,1.21,1.33,1.44][n]+')'
+ const glow=['#ffd779','#56ed9b','#52ccff','#bcdd43','#ff581c','#ff274f'][r]
+ const halo=n<5?'none':'drop-shadow(0 0 '+[1.2,2,3][n-5]+'px '+glow+')'
+ return '<span class="aura190" style="--metal190:'+m.image+';filter:'+halo+'"><span class="metal190" style="clip-path:'+mask+';filter:'+tint+'"></span></span>'
+}
 function clothing16(r,sex,rank,job,i,sword=0,m=costume16(r,sex,rank,job,i,sword)){
- const {x,y,w,h,center,outline,sheet,frame}=m
- const trim='--center171:'+100*(x-center)/w+'%;'+(outline?'clip-path:'+outline+';':'')
- const armor=Math.max(0,Math.min(5,i||0))
- const style=trim+swatch171(m,x,y,w,h)+'--shine16:'+(0.96+armor*.026)+';--sat16:'+(0.84+armor*.074+(rank%5)*.018)+';--tone171:'+(1+Math.floor(rank/5)*.009)
- return '<i class="sprite a figure72 figure73 person16" aria-hidden="true" data-set="'+sheet+'-'+frame+'" data-role="'+job+'" data-grade="'+rank+'" style="'+style+'"></i>'
+ const {x,y,w,h,center,eye,outline,sheet,frame}=m
+ const a=visual(i),mid=100*(center-x)/w
+ const style='--ratio71:'+w/h+';--center171:'+(-mid)+'%;--mid190:'+mid+'%;--shine16:'+[.98,1,.96,1,1.04,1.11,1.08,1.15][a]+';--sat16:'+ [.77,.88,.65,.94,1.16,1.24,1.17,1.29][a]+';--tone171:1.03'
+ const trim=outline?'clip-path:'+outline+';':''
+ const wings=a===7?'<span class="wings190" style="width:'+99*h/w+'%;background-position:'+frame%3*50+'% '+Math.floor(frame/3)*100+'%"></span>':''
+ const body='<span class="body190" style="'+trim+swatch171(m,x,y,w,h)+'">'+metal190(m,sword,x,y,w,h)+'</span>'
+ const wide=[.402,.367,.53,.49,.43,.38][frame]*(sex===1?.89:1)*(job===0?1:.92)*(a===2?.87:1)
+ const top=(eye-y)/h+[.061,.055,.074,.065,.043,.056][frame]-(wide-.4)*.17
+ const pauldrons=a===2||a===5?'<span class="plates190" style="top:'+100*top+'%;width:'+100*wide*h/w+'%;background-position:'+frame%2*100+'% '+Math.floor(frame/2)*50+'%;filter:'+(a===2?'grayscale(.94) brightness(.78)':'saturate(1.14)')+'"></span>':''
+ return '<i class="sprite a figure72 figure73 person16" aria-hidden="true" data-set="'+sheet+'-'+frame+'" data-role="'+job+'" data-grade="'+rank+'" data-armor="'+a+'" style="'+style+'">'+wings+body+pauldrons+'</i>'
 }
 const lineages16=['Бурштинового лева','Лісової зорі','Мідних гір','Кривавого ікла','Чорної лави','Нічної крові']
 const titles16=[
@@ -6191,45 +6207,29 @@ const titles16=[
  ['Сорочка','Куртка','Вбрання','Шкіра ловця','Камзол тіні','Шати примари','Покров ночі','Покров безодні']
 ]
 function suit16(i,r,rank,job){
- const grade=[1,3,7,10,15,20,25].filter(k=>rank>=k).length
- if(+L.value!==1)return t(classes[job])+' · '+t(races[r])+' · '+titles71(0)[rank]
- if(rank===0&&!i)return ['Свита','Одяг учня','Сорочка'][job]+' '+lineages16[r]
- const title=rank>=25?regalia73[r*5+1][rank-25]:lineages16[r]
- const label=titles16[job][grade||1]
- return label+' '+(rank>=25?'«'+title+'»':title)+(rank>0&&rank<25?' · '+numerals72[rank]:'')
+ const n=visual(i)
+ if(+L.value!==1)return t(classes[job])+' · '+t(races[r])+' · '+['I','II','III','IV','V','VI','VII','VIII'][n]
+ if(r===4&&job===0)return ['Лахміття вигнанця','Шкіра з міддю','Темна кольчуга','Обсидіанова кіраса','Лавові лати','Рогатий панцир','Лати володаря пекла','Жива лава'][n]
+ return titles16[job][n]+' '+lineages16[r]
 }
-
-// Item ids, prices and bonuses stay shared. Only the final design has
-// a local name. Columns are the same five languages as weaponNames140.
-const heirloomNames170=[
- [
-  null,
-  ['Песнь рощи','Пісня гаю','Grove Song','Pieśń gaju','Hainlied'],
-  ['Сердце горы','Серце гори','Mountain Heart','Serce góry','Bergherz'],
-  ['Клык вождя','Ікло вождя','Chieftain’s Fang','Kieł wodza','Häuptlingszahn'],
-  ['Сердце лавы','Серце лави','Lava Heart','Serce lawy','Lavaherz'],
-  ['Кровавая луна','Кривавий місяць','Blood Moon','Krwawy księżyc','Blutmond']
- ],
- null,
- [
-  null,
-  ['Тень листвы','Тінь листя','Leafshadow','Cień liści','Blattschatten'],
-  ['Синяя руна','Синя руна','Blue Rune','Błękitna runa','Blaue Rune'],
-  ['Зуб охотника','Зуб мисливця','Hunter’s Tooth','Ząb łowcy','Jägerzahn'],
-  ['Искра бездны','Іскра безодні','Abyssal Spark','Iskra otchłani','Funke des Abgrunds'],
-  ['Капля крови','Крапля крові','Drop of Blood','Kropla krwi','Blutstropfen']
- ]
-]
+const paths190=[
+ 'Варта|Сталь|Срібло|Грифон|Золоте серце|Левова клятва|Світло корони|Зоря світанку',
+ 'Гілка|Терен|Смарагд|Корінь|Дух діброви|Лісова зоря|Пісня гаю|Вічна весна',
+ 'Камінь|Мідь|Гірська сталь|Синя руна|Грім надр|Серце гори|Древнє ковадло|Небесна кузня',
+ 'Кістка|Ікло|Чорне залізо|Отруйний шип|Лють орди|Ікло вождя|Моровий буревій|Гнів предків',
+ 'Вуглина|Іскра|Жар|Обсидіан|Потік лави|Пекельний вогонь|Воля безодні|Серце вулкана',
+ 'Кістяна голка|Сутінки|Чорний метал|Крапля крові|Багряний морок|Кривавий місяць|Нічний князь|Вічна ніч'
+].map(row=>row.split('|'))
 function gearName(k,i,r=s.r,rank=rankIndex(),job=s.c){
- if(k==='w'&&i===5&&heirloomNames170[job]?.[r])return heirloomNames170[job][r][+L.value]
- if(k==='w'&&(job===1||job===2))return weaponNames140[job][+L.value][i]
- if(k!=='a')return t(k+i+'x')
- return suit16(i,r,rank,job)
+ if(k==='a')return suit16(i,r,rank,job)
+ const n=visual(i)
+ if(+L.value===1)return ['Меч','Жезл','Кинджал'][job]+' «'+paths190[r][n]+'»'
+ return [words('Меч','Меч','Sword','Miecz','Schwert'),words('Жезл','Жезл','Staff','Kostur','Stab'),words('Кинжал','Кинджал','Dagger','Sztylet','Dolch')][job]+' · '+t(races[r])+' '+['I','II','III','IV','V','VI','VII','VIII'][n]
 }
 // A continuous detail of the equipped pose, including its own fittings.
 // No pieces borrowed from other sets, classes or races.
-function itemIcon173(r,job,i,sex,rank){
- const m=costume16(r,sex,rank,job,0,i)
+function itemIcon173(r,job,i,sex,rank,armor){
+ const m=costume16(r,sex,rank,job,armor,i)
  let x,y,w,h
  if(m.gem){
   const [cx,cy]=m.gem
@@ -6250,12 +6250,12 @@ function itemIcon173(r,job,i,sex,rank){
  if(m.gem){
   trim='clip-path:polygon(0 0,100% 0,100% 65%,70% 72%,65% 100%,37% 100%,34% 72%,0 60%);mask-image:radial-gradient(ellipse 60% 54% at 50% 36%,black 72%,transparent 100%);'
  }else{
-  trim='clip-path:polygon(0 0,100% 0,100% 100%,67% 100%,0 39%);'
+  trim='transform:scale(.92);clip-path:polygon(0 0,100% 0,100% 100%,67% 100%,0 39%);'
  }
- return '<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" data-art="'+m.sheet+'-'+m.frame+'" style="--ratio71:.74"><span class="detail182" style="'+trim+swatch171(m,x,y,w,h)+'"></span></i>'
+ return '<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" data-art="'+m.sheet+'-'+m.frame+'" style="--ratio71:.74"><span class="detail182" style="'+trim+swatch171(m,x,y,w,h)+'">'+metal190(m,i,x,y,w,h)+'</span></i>'
 }
-function sprite(k,i,r=s.r,sex=s.sex70,rank=rankIndex(),job=s.c,sword=0){
- if(k==='w')return itemIcon173(r,job,i,sex,rank)
+function sprite(k,i,r=s.r,sex=s.sex70,rank=rankIndex(),job=s.c,sword=0,armor=dressed('a')){
+ if(k==='w')return itemIcon173(r,job,i,sex,rank,armor)
  if(k==='a')return clothing16(r,sex,rank,job,i,sword)
  return ''
 }
@@ -6430,7 +6430,7 @@ function hero(){
   else actions.append(button)
  }
  kitPanel180(true)
- trophyStrip183()
+ amulet190()
  line('XP',s.x+' / '+need())
  identity70()
  if(s.k)legacy78()
@@ -6476,7 +6476,7 @@ function bag(){
   line(wornIcon('w')+'<span>'+gearName('w',dressed('w'))+(extra183(6)?'<small class="gem184">'+extra183(6)+'</small>':'')+'</span>',t('weapon')+' +'+s.w*4)
   line(wornIcon('a')+'<span>'+gearName('a',dressed('a'))+(extra183(7)?'<small class="gem184">'+extra183(7)+'</small>':'')+'</span>',t('defence')+' +'+s.a*2)
   kitPanel180()
-  trophyStrip183()
+  amuBag()
  })
  section('stock',t('pantry'),()=>{
   line(t('magic'),s.m+' / 3')
@@ -6488,9 +6488,6 @@ function bag(){
    pantryStock();fieldStock()
    if(s.property)row('estate',t(props[s.property]))
   }
- })
- if(s.loot.some(Boolean)||s.vaultWins.some(Boolean))section('relics',t('relics'),()=>{
-  amuBag();relicPanel(false)
  })
  if(s.made||s.gifts||s.passages.includes(2))section('gifts',words('Бонусы','Бонуси','Bonuses','Premie','Boni'),()=>{
   if(s.made){actions.insertAdjacentHTML('beforeend',heading('starName'));for(let i=0;i<s.made;i++)starCard(i)}
@@ -9110,7 +9107,7 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  const dest=goalCity()
  if(dest!==null&&dest!==s.zone&&(s.tickets||s.turns>1))routeRow(dest)
  else if(s.l<1+3*s.zone&&!(dest===s.zone&&s.beacons===2))routeRow(0)
- }if(s.turns&&started())actions.insertAdjacentHTML('beforeend',heading('adventure'));b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);vaultButton();passageButton();b('hunt',()=>{if(!s.turns||s.dead||s.e)return;s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay;practice(3);mark64('hunt');learning64(2);advanceJob(2)},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){if(s.room==='starShop'&&access64('starShop'))return starWorkshop();smithy();starEntry();relicPanel(true);if(s.turns&&trail.at(-1)?.place==='square')row('square',t('guideContinue'));return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();return}
+ }if(s.turns&&started())actions.insertAdjacentHTML('beforeend',heading('adventure'));b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);vaultButton();passageButton();b('hunt',()=>{if(!s.turns||s.dead||s.e)return;s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay;practice(3);mark64('hunt');learning64(2);advanceJob(2)},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){if(s.room==='starShop'&&access64('starShop'))return starWorkshop();smithy();starEntry();gearForge190();if(s.turns&&trail.at(-1)?.place==='square')row('square',t('guideContinue'));return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();return}
  if(s.place==='market'){market();return}if(s.place==='banking'&&access64('banking')){
  for(const key of ['bank','withdraw']){
  if(key==='bank'?!s.g:!s.b)continue
@@ -9352,7 +9349,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.8.4',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.9.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -9460,7 +9457,7 @@ function online67(){
   const race=n(look?.race,5),sex=n(look?.sex,1)
   const el=add(parent,'i','')
   if(race===null||sex===null){el.className='avatar70 initial176';el.textContent=Array.from(name||'?')[0].toUpperCase();return}
-  face70(el,race,sex,rankFromWins77(Number(look.wins)),n(look.job??look.profession,2)??0,n(look.armor,5)??0,n(look.weapon,5)??0)
+  face70(el,race,sex,rankFromWins77(Number(look.wins)),n(look.job??look.profession,2)??0,n(look.armor,7)??0,n(look.weapon,7)??0)
  }
  const social71=(op,arg={})=>rpc('social/'+op,arg)
  let ownLook79=null

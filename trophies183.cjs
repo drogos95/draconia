@@ -6,9 +6,9 @@ Object.assign(f.state,{place:'hero',g:1666,b:109,k:3,l:14,h:80,amulet:0,worn:[0,
 f.state.loot.fill(2)
 f.state.vaultWins.fill(3)
 function tap(action){f=step(structuredClone(f),{cmd:'actions/'+action+'/0',confirmed:true})}
-tap('trophies183')
+tap('amulet190')
 assert.equal(f.state.place,'bag')
-assert.equal(f.view.bagPage77,'relics')
+assert.equal(f.view.bagPage77,'gear')
 assert.throws(()=>tap('relic5'),/invalid action/)
 assert.deepEqual(f.state.loot,Array(8).fill(2))
 tap('amu1')
@@ -49,9 +49,9 @@ function inspect(){
  assert(relicIcon(5)===kitIcon180(1))
  for(const place of ['hero','bag','hero']){
   openPage(place)
-  const card=actions.children.find(el=>el.className==='wide trophies183')
-  assert(card.firstChild.innerHTML.includes('8/8'))
-  assert(card.lastChild.innerHTML.includes(amuStat183(0)))
+  assert(!Array.from($('innTabs74').children).some(el=>el.dataset.bag77==='relics'))
+  if(place==='hero')assert(actions.children.find(el=>el.className==='wide amulet190').firstChild.innerHTML.includes(amuStat183(0)))
+  else assert(actions.children.find(el=>el.dataset.id==='amu0').dataset.bag77==='gear')
  }
  openPage('bag')
  assert(!commands79().has('actions/relic5/0'))
