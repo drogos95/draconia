@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.7</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.8</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -1284,9 +1284,16 @@ body:has(dialog[open]) :is(#weather,.air165,.chart):before,body:has(dialog[open]
 .bearer166 .held166{width:auto;height:var(--length);transform-origin:50% var(--grip);transform:translate(-50%,calc(0% - var(--grip))) rotate(var(--angle));filter:drop-shadow(0 1px 1px #190c0788)}
 .bearer166 .held166 .sprite.w{height:100%;width:auto;max-width:none;max-height:none}
 
-.bearer166 .grip167{aspect-ratio:1199/1312;background:url(@@72313a2cfffef500f8ca3a28779d74bde564f7868aa4c2a95e5dd437058a1795.webp@@) center/100% 100% no-repeat;transform:translate(-50%,-66%) rotate(6deg);clip-path:inset(10% 0 0);filter:brightness(1.17)}
+/* Soften the junction with the painted sleeve. Staff goes behind fingers but over the palm. */
+.bearer166 .grip167{aspect-ratio:1199/1312;background:url(@@21109b414d88f80850a2ce19b3fdbde7e0282b62edfd035dac59ea6d166e5067.webp@@) center/100% 100% no-repeat;transform:translate(-50%,-66%) rotate(6deg);mask-image:linear-gradient(transparent 2%,#000 26%);filter:var(--skin168,brightness(.77) saturate(.76))}
+.stage72[data-race="1"]{--skin168:brightness(.83) saturate(.56) hue-rotate(-12deg)}
+.stage72[data-race="2"]{--skin168:brightness(.72) saturate(.83)}
+.stage72[data-race="3"]{--skin168:brightness(.64) saturate(.75) hue-rotate(44deg)}
+.stage72[data-race="4"]{--skin168:brightness(.56) saturate(2.1) hue-rotate(-26deg)}
+.stage72[data-race="5"]{--skin168:brightness(.86) saturate(.28) hue-rotate(-28deg)}
 .stage72[data-race="2"] .bearer166[data-class="0"] .grip167{transform:translate(-50%,-66%) rotate(6deg) scaleX(1.13)}
-.bearer166[data-class="1"] .grip167{aspect-ratio:1.5;background-image:url(@@77b695779c6dfad504ac5dd758bf64546fd0e11e12ff50d69a7d426701def32c.webp@@);transform-origin:69% 50%;transform:translate(-69%,-50%) rotate(38deg);clip-path:polygon(11% 43%,17% 23%,26% 6%,36% 19%,42% 22%,53% 10%,72% 8%,89% 18%,89% 24%,81% 28%,86% 37%,82% 45%,85% 53%,81% 61%,84% 70%,78% 76%,79% 84%,69% 91%,56% 91%,45% 85%,30% 68%)}
+.bearer166[data-class="1"] .grip167{aspect-ratio:1.5;background-image:url(@@f15bc175ffb3f88baa1587a636eed42bed023145b084d8f32bf8edae6980adc4.webp@@);transform-origin:68% 53%;transform:translate(-68%,-53%) rotate(30deg);mask-image:linear-gradient(125deg,transparent 19%,#000 36%);clip-path:polygon(11% 38%,23% 14%,35% 25%,40% 26%,54% 10%,72% 8%,84% 16%,86% 22%,82% 27%,76% 28%,82% 31%,84% 38%,81% 44%,84% 52%,81% 60%,82% 68%,76% 76%,76% 82%,70% 88%,61% 91%,47% 86%,35% 75%)}
+.bearer166[data-class="1"] .held166+.grip167{clip-path:polygon(58% 35%,78% 28%,83% 32%,84% 39%,80% 45%,84% 50%,83% 56%,80% 60%,82% 67%,80% 72%,75% 76%,76% 81%,72% 86%,65% 88%,56% 81%,54% 75%,56% 71%,54% 65%,57% 58%,55% 53%,59% 44%)}
 .sprite.w.dusk167{aspect-ratio:356/1254;background-image:url(@@e713b2d33f625e7aa3d194c4056569d9420aba0526c1dae8bd73bcccce661911.webp@@);background-size:352.2472% 100%;background-repeat:no-repeat}
 .world90 .camp15{width:100%;aspect-ratio:1.55;background-size:var(--scale15);background-position:var(--point72)}
 .stage72 .pal163,.petArt.pal163{background-image:url(@@be02d2909e5cae1247a94ea302a15c4ac15a3f3dc9cd453099daef96e28f1264.webp@@);background-size:400% 200%;background-position:0 0}
@@ -1303,7 +1310,7 @@ body:has(dialog[open]) :is(#weather,.air165,.chart):before,body:has(dialog[open]
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.7 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.8 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -5622,17 +5629,18 @@ function pose166(r,sex,rank,job,armor,sword){
  const [x,y]=wrists166[frame+(sheet>=12?4:0)][sheet%12]
  const size=(r===2&&job===0?1.50:r===2||r===3?1.18:1)*(sex===1 ? .92 : 1)
  const staff=job===1, order=Math.floor(rank/7)
- // Align the cuff to the original wrist without cutting the painted sleeve.
- const offset=staff?(r===4?1.1:2.2):job===2 ? .75:r===2?(sex?0:0.25):r===4?0:1
+ // Align the hand to the original wrist without cutting the painted sleeve.
+ const offset=staff?(r===4?1.8:3.1):job===2 ? .75:r===2?(sex?0:0.25):r===4?0:1
  const gx=x+offset*size,gy=y+(staff?4.7:r===2&&job===0?5.9:r===4&&job===0?5.4:4.5)*size
- const angle=[143-order*2,10,124-order*2][job]
- const grip=staff ? .978-(199-gy)/(186*Math.cos(angle*Math.PI/180)) : job===2 ? .775 : .843
- const length=staff?186:job===2?68:Math.min(120,(195-gy)/(-grip*Math.cos(angle*Math.PI/180)))
- return '--gx:'+gx/2+'%;--gy:'+gy/2+'%;--cuff:'+size*(staff?12:9)+'%;--grip:'+grip*100+'%;--angle:'+angle+'deg;--length:'+length/2+'%'
+ const angle=[143-order*2,-2,124-order*2][job]
+ const staffHeight=sword>=2?162:154
+ const grip=staff ? .978-(199-gy)/(staffHeight*Math.cos(angle*Math.PI/180)) : job===2 ? .775 : .843
+ const length=staff?staffHeight:job===2?68:Math.min(120,(195-gy)/(-grip*Math.cos(angle*Math.PI/180)))
+ return '--gx:'+gx/2+'%;--gy:'+gy/2+'%;--cuff:'+size*(staff?11.7:8.6)+'%;--grip:'+grip*100+'%;--angle:'+angle+'deg;--length:'+length/2+'%'
 }
 function bearer166(r,sex,rank,job,armor,sword){
  const pose=pose166(r,sex,rank,job,armor,sword)
- return '<div class="bearer166" aria-hidden="true" data-class="'+job+'" data-weapon="'+sword+'" style="'+pose+'">'+sprite('a',armor,r,sex,rank,job)+'<div class="held166">'+sprite('w',sword,r,sex,rank,job)+'</div><i class="grip167"></i></div>'
+ return '<div class="bearer166" aria-hidden="true" data-class="'+job+'" data-weapon="'+sword+'" style="'+pose+'">'+sprite('a',armor,r,sex,rank,job)+(job===1?'<i class="grip167"></i>':'')+'<div class="held166">'+sprite('w',sword,r,sex,rank,job)+'</div><i class="grip167"></i></div>'
 }
 function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet){
  if(!art)return ''
@@ -9991,7 +9999,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'1.6.7',state:s}
+   const data={app:'draconia',format:1,version:'1.6.8',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })

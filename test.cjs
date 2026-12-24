@@ -2721,6 +2721,13 @@ test(function poses166(){
    assert(html.includes(sprite('a',a,r,sex,rank,job))&&html.includes(sprite('w',w,r,sex,rank,job)))
    assert(html.includes(gearName('w',w,r,rank,job))&&!/NaN|Infinity|undefined/.test(html))
    assert(html.includes('class="grip167"')&&!html.includes('glove166')&&!html.includes('bracer166'))
+   assert.equal(html.split('class="grip167"').length-1,job===1?2:1)
+   if(job===1){
+    const css=pose166(r,sex,rank,job,a,w)
+    const value=k=>parseFloat(css.split("--"+k+":")[1])
+    assert(Math.abs(value("angle"))<=2&&value("length")<=81)
+    assert(Math.abs(value("gy")+(.978-value("grip")/100)*value("length")*Math.cos(value("angle")*Math.PI/180)-99.5)<.01)
+   }
    assert.equal(html.includes('dusk167'),job===0&&w===5&&r>=4)
    count++
   }
