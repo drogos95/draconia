@@ -2634,8 +2634,8 @@ test(function classStyles140(){
    assert(name&&owner.includes(name)&&owner.includes(icon)&&!owner.includes('undefined'))
    names.add(name);icons.add(icon)
    s.c=job
-   assert.equal(sprite('w',i),icon)
-   assert.equal(gearName('w',i),name)
+   assert.equal(sprite('w',i,4),icon)
+   assert.equal(gearName('w',i,4),name)
    assert.equal(s.w,7)
   }
   assert.equal(names.size,18);assert.equal(icons.size,18)
@@ -2720,10 +2720,27 @@ test(function poses166(){
    assert(html.includes('data-pal="'+pet+'"')&&html.includes('data-class="'+job+'" data-weapon="'+w+'"'))
    assert(html.includes(sprite('a',a,r,sex,rank,job))&&html.includes(sprite('w',w,r,sex,rank,job)))
    assert(html.includes(gearName('w',w,r,rank,job))&&!/NaN|Infinity|undefined/.test(html))
+   assert(html.includes('class="grip167"')&&!html.includes('glove166')&&!html.includes('bracer166'))
+   assert.equal(html.includes('dusk167'),job===0&&w===5&&r>=4)
    count++
   }
  }
  assert.equal(used.size,96);assert.equal(count,38880)
  assert(!doll71(1,0,1,1,1,1,3).includes('data-pal='))
  console.log('PASS',count,'poses, 96 frames, pet and weapon matched independently of viewer')
+})
+
+test(function residence167(){
+ L.value=1;art=true
+ const vars={}
+ $('banner').style.setProperty=(k,v)=>vars[k]=v
+ for(let r=0;r<6;r++)for(let home=0;home<8;home++)for(let property=0;property<4;property++){
+  Object.assign(s,{r,road15:{home},property,room:'',place:'estate'})
+  personalLand14()
+  assert.equal(home167(),home)
+  assert.deepEqual([vars['--land14'],vars['--scale15'],vars['--point72']],view15(r,home))
+  assert.equal(s.property,property)
+ }
+ s.road15=null;assert.equal(home167(),0)
+ console.log('PASS 192 residence and property combinations')
 })
