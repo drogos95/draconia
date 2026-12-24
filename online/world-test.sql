@@ -1,0 +1,68 @@
+begin;
+create function pg_temp.play(which text, action text, who int default null, pick int default 0) returns jsonb language sql as $$
+ select public.roads_world(which,jsonb_build_object('do',action,'rev',(public.roads_world('news')->'rev'),'date',(public.roads_world('news')->'date'),'id',who,'pick',pick,'price',4,'text','Test'||left(auth.uid()::text,7)))
+$$;
+do $$
+declare a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); p int; q int; item int; tab text; v jsonb;
+ f jsonb:='{"state":{"l":1,"k":0,"g":300,"turns":25,"zone":0,"r":0,"sex70":0},"look":{"wins":0,"level":1,"race":0,"sex":0},"law":2}';
+begin
+ insert into auth.users(id) values(a),(b);
+ perform set_config('request.jwt.claim.sub',a::text,true);
+ p:=(public.roads_online('join',jsonb_build_object('name','N'||left(a::text,8)))->>'id')::int;
+ perform public.roads_frame(a,0,f);
+ perform set_config('request.jwt.claim.sub',b::text,true);
+ q:=(public.roads_online('join',jsonb_build_object('name','N'||left(b::text,8)))->>'id')::int;
+ perform public.roads_frame(b,0,f);
+ insert into roads.bond(lo,hi,sender,accepted) values(p,q,p,true);
+ set local role authenticated;
+ foreach tab in array array['news','board','people','duels','guild','market','family','boss','council','secret','person'] loop
+  perform public.roads_world(tab,jsonb_build_object('id',p));
+ end loop;
+ begin perform pg_temp.play('duels','challenge',p);raise exception 'rookie';exception when others then if sqlerrm<>'requirements' then raise;end if;end;
+ v:=pg_temp.play('board','craft');
+ if jsonb_array_length(v->'rows')<1 then raise exception 'first day';end if;
+ begin perform pg_temp.play('market','craft');raise exception 'duplicate';exception when unique_violation then null;end;
+ perform pg_temp.play('market','sell');
+ perform pg_temp.play('secret','riddle');
+ perform pg_temp.play('secret','story');
+ perform pg_temp.play('family','propose',p);
+ reset role;
+ select id into item from roads.lot where seller=q;
+ update roads.player set guise=jsonb_set(guise,'{wins}','3') where pid in(p,q);
+ update roads.campaign set frame=jsonb_set(frame,'{state,k}','3') where pid=p;
+ insert into roads.purse(pid,coins) values(p,30);
+ perform set_config('request.jwt.claim.sub',a::text,true);
+ set local role authenticated;
+ perform pg_temp.play('market','buy',item);
+ v:=pg_temp.play('market','craft',null,(public.roads_world('market')->>'need')::int);
+ perform pg_temp.play('market','aid',null,(v->>'need')::int);
+ perform pg_temp.play('family','marry',q);
+ perform pg_temp.play('family','nest',q);
+ perform pg_temp.play('family','gift',q);
+ perform pg_temp.play('duels','challenge',q);
+ perform pg_temp.play('council','campaign');
+ perform pg_temp.play('guild','found');
+ perform pg_temp.play('guild','build');
+ perform pg_temp.play('guild','donate');
+ perform pg_temp.play('person','mentor',q);
+ v:=pg_temp.play('guild','note');
+ perform set_config('request.jwt.claim.sub',b::text,true);
+ perform pg_temp.play('guild','join',(v->>'guild')::int);
+ perform pg_temp.play('council','vote',p);
+ select (x->>'id')::int into item from jsonb_array_elements(public.roads_world('duels')->'rows') x where (x->>'a')::int=p;
+ v:=pg_temp.play('duels','take',item,1);
+ if v->>'note'<>'Перемога!' then raise exception 'duel';end if;
+ perform pg_temp.play('family','divorce',p);
+ reset role;
+ insert into roads.siege(day,need,damage) values(roads.today(),3,2) on conflict(day) do update set need=3,damage=2;
+ set local role authenticated;
+ perform pg_temp.play('boss','strike',null,null);
+ perform pg_temp.play('boss','prize');
+ perform set_config('request.jwt.claim.sub',a::text,true);
+ perform pg_temp.play('boss','repair');
+ perform pg_temp.play('boss','prize');
+ perform set_config('request.jwt.claim.sub',b::text,true);
+ perform pg_temp.play('guild','leave');
+end $$;
+select 'PASS world' as test;
+rollback;

@@ -22,6 +22,10 @@ async function flow(){
   const reply=(v,ok=true)=>({ok,json:async()=>v})
   if(url.endsWith('roads-enroll')){creates++;return reply({id:'12345678abcdef00'})}
   if(failLogin&&url.includes('grant_type=password'))throw Error('interrupted')
+  if(url.endsWith('roads_world')){
+   const extra={need:3,damage:0,puzzle:0,zone:0}
+   return reply({me:7,rev:1,k:3,city:0,rows:[],done:[],stock:[0,0,0],need:0,extra,date:'2026-12-24'})
+  }
   if(url.endsWith('roads_legends')){
    if(op==='inscribe'){assert.equal(look71.wins,200);inscribed=true}
    if(op==='hide')inscribed=false
@@ -87,9 +91,18 @@ async function flow(){
  fields()[0].value='test@example.invalid';fields()[1].value='dummy1234'
  await tap('Увійти');fields()[0].value='Крук';await tap('Вийти на площу онлайн')
  L.value=1;s.sex70=1;render();await new Promise(resolve=>require('timers').setImmediate(resolve));syncSquare67()
- await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
+ await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
  await tap('‹ Назад')
- guard79={rev:1};look71.wins=200;s.k=200;await tap('Зала легенд');assert(!inscribed)
+ guard79={rev:1}
+ await tap('Світ · вісті й мешканці');await tap('Люди');await tap('Справи')
+ for(const label of ['Торгові ряди','Оборона','Дуелі','Клани','Родина','Міська рада','Таємниці']){
+  const entry=all().find(e=>e.onclick&&e.children.some(child=>child.textContent===label+' ›'))
+  assert(entry,label);await entry.onclick()
+  assert(all().some(e=>e.textContent===label),label+' '+$('status67').textContent)
+  await tap('‹ Назад')
+ }
+ await tap('‹ Назад')
+ look71.wins=200;s.k=200;await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!inscribed)
  await tap('Додати мою легенду');assert(inscribed&&all().some(e=>e.textContent==='Крук · Богиня'))
  await tap('Прибрати мій запис із зали');assert(!inscribed)
  await tap('‹ Назад');guard79=null;s.k=0;look71.wins=0

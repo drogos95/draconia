@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.79.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 0.90.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -1045,10 +1045,24 @@ html[data-era78]:not([data-era78="0"]) #banner:not(.opponent){box-shadow:inset 0
 #actions .book .line small{display:block;font-size:13px;color:#b1c7c4;font-weight:400;margin-top:4px}
 
 #pin79:not([hidden]){display:block;margin:auto;padding:3px 12px 5px;font:600 13px system-ui;color:#a5e4c7;min-height:26px;width:100%}
+#net67 .world90{display:grid;gap:10px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#net67 .world90 :is(section,details){background:linear-gradient(115deg,#213e40,#112629);border:1px solid #deb36d47;border-radius:14px;padding:12px;display:block;overflow-wrap:anywhere}
+#net67 .world90 section>*+*{margin-top:7px}
+#net67 .world90 :is(b,summary){font:bold 17px Georgia,serif;color:#ffe3ae}
+#net67 .world90 :is(small,b,span){display:block;white-space:normal}
+#net67 .world90 small{font-size:14px;color:#bcd2cd}
+#net67 .world90 .bar90{display:flex;gap:4px;flex-wrap:wrap}
+#net67 .world90 .bar90>*{flex:1 1 56px;min-width:0;padding:7px 3px;font-size:13px;min-height:44px}
+#net67 .world90 .bar90 .on{border-color:#deb36d;background:#514732;color:#ffe3ae}
+#net67 .world90 .name90{padding:3px 0;background:none;color:#ffdb97;text-align:left;border:0;box-shadow:none;font-weight:bold;min-height:34px}
+#net67 .world90 button:has(b){text-align:left}
+#net67 .world90 button.citizen90{display:flex;gap:12px;align-items:center}
+#net67 .world90 .avatar70{width:44px;height:44px;flex:none}
+#net67 .world90 progress{width:100%;accent-color:#d9b361}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 0.79.0 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 0.90.0 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -7833,6 +7847,13 @@ function online67(){
    const val=await res.json().catch(()=>null)
    if(res.ok)return val
    const code=val?.message
+   if(path.endsWith('roads_world')){
+    if(code==='changed')throw Error('Дані змінилися. Перевір оновлений стан.')
+    if(code==='slow')throw Error('Зачекай 20 секунд перед наступним записом.')
+    if(val?.code==='23505')throw Error('Ця дія вже виконана або назва зайнята.')
+    if(code==='requirements')throw Error('Дія недоступна. Перевір залишки та денні ліміти.')
+    if(val?.code==='23514')throw Error('Перевір назву, текст або ціну.')
+   }
    if(val?.code==='23505')throw Error('Цей нік уже зайнятий. Обери інший.')
    if(path.includes('roads-nickname')&&res.status!==429)throw Error(res.status===401?'Перевір нік і пароль.':'Вхід за ніком тимчасово недоступний.')
    if(path.includes('grant_type=refresh_token')&&[400,401,403].includes(res.status)){
@@ -7899,7 +7920,7 @@ function online67(){
   const social=op.startsWith('social/')
   const isChat=op.startsWith('chat/')
   const isMarket=op.startsWith('market/')
-  const result=op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
+  const result=op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
   if(epoch!==turn)throw Error('Сеанс завершено.')
   return result
  }
@@ -8075,6 +8096,248 @@ function online67(){
   if(data.items.length===20)button('Раніші легенди',()=>hall78('page',data.items.at(-1).entry))
   if(before)button('До нових записів',()=>hall78())
  }
+ // All shared activities live in one dialog. Only an explicit server hero can act.
+ const worldLabels={news:'Вісті',board:'Рейтинг',people:'Люди',more:'Справи',duels:'Дуелі',guild:'Клани',market:'Торгові ряди',family:'Родина',boss:'Оборона',council:'Міська рада',secret:'Таємниці',person:'Мешканець'}
+ const goods90=['Зерно','Трави','Руда'],jobs90=['Рільник','Травник','Рудокоп']
+ const stance90=['Натиск','Захист','Хитрість']
+ async function world90(tab='news',opts={},action=null,origin=null){
+  const main=['news','board','people','more']
+  const reload=()=>world90(tab,opts,null,origin)
+  const jump=(where,params={})=>()=>world90(where,params,null,reload)
+  const key=tab==='more'?'news':tab
+  const group=opts.group||(tab==='board'?'new':'all'),skip=opts.skip||0
+  let a
+  try{a=await rpc('world/'+key,{...opts,group,...action})}
+  catch(e){
+   if(!action)throw e
+   await reload();say(e.message);return
+  }
+  if(!me||!box.open)return
+  const mine=!!guard79&&a.rev!=null, x=a.extra||{},rows=a.rows.slice(0,8)
+  const done=k=>a.done.includes(k),name=city=>cities[city][+L.value]
+  const back=main.includes(tab)?home:origin||(()=>world90('more'))
+  page(main.includes(tab)?'Світ Драконії':worldLabels[tab],back)
+  const wrap=add(body,'div','');wrap.className='world90'
+  const block=(title='',info='',parent=wrap)=>{
+   const row=add(parent,'section','')
+   if(title)add(row,'b',title)
+   if(info)add(row,'small',info)
+   return row
+  }
+  const hint=(str,parent=wrap)=>add(parent,'small',str)
+  const link=(label,fn,parent=wrap)=>button(label,fn,parent)
+  const bar=(parent=wrap)=>{const b=add(parent,'div','');b.className='bar90';return b}
+  const choose=(items,current,fn,parent=wrap)=>{
+   const line=bar(parent)
+   for(const [i,label] of Object.entries(items)){
+    const b=link(label,()=>fn(i),line)
+    if(i===current)b.className='on'
+   }
+  }
+  const field=(parent,label,len)=>{
+   const e=add(parent,'input','');e.placeholder=label;e.maxLength=len;e.setAttribute('aria-label',label);return e
+  }
+  const run=(what,params={})=>world90(tab,opts,{do:what,rev:a.rev,date:a.date,...params},origin)
+  const act=(label,what,params={},parent=wrap)=>link(label,()=>run(what,params),parent)
+  const choices=(items,what,params={},parent=wrap)=>choose(items,'',i=>run(what,{...params,pick:+i}),parent)
+  const goPerson=who=>jump('person',{id:who})
+  const sub=items=>choose(items,group,i=>world90(tab,{group:i},null,origin))
+  const purse=()=>hint('Срібло · '+a.coins+' ◇  /  '+goods90.map((n,i)=>n+' '+a.stock[i]).join(' · '))
+  if(main.includes(tab))choose(Object.fromEntries(main.map(k=>[k,worldLabels[k]])),tab,k=>world90(k))
+  if(a.note)block(a.note)
+  if(!mine&&tab==='more'){
+   block('Серверний герой','В онлайн-меню натисни «Грати серверним героєм». Тоді тут з’являться спільні справи. Збереження на пристрої залишиться окремо.')
+   link('До онлайн-меню',home)
+   return
+  }
+  if(tab==='news'){
+   if(x.mentor)block('Допомога новачкові',x.mentor+' передає тобі 3 ◇.')
+   const headlines={
+    level:v=>'досягнуто рівня '+v.n, dragon:v=>'перемога над драконом №'+v.n,
+    win:v=>'перемога в дуелі з '+v.rival,found:v=>'засновано клан «'+(v.title||'з архіву')+'»',
+    build:v=>'у замку «'+(v.title||'з архіву')+'» завершено ярус '+v.n/10,
+    strike:()=>'останній удар по світовому босу. Учасники можуть забрати нагороду!',
+    campaign:v=>'кандидат у мери · '+name(v.place),decree:v=>name(v.place)+' · рада підтримала '+(v.n?'захисників':'постачальників')
+   }
+   if(mine&&!done('craft'))link('Ремесло дня · виготовити товари ›',jump('market'))
+   if(!rows.length)block('Міський вісник','Тут з’являться новини про досягнення 5-го рівня, дуелі та перемоги над драконами.')
+   for(const v of rows){
+    const row=block('',v.day)
+    link(v.name,goPerson(v.pid),row).className='name90'
+    add(row,'span',headlines[v.kind](v))
+   }
+   if(mine)link('Оборона · спільний бій ›',jump('boss'))
+  }else if(tab==='board'){
+   sub({new:'Новачки',week:'Тиждень',cup:'Турнір',dragons:'Дракони'})
+   hint(({new:'Перші 7 днів героя. Рахуємо найкращу добу. По балу за ремесло, постачання, оборону, пригоду, правильну відповідь і підняття рівня. Максимум 6 уже сьогодні.',week:'',cup:'Перемоги за тиждень. Три поєдинки на добу без втрати золота.',dragons:'Усі перемоги над драконами.'})[group]+(group==='week'?'З понеділка кожна різна справа дає 1 бал на добу. Ремесло, постачання, оборона, замок, дім, загадка, рівень і дракон.':''))
+   if(!rows.length)block('Перше місце вільне',group==='new'?'Спробуй «Справи → Торгові ряди».':'Результатів поки немає.')
+   for(const v of rows)link(v.pos+'. '+v.name+(v.pid===a.me?' · ти':'')+'   ·   '+v.score,goPerson(v.pid))
+   link('Зала легенд',()=>hall78())
+  }else if(tab==='people'){
+   sub({all:'Усі',city:'Земляки',active:'На площі'})
+   const find=bar(),query=field(find,'Частина ніку',18)
+   query.value=opts.text||''
+   link('Знайти',()=>world90('people',{group,text:query.value.trim()}),find)
+   if(!rows.length)hint('Нікого не знайдено. Переглянь усіх мешканців.')
+   for(const v of rows){
+    const g=v.guise
+    const e=link('',goPerson(v.pid));e.className='citizen90'
+    if(art)face70(add(e,'i',''),g.race,g.sex,rankFromWins77(g.wins))
+    const line=add(e,'span','');add(line,'b',v.name+(v.pid===a.me?' · ти':''));hint(titles71(g.sex)[rankFromWins77(g.wins)]+' · '+g.level,line)
+   }
+  }else if(tab==='more'){
+   const entry=(k,info)=>{const e=link('',jump(k));add(e,'b',worldLabels[k]+' ›');hint(info,e)}
+   entry('market',done('craft')?'Продаж і міські замовлення':'Вибери фах · 2 товари безкоштовно')
+   entry('boss','Спільний бій без витрат ходів')
+   if(a.k)entry('duels','Виклики й турнір тижня')
+   entry('guild',a.guild?'Спільний замок і дошка':'Можна вступити з першого рівня')
+   entry('family','Подарунки, пропозиції та дім')
+   entry('council',name(a.city)+' · вибори')
+   entry('secret',done('riddle')?'Наступна загадка завтра':'Загадка від сови')
+   hint('Доба змінюється опівночі за Києвом. Справи світу не витрачають ходів героя.')
+  }else if(tab==='person'){
+   if(!x.name)return hint('Герой недоступний.')
+   block(x.name,x.title?'Клан «'+x.title+'»':'')
+   const g=x.guise,rank=rankFromWins77(g.wins)
+   if(art)wrap.insertAdjacentHTML('beforeend',doll71(g.race,g.sex,g.armor,g.weapon,rank))
+   hint(titles71(g.sex)[rank]+' · рівень '+g.level+' · дракони '+g.wins)
+   if(mine&&opts.id!==a.me){
+    if(a.k&&g.wins&&!x.invited){
+     const row=block('Викликати на дуель','Вибери прихований прийом. Захист долає натиск, хитрість долає захист, натиск долає хитрість. Суперник може відмовитися.')
+     choices(stance90,'challenge',{id:opts.id},row)
+    }else if(x.invited)hint('Сьогодні ви вже мали виклик.')
+    if(x.new&&a.k&&!done('mentor')&&a.coins>=3)act('Підтримати новачка · передати 3 ◇','mentor',{id:opts.id})
+    if(x.friend){
+     link('Листування',()=>chat({id:opts.id,name:x.name}))
+     if(!done('gift'))act('Подарувати квітку','gift',{id:opts.id})
+     if(!a.mate&&x.free&&!done('propose'))link('Запропонувати шлюб',()=>{if(window.confirm('Запропонувати шлюб герою '+x.name+'?'))return run('propose',{id:opts.id})})
+    }
+   }
+  }else if(!mine){link('До онлайн-меню',home);return}
+  else if(tab==='duels'){
+   hint('До трьох поєдинків за добу. Однакові прийоми дають нічию. Захист перемагає натиск, хитрість — захист, натиск — хитрість.')
+   link('Обрати суперника ›',()=>world90('people'))
+   for(const v of rows){
+    const pending=v.result==null&&v.day===a.date
+    const row=block(v.name,v.day+' · '+(pending?v.b===a.me?'Твоя відповідь':'Очікуємо відповіді':v.result==null?'Час минув':v.result===-1?'Відмова':v.result===0?'Нічия':v.result===a.me?'Перемога':'Поразка'))
+    if(pending&&v.b===a.me){choices(stance90,'take',{id:v.id},row);act('Відхилити','reject',{id:v.id},row)}
+   }
+   link('Турнір тижня',()=>world90('board',{group:'cup'}))
+  }else if(tab==='guild'){
+   if(!a.guild){
+    if(a.k>=3){
+     const row=block('Заснувати клан'),e=field(row,'Назва клану',22)
+     link('Створити',()=>run('found',{text:e.value.trim()}),row)
+    }
+    if(!rows.length)hint('Поки що немає кланів. Перший можна заснувати після трьох драконів.')
+    for(const v of rows){
+     const row=block(v.title,v.members+'/30 учасників · камені '+v.stones)
+     if(v.members<30)act('Вступити','join',{id:v.id},row)
+    }
+   }else{
+    const row=block(x.title,'Замок · ярус '+Math.floor(x.stones/10)+' · камені '+x.stones%10+'/10')
+    if(!done('build'))act('Додати камінь','build',{},row)
+    hint('Скарбниця · '+x.fund+'/15 ◇. За 15 ◇ будівельники додають 3 камені.',row)
+    if(!done('donate')&&a.coins>=3)act('Внести 3 ◇','donate',{},row)
+    const roster=add(wrap,'details','');add(roster,'summary','Учасники · '+x.members.length)
+    for(const v of x.members)link((v.pid===x.chief?'♛ ':'')+v.name,goPerson(v.pid),roster)
+    const notes=block('Кланова дошка'),e=field(notes,'До 160 символів',160)
+    link('Написати клану',()=>run('note',{text:e.value.trim()}),notes)
+    for(const v of rows)block(v.name,v.body)
+    link('Залишити клан',()=>{if(window.confirm(x.members.length===1?'Ти останній учасник. Клан і замок зникнуть. Вийти?':'Вийти з клану?'))return run('leave')})
+   }
+  }else if(tab==='market'){
+   purse()
+   if(!done('craft')){
+    const row=block('Фах на сьогодні','Отримай дві одиниці товару. Місту сьогодні потрібні «'+goods90[a.need]+'».')
+    choices(jobs90,'craft',{},row)
+   }else hint('Фах · '+jobs90[a.trade])
+   if(!done('aid')){
+    const row=block('Замовлення міста',goods90[a.need]+' × 1 · +'+(a.decree===0?12:10)+' ◇')
+    if(a.stock[a.need])act('Доставити','aid',{pick:a.need},row)
+   }
+   if(a.stock.some(Boolean)){
+    const sale=add(wrap,'details','');add(sale,'summary','Виставити на продаж')
+    hint('Ціна однієї одиниці · від 2 до 8 ◇. Одне оголошення на кожен товар.',sale)
+    const price=field(sale,'Ціна',1);price.value='4';price.inputMode='numeric'
+    a.stock.forEach((n,i)=>{if(n)link('Продати · '+goods90[i],()=>run('sell',{price:+price.value,pick:i}),sale)})
+   }
+   sub({all:'Усі',0:'Зерно',1:'Трави',2:'Руда'})
+   if(!rows.length)hint('Пропозицій поки немає. Товари також можна використати в обороні.')
+   for(const v of rows){
+    const row=block(goods90[v.good]+' · '+v.price+' ◇',v.name)
+    if(v.seller===a.me)act('Зняти з продажу','cancel',{id:v.id},row)
+    else if(a.coins>=v.price)act('Купити за '+v.price+' ◇','buy',{id:v.id},row)
+   }
+   link('Заробити срібло · міська біржа',exchange)
+  }else if(tab==='family'){
+   if(x.gift)block('Квітка для тебе',x.gift)
+   if(a.mate){
+    const row=block(x.partner,'Спільний дім · рівень '+Math.floor(a.home/6)+' · '+a.home%6+'/6')
+    if(!done('nest'))act('Облаштувати дім','nest',{id:a.mate},row)
+    link('Розлучитися',()=>{if(window.confirm('Спільний дім буде втрачено. Розлучитися?'))return run('divorce',{id:a.mate})})
+   }else{
+    hint('Відкрий картку друга в розділі «Люди», щоб подарувати квітку або запропонувати шлюб. Пропозиція діє 7 днів. Це окремий дім від родини в пригодах.')
+    for(const v of rows){
+     const row=block(v.name,'Пропонує шлюб')
+     act('Прийняти','marry',{id:v.sender},row);act('Відмовити','decline',{id:v.sender},row)
+    }
+    link('До мешканців',()=>world90('people'))
+   }
+  }else if(tab==='boss'){
+   const hits=a.done.filter(i=>i==='strike').length
+   const row=block('Попелястий велетень','Спільна шкода · '+x.damage+'/'+x.need+' · захисники '+x.helpers)
+   const meter=add(row,'progress','');meter.max=x.need;meter.value=x.damage
+   if(x.need===x.damage){
+    if(!hits)act('Допомогти з відбудовою','repair',{},row)
+    else if(!done('prize'))act('Забрати '+(a.decree===1?8:6)+' ◇','prize',{},row)
+    else hint('Велетня зупинено. Наступна навала завтра.',row)
+   }else if(hits<3){
+    act('Удар · 1 шкоди · залишилось '+(3-hits),'strike',{},row)
+    a.stock.forEach((n,i)=>{if(n)act('2 шкоди · витратити 1 × '+goods90[i],'strike',{pick:i},row)})
+   }else hint('Ти вже допоміг. Повертайся по нагороду після перемоги.')
+   hint('Сила залежить від кількості захисників за попередні 7 днів. Учасники отримують однакову нагороду до опівночі.')
+   link('Оновити бій',reload)
+  }else if(tab==='council'){
+   if(x.banner)block('Варта міста · '+x.banner,'До понеділка новачки отримують ще 2 ◇ за постачання.')
+   block(name(a.city),['Мер · '+(x.leader||'ще не обрано'),'За право варти лідирує · '+(x.territory||'ще не визначено'),a.decree==null?'':a.decree?'Оборона +2 ◇':'Постачання +2 ◇'].filter(Boolean).join('  /  '))
+   hint('Щопонеділка перемагає кандидат із найбільшою підтримкою. За рівності голосів вирішує перший голос. Клан здобуває вплив обороною, будівництвом і постачанням.')
+   if(x.mayor&&a.decree==null)choices(['+2 ◇ за постачання','+2 ◇ за оборону'],'decree')
+   if(x.zone!==a.city&&!x.ran&&!x.voted)act('Оселитися · '+name(x.zone),'move',{pick:x.zone})
+   if(a.k&&!x.ran)act('Балотуватися','campaign')
+   if(!rows.length)hint('Ще немає кандидатів. Стати кандидатом можна після першого дракона.')
+   for(const v of rows){
+    const row=block(v.name,'Голоси · '+v.votes)
+    if(!x.voted&&a.me!==v.pid)act('Віддати голос','vote',{id:v.pid},row)
+   }
+  }else if(tab==='secret'){
+   if(!done('story')){
+    const [intro,left,right]=[
+     ['Гусак викрав у мера печатку й тепер видає дозволи на політ.','Підкупити хлібом','Визнати мером'],
+     ['Гном продає невидимого коня. Каже, що вже двічі губив.','Пошукати сліди','Придбати повідець'],
+     ['Привид не може заснути. У сусідній могилі хропуть.','Заспівати','Розбудити сусіда'],
+     ['Дракон просить охороняти золото. Він уперше йде у відпустку.','Стати на варту','Порадити банк']
+    ][x.story]
+    const encounter=block('Пригода дня',intro)
+    choices([left,right],'story',{},encounter)
+   }
+   const [question,...answers]=[
+    ['Що росте, коли з нього щось забирають?','Борг','Яма','Мішок'],
+    ['Що проходить крізь шибку й не розбиває її?','Гном','Караван','Промінь'],
+    ['Хто повторює твої слова, але першим не заговорить?','Луна','Корчмар','Мер'],
+    ['Що на карті має русло, але не намочить ніг?','Криниця','Хмара','Річка']
+   ][x.puzzle]
+   const row=block('Сова на дзвіниці',question)
+   if(!done('riddle'))choices(answers,'riddle',{},row)
+   else hint('Наступна загадка завтра.',row)
+  }
+  if(tab!=='more'&&(skip||a.rows.length>8)){
+   const line=bar()
+   if(skip)link('‹ Попередні',()=>world90(tab,{...opts,skip:skip-8},null,origin),line)
+   if(a.rows.length>8)link('Наступні ›',()=>world90(tab,{...opts,skip:skip+8},null,origin),line)
+  }
+  if(action&&!a.note)say('Готово ✓')
+ }
  function home(){
   if(!me)return session?profile(pendingName):login()
   page(who(me));gate.textContent='Онлайн · '+who(me)
@@ -8091,7 +8354,7 @@ function online67(){
   }
   button('Мій профіль',()=>inspect71(me,home))
   button('Чат',()=>discuss70())
-  button('Зала легенд',()=>hall78())
+  button('Світ · вісті й мешканці',()=>world90())
   button('Міська біржа · таверни й замки',exchange)
   if(!guard79)button('Герой у хмарі',cloud)
   if(onSquare())button('Хто на площі',()=>town(0))
@@ -8220,7 +8483,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'0.79.0',state:s}
+   const data={app:'draconia',format:1,version:'0.90.0',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })
