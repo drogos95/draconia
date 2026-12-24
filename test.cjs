@@ -654,10 +654,14 @@ test(function simpleEstate(){
  }finally{Date.now=oldClock}
 })
 
-for(let seed=1;seed<=15;seed++)test(function guidedCampaign(){
+for(let seed=1;seed<=75;seed++)test(function guidedCampaign(){
  const original=Date.now
  try{
- let now=Date.now(),state=CHOSEN*877
+ // Preserve full-day waits as well as a player returning every 90 minutes.
+ const onRefill=CHOSEN>15
+ let now=period*1200+(CHOSEN%4)*3600000,state=CHOSEN*877
+ let batches=0,marketLevel=0,purchases=0
+ Object.assign(s,{day:1200,turnAt164:now})
  Math.random=()=>((state=state*16807%2147483647)/2147483647)
  Date.now=()=>now
  L.value=CHOSEN%5;motion=false;art=CHOSEN%2===0;s.c=CHOSEN%3
@@ -668,20 +672,29 @@ for(let seed=1;seed<=15;seed++)test(function guidedCampaign(){
   const hints=all.filter(el=>el.dataset.suggest==='yes')
   const msg=JSON.stringify([CHOSEN,step,s.place,s.zone,s.l,s.beacons,s.turns,s.h,s.m,s.g,s.dead,s.msg,s.secret,all.map(e=>e.dataset.id)])
   assert(hints.length<=1,msg)
-  if(hints.length){hints[0].onclick();continue}
+  if(s.place==='market'&&!marketLevel)marketLevel=s.l
+  if(hints.length){
+   if(['shop','armor'].includes(hints[0].dataset.id))purchases++
+   hints[0].onclick();continue
+  }
   if(s.place==='hero'){
    if(pendingTalent())all.filter(e=>/^talent[0-9]+$/.test(e.dataset.id))[CHOSEN%2].onclick()
    else $('back').onclick()
    continue
   }
   if(s.secret>=0&&s.place==='wild'&&!s.e&&!s.dead){all.find(el=>el.dataset.id===(CHOSEN%2?'take':'aid')).onclick();continue}
-  if(!s.turns&&!s.e&&!s.dead&&s.lunchDay===s.day){now+=period;render();continue}
+  if(!s.turns&&!s.e&&!s.dead&&s.lunchDay===s.day){now+=onRefill?turnPeriod164:period;batches++;render();continue}
   throw Error(msg)
  }
  assert.equal(s.k,1);assert.equal(s.beacons,5)
+ if(onRefill){
+  assert.equal(marketLevel,4)
+  assert.equal(purchases,2)
+  assert(batches>=4&&batches<=5,'guided wait intervals: '+batches)
+ }
  }finally{Date.now=original}
 },seed)
-console.log('PASS 15 first-dragon runs via suggested controls, 5 languages, 3 classes and 2 art modes')
+console.log('PASS 15 game-day and 60 refill first-dragon runs via suggested controls, 5 languages, 3 classes and 2 art modes')
 
 test(function livingTowns(){
  const saved=Date.now
@@ -886,7 +899,8 @@ test(function pubBalance(){
  openPage('wild');s.e={type:'wolf',h:200,full:200};render()
  const dmg=strikeBase(false);s.sips=0;const normal=strikeBase(false);s.sips=6
  assert.equal(dmg,i===0?Math.round(normal*1.3):normal)
- const hp=s.h;tap('attack');assert.equal(hp-s.h,i===1?6:9)
+ // Unreborn level 5 in the central forest takes 9 − 1 damage before the tonic.
+ const hp=s.h;tap('attack');assert.equal(hp-s.h,i===1?6:8)
  const g=s.g,x=s.x;s.e.h=1;tap('attack');assert.equal(s.sips,5)
  assert.equal(s.x-x,i===2?41:30);assert.equal(s.g-g,i===3?27:20)
  }
@@ -2211,7 +2225,7 @@ test(function idle68(){
  try{
  let now=period*600000+200
  Date.now=()=>now
- Object.assign(s,{day:600000,zone:0,inCity:0,l:8,peak:8,beacons:2,jobs:4,smith:11,g:160})
+ Object.assign(s,{day:600000,turnAt164:now,zone:0,inCity:0,l:8,peak:8,beacons:2,jobs:4,smith:11,g:160})
  openPage('square')
  const epoch=hubEpoch64
  for(let j=0;j<1200;j++){now+=1000;tick()}
@@ -2720,13 +2734,23 @@ test(function poses166(){
    assert(html.includes('data-pal="'+pet+'"')&&html.includes('data-class="'+job+'" data-weapon="'+w+'"'))
    assert(html.includes(sprite('a',a,r,sex,rank,job))&&html.includes(sprite('w',w,r,sex,rank,job)))
    assert(html.includes(gearName('w',w,r,rank,job))&&!/NaN|Infinity|undefined/.test(html))
-   assert(html.includes('class="grip167"')&&!html.includes('glove166')&&!html.includes('bracer166'))
-   assert.equal(html.split('class="grip167"').length-1,job===1?2:1)
+   assert(!html.includes('glove166')&&!html.includes('bracer166'))
+   assert.equal(html.split('class="grip167"').length-1,job===1?0:1)
    if(job===1){
     const css=pose166(r,sex,rank,job,a,w)
     const value=k=>parseFloat(css.split("--"+k+":")[1])
-    assert(Math.abs(value("angle"))<=2&&value("length")<=81)
-    assert(Math.abs(value("gy")+(.978-value("grip")/100)*value("length")*Math.cos(value("angle")*Math.PI/180)-99.5)<.01)
+    assert(html.indexOf('class="held166"')<html.indexOf('class="sprite a figure72'))
+    const m=mageFrame169(frame.sheet,frame.frame)
+    assert(html.includes(m.image)&&m.handX>m.center&&m.handX<m.x+m.w&&m.handY>m.y&&m.handY<m.y+m.h)
+    assert(Math.abs(value("angle"))<=2)
+    assert(Math.abs(value("gx")*m.h/100+m.center-m.handX)<.01)
+    assert(Math.abs(value("gy")*m.h/100+m.y-m.handY)<.01)
+    assert(value("standing")*(1+value("length")*value("grip")/10000-value("gy")/100)<93.3)
+    const tip=[499,499,499,499,500,501][w]/508
+    assert(Math.abs(value("cut")*value("upper")-value("grip"))<.01)
+    assert(Math.abs((tip*100-value("cut"))*value("lower")+value("grip")-tip*100)<.01)
+    assert(value("grip")>=24&&value("grip")<=50)
+    assert(Math.abs(value("gy")+(tip-value("grip")/100)*value("length")*Math.cos(value("angle")*Math.PI/180)-99.5)<.01)
    }
    assert.equal(html.includes('dusk167'),job===0&&w===5&&r>=4)
    count++
