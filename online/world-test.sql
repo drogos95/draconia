@@ -28,7 +28,7 @@ begin
  perform pg_temp.play('family','propose',p);
  reset role;
  select id into item from roads.lot where seller=q;
- update roads.player set guise=jsonb_set(guise,'{wins}','3') where pid in(p,q);
+ update roads.player set guise=jsonb_set(guise,'{wins}','14') where pid in(p,q);
  update roads.campaign set frame=jsonb_set(frame,'{state,k}','3') where pid=p;
  insert into roads.purse(pid,coins) values(p,30);
  perform set_config('request.jwt.claim.sub',a::text,true);

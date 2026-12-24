@@ -434,7 +434,7 @@ test(function guardianCharms(){
  L.value=1;motion=false;Math.random=()=>.5
  const find=id=>actions.children.find(e=>e.dataset.id===id)
  openPage('bag');assert(!find('amu0'))
- Object.assign(s,{zone:0,l:5,c:0,r:0,h:30,w:0,a:0})
+ Object.assign(s,{k:2,zone:0,l:5,c:0,r:0,h:30,w:0,a:0})
  openPage('wild')
  for(let i=1;i<=6;i++){
   s.turns=5;s.halls[0]=2;enterDen();s.e.h=1;hit()
@@ -892,7 +892,7 @@ test(function pubBalance(){
  }
  s.beacons=5;s.familiar=0;openPage('crew');tap('pubNick');set('nick0','Сірко');tap('savePersonal');assert.equal(s.nick0,'Сірко')
  s.property=2;openPage('estate');tap('pubEstate');set('estateName','Дуби');set('motto','Шумимо');tap('savePersonal')
- s.smith=30;s.made=3;openPage('forge');s.room='starShop';render();tap('nameStar2');set('craft2','Шлях');tap('savePersonal');assert(starTitle(2).includes('Шлях'))
+ s.k=5;s.smith=30;s.made=3;openPage('forge');s.room='starShop';render();tap('nameStar2');set('craft2','Шлях');tap('savePersonal');assert(starTitle(2).includes('Шлях'))
  s.e={type:'boss',b:true,h:1};hit();assert.equal(s.motto,'Шумимо');assert.equal(s.house,'Місяць & кіт');assert.equal(s.label5,'Фенікс')
  console.log('PASS 20 inn levels, 6 recipes, 120 sales scenarios, ledger, combat, daily limit, names and rebirth')
  }finally{Date.now=saved}
@@ -1121,7 +1121,7 @@ test(function councilOrders(){
  try{
  let now=1250*period+1000
  Date.now=()=>now;motion=false;Math.random=()=>.1
- Object.assign(s,{day:1250,k:8,peak:15,l:15,club:1,zone:0,clanName:'Вітер',fort:1,vault:39,holds:[0,1249,0,0,0]})
+ Object.assign(s,{day:1250,k:14,peak:15,l:15,club:1,zone:0,clanName:'Вітер',fort:1,vault:39,holds:[0,1249,0,0,0]})
  normalizeClan();assert(hasBanner(1));assert(!held(1))
  const hall=()=>{openPage('leisure');s.room='seals';render()}
  const find=id=>actions.children.find(x=>x.dataset.id==='clanHall').children.find(x=>x.dataset.id===id)
@@ -1161,7 +1161,7 @@ test(function secretPassages(){
  openPage('wild')
  const oldPotion=potionHP()
  for(let z=0;z<5;z++){
- Object.assign(s,{zone:z,l:vaultGate(z),turns:8,guard:0,m:3,w:3,a:3})
+ Object.assign(s,{k:2,zone:z,l:vaultGate(z),turns:8,guard:0,m:3,w:3,a:3})
  s.h=max();s.halls[z]=1;render();assert(!btn('hollow'))
  s.vaultWins[z]=1;s.l--;render();assert(!btn('hollow'))
  s.l++;render()
@@ -1410,7 +1410,7 @@ test(function holdingViews(){
  assert(l>col*w/2&&l+100<(col+1)*w/2)
  assert(top>level*h/4&&top+100<(level+1)*h/4)
  }
- Object.assign(s,{peak:15,property:0,g:50000,smith:40,shards:50,scales:6,k:10})
+ Object.assign(s,{peak:15,property:0,g:50000,smith:40,shards:50,scales:6,k:14})
  openPage('estate');check('estate',0)
  for(let i=1;i<=3;i++){tap('build');check('estate',i)}
  tap('land');check('farm',0)
@@ -1892,7 +1892,7 @@ test(function livingCities62(){
  const stale=link('buyer62');assert(stale);const gold=s.g
  now+=period;stale.onclick();assert.equal(s.g,gold)
  s.herbs=0;render();assert(link('buyer62').disabled)
- s.residents[0]={xp:1,step:1}
+ s.k=4;s.residents[0]={xp:1,step:1}
  openPage('tasks');choose('errand620')
  assert.equal(s.place,'tavern');assert.equal(residentIndex,0);assert($('residents').firstChild.open)
  s.residents[0].step=2;openPage('tasks');choose('errand620')
@@ -2009,15 +2009,19 @@ test(function titlesAndHub64(){
  s.k=1;openPage('estate');click(actions,'build');assert.equal(s.property,1);assert(!get(actions,'build'))
  s.k=3;render();click(actions,'build');assert.equal(s.property,2);assert(!get(actions,'build'))
  s.k=10;render();click(actions,'build');assert.equal(s.property,3)
- s.k=0;render();assert.equal(s.property,3);assert(get(actions,'land'))
- s.b=800;s.smith=5;s.made=1;openPage('forge');assert(get(actions,'starShop'))
- openPage('banking');assert(get(actions,'withdraw'));s.b=0
- s.load={from:0};s.zone=1;openPage('market');assert(get(actions,'crateSell'));s.load=null;s.zone=0
- s.crew=[{name:'Ліна',role:0,lv:1,xp:0,trip:null}];openPage('crew')
- assert(get(panel,'escort570'));assert(!get(panel,'hire570'))
- s.tav=1;s.inCity=s.zone;openPage('tavern');assert(get(actions,'innOffice'))
- s.wagonLevel=1;openPage('market');assert(!$('wagon58').hidden);assert(!get($('wagon58'),'wagonBuy'))
- console.log('PASS peasant at levels 1, 12 and 15, independent rank gates, grandfathered property, two initial sections, one tip and handbook')
+ Object.assign(s,{k:0,b:800,smith:5,made:1,load:{from:0},crew:[{name:'Ліна',role:0,lv:1,xp:0,trip:null}],tav:1,inCity:0,wagonLevel:1})
+ ranks110();ranks110();render()
+ assert.equal(s.property,0);assert(!s.tav&&!s.b&&!s.wagonLevel&&!s.crew.length&&!s.made&&!s.load)
+ openPage('forge');assert(!get(actions,'starShop'))
+ openPage('market');assert($('wagon58').hidden)
+ openPage('tavern');assert(!get(actions,'innOffice'))
+ s.k=1;ranks110();assert.equal(s.property,1);assert.equal(s.b,800);assert(!s.tav)
+ s.k=3;ranks110();assert.equal(s.property,2);assert(s.load)
+ s.k=4;ranks110();assert.equal(s.crew.length,1)
+ s.k=5;ranks110();assert.equal(s.tav,1)
+ s.k=8;ranks110();assert.equal(s.wagonLevel,1)
+ s.k=10;ranks110();assert.equal(s.property,3);assert(!s.held110)
+ console.log('PASS peasant at levels 1, 12 and 15, independent rank gates, deferred legacy property, two initial sections, one tip and handbook')
 })
 test(function townChoices64(){
  L.value=1;motion=false;Math.random=()=>.5

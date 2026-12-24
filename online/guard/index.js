@@ -28,7 +28,10 @@ Deno.serve(async req=>{
   if(!id)return reply({},401)
   const saved=await rpc({owner_id:id})
   if(body.cmd&&(!saved.frame||body.rev!==saved.rev))return reply({stale:true})
-  const next=step79(saved.frame,body)
+  const reborn=body.cmd==='rebirth110'
+  if(reborn&&(!body.confirmed||!(saved.frame.state.k>=200)))return reply({stale:true})
+  const next=reborn?step79(null,{cmd:''}):step79(saved.frame,body)
+  if(reborn){next.reborn=true;next.create=true}
   const rev=body.cmd||!saved.frame?await rpc({owner_id:id,expected:saved.rev,next_frame:next}):saved.rev
   // Hide the face-down deck from the browser.
   const pairs=next.state.pairsGame

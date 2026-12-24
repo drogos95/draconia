@@ -41,10 +41,11 @@ begin
  if val#>>'{extra,tokens}'<>'1' or val->>'coins'<>'30' then raise exception 'blessing';end if;
  perform pg_temp.move100('gods','leave');
  if exists(select from jsonb_array_elements(public.roads_realm('gods')->'rows') c where (c->>'patron')::int=p and (c->>'followers')::int>0) then raise exception 'leave';end if;
+ reset role; update roads.player set guise='{"wins":1}' where pid=q;set local role authenticated;
  val:=pg_temp.move100('smith','purchase',n,7);
  if val->>'coins'<>'23' or jsonb_array_length(val#>'{rows,0,history}')<>2 then raise exception 'sale';end if;
  reset role;
- update roads.player set guise='{"wins":3}' where pid=q;
+ update roads.player set guise='{"wins":14}' where pid=q;
  update roads.freight set arrival=now() where pid=p;
  set local role authenticated;
  perform pg_temp.move100('honor','arrest',p);

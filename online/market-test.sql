@@ -6,6 +6,7 @@ begin
  perform set_config('request.jwt.claim.sub',a::text,true);
  owner_id:=(public.roads_online('join','{"name":"Рута"}')->>'id')::int;
  perform public.roads_market('wallet');
+ update roads.player set guise='{"wins":10}' where pid=owner_id;
  update roads.purse set coins=308,jobs=30 where pid=owner_id;
  perform set_config('request.jwt.claim.sub',b::text,true);
  guest_id:=(public.roads_online('join','{"name":"Гість"}')->>'id')::int;

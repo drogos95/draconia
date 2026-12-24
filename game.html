@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 1.0.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · Roads · 1.1.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -1068,7 +1068,7 @@ html[data-era78]:not([data-era78="0"]) #banner:not(.opponent){box-shadow:inset 0
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 1.0.0 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · Roads · 1.1.0 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -1106,12 +1106,13 @@ function commands79(){
 function unpack79(data){
  const v=data.view
  s=data.state
+ ranks110()
  for(const key of ['fields','personal','tabletop','create70'])if($(key).open)$(key).close()
  trail.splice(0,trail.length,...v.trail)
  ;({navGroup,editingPath,open78,log60,expanded60,target,visiting,reply,playing,rumorIndex,gateOpen,clanOpen,affairOpen66,projectOpen64,bookOpen64,tavern74,office74,innZone74,bagPage77,openBed,richSeed,barnOpen,priceOrigin,pricesOpen,priceHere,wagonOpen,wagonTarget,wagonQty,wagonGuard,wagonOrigin,pubExpanded,ledger60,festOpen,confirm55,familyOpen,naming,draft56,residentPage,residentIndex,wrong54,journal,table79,editor79}=v)
  footerKey63=hudKey63=timeKey63=''
  render()
- if(v.fields)fieldDialog(v.openBed)
+ if(v.fields&&s.property&&access64('farm'))fieldDialog(v.openBed)
  if(v.table){
   $('tabletop').showModal()
   if(table79<0)tableMenu()
@@ -1562,7 +1563,7 @@ function hit(magic=false,tech=false){
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
  if(s.r===5)s.h=Math.min(max(),s.h+3)
-s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.oldStep64=0;s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.floor(s.g/5):0;s.k++;turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+titles71()[rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.oldStep64=0;s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.floor(s.g/5):0;s.k++;turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+titles71()[rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  let gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
@@ -2875,7 +2876,7 @@ function archCounter(i,a,magic,second){
  return a
 }
 function canDelve64(){
- return access64('dungeon')||s.halls[s.zone]>0||s.vaultWins[s.zone]>0||(s.beacons===3&&s.zone===3&&!s.litReady)
+ return access64('dungeon')||(s.beacons===3&&s.zone===3&&!s.litReady)
 }
 function enterDen(){
  if(!canDelve64())return
@@ -4032,7 +4033,7 @@ function notes62(){
  actions.lastChild.dataset.id='favor62'
  }
  let count=0
- s.residents.forEach((r,i)=>{
+ if(access64('locals'))s.residents.forEach((r,i)=>{
  if(!r||![1,2].includes(r.step))return
  const z=Math.floor(i/5),dest=r.step===1?'tavern':'square'
  const el=document.createElement('button')
@@ -4281,19 +4282,68 @@ D.tavern=['Таверна','Таверна','Inn','Karczma','Taverne']
 D.tasks=labels62.log
 D.trade=labels62.shops
 D.wild=labels62.trail
-// Only dragon titles grant new economic and social systems. Keep existing property usable.
+// Only dragon titles grant new economic and social systems. Hold legacy purchases until their title returns.
 const gate64={cottage:1,banking:1,starShop:1,ring:2,dungeon:2,temper:2,farm:3,crateBuy:3,hire:4,locals:4,own:5,fair:5,seals:6,meet:6,events:7,wagon:8,festivals:8,castle:10,clan:14}
 const inns64=[5,8,12,16,20]
 const reached64=n=>Number.isInteger(n)&&milestones[rankIndex()]>=n
 function access64(id){
- if(id==='starShop'&&s.made)return true
- if(id==='banking'&&s.b>0)return true
- if(id==='locals'&&(s.romance||s.wedding||s.residents?.some(r=>r&&(r.xp||r.step))))return true
- if(id==='clan'&&s.clanName)return true
- if(id==='seals'&&(s.club>=0||s.clanName))return true
- if(id==='wagon'&&(s.wagonLevel||s.wagonTrip))return true
- if(id==='ring'&&s.rounds>0&&!s.cupDone)return true
  return reached64(id==='own'?inns64[innCount()]:gate64[id])
+}
+function ranks110(){
+ const vault=s.held110??={}
+ const hold=(rank,empty,active)=>{
+  for(const [key,zero] of Object.entries(empty)){
+   if(reached64(rank)){
+    if(Object.hasOwn(vault,key)){s[key]=vault[key];delete vault[key]}
+   }else if(active){if(!Object.hasOwn(vault,key))vault[key]=s[key];s[key]=zero}
+  }
+ }
+ for(const key of ['w','a']){
+  const best=Math.max(safeCount(s[key]),safeCount(vault[key]))
+  if(best>0&&locked(best)){vault[key]=best;s[key]=allowedTier()}
+  else if(vault[key]){s[key]=best;delete vault[key]}
+ }
+ const limit=s.k>=10?3:s.k>=3?2:s.k>=1?1:0
+ const owned=Math.max(s.property,vault.property||0)
+ if(owned>limit){vault.property=owned;s.property=limit}
+ else if(vault.property){s.property=owned;delete vault.property}
+ hold(3,{pens:0,farmHand:false,pitHand:false,mineLv:0},s.pens||s.farmHand||s.mineLv||s.pitHand)
+ hold(3,{beds:[null,null,null,null]},s.beds.some(Boolean))
+ if(s.k<10&&s.beds.slice(2).some(Boolean)){
+  vault.backBeds=s.beds.splice(2,2,null,null)
+ }else if(s.k>=10&&vault.backBeds){
+  s.beds.splice(2,2,...vault.backBeds);delete vault.backBeds
+ }
+ hold(1,{b:0},s.b)
+ hold(1,{made:0,runes:0},s.made)
+ hold(3,{load:null},s.load)
+ hold(4,{crew:[],escort57:-1},s.crew.length)
+ hold(6,{club:-1},s.club>=0)
+ hold(14,{clanName:''},s.clanName)
+ hold(8,{wagonLevel:0,wagonTrip:null},s.wagonLevel||s.wagonTrip)
+ const parked=[]
+ for(let z=0;z<5;z++){
+  const inn=innAt(z)
+  if(inn?.tav&&!parked.some(x=>x.z===z))parked.push({z,data:innSnapshot(inn)})
+ }
+ parked.push(...(vault.inns||[]))
+ if(parked.length){
+  const waiting=[]
+  for(const [i,x] of parked.entries()){
+   const locked=s.k<inns64[i]
+   if(locked)waiting.push(x)
+   if(locked||!innAt(x.z)){
+    const next=locked?null:{...x.data,tavAt:Date.now()}
+    if(x.z===s.inCity)Object.assign(s,next||innSnapshot(null))
+    else s.branches[x.z]=next
+   }
+  }
+  if(waiting.length)vault.inns=waiting
+  else delete vault.inns
+ }
+ if(!Object.keys(vault).length)delete s.held110
+ if(!s.e&&(['banking','fair'].includes(s.place)&&!access64(s.place)||s.place==='estate'&&!access64('cottage'))){s.place='square';s.room=''}
+ if(s.room==='innOffice'&&!s.tav||s.room==='land'&&!s.property)s.room=''
 }
 function learning64(bit){
  if(s.k||s.l<4||s.l>=15||ready())return
@@ -4766,7 +4816,7 @@ function hub64(){
  }
  if(innCount()>1&&canMap()&&suggest?.key!=='travel')entry(outside,'travel',t('tavern')+' ×'+innCount())
  if(access64('wagon')&&$('wagon58').hidden)entry(townList,'wagon',s.wagonTrip?ui74('route'):ui74('wagon'),cv('title'),openWagon68)
- if((isMarried()||s.children.length)&&suggest?.key!=='hero')entry(outside,'hero',t('hero'),ft('family'),openFamily68)
+ if(access64('locals')&&(isMarried()||s.children.length)&&suggest?.key!=='hero')entry(outside,'hero',t('hero'),ft('family'),openFamily68)
  if(suggest?.key==='tasks'&&!$('path62').hidden&&$('path62').firstChild?.dataset.id==='saga'){
  $('path62').firstChild.dataset.suggest='yes';marked=true
  }
@@ -5569,7 +5619,7 @@ function bedTime(f){
  const m=Math.max(0,Math.ceil((f.end-Date.now())/60000))
  return m?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):t('fieldReady')
 }
-const fieldHome=()=>!moving&&!s.dead&&!s.e&&s.place==='estate'&&!s.room&&fieldCount()>0
+const fieldHome=()=>access64('farm')&&!moving&&!s.dead&&!s.e&&s.place==='estate'&&!s.room&&fieldCount()>0
 let openBed=-1,richSeed=false
 function fieldDialog(j=-1){
  if(!fieldHome()||j>=fieldCount())return
@@ -5833,7 +5883,7 @@ function homeEstate(){
  if(upgrade&&s.g<prices[n])line(t(props[n+1]),s.g+'/'+prices[n]+' ⬡')
  else if(upgrade)b('build',()=>{if(!access64(props[n+1])||s.property!==n||s.g<prices[n])return;s.g-=prices[n];s.property++;s.msg=props[n+1];scrollTo(0,0)},s.g<prices[n],' · '+prices[n]+' ⬡')
  if(!n)return
- fieldEntry()
+ if(access64('farm'))fieldEntry()
  b('atHome',()=>{s.restDay=s.day;s.h=max();s.m=3;s.detail='+ HP · MP'},s.restDay===s.day||s.h===max()&&s.m===3,' · HP + MP')
  b('harvest',()=>{if(s.harvest===s.day)return;gather(s.day);s.detail=yieldText;practice(5)},s.harvest===s.day)
  if(s.harvest===s.day&&!s.farmHand)line(t('harvest'),t('landRest'))
@@ -6004,7 +6054,7 @@ let priceOrigin=-1,pricesOpen=false,priceHere=-1
 function pricesUI(){
  const root=$('market59'),z=s.zone,d=s.day
  if(root.firstChild)root.replaceChildren();root.hidden=true
- if(s.place!=='market'||(!access64('crateBuy')&&!s.load&&!s.wagonLevel)||!canMap()||s.dead||s.e||s.room){priceHere=-1;pricesOpen=false;return}
+ if(s.place!=='market'||!access64('crateBuy')||!canMap()||s.dead||s.e||s.room){priceHere=-1;pricesOpen=false;return}
  if(priceHere!==z){priceOrigin=s.load?.from??z;priceHere=z}
  const f=priceOrigin,card=document.createElement('details')
  root.hidden=false;root.append(card);card.className='taproom';card.open=pricesOpen
@@ -6862,7 +6912,7 @@ function weddingUI(a,add,act){
 function familyUI(){
  const root=$('family56'),p=s.place,d=s.day
  root.hidden=true;if(root.firstChild)root.replaceChildren()
- if(s.e||s.dead||s.room||!['hero','estate'].includes(p)||(!isMarried()&&!s.children.length)){
+ if(!access64('locals')||s.e||s.dead||s.room||!['hero','estate'].includes(p)||(!isMarried()&&!s.children.length)){
  familyOpen=naming=false;draft56='';return
  }
  root.hidden=false
@@ -7060,7 +7110,7 @@ function residentsUI(){
 }
 
 function festState(){
- if((!access64('festivals')&&s.festRun?.day!==s.day&&s.festClue?.day!==s.day)||s.dead||s.e||s.room||!['square','tavern'].includes(s.place)||!cityId(s.zone))return null
+ if(!access64('festivals')||s.dead||s.e||s.room||!['square','tavern'].includes(s.place)||!cityId(s.zone))return null
  const z=s.zone,d=s.day,run=s.festRun?.day===d?s.festRun:null
  if(run&&(run.done||run.zone!==z))return null
  // Keep the same mystery through reloads without consuming combat randomness.
@@ -7136,7 +7186,7 @@ function todayEvent(){
 }
 function eventWin(){
  const k=liveKind()
- if((!access64('events')&&!todayEvent())||!liveGoal(k)||s.e.deep||s.e.ambush||s.place!=='wild')return
+ if(!access64('events')||!liveGoal(k)||s.e.deep||s.e.ambush||s.place!=='wild')return
  let f=todayEvent()
  if(!f&&k===1)f=s.townEvent={day:s.day,zone:s.zone,wins:0}
  if(!f||f.done||s.zone!==f.zone||f.wins>=liveGoal(k))return
@@ -7150,7 +7200,7 @@ function eventEligible(k){
 }
 function townEvent(){
  const p=s.place,k=liveKind(),f=todayEvent(),day=s.day,z=s.zone,goal=liveGoal(k)
- if((!access64('events')&&!f)||s.e||s.dead||s.room||f?.done||!eventEligible(k))return
+ if(!access64('events')||s.e||s.dead||s.room||f?.done||!eventEligible(k))return
  if(!['square',k===0?'market':k===2?'tavern':'wild',k===3?'tavern':'square'].includes(p))return
  if(k===3&&!f&&p==='wild')return
  const local=!f||f.zone===z,wins=f?.wins||0,ready=wins>=goal
@@ -7926,7 +7976,7 @@ function online67(){
   const social=op.startsWith('social/')
   const isChat=op.startsWith('chat/')
   const isMarket=op.startsWith('market/')
-  const result=op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
+  const result=op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
   if(epoch!==turn)throw Error('Сеанс завершено.')
   return result
  }
@@ -8104,7 +8154,8 @@ function online67(){
  }
  // All shared activities live in one dialog. Only an explicit server hero can act.
  const realm100={routes:'Каравани',pact:'Дипломатія',honor:'Репутація',smith:'Майстерня',event:'Подія міста',gods:'Пантеон'}
- const worldLabels={...realm100,news:'Вісті',board:'Рейтинг',people:'Люди',more:'Справи',duels:'Дуелі',guild:'Клани',market:'Торгові ряди',family:'Родина',boss:'Оборона',council:'Міська рада',secret:'Таємниці',person:'Мешканець'}
+ const sagas110={front:'Кордони й лиха',history:'Літопис світу',raid:'Спільне підземелля',path:'Таємний хід',divine:'Володіння богів',kin:'Весілля й спадщина',school:'Наставництво',league:'Турнір звань',orders:'Особисті замовлення'}
+ const worldLabels={...sagas110,...realm100,news:'Вісті',board:'Рейтинг',people:'Люди',more:'Справи',duels:'Дуелі',guild:'Клани',market:'Торгові ряди',family:'Родина',boss:'Оборона',council:'Міська рада',secret:'Таємниці',person:'Мешканець'}
  const goods90=['Зерно','Трави','Руда'],jobs90=['Рільник','Травник','Рудокоп']
  const stance90=['Натиск','Захист','Хитрість']
  async function world90(tab='news',opts={},action=null,origin=null){
@@ -8114,7 +8165,7 @@ function online67(){
   const key=tab==='more'?'news':tab
   const group=opts.group||(tab==='board'?'new':'all'),skip=opts.skip||0
   let a
-  try{a=await rpc((realm100[key]?'realm/':'world/')+key,{...opts,group,...action})}
+  try{a=await rpc((sagas110[key]?'saga/':realm100[key]?'realm/':'world/')+key,{...opts,group,...action})}
   catch(e){
    if(!action)throw e
    await reload();say(e.message);return
@@ -8205,7 +8256,7 @@ function online67(){
    }
    fold('Торгівля та ремесло',[
     ['market',done('craft')?'Продаж і міські замовлення':'Два безкоштовні товари'],
-    ['routes','Доставка й місцеві ціни'],['smith','Колекції та вироби гравців']])
+    a.k>=8&&['routes','Доставка й місцеві ціни'],a.k>=1&&['smith','Колекції та вироби гравців']])
    fold('Пригоди й оборона',[
     ['boss','Спільний бій без витрат ходів'],['event',name(a.city)],['secret','Загадка та пригода дня'],
     a.k&&['duels','Виклики й турнір тижня']])
@@ -8222,6 +8273,7 @@ function online67(){
    if(art)wrap.insertAdjacentHTML('beforeend',doll71(g.race,g.sex,g.armor,g.weapon,rank))
    hint(titles71(g.sex)[rank]+' · рівень '+g.level+' · дракони '+g.wins)
    if(mine&&opts.id!==a.me){
+    link('Особисте замовлення ›',jump('orders',{to:opts.id}))
     if(a.k&&g.wins&&!x.invited){
      const row=block('Викликати на дуель','Вибери прихований прийом. Захист долає натиск, хитрість долає захист, натиск долає хитрість. Суперник може відмовитися.')
      choices(stance90,'challenge',{id:opts.id},row)
@@ -8234,6 +8286,141 @@ function online67(){
     }
    }
   }else if(!mine){link('До онлайн-меню',home);return}
+  else if(tab==='front'){
+   const zones=['Бурштиновий брід','Біла брама','Мідний перевал','Затока воронів','Зоряна вежа']
+   const trouble=['Вовки оточили село','Прокляття скувало криниці','Обвал на шляху до копальні']
+   const row=block(trouble[x.danger],x.crowd+' / '+x.goal+' · Разом усі міста можуть полегшити сьогоднішній спільний бій.')
+   if(x.crowd>=x.goal)hint('Лихо подолано. Для перемоги вистачить ключової ролі.',row)
+   else if(!done('relief'))choices(['Виставити варту','Очистити воду','Розібрати завал'],'relief',{},row)
+   const fort=block(zones[x.border],'До понеділка міста змагаються за прапор. Максимум 5 очок на день. Втрат для героя немає.')
+   const map=add(fort,'details','');add(map,'summary','Хто тримає кордони')
+   for(const v of x.lands||[])hint(zones[v.region]+' · '+(v.owner==null?'Вільна земля':name(v.owner)),map)
+   hint('Облога знімає очко в незахищених міст. Варта захищає місто. Більшість за мир зупиняє облогу з обох боків.',fort)
+   if(!done('march'))choices(['Облога','Варта','Перемир’я'],'march',{},fort)
+   else hint('Твій внесок зараховано',fort)
+   if(x.works!=null)hint(['Мури · +1 за варту','Табір · +1 за облогу'][x.works],fort)
+   else if(x.leader)choices(['Звести мури','Розбити табір'],'project',{},fort)
+   for(const v of rows)hint(name(v.city)+' · '+v.score+(v.truce?' · мир':''),fort)
+  }else if(tab==='history'){
+   const verbs={union:'засновано династію',project:'міське будівництво',feast:'весільний бенкет',rebirth:'повернення у світ смертних',domain:'народження віри',result:'перемога загону',relic:'знахідка',inherit:'родинна спадщина',lesson:'учнівство завершено'}
+   if(!rows.length)hint('Тут залишаються імена тих, хто змінює світ.')
+   for(const v of rows)block(v.name+' · '+verbs[v.kind],v.day+' · '+name(v.city)+(v.label?' · '+v.label:''))
+  }else if(tab==='raid'){
+   const roles=['Щитоносець','Чарівник','Слідопит'],bosses=['Кам’яний бик','Відьма льоду','Невидимий ловчий']
+   const tip=i=>['Зупини розгін щитом','Розвій чари вогнем','Знайди сліди в золі'][i]
+   hint('2–5 героїв · один похід на добу. '+(x.safe?'Міста допомагають. Вистачить ключової ролі.':'Потрібні ключова роль і хоча б одна інша. Сила й звання однакові для всіх.'))
+   if(!x.team)choices(roles,'gather',{},block('Зібрати загін · '+bosses[x.boss],tip(x.boss)))
+   for(const v of rows){
+    const row=block(bosses[v.boss]+' · '+v.name,tip(v.boss))
+    for(const u of v.members)hint(u.name+' · '+roles[u.role],row)
+    if(!x.team)choices(roles,'enter',{id:v.id},row)
+    else if(v.outcome===1)link('Перемога · таємний хід ›',jump('path'),row)
+    else if(v.outcome===0)hint('Поразка. Новий похід завтра.',row)
+    else if(v.members.length>=2)link('Почати бій',()=>{if(window.confirm('Завершити похід для всього загону?'))return run('finish',{id:v.id})},row)
+    else hint('Чекаємо на союзника',row)
+   }
+   link('Оновити загін',()=>world90(tab,{},null,origin))
+   if(!x.team||rows[0]?.outcome!==1)link('Моя історія та реліквії ›',jump('path'))
+  }else if(tab==='path'){
+   const paths=['Вартовий','Злодій','Темний володар']
+   if(x.path!=null)block(paths[x.path],['Тебе впізнають за дзвоном, що врятував село.','Варта шукає тінь, яка обікрала скарбницю.','Колишня варта тепер присягає тобі.'][x.path])
+   if(x.boss!=null){
+    if(x.previous!=null)hint(['Вартові відчинили бічну браму. На сходах лежить твій старий плащ.','Злодійська гільдія залишила тобі ключ у замку.','Тіні схилилися й розступилися.'][x.previous])
+    const row=block(['Зала відлуння','Крижаний архів','Сховок під корінням'][x.boss],['Під уламками лежить дзвін. Варта ще спить.','Ім’я зрадника тане на крижині.','Під корінням спить король без корони.'][x.boss])
+    if(!done('choice'))choices([['Попередити село','Забрати срібне било','Скликати тіней'],['Назвати зрадника','Продати таємницю','Шантажувати раду'],['Розбудити короля','Викрасти скарб','Зайняти трон']][x.boss],'choice',{},row)
+    else if(!x.claimed)act('Забрати реліквію тижня','relic',{},row)
+   }
+   hint('Одна пам’ятка на тиждень. Її можна передати в родині. Бойових бонусів немає.')
+   for(const v of rows)block(v.title+' №'+v.id,v.day+' · '+v.owners)
+  }else if(tab==='divine'){
+   const spheres=['Смерть','Природа','Удача','Знання','Хаос'],rites=['Запалити свічку','Посадити дерево','Загадати бажання'],laws=['Бережи слабких','Дотримуйся слова','Шукай істину']
+   const temple=c=>block(c.title+' · '+spheres[c.sphere],laws[c.law]+' · ярус '+Math.floor(c.stones/10)+' · '+c.stones%10+'/10')
+   if(x.lives)hint('Попередніх життів · '+x.lives)
+   if(x.temple&&a.k>=200){
+    if(x.temple.sphere==null){
+     const row=block(x.temple.title,'Вибери сферу, обряд і заповідь. Вони залишаться до переродження.')
+     const selects=[spheres,rites,laws].map((list,j)=>{
+      const e=add(row,'select','');e.setAttribute('aria-label',['Сфера','Обряд','Заповідь'][j])
+      list.forEach((v,i)=>add(e,'option',v).value=i);return e
+     })
+     link('Заснувати віру',()=>run('domain',{pick:+selects[0].value,give:+selects[1].value,id:+selects[2].value}),row)
+    }else temple(x.temple)
+   }
+   if(x.faith?.sphere!=null){
+    const row=temple(x.faith)
+    if(!done('ritual'))act(rites[x.faith.rite]+' · +1 камінь','ritual',{id:x.faith.patron,pick:x.faith.rite},row)
+    else hint('Обряд завершено',row)
+   }
+   if(x.temple?.sphere!=null){
+    const c=x.temple
+    const row=block(['Сади тиші','Вічний гай','Острови фортуни','Зоряна книгозбірня','Розколоте небо'][c.sphere],['Святилище','Храм','Цитадель','Чертоги'][Math.min(3,Math.floor(c.stones/10))]+' · '+c.stones+' каменів')
+    hint('Послідовники розбудовують володіння щоденними обрядами.',row)
+   }
+   hint('Першість за кількістю різних учасників обрядів цього тижня.')
+   for(const v of rows)hint(v.title+' · '+spheres[v.sphere]+' · '+v.active)
+   if(a.k>=200){
+    const more=add(wrap,'details','');add(more,'summary','Повернення до смертних')
+    hint('Серверний герой почне з першого рівня без спорядження, золота та звань. Храм зникне. Історія, родина, срібло та колекції світу залишаться.',more)
+    link('Почати нове життя',()=>{if(window.confirm('Безповоротно залишити трон і почати героєм 1 рівня?')){box.close();return send79('rebirth110',{confirmed:true})}},more)
+   }
+  }else if(tab==='kin'){
+   if(x.mate){
+    const row=block(x.mate+' · родинний дім '+x.home,'Один відкритий бенкет на тиждень для пари. Гості можуть долучитися до опівночі.')
+    if(!x.held)act('Влаштувати весільний бенкет','feast',{},row)
+    if(x.home&&!x.house){
+     const f=field(row,'Назва династії',22)
+     link('Запропонувати назву',()=>run('house',{text:f.value.trim()}),row)
+    }else if(x.house){
+     const h=x.house
+     hint('Рід «'+h.title+'» · '+(h.accepted?'покоління '+h.generation+' · нове покоління після переродження бога':'очікує згоди'),row)
+     if(!h.accepted){
+      if(h.spouse===a.me)act('Заснувати династію','sign',{},row)
+      act('Скасувати пропозицію','dissolve',{},row)
+     }
+    }
+    if(x.home&&!x.sent&&x.items?.length){
+     const gifts=add(row,'details','');add(gifts,'summary','Передати спадщину')
+     for(const v of x.items)link(v.title+' №'+v.id,()=>{if(window.confirm('Передати «'+v.title+'» у власність '+x.mate+'?'))return run('inherit',{id:v.id})},gifts)
+    }
+   }
+   for(const v of x.heirs||[])hint(v.day+' · '+v.name+' → '+v.heir+' · '+v.label)
+   if(!rows.length)hint('Сьогодні ще немає відкритих весіль.')
+   for(const v of rows){
+    const row=block(v.name+' ♥ '+v.mate,'Гості · '+v.guests+(v.names?' · '+v.names:''))
+    if(!done('guest')&&![v.pid,v.target].includes(a.me))act('Привітати молодят','guest',{id:v.pid},row)
+   }
+  }else if(tab==='school'){
+   const tasks=['Виготовити товари','Ударити світового боса','Розв’язати загадку']
+   if(x.task){
+    const q=x.task,row=block('Наставник · '+q.name,tasks[q.lesson])
+    if(done('lesson'))hint('Урок завершено',row)
+    else if(x.deeds?.includes(['craft','strike','riddle'][q.lesson]))act('Завершити урок','lesson',{id:q.pid,pick:q.lesson},row)
+    else link('До завдання ›',jump(['market','boss','secret'][q.lesson]),row)
+   }
+   if(x.pupil)hint('Урок завершено · '+x.pupil)
+   hint('Перші сім днів новачки можуть отримати завдання. Після першого дракона можна навчати інших.')
+   if(!done('teach'))for(const v of rows)choices(tasks,'teach',{id:v.pid},block(v.name))
+   else hint('Завдання на сьогодні видано.')
+  }else if(tab==='league'){
+   const row=block('Ліга · '+['Селяни','1–4 дракони','5–13 драконів','14–49 драконів','50–199 драконів','Боги'][x.league],'Одна спроба на день. За найкращий прийом отримаєш 3 очки, за запасний — 1. Підсумки в понеділок.')
+   if(!done('cup'))choices(stance90,'cup',{},block('Суперник застосовує '+['хитрість','натиск','захист'][x.weak],'Захист долає натиск, хитрість долає захист, натиск долає хитрість.',row))
+   else hint('Сьогодні · '+x.points+' очок',row)
+   for(const v of rows)hint(v.name+' · '+v.score)
+  }else if(tab==='orders'){
+   hint(goods90.map((g,i)=>g+' × '+a.stock[i]).join(' · '))
+   if(x.outgoing)act('Скасувати замовлення · '+x.outgoing,'cancel')
+   else if(x.to&&!done('order')){
+    const row=block(x.to,'Обмін 1 за 1 до опівночі. Ресурси списуються після згоди обох гравців.')
+    goods90.forEach((give,h)=>{if(a.stock[h])goods90.forEach((want,pick)=>{if(h!==pick)link('Віддати '+give+' за '+want,()=>run('order',{id:opts.to,give:h,pick}),row)})})
+   }else if(!done('order'))link('Зробити замовлення ›',jump('people'))
+   else hint('Наступне замовлення завтра.')
+   if(!rows.length)hint('Вхідних замовлень немає.')
+   for(const v of rows){
+    const row=block(v.name,'Віддати · '+goods90[v.want]+' / отримати · '+goods90[v.give])
+    if(a.stock[v.want])act('Прийняти','accept',{id:v.sender},row)
+    act('Відхилити','decline',{id:v.sender},row)
+   }
+  }
   else if(tab==='duels'){
    hint('До трьох поєдинків за добу. Однакові прийоми дають нічию. Захист перемагає натиск, хитрість — захист, натиск — хитрість.')
    link('Обрати суперника ›',()=>world90('people'))
@@ -8245,11 +8432,11 @@ function online67(){
    link('Турнір тижня',()=>world90('board',{group:'cup'}))
   }else if(tab==='guild'){
    if(!a.guild){
-    if(a.k>=3){
+    if(a.k>=14){
      const row=block('Заснувати клан'),e=field(row,'Назва клану',22)
      link('Створити',()=>run('found',{text:e.value.trim()}),row)
     }
-    if(!rows.length)hint('Поки що немає кланів. Перший можна заснувати після трьох драконів.')
+    if(!rows.length)hint('Поки що немає кланів. Перший можна заснувати після 14 перемог над драконами.')
     for(const v of rows){
      const row=block(v.title,v.members+'/30 учасників · камені '+v.stones)
      if(v.members<30)act('Вступити','join',{id:v.id},row)
@@ -8364,12 +8551,12 @@ function online67(){
      hint('Наші походи · '+v.ours+'   /   Їхні · '+v.theirs,row)
      hint(v.mode?'Хто набере більше походів, той отримає право підняти прапор у місті.':'Експедиція додає камінь до замку союзника.',row)
      if(!done('expedition'))act(v.mode?'Підтримати облогу':'Вирушити в експедицію','sortie',{id:v.id},row)
-    }else if(x.chief&&v.incoming){
+    }else if(x.chief&&v.incoming&&a.k>=14){
      act('Прийняти','agree',{id:v.id},row);act('Відмовити','refuse',{id:v.id},row)
     }else hint('Очікуємо рішення очільника',row)
    }
    if(!active&&!list.length&&!rows.length)hint('Ще немає інших доступних кланів.')
-   if(!active&&x.chief&&!done('treaty')&&!list.some(v=>!v.incoming)){
+   if(!active&&a.k>=14&&x.chief&&!done('treaty')&&!list.some(v=>!v.incoming)){
     for(const v of rows){
      const row=block(v.title,'Запропонувати договір')
      choices(['Союз','Облога'],'treaty',{id:v.id},row)
@@ -8407,7 +8594,8 @@ function online67(){
    for(const r of rows){
     const row=block(r.title+' · №'+r.id,pieces[r.part]+' · '+['','Майстерна','Рідкісна','Легендарна'][r.rarity]+' · майстер '+(r.maker_name||'невідомий'))
     hint('Останні власники · '+r.history.join(' ← '),row)
-    if(r.holder===a.me){
+    if(r.bound)hint('Родинна реліквія · без продажу',row)
+    else if(r.holder===a.me){
      if(r.price)act('Зняти з продажу · '+r.price+' ◇','withdraw',{id:r.id},row)
      else{
       const price=field(row,'3–30 ◇ · комісія 1 ◇',2);price.inputMode='numeric'
@@ -8443,11 +8631,12 @@ function online67(){
     if(x.blessed&&!done('token'))act('Прийняти благословення ✦','token',{},row)
     act('Залишити культ','leave',{},row)
    }
-   if(rows.length)hint('Першість тижня визначає кількість різних будівничих храму.')
+   if(rows.length)hint('Храми змагаються за кількістю будівничих. Обряди мають окремий залік.')
    if(!rows.length)block('Порожній Пантеон','Герой, який переможе 200 драконів, зможе заснувати перший культ.')
    for(const v of rows){
     const row=block(v.title+' · '+v.name,'Послідовники · '+v.followers+' / активні за тиждень · '+v.support)
     hint('Ярус '+Math.floor(v.stones/10)+' · камені '+v.stones%10+'/10',row)
+    if(v.sphere!=null)hint(['Смерть','Природа','Удача','Знання','Хаос'][v.sphere]+' · '+['Бережи слабких','Дотримуйся слова','Шукай істину'][v.law],row)
     if(!done('vow')&&v.patron!==a.me&&v.patron!==x.patron)act('Обрати покровителя','vow',{id:v.patron},row)
    }
   }else if(tab==='secret'){
@@ -8471,6 +8660,8 @@ function online67(){
    if(!done('riddle'))choices(answers,'riddle',{},row)
    else hint('Наступна загадка завтра.',row)
   }
+  const related={news:'history',council:'front',boss:'raid',gods:'divine',family:'kin',people:'school',board:'league',market:'orders'}[tab]
+  if(mine&&related)link(sagas110[related]+' ›',jump(related))
   if(tab!=='more'&&(skip||a.rows.length>8)){
    const line=bar()
    if(skip)link('‹ Попередні',()=>world90(tab,{...opts,skip:skip-8},null,origin),line)
@@ -8528,7 +8719,7 @@ function online67(){
   add(body,'h3','Заклади гравців')
   button('Таверни · пообідати',()=>directory('inn',s.zone,'all'))
   button('Замки · замовлення',()=>directory('keep',s.zone,'all'))
-  button('Мої володіння · '+w.mine.length+'/2',properties)
+  if(w.wins>=5)button('Мої володіння · '+w.mine.length+'/2',properties)
   button('Оновити',exchange)
  }
  async function perform(w,op,args){
@@ -8543,6 +8734,7 @@ function online67(){
   add(body,'b',balance(w))
   add(body,'small','По одному закладу кожного виду на акаунт. Місто під час заснування обираєш назавжди.')
   for(const k of ['inn','keep']){
+   if(!(w.wins>=(k==='inn'?5:10)))continue
    const v=w.mine.find(x=>x.kind===k),host=add(body,'section',''),inn=k==='inn'
    add(host,'b',kind68(k)+(v?' · '+v.title:''))
    add(host,'small',inn?'З кожного обіду власник отримує 2 ◇. Решта йде на продукти.':'Вклади 8 ◇ у замовлення. Виконавець отримає 7 ◇ додатково, 1 ◇ піде місту. За 5, 15 і 50 виконаних замовлень замок отримує новий титул.')
@@ -8628,7 +8820,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'1.0.0',state:s}
+   const data={app:'draconia',format:1,version:'1.1.0',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })
@@ -8957,7 +9149,7 @@ function online67(){
  }
 }
 
-loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();loadWagon();normalizeClan();render();setInterval(tick,1000);if(window.Roads){
+loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();loadWagon();normalizeClan();ranks110();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  syncSquare67=online67()
  if(firstVisit70&&!hasSex70())character70(true)

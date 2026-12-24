@@ -9,7 +9,7 @@ async function flow(){
  E.prototype.showModal=function(){this.open=true}
  E.prototype.close=function(){this.open=false;this.onclose?.()}
  window.localStorage=storage
- let wallet={coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
+ let wallet={wins:10,coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
  let notes=[],hidden=false,look71={sex:1,armor:1,weapon:1,wins:0,fires:1},alerts=1,letters=[{mine:false,at:Date.now(),text:'Тест'}]
  let inscribed=false
  let creates=0,failLogin=false
@@ -22,13 +22,18 @@ async function flow(){
   const reply=(v,ok=true)=>({ok,json:async()=>v})
   if(url.endsWith('roads-enroll')){creates++;return reply({id:'12345678abcdef00'})}
   if(failLogin&&url.includes('grant_type=password'))throw Error('interrupted')
+  if(url.endsWith('roads_saga')){
+   calls.push('saga/'+op)
+   const extra={boss:0,team:null,league:0,weak:1,danger:0,goal:2,crowd:0,border:1,temple:{title:'Обрій'},stock:[1,1,1],mate:'Ім’я',home:1}
+   return reply({me:7,rev:1,k:200,city:0,rows:[],done:[],stock:[1,1,1],extra,date:'2026-12-24'})
+  }
   if(url.endsWith('roads_realm')){
    const extra={event:2,parts:0,chief:true,ready:true,treaties:[],tokens:1,elder:true}
    return reply({me:7,rev:1,k:200,city:0,rows:[],done:[],stock:[1,1,1],need:0,extra:op==='honor'?{escort:1}:extra,date:'2026-12-24'})
   }
   if(url.endsWith('roads_world')){
    const extra={members:[],need:3,damage:0,puzzle:0,zone:0}
-   return reply({me:7,rev:1,k:3,guild:1,city:0,rows:[],done:[],stock:[0,0,0],need:0,extra,date:'2026-12-24'})
+   return reply({me:7,rev:1,k:14,guild:1,city:0,rows:[],done:[],stock:[0,0,0],need:0,extra,date:'2026-12-24'})
   }
   if(url.endsWith('roads_legends')){
    if(op==='inscribe'){assert.equal(look71.wins,200);inscribed=true}
@@ -103,8 +108,18 @@ async function flow(){
   const entry=all().find(e=>e.onclick&&e.children.some(child=>child.textContent===label+' ›'))
   assert(entry,label);await entry.onclick()
   assert(all().some(e=>e.textContent===label),label+' '+$('status67').textContent)
+  const page={'Торгові ряди':'Особисті замовлення','Оборона':'Спільне підземелля','Родина':'Весілля й спадщина','Міська рада':'Кордони й лиха','Пантеон':'Володіння богів'}[label]
+  if(page){
+   await tap(page+' ›')
+   if(label==='Оборона'){await tap('Моя історія та реліквії ›');await tap('‹ Назад')}
+   await tap('‹ Назад')
+  }
   await tap('‹ Назад')
  }
+ for(const [page,label] of [['Вісті','Літопис світу'],['Люди','Наставництво'],['Рейтинг','Турнір звань']]){
+  await tap(page);await tap(label+' ›');await tap('‹ Назад')
+ }
+ assert.equal(new Set(calls.filter(k=>k.startsWith('saga/'))).size,9)
  await tap('‹ Назад')
  look71.wins=200;s.k=200;await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!inscribed)
  await tap('Додати мою легенду');assert(inscribed&&all().some(e=>e.textContent==='Крук · Богиня'))
