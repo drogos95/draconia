@@ -22,6 +22,12 @@ async function flow(){
   const reply=(v,ok=true)=>({ok,json:async()=>v})
   if(url.endsWith('roads-enroll')){creates++;return reply({id:'12345678abcdef00'})}
   if(failLogin&&url.includes('grant_type=password'))throw Error('interrupted')
+  if(url.endsWith('roads_crown')){
+   calls.push('crown/'+op)
+   const extra={chief:true,tax:1,funds:5,king:'Рута',keep:true,open:true,parts:[0,0,0,0,0,0],home:1,mate:1,pet:{element:1,nature:0,bond:3},member:true,rogue:true,road:1,qualified:true}
+   const rows={fort:[{pid:8,name:'Рута',title:'Гора'}],heirs:[{id:3,title:'Рута',skills:[1,1,1],talent:1}],jobs:[{job:1,xp:2}],altar:[{pid:8,name:'Рута',party:[0,1]}],inbox:[{kind:'fort.pledge',fresh:true}]}
+   return reply({me:7,rev:1,k:14,city:0,rows:rows[op]||[],done:[],stock:[1,1,1],extra,date:'2026-12-24'})
+  }
   if(url.endsWith('roads_age')){
    calls.push('age/'+op)
    const extra={tally:[1,0,0],coins:5,arms:null,self:true,deeds:{craft:1},friend:[0],lands:[0],services:[0],name:'Крук',born:'2026-12-24',wins:0,last:0}
@@ -109,11 +115,19 @@ async function flow(){
  await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
  await tap('‹ Назад')
  guard79={rev:1}
- await tap('Світ · вісті й мешканці');await tap('Люди');await tap('Справи')
+ await tap('Світ · вісті й мешканці');await tap('Сповіщення ›');await tap('Позначити прочитаними');await tap('‹ Назад');await tap('Люди');await tap('Справи')
  for(const label of ['Торгові ряди','Оборона','Дуелі','Клани','Родина','Міська рада','Таємниці','Пантеон','Дипломатія','Репутація','Майстерня','Подія міста','Каравани']){
   const entry=all().find(e=>e.onclick&&e.children.some(child=>child.textContent===label+' ›'))
   assert(entry,label);await entry.onclick()
   assert(all().some(e=>e.textContent===label),label+' '+$('status67').textContent)
+  const more={'Клани':'Замки','Міська рада':'Корона міста','Таємниці':'Драконяче гніздо','Торгові ряди':'Професії','Репутація':'Гільдія злодіїв','Пантеон':'Битва за трон'}[label]
+  if(more){
+   await tap(more+' ›')
+   assert(all().some(e=>e.textContent===more),more)
+   if(label==='Клани')await tap('Мури · 0/3')
+   if(label==='Таємниці')await tap('Зігріти')
+   await tap('‹ Назад')
+  }
   const page={'Торгові ряди':'Особисті замовлення','Оборона':'Спільне підземелля','Родина':'Весілля й спадщина','Міська рада':'Кордони й лиха','Пантеон':'Володіння богів'}[label]
   if(label==='Торгові ряди'){await tap('Пекарня ›');await tap('‹ Назад')}
   if(label==='Таємниці'){await tap('Далекі землі ›');await tap('Покликати шахтарів');await tap('‹ Назад')}
@@ -123,6 +137,7 @@ async function flow(){
   }
   if(page){
    await tap(page+' ›')
+   if(label==='Родина'){await tap('Нащадки ›');await tap('Обрати спадкоємця');await tap('‹ Назад')}
    if(label==='Оборона'){await tap('Моя історія та реліквії ›');await tap('‹ Назад')}
    await tap('‹ Назад')
   }
@@ -133,6 +148,7 @@ async function flow(){
   if(page==='Вісті'){await tap('Епохи ›');await tap('Сталь · 0');await tap('‹ Назад')}
   await tap('‹ Назад')
  }
+ assert.equal(new Set(calls.filter(k=>k.startsWith('crown/'))).size,8)
  assert.equal(new Set(calls.filter(k=>k.startsWith('age/'))).size,5)
  assert.equal(new Set(calls.filter(k=>k.startsWith('saga/'))).size,9)
  await tap('‹ Назад')

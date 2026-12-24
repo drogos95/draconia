@@ -12,6 +12,7 @@ async function fetch(url,opts){
  if(!next_frame)return Response.json({frame,rev})
  if(expected!==rev)return Response.json({message:'stale'},{status:409})
  frame=next_frame
+ if(frame.heir13===7){frame.state.name70='Рута';frame.state.sex70=1;frame.state.c=2;delete frame.heir13}
  return Response.json(++rev)
 }
 Function('Deno','fetch',source)(Deno,fetch)
@@ -60,5 +61,10 @@ async function run(cmd,args){
  assert((await (await post('rebirth110')).json()).stale)
  const fresh=await run('rebirth110',{confirmed:true})
  assert.equal(fresh.k,0);assert.equal(fresh.l,1);assert.equal(fresh.turns,25)
+ assert((await (await post('heir13:7',{confirmed:true})).json()).stale)
+ frame.state.k=200
+ assert((await (await post('heir13:7')).json()).stale)
+ const heir=await run('heir13:7',{confirmed:true})
+ assert.deepEqual([heir.name70,heir.sex70,heir.c,heir.l,heir.k,heir.turns],['Рута',1,2,1,0,25])
  console.log('PASS auth, state isolation, actions, race locks, CAS, forge limits, shop, forest, reconnect')
 })()

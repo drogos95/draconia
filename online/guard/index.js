@@ -28,11 +28,17 @@ Deno.serve(async req=>{
   if(!id)return reply({},401)
   const saved=await rpc({owner_id:id})
   if(body.cmd&&(!saved.frame||body.rev!==saved.rev))return reply({stale:true})
-  const reborn=body.cmd==='rebirth110'
-  if(reborn&&(!body.confirmed||!(saved.frame.state.k>=200)))return reply({stale:true})
+  const heir=/^heir13:([1-9][0-9]{0,8})$/.exec(body.cmd)
+  const reborn=body.cmd==='rebirth110'||!!heir
+  if(reborn&&(body.confirmed!==true||!(saved.frame.state.k>=200)))return reply({stale:true})
   const next=reborn?step79(null,{cmd:''}):step79(saved.frame,body)
-  if(reborn){next.reborn=true;next.create=true}
+  if(reborn){next.reborn=true;next.create=!heir;if(heir)next.heir13=Number(heir[1])}
   const rev=body.cmd||!saved.frame?await rpc({owner_id:id,expected:saved.rev,next_frame:next}):saved.rev
+  if(heir){
+   const current=await rpc({owner_id:id})
+   if(current.rev!==rev)return reply({stale:true})
+   Object.assign(next,current.frame)
+  }
   // Hide the face-down deck from the browser.
   const pairs=next.state.pairsGame
   if(pairs)pairs.deck=pairs.deck.map((v,i)=>pairs.found&(1<<v)||i===pairs.first||i===pairs.second?v:-1)

@@ -2584,3 +2584,16 @@ test(function revision120(){
  }
  console.log('PASS 30 titles × 2 boundaries × 3 levels, 19 gates and old assets')
 })
+test(function simpleCups13(){
+ Object.assign(s,{place:'tavern',k:0,l:7,peak:7,zone:0,inCity:0,room:'',turns:0,g:1033,sips:0,cupsToday:[],tav:0})
+ L.value=1;render()
+ const board=actions.children.find(e=>e.dataset.id==='pubBoard')
+ assert(board.className.includes('cups13'))
+ const cup=board.firstChild
+ assert(cup.innerHTML.includes('<details><summary>')&&cup.innerHTML.startsWith('<strong>'))
+ assert(!cup.innerHTML.includes('8 ⬡'))
+ const buy=cup.firstChild
+ assert.equal(buy.textContent,'Випити 8 ⬡')
+ buy.onclick();buy.onclick();assert.equal(s.g,1025);assert.equal(s.sips,4)
+ console.log('PASS compact drink list, one price and safe repeat tap')
+})
