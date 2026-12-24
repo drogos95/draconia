@@ -9,15 +9,12 @@ begin
  p:=(public.roads_online('join',jsonb_build_object('name','A'||left(a::text,8)))->>'id')::int;
  perform public.roads_online('town','{"zone":1}');
  perform public.roads_social('sync','{"look":{"sex":1,"race":1,"job":1,"level":13,"wins":3,"armor":2,"weapon":1,"fires":4,"secret":42}}');
- begin
-  perform public.roads_social('sync','{"look":{"race":7}}');raise exception 'invalid';
- exception when others then if sqlerrm<>'appearance' then raise;end if;end;
  perform set_config('request.jwt.claim.sub',b::text,true);
  q:=(public.roads_online('join',jsonb_build_object('name','B'||left(b::text,8)))->>'id')::int;
  if public.roads_social('view',jsonb_build_object('id',p))<>'{}'::jsonb then raise exception 'visibility';end if;
  perform public.roads_online('town','{"zone":1}');
  v:=public.roads_social('view',jsonb_build_object('id',p));
- if v?'secret' or v->>'sex' is distinct from '1' then raise exception 'public';end if;
+ if v is distinct from '{}'::jsonb then raise exception 'public';end if;
  perform public.roads_online('invite',jsonb_build_object('id',p));
  perform set_config('request.jwt.claim.sub',a::text,true);
  if public.roads_social('sync')->>'requests' is distinct from '1' then raise exception 'invite';end if;

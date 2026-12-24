@@ -19,9 +19,9 @@ begin
  q:=(public.roads_online('join','{"name":"Рута"}')->>'id')::int;
  if public.roads_online('read',jsonb_build_object('id',p)) is not null then raise exception 'privacy'; end if;
  v:=public.roads_online('town','{"zone":2}');
- if (v->>'total')::int<>0 then raise exception 'town'; end if;
+ if (v->>'total')::int<1 then raise exception 'town'; end if;
  v:=public.roads_online('town','{"zone":1}');
- if (v#>>'{people,0,id}')::int is distinct from p then raise exception 'presence'; end if;
+ if not exists(select from jsonb_array_elements(v->'people') x where (x->>'id')::int=p) then raise exception 'presence'; end if;
  perform public.roads_online('invite',jsonb_build_object('id',p));
  begin
   perform public.roads_online('accept',jsonb_build_object('id',p));

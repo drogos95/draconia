@@ -1,0 +1,57 @@
+import {step79} from './rules.js'
+
+const base=Deno.env.get('SUPABASE_URL')
+const key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'OPTIONS,POST','Cache-Control':'no-store'}
+const reply=(data,status=200)=>Response.json(data,{headers,status})
+async function rpc(args){
+ const response=await fetch(base+'/rest/v1/rpc/roads_frame',{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify(args)})
+ const data=await response.json()
+ if(!response.ok)throw Error(data.message)
+ return data
+}
+Deno.serve(async req=>{
+ if(req.method==='OPTIONS')return new Response(null,{headers})
+ if(req.method!=='POST')return reply({},405)
+ const auth=req.headers.get('Authorization')
+ if(!auth?.startsWith('Bearer '))return reply({},401)
+ try{
+  const raw=await req.text()
+  if(raw.length>4096)return reply({},413)
+  const body=JSON.parse(raw)
+  if(!body||typeof body.cmd!=='string'||body.cmd.length>120||!Number.isSafeInteger(body.rev)||
+   Object.keys(body).some(k=>!['cmd','rev','identity','confirmed','values'].includes(k)))return reply({},400)
+  // The Auth server verifies the access token. No caller-supplied account ID.
+  const user=await fetch(base+'/auth/v1/user',{headers:{apikey:Deno.env.get('SUPABASE_ANON_KEY'),Authorization:auth}})
+  if(!user.ok)return reply({},401)
+  const {id}=await user.json()
+  if(!id)return reply({},401)
+  const saved=await rpc({owner_id:id})
+  if(body.cmd&&(!saved.frame||body.rev!==saved.rev))return reply({stale:true})
+  const next=step79(saved.frame,body)
+  const rev=body.cmd||!saved.frame?await rpc({owner_id:id,expected:saved.rev,next_frame:next}):saved.rev
+  // Hide the face-down deck from the browser.
+  const pairs=next.state.pairsGame
+  if(pairs)pairs.deck=pairs.deck.map((v,i)=>pairs.found&(1<<v)||i===pairs.first||i===pairs.second?v:-1)
+  const runes=next.state.runesGame
+  if(runes){
+   let lights=511
+   for(let i=0;i<9;i++)if(runes.solution&(1<<i))for(let j=0;j<9;j++)
+    if(Math.abs(i%3-j%3)+Math.abs(Math.floor(i/3)-Math.floor(j/3))<=1)lights^=1<<j
+   runes.lights=lights;delete runes.solution
+  }
+  const hunt=next.state.hobbyRounds[4],herbs=next.state.hobbyRounds[5]
+  if(hunt){
+   hunt.distances=Array.from({length:16},(_,i)=>hunt.dug&(1<<i)?Math.abs(i%4-hunt.hidden%4)+Math.abs((i>>2)-(hunt.hidden>>2)):null)
+   delete hunt.hidden
+  }
+  if(herbs&&!herbs.preview)delete herbs.flowers
+  return reply({rev,state:next.state,view:next.view,create:next.create||!saved.frame})
+ }catch(e){
+  if(e.question)return reply({question:e.question})
+  if(e.message==='slow')return reply({slow:true})
+  if(e.message==='stale'||e.message==='invalid action')return reply({stale:true})
+  console.error('guard',e.name,e.stack?.split('\n')[1])
+  return reply({message:'guard'},503)
+ }
+})

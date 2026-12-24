@@ -1,0 +1,44 @@
+L.value='1'
+if(previous)unpack79(previous)
+else{ s.sex70=0;render() }
+const cmd79=input.cmd
+function invalid79(){throw Error('invalid action')}
+if(cmd79){
+ if(cmd79==='identity'){
+  const {sex,r,c,name}=input.identity||{}
+  if(s.e||s.dead||![0,1].includes(sex)||!Number.isInteger(r)||!Number.isInteger(c)||!classes[c]||!races[r]||s.k<unlocks[r]||typeof name!=='string'||name.length>18||name&&!goodName70(name))invalid79()
+  if((r!==s.r||c!==s.c)&&!freeRace())invalid79()
+  if(s.r!==r)switchRace(r)
+  s.c=c;s.sex70=sex;s.name70=name;render()
+ }else if(cmd79.startsWith('folk/')){
+  const id=cmd79.slice(5)
+  if($('folk').hidden||!/^([a-zA-Z0-9_-]+)$/.test(id)||!$('folk').innerHTML.includes('data-social="'+id+'"'))invalid79()
+  interact(id)
+ }else{
+  const root=cmd79.split('/')[0]
+  if(!roots79.includes(root))invalid79()
+  if(root==='personal'||root==='family56'){
+   const fields=nodes79(root).filter(el=>['INPUT','SELECT','TEXTAREA'].includes(el.tagName))
+   if(fields.length!==(input.values||[]).length)invalid79()
+   fields.forEach((el,i)=>{
+    const v=input.values[i]
+    if(typeof v!=='string'||v.length>512||el.tagName==='SELECT'&&!el.children.some(op=>op.value===v))invalid79()
+    el.value=v;el.oninput?.();el.onchange?.()
+   })
+  }
+  const el=commands79().get(cmd79)
+  if(!el)invalid79()
+  if(!['fields','tabletop','personal'].includes(root)){
+   for(const id of ['fields','tabletop','personal'])$(id).close()
+   editor79=null
+  }
+  el.onclick()
+  if($('personal').open&&root!=='personal')editor79=cmd79
+  if(!$('personal').open)editor79=null
+ }
+}
+if(table79>=0&&!(table79===0?s.pairsGame:table79===1?s.runesGame:s.hobbyRounds[table79]))table79=-1
+const view={trail,navGroup,editingPath,open78,log60,expanded60,target,visiting,reply,playing,rumorIndex,gateOpen,clanOpen,affairOpen66,projectOpen64,bookOpen64,tavern74,office74,innZone74,bagPage77,openBed,richSeed,barnOpen,priceOrigin,pricesOpen,priceHere,wagonOpen,wagonTarget,wagonQty,wagonGuard,wagonOrigin,pubExpanded,ledger60,festOpen,confirm55,familyOpen,naming,draft56,residentPage,residentIndex,wrong54,journal,table79,editor79,fields:!!$('fields').open,table:!!$('tabletop').open,hint:hint79}
+const look={sex:s.sex70,race:s.r,job:s.c,level:s.l,wins:s.k,armor:dressed('a'),weapon:dressed('w'),fires:s.beacons||0}
+return {state:s,view,look,law:law78(1)?1:2,create:!!$('create70').open}
+}

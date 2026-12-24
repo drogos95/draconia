@@ -30,6 +30,9 @@ s.k=2;s.g=500;openPage('forge');tap('refine0');assert.equal(boost(0),4);assert.e
 assert(!btn('refine0'));s.tav=1;s.rate=5;let chance=visitChance();s.rate=15;assert(visitChance()<chance)
 console.log('PASS loot, duplicates, equip limit, health clamp, forge, scale, breath, quest, class, tavern')
 })
+// The seeded campaign also depends on hourly weather and town rotations.
+const wallClock79=Date.now
+Date.now=()=>new Date(2026,11,24,0,30).getTime()
 for(const chosenClass of [-1,0,1,2])test(function campaign(){
 s.c=Math.max(0,CHOSEN);let uses=0
 ;let state=1783;Math.random=()=>((state=state*16807%2147483647)/2147483647)
@@ -76,6 +79,7 @@ if(CHOSEN>=0)assert(uses>0);console.log({classId:CHOSEN,uses,k:s.k,rank:ranks[1]
 
 assert.equal(s.k,200)
 },chosenClass)
+Date.now=wallClock79
 
 test(function fiveBeacons(){
  L.value=1;motion=false;Math.random=()=>.5

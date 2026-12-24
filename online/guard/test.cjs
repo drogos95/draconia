@@ -1,0 +1,50 @@
+// Offline integration test of the handler with fake Auth and transactional storage.
+const assert=require('node:assert/strict'),fs=require('node:fs')
+const rules=require('./build.cjs').replace('export function','function')
+const source=fs.readFileSync(__dirname+'/index.js','utf8').replace(/^import .*$/m,rules.replaceAll('$','$$$$'))
+let handle,rev=0,frame=null
+const Deno={env:{get:()=>''},serve:f=>handle=f}
+async function fetch(url,opts){
+ if(url==='/auth/v1/user')return opts.headers.Authorization==='Bearer test'?Response.json({id:'test-player'}):new Response('',{status:401})
+ assert.equal(url,'/rest/v1/rpc/roads_frame')
+ const {owner_id,expected,next_frame}=JSON.parse(opts.body)
+ assert.equal(owner_id,'test-player')
+ if(!next_frame)return Response.json({frame,rev})
+ if(expected!==rev)return Response.json({message:'stale'},{status:409})
+ frame=next_frame
+ return Response.json(++rev)
+}
+Function('Deno','fetch',source)(Deno,fetch)
+const post=(cmd='',args={},token='test')=>handle(new Request('https://game.invalid/',{method:'POST',headers:{Authorization:'Bearer '+token},body:JSON.stringify({cmd,rev,...args})}))
+async function run(cmd,args){
+ const v=await (await post(cmd,args)).json()
+ assert.equal(v.rev,rev,cmd)
+ return v.state
+}
+;(async()=>{
+ assert.equal((await post('',{},'invalid')).status,401)
+ assert.equal((await post('',{state:{k:200}})).status,400)
+ const first=await run('')
+ assert.deepEqual([first.g,first.l,first.turns,first.k],[300,1,25,0])
+ assert((await (await post('actions/dragon/0')).json()).stale)
+ assert((await (await post('identity',{identity:{sex:1,r:5,c:0,name:''}})).json()).stale)
+ assert.equal((await run('identity',{identity:{sex:1,r:1,c:1,name:''}})).r,1)
+ await run('hub64/forge/0')
+ const old=rev
+ await Promise.all([post('actions/work/0'),post('actions/work/0')])
+ assert.equal(rev,old+1)
+ assert.equal(frame.state.jobs,4)
+ for(let i=0;i<4;i++)await run('actions/work/0')
+ assert((await (await post('actions/work/0')).json()).stale)
+ await run('back/-/0')
+ await run('hub64/market/0')
+ const gold=frame.state.g
+ assert((await run('actions/buyPotion/0')).g<gold)
+ await run('back/-/0')
+ await run('hub64/wild/0')
+ const hero=await run('actions/forest/0')
+ assert.equal(hero.turns,24)
+ assert.deepEqual((await run('')).e,hero.e)
+ if(hero.e)await run('actions/attack/0')
+ console.log('PASS auth, state isolation, actions, race locks, CAS, forge limits, shop, forest, reconnect')
+})()

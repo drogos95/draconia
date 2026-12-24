@@ -11,10 +11,9 @@ begin
   perform public.roads_legends('inscribe','{"law":1}');raise exception 'unexpected acceptance';
  exception when others then if sqlerrm<>'rank' then raise;end if;end;
  perform public.roads_social('sync','{"look":{"sex":1,"race":1,"job":1,"level":1,"wins":200,"armor":0,"weapon":0,"fires":5}}');
- res:=public.roads_legends('inscribe','{"law":2}');
- if not (res->>'mine')::bool or (res->'items'->0->>'law')::int<>2 then raise exception 'record';end if;
- if public.roads_legends('inscribe','{"law":1}')<>res then raise exception 'duplicate';end if;
- if (public.roads_legends('hide')->>'mine')::bool then raise exception 'hide';end if;
+ begin
+  perform public.roads_legends('inscribe','{"law":2}');raise exception 'unverified record';
+ exception when others then if sqlerrm<>'rank' then raise;end if;end;
 end $$;
 select 'PASS rollback' as test;
 rollback;

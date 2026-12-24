@@ -10,7 +10,7 @@ async function flow(){
  E.prototype.close=function(){this.open=false;this.onclose?.()}
  window.localStorage=storage
  let wallet={coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
- let notes=[],hidden=false,look71={armor:1,weapon:1,wins:0,fires:1},alerts=1,letters=[{mine:false,at:Date.now(),text:'Тест'}]
+ let notes=[],hidden=false,look71={sex:1,armor:1,weapon:1,wins:0,fires:1},alerts=1,letters=[{mine:false,at:Date.now(),text:'Тест'}]
  let inscribed=false
  let creates=0,failLogin=false
  let count=0,profile={},save,restored,stale=false,online=true
@@ -29,13 +29,13 @@ async function flow(){
   }
   if(url.endsWith('roads_social')){
    if(op==='view')return reply({...look71,level:13,sex:1,race:1,job:1})
-   if(arg.look)look71=arg.look
+   assert(!arg.look)
    if(op==='chat'||op==='send')alerts=0
    if(op==='send')letters.push({mine:true,text:arg.text,at:Date.now()})
    return reply({requests:0,unread:alerts?{8:1}:{},letters})
   }
   if(url.endsWith('roads_chat')){
-   if(op==='post')notes.push({id:2,author:7,name:'Крук',body:arg.body,sex:arg.sex,race:arg.race,profession:arg.profession,posted:Date.now()})
+   if(op==='post')notes.push({id:2,author:7,name:'Крук',body:arg.body,sex:1,race:0,profession:0,posted:Date.now()})
    if(op==='mute')hidden=true
    if(op==='unmute')hidden=false
    if(op==='muted')return reply(hidden?[{id:8,name:'Рута'}]:[])
@@ -89,10 +89,10 @@ async function flow(){
  L.value=1;s.sex70=1;render();await new Promise(resolve=>require('timers').setImmediate(resolve));syncSquare67()
  await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
  await tap('‹ Назад')
- s.k=200;await tap('Зала легенд');assert(!inscribed)
+ guard79={rev:1};look71.wins=200;s.k=200;await tap('Зала легенд');assert(!inscribed)
  await tap('Додати мою легенду');assert(inscribed&&all().some(e=>e.textContent==='Крук · Богиня'))
  await tap('Прибрати мій запис із зали');assert(!inscribed)
- await tap('‹ Назад');s.k=0;look71.wins=0
+ await tap('‹ Назад');guard79=null;s.k=0;look71.wins=0
  await tap('Чат');assert.equal(look71.sex,1)
  assert(all().some(e=>e.textContent==='<i>Ринок</i>'&&!e.innerHTML))
  assert(all().some(e=>e.dataset.portrait76===look76(3,1,29).key))
