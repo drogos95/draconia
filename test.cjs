@@ -2648,7 +2648,7 @@ test(function companions162(){
  L.value=1;art=true
  Object.assign(s,{beacons:1,familiar:0,famXP:[14,20,50],k:1})
  restorePets162()
- assert.deepEqual(s.famXP,[14,20,50,0])
+ assert.deepEqual(s.famXP,[14,20,50,0,0,0,0])
  openPage('crew')
  const pet=i=>actions.children.find(b=>b.dataset.id==='pet'+i)
  assert(pet(0)&&pet(3)&&!pet(1)&&!pet(2))
@@ -2665,11 +2665,43 @@ test(function companions162(){
   const scenes=new Set()
   for(let h=0;h<=7;h++){
    const frame=doll71(r,0,0,0,1,1,h,4)
-   assert(frame.includes('companion162 cat162')&&frame.includes(view15(r,h)[0]))
+   assert(frame.includes('companion162 pal163" data-pal="4')&&frame.includes(view15(r,h)[0]))
    assert(!/NaN|undefined/.test(frame))
    scenes.add(look15(r,1,h))
   }
   assert.equal(scenes.size,8)
  }
  console.log('PASS cat, legacy pet XP, first beacon, no stacking, 48 residence views')
+})
+
+test(function selectedPets163(){
+ L.value=1;art=true
+ const old=[12,18,33,50]
+ for(let egg=0;egg<4;egg++){
+  Object.assign(s,{road15:{pet:egg,chapter:6,home:3,care:2,trials:1},beacons:0,familiar:-1,famXP:old,party163:false})
+  restorePets162()
+  const story=[4,6,5,2][egg]
+  assert.equal(activePet163(),story)
+  assert.deepEqual([0,1,2].map(bond),[0,0,0])
+  assert.deepEqual(s.famXP.slice(0,4),old)
+  s.beacons=5
+  for(const id of new Set([0,1,2,3,story])){
+   s.familiar=-1;openPage('crew')
+   const button=actions.children.find(el=>el.dataset.id==='pet'+id)
+   assert(button);button.onclick()
+   const vis=[5,6,3,4,0,2,1][id]
+   assert.equal(s.familiar,id)
+   const effects=[0,1,2].map(bond)
+   assert.equal(effects.filter(Boolean).length,1)
+   assert.equal(effects[[0,1,2,0,1,2,0][id]],petLv(id))
+   openPage('hero')
+   assert(actions.parts.join('').includes('data-pal="'+vis+'"'))
+   openPage('crew')
+   actions.children.find(el=>el.dataset.id==='pet'+id).onclick()
+   restorePets162();assert.equal(s.familiar,-1)
+   openPage('hero');assert(!actions.parts.join('').includes('companion162'))
+   assert.equal(s.road15.pet,egg);assert.equal(s.road15.care,2)
+  }
+ }
+ console.log('PASS active companion, seven visuals, all egg routes, unlocks, removal, care, exclusive bonuses')
 })
