@@ -22,9 +22,13 @@ async function flow(){
   const reply=(v,ok=true)=>({ok,json:async()=>v})
   if(url.endsWith('roads-enroll')){creates++;return reply({id:'12345678abcdef00'})}
   if(failLogin&&url.includes('grant_type=password'))throw Error('interrupted')
+  if(url.endsWith('roads_realm')){
+   const extra={event:2,parts:0,chief:true,ready:true,treaties:[],tokens:1,elder:true}
+   return reply({me:7,rev:1,k:200,city:0,rows:[],done:[],stock:[1,1,1],need:0,extra:op==='honor'?{escort:1}:extra,date:'2026-12-24'})
+  }
   if(url.endsWith('roads_world')){
-   const extra={need:3,damage:0,puzzle:0,zone:0}
-   return reply({me:7,rev:1,k:3,city:0,rows:[],done:[],stock:[0,0,0],need:0,extra,date:'2026-12-24'})
+   const extra={members:[],need:3,damage:0,puzzle:0,zone:0}
+   return reply({me:7,rev:1,k:3,guild:1,city:0,rows:[],done:[],stock:[0,0,0],need:0,extra,date:'2026-12-24'})
   }
   if(url.endsWith('roads_legends')){
    if(op==='inscribe'){assert.equal(look71.wins,200);inscribed=true}
@@ -95,7 +99,7 @@ async function flow(){
  await tap('‹ Назад')
  guard79={rev:1}
  await tap('Світ · вісті й мешканці');await tap('Люди');await tap('Справи')
- for(const label of ['Торгові ряди','Оборона','Дуелі','Клани','Родина','Міська рада','Таємниці']){
+ for(const label of ['Торгові ряди','Оборона','Дуелі','Клани','Родина','Міська рада','Таємниці','Пантеон','Дипломатія','Репутація','Майстерня','Подія міста','Каравани']){
   const entry=all().find(e=>e.onclick&&e.children.some(child=>child.textContent===label+' ›'))
   assert(entry,label);await entry.onclick()
   assert(all().some(e=>e.textContent===label),label+' '+$('status67').textContent)
