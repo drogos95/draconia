@@ -6,7 +6,7 @@ const code=fs.readFileSync(process.argv[2]||__dirname+'/game.html','utf8').split
 function simulate(){
  let now=period*1200,seed=4567
  Date.now=()=>now;Math.random=()=>((seed=seed*16807%2147483647)/2147483647)
- Object.assign(s,{day:1200,g:0,turns:13,tavAt:now,zone:0})
+ Object.assign(s,{day:1200,turnAt164:now,g:0,turns:13,tavAt:now,zone:0})
  const result={}
  function record(label,fn){
  let vals=[]

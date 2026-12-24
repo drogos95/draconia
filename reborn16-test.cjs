@@ -10,7 +10,7 @@ const journey=(f,k)=>cmd(f,'tabletop/journey'+k+'/0')
 for(let path=0;path<2;path++){
  let f=fresh()
  f.state.place='tasks'
- const g=f.state.g,t=f.state.turns
+ const g=f.state.g
  for(let n=0;n<15;n++){
   f.state.l=n+1
   f=act(f,'ink16_'+n+'_'+path)
@@ -28,11 +28,13 @@ for(let path=0;path<2;path++){
  f.state.place='tasks'
  for(let i=0;i<12;i++){
   if(i){assert.throws(()=>act(f,'star16_'+i+'_2'));now+=6*86400000}
+  const before=f.state.turns
   f=act(f,'star16_'+i+'_3')
   f=act(f,'star16_'+i+'_2')
+  assert.equal(f.state.turns,i?60:before)
  }
  assert.equal(f.state.soul16.solved.length,12)
- assert.equal(f.state.turns,t)
+ assert.equal(f.state.turns,60)
 }
 let f=fresh()
 f.state.turns=0

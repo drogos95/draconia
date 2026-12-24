@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.3</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.4</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -1091,7 +1091,7 @@ html[data-era78]:not([data-era78="0"]) #banner:not(.opponent){box-shadow:inset 0
 .seals14 i.broken14:before{content:'╱';font-size:13px}
 #net67 .world90 .fallen14 .vista14{filter:saturate(.2) brightness(.75)}
 #net67 .world90 .sanct14 button{margin-block:4px}
-#banner[data-land14=yes][data-view]:not([data-stage=hall]):not(.opponent):before{display:block;content:"";position:absolute;inset:0;z-index:-2;background-image:var(--land14);background-size:var(--scale15);background-position:var(--point72);opacity:1}
+#banner[data-land14=yes][data-view]:not([data-stage=hall]):not(.opponent):before{display:block;content:"";position:absolute;inset:50% 0 auto;width:100%;height:auto;min-height:100%;aspect-ratio:1.55;transform:translateY(-50%);z-index:-2;background-image:var(--land14);background-size:var(--scale15);background-position:var(--point72);opacity:1}
 #banner[data-land14=yes][data-view]:not([data-stage=hall]):not(.opponent):after{background:linear-gradient(75deg,#071719f2,#08191c85 48%,transparent 88%),linear-gradient(0deg,#0d2124ba,transparent 65%)}
 #banner[data-land14=yes][data-view]:not([data-stage=hall]):not(.opponent) #over{color:var(--gem14)}
 #main64[data-page74=hero] #actions .profile,#main64[data-page74=estate] #actions .taproom{border-color:var(--gem14,#b89566)}
@@ -1230,10 +1230,16 @@ html[data-race140] #main64 #crew p:not(.head61),html[data-race140] #main64[data-
 .pal163[data-pal="6"]{background-position:100% 0;--span163:24%}
 .familiar .petArt.pal163{background-color:var(--base140);background-repeat:no-repeat}
 .stage72 .pal163:before{content:"";position:absolute;inset:83% 3% 0 -6%;z-index:-1;background:radial-gradient(ellipse,#110f0bcd,transparent 70%)}
+#time{margin:15px 0 18px}
+#time #turnTimer164{font-weight:600;color:var(--glint140);margin-bottom:4px}
+#time #dayTimer63{font-size:12px}
+/* One matching viewport for the estate in both places. Use intrinsic atlas proportions. */
+:is(.profile,.sheet71,.world90) .doll.stage72[data-home]:not([data-home=""]),.sheet71 .camp15,html[data-race140] #tabletop[data-screen=road15] .camp15{height:auto;aspect-ratio:1.55;width:100%;box-sizing:border-box}
+.doll.stage72[data-home]:not([data-home=""]) .figure73{position:absolute;left:50%;transform:translate(-50%,-50%)}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
-<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.3 · Online + Offline</small></dialog>
+<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.4 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -1271,6 +1277,7 @@ function commands79(){
 function unpack79(data){
  const v=data.view
  s=data.state
+ normalizeTurns77(s)
  restorePets162()
  ranks110()
  for(const key of ['fields','personal','tabletop','create70'])if($(key).open)$(key).close()
@@ -1299,13 +1306,24 @@ const ranks=[["Крестьянин", "Странник", "Искатель пр
  warrior:['Воин','Воїн','Warrior','Wojownik','Krieger'],mage:['Маг','Маг','Mage','Mag','Magier'],rogue:['Разбойник','Розбійник','Rogue','Łotrzyk','Schurke'],cls:['Класс','Клас','Class','Klasa','Klasse'],potion:['Зелье лечения','Зілля лікування','Healing potion','Mikstura leczenia','Heiltrank'],buyPotion:['Купить зелье','Купити зілля','Buy potion','Kup miksturę','Trank kaufen'],dungeon:['Подземелье','Підземелля','Dungeon','Loch','Verlies'],wolf:['Волк','Вовк','Wolf','Wilk','Wolf'],goblin:['Гоблин','Гоблін','Goblin','Goblin','Goblin'],skeleton:['Скелет','Скелет','Skeleton','Szkielet','Skelett'],ogre:['Огр','Огр','Ogre','Ogr','Oger'],fire:['Огненный шар','Вогняна куля','Fireball','Kula ognia','Feuerball'],shield:['Магический щит','Магічний щит','Magic shield','Magiczna tarcza','Magieschild'],shrine:['Ты нашёл древний алтарь. Магия восстановлена.','Ти знайшов древній вівтар. Магію відновлено.','An ancient shrine restores your magic.','Starożytny ołtarz odnawia magię.','Ein alter Schrein erneuert deine Magie.'],loot:['Найдено зелье!','Знайдено зілля!','Potion found!','Znaleziono miksturę!','Trank gefunden!'],inventory:['Инвентарь','Інвентар','Inventory','Ekwipunek','Inventar']});s.c=s.c??0;s.p=s.p??0;s.guard=s.guard??0;
 Object.assign(D,{
  turns:['Походы','Походи','Turns','Wyprawy','Ausflüge'],day:['Новый день через','Новий день через','New day in','Nowy dzień za','Neuer Tag in'],town:['Город','Місто','Town','Miasto','Stadt'],area:['Земли','Землі','Lands','Karte','Gebiete'],a0:['Окрестности','Околиці','Outskirts','Okolice','Umland'],a1:['Темный лес','Темний ліс','Dark forest','Ciemny las','Dunkelwald'],a2:['Болота','Болота','Swamps','Bagna','Sümpfe'],a3:['Руины','Руїни','Ruins','Ruiny','Ruinen'],a4:['Горы дракона','Гори дракона','Dragon mountains','Góry smoka','Drachenberge'],own:['Открыть таверну','Відкрити таверну','Open tavern','Otwórz karczmę','Taverne eröffnen'],upgrade:['Улучшить таверну','Покращити таверну','Upgrade tavern','Ulepsz karczmę','Taverne verbessern'],collect:['Забрать прибыль','Забрати прибуток','Collect profit','Odbierz zysk','Gewinn abholen'],sim:['Таверна (гости NPC)','Таверна (гості NPC)','Tavern (NPC guests)','Karczma (goście NPC)','Taverne (NPC-Gäste)'],rest:['Нет походов. Жди нового дня.','Немає походів. Чекай нового дня.','No turns. Wait for a new day.','Brak wypraw. Czekaj na nowy dzień.','Keine Ausflüge. Warte auf den neuen Tag.']});
-const dailyTurns77=25,period=14400000
-function normalizeTurns77(hero){
- if(!Number.isSafeInteger(hero.turns))hero.turns=dailyTurns77
- else if(hero.turnLimit77!==dailyTurns77&&hero.day===Math.floor(Date.now()/period)){
-  hero.turns=Math.min(dailyTurns77,Math.max(0,hero.turns)+dailyTurns77-13)
+// Economy, tickets, encounters and worker settlements stay on the original day.
+const period=14400000,turnPeriod164=90*60000,turnBatch164=15,turnCap164=60
+function normalizeTurns77(hero,now=Date.now()){
+ const existing=Number.isSafeInteger(hero.turns)
+ hero.turns=existing?Math.max(0,Math.min(turnCap164,hero.turns)):turnBatch164
+ if(!Number.isSafeInteger(hero.turnAt164)||hero.turnAt164<0){
+  // Older saves only recorded a day. Credit full intervals since that day ended.
+  hero.turnAt164=existing&&Number.isSafeInteger(hero.day)&&hero.day>=0?Math.min(now,(hero.day+1)*period):now
  }
- hero.turnLimit77=dailyTurns77
+ hero.turnLimit77=turnCap164
+}
+function refreshTurns164(now){
+ const count=Math.floor((now-s.turnAt164)/turnPeriod164)
+ if(count<1)return
+ // Preserve bank eligibility when an automatic credit takes a spent reserve over 3.
+ if(s.turns<=3)s.lowTurns164=s.day
+ s.turns=Math.min(turnCap164,s.turns+count*turnBatch164)
+ s.turnAt164+=count*turnPeriod164
 }
  s.day=s.day??Math.floor(Date.now()/period);normalizeTurns77(s);s.zone=s.zone??0;s.tav=s.tav??0;s.cash=s.cash??0;s.guests=s.guests??0;s.tavAt=s.tavAt??Date.now();
 
@@ -1314,9 +1332,9 @@ Object.assign(D,{
 const cities=[['Центральный город','Центральне місто','Central City','Miasto centralne','Zentralstadt'],['Западный город','Західне місто','Western City','Miasto zachodnie','Weststadt'],['Южный город','Південне місто','Southern City','Miasto południowe','Südstadt'],['Северный город','Північне місто','Northern City','Miasto północne','Nordstadt'],['Восточный город','Східне місто','Eastern City','Miasto wschodnie','Oststadt']];
 s.place=s.place||'square';s.property=s.property||0;s.smith=s.smith||0;s.sp=s.sp||0;s.dead=s.dead||false;s.jobs=s.jobs??5;s.harvest=s.harvest??-1;s.contest=s.contest??-1;
 function go(k){s.room='';if(k==='square'&&s.place!=='square'){s.visits=(s.visits||0)+1;if(s.squareNews?.seen)delete s.squareNews;if(s.squareNews?.zone===s.zone)s.squareNews.seen=true} s.place=k;s.msg=k;s.detail=''}
-function depositYield(){return s.turns<=3?Math.min(40,Math.floor(s.b/50)):0}
-function clock(){let now=Date.now(),day=Math.floor(now/period);if(day>s.day){workers(day);s.b+=depositYield();s.day=day;s.roadCount=0;s.tickets=ticketCap();s.turns=dailyTurns77;s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}settle(now);fieldWork(now);farmClock(now)}
-function remaining(){let n=Math.ceil((period-Date.now()%period)/60000);return Math.floor(n/60)+'h '+n%60+'m'}
+function depositYield(){return s.turns<=3||s.lowTurns164===s.day?Math.min(40,Math.floor(s.b/50)):0}
+function clock(){let now=Date.now(),day=Math.floor(now/period);refreshTurns164(now);if(day>s.day){workers(day);s.b+=depositYield();s.day=day;s.roadCount=0;s.tickets=ticketCap();s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}settle(now);fieldWork(now);farmClock(now)}
+
 let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(deep&&!b)return enterDen();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};if(b){
  s.e.wyrmId=s.k%9;s.e.trial78=true;s.e.charm78=s.charm78===s.k;delete s.charm78
  if(s.k===199)s.e.crown78=true
@@ -1973,7 +1991,7 @@ leave|В путь|Вирушити|Depart|Wyrusz|Aufbrechen
 costs|Стоимость|Вартість|Cost|Koszt|Kosten
 visited|Посещено|Відвідано|Visited|Odwiedzone|Besucht
 enroute|В дороге…|У дорозі…|Travelling…|W drodze…|Unterwegs…
-noRoute|Нет билетов и походов. Дождитесь нового дня.|Квитки й походи скінчилися. Дочекайся нового дня.|No passes or turns left. Wait for dawn.|Brak biletów i tur. Poczekaj do świtu.|Keine Fahrkarten oder Züge mehr. Warte bis morgen.
+noRoute|Дождись пополнения походов или новых билетов.|Дочекайся поповнення ходів або нових квитків.|Wait for more turns or passes.|Poczekaj na tury lub bilety.|Warte auf neue Züge oder Tickets.
 n0|Центр|Центр|Capital|Stolica|Zentrum
 n1|Запад|Захід|West|Zachód|Westen
 n2|Юг|Південь|South|Południe|Süden
@@ -2344,11 +2362,11 @@ const restLabel67=()=>{
 function restLink(){
  const hint=refillHint()
  if(hint)row('tavern',hint)
- else line(t('guideRest'),'0/'+dailyTurns77)
+ else line(t('guideRest'),'0/'+turnCap164)
 }
 const questPay=()=>Math.floor(s.q/5)*50
 for(const row of `guideContinue|Продолжить путь|Продовжити шлях|Continue journey|Kontynuuj drogę|Weiterreisen
-guideRest|Походы закончились. Они восстановятся с новым днём.|Походи закінчилися. Вони відновляться з новим днем.|Out of turns. They refill next game day.|Wyprawy wrócą następnego dnia gry.|Neue Züge gibt es am nächsten Spieltag.
+guideRest|Каждые 90 минут +15 походов. Запас до 60.|Кожні 90 хвилин додається 15 ходів. Запас до 60.|Gain 15 turns every 90 minutes. Store up to 60.|Co 90 minut otrzymujesz 15 tur. Limit 60.|Alle 90 Minuten 15 Züge. Höchstens 60.
 guideSafe|Вернись к наставнику|Повернися до наставника|Return to your mentor|Wróć do mentora|Zurück zum Mentor
 guideChoose|Выбери награду за находку|Вибери нагороду за знахідку|Choose a discovery reward|Wybierz nagrodę|Belohnung wählen
 guidePrep|Перед боем восстанови здоровье и ману.|Перед боєм віднови здоров’я й ману.|Restore health and mana before fighting.|Odzyskaj zdrowie i manę przed walką.|Vor dem Kampf Leben und Mana auffüllen.
@@ -3111,7 +3129,7 @@ function finishDen(){
  if(inDen()&&inherited(2)&&(archon()>=0||s.e.den%3===2)&&s.m<3){s.m++;s.detail+=' · +1 MP'}
  if(secretRoom())return finishPassage()
  if(s.e.ambush&&s.e.deep&&validKind(s.e.rare)>=0){
- const old=s.turns;s.turns=Math.min(dailyTurns77,s.turns+1)
+ const old=s.turns;s.turns=Math.min(turnCap164,s.turns+1)
  if(s.turns>old)s.detail+=' · +1 '+t('turns')
  return
  }
@@ -3740,7 +3758,7 @@ function mandateValue(k,z){
  if(!s.clanName||!s.fort||s.mandate||s.vault<40||z!==s.zone)return 0
  if(k==='scoutOrder'&&!held(z))return Math.max(0,Math.min(s.fort,siegeGoal(z)-1-s.sieges[z]))
  if(k==='guardOrder'&&s.fort>=2&&held(z)&&s.holds[z]===s.day)return 1
- if(k==='marchOrder'&&s.fort===3&&s.turns<=dailyTurns77-2)return 2
+ if(k==='marchOrder'&&s.fort===3&&s.turns<=turnCap164-2)return 2
  return 0
 }
 function council(z,note,button){
@@ -4421,7 +4439,8 @@ function tableMenu(){table79=-1;
  const add=tablePage(t('pastime'))
  $('tabletop').dataset.screen='menu'
  $('tabletop').dataset.day=String(s.day)
- if(s.turns&&s.place!=='tavern')add('button',t('wild')+' · '+s.turns+'/'+dailyTurns77,'resumeWild',()=>{$('tabletop').close();openPage('wild')})
+ $('tabletop').dataset.reserve=String(s.turns)
+ if(s.turns&&s.place!=='tavern')add('button',t('wild')+' · '+s.turns+'/'+turnCap164,'resumeWild',()=>{$('tabletop').close();openPage('wild')})
  add('small',t('freePlay'));add('button',s.road15?.chapter===6?'Повернутися в табір':(s.road15?.chapter?'Продовжити · ':'')+scenesRoad15[s.road15?.chapter||0],'road15',()=>start15())
  function section(key,items){
  const el=add('details','',key)
@@ -5436,7 +5455,7 @@ function hub64(){
  else if(activities.length)entry(townList,'leisure',activities.map(t).join(' · '))
  if(s.turns||s.secret>=0){
  const hint=s.secret>=0?t('trailSecret'):s.l<1+3*s.zone?t('hunt'):!started()?t('forest'):canDelve64()&&s.l>=vaultGate(s.zone)?t('wildHint'):[t('forest'),t('hunt')].join(' · ')
- entry(outside,'wild',hint+' · '+s.turns+'/'+dailyTurns77)
+ entry(outside,'wild',hint+' · '+s.turns+'/'+turnCap164)
  }
  if(s.property||access64('cottage')){
  const stock=s.larder.reduce((a,b)=>a+b,0)
@@ -5500,9 +5519,10 @@ function personalLand14(){
 }
 const scenes15=[["url(@@af994d42cdd889bb4031f8cbc8ea258c3f7a8c5a1102eb02fe6d29a6a75f84a9.webp@@)","url(@@8f07b118e0ab6f31c3a78673cac6b24f5e2e73c4b84abfc44f316e541e684c95.webp@@)"],["url(@@c9820a2e493a9a9f44620834ec10a5e9df4906b4695ff0ab896d154f6e514675.webp@@)","url(@@21a7c6bb4abcd653ba0506957f25ade21d980417340b8b340f38577dfe40a0a3.webp@@)"],["url(@@0cfcc56011b2722f9f5a55ffcb848968ecdef72deee82061ddad17e33adf76d8.webp@@)","url(@@c4132484f6199630e93b925d716ee3e81583e0a5d4a31c5e2cd1c831631b00ad.webp@@)"],["url(@@9502998b55e371bb99139480465001e070dc9c2c59589bc0be678ed9045895cd.webp@@)","url(@@e381be27b53007a1128774672a1cad1af2beedafe7f74039e952e84fbf9954d6.webp@@)"],["url(@@2a723e05b0413c182713b7eb9090f50a9c25d90112c4707cc46331b3abbbadfb.webp@@)","url(@@b801c958cbb3e199add20ca596801a2972f405200552edd791e282409ebad4d5.webp@@)"],["url(@@5a2d0d84f5072f8a99692c1682849a49f3e83cb31b09356c787106a5d33056dc.webp@@)","url(@@16b73ec09843404558ec6f7d16653624774c96ab0d5f206f77af5d2f9d974d38.webp@@)"]]
 function view15(r,n,residence=true){
- if(residence&&n===2)return ['url(@@652eeaca44fac9d3a5c9def99f5dac27123b9b36a4a29a0e2ded16ff99982bd4.webp@@)','209% 316%',(r%2?98:2)+'% '+[1.3,50,98.7][Math.floor(r/2)]+'%']
- if(n===7)return [scenes15[r][1],'232% 360%','94% 93%']
+ if(residence&&n===2)return ['url(@@652eeaca44fac9d3a5c9def99f5dac27123b9b36a4a29a0e2ded16ff99982bd4.webp@@)','auto 326%',(r%2?96:4)+'% '+[1.7,50,98.3][Math.floor(r/2)]+'%']
+ if(n===7)return [scenes15[r][1],'auto 360%','86% 93%']
  const sheet=n>0,cell=Math.max(0,Math.min(5,n-1))
+ if(residence&&sheet)return [scenes15[r][1],'auto 316%',(cell%2?79:5)+'% '+[1.23,50,98.77][Math.floor(cell/2)]+'%']
  return [scenes15[r][+sheet],sheet?'206% 316%':'cover',sheet?([1.45,98.55][cell%2]+'% '+[1.23,50,98.77][Math.floor(cell/2)]+'%'):'center']
 }
 const thresholds162=[0,2,5,9,14,21,28]
@@ -6108,7 +6128,7 @@ less|Снизить цену|Знизити ціну|Lower price|Obniż cenę|Pr
 more|Поднять цену|Підняти ціну|Raise price|Podnieś cenę|Preis erhöhen
 guest|Низкая цена привлекает гостей. Расход на гостя — 2 монеты. Слава растёт с каждым визитом.|Низька ціна приваблює гостей. Витрати на гостя — 2 монети. Слава зростає з кожним візитом.|Lower prices attract guests. Each guest costs 2 coins and earns you renown.|Niższe ceny przyciągają gości. Każdy kosztuje 2 monety i zwiększa sławę.|Günstige Preise locken Gäste an. Jeder Gast kostet 2 Münzen und bringt Ruhm.
 rep|Слава|Слава|Renown|Sława|Ruhm
-bankHint|Если к началу дня осталось до 3 походов, банк начислит 2% вклада, максимум 40 монет.|Якщо до початку дня залишилось до 3 походів, банк нарахує 2% вкладу, щонайбільше 40 монет.|End the day with 3 turns or fewer to earn 2% on your deposit, up to 40 coins.|Zakończ dzień z maksymalnie 3 turami, aby otrzymać 2% lokaty, do 40 monet.|Bei höchstens 3 übrigen Zügen gibt es zum Tageswechsel 2 % Zinsen, maximal 40 Münzen.
+bankHint|Оставь до 3 ходов перед пополнением или сменой дня. Раз в игровой день банк начислит 2% вклада, максимум 40 монет.|Залиш до 3 ходів перед поповненням або зміною дня. Раз на ігровий день банк нарахує 2% вкладу, щонайбільше 40 монет.|Keep 3 turns or fewer before a refill or day change to earn 2% on your deposit once per game day, up to 40 coins.|Zostaw do 3 tur przed uzupełnieniem lub zmianą dnia. Raz na dzień gry otrzymasz 2% lokaty, do 40 monet.|Bleiben vor dem Auffüllen oder Tageswechsel höchstens 3 Züge übrig, gibt es einmal pro Spieltag 2 % Zinsen, maximal 40 Münzen.
 interest|Проценты за день|Відсотки за день|Daily interest|Dzienne odsetki|Tageszinsen
 out|У ворот пахнет хвоей. Сторож советует сначала заглянуть в лес, а потом уже дразнить дракона.|Коло воріт пахне хвоєю. Вартовий радить спершу зазирнути до лісу, а вже потім дражнити дракона.|Pine scents the gate. The guard suggests trying the woods before teasing a dragon.|Przy bramie pachnie sosną. Strażnik radzi zacząć od lasu.|Es duftet nach Kiefern. Die Wache empfiehlt zuerst den Wald.
 ready|Пора к наставнику|Час до наставника|Visit your mentor|Czas do mistrza|Zum Meister
@@ -6204,7 +6224,7 @@ function craftPlan(i){
  ['g',14-2*lv,'tickets',1],
  ['grain',1,'herbs',lv]
  ][i]
- const cap=out==='tickets'?ticketCap():out==='turns'?dailyTurns77:out==='m'?3:Infinity
+ const cap=out==='tickets'?ticketCap():out==='turns'?turnCap164:out==='m'?3:Infinity
  const gain=Math.min(n,cap-s[out]),gold=i===3?lv*2-1:0
  const used=s.skillDays[i]===s.day
  const ready=!used&&s[input]>=cost&&gain>0&&(place!=='estate'||s.property>0)
@@ -7149,7 +7169,7 @@ function pubOffer(j){
 }
 function mayDrink(o){
  if(!o||s.g<o.price||drinksToday().length>=2||drinksToday().includes(o.i))return false
- return o.i===4?s.m<3||s.h<max():o.i===5?s.turns+drinkPower(5,o.lv)<=dailyTurns77&&s.peak>=3:!s.sips
+ return o.i===4?s.m<3||s.h<max():o.i===5?s.turns+drinkPower(5,o.lv)<=turnCap164&&s.peak>=3:!s.sips
 }
 function pubSale(count){
  if(!recipeOpen(s.recipe))return 0
@@ -8080,13 +8100,13 @@ function encounter(){
  const options=[
  [['herbs',3],['g',9]],
  [['h',30],['shards',1]],
- [s.grain>=2?['p',1]:['herbs',2],s.turns<dailyTurns77?['turns',1]:['g',7]],
+ [s.grain>=2?['p',1]:['herbs',2],s.turns<turnCap164?['turns',1]:['g',7]],
  [['g',15],['shards',2]]
  ][id]
  node.insertAdjacentHTML('beforeend','<div>'+(art?'<i class="roadArt" style="background-position:'+id%2*100+'% '+Math.floor(id/2)*100+'%"></i>':'')+'<span><b>'+t('roadTitle')+'</b><p>'+(id===2?txt78(s.grain>=2?'traveller':'guide'):t('road'+id))+'</p></span></div>')
  for(const [key,num] of options){
  const btn=document.createElement('button'),cost=key==='p'?2:0
- const cap=key==='h'?max():key==='turns'?dailyTurns77:Infinity
+ const cap=key==='h'?max():key==='turns'?turnCap164:Infinity
  const amount=Math.min(num,cap-s[key])
  btn.dataset.id='road'+key
  btn.textContent=(cost?'−2 '+t('grain')+' → ':'')+'+'+Math.max(0,amount)+' '+(key==='h'?'HP':t(({g:'gold',p:'potion',shards:'dust'})[key]||key))
@@ -8340,6 +8360,7 @@ function schedule68(now){
  hour.setHours(hour.getHours()+1,0,0,0)
  let due=Math.min((s.day+1)*period,hour.getTime())
  const next=end=>{if(end>now&&end<due)due=end}
+ next(s.turnAt164+turnPeriod164)
  const visible=!s.dead&&!s.e
  const countdown=end=>{
  next(end)
@@ -8360,17 +8381,22 @@ function schedule68(now){
 function tick(){
  if(moving||document.hidden)return
  const now=Date.now()
- if(now>=refreshAt68||Math.floor(now/period)>s.day)return render()
+ if(now>=refreshAt68||now>=s.turnAt164+turnPeriod164||Math.floor(now/period)>s.day)return render()
  const n=Math.ceil((period-now%period)/1000)
- const key=n+'/'+L.value
+ const add=Math.min(turnBatch164,turnCap164-s.turns)
+ const until=Math.ceil((s.turnAt164+turnPeriod164-now)/1000)
+ const key=n+'/'+L.value+'/'+add+'/'+until
  if(key===timeKey63&&!forgeTimer63)return
- const left=[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>('0'+v).slice(-2)).join(':')
+ const countdown=sec=>[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(v=>('0'+v).slice(-2)).join(':')
+ const left=countdown(n)
+ const turnLabel=add?'+'+add+' ⚡ '+words('через','через','in','za','in')+' '+countdown(until):words('Запас полон','Запас повний','Turns full','Pełny zapas','Vorrat voll')
+ $('turnTimer164').textContent=turnLabel
  if(key!==timeKey63){$('dayTimer63').textContent=t('day')+' · '+left;timeKey63=key}
  if(forgeTimer63&&forgeTimer63.textContent!==left)forgeTimer63.textContent=left
 }
 document.addEventListener?.('visibilitychange',()=>{if(!document.hidden)tick()})
 function updateHud63(){
- const hp=s.h+'/'+max(),values=[hp,s.g,s.turns+'/'+dailyTurns77,s.l]
+ const hp=s.h+'/'+max(),values=[hp,s.g,s.turns+'/'+turnCap164,s.l]
  const key=L.value+'|'+values.join('|')
  if(key===hudKey63)return
  hudKey63=key
@@ -8401,7 +8427,7 @@ function updateFooter63(p,busy){
 function render(){
  if(moving)return;render78++;$('fx').replaceChildren();const frameTime=Date.now();clock();settle66();clanDay();progressUI();document.documentElement.lang=['ru','uk','en','pl','de'][+L.value]
  const games=$('tabletop')
- if(games.open&&games.dataset.screen==='menu'&&games.dataset.day!==String(s.day))tableMenu()
+ if(games.open&&games.dataset.screen==='menu'&&(games.dataset.day!==String(s.day)||games.dataset.reserve!==String(s.turns)))tableMenu()
  if(s.place!=='tavern'||s.room||s.cities66[s.zone].due)affairOpen66=-1
  if(s.place!=='estate'||s.room)barnOpen=false
  if(s.place!=='tavern'||s.room)pubExpanded=false
@@ -9862,7 +9888,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'1.6.3',state:s}
+   const data={app:'draconia',format:1,version:'1.6.4',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })

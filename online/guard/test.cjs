@@ -26,7 +26,7 @@ async function run(cmd,args){
  assert.equal((await post('',{},'invalid')).status,401)
  assert.equal((await post('',{state:{k:200}})).status,400)
  const first=await run('')
- assert.deepEqual([first.g,first.l,first.turns,first.k],[300,1,25,0])
+ assert.deepEqual([first.g,first.l,first.turns,first.k],[300,1,15,0])
  assert((await (await post('actions/dragon/0')).json()).stale)
  assert((await (await post('identity',{identity:{sex:1,r:5,c:0,name:''}})).json()).stale)
  assert.equal((await run('identity',{identity:{sex:1,r:1,c:1,name:''}})).r,1)
@@ -44,7 +44,7 @@ async function run(cmd,args){
  await run('back/-/0')
  await run('hub64/wild/0')
  const hero=await run('actions/forest/0')
- assert.equal(hero.turns,24)
+ assert.equal(hero.turns,14)
  assert.deepEqual((await run('')).e,hero.e)
  if(hero.e)await run('actions/attack/0')
  assert((await (await post('rebirth110',{confirmed:true})).json()).stale)
@@ -60,12 +60,12 @@ async function run(cmd,args){
  frame.state.k=200
  assert((await (await post('rebirth110')).json()).stale)
  const fresh=await run('rebirth110',{confirmed:true})
- assert.equal(fresh.k,0);assert.equal(fresh.l,1);assert.equal(fresh.turns,25)
+ assert.equal(fresh.k,0);assert.equal(fresh.l,1);assert.equal(fresh.turns,15)
  assert((await (await post('heir13:7',{confirmed:true})).json()).stale)
  frame.state.k=200
  assert((await (await post('heir13:7')).json()).stale)
  const heir=await run('heir13:7',{confirmed:true})
- assert.deepEqual([heir.name70,heir.sex70,heir.c,heir.l,heir.k,heir.turns],['Рута',1,2,1,0,25])
+ assert.deepEqual([heir.name70,heir.sex70,heir.c,heir.l,heir.k,heir.turns],['Рута',1,2,1,0,15])
  // Pre-1.6.2 online frames have only three pet XP slots.
  Object.assign(frame.state,{place:'crew',beacons:1,famXP:[2,6,11],familiar:0,road15:null})
  assert.equal((await run('actions/pet3/0')).familiar,3)

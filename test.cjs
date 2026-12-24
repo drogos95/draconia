@@ -239,7 +239,7 @@ test(function guidedJourney(){
  s.x=0;s.turns=0;s.tickets=0;s.g=0;s.h=max();s.m=3;s.tav=0
  openPage('square');hint('tavern');tap('tavern');hint('supper');tap('supper');assert.equal(s.turns,3);assert(!button('supper'))
  s.turns=0;render();assert(!button('supper'))
- now+=period;render();assert.equal(s.turns,25);s.turns=0;render();assert(button('supper'))
+ s.turnAt164=now;now+=period;render();assert.equal(s.turns,30);s.turns=0;render();assert(button('supper'))
  s.turns=4;s.g=20;s.h=1;s.l=6;s.zone=0;openPage('wild');hint('tavern');tap('tavern');hint('royal');tap('royal');$('back').onclick();assert.equal(s.place,'wild')
  s.k=2;openPage('leisure');tap('ring');s.h=1;render();tap('tavern');$('back').onclick();assert.equal(s.room,'ring')
  for(let l=0;l<5;l++){L.value=l;s.turns=0;openPage('wild');tap('tavern');assert($('trailTip').textContent.length)}
@@ -970,7 +970,7 @@ test(function farmyard(){
  try{
  const hour=3600000;let now=300*period+1000
  Date.now=()=>now;motion=false;Math.random=()=>0.99
- Object.assign(s,{day:300,property:1,peak:4,g:3000,grain:5,firstGrain:4,turns:10,tickets:3})
+ Object.assign(s,{day:300,turnAt164:now,property:1,peak:4,g:3000,grain:5,firstGrain:4,turns:10,tickets:3})
  const all=node=>node.children.flatMap(el=>[el,...all(el)])
  const get=k=>all(actions).find(e=>e.dataset.id===k&&!e.disabled)
  function tap(k){const el=get(k);assert(el,k);el.onclick();return el}
@@ -1011,7 +1011,7 @@ test(function farmyard(){
  openPage('travel');actions.firstChild.firstChild.children[s.zone===0?1:0].onclick()
  const depart=get('depart');depart.onclick();depart.onclick();assert.equal(s.rides,j+1)
  }
- assert.equal(s.tickets,0);assert.equal(s.turns,24)
+ assert.equal(s.tickets,0);assert.equal(s.turns,59)
  openPage('estate');const quote0=offerAt(0,1);tap('penBuy5');nick(1,'Велет')
  assert.equal(offerAt(0,1),quote0+7);assert.equal(offerAt(1,1),0)
  openPage('market');tap('crateBuy');const from=s.zone;s.zone=0;render()
@@ -1134,7 +1134,7 @@ test(function councilOrders(){
  now+=period;s.fort=2;render()
  const patrol=find('guardOrder');patrol.onclick();patrol.onclick()
  assert.equal(s.holds[0],s.day+1);assert.equal(s.vault,120)
- now+=period;s.fort=3;render();assert(!find('marchOrder'))
+ now+=period;s.fort=3;s.turns=60;render();assert(!find('marchOrder'))
  s.turns=11;render();const other=find('guardOrder')
  find('marchOrder').onclick();other.onclick()
  assert.equal(s.holds[0],s.day);assert.equal(s.turns,13);assert.equal(s.vault,80)
@@ -1286,7 +1286,7 @@ test(function pastime(){
  solve();assert.equal(s.g,10);assert.equal(s.tableBest[1],0)
  for(let i=0;i<5;i++){L.value=i;tap('again');solve();assert.equal(s.g,15)}
  assert.equal(s.tableWins[1],6);assert(s.tableBest[1]>=3);assert.equal(s.turns,0);assert.equal(s.tickets,0)
- tap('again');now+=period;solve();assert.equal(s.g,20);assert.equal(tablePaid(),1);assert.equal(s.turns,25)
+ tap('again');s.turnAt164=now;now+=period;solve();assert.equal(s.g,20);assert.equal(tablePaid(),1);assert.equal(s.turns,30)
  tap('tableClose');assert(!get('pastime'));openPage('tavern');tap('pastime');tap('tableClose')
  s.k=2;s.peak=4;s.turns=0;openPage('square');tap('pastime');assert(get('freeforge'));tap('freeleisure')
  assert.equal(s.room,'ring');assert(!modal.open)
@@ -1459,8 +1459,8 @@ test(function review052(){
  Object.assign(s,{turns:0,lunchDay:s.day,g:0,jobs:0})
  openPage('wild');tap('pastime');assert(!rows('resumeWild').length)
  const realNow=Date.now,next=(s.day+1)*period+1000
- try{Date.now=()=>next;tick()}finally{Date.now=realNow}
- assert.equal(s.turns,25);tap('resumeWild');assert(!modal.open)
+ s.turnAt164=next-turnPeriod164;try{Date.now=()=>next;tick()}finally{Date.now=realNow}
+ assert.equal(s.turns,15);tap('resumeWild');assert(!modal.open)
  s.g=100;openPage('market');const buy=tap('buyPotion');buy.onclick();assert.equal(s.g,88)
  tap('buyPotion');assert.equal(s.g,76)
  console.log('PASS 25 city/language combinations, local refill, single links, daily rollover and stale purchase')
@@ -2483,11 +2483,11 @@ test(function portraits76(){
 })
 
 test(function menuAndTurns77(){
- assert.equal(s.turns,25)
+ assert.equal(s.turns,15)
  for(const n of [0,5,13]){
   const hero={turns:n,day:s.day}
   normalizeTurns77(hero);normalizeTurns77(hero)
-  assert.equal(hero.turns,n+12)
+  assert.equal(hero.turns,n)
  }
  for(let i=0;i<30;i++)assert.equal(rankFromWins77(milestones[i]),i)
  assert.equal(rankFromWins77(undefined),0)
@@ -2518,7 +2518,7 @@ test(function menuAndTurns77(){
  const relic=actions.children.find(el=>el.dataset.id==='relic0')
  assert.equal(relic.dataset.fold74,'no');relic.onclick()
  assert(s.worn.includes(0));assert.equal(bagPage77,'relics')
- console.log('PASS 25 turns, one-time upgrade, first level with XP, 30 chat ranks, estate, crew and bag tabs')
+ console.log('PASS 15 starting turns, preserved saves, first level with XP, 30 chat ranks, estate, crew and bag tabs')
 })
 
 test(function legends78(){
