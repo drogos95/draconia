@@ -2745,7 +2745,7 @@ test(function poses166(){
    const detail=sprite('w',w,r,sex,rank,job)
    assert(detail.includes('data-item="'+job+'-'+r+'-'+w+'"')&&detail.includes('data-art="'+set+'"'))
    assert(!/undefined|NaN|Infinity|<svg/.test(detail)&&detail.includes(m.image))
-   assert(detail.includes(legacyGrip176(job,r,w).image)&&detail.includes(job===1?'crown175':'edge175'))
+   assert(detail.includes('detail182')&&!detail.includes('grip176')&&detail.split('background-image:').length===2)
    assert.equal(!!m.gem,job===1)
    if(job!==1){const [ax,ay,bx,by,ix,iy,iw,ih,cut]=m.edge;assert(iw>0&&ih>0&&ix>=m.x&&iy>=m.y&&ix+iw<=m.x+m.w&&iy+ih<=m.y+m.h&&cut.length>=2);assert(bx>=ix&&bx<=ix+iw&&by>=iy&&by<=iy+ih)}
    if(job===1)assert(m.gem[0]>m.x&&m.gem[0]<m.x+m.w&&m.gem[1]>=m.y&&m.gem[1]<m.y+m.h&&m.gem[2]>0)
@@ -2757,7 +2757,7 @@ test(function poses166(){
   for(let r=0;r<6;r++)for(let i=0;i<6;i++){
    s.r=r;s.c=job;s.sex70=0;s.k=200;s.w=tier(i);s.lookw=i
    const icon=sprite('w',i,r,0,29,job)
-   assert(sprite('w',i,r,1,0,job).includes(legacyGrip176(job,r,i).image))
+   assert(sprite('w',i,r,1,0,job).includes(costume16(r,1,0,job,0,i).image))
    assert(productIcon('w',tier(i)).includes(icon))
    assert(gearTitle('w',tier(i)).includes(gearName('w',i,r,29,job)))
    looks.add(icon)
