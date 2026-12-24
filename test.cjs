@@ -2705,3 +2705,25 @@ test(function selectedPets163(){
  }
  console.log('PASS active companion, seven visuals, all egg routes, unlocks, removal, care, exclusive bonuses')
 })
+
+test(function poses166(){
+ art=true
+ const used=new Set()
+ let count=0
+ for(let r=0;r<6;r++)for(let sex=0;sex<2;sex++)for(let job=0;job<3;job++){
+  s.c=(job+1)%3
+  for(let rank=0;rank<30;rank++)for(let w=0;w<6;w++)for(let a=0;a<6;a++){
+   const pet=(w+a+rank)%7
+   const html=doll71(r,sex,a,w,rank,job,3,pet)
+   const frame=costume16(r,sex,rank,job,a)
+   used.add(frame.sheet+'-'+frame.frame)
+   assert(html.includes('data-pal="'+pet+'"')&&html.includes('data-class="'+job+'" data-weapon="'+w+'"'))
+   assert(html.includes(sprite('a',a,r,sex,rank,job))&&html.includes(sprite('w',w,r,sex,rank,job)))
+   assert(html.includes(gearName('w',w,r,rank,job))&&!/NaN|Infinity|undefined/.test(html))
+   count++
+  }
+ }
+ assert.equal(used.size,96);assert.equal(count,38880)
+ assert(!doll71(1,0,1,1,1,1,3).includes('data-pal='))
+ console.log('PASS',count,'poses, 96 frames, pet and weapon matched independently of viewer')
+})

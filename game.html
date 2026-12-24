@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.5</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.6</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -65,8 +65,8 @@ body{background:#0c1519;color:#f6edd9}header,footer{background:#0e1b20f9}.brand{
 .wardrobe{min-width:0;padding:8px;background:#101918;border:1px solid #736146;border-radius:14px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr);text-align:center}
 .doll{position:relative;height:clamp(225px,38svh,360px);overflow:hidden;background:radial-gradient(ellipse,#534335,#121819 72%);border-radius:9px;box-shadow:inset 0 0 0 1px #bc99534f}
 .doll>.a{height:100%;margin:auto;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
-.hand{position:absolute;right:0;top:14%;height:77%;width:26%;display:flex;justify-content:center;align-items:center;filter:drop-shadow(0 0 6px #101419)}
-.hand .w{height:100%;max-width:100%}
+
+
 .flag{position:absolute;left:6px;top:7px;font-size:11px;color:var(--tone);background:#101617e6;border-radius:6px;border:1px solid #b8986066;padding:3px 6px}
 .tabs,.rail,.cards{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .rail{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -80,14 +80,14 @@ body{background:#0c1519;color:#f6edd9}header,footer{background:#0e1b20f9}.brand{
 .wardrobe small,.cards small{display:block;color:#d2cab5}
 #actions .cards button{display:flex;align-items:center;gap:6px;padding:6px;text-align:left;font-size:14px}
 .cards .sprite,#actions>button>.sprite{height:49px;border-radius:4px;float:left;margin-right:4px}
-[data-motion=yes] .hand{animation:gleam .4s ease-out}
+
 @keyframes gleam{from{transform:translateY(7px);filter:brightness(1.8)}}
-#actions .wardrobe button.on small{color:#493210}.hand .w{height:auto;width:min(100%,16svh,150px)}
+#actions .wardrobe button.on small{color:#493210}
 .sprite.w{background-image:url(@@e8510ca0e346e8dd0e86f533f40322440db31e9b7d10b4f538db508391760f19.webp@@)}
 .ranklist summary,.locknote{padding:10px;background:#28251f;color:#e5c489;border:1px solid #594835;border-radius:7px;font-size:14px;cursor:pointer}
 .ranklist .line{font-size:13px;text-align:left;gap:12px;color:#e4dbc9}.ranklist .line span+span{text-align:right}
 #actions button:disabled[data-id=shop],#actions button:disabled[data-id=armor]{opacity:.8}
-.sprite.w{aspect-ratio:108/456}.hand .w{height:100%;width:auto;filter:drop-shadow(1px 2px 4px #000)}
+.sprite.w{aspect-ratio:108/456}
 .rail .w{width:33%;max-width:23px}.cards .sprite.w,#actions>button>.sprite.w{height:54px;margin:0 10px}
 :root{--edge:#34484b;--muted:#b3c5c3;--gold:#efca8e;--surface:linear-gradient(145deg,#203237,#17262b)}
 body{background:radial-gradient(ellipse at 50% 0,#172b30,#0c1519 650px) fixed;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -645,7 +645,7 @@ strong.head61{--portrait61:clamp(76px,23vw,112px)}
 #banner>.echo61[aria-hidden=true]{position:absolute;inset:0;margin:0;max-width:none;width:100%;height:100%;min-height:0;aspect-ratio:auto;padding:0;border:0;pointer-events:none;z-index:-1;isolation:isolate;overflow:hidden}
 html[data-motion=yes] :is(button,summary,details){transition:border-color .19s ease,box-shadow .19s ease,color .19s ease,background-color .19s ease}
 html[data-motion=yes] .taproom[open]>summary{transition:color .2s ease}
-html[data-motion=yes] .hand{animation:none}
+
 html[data-motion=no] *,html[data-motion=no] *::before,html[data-motion=no] *::after{transition:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 #path62:not([hidden]){display:grid;gap:8px;margin:10px 0}
@@ -885,14 +885,10 @@ dialog button#close,#net67 button#leave67{margin:0 0 6px auto;width:auto;display
 .stage72:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--scene72);background-position:var(--point72);background-size:204% 530%}
 .stage72:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0714197a,transparent 21%,transparent 86%,#0b142149),linear-gradient(90deg,#0a151d47,transparent 35%,transparent 65%,#09151c52)}
 .stage72 .figure72{position:relative;top:4%;height:89%;mask-image:none;filter:none}
-.stage72 .hand{height:70%;width:15%;top:15%;right:4%;border:1px solid #ffe1a454;border-radius:80px;background:linear-gradient(180deg,#0b151d87,#131b1fbd);box-shadow:inset 0 0 0 3px #0a161a60,0 1px 6px #0a12194d;filter:none}
-.stage72 .hand .w{height:84%;width:auto;max-width:95%;filter:drop-shadow(1px 1px 2px #000)}
-.stage72 .hand:before,.stage72 .hand:after{content:"";position:absolute;left:50%;top:0;width:5px;height:5px;transform:translate(-50%,-50%) rotate(45deg);background:#edd29a;box-shadow:0 0 0 2px #443628}
-.stage72 .hand:after{top:100%}
 .stage72 .seal72{position:absolute;top:0;left:5%;width:clamp(36px,11%,50px);height:clamp(60px,25%,78px);display:grid;place-items:center;padding-bottom:10px;background:linear-gradient(90deg,#0c151c9c,transparent 35%,#0711196e),var(--silk72);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);color:#ffe3a5;font:600 15px Georgia;text-shadow:0 1px 2px #141411}
 .seal72:before{content:"";position:absolute;inset:0 4px;border-inline:1px solid #eac2828c}
 @container (max-width:420px){.stage72:before{inset-inline:-25%}.stage72 .figure72{max-width:64%}}
-@container (min-width:580px){.stage72 .hand{width:60px;right:8%}}
+
 @media(max-width:360px){.profile .doll.stage72,.sheet71 .doll.stage72,.world90 .doll.stage72{height:min(73vw,32svh)}}
 #actions .tabs button,#actions .rail button,#actions .cards button,#crew section button{border-color:#b897624f;background:linear-gradient(120deg,#223d3f,#11252a);color:#ebdfc9}
 #actions .tabs button.activeTab,#actions .rail button.picked,#crew section button.on{background:linear-gradient(120deg,#514328,#233431);color:#ffdea3;border-color:#d6ad65}
@@ -1126,7 +1122,6 @@ html[data-race140] :is(#actions .equipped b,#menu .row>i,#actions .row>i){color:
 html[data-race140] :is(#net67,#create70,dialog) button:not(.on,.minor70,.back74,.author70,.name90):not(:disabled):not([aria-pressed=true]){background-color:var(--mid140);border-color:var(--line72)}
 .sprite.w.relic140{background-image:url(@@eac248d9d03b2a95721d2702f20d1374c24273246661a98d23068dbfb34b0d4a.webp@@);aspect-ratio:204/508;background-repeat:no-repeat}
 .sprite.w.relic140.job2{aspect-ratio:178/464}
-.stage72 .hand .relic140{width:88%;height:auto;max-height:84%}
 #actions .listing .product{min-width:0;overflow-wrap:anywhere}
 @media(max-width:330px){header .brand{padding-inline:5px}header .brand span{gap:3px}}
 html[data-race140] #main64 #actions .line,html[data-race140] #main64 #actions>.tip{background:color-mix(in srgb,var(--base140) 70%,transparent)}
@@ -1140,9 +1135,6 @@ html[data-race140] #main64 .taproom>summary:focus-visible{outline:2px solid var(
 .gear140 .sprite{height:45px;max-width:100%;transform:rotate(18deg)}
 .gear140 .figure72{height:48px;transform:none}
 #main64[data-page74=bag] .line>b{max-width:44%}
-.stage72 .hand:has(.relic140){width:18%;right:2.8%;background:radial-gradient(ellipse,#151a21c9,#060c16df)}
-.stage72 .hand .relic140{width:auto;height:81%;max-width:100%;filter:drop-shadow(0 0 3px #fff4d455)}
-.stage72 .hand .relic140.job2{height:69%}
 #banner[data-profile15=yes]{min-height:0!important;height:auto!important;background:none!important;padding:6px 16px!important;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #banner[data-profile15=yes]:before,#banner[data-profile15=yes]:after{display:none!important}
 #banner[data-profile15=yes] #title{margin:0;font-size:19px}
@@ -1221,13 +1213,6 @@ html[data-race140] #main64 #crew p:not(.head61),html[data-race140] #main64[data-
 .stage72:has(.pal163) .pal163:after{content:"";position:absolute;left:-16%;bottom:-3%;width:109%;height:16%;background:radial-gradient(ellipse,#100e0980,transparent 70%);pointer-events:none}
 .doll.stage72:after{background:radial-gradient(ellipse 6% 1.7% at 44% 92%,#100e09eb,transparent),radial-gradient(ellipse 6% 1.7% at 56% 92%,#100e09eb,transparent),radial-gradient(ellipse 17% 3.3% at 49% 92%,#100e09cc,transparent),radial-gradient(ellipse 29% 7% at 44% 94%,color-mix(in srgb,var(--ink163) 62%,transparent),transparent),linear-gradient(0deg,#07141980,transparent 23%,transparent 88%,#0b142149),linear-gradient(90deg,#0a151d36,transparent 35%,transparent 65%,#09151c47)}
 .doll.stage72 .pal163{position:absolute;left:20%;bottom:6.8%;width:var(--span163,24%);aspect-ratio:1;transform:translateX(-50%);pointer-events:none;filter:var(--ambient163);background-repeat:no-repeat}
-.pal163:is([data-pal="0"],[data-pal="1"],[data-pal="2"],[data-pal="3"]){background-image:url(@@c73147201d37c0d1af0c1da96398694a733fcb7aeb9ca45af9c12a2bf581b024.webp@@);background-size:200% 200%;background-position:0 0}
-.pal163[data-pal="1"]{background-position:100% 0}
-.pal163[data-pal="2"]{background-position:0 100%}
-.pal163[data-pal="3"]{background-position:100% 100%}
-.pal163[data-pal="4"]{background:url(@@242fb45be2d6f2bab5b77c18cc91305ac1fd4ba035baafd64516648f8d6f45c9.webp@@) center/contain no-repeat;--span163:20%}
-.pal163:is([data-pal="5"],[data-pal="6"]){background-image:url(@@867d573403313b84e28b95c560cab511625454e73020eab5156ad300a520ff34.webp@@);background-size:200% 100%;background-position:0 0;--span163:31%}
-.pal163[data-pal="6"]{background-position:100% 0;--span163:24%}
 .familiar .petArt.pal163{background-color:var(--base140);background-repeat:no-repeat}
 .stage72 .pal163:before{content:"";position:absolute;inset:83% 3% 0 -6%;z-index:-1;background:radial-gradient(ellipse,#110f0bcd,transparent 70%)}
 #time{margin:15px 0 18px}
@@ -1241,11 +1226,6 @@ html[data-race140] #main64 #crew p:not(.head61),html[data-race140] #main64[data-
 .stage72 .light165{position:absolute;inset:0;pointer-events:none;background:linear-gradient(113deg,#ffd59612,transparent 49%,#05141519),linear-gradient(transparent 76%,#211b1226)}
 .stage72[data-hour="2"] .light165{background:linear-gradient(70deg,#fe9d3924,transparent 60%,#2e1b4426)}
 .stage72[data-hour="3"] .light165{background:radial-gradient(ellipse at 18% 80%,#ffae592b,transparent 45%),linear-gradient(145deg,transparent,#0f244335)}
-.doll.stage72 .hand{inset:auto auto 6% 62.5%;height:51%;width:16%;transform:translateX(-50%) rotate(164deg);background:none;box-shadow:none;border:none;border-radius:0;pointer-events:none;filter:var(--ambient163)}
-.doll.stage72 .hand:before,.doll.stage72 .hand:after{content:none}
-.doll.stage72 .hand .sprite.w{height:100%;max-height:none;max-width:none;width:auto;filter:drop-shadow(1px 1px 1px #100b08aa)}
-.doll.stage72 .hand:has(.job1){height:81%;left:58%;bottom:5%;transform:translateX(-50%) rotate(6deg)}
-.doll.stage72 .hand:has(.job2){height:32%;left:60%;bottom:24%;transform:translateX(-50%) rotate(153deg)}
 /* Inlaid edges, keeping focus rings and touch targets intact. */
 html[data-race140] #menu button.row{border-radius:3px 18px 3px 18px;border-inline-color:var(--edge140);box-shadow:inset 0 1px #fff6cd12,0 3px 5px #0408032b}
 html[data-race140] #menu button.row>svg{border-radius:50%;outline:1px solid var(--line72);outline-offset:2px}
@@ -1287,8 +1267,6 @@ html[data-race140] #menu button.row>svg{border-radius:50%;outline:1px solid var(
  html[data-motion=yes][data-art72=yes] #banner[data-scene=forge] .air165:after{animation-delay:-2s}
  html[data-motion=yes][data-art72=yes] .chart:before{content:"";position:absolute;left:77%;top:88%;width:12px;height:1px;background:#fffbe2;box-shadow:-10px 4px #fff9,5px -6px #fff9,-5px 9px #fffd;animation:wave165 2s ease-in-out alternate infinite;pointer-events:none}
 }
-.doll.stage72[data-race="2"] .hand,.doll.stage72[data-race="2"] .hand:has(.job2){margin-left:2.4%}
-.doll.stage72[data-race="2"] .hand:has(.job1){margin-left:2%}
 #banner.art.result:before{inset:0 auto 0 50%;height:100%;width:auto;min-width:100%;aspect-ratio:2.25;transform:translateX(-50%)}
 .air165{display:none}
 html[data-motion=yes][data-art72=yes] #banner[data-vista165=yes] .air165{display:block}
@@ -1299,10 +1277,33 @@ html[data-motion=yes][data-art72=yes] #banner[data-vista165=yes] .air165{display
  #weather[data-sky="1"]:before{inset:-142px -62px -2px;opacity:.69}
 }
 body:has(dialog[open]) :is(#weather,.air165,.chart):before,body:has(dialog[open]) :is(#weather,.air165):after{animation-play-state:paused!important}
+/* Co-locate the entire pose in one square. A hand has layers on both sides of the prop. */
+.stage72 .bearer166{position:absolute;left:50%;top:4.3%;height:89%;width:auto;aspect-ratio:1;transform:translateX(-50%);pointer-events:none;filter:var(--ambient163)}
+.doll.stage72 .bearer166 .figure73.person16{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;width:auto;max-width:none;clip-path:polygon(0 0,100% 0,100% var(--joint),var(--cut) var(--joint),var(--cut) var(--hem),var(--flare) calc(var(--hem) + 9%),100% calc(var(--hem) + 20%),100% 100%,0 100%);filter:brightness(var(--shine16)) saturate(var(--sat16)) hue-rotate(var(--dye16))}
+.bearer166 :is(.bracer166,.palm166,.glove166,.held166){position:absolute;left:calc(50% + var(--gx));top:var(--gy);display:block;width:var(--cuff)}
+.bearer166 .bracer166{height:calc(var(--arm) + 1.9%);transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(var(--bend));clip-path:polygon(0 0,48% 0,100% 10%,81% 98%,20% 100%,0 24%);background:repeating-linear-gradient(14deg,#f8e9b414 0 1px,transparent 1px 3px),linear-gradient(90deg,#0d0905a8,transparent 30%,#fbd6ae48 68%,#100907d9),linear-gradient(#2c1b14 7%,var(--trim) 9%,#2c1c14 14%,#513626 54%,#150f0d 58%,#453329 61% 75%,var(--trim) 79%,#231711 85%);border-radius:32%}
+.bearer166 .bracer166:after{content:"";position:absolute;inset:12% 14% 26%;border-inline:1px solid var(--trim);opacity:.58;transform:skewY(-12deg)}
+.stage72:not([data-order="0"]) .bracer166:before{content:'';position:absolute;inset:25% 26% 36%;background:linear-gradient(90deg,var(--trim),#fff3ca,var(--trim));clip-path:polygon(50% 0,100% 45%,50% 100%,0 45%)}
+.bearer166 .palm166{aspect-ratio:1;transform:translate(-50%,-50%);background:#271911;border-radius:42% 50% 35% 40%}
+.bearer166 .held166{width:auto;height:var(--length);transform-origin:50% var(--grip);transform:translate(-50%,calc(0% - var(--grip))) rotate(var(--angle));filter:drop-shadow(0 1px 1px #190c0788)}
+.bearer166 .held166 .sprite.w{height:100%;width:auto;max-width:none;max-height:none}
+.bearer166 .glove166{width:calc(var(--cuff)*.81);aspect-ratio:1;transform:translate(-47%,-51%) rotate(var(--angle));background:linear-gradient(90deg,#1a0f0a96,transparent 32%,#ffdcb633 75%,#0e0905a3),repeating-linear-gradient(#231712 0%,#91694c 6%,#583626 13%,#2e1c12 22%,#1c100b 25%);border-radius:38% 30% 40% 32%;box-shadow:0 1px 1px #120c0abc}
+.bearer166 .glove166:before{content:'';position:absolute;left:0;top:0;width:40%;height:68%;background:linear-gradient(90deg,#271812,var(--trim),#462c20);border-radius:48%;transform:translate(-30%,-5%) rotate(31deg)}
+.stage72 .pal163,.petArt.pal163{background-image:url(@@be02d2909e5cae1247a94ea302a15c4ac15a3f3dc9cd453099daef96e28f1264.webp@@);background-size:400% 200%;background-position:0 0}
+.pal163[data-pal="0"]{--span163:18%}
+.pal163[data-pal="1"]{background-position:33.3333% 0;--span163:21%}
+.pal163[data-pal="2"]{background-position:66.6667% 0;--span163:22%}
+.pal163[data-pal="3"]{background-position:100% 0;--span163:24%}
+.pal163[data-pal="4"]{background-position:0 100%;--span163:19%}
+.pal163[data-pal="5"]{background-size:378% 200%;background-position:32.95% 100%;--span163:25%}
+.pal163[data-pal="6"]{background-position:66.6667% 100%;--span163:19%}
+.doll.stage72 .pal163{left:22%;bottom:5.8%;filter:var(--ambient163) brightness(.91) saturate(.88)}
+.doll.stage72 .pal163:before{inset:88% -6% -4% -15%;background:radial-gradient(ellipse,#0d100ced 9%,#0b0b0990 40%,transparent 70%)}
+.doll.stage72:has(.pal163) .pal163:after{left:6%;bottom:1%;width:92%;height:9%;background:radial-gradient(ellipse,#120e0ba6,transparent 70%)}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.5 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.6 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -5597,13 +5598,47 @@ function look15(r,rank,home){
  const pos=personal?base:stage?(parseFloat(base)+(stage%2?1:-1)*(local-3)*.30).toFixed(2)+'% '+base.split(' ')[1]:(44+local*12)+'% center'
  return '--tone15:'+(.95+rank%7*.016)+';--light15:'+['#ffc16375','#a0ffcf70','#9ddaff80','#ff984e80','#ff492fa6','#df9eff80'][r]+';--scale15:'+size+';--point72:'+pos+';--scene72:'+image
 }
+// Right side of the illustration, in units of 1/200 of figure height.
+// Each pair measures the centre of the painted hand relative to the centreline and top.
+// Rows are the four warrior outfits, two mages and two rogues. Columns follow figures16.
+const wrists166=[
+ [[25,98],[25,99],[21,98],[23,99],[36,110],[38,103],[29,103],[31,101],[26,101],[25,98],[22,98],[22,98]],
+ [[25,100],[26,100],[23,99],[24,99],[37,113],[36,108],[30,101],[32,101],[30,101],[26,98],[23,99],[25,100]],
+ [[26,99],[24,99],[25,101],[25,101],[39,113],[38,107],[34,102],[35,102],[29,101],[29,101],[23,99],[23,99]],
+ [[26,100],[26,100],[25,102],[25,102],[35,119],[36,117],[36,107],[34,107],[31,101],[29,100],[21,101],[22,98]],
+ [[24,102],[26,102],[24,103],[22,99],[27,107],[29,107],[28,103],[27,100],[26,101],[24,98],[23,101],[24,102]],
+ [[26,103],[27,104],[25,103],[24,100],[26,107],[30,105],[28,103],[28,100],[27,100],[25,100],[23,102],[24,101]],
+ [[26,100],[25,102],[25,102],[23,101],[28,108],[31,106],[29,103],[26,102],[25,102],[24,99],[23,101],[24,101]],
+ [[27,102],[25,102],[27,103],[25,101],[27,107],[32,106],[29,103],[26,102],[27,103],[26,100],[24,102],[24,101]]
+]
+function pose166(r,sex,rank,job,armor,sword){
+ const {sheet,frame,w,h}=costume16(r,sex,rank,job,armor)
+ const [x,y]=wrists166[frame+(sheet>=12?4:0)][sheet%12]
+ const size=(r===2||r===3?1.18:1)*(sex===1 ? .92 : 1)
+ const order=Math.floor(rank/7)
+ // Keep the staff ferrule on the ground. Hilt coordinates come from the same cells as the inventory.
+ const gx=x+[7,17,13][job]+order, gy=y-[1,11,5][job]
+ const angle=[149-order*4,5+order,128-order*5][job]
+ const staff=185+order*1.5
+ const grip=job===1 ? .978-(199-gy)/(staff*Math.cos(angle*Math.PI/180)) : job===2 ? .776 : .845
+ const length=job===1?staff:job===2?66:Math.min(119,(194-gy)/(-grip*Math.cos(angle*Math.PI/180)))
+ const shoulder=x-2.5, start=y-21*size
+ const tilt=-Math.atan2(gx-shoulder,gy-start)*180/Math.PI
+ const reach=Math.hypot(gx-shoulder,gy-start)
+ const edge=50+(x-5.2*size)*h/(2*w)
+ return '--gx:'+gx/2+'%;--gy:'+gy/2+'%;--cuff:'+size*6.3+'%;--arm:'+reach/2+'%;--bend:'+tilt+'deg;--grip:'+grip*100+'%;--angle:'+angle+'deg;--length:'+length/2+'%;--cut:'+edge+'%;--joint:'+(start+6)/2+'%;--hem:'+(y+8*size)/2+'%;--flare:'+Math.min(100,edge+9)+'%;--trim:'+['#ac8454','#caae72','#a4bccc','#ce8a4c','#bf6851','#b79fc7'][r]
+}
+function bearer166(r,sex,rank,job,armor,sword){
+ const pose=pose166(r,sex,rank,job,armor,sword)
+ return '<div class="bearer166" aria-hidden="true" data-class="'+job+'" data-weapon="'+sword+'" style="'+pose+'">'+sprite('a',armor,r,sex,rank,job)+'<i class="bracer166"></i><i class="palm166"></i><div class="held166">'+sprite('w',sword,r,sex,rank,job)+'</div><i class="glove166"></i></div>'
+}
 function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet){
  if(!art)return ''
  const style=look15(r,rank,home)+';--silk72:'+silks14[r]
  const label=titles71(sex)[rank]+' · '+gearName('a',armor,r,rank,job)+' · '+gearName('w',sword,r,rank,job)
  const friend=Number.isInteger(pet)&&pals163[pet]?'<i class="companion162 pal163" data-pal="'+pet+'" aria-hidden="true"></i>':''
  const crest=icon(['level','turn','leisure'][job])
- return '<div class="doll stage72" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-order="'+Math.min(3,Math.floor(rank/7))+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" aria-hidden="true">'+crest+numerals72[rank]+'</i>'+friend+sprite('a',armor,r,sex,rank,job)+'<div class="hand">'+sprite('w',sword,r,sex,rank,job)+'</div><i class="light165" aria-hidden="true"></i></div>'
+ return '<div class="doll stage72" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-order="'+Math.min(3,Math.floor(rank/7))+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" aria-hidden="true">'+crest+numerals72[rank]+'</i>'+friend+bearer166(r,sex,rank,job,armor,sword)+'<i class="light165" aria-hidden="true"></i></div>'
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -9952,7 +9987,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'1.6.5',state:s}
+   const data={app:'draconia',format:1,version:'1.6.6',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })
