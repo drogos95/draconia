@@ -22,6 +22,12 @@ async function flow(){
   const reply=(v,ok=true)=>({ok,json:async()=>v})
   if(url.endsWith('roads-enroll')){creates++;return reply({id:'12345678abcdef00'})}
   if(failLogin&&url.includes('grant_type=password'))throw Error('interrupted')
+  if(url.endsWith('roads_age')){
+   calls.push('age/'+op)
+   const extra={tally:[1,0,0],coins:5,arms:null,self:true,deeds:{craft:1},friend:[0],lands:[0],services:[0],name:'Крук',born:'2026-12-24',wins:0,last:0}
+   const rows=op==='lands'?[{zone:0,steps:[]},{zone:1,steps:[1]},{zone:2,steps:[0,1]},{zone:3,steps:[1,0,1]}]:op==='folk'?[{npc:0,trust:2,visits:2,answer:0}]:[]
+   return reply({me:7,rev:1,k:200,city:0,rows,era:3,done:[],stock:[1,1,1],extra,date:'2026-12-24'})
+  }
   if(url.endsWith('roads_saga')){
    calls.push('saga/'+op)
    const extra={boss:0,team:null,league:0,weak:1,danger:0,goal:2,crowd:0,border:1,temple:{title:'Обрій'},stock:[1,1,1],mate:'Ім’я',home:1}
@@ -32,7 +38,7 @@ async function flow(){
    return reply({me:7,rev:1,k:200,city:0,rows:[],done:[],stock:[1,1,1],need:0,extra:op==='honor'?{escort:1}:extra,date:'2026-12-24'})
   }
   if(url.endsWith('roads_world')){
-   const extra={members:[],need:3,damage:0,puzzle:0,zone:0}
+   const extra={bakery:true,members:[],need:3,damage:0,puzzle:0,zone:0}
    return reply({me:7,rev:1,k:14,guild:1,city:0,rows:[],done:[],stock:[0,0,0],need:0,extra,date:'2026-12-24'})
   }
   if(url.endsWith('roads_legends')){
@@ -109,6 +115,12 @@ async function flow(){
   assert(entry,label);await entry.onclick()
   assert(all().some(e=>e.textContent===label),label+' '+$('status67').textContent)
   const page={'Торгові ряди':'Особисті замовлення','Оборона':'Спільне підземелля','Родина':'Весілля й спадщина','Міська рада':'Кордони й лиха','Пантеон':'Володіння богів'}[label]
+  if(label==='Торгові ряди'){await tap('Пекарня ›');await tap('‹ Назад')}
+  if(label==='Таємниці'){await tap('Далекі землі ›');await tap('Покликати шахтарів');await tap('‹ Назад')}
+  if(label==='Репутація'){
+   await tap('Життєпис');await tap('Зберегти герб');await tap('‹ Назад')
+   await tap('Знайомі');await tap('Розділимо між сусідами');await tap('‹ Назад')
+  }
   if(page){
    await tap(page+' ›')
    if(label==='Оборона'){await tap('Моя історія та реліквії ›');await tap('‹ Назад')}
@@ -117,8 +129,11 @@ async function flow(){
   await tap('‹ Назад')
  }
  for(const [page,label] of [['Вісті','Літопис світу'],['Люди','Наставництво'],['Рейтинг','Турнір звань']]){
-  await tap(page);await tap(label+' ›');await tap('‹ Назад')
+  await tap(page);await tap(label+' ›')
+  if(page==='Вісті'){await tap('Епохи ›');await tap('Сталь · 0');await tap('‹ Назад')}
+  await tap('‹ Назад')
  }
+ assert.equal(new Set(calls.filter(k=>k.startsWith('age/'))).size,5)
  assert.equal(new Set(calls.filter(k=>k.startsWith('saga/'))).size,9)
  await tap('‹ Назад')
  look71.wins=200;s.k=200;await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!inscribed)

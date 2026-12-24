@@ -2569,3 +2569,18 @@ test(function legends78(){
  assert.equal(hp-s.e.full,20)
  console.log('PASS 30 titles, 5 languages, realm, free trip, charm, mirror, inheritance, constellation and laws')
 })
+test(function revision120(){
+ const gates={cottage:1,banking:1,starShop:1,ring:2,dungeon:2,temper:2,farm:3,crateBuy:3,hire:4,locals:4,own:5,fair:5,seals:6,meet:6,events:7,wagon:8,festivals:8,castle:10,clan:14}
+ assert.deepEqual(gate64,gates)
+ for(let i=0;i<30;i++)for(const k of [milestones[i],(milestones[i+1]||202)-1])for(const l of [1,5,15]){
+  Object.assign(s,{k,l,peak:15,zone:0,beacons:5,property:3,crew:[{}],tav:1,inCity:0,wagonLevel:3,b:77,w:7,a:7,club:1,clanName:'Рід'})
+  delete s.held110;ranks110()
+  assert.equal(rankIndex(),i)
+  for(const [id,n] of Object.entries(gates))assert.equal(access64(id),k>=(id==='own'&&s.tav?8:n),id)
+  assert.equal(s.property,k>=10?3:k>=3?2:k>=1?1:0)
+  assert.equal(!!s.crew.length,k>=4);assert.equal(!!s.tav,k>=5);assert.equal(!!s.wagonLevel,k>=8)
+  assert.equal(s.w,allowedTier());assert.equal(s.a,allowedTier())
+  assert.equal(canDelve64(),k>=2)
+ }
+ console.log('PASS 30 titles × 2 boundaries × 3 levels, 19 gates and old assets')
+})
