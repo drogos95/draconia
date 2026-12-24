@@ -59,12 +59,15 @@ async function run(cmd,args){
  assert.deepEqual([unlocked.property,unlocked.b,unlocked.tav,unlocked.wagonLevel,unlocked.beds[3].i],[3,200,1,2,0])
  frame.state.k=200
  assert((await (await post('rebirth110')).json()).stale)
+ const purse=frame.state.g,deposit=frame.state.b
  const fresh=await run('rebirth110',{confirmed:true})
+ assert.deepEqual([fresh.g,fresh.b],[purse,deposit])
  assert.equal(fresh.k,0);assert.equal(fresh.l,1);assert.equal(fresh.turns,15)
  assert((await (await post('heir13:7',{confirmed:true})).json()).stale)
- frame.state.k=200
+ frame.state.k=200;frame.state.g=4397;frame.state.b=131
  assert((await (await post('heir13:7')).json()).stale)
  const heir=await run('heir13:7',{confirmed:true})
+ assert.deepEqual([heir.g,heir.b],[4397,131])
  assert.deepEqual([heir.name70,heir.sex70,heir.c,heir.l,heir.k,heir.turns],['Рута',1,2,1,0,15])
  // Pre-1.6.2 online frames have only three pet XP slots.
  Object.assign(frame.state,{place:'crew',beacons:1,famXP:[2,6,11],familiar:0,road15:null})

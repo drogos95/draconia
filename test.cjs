@@ -2066,13 +2066,13 @@ test(function world65(){
  assert(!now65());assert.equal(effects65().price,12)
  Object.assign(s,{k:0,l:15,zone:4,place:'wild',e:{b:true,h:1,type:'ogre'},h:90,turns:4})
  render();get(actions,'attack').onclick()
- assert.equal(s.k,1);assert.equal(s.g,20);assert.equal(s.scales,1)
+ assert.equal(s.k,1);assert.equal(s.g,320);assert.equal(s.scales,1)
  assert(hub.firstChild.className.includes('crown65'));assert(hub.firstChild.children.some(c=>c.textContent.includes('Мандрівник')))
  const before=workPay(),one=get(hub,'decree651'),two=get(hub,'decree652')
  one.onclick();two.onclick();one.onclick()
  assert.equal(workPay(),before+3);assert.equal(s.logs65[0].plan,1)
  openPage('market');const buy=get(actions,'buyPotion')
- buy.onclick();buy.onclick();assert.equal(s.g,6)
+ buy.onclick();buy.onclick();assert.equal(s.g,306)
  const seen=new Set()
  for(let k=2;k<=201;k++){
  const prev=now65()
@@ -2570,7 +2570,7 @@ test(function legends78(){
  Object.assign(s,{k:199,l:15,x:0,h:500,zone:4,g:1200,m:3,w:5,a:5,bless78:5})
  openPage('wild')
  const cost=s.g;tap('charm78');assert(s.g<cost)
- const inheritance=Math.floor(s.g/5)
+ const inheritance=s.g+Math.min(250,Math.floor(s.g/5))
  tap('dragon');assert(s.e.charm78&&s.e.crown78&&!s.charm78)
  const oldPower=strikeBase(true);s.e.lastMagic=true;assert(strikeBase(true)<oldPower)
  s.e.wait=0;render();tap('cover78');assert(s.e.cover78);assert(!find('cover78'))
@@ -2743,9 +2743,9 @@ test(function poses166(){
    assert(m.center>m.x&&m.center<m.x+m.w&&m.eye>m.y&&m.eye<m.y+m.h)
    if(m.outline)assert(html.includes('clip-path:'+m.outline))
    const detail=sprite('w',w,r,sex,rank,job)
-   assert(detail.includes('data-item="'+job+'-'+r+'-'+w+'"')&&detail.includes('<svg viewBox="0 0 88 130"'))
-   assert(!/clip-path|undefined|NaN|Infinity|background-image/.test(detail))
-   assert(html.includes('--gem171:'+jewelColors171[r])&&detail.includes(jewelColors171[r]))
+   assert(detail.includes('data-item="'+job+'-'+r+'-'+w+'"')&&detail.includes('data-art="'+set+'"'))
+   assert(!/undefined|NaN|Infinity|<svg/.test(detail)&&detail.includes(m.image))
+   assert(detail.includes(legacyGrip176(job,r,w).image)&&detail.includes(job===1?'crown175':'edge175'))
    assert.equal(!!m.gem,job===1)
    if(job!==1){const [ax,ay,bx,by,ix,iy,iw,ih,cut]=m.edge;assert(iw>0&&ih>0&&ix>=m.x&&iy>=m.y&&ix+iw<=m.x+m.w&&iy+ih<=m.y+m.h&&cut.length>=2);assert(bx>=ix&&bx<=ix+iw&&by>=iy&&by<=iy+ih)}
    if(job===1)assert(m.gem[0]>m.x&&m.gem[0]<m.x+m.w&&m.gem[1]>=m.y&&m.gem[1]<m.y+m.h&&m.gem[2]>0)
@@ -2757,7 +2757,7 @@ test(function poses166(){
   for(let r=0;r<6;r++)for(let i=0;i<6;i++){
    s.r=r;s.c=job;s.sex70=0;s.k=200;s.w=tier(i);s.lookw=i
    const icon=sprite('w',i,r,0,29,job)
-   assert.equal(icon,sprite('w',i,r,1,0,job)) // the same item remains recognisable across owners
+   assert(sprite('w',i,r,1,0,job).includes(legacyGrip176(job,r,i).image))
    assert(productIcon('w',tier(i)).includes(icon))
    assert(gearTitle('w',tier(i)).includes(gearName('w',i,r,29,job)))
    looks.add(icon)
@@ -2768,7 +2768,7 @@ test(function poses166(){
    assert.equal(new Set(races.map((_,r)=>gearName('w',5,r,29,job))).size,job===1?1:6)
   }
  }
- assert.equal(used.size,720);assert.equal(new Set(jewelColors171).size,6);assert.equal(count,38880)
+ assert.equal(used.size,720);assert.equal(count,38880)
  assert(!doll71(1,0,1,1,1,1,3).includes('data-pal='))
  console.log('PASS',count,'poses, 720 complete paintings, pet and weapon matched independently of viewer')
 })

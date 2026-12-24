@@ -32,7 +32,11 @@ Deno.serve(async req=>{
   const reborn=body.cmd==='rebirth110'||!!heir
   if(reborn&&(body.confirmed!==true||!(saved.frame.state.k>=200)))return reply({stale:true})
   const next=reborn?step79(null,{cmd:''}):step79(saved.frame,body)
-  if(reborn){next.reborn=true;next.create=!heir;if(heir)next.heir13=Number(heir[1])}
+  if(reborn){
+   // Keep the purse and deposit once, using the verified prior state only.
+   next.state.g=saved.frame.state.g
+   next.state.b=saved.frame.state.b??0
+   next.reborn=true;next.create=!heir;if(heir)next.heir13=Number(heir[1])}
   const rev=body.cmd||!saved.frame?await rpc({owner_id:id,expected:saved.rev,next_frame:next}):saved.rev
   if(heir){
    const current=await rpc({owner_id:id})
