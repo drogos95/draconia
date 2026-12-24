@@ -2438,3 +2438,27 @@ test(function rebirth75(){
  }
  console.log('PASS dragon dialog once, orc on level 2, HP deficit, level 5/6 boundary, complete quest, max rank and chronicle')
 })
+
+test(function portraits76(){
+ const seen=new Set(),el=document.createElement('i')
+ for(let race=0;race<6;race++)for(let sex=0;sex<2;sex++)for(let rank=0;rank<30;rank++){
+  const {key,W,H,x,y,w,h}=look76(race,sex,rank)
+  const [l,t,d]=portraitBoxes76[2*race+sex][rank]
+  assert(l>=0&&t>=0&&d>0&&l+d<=w&&t+d<=h,JSON.stringify({race,sex,rank,l,t,d,w,h}))
+  face70(el,race,sex,rank)
+  assert.equal(el.dataset.portrait76,key)
+  assert(sprite('a',0,race,sex,rank).includes(key+'"'))
+  const [u,v]=el.style.backgroundPosition.split(' ').map(parseFloat)
+  assert.equal(Math.round(u*(W-d)/100),x+l)
+  assert.equal(Math.round(v*(H-d)/100),y+t)
+  seen.add([key,u,v].join('/'))
+ }
+ assert.equal(seen.size,360)
+ Object.assign(s,{k:1,sex70:0,r:1,c:1,l:2,name70:'Ademar'})
+ art=true;openPage('hero')
+ const card=actions.children.find(e=>e.dataset.id==='character70')
+ assert.equal(card.firstChild.dataset.portrait76,'atlas73_2')
+ assert(actions.parts.join('').includes('atlas73_2"'))
+ face70(el,1,0,29);assert.equal(el.dataset.portrait76,'atlas73_14')
+ console.log('PASS portrait and body agree in 360 frames, Ademar and independent peer rank')
+})
