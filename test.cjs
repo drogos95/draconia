@@ -2734,7 +2734,9 @@ test(function poses166(){
    const stage=[0,1,1,2,3,3,4,4][a]
    assert.equal(m.sheet,job*40+sex*20+[0,2,5,9,14][stage]+Math.min(stage+1,[0,1,2,3,4,3,4,5][w]))
    assert.equal(html.includes('class="wings190"'),a===7)
-   assert.equal(html.includes('class="cape191"'),a===5)
+   assert.equal(html.includes('class="cape191"'),a===5||(r===4&&a===7))
+   assert.equal(html.includes('data-mantle="lava"'),r===4&&a===7)
+   assert.equal(html.includes('data-mantle="ash"'),r===4&&a===5)
    if(a===7)assert(html.includes('class="wings190" data-race="'+r+'"'))
    if(a===5&&w===5)assert.notEqual(m.sheet,costume16(r,sex,rank,job,4,4).sheet)
    assert.equal(html.includes('class="plates190"'),a===2||a===5)
