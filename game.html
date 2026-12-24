@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.4</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.5</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -304,11 +304,11 @@ footer button.on svg{filter:drop-shadow(0 0 6px #f3b64052)}
 #weather[data-sky="1"]:before,#weather[data-sky="1"]:after{inset:-195px -105px -10px;transform:skewX(-11deg);pointer-events:none}
 #weather[data-sky="1"]:before{--fall162:137px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMzknIGhlaWdodD0nMTM3JyBzdHJva2U9JyNkMGUzZjQnIGZpbGw9J25vbmUnPjxwYXRoIG9wYWNpdHk9Ii4zMiIgZD0iTTU0IDM4djNNMjI0IDcydjNNMTkgNjF2M00xOTcgMTI0djZNNDQgODJ2NE0yMDYgNzd2Nk0xNTIgMTI2djNNNzUgMTEydjRNMzMgMTA4djNNMTc5IDgwdjRNMjcgOTV2MyIvPjxwYXRoIG9wYWNpdHk9Ii41NSIgZD0iTTMxIDExMXY2TTc5IDM2djVNMjE4IDk0djVNOTEgMTAxdjNNMTIgMTI3djNNMTk4IDI2djZNNjkgNzh2Nk0xMDUgMTAydjdNMTY2IDY2djZNMTggNTd2NCIvPjxwYXRoIG9wYWNpdHk9Ii44MiIgZD0iTTk5IDEwNHYzTTExIDIydjdNMTEgMTExdjZNNTAgNTR2Nk0zNyA1MnY3TTEyNiA3MHY2TTEyNiA4NnY3TTEyMyAxOHY2TTEzMyAxMTl2Nk0yMTUgODJ2NSIvPjwvc3ZnPg==");opacity:.55}
 #weather[data-sky="1"]:after{--fall162:189px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMTcnIGhlaWdodD0nMTg5JyBzdHJva2U9JyNlZmZhZmYnIGZpbGw9J25vbmUnPjxwYXRoIG9wYWNpdHk9Ii4zMiIgZD0iTTE1IDk4djE1TTE1MSA4NHYxNU0zOCAxMjh2OU02IDc1djhNMjUzIDEzOHYxN000NiA1NHYxN00yNTIgMzB2MTVNOTIgOTB2OSIvPjxwYXRoIG9wYWNpdHk9Ii41NSIgZD0iTTEwNyA2M3Y4TTEzNyAxMDV2MTJNMTkzIDIzdjE0TTIzNSAyMHY4TTEzMyA0MHYxNU0xODcgNXYxMk0xODIgMTEydjE0Ii8+PHBhdGggb3BhY2l0eT0iLjgyIiBkPSJNMjMzIDEyMXYxNk0xODQgMTYzdjE1TTEwNCA1MHYxMk04NyAxNTh2OE0xODEgNDl2OU0xNTAgNDd2OU0yMiAxMDl2OSIvPjwvc3ZnPg==");opacity:.64}
-#weather[data-sky="3"]:before{background:radial-gradient(circle at 18% 25%,#fff 1px,transparent 2px) 0 0/61px 72px,radial-gradient(circle at 56% 20%,#fff 1.4px,transparent 2px) 0 0/89px 54px,radial-gradient(circle at 31% 81%,#fff 1px,transparent 1.7px) 0 0/38px 42px}
+#weather[data-sky="3"]:before{background:radial-gradient(circle at 18% 25%,#fff 1px,transparent 2px) 0 0/61px 72px,radial-gradient(circle at 56% 20%,#fff 1.4px,transparent 2px) 0 0/89px 72px,radial-gradient(circle at 31% 81%,#fff 1px,transparent 1.7px) 0 0/38px 72px}
 #weather[data-sky="2"]:before{background:radial-gradient(ellipse at 25% 52%,#cad8dcab,transparent 55%),radial-gradient(ellipse at 78% 44%,#d2e7ee82,transparent 45%)}
 :is(#banner,.echo61)[data-light="3"] #weather[data-sky="0"]:after{background:radial-gradient(circle at 70% 33%,#fff 1px,transparent 2px) 0 0/73px 55px;mask-image:linear-gradient(black,transparent 64%)}
 @keyframes shower162{to{transform:skewX(-11deg) translateY(var(--fall162))}}
-@keyframes flurry{to{background-position:0 72px,0 54px,0 42px}}
+@keyframes flurry{to{transform:translateY(72px)}}
 @keyframes haze{to{transform:translateX(10%)}}
 @media(prefers-reduced-motion:no-preference){
 html[data-motion=yes] #weather[data-sky="1"]:before{animation:shower162 .56s linear infinite}
@@ -1236,10 +1236,73 @@ html[data-race140] #main64 #crew p:not(.head61),html[data-race140] #main64[data-
 /* One matching viewport for the estate in both places. Use intrinsic atlas proportions. */
 :is(.profile,.sheet71,.world90) .doll.stage72[data-home]:not([data-home=""]),.sheet71 .camp15,html[data-race140] #tabletop[data-screen=road15] .camp15{height:auto;aspect-ratio:1.55;width:100%;box-sizing:border-box}
 .doll.stage72[data-home]:not([data-home=""]) .figure73{position:absolute;left:50%;transform:translate(-50%,-50%)}
+/* Light shared by the landscape, travellers and equipment. */
+.doll.stage72 .figure72.person16{mask-image:linear-gradient(#000 90%,#000e 97%,#0007);filter:brightness(var(--shine16)) saturate(var(--sat16)) hue-rotate(var(--dye16)) var(--ambient163) drop-shadow(-1px 2px 1px #160e0945)}
+.stage72 .light165{position:absolute;inset:0;pointer-events:none;background:linear-gradient(113deg,#ffd59612,transparent 49%,#05141519),linear-gradient(transparent 76%,#211b1226)}
+.stage72[data-hour="2"] .light165{background:linear-gradient(70deg,#fe9d3924,transparent 60%,#2e1b4426)}
+.stage72[data-hour="3"] .light165{background:radial-gradient(ellipse at 18% 80%,#ffae592b,transparent 45%),linear-gradient(145deg,transparent,#0f244335)}
+.doll.stage72 .hand{inset:auto auto 6% 62.5%;height:51%;width:16%;transform:translateX(-50%) rotate(164deg);background:none;box-shadow:none;border:none;border-radius:0;pointer-events:none;filter:var(--ambient163)}
+.doll.stage72 .hand:before,.doll.stage72 .hand:after{content:none}
+.doll.stage72 .hand .sprite.w{height:100%;max-height:none;max-width:none;width:auto;filter:drop-shadow(1px 1px 1px #100b08aa)}
+.doll.stage72 .hand:has(.job1){height:81%;left:58%;bottom:5%;transform:translateX(-50%) rotate(6deg)}
+.doll.stage72 .hand:has(.job2){height:32%;left:60%;bottom:24%;transform:translateX(-50%) rotate(153deg)}
+/* Inlaid edges, keeping focus rings and touch targets intact. */
+html[data-race140] #menu button.row{border-radius:3px 18px 3px 18px;border-inline-color:var(--edge140);box-shadow:inset 0 1px #fff6cd12,0 3px 5px #0408032b}
+html[data-race140] #menu button.row>svg{border-radius:50%;outline:1px solid var(--line72);outline-offset:2px}
+#main64 #actions>button[data-id]:not(.row,.listing,.identity70,.plain,.familiar,.on,.sealed,[aria-pressed]){border-radius:4px 14px;box-shadow:inset 0 1px #ffebb639,inset 0 -2px #0003,0 2px 4px #0807042b}
+#main64 #actions>button[data-id]:enabled:active{transform:translateY(1px)}
+/* Crop inside a single tile of the original landscape sheet. */
+@media(min-height:560px){
+ :is(#banner,.echo61).art[data-vista165=yes]{aspect-ratio:auto;height:clamp(190px,40svh,360px);min-height:min(44vw,338px);border:0}
+ :is(#banner,.echo61).art[data-vista165=yes]:before{inset:0 auto 0 50%;height:100%;width:auto;aspect-ratio:2.25;min-width:100%;transform:translateX(-50%)}
+ #banner.art[data-vista165=yes]:after{background:linear-gradient(0deg,var(--base140),#091617aa 17%,transparent 56%),linear-gradient(60deg,#08181980,transparent 56%)}
+ #banner[data-vista165=yes] + #main64{background:linear-gradient(var(--base140),transparent 270px)}
+}
+#banner.art.result{min-height:clamp(128px,23svh,210px);aspect-ratio:auto;padding-right:min(30%,200px);justify-content:center;overflow-wrap:anywhere}
+#banner.art.result:after{background:linear-gradient(90deg,#081c20ea,#0a1a1c91 68%,#091614aa),linear-gradient(transparent,#0c1a1be6)}
+#banner.result #over{color:#ffe39d;letter-spacing:2px}
+#banner.result h1{font-size:clamp(21px,5.4vw,29px)}
+#laurel165{display:none}
+#banner.art.result #laurel165{display:block;position:absolute;right:4%;width:22%;max-width:108px;color:#ffdf92;filter:drop-shadow(0 2px 3px #130900);pointer-events:none}
+#main64[data-page74=bag] .gear140{width:clamp(54px,17vw,80px);height:90px;border-radius:45% 45% 5px 5px;background:radial-gradient(ellipse at 50% 35%,var(--high140),var(--base140));border-color:var(--edge140)}
+#main64[data-page74=bag] .gear140 .sprite{height:76px;width:auto;max-width:none;transform:rotate(12deg)}
+#main64[data-page74=bag] .gear140 .figure72{height:min(84px,calc(clamp(52px,16vw,78px) / var(--ratio71)));transform:none}
+#main64[data-page74=bag] .line:has(.gear140){gap:6px;overflow-wrap:anywhere}
+#main64[data-page74=bag] .line:has(.gear140)>b{max-width:34%;color:var(--glint140)}
+/* Animate only tiny overlays, without continuous JS or moving the atlas. */
+@keyframes laurels165{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
+@keyframes flame165{0%,100%{opacity:.46}37%{opacity:.9}64%{opacity:.55}82%{opacity:.76}}
+@keyframes leaf165{0%{opacity:0;transform:translate(0,-14px) rotate(5deg)}25%{opacity:.86}65%{opacity:.6;transform:translate(-53px,95px) rotate(167deg)}100%{opacity:0;transform:translate(-31px,185px) rotate(312deg)}}
+@keyframes smoke165{0%{opacity:0;transform:translate(0,0) scale(.55)}35%{opacity:.4}100%{opacity:0;transform:translate(19px,-54px) scale(1.4)}}
+@keyframes wave165{from{opacity:.15;transform:translateX(-3px)}to{opacity:.8;transform:translateX(4px)}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion=yes][data-art72=yes] #banner.result #laurel165{animation:laurels165 .42s ease-out}
+ html[data-motion=yes][data-art72=yes] #banner[data-vista165=yes] .air165{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+ #banner[data-vista165=yes] .air165:before,#banner[data-vista165=yes] .air165:after{content:"";position:absolute;display:block}
+ html[data-motion=yes][data-art72=yes] #banner[data-scene=wild] .air165:before,html[data-motion=yes][data-art72=yes] #banner[data-scene=wild] .air165:after{left:71%;top:12%;width:8px;height:4px;border-radius:90% 0;background:#eabd5f;animation:leaf165 6.5s linear infinite}
+ html[data-motion=yes][data-art72=yes] #banner[data-scene=wild] .air165:after{left:38%;top:2%;animation-delay:-3s;animation-duration:8s;background:#adbf69}
+ html[data-motion=yes][data-art72=yes] #banner[data-scene=tavern] .air165:before,html[data-motion=yes][data-art72=yes] #banner[data-scene=tavern] .air165:after{left:34%;top:34%;width:86px;height:96px;background:radial-gradient(ellipse,#ffb34860,transparent 68%);animation:flame165 2.1s ease-in-out infinite}
+ html[data-motion=yes][data-art72=yes] #banner[data-scene=tavern] .air165:after{left:62%;top:17%;animation-delay:-1s}
+ html[data-motion=yes][data-art72=yes] #banner[data-scene=forge] .air165:before,html[data-motion=yes][data-art72=yes] #banner[data-scene=forge] .air165:after{left:47%;top:46%;width:50px;height:63px;background:radial-gradient(ellipse,#eee3d7aa,transparent 68%);animation:smoke165 4s linear infinite}
+ html[data-motion=yes][data-art72=yes] #banner[data-scene=forge] .air165:after{animation-delay:-2s}
+ html[data-motion=yes][data-art72=yes] .chart:before{content:"";position:absolute;left:77%;top:88%;width:12px;height:1px;background:#fffbe2;box-shadow:-10px 4px #fff9,5px -6px #fff9,-5px 9px #fffd;animation:wave165 2s ease-in-out alternate infinite;pointer-events:none}
+}
+.doll.stage72[data-race="2"] .hand,.doll.stage72[data-race="2"] .hand:has(.job2){margin-left:2.4%}
+.doll.stage72[data-race="2"] .hand:has(.job1){margin-left:2%}
+#banner.art.result:before{inset:0 auto 0 50%;height:100%;width:auto;min-width:100%;aspect-ratio:2.25;transform:translateX(-50%)}
+.air165{display:none}
+html[data-motion=yes][data-art72=yes] #banner[data-vista165=yes] .air165{display:block}
+@media(max-height:690px){#banner.art[data-vista165=yes]{height:min(32svh,230px)}}
+/* Limit overlapping layers on small screens and stop scenery behind dialogs. */
+@media(max-width:600px){
+ #weather[data-sky="1"]:after{content:none}
+ #weather[data-sky="1"]:before{inset:-142px -62px -2px;opacity:.69}
+}
+body:has(dialog[open]) :is(#weather,.air165,.chart):before,body:has(dialog[open]) :is(#weather,.air165):after{animation-play-state:paused!important}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
-<div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.4 · Online + Offline</small></dialog>
+<div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.5 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2070,7 +2133,7 @@ function portrait(foe){
   if(s.e)$('over').textContent=t('drWave')+' '+dragonStage()+'/3 · '+t('drKind'+element())
  }
  if(i<0)return
- if(art)bar.className='art opponent'+(post?' result':'')
+ if(art)bar.className=post?'art result':'art opponent'
  const coords=[['1.49254% 0.60218%', '206.34921% 428.17460%'], ['98.50746% 0.60218%', '206.34921% 428.17460%'], ['1.49254% 33.11971%', '206.34921% 428.17460%'], ['98.50746% 33.11971%', '206.34921% 428.17460%'], ['1.49254% 65.83797%', '206.34921% 428.17460%'], ['98.50746% 65.83797%', '206.34921% 428.17460%'], ['1.49254% 98.55623%', '206.34921% 428.17460%'], ['98.50746% 98.55623%', '206.34921% 428.17460%']][i];bar.style.setProperty('--portraitPos',coords[0]);bar.style.setProperty('--portraitSize',coords[1])
  if(post){
  $('over').textContent=t(s.msg==='ready'?'victory':s.msg)
@@ -2115,7 +2178,7 @@ let snapshot61=null,fade61=null
 function blend61(){
  const bar=$('banner'),d=bar.dataset
  const enabled=art&&animate()&&bar.cloneNode&&bar.animate
- const key=[s.place,s.zone,s.room,d.scene,d.opponent,!!s.e,s.dead,d.view,d.tier,d.stage,d.inn,d.den,d.rare,d.light,d.glow,s.place==='tavern'?innTier(s.tav):0].join('/')
+ const key=[s.place,s.zone,s.room,d.scene,d.opponent,d.vista165,!!s.e,s.dead,d.view,d.tier,d.stage,d.inn,d.den,d.rare,d.light,d.glow,s.place==='tavern'?innTier(s.tav):0].join('/')
  if(enabled&&lastScene===key&&snapshot61)return
  if(fade61){fade61.cancel();fade61=null}
  const previous=snapshot61
@@ -5540,7 +5603,7 @@ function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet){
  const label=titles71(sex)[rank]+' · '+gearName('a',armor,r,rank,job)+' · '+gearName('w',sword,r,rank,job)
  const friend=Number.isInteger(pet)&&pals163[pet]?'<i class="companion162 pal163" data-pal="'+pet+'" aria-hidden="true"></i>':''
  const crest=icon(['level','turn','leisure'][job])
- return '<div class="doll stage72" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-order="'+Math.min(3,Math.floor(rank/7))+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" aria-hidden="true">'+crest+numerals72[rank]+'</i>'+friend+sprite('a',armor,r,sex,rank,job)+'<div class="hand">'+sprite('w',sword,r,sex,rank,job)+'</div></div>'
+ return '<div class="doll stage72" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-order="'+Math.min(3,Math.floor(rank/7))+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" aria-hidden="true">'+crest+numerals72[rank]+'</i>'+friend+sprite('a',armor,r,sex,rank,job)+'<div class="hand">'+sprite('w',sword,r,sex,rank,job)+'</div><i class="light165" aria-hidden="true"></i></div>'
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -8460,6 +8523,7 @@ function render(){
  $('back').setAttribute('aria-label',t('back')+' · '+t(back))
  }
  portrait(foe);showInn();showHoldings();personalLand14()
+ $('banner').dataset.vista165=art&&!busy&&!s.room&&['tavern','wild','forge'].includes(p)&&!$('banner').dataset.opponent?'yes':''
  $('desc').textContent=busy||s.room||['square','hero','bag','market'].includes(p)?'':['wild','estate','tasks'].includes(p)?'':descriptions[p]?words(...descriptions[p]):''
  $('notice').className=s.e?'duel':''
  $('notice').hidden=!busy&&[p,'welcome','square',...races,...classes].includes(s.msg)
@@ -9888,7 +9952,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'1.6.4',state:s}
+   const data={app:'draconia',format:1,version:'1.6.5',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })
