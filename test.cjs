@@ -2737,6 +2737,7 @@ test(function poses166(){
    assert.equal(html.includes('class="cape191"'),a===5||(r===4&&a===7))
    assert.equal(html.includes('data-mantle="lava"'),r===4&&a===7)
    assert.equal(html.includes('data-mantle="ash"'),r===4&&a===5)
+   assert.equal(html.includes('data-lining="'+r+'"'),a===5)
    assert.equal(html.includes("clip-path:polygon("+trims193[job*2+sex].map(([dx,v])=>100*(m.center-m.x+dx*m.h/205)/m.w+"% "+100*v/205+"%").join(",")+",100% 100%,100% 0)"),r===4&&a===7)
    if(a===7)assert(html.includes('class="wings190" data-race="'+r+'"'))
    if(a===5&&w===5)assert.notEqual(m.sheet,costume16(r,sex,rank,job,4,4).sheet)
