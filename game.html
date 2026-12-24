@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.8.2</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.8.3</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1399,11 +1399,23 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 #purchase182 section{margin-top:18px;display:flex;align-items:stretch;gap:8px}
 #purchase182 section button{margin:0;padding:10px 7px;min-height:48px;flex:1;width:auto;font:600 15px/1.3 system-ui;border:1px solid var(--line72);border-radius:11px}
 #purchase182 section button.on{flex:1.5;background:var(--glint140);color:var(--base140)}
+#main64 #actions .trophies183{padding:10px 12px 12px;background:var(--surface);border:1px solid var(--line72);border-radius:14px;cursor:pointer}
+#main64 #actions .trophies183>button{display:flex;width:100%;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;min-height:36px;background:none;box-shadow:none;border:0;padding:0;color:var(--glint140);font:15px/1.3 system-ui}
+#actions .trophies183>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:5px 0 10px}
+#actions .trophies183>div>span{display:grid;place-items:center;position:relative;border:1px solid var(--rare,var(--line72));border-radius:10px;background:var(--base140);color:var(--glint140);min-height:45px;padding:2px;font:13px/1.25 system-ui;overflow-wrap:anywhere}
+#actions .trophies183>div>span:last-child{border-radius:50%;margin-left:3px}
+#actions .trophies183>div>span:last-child i{border-radius:50%}
+#actions .trophies183>div>span i{width:min(100%,56px);height:auto;aspect-ratio:1}
+#actions .trophies183>div b{font:600 12px Georgia;background:var(--base140);color:var(--rare);position:absolute;right:-3px;bottom:-3px;border:1px solid currentColor;border-radius:5px;padding:1px 4px}
+#actions .trophies183 small{display:block;font:13px/1.48 system-ui;color:var(--muted);text-align:left}
+#actions .relic .art182{display:block;flex:none;width:56px}
+#actions .piece180 small.link183,#actions .relic small.link183{color:var(--glint140)}
+.profile .identity .dragonTotal183{display:block;color:var(--glint140);font:600 15px/1.45 system-ui;margin:2px 0}
 </style>
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.8.2 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.8.3 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -1514,6 +1526,7 @@ function prompt182(id,question,blocked=''){
   if(i>=0&&!blocked&&kitLevel180(i)===kitSet180()&&kitIds180.every(j=>j===i||kitLevel180(j)>kitSet180()))
    put65(box,'p',words('Комплект','Комплект','Set','Zestaw','Set')+' · +4 HP')
   if(blocked)put65(box,'p',blocked)
+  if(i>=0&&extra183(i))put65(box,'p',extra183(i))
   const bar=put65(box,'section','')
   const cancel=put65(bar,'button',blocked?t('close'):words('Отмена','Скасувати','Cancel','Anuluj','Abbrechen'))
   cancel.onclick=()=>box.close()
@@ -1599,6 +1612,8 @@ function kitPanel180(profile=false){
   const copy=put65(row,'div','')
   put65(copy,'b',name+' · '+n+'/7')
   put65(copy,'small',kitEffect180(i,n)+(price?' → '+kitEffect180(i,n+1,true):' ✓'))
+  const bonus=extra183(i)
+  if(bonus)put65(copy,'small',bonus).className='link183'
   if(!price)continue
   const locked=s.k<kitGates180[n]
   if(locked||s.g<price)put65(copy,'small',locked?t('wins')+' · '+s.k+'/'+kitGates180[n]:shortage170(price))
@@ -3317,7 +3332,53 @@ const amuTier=i=>[1,3,6].filter(n=>s.vaultWins[i]>=n).length
 const amuValue=i=>[[4,7,10],[6,10,15],[3,5,8],[1,2,3],[4,7,10]][i][amuTier(i)-1]||0
 const amuBonus=i=>s.amulet===i?amuValue(i):0
 if(!Number.isInteger(s.amulet)||s.amulet<0||s.amulet>4||!amuTier(s.amulet))s.amulet=-1
+// These views read the original inventory. No copied loadout or extra stat modifiers.
+function amuIcon183(i){
+ return art?'<i aria-hidden="true" class="amuPic" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*100+'%"></i>':''
+}
+function amuStat183(i){return t('aFx'+i)+(i===3?' −':' +')+amuValue(i)}
+function relicStat183(i,q=s.loot[i]){
+ if(i===5)return t('work')+' +'+charms[i]*q+' ⬡'
+ return charmStat(i)+' +'+charms[i]*q+([1,3].includes(i)?'%':'')
+}
+function linked183(slot){
+ return [6,5,2,3,1,-1][slot]
+}
+function extra183(slot){
+ const i=linked183(slot)
+ if(i<0||!boost(i))return ''
+ const bonus=slot===1?' · '+words('Всего','Разом','Total','Razem','Gesamt')+' +'+(kitLevel180(1)*2+boost(5)*2)+' ⬡':''
+ return t('relics')+' · '+(i===5?'':t('tr'+i)+' ')+['','I','II','III','IV'][boost(i)]+' · '+relicStat183(i)+bonus
+}
+function trophyStrip183(){
+ if(!s.loot.some(Boolean)&&!s.vaultWins.some(Boolean))return
+ const box=put65(actions,'div','')
+ box.className='wide trophies183'
+ const go=option78(box,'trophies183','',()=>{
+  bagPage77='relics'
+  followPage('bag')
+ })
+ go.innerHTML='<b>'+t('relics')+' · '+s.worn.length+'/3</b><span>'+t('amulets').split(' · ')[0]+' · '+Number(s.amulet>=0)+'/1 ›</span>'
+ const slots=put65(box,'div','')
+ for(let j=0;j<4;j++){
+  const amu=j===3,i=amu?s.amulet:s.worn[j],active=Number.isInteger(i)&&i>=0
+  const q=active?(amu?amuTier(i):boost(i)):0
+  const name=active?t((amu?'amu':'tr')+i):amu?t('amulets').split(' · ')[0]:t('relics')
+  const text=active?(amu?amuStat183(i):relicStat183(i)):''
+  const tile=put65(slots,'span','')
+  if(active){
+   tile.style.setProperty('--rare',rarity[q-1])
+   tile.innerHTML=(amu?amuIcon183(i):relicIcon(i))+'<b>'+['','I','II','III','IV'][q]+'</b>'
+  }else tile.textContent=amu?'◇':'+'
+  tile.setAttribute('aria-label',name+' '+text)
+  if(!art&&active)tile.textContent=name+' '+q
+ }
+ for(const i of s.worn)put65(box,'small',t('tr'+i)+' · '+relicStat183(i))
+ if(s.amulet>=0)put65(box,'small',t('amu'+s.amulet)+' · '+amuStat183(s.amulet))
+ box.addEventListener?.('click',e=>{if(!go.contains(e.target))go.click()})
+}
 function amuCard(i,bagView){
+ const epoch=render78
  const tier=amuTier(i),on=s.amulet===i
  if(!tier)return
  const el=document.createElement(bagView?'button':'div')
@@ -3325,12 +3386,12 @@ function amuCard(i,bagView){
  el.style.setProperty('--rare',['#e6c286','#94e0ce','#dab2ff'][tier-1])
  const progress=bagView&&tier<3?'<small>'+t('vault'+i)+' · '+s.vaultWins[i]+'/'+[0,3,6][tier]+' ↑</small>':''
  const action=bagView?'<em>'+t(on?'unequip':s.amulet<0?'equipItem':'amuSwap')+'</em>':''
- el.innerHTML=(art?'<i aria-hidden="true" class="amuPic" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*100+'%"></i>':'')+'<span><b>'+(on?'✓ ':'')+t('amu'+i)+' · '+['','I','II','III'][tier]+'</b><small>'+t('aFx'+i)+(i===3?' −':' +')+amuValue(i)+'</small>'+progress+action+'</span>'
+ el.innerHTML=amuIcon183(i)+'<span><b>'+(on?'✓ ':'')+t('amu'+i)+' · '+['','I','II','III'][tier]+'</b><small>'+amuStat183(i)+'</small>'+progress+action+'</span>'
  if(bagView){
   el.dataset.id='amu'+i
   el.setAttribute('aria-pressed',String(on))
   el.onclick=()=>{
-   if(s.e||s.dead||s.place!=='bag'||!amuTier(i)||on!==(s.amulet===i))return
+   if(epoch!==render78||s.e||s.dead||s.place!=='bag'||!amuTier(i)||on!==(s.amulet===i))return
    clock();s.amulet=on?-1:i;s.msg='bag';s.detail='';render()
   }
  }
@@ -3511,6 +3572,7 @@ function takeLoot(type,deep){
  return (Number.isInteger(s.e?.creature16)?words('На тропе','На стежці','On the trail','Na szlaku','Am Weg')+' · ':'')+'◆ '+t('tr'+i)+' · '+t('q'+(quality-1)+'x')
 }
 function relicIcon(i){
+ if(i===5&&art)return kitIcon180(1)
  return art?'<i class="relicArt" aria-hidden="true" style="background-position:'+(i%3*50)+'% '+Math.floor(i/3)*50+'%"></i>':''
 }
 function relicPanel(forge){
@@ -3523,14 +3585,22 @@ function relicPanel(forge){
  if(!forge&&s.worn.length===3)actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('fullKit')+'</small>')
  for(let i=0;i<8;i++){
  const q=s.loot[i];if(!q)continue
- const active=s.worn.includes(i),cost=35*q*q,shards=q*2,scale=q===3?1:0
+ const epoch=render78,active=s.worn.includes(i),cost=35*q*q,shards=q*2,scale=q===3?1:0
  const item=document.createElement('button');item.dataset.id=(forge?'refine':'relic')+i;item.className='wide relic'+(active?' worn':'')
  const locked=forge?(q===4||s.g<cost||s.shards<shards||s.scales<scale):(!active&&s.worn.length>=3)
  const op=forge?q===4?'MAX':t('temper')+' · '+cost+' ⬡ · '+shards+' '+shard172(shards)+(scale?' · '+t('scale'):''):t(active?'unequip':'equipItem')
  item.hidden=forge&&locked;item.disabled=locked;item.style.setProperty('--rare',rarity[q-1])
- item.innerHTML=relicIcon(i)+'<span><b>'+(active?'✓ ':'')+t('tr'+i)+'</b><small>'+t('q'+(q-1)+'x')+' · '+charmStat(i)+' +'+charms[i]*q+([1,3].includes(i)?'%':'')+(forge&&q<4?' → '+charms[i]*(q+1)+([1,3].includes(i)?'%':''):'')+'</small><em>'+op+'</em></span>'
+ item.innerHTML=relicIcon(i)+'<span><b>'+(active?'✓ ':'')+t('tr'+i)+' · '+['','I','II','III','IV'][q]+'</b><small>'+t('q'+(q-1)+'x')+' · '+relicStat183(i)+(forge&&q<4?' → '+charms[i]*(q+1)+([1,3].includes(i)?'%':''):'')+'</small><em>'+op+'</em></span>'
+ const slot=kitIds180.find(j=>linked183(j)===i)
+ if(active&&slot!==undefined&&kitLevel180(slot)){
+  const info=put65(item,'small',(i===5?words('Аксессуар','Аксесуар','Accessory','Akcesorium','Accessoire'):kitName180(slot))+' · '+kitEffect180(slot,kitLevel180(slot)))
+  info.className='link183'
+  if(i===5)info.textContent+=' · '+words('Всего','Разом','Total','Razem','Gesamt')+' +'+(kitLevel180(1)*2+boost(5)*2)+' ⬡'
+  const copy=item.querySelector?.('span:not(.art182)')
+  if(copy)copy.insertBefore(info,copy.lastElementChild)
+ }
  item.onclick=()=>{
- if(item.disabled||s.dead||s.e||s.loot[i]!==q||s.place!==(forge?'forge':'bag'))return
+ if(epoch!==render78||item.disabled||s.dead||s.e||s.loot[i]!==q||s.place!==(forge?'forge':'bag'))return
  clock();if(forge){
  if(q>=4||s.g<cost||s.shards<shards||s.scales<scale)return
  s.g-=cost;s.shards-=shards;s.scales-=scale;s.loot[i]++
@@ -6358,7 +6428,7 @@ function hero(){
  const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]
  const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,home167(),petView163[activePet163()])
  const equipment=['w','a'].map(k=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b></div>').join('')
- actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong><small class="rank172">'+t(classes[s.c])+' · '+t('rank')+'</small>'+titles71()[rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+dragonGoal162(next)+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
+ actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong><small class="rank172">'+t(classes[s.c])+' · '+t('rank')+'</small>'+titles71()[rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins"><b class="dragonTotal183">'+words('Повержено драконов','Здолано драконів','Dragons defeated','Pokonane smoki','Besiegte Drachen')+' · '+s.k+'</b>'+(next?dragonGoal162(next):l75('top'))+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
  if(art){
   const scene=actions.lastChild?.querySelector?.('.stage72')
   const button=document.createElement('button')
@@ -6373,6 +6443,7 @@ function hero(){
   else actions.append(button)
  }
  kitPanel180(true)
+ trophyStrip183()
  line('XP',s.x+' / '+need())
  identity70()
  if(s.k)legacy78()
@@ -6398,8 +6469,6 @@ function hero(){
  if(s.reprieve)spiritCard(0,t('grimGift'),t('grimHelp'))
  talentTree()
  actions.insertAdjacentHTML('beforeend',rankBook(rank))
- if(s.worn.length)line(t('relics'),s.worn.map(i=>t('tr'+i)).join(' · '))
- if(s.amulet>=0)amuCard(s.amulet,false)
  if(s.vaultWins.some(Boolean))line(t('denCount'),s.vaultWins.reduce((n,v)=>n+v,0))
  if(s.rareCount)line(t('rareMark'),s.rareCount)
  if(activePet163()>=0)line(pubText('nick'+s.familiar)||t('pet'+s.familiar),petText(s.familiar))
@@ -6420,8 +6489,7 @@ function bag(){
   line(wornIcon('w')+gearName('w',dressed('w')),t('weapon')+' +'+s.w*4)
   line(wornIcon('a')+gearName('a',dressed('a')),t('defence')+' +'+s.a*2)
   kitPanel180()
-  if(s.amulet>=0)line(t('amu'+s.amulet),t('amulets'))
-  for(const i of s.worn)line(t('tr'+i),charmStat(i)+' +'+charms[i]*s.loot[i]+([1,3].includes(i)?'%':''))
+  trophyStrip183()
  })
  section('stock',t('pantry'),()=>{
   line(t('magic'),s.m+' / 3')
@@ -9297,7 +9365,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.8.2',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.8.3',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
