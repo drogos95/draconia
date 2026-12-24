@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.8.3</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.8.4</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1401,12 +1401,11 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 #purchase182 section button.on{flex:1.5;background:var(--glint140);color:var(--base140)}
 #main64 #actions .trophies183{padding:10px 12px 12px;background:var(--surface);border:1px solid var(--line72);border-radius:14px;cursor:pointer}
 #main64 #actions .trophies183>button{display:flex;width:100%;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;min-height:36px;background:none;box-shadow:none;border:0;padding:0;color:var(--glint140);font:15px/1.3 system-ui}
-#actions .trophies183>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:5px 0 10px}
-#actions .trophies183>div>span{display:grid;place-items:center;position:relative;border:1px solid var(--rare,var(--line72));border-radius:10px;background:var(--base140);color:var(--glint140);min-height:45px;padding:2px;font:13px/1.25 system-ui;overflow-wrap:anywhere}
-#actions .trophies183>div>span:last-child{border-radius:50%;margin-left:3px}
-#actions .trophies183>div>span:last-child i{border-radius:50%}
-#actions .trophies183>div>span i{width:min(100%,56px);height:auto;aspect-ratio:1}
-#actions .trophies183>div b{font:600 12px Georgia;background:var(--base140);color:var(--rare);position:absolute;right:-3px;bottom:-3px;border:1px solid currentColor;border-radius:5px;padding:1px 4px}
+#actions .trophies183 aside{display:flex;align-items:center;gap:10px;padding-top:5px}
+#actions .trophies183 aside i{width:40px}
+#actions .gem184{display:block;margin-top:5px;color:var(--glint140);font:13px/1.4 system-ui;overflow-wrap:anywhere}
+#actions .slot180[data-enhanced=yes]:before{content:'◆';position:absolute;top:-4px;left:-3px;color:var(--glint140);font:14px/1 system-ui;text-shadow:0 1px 4px #000}
+#actions div.enhanced184{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border:1px solid var(--line72);border-left:3px solid var(--rare);border-radius:12px;text-align:left;overflow-wrap:anywhere}
 #actions .trophies183 small{display:block;font:13px/1.48 system-ui;color:var(--muted);text-align:left}
 #actions .relic .art182{display:block;flex:none;width:56px}
 #actions .piece180 small.link183,#actions .relic small.link183{color:var(--glint140)}
@@ -1415,7 +1414,7 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.8.3 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.8.4 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -1501,7 +1500,7 @@ function kitName180(i){
  ][i]
 }
 function kitEffect180(i,n,short=false){
- const amount=[3,2,3,2,1,3][i]*n
+ const amount=[3,2,3,2,1,3][i]*n+(i===1?2*boost(5):i===0?4*boost(6):0)
  const cargo=words('Продажа груза','Продаж вантажу','Cargo sale','Sprzedaż towaru','Frachtverkauf')
  const label=['HP',t('work'),cargo,t('forest'),t('forest'),t('potion')][i]
  return (short?'':label+' ')+'+'+amount+['',' ⬡',' ⬡','% XP',' ⬡',' HP'][i]
@@ -1532,7 +1531,7 @@ function prompt182(id,question,blocked=''){
   cancel.onclick=()=>box.close()
   if(!blocked){
    const fee=Number(id.split('_').at(-1).split('/')[0])
-   const label=match&&+match[2]?words('Улучшить','Покращити','Upgrade','Ulepsz','Aufwerten'):words('Купить','Купити','Buy','Kup','Kaufen')
+   const label=match&&(+match[2]||boost(linked183(i)))?words('Улучшить','Покращити','Upgrade','Ulepsz','Aufwerten'):words('Купить','Купити','Buy','Kup','Kaufen')
    const yes=put65(bar,'button',label+' · '+fee+' ⬡')
    yes.className='on';yes.onclick=()=>{yes.disabled=true;box.close('yes')}
   }
@@ -1596,6 +1595,7 @@ function kitPanel180(profile=false){
    slot.style.setProperty('--pos180',i%3)
    slot.dataset.side=i<3?'left':'right'
    slot.dataset.tier=n
+   if(boost(linked183(i)))slot.dataset.enhanced='yes'
    slot.innerHTML=icon+'<span>'+(n||'+')+'</span>'
    slot.setAttribute('aria-label',name+' · '+kitEffect180(i,n))
    slot.addEventListener('click',()=>{
@@ -3053,9 +3053,8 @@ dust|Осколки|Уламки|Shards|Odłamki|Splitter
 scale|Чешуя дракона|Луска дракона|Dragon scale|Smocza łuska|Drachenschuppe
 equipItem|Надеть|Одягнути|Equip|Załóż|Anlegen
 unequip|Снять|Зняти|Remove|Zdejmij|Ablegen
-fullKit|Сними один из трёх трофеев, чтобы сменить комплект.|Зніми один із трьох трофеїв, щоб змінити комплект.|Remove one of three trophies to make room.|Zdejmij jedno z trzech trofeów.|Lege zuerst eine der drei Trophäen ab.
 dropHint|Первый трофей за победу в лесу. В подземельях находки чаще.|Перший трофей за перемогу в лісі. У підземеллях знахідки частіші.|Win a forest fight for your first trophy. Dungeons have better odds.|Wygraj w lesie. W lochach szanse są większe.|Siege im Wald. In Verliesen ist die Chance höher.
-keepKit|Трофеи остаются после дракона. Повторы дают осколки для кузницы.|Трофеї залишаються після дракона. Повтори дають уламки для кузні.|Trophies survive rebirth. Duplicates give forge shards.|Trofea zostają po odrodzeniu. Duplikaty dają odłamki.|Trophäen bleiben nach der Wiedergeburt. Duplikate geben Splitter.
+keepKit|Трофеи автоматически усиливают снаряжение. Повторы дают осколки.|Трофеї автоматично підсилюють спорядження. Повтори дають уламки.|Trophies automatically enhance gear. Duplicates give shards.|Trofea automatycznie wzmacniają ekwipunek. Duplikaty dają odłamki.|Trophäen verstärken Ausrüstung automatisch. Duplikate geben Splitter.
 q0x|Обычный|Звичайний|Common|Zwykłe|Normal
 q1x|Редкий|Рідкісний|Rare|Rzadkie|Selten
 q2x|Эпический|Епічний|Epic|Epickie|Episch
@@ -3065,7 +3064,7 @@ tr1|Перстень купца|Перстень купця|Merchant’s ring|Pi
 tr2|Сапоги странника|Чоботи мандрівника|Wayfarer boots|Buty wędrowca|Wanderstiefel
 tr3|Сова мудреца|Сова мудреця|Sage’s owl|Sowa mędrca|Eule des Weisen
 tr4|Алый плащ|Багряний плащ|Crimson cloak|Szkarłatny płaszcz|Purpurmantel
-tr5|Рукавицы кузнеца|Рукавиці коваля|Smith’s gloves|Rękawice kowala|Schmiedehandschuhe
+tr5|Закалка кузнеца|Гарт коваля|Smith’s tempering|Hart kowala|Schmiedehärtung
 tr6|Шлем стража|Шолом вартового|Guard helm|Hełm straży|Wachhelm
 tr7|Знак солнца|Знак сонця|Sun sigil|Znak słońca|Sonnenzeichen
 breath|Дракон набирает воздух. Следующий ответ огнём!|Дракон набирає повітря. Наступна відповідь вогнем!|The dragon inhales. Its next counter is fire!|Smok nabiera powietrza. Zaraz zionie ogniem!|Der Drache holt Luft. Gleich kommt Feuer!
@@ -3076,11 +3075,11 @@ classReset|После победы над драконом можно смени
 `.trim().split('\n')){const [key,...v]=rec.split('|');D[key]=v}
 const safeCount=n=>Number.isSafeInteger(n)&&n>0?Math.min(n,1e9):0
 s.loot=Array.from({length:8},(_,i)=>Math.min(4,safeCount(s.loot?.[i])))
-s.worn=Array.isArray(s.worn)?[...new Set(s.worn.filter(i=>Number.isInteger(i)&&s.loot[i]))].slice(0,3):[]
+// Older saves already hold every trophy tier in loot. Ignore the old selection.
 s.scales=safeCount(s.scales)
 s.shards=safeCount(s.shards)
 s.dry=Math.min(5,safeCount(s.dry))
-const boost=i=>s.worn.includes(i)?s.loot[i]:0
+const boost=i=>Math.min(4,safeCount(s.loot?.[i]))
 const charms=[2,8,5,8,1,2,4,4]
 const charmStat=i=>[t('bonusHit'),'⬡','HP','XP',t('defence'),t('work')+' ⬡','HP',t('fire')][i]
 const rarity=['#c5d1cf','#8acdfa','#d0a2ff','#ffd07f']
@@ -3341,14 +3340,19 @@ function relicStat183(i,q=s.loot[i]){
  if(i===5)return t('work')+' +'+charms[i]*q+' ⬡'
  return charmStat(i)+' +'+charms[i]*q+([1,3].includes(i)?'%':'')
 }
-function linked183(slot){
- return [6,5,2,3,1,-1][slot]
+// Each trophy enhances exactly one slot, even before the first gold purchase.
+function linked183(slot){return [6,5,2,3,1,7,0,4][slot]}
+function target184(i){
+ const slot=[0,1,2,3,4,5,6,7].find(j=>linked183(j)===i)
+ return slot===6?t('weapon'):slot===7?t('suit'):kitName180(slot)
 }
 function extra183(slot){
- const i=linked183(slot)
- if(i<0||!boost(i))return ''
- const bonus=slot===1?' · '+words('Всего','Разом','Total','Razem','Gesamt')+' +'+(kitLevel180(1)*2+boost(5)*2)+' ⬡':''
- return t('relics')+' · '+(i===5?'':t('tr'+i)+' ')+['','I','II','III','IV'][boost(i)]+' · '+relicStat183(i)+bonus
+ const i=linked183(slot),q=boost(i)
+ if(!q)return ''
+ const grade=['','I','II','III','IV'][q]
+ const title=t('tr'+i)
+ const included=slot===0||slot===1
+ return '◆ '+title+' '+grade+' · '+(included?words('из них','з них','included','w tym','davon')+' +'+charms[i]*q+(slot?' ⬡':' HP'):relicStat183(i))
 }
 function trophyStrip183(){
  if(!s.loot.some(Boolean)&&!s.vaultWins.some(Boolean))return
@@ -3358,23 +3362,11 @@ function trophyStrip183(){
   bagPage77='relics'
   followPage('bag')
  })
- go.innerHTML='<b>'+t('relics')+' · '+s.worn.length+'/3</b><span>'+t('amulets').split(' · ')[0]+' · '+Number(s.amulet>=0)+'/1 ›</span>'
- const slots=put65(box,'div','')
- for(let j=0;j<4;j++){
-  const amu=j===3,i=amu?s.amulet:s.worn[j],active=Number.isInteger(i)&&i>=0
-  const q=active?(amu?amuTier(i):boost(i)):0
-  const name=active?t((amu?'amu':'tr')+i):amu?t('amulets').split(' · ')[0]:t('relics')
-  const text=active?(amu?amuStat183(i):relicStat183(i)):''
-  const tile=put65(slots,'span','')
-  if(active){
-   tile.style.setProperty('--rare',rarity[q-1])
-   tile.innerHTML=(amu?amuIcon183(i):relicIcon(i))+'<b>'+['','I','II','III','IV'][q]+'</b>'
-  }else tile.textContent=amu?'◇':'+'
-  tile.setAttribute('aria-label',name+' '+text)
-  if(!art&&active)tile.textContent=name+' '+q
+ go.innerHTML='<b>'+t('relics')+' · '+s.loot.filter(Boolean).length+'/8</b><span>'+t('amulets').split(' · ')[0]+' · '+Number(s.amulet>=0)+'/1 ›</span>'
+ if(s.amulet>=0){
+  const line=put65(box,'aside','')
+  line.innerHTML=amuIcon183(s.amulet)+'<small>'+t('amu'+s.amulet)+' '+['','I','II','III'][amuTier(s.amulet)]+' · '+amuStat183(s.amulet)+'</small>'
  }
- for(const i of s.worn)put65(box,'small',t('tr'+i)+' · '+relicStat183(i))
- if(s.amulet>=0)put65(box,'small',t('amu'+s.amulet)+' · '+amuStat183(s.amulet))
  box.addEventListener?.('click',e=>{if(!go.contains(e.target))go.click()})
 }
 function amuCard(i,bagView){
@@ -3578,39 +3570,34 @@ function relicIcon(i){
 function relicPanel(forge){
  const qty=s.loot.filter(Boolean).length
  if(!qty)return
- if(forge&&!access64('temper'))return
- if(forge&&!s.loot.some(q=>q>0&&q<4&&s.g>=35*q*q&&s.shards>=q*2&&(q<3||s.scales)))return
- actions.insertAdjacentHTML('beforeend',heading('relics')+'<div class="wide stock"><span>'+t('wear')+' '+s.worn.length+'/3</span><span>'+t('dust')+' '+s.shards+'</span><span>'+relicIcon(8)+t('scale')+' '+s.scales+'</span></div><small class="wide">'+t(qty?'keepKit':'dropHint')+'</small>')
- if(!qty)return
- if(!forge&&s.worn.length===3)actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('fullKit')+'</small>')
+ const canForge=access64('temper')&&s.loot.some(q=>q>0&&q<4&&s.g>=35*q*q&&s.shards>=q*2&&(q<3||s.scales))
+ if(forge&&!canForge)return
+ actions.insertAdjacentHTML('beforeend',heading('relics')+'<div class="wide stock"><span>◆ '+qty+'/8</span><span>'+t('dust')+' '+s.shards+'</span><span>'+relicIcon(8)+t('scale')+' '+s.scales+'</span></div><small class="wide">'+t('keepKit')+'</small>')
+ if(!forge&&canForge)row('forge',t('temper'))
  for(let i=0;i<8;i++){
- const q=s.loot[i];if(!q)continue
- const epoch=render78,active=s.worn.includes(i),cost=35*q*q,shards=q*2,scale=q===3?1:0
- const item=document.createElement('button');item.dataset.id=(forge?'refine':'relic')+i;item.className='wide relic'+(active?' worn':'')
- const locked=forge?(q===4||s.g<cost||s.shards<shards||s.scales<scale):(!active&&s.worn.length>=3)
- const op=forge?q===4?'MAX':t('temper')+' · '+cost+' ⬡ · '+shards+' '+shard172(shards)+(scale?' · '+t('scale'):''):t(active?'unequip':'equipItem')
- item.hidden=forge&&locked;item.disabled=locked;item.style.setProperty('--rare',rarity[q-1])
- item.innerHTML=relicIcon(i)+'<span><b>'+(active?'✓ ':'')+t('tr'+i)+' · '+['','I','II','III','IV'][q]+'</b><small>'+t('q'+(q-1)+'x')+' · '+relicStat183(i)+(forge&&q<4?' → '+charms[i]*(q+1)+([1,3].includes(i)?'%':''):'')+'</small><em>'+op+'</em></span>'
- const slot=kitIds180.find(j=>linked183(j)===i)
- if(active&&slot!==undefined&&kitLevel180(slot)){
-  const info=put65(item,'small',(i===5?words('Аксессуар','Аксесуар','Accessory','Akcesorium','Accessoire'):kitName180(slot))+' · '+kitEffect180(slot,kitLevel180(slot)))
-  info.className='link183'
-  if(i===5)info.textContent+=' · '+words('Всего','Разом','Total','Razem','Gesamt')+' +'+(kitLevel180(1)*2+boost(5)*2)+' ⬡'
-  const copy=item.querySelector?.('span:not(.art182)')
-  if(copy)copy.insertBefore(info,copy.lastElementChild)
+  const q=boost(i);if(!q)continue
+  const epoch=render78,cost=35*q*q,shards=q*2,scale=q===3?1:0
+  const item=document.createElement(forge?'button':'div')
+  item.dataset.id=(forge?'refine':'relic')+i
+  item.className='wide relic enhanced184'
+  const locked=q===4||s.g<cost||s.shards<shards||s.scales<scale
+  const op=q===4?'MAX':(forge?t('temper'):t('forge'))+' · '+cost+' ⬡ · '+shards+' '+shard172(shards)+(scale?' · '+t('scale'):'')
+  item.style.setProperty('--rare',rarity[q-1])
+  const next=q<4?' → +'+charms[i]*(q+1)+([1,3].includes(i)?'%':i===5?' ⬡':''):''
+  const source=t('tr'+i)
+  item.innerHTML=relicIcon(i)+'<span><b>'+source+' · '+['','I','II','III','IV'][q]+'</b><small>'+t('q'+(q-1)+'x')+' · '+relicStat183(i)+(forge?next:'')+'</small><small class="link183">◆ '+target184(i)+'</small><em>'+op+'</em></span>'
+  if(forge){
+   item.hidden=item.disabled=locked
+   item.onclick=()=>{
+    if(epoch!==render78||item.disabled||s.dead||s.e||s.place!=='forge'||s.room||moving||boost(i)!==q)return
+    clock()
+    if(!access64('temper')||q>=4||s.g<cost||s.shards<shards||s.scales<scale)return
+    s.g-=cost;s.shards-=shards;s.scales-=scale;s.loot[i]++
+    s.msg='reward';s.detail=target184(i)+' · '+relicStat183(i);render()
+   }
+  }
+  actions.append(item)
  }
- item.onclick=()=>{
- if(epoch!==render78||item.disabled||s.dead||s.e||s.loot[i]!==q||s.place!==(forge?'forge':'bag'))return
- clock();if(forge){
- if(q>=4||s.g<cost||s.shards<shards||s.scales<scale)return
- s.g-=cost;s.shards-=shards;s.scales-=scale;s.loot[i]++
- }else if(s.worn.includes(i))s.worn=s.worn.filter(n=>n!==i)
- else if(s.worn.length<3)s.worn.push(i)
- s.h=Math.min(s.h,max());s.msg=s.place;s.detail='';render()
- }
- actions.append(item)
- }
- if(!forge&&s.loot.some(q=>q>0&&q<4&&s.g>=35*q*q&&s.shards>=q*2&&(q<3||s.scales)))row('forge',t('temper'))
 }
 const capacity=()=>1+Math.floor(s.tav/5)+s.inHall
 // Regulars retain their seats. Extra capacity competes for the same passing travellers.
@@ -6427,7 +6414,7 @@ function identity70(){
 function hero(){
  const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]
  const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,home167(),petView163[activePet163()])
- const equipment=['w','a'].map(k=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b></div>').join('')
+ const equipment=['w','a'].map((k,j)=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b>'+(extra183(6+j)?'<small class="gem184">'+extra183(6+j)+'</small>':'')+'</div>').join('')
  actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong><small class="rank172">'+t(classes[s.c])+' · '+t('rank')+'</small>'+titles71()[rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins"><b class="dragonTotal183">'+words('Повержено драконов','Здолано драконів','Dragons defeated','Pokonane smoki','Besiegte Drachen')+' · '+s.k+'</b>'+(next?dragonGoal162(next):l75('top'))+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
  if(art){
   const scene=actions.lastChild?.querySelector?.('.stage72')
@@ -6486,8 +6473,8 @@ function bag(){
  }
  section('gear',words('Экипировка','Спорядження','Gear','Ekwipunek','Ausrüstung'),()=>{
   const wornIcon=k=>art?'<i role="button" tabindex="0" aria-label="'+t('tryon')+' · '+gearName(k,dressed(k))+'" class="gear140" data-view176="'+k+'">'+sprite(k,dressed(k),s.r,s.sex70,rankIndex(),s.c,dressed('w'))+'</i>':''
-  line(wornIcon('w')+gearName('w',dressed('w')),t('weapon')+' +'+s.w*4)
-  line(wornIcon('a')+gearName('a',dressed('a')),t('defence')+' +'+s.a*2)
+  line(wornIcon('w')+'<span>'+gearName('w',dressed('w'))+(extra183(6)?'<small class="gem184">'+extra183(6)+'</small>':'')+'</span>',t('weapon')+' +'+s.w*4)
+  line(wornIcon('a')+'<span>'+gearName('a',dressed('a'))+(extra183(7)?'<small class="gem184">'+extra183(7)+'</small>':'')+'</span>',t('defence')+' +'+s.a*2)
   kitPanel180()
   trophyStrip183()
  })
@@ -9365,7 +9352,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.8.3',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.8.4',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }

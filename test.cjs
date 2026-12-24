@@ -10,7 +10,7 @@ const tap=id=>{let e=btn(id);assert(e&&!e.disabled,id);e.onclick()}
 Object.assign(s,{q:11,k:0,x:0,l:1,r:0,e:{h:1,type:'wolf',full:10}})
 hit();assert.equal(s.x,14);assert.equal(s.loot[0],1);assert(s.detail.includes('Ікло'))
 let before=s.g;openPage('tasks');tap(chapterReady()?'claimLight':'quest');assert.equal(s.g,before+100);assert.equal(s.q,2)
-openPage('bag');tap('relic0');assert.equal(boost(0),1)
+openPage('bag');assert(!btn('relic0').onclick);assert.equal(boost(0),1)
 s.e={type:'wolf',h:100};let hp=s.h;hit();assert.equal(s.familiar,0);assert.equal(s.e.h,85);s.e=null
 for(let i=0;i<5;i++)takeLoot('wolf',false)
 assert.equal(s.loot[1],1)
@@ -18,17 +18,17 @@ for(let i=0;i<5;i++)takeLoot('wolf',false)
 assert.equal(s.shards,1)
 s.loot.fill(1);s.g=1000;s.shards=12;openPage('forge');assert(!btn('refine7'));s.k=2
 for(let lang=0;lang<5;lang++){L.value=lang;openPage('bag');openPage('forge');assert(btn('refine7'))}
-s.k=0;L.value=1;openPage('bag');tap('relic2');tap('relic6');assert.equal(max(),44);assert(btn('relic1').disabled)
-s.h=max();tap('relic6');assert.equal(s.h,40);tap('relic5')
+s.k=0;L.value=1;openPage('bag');assert.equal(max(),44);assert.equal(boost(1),1)
+s.h=max();assert.equal(boost(5),1);assert.equal(boost(6),1)
 s.k=2;openPage('forge');s.jobs=4;s.smith=0;tap('work');assert.equal(s.g,1007)
 tap('refine0');tap('refine0');assert(btn('refine0').disabled)
 s.k=0;s.e={b:true,h:200,type:'ogre',phase:2,full:200};render();assert($('notice').textContent.includes('Полум’я'))
 tap('shield');tap('attack');assert.equal(s.guard,1);assert(!danger())
-s.e.h=1;tap('attack');assert.equal(s.scales,1);assert.equal(s.q,2);assert(freeRace());assert.equal(s.worn.length,3)
+s.e.h=1;tap('attack');assert.equal(s.scales,1);assert.equal(s.q,2);assert(freeRace());assert(s.loot.every((q,i)=>q===boost(i)))
 openPage('hero');tap(classes[1]);assert.equal(s.c,1)
 s.k=2;s.g=500;openPage('forge');tap('refine0');assert.equal(boost(0),4);assert.equal(s.scales,0);assert.equal(s.shards,0);assert.equal(s.g,185)
 assert(!btn('refine0'));s.tav=1;s.rate=5;let chance=visitChance();s.rate=15;assert(visitChance()<chance)
-console.log('PASS loot, duplicates, equip limit, health clamp, forge, scale, breath, quest, class, tavern')
+console.log('PASS loot, duplicates, automatic enhancements, health, forge, scale, breath, quest, class, tavern')
 })
 // The seeded campaign also depends on hourly weather and town rotations.
 const wallClock79=Date.now
@@ -2529,8 +2529,8 @@ test(function menuAndTurns77(){
  assert.deepEqual(tabs.map(t=>t.dataset.bag77),['gear','stock','relics','gifts'])
  tabs[2].onclick()
  const relic=actions.children.find(el=>el.dataset.id==='relic0')
- assert.equal(relic.dataset.fold74,'no');relic.onclick()
- assert(s.worn.includes(0));assert.equal(bagPage77,'relics')
+ assert.equal(relic.dataset.fold74,'no');assert(!relic.onclick)
+ assert.equal(boost(0),1);assert.equal(bagPage77,'relics')
  console.log('PASS 15 starting turns, preserved saves, first level with XP, 30 chat ranks, estate, crew and bag tabs')
 })
 
