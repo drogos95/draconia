@@ -2605,11 +2605,11 @@ test(function lands14Test(){
   for(let sex=0;sex<2;sex++){
    Object.assign(s,{r,k:milestones[k],sex70:sex})
    const frame=doll71(r,sex,0,0)
-   assert(frame.includes(lands14[r])&&frame.includes(point14(k))&&frame.includes(titles71(sex)[k]+' · '))
-   scenes.add(lands14[r]+point14(k))
+   assert(frame.includes(look15(r,k))&&frame.includes(scenes15[r][+(k>=2)])&&frame.includes(titles71(sex)[k]+' · '))
+   scenes.add(look15(r,k))
    for(const p of ['hero','estate']){
     s.place=p;s.room='';personalLand14()
-    assert.equal($('banner').dataset.land14,'yes')
+    assert.equal($('banner').dataset.land14,p==='hero'?'':'yes');assert.equal($('banner').dataset.profile15,p==='hero'?'yes':'')
    }
   }
  }

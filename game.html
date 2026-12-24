@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.4.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.5.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,#213532,#0c1415 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:#101b1cf7;z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid #baa16a42;padding-top:env(safe-area-inset-top)}
@@ -1142,10 +1142,24 @@ html[data-race140] #main64 .taproom>summary:focus-visible{outline:2px solid var(
 .stage72 .hand .relic140{width:auto;height:81%;max-width:100%;filter:drop-shadow(0 0 3px #fff4d455)}
 .stage72 .hand .relic140.job2{height:69%}
 #main64[data-page74=hero] #banner[data-land14=yes]:before{height:auto;aspect-ratio:1.8;inset:50% 0 auto;transform:translateY(-50%)}
+#banner[data-profile15=yes]{min-height:0!important;height:auto!important;background:none!important;padding:6px 16px!important;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#banner[data-profile15=yes]:before,#banner[data-profile15=yes]:after{display:none!important}
+#banner[data-profile15=yes] #title{margin:0;font-size:19px}
+#banner[data-profile15=yes] #over{margin:0;font-size:11px;letter-spacing:1px}
+.doll.stage72[data-race]:before{inset:0;filter:brightness(var(--tone15));background-size:var(--scale15);background-position:var(--point72);background-repeat:no-repeat}
+.doll.stage72 .figure72{filter:drop-shadow(0 4px 3px #100a07a8) drop-shadow(-2px 0 3px var(--light15))}
+.stage72 .spark15{position:absolute;bottom:9%;left:18%;width:3px;height:3px;border-radius:50%;pointer-events:none;background:#ffeab0;box-shadow:11px 6px 5px 2px var(--light15),-7px -9px 3px var(--light15),20px -18px 2px #ffe29c;opacity:0}
+@keyframes camp15{0%{opacity:0}35%{opacity:.95}100%{transform:translate(16px,-48px);opacity:0}}
+@media(prefers-reduced-motion:no-preference){html[data-motion=yes] .profile .spark15{animation:camp15 4.3s infinite ease-out}}
+#tabletop[data-screen=road15]{border:1px solid #a88d54;background:linear-gradient(150deg,#213b39,#0b171c 65%);padding:18px}
+#tabletop[data-screen=road15] p{font:18px/1.47 Georgia,serif;color:#fff0d2;margin:12px 0}
+#tabletop[data-screen=road15] button:not(:first-of-type){white-space:normal;text-align:left;min-height:44px;padding:12px}
+#tabletop[data-screen=road15] small{line-height:1.45;color:#c3ddd3}
+.sheet71 .camp15,#tabletop[data-screen=road15] .camp15{width:100%;height:clamp(94px,18vh,170px);border-radius:10px;background-size:var(--scale15);background-position:var(--point72)}
 </style>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=dayTimer63 style="margin:16px 0"></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.4.0 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.5.0 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2491,7 +2505,7 @@ function advanceJob(k){
  if(++a.n<jobGoal(k)){s.detail+='\n'+pname(a.id)+' · '+jobText(a.id,a.n);return}
  if(k===2)s.p++;else s.g+=k===1?8:16
  s.detail+='\n✓ '+pname(a.id)+' · '+jobPrize(k)
- s.favorDone=s.day;delete s.favor;learning64(4)
+ remember15(a.id,'job');s.favorDone=s.day;delete s.favor;learning64(4)
 }
 function jobLink(){
  const a=activeJob()
@@ -2530,7 +2544,7 @@ function townsfolk(){
  btn('trade',t('buyPotion')+' · '+price+' ⬡',daily('trade')||s.g<price)+
  btn('gift',words('Подарить зелье','Подарувати зілля','Gift potion','Podaruj eliksir','Trank schenken')+' +1',daily('gift')||!s.p)+
  (s.tav?btn('invite',words('Пригласить в таверну','Запросити до таверни','Invite to inn','Zaproś do karczmy','Ins Gasthaus einladen'),!friend||daily('invite')):'')
- wrap.innerHTML='<div class="social"><div class="bio">'+portraitNPC(i)+'<div>'+who(i)+'<small>'+t(races[folkRace[i]])+' · '+cities[i%5][+L.value]+'</small><small>'+t('wardrobe')+' · '+outfits[i][+L.value]+'</small><strong>♦ '+friendship+'</strong></div>'+btn('close','×')+'</div><p role="status">'+(reply||'«'+people[i][2+(+L.value)]+'»')+'</p>'+(!playing&&canOffer(i)?'<div class="favor">'+jobText(i,0)+' · '+t('autoJob')+btn('accept',t('acceptJob')+' ›')+'</div>':'')+'<div class="meet">'+options+'</div><small>'+words('Действия обновятся с новым днём','Дії відновляться з новим ігровим днем','Actions reset each game day','Akcje wracają z nowym dniem','Aktionen werden jeden Spieltag erneuert')+'</small></div>'
+ wrap.innerHTML='<div class="social"><div class="bio">'+portraitNPC(i)+'<div>'+who(i)+'<small>'+t(races[folkRace[i]])+' · '+cities[i%5][+L.value]+'</small><small>'+t('wardrobe')+' · '+outfits[i][+L.value]+'</small><strong>♦ '+friendship+'</strong></div>'+btn('close','×')+'</div><p role="status">'+(reply||recall15(i)||'«'+people[i][2+(+L.value)]+'»')+'</p>'+(!playing&&canOffer(i)?'<div class="favor">'+jobText(i,0)+' · '+t('autoJob')+btn('accept',t('acceptJob')+' ›')+'</div>':'')+'<div class="meet">'+options+'</div><small>'+words('Действия обновятся с новым днём','Дії відновляться з новим ігровим днем','Actions reset each game day','Akcje wracają z nowym dniem','Aktionen werden jeden Spieltag erneuert')+'</small></div>'
 }
 function interact(k){
  if(s.dead||s.e||s.place!=='square'||moving)return
@@ -2553,11 +2567,12 @@ function interact(k){
  const pool=s.l<2?[1,2,4]:[0,1,2,3,4]
  if(first||!reply)rumorIndex=Math.floor(Math.random()*pool.length)
  else rumorIndex=(rumorIndex+1)%pool.length
+ if(first&&recall15(i)){reply=recall15(i);return render()}
  const g=pool[rumorIndex]
  reply='«'+t('gossip'+g)+'» '+(rel.xp>=2?words('Для друзей зелья по 8.','Для друзів зілля по 8.','Friends pay 8 for potions.','Dla przyjaciół eliksiry po 8.','Tränke für Freunde kosten 8.'):first?'♦ +1':'')
  }else if(k==='trade'&&rel.trade!==s.day&&s.g>=price){s.g-=price;s.p++;rel.trade=s.day;reply=t('potion')+' +1 · −'+price+' ⬡'}
- else if(k==='gift'&&rel.gift!==s.day&&s.p>0){s.p--;rel.gift=s.day;rel.xp++;reply=t('potion')+' −1 · ♦ +1'}
- else if(k==='invite'&&s.tav&&friend&&rel.invite!==s.day){const net=welcomeGuests(1);rel.invite=s.day;reply=t('guests')+' +1 · '+t('income')+' +'+net+' ⬡'}
+ else if(k==='gift'&&rel.gift!==s.day&&s.p>0){s.p--;rel.gift=s.day;remember15(i,'gift');rel.xp++;reply=t('potion')+' −1 · ♦ +1'}
+ else if(k==='invite'&&s.tav&&friend&&rel.invite!==s.day){const net=welcomeGuests(1);rel.invite=s.day;remember15(i,'inn');reply=t('guests')+' +1 · '+t('income')+' +'+net+' ⬡'}
  else if(k==='duel'&&rel.duel!==s.day){playing=true;reply=words('Камень, ножницы, бумага. Победа даёт 5 монет.','Камінь, ножиці, папір. За перемогу отримаєш 5 монет.','Rock, scissors, paper. Win 5 coins.','Kamień, nożyce, papier. Wygraj 5 monet.','Stein, Schere, Papier. Gewinn: 5 Münzen.')}
  else if(playing&&/^pick[012]$/.test(k)&&rel.duel!==s.day){
  const their=Math.floor(Math.random()*3),mine=+k.slice(4),win=(their-mine+3)%3===1
@@ -3855,7 +3870,7 @@ function pastimeLink(parent=actions){
  if(!tableFree())return
  const el=document.createElement('button')
  el.className='row wide';el.dataset.id='pastime'
- el.innerHTML=icon('pastime')+'<span><b>'+t('pastime')+'</b><small>'+t('freePlay')+'</small></span><i>›</i>'
+ el.innerHTML=icon('pastime')+'<span><b>'+t('pastime')+'</b><small>'+caption15()+'</small></span><i>›</i>'
  el.onclick=()=>{if(!tableFree()||$('tabletop').open)return;tableMenu();$('tabletop').showModal()}
  parent.append(el)
 }
@@ -3875,12 +3890,171 @@ function tablePage(title){
  add('button','×','tableClose',()=>{box.close();render()}).setAttribute('aria-label',t('close'))
  return add
 }
+// The same soul crosses lives. No combat, economy, clock or ranking writes.
+const costs15=[1,1,2,3,4,6,8]
+function campPic15(el,r,level){
+ const [image,size,pos]=view15(r,Math.min(6,level))
+ el.className='camp15';el.style.backgroundImage=image;el.style.setProperty('--scale15',size);el.style.setProperty('--point72',pos)
+}
+const stages15=['Намет','Табір','Хатина','Дім','Маєток','Фортеця','Замок','Королівство']
+const beasts15=['Ворон','Вовченя','Бісеня','Дракончик']
+const scenesRoad15=['Розбите колесо','Ключ без дверей','Гість у шкаралупі','Шість відбитків','Податок на чудеса','Брама без варти']
+const forms15=[
+ ['На міській печатці знайомий почерк. Твоя рука сама виводить забутий підпис.','Підписати грамоту','Міський архів відкриває книгу з твоїм ім’ям на кожній сторінці.'],
+ ['Дуб шепоче ім’я того, хто вирізав першу руну. Воно твоє.','Відповісти дубові','З коріння виринає ключ від саду, який ти колись посадив у чужій подобі.'],
+ ['Твій пульс збігається з ударами ковадла під горою.','Викувати відсутню ланку','Майстер упізнає твій удар молота й повертає родове тавро.'],
+ ['Старий барабан скликає загін, який присягав тобі в іншому житті.','Вибити ритм перемир’я','Загони з обох берегів складають барабани в перший міст.'],
+ ['Побачивши роги, священник збирає валізу. «Знов перевірка знизу?»','Запропонувати придбати храм','Він продає тобі дзвін. Чек виписаний на твоє ім’я за сто років до народження.'],
+ ['Ти не відбиваєшся в озері. Зате з води дивиться колишнє обличчя.','Обмінятися спогадами','Відображення дарує тобі свій останній схід сонця.']
+]
+const memories15={gift:'Твоє зілля врятувало мене в дорозі.',inn:'Досі згадую той вечір у твоїй таверні.',job:'Ти тримаєш слово. Я пам’ятаю виконане доручення.',wheel:'Без тебе мій віз досі стояв би в багнюці.',trail:'Я пам’ятаю, як ти пішов слідом за злодієм. Колесо довелось лагодити самій.',mercy:'Ти дав мені другий шанс біля мосту. Тепер я охороняю його.',jail:'Після тієї ночі у в’язниці я навчився ходити без брязкоту ключів.',bell:'Твій дзвін досі кличе нас до брами.',garden:'Під нашою яблунею вже ночують подорожні.'}
+function remember15(i,key){
+ const rel=s.bonds[i]??={xp:0}
+ const past=Array.isArray(rel.past15)?rel.past15:[]
+ rel.past15=[...past.filter(x=>x.key!==key),{key,r:s.r,d:s.day}].slice(-5)
+}
+function recall15(i){
+ const past=s.bonds[i]?.past15,m=past?.at?.(-1)
+ if(!m||!Object.hasOwn(memories15,m.key))return ''
+ return '«'+(m.r!==s.r?'Інше обличчя, та голос той самий. ':'')+memories15[m.key]+'»'
+}
+function caption15(){
+ const a=s.road15
+ return (scenesRoad15[a?.chapter||0]||'Вогні за брамою')+' · без ходів'
+}
+function start15(){
+ if(!tableFree())return
+ const box=$('tabletop')
+ s.road15??={chapter:0,origin:s.r,forms:1<<s.r,marks:0,home:0,build:0,log:[],trials:0}
+ s.road15.page='plot'
+ journey15();if(!box.open)box.showModal()
+}
+function journey15(){
+ const a=s.road15,box=$('tabletop')
+ table79=-1
+ const add=tablePage(a.page==='camp'?'Вогні за брамою':a.page==='walk'?'Вільна стежка':a.page==='book'?'Книга вогню':caption15())
+ box.dataset.screen='road15'
+ const note=x=>add('small',x),say=x=>add('p',x)
+ const log=x=>{a.log=[x,...a.log].slice(0,12)}
+ function act(id,label,fn){
+  add('button',label,'journey'+id,()=>{const day=s.day;clock();if(day!==s.day)return journey15();fn();if(a.page)journey15();else{saveRoads();tableMenu()}})
+ }
+ const page=(id,label)=>act(id,label,()=>{a.page=id;a.reply=''})
+ const raceName=i=>t(races[i])
+ function memory(i,key){remember15(i,key);log(pname(i)+' · '+memories15[key])}
+ function choice(id,label,fn){
+  act(id,label,()=>{fn();a.chapter++;a.build++;a.lastDay=s.day;if(a.chapter===6)a.page='camp'})
+ }
+ if(a.before!=null&&a.chapter>0){
+  note('Раніше · '+raceName(a.before)+' → '+raceName(s.r))
+  say('Рута завмирає. «Покажи долоню… Та сама мітка! Я впізнала б тебе й у подобі гусака».')
+  act('recognize','Розповісти про переродження',()=>{log(raceName(a.before)+' → '+raceName(s.r)+' · мітка залишилася');delete a.before})
+ }else if(a.page==='plot'&&a.chapter<6){
+  note('Розділ '+(a.chapter+1)+' з 6 · '+stages15[a.home]+' · доля залежить від вибору')
+  if(a.chapter===0){
+   say('На мосту перекинувся віз Рути. Між дошками блимає яйце, а хлопець у чужих чоботях тікає з ключем. «Лови! Тільки не яйце!»')
+   choice('wheel','Витягнути Руту з-під воза',()=>{a.help=true;memory(0,'wheel')})
+   choice('chase','Наздогнати хлопця',()=>{a.help=false;memory(0,'trail')})
+  }else if(a.chapter===1){
+   say(a.help?'Рута показує короткий шлях. Під мостом Крук гріє руки над порожнім казанком.':'Хлопець перечіплюється через завеликі чоботи. Це Крук. З мосту долинає сердите бурчання Рути.')
+   say('«Ключ від сиротинця. Вони замкнули його ззовні». На ключі вигравірувано твою мітку.')
+   choice('mercy','Повірити Крукові й відчинити двері разом',()=>{a.mercy=true;memory(11,'mercy')})
+   choice('jail','Покликати варту й забрати ключ',()=>{a.mercy=false;memory(11,'jail')})
+  }else if(a.chapter===2){
+   say((a.mercy?'Крук виводить малечу.':'Варта звільняє дітей і забирає Крука.')+' Яйце розколюється на чотири тіні. Лише одна стане твоїм супутником.')
+   beasts15.forEach((x,i)=>choice('pet'+i,x+' · '+['підказує шлях','читає сліди','розуміє жарти духів','освітлює руїни'][i],()=>{a.pet=i;log('Зі шкаралупи виринає '+x)}))
+  }else if(a.chapter===3){
+   say('На дверях шість слідів однієї долоні. Клятва звучить мовою твого теперішнього народу.')
+   say(forms15[s.r][0])
+   choice('mark',forms15[s.r][1],()=>{a.marks|=1<<s.r;log(forms15[s.r][2])})
+   choice('seal','Залишити двері відчиненими для інших',()=>{a.open=true;log('Прихисток для всіх подоб')})
+  }else if(a.chapter===4){
+   say(a.open?'За тобою заходить ціла черга змерзлих духів.':a.log[0])
+   say('Збирач податків вимагає мито за диво. «Птахів не рахуємо, але якщо дихає вогнем — то вже кузня».')
+   choice('bell','Оголосити табір храмом',()=>{a.bell=true;memory(1,'bell')})
+   choice('garden','Посадити яблуню й записати духів садівниками',()=>{a.bell=false;memory(1,'garden')})
+  }else{
+   say((a.mercy?'Крук тримає браму проти тіней.':'Крук утік із в’язниці й вимагає ключ в обмін на допомогу.')+(a.help?' Рута приводить караван.':' Віз Рути досі на мосту.')+(a.bell?' За стінами б’є дзвін.':' Духи ховають дітей у саду.'))
+   choice('gate',a.mercy?'Довірити Крукові варту':'Повернути Крукові ключ',()=>{a.guard=true;log(a.mercy?'Варта Крука врятувала міст':'Примирення біля брами');remember15(11,'mercy')})
+   choice('boat',a.help?'Вивезти дітей караваном':'Переправити дітей плотом',()=>{a.guard=false;log(a.help?'Дорога Рути':'Братство ріки')})
+  }
+  page('camp','До табору · дощок '+a.build)
+ }else if(a.page==='book'){
+  if(a.pet!=null)note(beasts15[a.pet]+' · '+['показує шлях у лісі','винюхує прохід у руїнах','бачить хитрощі на тренуванні','відгадує загадки привидів'][a.pet])
+  for(const i of [0,1,11])if(recall15(i))note(pname(i)+' · '+recall15(i))
+  note('Перша подоба · '+raceName(a.origin)+' · печатки '+bitCount(a.marks)+'/6')
+  races.forEach((_,i)=>{if(a.forms&(1<<i))note(raceName(i)+(a.marks&(1<<i)?' ✓':''))})
+  for(const x of a.log)say(x)
+  page('camp','‹ До вогню')
+ }else if(a.page==='walk'){
+  if(a.reply)say(a.reply)
+  if(a.trial!=null){
+   const puzzles=[
+    ['Полювання','Після дощу на глині лишилися парні копитця. Далі суха трава прим’ята до струмка.',['Стежити за гіллям','Іти до води','Шукати пір’я'],1,'Козуля виводить тебе до схованки лісника.'],
+    ['Руїни','Руна велить пройти крізь те, що росте, коли сонце сідає.',['Тінь','Ворота','Дим'],0,'За тінню від стіни є ціла вулиця.'],
+    ['Тренування','Суперник стомився, проте зумисне залишив бік відкритим.',['Кинутись уперед','Заплющити очі','Виманити його хибним рухом'],2,'Вчитель вклоняється. Тепер твоя черга викладати.'],
+    ['Нічна зустріч','Привид просить назвати те, що можна віддати й дотримати.',['Обіцянку','Чобіт','Мідяк'],0,'Привид обіцяє повернути лівий чобіт.'],
+    ['Підземелля','На стіні ключі з двома, трьома та п’ятьма зубцями. Далі сума двох останніх.',['Сім','Вісім','Десять'],1,'У скрині лежить перше перо літописця.']]
+   const q=puzzles[a.trial]
+   note(q[0]);say(q[1])
+   if(a.pet!=null&&(a.pet===a.trial%4||bitCount(a.trials)+(a.care||0)>=6))note(beasts15[a.pet]+' підказує · '+q[2][q[3]])
+   q[2].forEach((x,i)=>act('answer'+i,x,()=>{
+    if(i!==q[3]){a.reply='Не спрацювало. Спробуй інакше.';return}
+    a.reply=q[4];if(!(a.trials&1<<a.trial)){a.trials|=1<<a.trial;a.build++;log(q[4])}delete a.trial
+   }))
+  }else{
+   ;['Полювання','Руїни','Тренування','Зустріч','Підземелля'].forEach((x,i)=>act('trail'+i,x+(a.trials&1<<i?' ✓':' · +1 дошка'),()=>{a.trial=i;a.reply=''}))
+  }
+  page('camp','‹ До вогню')
+ }else{
+  const cost=costs15[a.home]
+  if(art)campPic15(add('div',''),s.r,a.home)
+  note(stages15[a.home]+' · дощок '+a.build+(a.pet!=null?' · '+beasts15[a.pet]:''))
+  if(a.chapter===6)say((a.guard?'Крук тримає варту.':a.help?'Рута водить каравани.':'Діти заснували Братство ріки.')+(a.bell?' Щовечора лунає дзвін.':' Сад приймає мандрівників.'))
+  if(a.chapter<6)page('plot','Продовжити · '+scenesRoad15[a.chapter])
+  if(a.reply)say(a.reply)
+  if(a.pet!=null){
+   const grown=bitCount(a.trials)+(a.care||0)
+   const animal=beasts15[a.pet]
+   note(animal+' · '+(grown<2?'маля':grown<6?'слідопит':'вірний провідник'))
+   if(a.fed!==s.day&&grown<6)act('tend',['Навчити ворона свистіти','Погратися з вовченям','Розповісти бісеняті небилицю','Навчити дракончика запалювати вогонь'][a.pet],()=>{
+    a.fed=s.day;a.care=(a.care||0)+1;a.reply=animal+' тепер довіряє тобі більше.'
+   })
+  }
+  if(cost>a.build)note('Далі · '+stages15[a.home+1]+' · потрібно дощок '+cost+'. Обирай Вільну стежку або інші розваги. До 3 дощок за перемоги в іграх на ігровий день.')
+  if(a.build>=cost)act('build','Збудувати · '+stages15[a.home+1]+' · дощок '+cost,()=>{a.build-=cost;a.home++;a.reply='Готово · '+stages15[a.home]})
+  if(a.chapter>=4&&!(a.marks&1<<s.r)){
+   say(forms15[s.r][0]);act('echo',forms15[s.r][1],()=>{a.marks|=1<<s.r;a.reply=forms15[s.r][2];log(a.reply)})
+  }
+  const news=[
+   ['Розлилася ріка. Кому віддати човен?','Рута','Крук','Караван привіз хліб','Варта врятувала переправу'],
+   ['На площі зникла тінь ратуші.','Шукати під ліжком мера','Розпитати духів','Мер повернув навіть зайву тінь','Духи відкрили театр тіней'],
+   ['З гір котиться грім. Під мостом дракон.','Дати йому ім’я','Влаштувати концерт','Дракон став листоношею','У місті з’явився басист'],
+   ['До брами стукає нічний караван.','Запросити під дах','Запалити маяк','На площі відкрився нічний базар','До міста повернулись рибалки']]
+  const event=news[s.day%news.length]
+  if(a.decision)note('Вісті · '+a.decision)
+  if(a.chapter===6&&!a.guard&&!a.mercy&&a.rivalDay!==s.day){
+   say(a.rival?'Крук знову зібрав зграю. На мосту вимагають мито.':'На воротах записка від Крука. «Ти замкнув мене в клітці. Твоя черга».')
+   act('parley','Запросити Крука за спільний стіл',()=>{a.guard=true;a.rival=false;memory(11,'mercy');a.reply='Крук знімає каптур. Міст знову вільний.'})
+   act('rival','Провести караван в обхід',()=>{a.rival=true;a.rivalDay=s.day;a.reply='Сьогодні караван у безпеці. Крук зник у тумані.'})
+  }
+  if(a.newsDay!==s.day){say(event[0]);for(let i=1;i<=2;i++)act('news'+i,event[i],()=>{a.lastDay=a.newsDay=s.day;if(a.home<7)a.build++;a.decision=event[i+2];log(a.decision);a.reply=''})}
+  page('walk','Вільна стежка · '+bitCount(a.trials)+'/5')
+  if(a.chapter===6&&a.marks===63)note('✦ Шість облич, одна душа · усі народи визнали варту брами.')
+  page('book','Спогади · '+bitCount(a.marks)+'/6 печаток')
+ }
+ act('exit','‹ Інші розваги',()=>{a.page='';a.reply=''})
+ saveRoads()
+}
+
 function tableMenu(){table79=-1;
+ if(s.road15?.page&&tableFree())return journey15()
+
  const add=tablePage(t('pastime'))
  $('tabletop').dataset.screen='menu'
  $('tabletop').dataset.day=String(s.day)
  if(s.turns&&s.place!=='tavern')add('button',t('wild')+' · '+s.turns+'/'+dailyTurns77,'resumeWild',()=>{$('tabletop').close();openPage('wild')})
- add('small',t('freePlay'))
+ add('small',t('freePlay'));add('button',caption15(),'road15',()=>start15())
  function section(key,items){
  const el=add('details','',key)
  el.setAttribute('name','pastimeSections')
@@ -3944,6 +4118,8 @@ function tableWin(i,round){
  if(!round||round!==(i>=2?s.hobbyRounds[i]:i?s.runesGame:s.pairsGame))return
  clock()
  s.tableWins[i]++
+ const camp=s.road15,wood=camp&&camp.home<7&&(camp.woodDay!==s.day||camp.paid<3)
+ if(wood){camp.build++;camp.paid=camp.woodDay===s.day?camp.paid+1:1;camp.woodDay=s.day}
  if(!round.helped&&(!s.tableBest[i]||round.steps<s.tableBest[i]))s.tableBest[i]=round.steps
  const paid=tablePaid()
  s.tableDay=s.day;s.tablePaid=Math.min(3,paid+1)
@@ -3953,7 +4129,7 @@ function tableWin(i,round){
  else s.pairsGame=null
  render()
  const add=tablePage(t(tableKeys[i]))
- add('h3','✦ '+t('victory')+(paid<3?' · +5 ⬡':''))
+ add('h3','✦ '+t('victory')+(paid<3?' · +5 ⬡':'')+(wood?' · +1 дошка':''))
  add('p',t('playSteps')+' '+round.steps+(round.helped?' · '+t('playHint')+' ✓': ' · '+t('playBest')+' '+s.tableBest[i]))
  if(albumRanks.includes(s.tableWins[i]))add('p','✦ '+albumItems(i).at(-1)+' · '+t('level')+' '+albumSize(i))
  const opened=tableTotal()+1
@@ -4869,7 +5045,7 @@ function hub64(){
  if(suggest?.key==='pastime'&&townList.lastChild?.dataset.id==='pastime'){townList.lastChild.dataset.suggest='yes';marked=true}
  }
  if(ready()||s.l===15&&s.turns)entry(townList,'yard',ready()?t('ready'):t('level')+' 15')
- const rest=refillHint()||(s.tav&&s.cash?t('collect')+' · '+s.cash+' ⬡':s.h<max()||s.m<3?restLabel67():s.tav?houseName():started()?t('pubBoard'):'')
+ const rest=refillHint()||(!s.road15&&s.turns&&s.k===0?'Пригода без ходів':s.tav&&s.cash?t('collect')+' · '+s.cash+' ⬡':s.h<max()||s.m<3?restLabel67():s.tav?houseName():started()?t('pubBoard'):'')
  entry(townList,'tavern',rest,t('tavern'),!refillHint()&&s.tav&&s.cash?visitTill74:undefined)
  if(!started()){
  entry(townList,'market',t('weapon')+' · '+t('suit'))
@@ -4938,7 +5114,7 @@ function point14(rank){
 }
 function personalLand14(){
  const bar=$('banner'),main=$('main64'),enabled=art&&!s.e&&!s.dead&&(s.place==='hero'||s.place==='estate'&&s.room!=='land')
- bar.dataset.land14=enabled?'yes':''
+ bar.dataset.profile15=s.place==='hero'&&!s.e&&!s.dead?'yes':'';bar.dataset.land14=enabled&&s.place!=='hero'?'yes':''
  if(!enabled){main.style.setProperty('--gem14','');main.style.setProperty('--veil14','');return}
  const r=s.r,rank=rankIndex()
  bar.style.setProperty('--land14',lands14[r])
@@ -4947,11 +5123,23 @@ function personalLand14(){
  main.style.setProperty('--gem14',gems14[r])
  main.style.setProperty('--veil14',silks14[r]+(55+rank*3).toString(16))
 }
+const scenes15=[["url(@@af994d42cdd889bb4031f8cbc8ea258c3f7a8c5a1102eb02fe6d29a6a75f84a9.webp@@)","url(@@8f07b118e0ab6f31c3a78673cac6b24f5e2e73c4b84abfc44f316e541e684c95.webp@@)"],["url(@@c9820a2e493a9a9f44620834ec10a5e9df4906b4695ff0ab896d154f6e514675.webp@@)","url(@@21a7c6bb4abcd653ba0506957f25ade21d980417340b8b340f38577dfe40a0a3.webp@@)"],["url(@@0cfcc56011b2722f9f5a55ffcb848968ecdef72deee82061ddad17e33adf76d8.webp@@)","url(@@c4132484f6199630e93b925d716ee3e81583e0a5d4a31c5e2cd1c831631b00ad.webp@@)"],["url(@@9502998b55e371bb99139480465001e070dc9c2c59589bc0be678ed9045895cd.webp@@)","url(@@e381be27b53007a1128774672a1cad1af2beedafe7f74039e952e84fbf9954d6.webp@@)"],["url(@@2a723e05b0413c182713b7eb9090f50a9c25d90112c4707cc46331b3abbbadfb.webp@@)","url(@@b801c958cbb3e199add20ca596801a2972f405200552edd791e282409ebad4d5.webp@@)"],["url(@@5a2d0d84f5072f8a99692c1682849a49f3e83cb31b09356c787106a5d33056dc.webp@@)","url(@@16b73ec09843404558ec6f7d16653624774c96ab0d5f206f77af5d2f9d974d38.webp@@)"]]
+function view15(r,n){
+ const sheet=n>0,cell=Math.max(0,Math.min(5,n-1))
+ return [scenes15[r][+sheet],sheet?'206% 316%':'cover',sheet?([1.45,98.55][cell%2]+'% '+[1.23,50,98.77][Math.floor(cell/2)]+'%'):'center']
+}
+function look15(r,rank){
+ const cuts=[0,2,5,9,14,21,28],stage=cuts.filter(i=>rank>=i).length-1
+ const [image,size,base]=view15(r,stage)
+ const local=rank-cuts[stage]
+ const pos=stage?(parseFloat(base)+(stage%2?1:-1)*(local-3)*.30).toFixed(2)+'% '+base.split(' ')[1]:(44+local*12)+'% center'
+ return '--tone15:'+(.95+rank%7*.016)+';--light15:'+['#ffc16375','#a0ffcf70','#9ddaff80','#ff984e80','#ff492fa6','#df9eff80'][r]+';--scale15:'+size+';--point72:'+pos+';--scene72:'+image
+}
 function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c){
  if(!art)return ''
- const style='--point72:'+point14(rank)+';--silk72:'+silks14[r]+';--scene72:'+lands14[r]
+ const style=look15(r,rank)+';--silk72:'+silks14[r]
  const label=titles71(sex)[rank]+' · '+gearName('a',armor,r,rank)+' · '+gearName('w',sword,r,rank,job)
- return '<div class="doll stage72" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+'"><i class="seal72" aria-hidden="true">'+numerals72[rank]+'</i>'+sprite('a',armor,r,sex,rank)+'<div class="hand">'+sprite('w',sword,r,sex,rank,job)+'</div></div>'
+ return '<div class="doll stage72" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" aria-hidden="true">'+numerals72[rank]+'</i>'+sprite('a',armor,r,sex,rank)+'<div class="hand">'+sprite('w',sword,r,sex,rank,job)+'</div></div>'
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -5250,6 +5438,7 @@ function skillOf(i){
 function switchRace(i){
  if(!freeRace()||s.k<unlocks[i]||s.e||s.dead)return
  const deficit=max()-s.h
+ if(s.road15&&i!==s.r){if(s.road15.chapter)s.road15.before=s.r;s.road15.forms|=1<<i}
  s.r=i;s.h=Math.max(1,max()-deficit);s.msg='hero';s.detail=''
 }
 function optionsRace(){
@@ -8240,6 +8429,12 @@ function online67(){
    if(art)holder.insertAdjacentHTML('beforeend',doll71(a.race,a.sex,a.armor,a.weapon,rank,a.job??0))
    add(holder,'div',gearName('a',a.armor,a.race,rank)+' · '+gearName('w',a.weapon,a.race,rank,a.job??0))
    add(holder,'small',t('wins')+' · '+a.wins+'   ✦   '+t('saga')+' · '+a.fires+'/5')
+   if(Number.isInteger(a.camp15)&&stages15[a.camp15]){
+    const visit=add(holder,'details','')
+    add(visit,'summary','Завітати в гості · '+stages15[a.camp15])
+    if(art)campPic15(add(visit,'div',''),a.race,a.camp15)
+    add(visit,'small',beasts15[a.friend15]?'Зустрічає '+beasts15[a.friend15]:'Біля вогню є вільне місце.')
+   }
   }else{
    if(post?.sex!=null){
     if(art)face70(add(holder,'i',''),post.race,post.sex,rankFromWins77(post.wins))
@@ -9236,7 +9431,7 @@ function online67(){
   button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
    if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
    if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'1.4.0',state:s}
+   const data={app:'draconia',format:1,version:'1.5.0',state:s}
    await rpc('save',{rev,data})
    await cloud();say('Хмарну копію збережено.')
   })
@@ -9313,6 +9508,7 @@ function online67(){
   }
   button('Приватні',friends,tabs);summary71()
   add(body,'small',room==='city'?city()+' · лише на площі':room==='trade'?'Пропозиції й замовлення. Оплата через біржу.':room==='help'?'Запитай поради або допоможи новачку.':'Спільний канал п’яти міст.')
+  add(body,'small','Публічні повідомлення зберігаються до 7 діб · останні 100 у кімнаті.')
   const stream=add(body,'div','');stream.className='stream70';stream.setAttribute('role','log')
   const form=add(body,'div','');form.className='talk70'
   const field=add(form,'input','')
@@ -9324,7 +9520,7 @@ function online67(){
   const live=()=>panel70===state&&box.open&&me
   function display(rows,older=false){
    if(!live())return
-   const combined=older?[...rows,...state.items]:rows
+   const fresh=n=>new Date(n.posted).getTime()>=Date.now()-7*86400000;rows=rows.filter(fresh);const combined=older?[...rows,...state.items.filter(fresh)]:rows
    const prev=state.items
    const first=!prev.length,atEnd=stream.scrollHeight-stream.scrollTop-stream.clientHeight<55
    if(!older&&!first&&prev.length===rows.length&&prev.every((item,i)=>['id','sex','race','wins','name'].every(k=>item[k]===rows[i][k])))return
