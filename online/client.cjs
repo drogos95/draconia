@@ -10,6 +10,7 @@ async function flow(){
  E.prototype.close=function(){this.open=false;this.onclose?.()}
  window.localStorage=storage
  let wallet={wins:10,coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
+ let main=null
  let notes=[],hidden=false,look71={sex:1,armor:1,weapon:1,wins:0,fires:1},alerts=1,letters=[{mine:false,at:Date.now(),text:'Тест'}]
  let inscribed=false
  let creates=0,failLogin=false
@@ -20,6 +21,11 @@ async function flow(){
   count++
   const {op,arg}=JSON.parse(o.body)
   const reply=(v,ok=true)=>({ok,json:async()=>v})
+  if(url.endsWith('roads_hero176')){
+   if(op==='open')return reply(main||{source:null,campaignRev:0})
+   if(op==='choose'){assert.equal(arg.confirm,'keep-device-7');return reply(main={rev:1,state:arg.state,source:'device'})}
+   if(op==='sync'){assert.equal(arg.rev,main.rev);return reply(main={rev:main.rev+1,state:arg.state,source:'device'})}
+  }
   if(url.endsWith('roads-enroll')){creates++;return reply({id:'12345678abcdef00'})}
   if(failLogin&&url.includes('grant_type=password'))throw Error('interrupted')
   if(url.endsWith('roads_crown')){
@@ -111,9 +117,10 @@ async function flow(){
  await tap('Уже є акаунт? Увійти')
  fields()[0].value='test@example.invalid';fields()[1].value='dummy1234'
  await tap('Увійти');fields()[0].value='Крук';await tap('Вийти на площу онлайн')
- L.value=1;s.sex70=1;render();await new Promise(resolve=>require('timers').setImmediate(resolve));syncSquare67()
+ L.value=1;s.sex70=1;render();await tap('Обрати · Герой із пристрою');assert(main,$('status67').textContent);await new Promise(resolve=>require('timers').setImmediate(resolve));syncSquare67()
  await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
  await tap('‹ Назад')
+ await tap("‹ Назад")
  guard79={rev:1}
  await tap('Світ · вісті й мешканці');await tap('Сповіщення ›');await tap('Позначити прочитаними');await tap('‹ Назад');await tap('Люди');await tap('Справи')
  for(const label of ['Торгові ряди','Оборона','Дуелі','Клани','Родина','Міська рада','Таємниці','Пантеон','Дипломатія','Репутація','Майстерня','Подія міста','Каравани']){
@@ -155,7 +162,7 @@ async function flow(){
  look71.wins=200;s.k=200;await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!inscribed)
  await tap('Додати мою легенду');assert(inscribed&&all().some(e=>e.textContent==='Крук · Богиня'))
  await tap('Прибрати мій запис із зали');assert(!inscribed)
- await tap('‹ Назад');guard79=null;s.k=0;look71.wins=0
+ await tap('‹ Назад');await tap('‹ Назад');guard79=null;s.k=0;look71.wins=0
  await tap('Чат');assert.equal(look71.sex,1)
  assert(all().some(e=>e.textContent==='<i>Ринок</i>'&&!e.innerHTML))
  assert(all().some(e=>e.dataset.portrait76==='hd34_3'))
@@ -176,11 +183,10 @@ async function flow(){
  await tap('Нові');await tap('Пообідати · −4 ◇, потім +5 ◇')
  await tap('Доставити зерно · +15 ◇');assert.equal(wallet.coins,21)
  await tap('Мої володіння · 0/2');await tap('‹ Назад');await tap('‹ Назад')
- await tap('Герой у хмарі');await tap('Скопіювати героя в хмару')
- assert(save);assert(!JSON.stringify(save).includes('only-memory'))
- stale=true;await tap('Замінити хмарну копію');assert($('status67').textContent.includes('новіша'))
- await tap('Відновити на пристрої');assert.deepEqual(save,restored)
- await tap('‹ Назад');await tap('Хто на площі');await tap('Наступні ›')
+ await tap('Синхронізувати героя')
+ assert.equal(main.state.sex70,1)
+ assert(!JSON.stringify(main).includes('only-memory'))
+ await tap('Хто на площі');await tap('Наступні ›')
  await tap('Рута #9 ›');assert(all().some(e=>e.textContent.includes('13')&&e.textContent.includes('Селянка')))
  await tap('Запросити до друзів')
  assert(!$('inbox71').hidden);await tap('Листування');assert($('inbox71').hidden)
@@ -191,7 +197,7 @@ async function flow(){
  fields()[0].value='<b>Привіт</b>';await tap('Надіслати')
  assert(all().some(el=>el.textContent==='<b>Привіт</b>'&&!el.innerHTML))
  await tap('‹ Назад');await tap('‹ Назад')
- online=false;await tap('Герой у хмарі');assert($('status67').textContent.includes('Офлайн'))
+ online=false;await tap('Синхронізувати героя')
  online=true;await tap('Вийти з акаунта');assert($('near67').hidden)
  await tap('Створити нового героя')
  assert.equal(fields().length,2)

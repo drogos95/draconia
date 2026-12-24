@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.13</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.6.16</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -243,7 +243,7 @@ footer button.on svg{filter:drop-shadow(0 0 6px #f3b64052)}
 #actions>button.relic.worn{background:linear-gradient(110deg,var(--high140),var(--mid140))!important}
 #actions>button.relic:disabled{opacity:.77}
 .relic b{color:var(--rare);font:600 17px Georgia,serif}
-#actions .relic small,.relic em{display:block;margin-top:4px;font:14px/1.4 system-ui;color:#c8d9d6}
+#actions .relic small,.relic em{display:block;margin-top:4px;font:14px/1.4 system-ui;color:var(--muted)}
 .relic em{color:var(--glint140)}
 .stock,.stock span{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .stock{gap:6px 16px;font-size:14px;color:var(--glint140)}
@@ -679,7 +679,7 @@ html[data-motion=yes] .fires62 .lit62:nth-child(even){animation-delay:-1.7s}
 #actions .news62 p{margin:6px 0 0;color:#f2e3ca;line-height:1.45}
 #actions .taproom.wide{min-width:0;padding:0 13px}
 #actions .taproom.wide p b{color:var(--gold)}
-.chart .pin[data-light62=lit] i{background:var(--glint140);box-shadow:0 0 10px #ffbd56}
+.chart .pin[data-light62=lit] i{background:var(--glint140);box-shadow:0 0 10px var(--edge140)}
 #path62 .payout{width:100%;white-space:normal}
 #actions>button,#menu button{overflow-wrap:anywhere}
 @media(max-width:355px){.quest62{padding:9px}.quest62 b{font-size:16px}.quest62 small{letter-spacing:0}}
@@ -852,7 +852,7 @@ details summary::marker{color:var(--edge140);font-size:.82em}
 #actions>button:is([data-id=attack],[data-id=fire],[data-id=shield],[data-id=flee]){border-radius:12px;box-shadow:inset 0 1px color-mix(in srgb,var(--glint140) 16.1%,transparent),0 4px 12px #0003}
 #actions .chart{border:1px solid var(--edge140);box-shadow:0 0 0 3px var(--mid140),0 0 0 4px color-mix(in srgb,var(--edge140) 33.3%,transparent),0 5px 14px color-mix(in srgb,var(--base140) 42.0%,transparent)}
 #actions .chart .pin span{box-shadow:0 2px 6px color-mix(in srgb,var(--base140) 46.7%,transparent)}
-#actions .chart .pin.current span{border-color:#76dcc8}
+#actions .chart .pin.current span{border-color:var(--edge140)}
 dialog{width:min(94%,448px);max-height:90dvh;padding:clamp(12px,4vw,20px);color:#f3e6cd;background:radial-gradient(ellipse at top,var(--high140),transparent 290px),linear-gradient(140deg,var(--mid140),var(--base140));border:1px solid color-mix(in srgb,var(--edge140) 60.0%,transparent);border-radius:17px;box-shadow:0 14px 54px #0009,inset 0 0 0 4px color-mix(in srgb,var(--base140) 25.1%,transparent)}
 dialog::backdrop{background:color-mix(in srgb,var(--base140) 78.0%,transparent)}
 dialog :is(button,select),#net67 section{border-radius:10px;border-color:color-mix(in srgb,var(--edge140) 33.7%,transparent);box-shadow:var(--rim72)}
@@ -970,7 +970,7 @@ html[data-art72=yes] :is(#menu .row,#actions button.row):is([data-id=wagon],[dat
 [data-cargo74]{--art74:98.6% 1%;scroll-margin-top:105px}
 #main64 #actions>[data-fold74=yes],#main64[data-pane74]:not([data-pane74=""],[data-pane74=stories]) :is(#residents,#festival),#main64[data-pane74]:not([data-pane74=""],[data-pane74=rest]) #trailTip{display:none!important}
 #innTabs74:not([hidden]){display:flex;gap:4px;padding:4px;border-radius:14px;border:1px solid color-mix(in srgb,var(--edge140) 33.3%,transparent);background:color-mix(in srgb,var(--base140) 92.9%,transparent);margin:12px 0}
-#innTabs74 button{flex:1;min-width:0;padding:8px 3px;border:1px solid transparent;background:none;border-radius:10px;min-height:44px;font:600 14px/1.3 system-ui;color:#d2e2dc;box-shadow:none}
+#innTabs74 button{flex:1;min-width:0;padding:8px 3px;border:1px solid transparent;background:none;border-radius:10px;min-height:44px;font:600 14px/1.3 system-ui;color:var(--muted);box-shadow:none}
 #innTabs74 button[aria-pressed=true]{color:var(--glint140);background:linear-gradient(145deg,var(--high140),var(--high140));border-color:color-mix(in srgb,var(--edge140) 43.1%,transparent)}
 #main64[data-page74=tavern] #desc{display:none}
 #actions .stay74:not([hidden]){display:flex;gap:9px;text-align:left;align-items:center;padding:12px 14px;background:linear-gradient(115deg,var(--high140),var(--mid140));border:1px solid color-mix(in srgb,var(--edge140) 36.1%,transparent);border-radius:12px;color:var(--glint140)}
@@ -1065,7 +1065,7 @@ html[data-era78]:not([data-era78="0"]) #banner:not(.opponent){box-shadow:inset 0
 #net67 .world90 progress{width:100%;accent-color:var(--edge140)}
 #net67 .world90 details[open]>summary{margin-bottom:12px}
 #net67 .world90 details>summary{cursor:pointer;line-height:1.45;padding:3px 0}
-#net67 .world90 details>button{margin:4px 0;background:linear-gradient(105deg,var(--high140),var(--mid140));border:1px solid #749c9444}
+#net67 .world90 details>button{margin:4px 0;background:linear-gradient(105deg,var(--high140),var(--mid140));border:1px solid var(--line72)}
 #net67 .world90 details>button b{font-size:16px}
 #net67 .world90 .bar90>small{align-self:center;text-align:center}
 #net67 .world90 input{max-width:100%;box-sizing:border-box}
@@ -1087,13 +1087,13 @@ html[data-era78]:not([data-era78="0"]) #banner:not(.opponent){box-shadow:inset 0
 #main64[data-page74=hero] .identity strong,#main64[data-page74=estate] #actions h3{color:var(--gem14,var(--glint140))}
 #main64[data-page74=hero] .identity,#main64[data-page74=estate] #actions .taproom{background:linear-gradient(115deg,var(--veil14,transparent),transparent)}
 /* Race palettes. Keep the familiar brass, status colours and independent temple spheres. */
-html[data-race140="0"]{--base140:#08181e;--mid140:#122e32;--high140:#244649;--edge140:#efc487;--glint140:#ffdfa4}
-html[data-race140="1"]{--base140:#071b17;--mid140:#112f25;--high140:#27503a;--edge140:#b5d993;--glint140:#d4edb0}
-html[data-race140="2"]{--base140:#101923;--mid140:#1e3042;--high140:#324860;--edge140:#bacfe9;--glint140:#d2eaff}
-html[data-race140="3"]{--base140:#1f1512;--mid140:#37241b;--high140:#543823;--edge140:#e5a265;--glint140:#ffce8a}
-html[data-race140="4"]{--base140:#170f15;--mid140:#32191f;--high140:#50262b;--edge140:#ef8b64;--glint140:#ffba8b}
-html[data-race140="5"]{--base140:#140f21;--mid140:#291b35;--high140:#452b4e;--edge140:#d7a0d5;--glint140:#f6c6ea}
-html[data-race140]{--surface:linear-gradient(112deg,var(--high140),var(--mid140) 90%);--night72:var(--base140);--line72:color-mix(in srgb,var(--edge140) 35%,transparent);--bright72:var(--glint140);--gold:var(--edge140);background-color:var(--base140);color-scheme:dark}
+html[data-race140="0"],#create70[data-race140="0"]{--base140:#08181e;--mid140:#122e32;--high140:#244649;--edge140:#efc487;--glint140:#ffdfa4}
+html[data-race140="1"],#create70[data-race140="1"]{--base140:#071b17;--mid140:#112f25;--high140:#27503a;--edge140:#b5d993;--glint140:#d4edb0}
+html[data-race140="2"],#create70[data-race140="2"]{--base140:#101923;--mid140:#1e3042;--high140:#324860;--edge140:#bacfe9;--glint140:#d2eaff}
+html[data-race140="3"],#create70[data-race140="3"]{--base140:#1f1512;--mid140:#37241b;--high140:#543823;--edge140:#e5a265;--glint140:#ffce8a}
+html[data-race140="4"],#create70[data-race140="4"]{--base140:#170f15;--mid140:#32191f;--high140:#50262b;--edge140:#ef8b64;--glint140:#ffba8b}
+html[data-race140="5"],#create70[data-race140="5"]{--base140:#140f21;--mid140:#291b35;--high140:#452b4e;--edge140:#d7a0d5;--glint140:#f6c6ea}
+html[data-race140],#create70[data-race140]{--surface:linear-gradient(112deg,var(--high140),var(--mid140) 90%);--night72:var(--base140);--line72:color-mix(in srgb,var(--edge140) 35%,transparent);--bright72:var(--glint140);--gold:var(--edge140);background-color:var(--base140);color-scheme:dark}
 html[data-race140] body{background:linear-gradient(155deg,var(--mid140),var(--base140)) fixed}
 html[data-art72=yes][data-race140] body:before{background-image:linear-gradient(color-mix(in srgb,var(--mid140) 88%,transparent),color-mix(in srgb,var(--mid140) 66%,transparent) 40%,color-mix(in srgb,var(--base140) 91%,transparent)),url(@@f1b8eb96b93e8fd185544ec9876de4e09bc49a0a3116fa14724c3f7f532e1d1b.webp@@)}
 html[data-race140] :is(header,footer){background:linear-gradient(110deg,var(--base140),var(--mid140) 49%,var(--base140))}
@@ -1199,7 +1199,7 @@ html[data-race140] #main64 #crew p:not(.head61),html[data-race140] #main64[data-
 .stage72[data-hour="0"]{--ambient163:brightness(.94) saturate(.93) sepia(.12)}
 .stage72[data-hour="2"]{--ambient163:brightness(.81) sepia(.28) saturate(1.14)}
 .stage72[data-hour="3"]{--ambient163:brightness(.67) saturate(.78);--ink163:#050916;}
-.doll.stage72 .figure72.person16{filter:brightness(var(--shine16)) saturate(var(--sat16)) hue-rotate(var(--dye16)) var(--ambient163);top:48.8%}
+.doll.stage72 .figure72.person16{filter:brightness(var(--shine16)) saturate(var(--sat16)) var(--ambient163);top:48.8%}
 .stage72:has(.pal163) .spark15{display:none}
 .stage72:has(.pal163) .pal163:after{content:"";position:absolute;left:-16%;bottom:-3%;width:109%;height:16%;background:radial-gradient(ellipse,#100e0980,transparent 70%);pointer-events:none}
 .doll.stage72:after{background:radial-gradient(ellipse 6% 1.7% at 44% 92%,#100e09eb,transparent),radial-gradient(ellipse 6% 1.7% at 56% 92%,#100e09eb,transparent),radial-gradient(ellipse 17% 3.3% at 49% 92%,#100e09cc,transparent),radial-gradient(ellipse 29% 7% at 44% 94%,color-mix(in srgb,var(--ink163) 62%,transparent),transparent),linear-gradient(0deg,#07141980,transparent 23%,transparent 88%,#0b142149),linear-gradient(90deg,#0a151d36,transparent 35%,transparent 65%,#09151c47)}
@@ -1213,7 +1213,7 @@ html[data-race140] #main64 #crew p:not(.head61),html[data-race140] #main64[data-
 :is(.profile,.sheet71,.world90) .doll.stage72[data-home]:not([data-home=""]),.sheet71 .camp15,html[data-race140] #tabletop[data-screen=road15] .camp15{height:auto;aspect-ratio:1.55;width:100%;box-sizing:border-box}
 .doll.stage72[data-home]:not([data-home=""]) .figure73{position:absolute;left:50%;transform:translate(-50%,-50%)}
 /* Light shared by the landscape, travellers and equipment. */
-.doll.stage72 .figure72.person16{mask-image:linear-gradient(#000 90%,#000e 97%,#0007);filter:brightness(var(--shine16)) saturate(var(--sat16)) hue-rotate(var(--dye16)) var(--ambient163) drop-shadow(-1px 2px 1px #160e0945)}
+.doll.stage72 .figure72.person16{mask-image:linear-gradient(#000 90%,#000e 97%,#0007);filter:brightness(var(--shine16)) saturate(var(--sat16)) var(--ambient163) drop-shadow(-1px 2px 1px #160e0945)}
 .stage72 .light165{position:absolute;inset:0;pointer-events:none;background:linear-gradient(113deg,#ffd59612,transparent 49%,#05141519),linear-gradient(transparent 76%,#211b1226)}
 .stage72[data-hour="2"] .light165{background:linear-gradient(70deg,#fe9d3924,transparent 60%,#2e1b4426)}
 .stage72[data-hour="3"] .light165{background:radial-gradient(ellipse at 18% 80%,#ffae592b,transparent 45%),linear-gradient(145deg,transparent,#0f244335)}
@@ -1278,11 +1278,7 @@ body:has(dialog[open]) :is(#weather,.air165,.chart):before,body:has(dialog[open]
 #actions .thumb .sprite.w.facet171{transform:none;height:min(54px,calc(46px / var(--ratio71)))}
 #main64[data-page74=bag] .gear140 .sprite.w.facet171{height:min(80px,calc(clamp(50px,16vw,76px) / var(--ratio71)));transform:none}
 #actions>button>.sprite.w.facet171{height:min(44px,calc(48px / var(--ratio71)));transform:none}
-.crystal171:after{opacity:.60;content:"";position:absolute;pointer-events:none;left:var(--cx171);top:var(--cy171);width:var(--cw171);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 46% 43%,#ffffffdf 0%,var(--gem171) 17%,color-mix(in srgb,var(--gem171) 65%,transparent) 42%,transparent 71%)}
-.blade171{isolation:isolate}
-@supports ((mask-image:linear-gradient(#000,#000)) or (-webkit-mask-image:linear-gradient(#000,#000))){
- .blade171:after{content:"";position:absolute;pointer-events:none;inset:0;clip-path:var(--edge171);background:var(--wash171);mix-blend-mode:color;-webkit-mask-image:var(--source171);mask-image:var(--source171);-webkit-mask-size:var(--width72) var(--height71);mask-size:var(--width72) var(--height71);-webkit-mask-position:var(--point171);mask-position:var(--point171);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-}
+
 
 :is(.profile,.sheet71,.world90) .doll.stage72[data-home=""]{width:100%;height:auto;aspect-ratio:1.55}
 .stage72 .seal72{font-size:clamp(10px,3.8cqw,15px)}
@@ -1302,8 +1298,6 @@ body:has(dialog[open]) :is(#weather,.air165,.chart):before,body:has(dialog[open]
 html[data-race140] body dialog button[data-id=savePersonal]{color:#fff9e7!important;background:var(--high140)!important;border-color:var(--edge140)!important}
 .profile .identity strong .rank172{display:block;font:500 12px/1.35 system-ui;color:var(--glint140);margin-bottom:3px}
 
-.person16:before{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(115deg,transparent 18%,var(--metal172) 34%,transparent 46%,var(--metal172) 60%,transparent 76%);opacity:calc(.18 + var(--grade172)*.056);clip-path:polygon(0 23%,48% 23%,48% 46%,39% 51%,43% 90%,0 90%);mix-blend-mode:soft-light;mask:var(--cloth172) var(--point171)/var(--width72) var(--height71) no-repeat}
-.person16.crystal171{isolation:isolate}
 .avatar70{width:52px}.intro70 .avatar70{width:56px}
 
 .camp15{position:relative;overflow:hidden}.camp15[data-hour="0"]{filter:brightness(.95) sepia(.1)}.camp15[data-hour="2"]{filter:sepia(.32) brightness(.8) saturate(1.25)}.camp15[data-hour="3"]{filter:brightness(.56) saturate(.78);background-color:#365986;background-blend-mode:soft-light}
@@ -1330,13 +1324,13 @@ html[data-race140] #main64 #actions .age65 button[aria-pressed=true]{box-shadow:
 #net67 label input[type=checkbox]{width:19px!important;height:19px!important}
 #actions .book summary,#actions .taproom summary,#actions .barnPanel summary{min-height:40px;align-content:center}
 
-#actions .chart .pin.selected i{background:#fff6cd;outline:2px solid #fff6cd;outline-offset:3px}
-#actions .chart .pin.current:not(.selected) i{background:#99e2dc}
+#actions .chart .pin.selected i{background:var(--glint140);outline:2px solid var(--glint140);outline-offset:3px}
+#actions .chart .pin.current:not(.selected) i{background:var(--edge140)}
 
 
 /* Race surfaces and accents. Keep rarity on the trophy rail and spell effects in combat. */
 html:not([data-race140]){--base140:#08181e;--mid140:#122e32;--high140:#244649;--edge140:#efc487;--glint140:#ffdfa4}
-html[data-race140]{--sea61:var(--glint140);--muted:color-mix(in srgb,var(--glint140) 22%,#d3dbda);accent-color:var(--edge140)}
+html[data-race140],#create70[data-race140]{--sea61:var(--glint140);--muted:color-mix(in srgb,var(--glint140) 22%,#d3dbda);accent-color:var(--edge140)}
 #main64 #actions :is(.school,.talent,.branches,.school0,.school1,.school2){--aura:var(--glint140);--shade:var(--high140)}
 #main64 #actions :is(.amu,.relic){background:var(--surface)!important;border-color:var(--line72)}
 #main64 #actions .amu{border-left-color:var(--edge140)!important}
@@ -1344,15 +1338,33 @@ html[data-race140]{--sea61:var(--glint140);--muted:color-mix(in srgb,var(--glint
 #main64 #actions .line>span:first-child:not(:has(.gear140)){min-width:min(7ch,32%)}
 #main64 #actions .line>b{min-width:0;overflow-wrap:anywhere}
 html[data-race140] .sprite.w.icon173{margin:0;background:none;display:block;flex:none}
-html[data-race140] .sprite.w.icon173>svg{display:block;width:100%;height:100%;max-width:none;padding:0;border:0;background:none}
+/* Keep secondary navigation and dialog controls in the active palette. */
+html[data-race140] :is(header,footer) button:not(.on):not(:disabled):not(:hover),
+html[data-race140] #innTabs74 button[aria-pressed=false]{color:var(--muted)}
+html[data-race140] :is(dialog,#main64) :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){
+ background-color:var(--base140);border-color:var(--line72);color:#fff9ee;caret-color:var(--glint140)}
+html[data-race140] :is(button,summary,input,select,textarea):focus-visible{outline:2px solid var(--glint140);outline-offset:2px}
+html[data-race140] #create70 .pick70 button[aria-pressed=true]{background:var(--surface);color:var(--glint140);border-color:var(--edge140)}
+html[data-race140] #actions button.relic{border-left-color:var(--rare,var(--edge140))!important}
+html[data-race140] #actions :is(.relic,.amu) small{color:var(--muted)}
+html[data-race140] #actions .chart .pin.current span{border-color:var(--edge140);color:var(--glint140);background:var(--base140)}
+html[data-race140] #actions .chart .pin.selected span{background:var(--high140);color:#fff9ee}
+.icon173>span:is(.edge175,.crown175,.grip176){position:absolute;display:block;padding:0;margin:0;min-width:0;max-width:none;pointer-events:none;background-size:var(--width72) var(--height71);background-repeat:no-repeat;filter:drop-shadow(0 1px 1px #0008)}
+.icon173>span.crown175{width:56%;height:37.9077%;top:2%;left:22%;mask-image:radial-gradient(ellipse 50% 50%,#000 83%,transparent 100%)}
+#net67 .initial176{display:grid;place-items:center;font:bold 16px Georgia;color:var(--glint140)}
+#pin79:not([hidden]){color:var(--glint140)}
+#actions [data-view176]{cursor:zoom-in}
+#view176{width:min(94vw,410px);padding:16px;text-align:center;border-radius:18px}
+#view176 h3{color:var(--glint140);margin:6px 0 12px}
+#view176 .compare176{display:flex;align-items:center;justify-content:space-evenly;background:radial-gradient(var(--high140),var(--base140));border-radius:12px;overflow:hidden}
+#view176 .compare176 .icon173{height:clamp(125px,40vw,185px);max-width:none}
+#view176 .compare176 .person16{height:min(49vw,216px);max-width:none;transform:none}
+#view176 button{margin-top:12px;width:100%}
 </style>
-<svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
-<linearGradient id="steel173" x1="0" y1="0" x2="0.38" y2="1">
-<stop stop-color="#251914" stop-opacity=".68"/><stop offset=".23" stop-color="#fff9e8" stop-opacity=".64"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".49" stop-color="#241522" stop-opacity=".47"/><stop offset=".72" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-</linearGradient></defs></svg>
+
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.13 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.6.16 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -4153,7 +4165,8 @@ function shades(){
  }
  trialButton('ferry',()=>{s.sp=3;s.trial=null;s.verdict=''})
 }
-function saveRoads(){if(guard79)return;try{if(window.Roads)Roads.save(s,L.value);else{const raw=JSON.stringify(s);if(storage.road13!==raw)storage.road13=raw;if(storage.road13Lang!==L.value)storage.road13Lang=L.value}}catch{$('warn').hidden=false;$('warn').textContent='⚠ Local storage unavailable'}}
+let accountSave176=null
+function saveRoads(){if(guard79)return;if(accountSave176)return accountSave176();try{if(window.Roads)Roads.save(s,L.value);else{const raw=JSON.stringify(s);if(storage.road13!==raw)storage.road13=raw;if(storage.road13Lang!==L.value)storage.road13Lang=L.value}}catch{$('warn').hidden=false;$('warn').textContent='⚠ Local storage unavailable'}}
 for(const rec of `pastime|Досуг|Дозвілля|Pastimes|Rozrywka|Zeitvertreib
 freePlay|Без золота и походов · играй сколько хочешь|Грай безкоштовно, навіть коли ходи закінчилися.|No gold or energy needed · unlimited play|Bez złota i energii · graj bez limitu|Ohne Gold und Energie · unbegrenzt spielen
 cardPairs|Парные знаки|Парні знаки|Matching sigils|Pary znaków|Zeichenpaare
@@ -5896,7 +5909,7 @@ const weaponNames140=[
 const figures171=[["url(@@4dddb0a3d1ae7f659c589b3128174d75f73afc8d73d5754a17bc25c6dc2436e8.webp@@)",1272,1746,[[161,76,386,491,260,120,93],[785,78,411,489,896,118,86],[125,688,432,461,260,734,97],[758,672,455,478,896,718,97],[153,1199,406,532,260,1254,116],[793,1198,427,533,896,1241,92]],[[381,360,546,525,334,313,213,228,[[0,94],[94,0],[213,0],[213,228],[178,228],[0,104]]],[1021,361,1194,534,975,315,221,235,[[0,92],[92,0],[221,0],[221,235],[186,235],[0,102]]],[386,955,556,1125,342,911,215,230,[[0,88],[88,0],[215,0],[215,230],[183,230],[0,98]]],[1013,948,1212,1147,968,903,245,247,[[0,90],[90,0],[245,0],[245,247],[212,247],[0,100]]],[373,1507,557,1691,322,1456,237,251,[[0,102],[102,0],[237,0],[237,251],[197,251],[0,112]]],[1023,1507,1217,1701,972,1456,248,261,[[0,102],[102,0],[248,0],[248,261],[207,261],[0,112]]]]],["url(@@dc688661471effc957fb2d2f8c9c333eb01edf02c1666fd7bcd2d17f66370ece.webp@@)",1272,1746,[[161,76,364,491,260,120,93],[785,78,395,489,896,118,86],[125,688,413,461,260,734,97],[758,672,445,477,896,718,97],[153,1199,399,532,260,1254,116],[793,1198,416,533,896,1241,92]],[[381,360,523,502,334,313,191,205,[[0,94],[94,0],[191,0],[191,205],[155,205],[0,104]]],[1021,361,1177,517,975,315,205,218,[[0,92],[92,0],[205,0],[205,218],[169,218],[0,102]]],[386,955,537,1106,342,911,196,211,[[0,88],[88,0],[196,0],[196,211],[164,211],[0,98]]],[1013,948,1202,1137,968,903,235,246,[[0,90],[90,0],[235,0],[235,246],[202,246],[0,100]]],[373,1507,551,1685,322,1456,230,245,[[0,102],[102,0],[230,0],[230,245],[191,245],[0,112]]],[1023,1507,1205,1689,972,1456,237,249,[[0,102],[102,0],[237,0],[237,249],[195,249],[0,112]]]]],["url(@@ba8e1550531bcb5fd5a7439e550af87d0f1f23a26eeb7ea282553c7fa4e75e78.webp@@)",1272,1746,[[162,77,388,490,260,120,92],[786,79,411,488,896,118,84],[134,699,427,451,260,742,92],[764,677,448,473,896,723,95],[144,1212,432,519,260,1266,113],[790,1216,442,515,896,1257,87]],[[386,361,547,522,339,314,211,224,[[0,94],[94,0],[211,0],[211,224],[174,224],[0,104]]],[1020,362,1195,537,974,316,223,237,[[0,92],[92,0],[223,0],[223,237],[188,237],[0,102]]],[385,960,559,1134,342,917,219,233,[[0,86],[86,0],[219,0],[219,233],[187,233],[0,96]]],[1013,950,1210,1147,968,905,244,245,[[0,90],[90,0],[244,0],[244,245],[210,245],[0,100]]],[386,1512,575,1701,337,1463,239,254,[[0,98],[98,0],[239,0],[239,254],[202,254],[0,108]]],[1043,1514,1227,1698,994,1465,238,249,[[0,98],[98,0],[238,0],[238,249],[197,249],[0,108]]]]],["url(@@dc9de9b34922f0d47cb135dc113a4be3550d8d0decfc44b46763dec6e1ba1924.webp@@)",1272,1746,[[162,77,381,490,260,120,92],[786,79,387,488,896,118,84],[134,699,400,451,260,742,92],[764,677,431,472,896,723,95],[144,1212,419,519,260,1266,113],[790,1216,434,515,896,1257,87]],[[386,361,541,516,339,314,204,218,[[0,94],[94,0],[204,0],[204,218],[168,218],[0,104]]],[1020,362,1171,513,974,316,199,213,[[0,92],[92,0],[199,0],[199,213],[164,213],[0,102]]],[385,960,532,1107,342,917,192,206,[[0,86],[86,0],[192,0],[192,206],[160,206],[0,96]]],[1013,950,1193,1130,968,905,227,241,[[0,90],[90,0],[227,0],[227,241],[193,241],[0,100]]],[386,1512,561,1687,337,1463,226,240,[[0,98],[98,0],[226,0],[226,240],[188,240],[0,108]]],[1043,1514,1219,1690,994,1465,230,241,[[0,98],[98,0],[230,0],[230,241],[189,241],[0,108]]]]],["url(@@331a06040cc454f484928203c5fba178079e67094b76722ba82a435a0d8da692.webp@@)",1272,1746,[[162,77,390,490,260,120,92],[786,79,402,488,896,118,84],[134,699,413,451,260,742,92],[764,677,433,472,896,723,95],[144,1212,426,519,260,1266,113],[790,1216,432,515,896,1257,87]],[[386,361,549,524,339,314,213,226,[[0,94],[94,0],[213,0],[213,226],[176,226],[0,104]]],[1020,362,1186,528,974,316,214,228,[[0,92],[92,0],[214,0],[214,228],[179,228],[0,102]]],[385,960,545,1120,342,917,205,219,[[0,86],[86,0],[205,0],[205,219],[173,219],[0,96]]],[1013,950,1195,1132,968,905,229,243,[[0,90],[90,0],[229,0],[229,243],[195,243],[0,100]]],[386,1512,569,1695,337,1463,233,248,[[0,98],[98,0],[233,0],[233,248],[196,248],[0,108]]],[1043,1514,1218,1689,994,1465,228,240,[[0,98],[98,0],[228,0],[228,240],[188,240],[0,108]]]]],["url(@@8f89612fb494a21d5c466dd6ecdd538126a0b0f5501a0dcb56e15df1ad26fa58.webp@@)",1272,1746,[[138,73,416,495,260,117,93],[764,76,425,491,896,117,87],[126,698,425,451,260,743,93],[751,678,456,472,896,729,97],[130,1196,430,535,260,1251,116],[769,1194,457,538,896,1237,91]],[[385,359,553,527,338,312,216,231,[[0,94],[94,0],[216,0],[216,231],[181,231],[0,104]]],[1016,360,1186,530,969,313,220,233,[[0,94],[94,0],[220,0],[220,233],[183,233],[0,104]]],[387,960,549,1122,344,917,207,221,[[0,86],[86,0],[207,0],[207,221],[175,221],[0,96]]],[1009,951,1205,1147,964,906,243,244,[[0,90],[90,0],[243,0],[243,244],[209,244],[0,100]]],[384,1506,558,1680,333,1455,227,241,[[0,102],[102,0],[227,0],[227,241],[187,241],[0,112]]],[1038,1505,1223,1690,987,1454,239,252,[[0,102],[102,0],[239,0],[239,252],[198,252],[0,112]]]]],["url(@@d061136ea78eba6b8f92ac3e1f7526dcb8750d090cee490e83428745830ef7a3.webp@@)",1272,1746,[[138,73,412,495,260,117,93],[764,76,426,491,896,117,87],[126,698,437,451,260,743,93],[751,678,455,472,896,729,97],[130,1196,427,535,260,1251,116],[769,1194,456,538,896,1237,91]],[[385,359,548,522,338,312,212,226,[[0,94],[94,0],[212,0],[212,226],[176,226],[0,104]]],[1016,360,1188,532,969,313,221,235,[[0,94],[94,0],[221,0],[221,235],[185,235],[0,104]]],[387,960,561,1134,344,917,219,232,[[0,86],[86,0],[219,0],[219,232],[187,232],[0,96]]],[1009,951,1205,1147,964,906,242,244,[[0,90],[90,0],[242,0],[242,244],[209,244],[0,100]]],[384,1506,555,1677,333,1455,224,238,[[0,102],[102,0],[224,0],[224,238],[184,238],[0,112]]],[1038,1505,1222,1689,987,1454,238,251,[[0,102],[102,0],[238,0],[238,251],[197,251],[0,112]]]]],["url(@@f806a1025cb6a1a7fc218824fad67943ffa007194b057bf873886d33f4d9e0cd.webp@@)",1272,1746,[[138,73,408,495,260,117,93],[764,76,423,491,896,117,87],[126,698,433,451,260,743,93],[751,678,452,472,896,729,97],[130,1196,432,535,260,1251,116],[769,1194,455,538,896,1237,91]],[[385,359,545,519,338,312,208,223,[[0,94],[94,0],[208,0],[208,223],[173,223],[0,104]]],[1016,360,1184,528,969,313,218,231,[[0,94],[94,0],[218,0],[218,231],[181,231],[0,104]]],[387,960,556,1129,344,917,215,228,[[0,86],[86,0],[215,0],[215,228],[182,228],[0,96]]],[1009,951,1201,1143,964,906,239,244,[[0,90],[90,0],[239,0],[239,244],[205,244],[0,100]]],[384,1506,560,1682,333,1455,229,243,[[0,102],[102,0],[229,0],[229,243],[189,243],[0,112]]],[1038,1505,1220,1687,987,1454,237,249,[[0,102],[102,0],[237,0],[237,249],[195,249],[0,112]]]]],["url(@@d8ab85d17d27df372b6e95be1945c0611594cbc1426991e735970f27f5751bf3.webp@@)",1272,1746,[[138,73,407,495,260,117,93],[764,76,412,491,896,117,87],[126,698,434,451,260,743,93],[751,678,450,472,896,729,97],[130,1196,433,535,260,1251,116],[769,1194,450,538,896,1237,91]],[[385,359,543,517,338,312,207,221,[[0,94],[94,0],[207,0],[207,221],[171,221],[0,104]]],[1016,360,1174,518,969,313,207,221,[[0,94],[94,0],[207,0],[207,221],[171,221],[0,104]]],[387,960,557,1130,344,917,216,229,[[0,86],[86,0],[216,0],[216,229],[183,229],[0,96]]],[1009,951,1199,1141,964,906,237,244,[[0,90],[90,0],[237,0],[237,244],[203,244],[0,100]]],[384,1506,561,1683,333,1455,230,244,[[0,102],[102,0],[230,0],[230,244],[190,244],[0,112]]],[1038,1505,1215,1682,987,1454,232,244,[[0,102],[102,0],[232,0],[232,244],[190,244],[0,112]]]]],["url(@@efee1816d9728f701bb6905860c30822ef657a5fe8e881b42ab72c9d653d20d2.webp@@)",1272,1746,[[157,91,382,476,260,133,90],[769,94,422,473,896,135,87],[123,695,427,454,260,741,97],[743,666,469,483,896,714,99],[133,1187,442,544,260,1244,119],[772,1195,450,536,896,1238,91]],[[389,367,537,515,344,322,195,209,[[0,90],[90,0],[195,0],[195,209],[161,209],[0,100]]],[1021,368,1188,535,976,323,215,228,[[0,90],[90,0],[215,0],[215,228],[180,228],[0,100]]],[388,958,548,1118,345,915,205,219,[[0,86],[86,0],[205,0],[205,219],[173,219],[0,96]]],[1017,946,1210,1139,971,900,241,249,[[0,92],[92,0],[241,0],[241,249],[206,249],[0,102]]],[398,1502,572,1676,346,1450,229,242,[[0,104],[104,0],[229,0],[229,242],[187,242],[0,114]]],[1042,1505,1216,1679,991,1454,231,241,[[0,102],[102,0],[231,0],[231,241],[187,241],[0,112]]]]],["url(@@fe4d4c0f27fd06d75e511d2d86b1f6d3bbcc7f854962f39d9425e10e749d16ad.webp@@)",1272,1746,[[157,91,365,476,260,133,90],[769,94,401,473,896,135,87],[123,695,422,454,260,741,97],[743,666,467,483,896,714,99],[133,1187,434,544,260,1244,119],[772,1195,447,536,896,1238,91]],[[389,367,520,498,344,322,178,192,[[0,90],[90,0],[178,0],[178,192],[144,192],[0,100]]],[1021,368,1168,515,976,323,194,208,[[0,90],[90,0],[194,0],[194,208],[160,208],[0,100]]],[388,958,543,1113,345,915,200,214,[[0,86],[86,0],[200,0],[200,214],[168,214],[0,96]]],[1017,946,1208,1137,971,900,239,249,[[0,92],[92,0],[239,0],[239,249],[204,249],[0,102]]],[398,1502,565,1669,346,1450,221,235,[[0,104],[104,0],[221,0],[221,235],[180,235],[0,114]]],[1042,1505,1216,1679,991,1454,228,241,[[0,102],[102,0],[228,0],[228,241],[187,241],[0,112]]]]],["url(@@2d09b2e9be625c3fdbb5fbc5f214beff48f90e880f3ccf4655befc86c8d21209.webp@@)",1272,1746,[[157,91,389,476,260,133,90],[769,94,413,473,896,135,87],[123,695,436,454,260,741,97],[743,666,472,483,896,714,99],[133,1187,436,544,260,1244,119],[772,1195,452,536,896,1238,91]],[[389,367,545,523,344,322,202,217,[[0,90],[90,0],[202,0],[202,217],[169,217],[0,100]]],[1021,368,1180,527,976,323,206,220,[[0,90],[90,0],[206,0],[206,220],[172,220],[0,100]]],[388,958,557,1127,345,915,214,228,[[0,86],[86,0],[214,0],[214,228],[182,228],[0,96]]],[1017,946,1212,1141,971,900,244,249,[[0,92],[92,0],[244,0],[244,249],[208,249],[0,102]]],[398,1502,568,1672,346,1450,223,238,[[0,104],[104,0],[223,0],[223,238],[183,238],[0,114]]],[1042,1505,1221,1684,991,1454,233,246,[[0,102],[102,0],[233,0],[233,246],[192,246],[0,112]]]]],["url(@@00a12c35f52623371a0cdc21bc0ba92a82d27585391de7c2367aa8817c643593.webp@@)",1272,1746,[[157,91,392,476,260,133,90],[769,94,427,473,896,135,87],[123,695,422,454,260,741,97],[743,666,477,485,896,714,99],[133,1187,444,544,260,1244,119],[772,1195,460,536,896,1238,91]],[[389,367,548,526,344,322,205,220,[[0,90],[90,0],[205,0],[205,220],[172,220],[0,100]]],[1021,368,1194,541,976,323,220,234,[[0,90],[90,0],[220,0],[220,234],[186,234],[0,100]]],[388,958,544,1114,345,915,200,215,[[0,86],[86,0],[200,0],[200,215],[169,215],[0,96]]],[1017,946,1218,1147,971,900,249,251,[[0,92],[92,0],[249,0],[249,251],[214,251],[0,102]]],[398,1502,575,1679,346,1450,231,245,[[0,104],[104,0],[231,0],[231,245],[190,245],[0,114]]],[1042,1505,1229,1692,991,1454,241,254,[[0,102],[102,0],[241,0],[241,254],[200,254],[0,112]]]]],["url(@@32cdd800aed0d486ae69ae0990eb8ee93958b70bf6b54969079aa14edee4229a.webp@@)",1272,1746,[[157,91,389,476,260,133,90],[769,94,421,473,896,135,87],[123,695,432,454,260,741,97],[743,666,477,483,896,714,99],[133,1187,446,544,260,1244,119],[772,1195,458,536,896,1238,91]],[[389,367,543,521,344,322,202,215,[[0,90],[90,0],[202,0],[202,215],[167,215],[0,100]]],[1021,368,1188,535,976,323,214,228,[[0,90],[90,0],[214,0],[214,228],[180,228],[0,100]]],[388,958,553,1123,345,915,210,224,[[0,86],[86,0],[210,0],[210,224],[178,224],[0,96]]],[1017,946,1218,1147,971,900,249,249,[[0,92],[92,0],[249,0],[249,249],[214,249],[0,102]]],[398,1502,576,1680,346,1450,233,246,[[0,104],[104,0],[233,0],[233,246],[191,246],[0,114]]],[1042,1505,1227,1690,991,1454,239,252,[[0,102],[102,0],[239,0],[239,252],[198,252],[0,112]]]]],["url(@@3eef055338e8e3104313d9d904e51f8eb0a2454c0bfa7057cf0da9824f3c9c4f.webp@@)",1272,1746,[[70,62,465,506,260,111,95],[688,62,498,505,896,110,94],[48,669,483,483,260,717,102],[672,649,533,500,896,702,102],[60,1205,485,528,260,1263,121],[689,1200,528,534,896,1256,104]],[[387,356,533,502,339,308,196,210,[[0,96],[96,0],[196,0],[196,210],[159,210],[0,106]]],[1019,356,1184,521,971,308,215,229,[[0,96],[96,0],[215,0],[215,229],[178,229],[0,106]]],[381,947,529,1095,335,901,196,210,[[0,92],[92,0],[196,0],[196,210],[161,210],[0,102]]],[1028,938,1203,1113,980,890,225,239,[[0,96],[96,0],[225,0],[225,239],[188,239],[0,106]]],[373,1509,543,1679,323,1459,222,236,[[0,100],[100,0],[222,0],[222,236],[183,236],[0,110]]],[1023,1509,1212,1698,972,1458,245,256,[[0,102],[102,0],[245,0],[245,256],[202,256],[0,112]]]]],["url(@@ea509dc53fa0ce85ea06828960cf1e954e5be924dfc7b7576a511572ebc95d63.webp@@)",1272,1746,[[70,62,479,506,260,111,95],[688,62,499,505,896,110,94],[48,669,502,483,260,717,102],[672,649,557,500,896,702,102],[60,1205,477,528,260,1263,121],[689,1200,504,534,896,1256,104]],[[387,356,547,516,339,308,210,224,[[0,96],[96,0],[210,0],[210,224],[173,224],[0,106]]],[1019,356,1184,521,971,308,216,229,[[0,96],[96,0],[216,0],[216,229],[178,229],[0,106]]],[381,947,549,1115,335,901,215,230,[[0,92],[92,0],[215,0],[215,230],[181,230],[0,102]]],[1028,938,1227,1137,980,890,249,259,[[0,96],[96,0],[249,0],[249,259],[212,259],[0,106]]],[373,1509,535,1671,323,1459,214,228,[[0,100],[100,0],[214,0],[214,228],[175,228],[0,110]]],[1023,1509,1190,1676,972,1458,221,234,[[0,102],[102,0],[221,0],[221,234],[180,234],[0,112]]]]],["url(@@3e73f7f5a9612e4d3d90ece3a3800696784fcbee346066fba0604ad5f6dcf25d.webp@@)",1272,1746,[[70,62,484,506,260,111,95],[688,62,507,505,896,110,94],[48,669,498,483,260,717,102],[672,649,548,500,896,702,102],[60,1205,475,528,260,1263,121],[689,1200,507,534,896,1256,104]],[[387,356,551,520,339,308,215,228,[[0,96],[96,0],[215,0],[215,228],[177,228],[0,106]]],[1019,356,1193,530,971,308,224,238,[[0,96],[96,0],[224,0],[224,238],[187,238],[0,106]]],[381,947,544,1110,335,901,211,225,[[0,92],[92,0],[211,0],[211,225],[176,225],[0,102]]],[1028,938,1218,1128,980,890,240,254,[[0,96],[96,0],[240,0],[240,254],[203,254],[0,106]]],[373,1509,520,1656,323,1459,210,213,[[0,100],[100,0],[210,0],[210,213],[160,213],[0,110]]],[1023,1509,1193,1679,972,1458,224,237,[[0,102],[102,0],[224,0],[224,237],[183,237],[0,112]]]]],["url(@@70776bc03f62c589650af4f2b5a9a63bd036cabbcc5685d916f2b9d3373a8f8c.webp@@)",1272,1746,[[70,62,471,506,260,111,95],[688,62,496,505,896,110,94],[48,669,499,483,260,717,102],[672,649,567,501,896,702,102],[60,1205,484,528,260,1263,121],[689,1200,526,534,896,1256,104]],[[387,356,538,507,339,308,202,215,[[0,96],[96,0],[202,0],[202,215],[164,215],[0,106]]],[1019,356,1182,519,971,308,213,227,[[0,96],[96,0],[213,0],[213,227],[176,227],[0,106]]],[381,947,544,1110,335,901,212,225,[[0,92],[92,0],[212,0],[212,225],[176,225],[0,102]]],[1028,938,1237,1147,980,890,259,260,[[0,96],[96,0],[259,0],[259,260],[222,260],[0,106]]],[373,1509,542,1678,323,1459,221,235,[[0,100],[100,0],[221,0],[221,235],[182,235],[0,110]]],[1023,1509,1212,1698,972,1458,243,256,[[0,102],[102,0],[243,0],[243,256],[202,256],[0,112]]]]],["url(@@8a05623af64ec446e99e999b57ed3f37c31e1571dd3a709ac1b93a5941f7df37.webp@@)",1272,1746,[[70,62,480,506,260,111,95],[688,62,510,505,896,110,94],[48,669,498,483,260,717,102],[672,649,550,500,896,702,102],[60,1205,477,528,260,1263,121],[689,1200,518,534,896,1256,104]],[[387,356,547,516,339,308,211,224,[[0,96],[96,0],[211,0],[211,224],[173,224],[0,106]]],[1019,356,1196,533,971,308,227,241,[[0,96],[96,0],[227,0],[227,241],[190,241],[0,106]]],[381,947,544,1110,335,901,211,225,[[0,92],[92,0],[211,0],[211,225],[176,225],[0,102]]],[1028,938,1219,1129,980,890,242,255,[[0,96],[96,0],[242,0],[242,255],[204,255],[0,106]]],[373,1509,535,1671,323,1459,214,228,[[0,100],[100,0],[214,0],[214,228],[175,228],[0,110]]],[1023,1509,1204,1690,972,1458,235,248,[[0,102],[102,0],[235,0],[235,248],[194,248],[0,112]]]]],["url(@@221bf35e253291aceccded5424e05f4630ee321ff046a9997d64d18d434f84ff.webp@@)",1272,1746,[[70,62,484,506,260,111,95],[688,62,507,505,896,110,94],[48,669,495,483,260,717,102],[672,649,549,500,896,702,102],[60,1205,482,528,260,1263,121],[689,1200,505,534,896,1256,104]],[[387,356,552,521,339,308,215,229,[[0,96],[96,0],[215,0],[215,229],[178,229],[0,106]]],[1019,356,1193,530,971,308,224,238,[[0,96],[96,0],[224,0],[224,238],[187,238],[0,106]]],[381,947,541,1107,335,901,208,222,[[0,92],[92,0],[208,0],[208,222],[173,222],[0,102]]],[1028,938,1218,1128,980,890,241,254,[[0,96],[96,0],[241,0],[241,254],[203,254],[0,106]]],[373,1509,541,1677,323,1459,219,234,[[0,100],[100,0],[219,0],[219,234],[181,234],[0,110]]],[1023,1509,1191,1677,972,1458,222,235,[[0,102],[102,0],[222,0],[222,235],[181,235],[0,112]]]]],["url(@@6ae929e51e0abd7c433ae80e8f173c1af6f13eea18603a91bdd23cbbe0f630a7.webp@@)",1272,1746,[[163,87,365,480,260,129,87],[783,92,389,475,896,131,84],[140,701,396,448,260,744,92],[775,665,428,484,896,712,98],[152,1194,401,537,260,1250,116],[792,1201,415,530,896,1243,88]],[[379,365,526,512,333,319,195,209,[[0,92],[92,0],[195,0],[195,209],[160,209],[0,102]]],[1010,367,1169,526,965,322,207,220,[[0,90],[90,0],[207,0],[207,220],[172,220],[0,100]]],[372,960,534,1122,329,917,207,221,[[0,86],[86,0],[207,0],[207,221],[175,221],[0,96]]],[1003,945,1201,1143,957,899,246,250,[[0,92],[92,0],[246,0],[246,250],[211,250],[0,102]]],[371,1505,551,1685,320,1454,233,247,[[0,102],[102,0],[233,0],[233,247],[193,247],[0,112]]],[1025,1508,1205,1688,975,1458,232,246,[[0,100],[100,0],[232,0],[232,246],[193,246],[0,110]]]]],["url(@@32d404c418e624b012f3c34923205f7fec718d161b0b07b26f15d7ea37e94771.webp@@)",1272,1746,[[163,87,368,480,260,129,87],[783,92,387,475,896,131,84],[140,701,388,448,260,744,92],[775,665,415,484,896,712,98],[152,1194,398,537,260,1250,116],[792,1201,413,530,896,1243,88]],[[379,365,528,514,333,319,198,211,[[0,92],[92,0],[198,0],[198,211],[162,211],[0,102]]],[1010,367,1168,525,965,322,205,219,[[0,90],[90,0],[205,0],[205,219],[171,219],[0,100]]],[372,960,526,1114,329,917,199,213,[[0,86],[86,0],[199,0],[199,213],[167,213],[0,96]]],[1003,945,1188,1130,957,899,233,247,[[0,92],[92,0],[233,0],[233,247],[198,247],[0,102]]],[371,1505,547,1681,320,1454,230,243,[[0,102],[102,0],[230,0],[230,243],[189,243],[0,112]]],[1025,1508,1200,1683,975,1458,230,241,[[0,100],[100,0],[230,0],[230,241],[188,241],[0,110]]]]],["url(@@879332b82f813b5bac7da5fbced891e6cb229eba14e95080b67c7adb683de889.webp@@)",1272,1746,[[162,70,377,497,260,114,92],[781,71,409,497,896,112,88],[149,668,405,481,260,713,95],[743,651,463,498,896,702,101],[160,1211,409,520,260,1265,120],[802,1215,421,517,896,1257,89]],[[371,358,537,524,324,311,215,229,[[0,94],[94,0],[215,0],[215,229],[179,229],[0,104]]],[1013,358,1188,533,966,311,224,238,[[0,94],[94,0],[224,0],[224,238],[188,238],[0,104]]],[386,946,553,1113,340,900,214,229,[[0,92],[92,0],[214,0],[214,229],[180,229],[0,102]]],[1016,941,1204,1129,969,894,237,251,[[0,94],[94,0],[237,0],[237,251],[201,251],[0,104]]],[388,1512,566,1690,339,1463,230,243,[[0,98],[98,0],[230,0],[230,243],[191,243],[0,108]]],[1040,1514,1221,1695,991,1465,232,246,[[0,98],[98,0],[232,0],[232,246],[194,246],[0,108]]]]],["url(@@41191d7008784e5c3fd7b711538074aa1d1b9d00860240e29d72562a847999b0.webp@@)",1272,1746,[[162,70,382,497,260,114,92],[781,71,410,497,896,112,88],[149,668,415,481,260,713,95],[743,651,481,498,896,702,101],[160,1211,398,520,260,1265,120],[802,1215,418,517,896,1257,89]],[[371,358,542,529,324,311,220,234,[[0,94],[94,0],[220,0],[220,234],[184,234],[0,104]]],[1013,358,1187,532,966,311,225,237,[[0,94],[94,0],[225,0],[225,237],[187,237],[0,104]]],[386,946,562,1122,340,900,224,238,[[0,92],[92,0],[224,0],[224,238],[189,238],[0,102]]],[1016,941,1221,1146,969,894,255,255,[[0,94],[94,0],[255,0],[255,255],[218,255],[0,104]]],[388,1512,554,1678,339,1463,219,231,[[0,98],[98,0],[219,0],[219,231],[179,231],[0,108]]],[1040,1514,1217,1691,991,1465,229,242,[[0,98],[98,0],[229,0],[229,242],[190,242],[0,108]]]]],["url(@@1bdb46f576a8b5a823fd83dd5a61d8dc586273ea04483ca17f5024b475b53fcb.webp@@)",1272,1746,[[162,70,375,497,260,114,92],[781,71,409,497,896,112,88],[149,668,393,481,260,713,95],[743,651,447,498,896,702,101],[160,1211,406,520,260,1265,120],[802,1215,425,517,896,1257,89]],[[371,358,535,522,324,311,213,227,[[0,94],[94,0],[213,0],[213,227],[177,227],[0,104]]],[1013,358,1187,532,966,311,224,237,[[0,94],[94,0],[224,0],[224,237],[187,237],[0,104]]],[386,946,539,1099,340,900,202,215,[[0,92],[92,0],[202,0],[202,215],[166,215],[0,102]]],[1016,941,1188,1113,969,894,221,235,[[0,94],[94,0],[221,0],[221,235],[185,235],[0,104]]],[388,1512,564,1688,339,1463,227,241,[[0,98],[98,0],[227,0],[227,241],[189,241],[0,108]]],[1040,1514,1223,1697,991,1465,236,248,[[0,98],[98,0],[236,0],[236,248],[196,248],[0,108]]]]],["url(@@0eeb5850a21b07af8d3285c88faa90139a037aa3a0fa700cdbba56fb8f70edd1.webp@@)",1272,1746,[[130,77,414,491,260,120,91],[752,75,440,492,896,117,89],[131,669,419,481,260,715,97],[721,649,502,500,896,697,102],[130,1210,443,522,260,1264,113],[752,1207,480,525,896,1251,94]],[[385,361,542,518,338,314,206,220,[[0,94],[94,0],[206,0],[206,220],[170,220],[0,104]]],[1025,360,1190,525,978,313,214,228,[[0,94],[94,0],[214,0],[214,228],[178,228],[0,104]]],[384,947,549,1112,338,901,212,227,[[0,92],[92,0],[212,0],[212,227],[178,227],[0,102]]],[1030,938,1222,1130,982,890,241,256,[[0,96],[96,0],[241,0],[241,256],[205,256],[0,106]]],[402,1512,571,1681,352,1462,221,235,[[0,100],[100,0],[221,0],[221,235],[182,235],[0,110]]],[1046,1510,1227,1691,996,1460,236,247,[[0,100],[100,0],[236,0],[236,247],[194,247],[0,110]]]]],["url(@@6143e0d6ac527182fab5589106494aaf437e1b52c41285de4bd02087e374e2b7.webp@@)",1272,1746,[[130,77,421,491,260,120,91],[752,75,452,492,896,117,89],[131,669,429,481,260,715,97],[721,649,510,500,896,697,102],[130,1210,455,522,260,1264,113],[752,1207,480,525,896,1251,94]],[[385,361,549,525,338,314,213,227,[[0,94],[94,0],[213,0],[213,227],[177,227],[0,104]]],[1025,360,1203,538,978,313,226,241,[[0,94],[94,0],[226,0],[226,241],[191,241],[0,104]]],[384,947,558,1121,338,901,222,236,[[0,92],[92,0],[222,0],[222,236],[187,236],[0,102]]],[1030,938,1228,1136,982,890,249,259,[[0,96],[96,0],[249,0],[249,259],[211,259],[0,106]]],[402,1512,583,1693,352,1462,233,247,[[0,100],[100,0],[233,0],[233,247],[194,247],[0,110]]],[1046,1510,1229,1693,996,1460,236,249,[[0,100],[100,0],[236,0],[236,249],[196,249],[0,110]]]]],["url(@@d5875c18dfbb3d0256615e0217651f68f8e1f7100953f1e0580b1dc8f1f5e680.webp@@)",1272,1746,[[130,77,418,491,260,120,91],[752,75,443,492,896,117,89],[131,669,425,481,260,715,97],[721,649,512,500,896,697,102],[130,1210,436,522,260,1264,113],[752,1207,471,525,896,1251,94]],[[385,361,546,522,338,314,210,224,[[0,94],[94,0],[210,0],[210,224],[174,224],[0,104]]],[1025,360,1193,528,978,313,217,231,[[0,94],[94,0],[217,0],[217,231],[181,231],[0,104]]],[384,947,553,1116,338,901,218,231,[[0,92],[92,0],[218,0],[218,231],[182,231],[0,102]]],[1030,938,1230,1138,982,890,251,259,[[0,96],[96,0],[251,0],[251,259],[213,259],[0,106]]],[402,1512,564,1674,352,1462,214,228,[[0,100],[100,0],[214,0],[214,228],[175,228],[0,110]]],[1046,1510,1220,1684,996,1460,227,240,[[0,100],[100,0],[227,0],[227,240],[187,240],[0,110]]]]],["url(@@85bdd338ce7f1093c87d1ed651499fe5339844d7b08f78f8788c529455da3dc7.webp@@)",1272,1746,[[130,77,419,491,260,120,91],[752,75,456,492,896,117,89],[131,669,413,481,260,715,97],[721,649,510,500,896,697,102],[130,1210,444,522,260,1264,113],[752,1207,481,525,896,1251,94]],[[385,361,546,522,338,314,211,224,[[0,94],[94,0],[211,0],[211,224],[174,224],[0,104]]],[1025,360,1205,540,978,313,230,243,[[0,94],[94,0],[230,0],[230,243],[193,243],[0,104]]],[384,947,542,1105,338,901,206,220,[[0,92],[92,0],[206,0],[206,220],[171,220],[0,102]]],[1030,938,1229,1137,982,890,249,259,[[0,96],[96,0],[249,0],[249,259],[212,259],[0,106]]],[402,1512,572,1682,352,1462,222,236,[[0,100],[100,0],[222,0],[222,236],[183,236],[0,110]]],[1046,1510,1231,1695,996,1460,237,251,[[0,100],[100,0],[237,0],[237,251],[198,251],[0,110]]]]],["url(@@dfd1bb20a8f6d0510eff5476cedcb5dd0cb934d5819db5d2c7b74e4cc1bca208.webp@@)",1272,1746,[[143,71,413,496,260,113,89],[768,68,432,499,896,108,86],[114,694,430,455,260,736,90],[742,680,467,470,896,725,95],[135,1199,429,532,260,1254,116],[769,1204,463,528,896,1246,89]],[[389,358,554,523,342,311,214,228,[[0,94],[94,0],[214,0],[214,228],[178,228],[0,104]]],[1034,357,1199,522,987,310,213,228,[[0,94],[94,0],[213,0],[213,228],[178,228],[0,104]]],[378,957,543,1122,335,914,209,224,[[0,86],[86,0],[209,0],[209,224],[178,224],[0,96]]],[1016,952,1207,1143,971,907,238,243,[[0,90],[90,0],[238,0],[238,243],[204,243],[0,100]]],[394,1507,562,1675,343,1456,221,235,[[0,102],[102,0],[221,0],[221,235],[181,235],[0,112]]],[1057,1509,1229,1681,1007,1459,225,238,[[0,100],[100,0],[225,0],[225,238],[185,238],[0,110]]]]],["url(@@ef6c8f6ccd9d1981b4034fc349225102d6d4122636b2590b85dde25d1871f824.webp@@)",1272,1746,[[143,71,404,496,260,113,89],[768,68,436,499,896,108,86],[114,694,423,455,260,736,90],[742,680,460,470,896,725,95],[135,1199,441,532,260,1254,116],[769,1204,475,528,896,1246,89]],[[389,358,545,514,342,311,205,219,[[0,94],[94,0],[205,0],[205,219],[169,219],[0,104]]],[1034,357,1202,525,987,310,217,231,[[0,94],[94,0],[217,0],[217,231],[181,231],[0,104]]],[378,957,535,1114,335,914,202,216,[[0,86],[86,0],[202,0],[202,216],[170,216],[0,96]]],[1016,952,1200,1136,971,907,231,243,[[0,90],[90,0],[231,0],[231,243],[197,243],[0,100]]],[394,1507,573,1686,343,1456,233,246,[[0,102],[102,0],[233,0],[233,246],[192,246],[0,112]]],[1057,1509,1242,1694,1007,1459,237,251,[[0,100],[100,0],[237,0],[237,251],[198,251],[0,110]]]]],["url(@@e0cfceea6b47b8c6f4533fff5744bc65cea8115137bea7bd8e18075c42b29496.webp@@)",1272,1746,[[143,71,403,496,260,113,89],[768,68,443,499,896,108,86],[114,694,422,455,260,736,90],[742,680,463,470,896,725,95],[135,1199,428,532,260,1254,116],[769,1204,464,528,896,1246,89]],[[389,358,544,513,342,311,204,218,[[0,94],[94,0],[204,0],[204,218],[168,218],[0,104]]],[1034,357,1209,532,987,310,224,238,[[0,94],[94,0],[224,0],[224,238],[188,238],[0,104]]],[378,957,534,1113,335,914,201,215,[[0,86],[86,0],[201,0],[201,215],[169,215],[0,96]]],[1016,952,1203,1139,971,907,234,243,[[0,90],[90,0],[234,0],[234,243],[200,243],[0,100]]],[394,1507,561,1674,343,1456,220,234,[[0,102],[102,0],[220,0],[220,234],[180,234],[0,112]]],[1057,1509,1230,1682,1007,1459,226,239,[[0,100],[100,0],[226,0],[226,239],[186,239],[0,110]]]]],["url(@@59011195e6a47cd9a6d6ee054ba8ff7b8df889f56ef260dfad9241eaaec9483f.webp@@)",1272,1746,[[143,71,410,496,260,113,89],[768,68,440,499,896,108,86],[114,694,429,455,260,736,90],[742,680,465,470,896,725,95],[135,1199,428,532,260,1254,116],[769,1204,466,528,896,1246,89]],[[389,358,551,520,342,311,211,225,[[0,94],[94,0],[211,0],[211,225],[175,225],[0,104]]],[1034,357,1205,528,987,310,221,234,[[0,94],[94,0],[221,0],[221,234],[184,234],[0,104]]],[378,957,540,1119,335,914,208,221,[[0,86],[86,0],[208,0],[208,221],[175,221],[0,96]]],[1016,952,1205,1141,971,907,236,243,[[0,90],[90,0],[236,0],[236,243],[202,243],[0,100]]],[394,1507,561,1674,343,1456,220,234,[[0,102],[102,0],[220,0],[220,234],[180,234],[0,112]]],[1057,1509,1232,1684,1007,1459,228,241,[[0,100],[100,0],[228,0],[228,241],[188,241],[0,110]]]]],["url(@@68789557af0a86924f1238a98f5141e3b5f409ae02f87056edd22626dc1d2fb9.webp@@)",1272,1746,[[143,71,405,496,260,113,89],[768,68,451,499,896,108,86],[114,694,424,455,260,736,90],[742,680,465,470,896,725,95],[135,1199,437,532,260,1254,116],[769,1204,471,528,896,1246,89]],[[389,358,545,514,342,311,206,219,[[0,94],[94,0],[206,0],[206,219],[169,219],[0,104]]],[1034,357,1217,540,987,310,232,246,[[0,94],[94,0],[232,0],[232,246],[196,246],[0,104]]],[378,957,537,1116,335,914,203,218,[[0,86],[86,0],[203,0],[203,218],[172,218],[0,96]]],[1016,952,1205,1141,971,907,236,243,[[0,90],[90,0],[236,0],[236,243],[202,243],[0,100]]],[394,1507,570,1683,343,1456,229,243,[[0,102],[102,0],[229,0],[229,243],[189,243],[0,112]]],[1057,1509,1235,1687,1007,1459,233,244,[[0,100],[100,0],[233,0],[233,244],[191,244],[0,110]]]]],["url(@@f13170dca2097641b94774775435a92685d0c3776ece33ce0b8caf0386895418.webp@@)",1272,1746,[[79,80,454,487,260,125,96],[733,83,461,484,896,125,89],[81,696,464,454,260,742,97],[733,671,485,478,896,718,97],[89,1192,472,539,260,1248,117],[736,1192,481,539,896,1244,108]],[[380,362,532,514,334,316,199,214,[[0,92],[92,0],[199,0],[199,214],[165,214],[0,102]]],[1018,363,1192,537,972,317,222,236,[[0,92],[92,0],[222,0],[222,236],[187,236],[0,102]]],[384,958,544,1118,341,915,204,219,[[0,86],[86,0],[204,0],[204,219],[173,219],[0,96]]],[1017,948,1216,1147,972,903,246,246,[[0,90],[90,0],[246,0],[246,246],[212,246],[0,100]]],[405,1504,559,1658,354,1453,207,221,[[0,102],[102,0],[207,0],[207,221],[167,221],[0,112]]],[1044,1504,1214,1674,993,1453,224,237,[[0,102],[102,0],[224,0],[224,237],[183,237],[0,112]]]]],["url(@@6bbbab561bfbfc268df58b068e89e868479cdbacaf744647f3492ec7d1af8ea0.webp@@)",1272,1746,[[79,80,460,487,260,125,96],[733,83,445,484,896,125,89],[81,696,467,454,260,742,97],[733,671,482,478,896,718,97],[89,1192,487,539,260,1248,117],[736,1192,495,539,896,1244,108]],[[380,362,538,520,334,316,205,220,[[0,92],[92,0],[205,0],[205,220],[171,220],[0,102]]],[1018,363,1176,521,972,317,206,220,[[0,92],[92,0],[206,0],[206,220],[171,220],[0,102]]],[384,958,545,1119,341,915,207,220,[[0,86],[86,0],[207,0],[207,220],[174,220],[0,96]]],[1017,948,1213,1144,972,903,243,246,[[0,90],[90,0],[243,0],[243,246],[209,246],[0,100]]],[405,1504,574,1673,354,1453,222,236,[[0,102],[102,0],[222,0],[222,236],[182,236],[0,112]]],[1044,1504,1226,1686,993,1453,238,249,[[0,102],[102,0],[238,0],[238,249],[195,249],[0,112]]]]],["url(@@d5b8ed4b729e06df366b3c4fc94b83f5af6a950e504aad5a056c4fb310e51efb.webp@@)",1272,1746,[[79,80,446,487,260,125,96],[733,83,449,484,896,125,89],[81,696,454,454,260,742,97],[733,671,467,478,896,718,97],[89,1192,459,539,260,1248,117],[736,1192,489,539,896,1244,108]],[[380,362,522,504,334,316,191,204,[[0,92],[92,0],[191,0],[191,204],[155,204],[0,102]]],[1018,363,1181,526,972,317,210,225,[[0,92],[92,0],[210,0],[210,225],[176,225],[0,102]]],[384,958,534,1108,341,915,194,209,[[0,86],[86,0],[194,0],[194,209],[163,209],[0,96]]],[1017,948,1199,1130,972,903,228,243,[[0,90],[90,0],[228,0],[228,243],[195,243],[0,100]]],[405,1504,547,1646,354,1453,194,209,[[0,102],[102,0],[194,0],[194,209],[155,209],[0,112]]],[1044,1504,1223,1683,993,1453,232,246,[[0,102],[102,0],[232,0],[232,246],[192,246],[0,112]]]]],["url(@@6179a0701f0f60541b5d8e221ca7d982d7ca7fea3b7827c337441a003c438004.webp@@)",1272,1746,[[79,80,452,487,260,125,96],[733,83,450,484,896,125,89],[81,696,454,454,260,742,97],[733,671,464,478,896,718,97],[89,1192,489,539,260,1248,117],[736,1192,489,539,896,1244,108]],[[380,362,529,511,334,316,197,211,[[0,92],[92,0],[197,0],[197,211],[162,211],[0,102]]],[1018,363,1181,526,972,317,211,225,[[0,92],[92,0],[211,0],[211,225],[176,225],[0,102]]],[384,958,533,1107,341,915,194,208,[[0,86],[86,0],[194,0],[194,208],[162,208],[0,96]]],[1017,948,1196,1127,972,903,225,240,[[0,90],[90,0],[225,0],[225,240],[192,240],[0,100]]],[405,1504,576,1675,354,1453,224,238,[[0,102],[102,0],[224,0],[224,238],[184,238],[0,112]]],[1044,1504,1219,1679,993,1453,232,242,[[0,102],[102,0],[232,0],[232,242],[188,242],[0,112]]]]],["url(@@945fdb3cbc7ff2626ac33d77af60574bd45e5cd6f4ebd2adfc2ad755c5d4d78f.webp@@)",1272,1746,[[79,80,451,487,260,125,96],[733,83,458,484,896,125,89],[81,696,454,454,260,742,97],[733,671,473,478,896,718,97],[89,1192,486,539,260,1248,117],[736,1192,488,539,896,1244,108]],[[380,362,529,511,334,316,196,211,[[0,92],[92,0],[196,0],[196,211],[162,211],[0,102]]],[1018,363,1189,534,972,317,219,233,[[0,92],[92,0],[219,0],[219,233],[184,233],[0,102]]],[384,958,533,1107,341,915,194,208,[[0,86],[86,0],[194,0],[194,208],[162,208],[0,96]]],[1017,948,1205,1136,972,903,234,246,[[0,90],[90,0],[234,0],[234,246],[201,246],[0,100]]],[405,1504,573,1672,354,1453,221,235,[[0,102],[102,0],[221,0],[221,235],[181,235],[0,112]]],[1044,1504,1220,1680,993,1453,231,243,[[0,102],[102,0],[231,0],[231,243],[189,243],[0,112]]]]],["url(@@1e13f8dc1682a9cc743c38a869aed403d71ef00b4e2515e88df85897ba7b348d.webp@@)",1272,1746,[[79,80,464,487,260,125,96],[733,83,461,484,896,125,89],[81,696,467,454,260,742,97],[733,671,479,478,896,718,97],[89,1192,478,539,260,1248,117],[736,1192,496,539,896,1244,108]],[[380,362,541,523,334,316,209,223,[[0,92],[92,0],[209,0],[209,223],[174,223],[0,102]]],[1018,363,1192,537,972,317,222,236,[[0,92],[92,0],[222,0],[222,236],[187,236],[0,102]]],[384,958,547,1121,341,915,207,222,[[0,86],[86,0],[207,0],[207,222],[176,222],[0,96]]],[1017,948,1210,1141,972,903,240,246,[[0,90],[90,0],[240,0],[240,246],[206,246],[0,100]]],[405,1504,564,1663,354,1453,213,226,[[0,102],[102,0],[213,0],[213,226],[172,226],[0,112]]],[1044,1504,1229,1689,993,1453,239,252,[[0,102],[102,0],[239,0],[239,252],[198,252],[0,112]]]]],["url(@@c8d9121ccbf4a887fd2d24799cdb4d65e32cf9a2252373f1593d3182a72b9975.webp@@)",1272,1746,[[158,79,236,488,260,122,92],[787,83,274,484,896,125,89],[131,670,297,479,260,735,97],[764,657,310,493,896,709,98],[147,1212,267,519,260,1266,113],[794,1201,251,530,896,1256,97]],[[362,115,14],[1010,123,13],[397,701,14],[1034,699,14],[369,1264,13],[1007,1265,10]]],["url(@@78e77d6796636a80ceb51a5813c15191373ae20a205acdbdb3b2584048d02f3d.webp@@)",1272,1746,[[158,79,243,488,260,122,92],[787,80,241,487,896,125,89],[131,671,292,478,260,735,97],[764,662,314,488,896,709,98],[147,1212,252,519,260,1266,113],[794,1202,245,529,896,1256,97]],[[356,118,17],[990,122,15],[380,720,18],[1022,706,17],[358,1262,16],[1001,1266,14]]],["url(@@e30997a6fcc1417a70c93d86815858db7812e6f19557dd0924b7029d6f124991.webp@@)",1272,1746,[[161,72,242,495,260,116,93],[778,79,276,491,896,121,89],[135,673,290,476,260,740,96],[750,658,321,491,896,719,96],[150,1212,271,519,260,1266,113],[771,1199,299,532,896,1261,96]],[[368,106,11],[1014,116,13],[397,705,13],[1027,699,14],[386,1258,14],[1028,1258,12]]],["url(@@ef13f1f9a836410efb5a3d9bc2e13807770b5630761ecea6e9ee4da3c8fc922e.webp@@)",1272,1746,[[161,72,255,495,260,116,93],[778,79,259,491,896,121,89],[135,674,286,475,260,740,96],[750,661,344,488,896,719,96],[150,1212,257,519,260,1266,113],[771,1199,284,532,896,1261,96]],[[377,102,16],[998,114,14],[379,725,17],[1038,697,17],[364,1257,18],[1017,1262,15]]],["url(@@c4e05c42c2bf54d36e349c0284bc602cdabf69e752cfaf7e5053709e0b7ce3c6.webp@@)",1272,1746,[[161,72,265,495,260,116,93],[778,79,266,491,896,121,89],[135,674,293,475,260,740,96],[750,661,316,488,896,719,96],[150,1212,272,519,260,1266,113],[771,1199,307,532,896,1261,96]],[[384,115,14],[1006,120,13],[387,718,14],[1017,710,13],[380,1258,14],[1038,1244,13]]],["url(@@ae2aaf1cf21afb2579d2cbcc6d5c5ff120bca5d69d79fca08b26bc97985b3df0.webp@@)",1272,1746,[[122,85,292,482,260,128,91],[742,79,335,488,896,124,88],[106,679,325,470,260,744,95],[719,678,368,471,896,725,94],[100,1190,346,541,260,1246,117],[727,1190,351,541,896,1245,99]],[[374,121,13],[1029,123,13],[392,705,15],[1037,719,13],[402,1235,15],[1036,1227,16]]],["url(@@4d759eb6e7f6bdc409dfaf642abfbb1802f86eea5ccc0854437c8450b525b526.webp@@)",1272,1746,[[122,84,295,483,260,128,91],[742,80,324,487,896,124,88],[106,678,333,471,260,744,95],[719,679,398,470,896,725,94],[100,1189,341,542,260,1246,117],[727,1190,339,541,896,1245,99]],[[379,129,17],[1019,114,17],[390,728,20],[1052,723,18],[389,1249,18],[1027,1259,15]]],["url(@@29ad4a6a15f98767caf0fa53af43d8c49dd8e1a6c8991cfc6dd259cd42a8c0e0.webp@@)",1272,1746,[[122,85,313,482,260,128,91],[742,80,324,487,896,124,88],[106,678,337,471,260,744,95],[719,679,370,470,896,725,94],[100,1190,357,541,260,1246,117],[727,1190,371,541,896,1245,99]],[[399,124,13],[1028,117,14],[405,718,14],[1034,718,13],[410,1232,14],[1055,1240,13]]],["url(@@713efde1e5d2b3bf9ab342f27150b85f02b338ac9619e13dfe3cd805849cf728.webp@@)",1272,1746,[[122,85,304,482,260,128,91],[742,79,335,488,896,124,88],[106,679,337,470,260,744,95],[719,679,365,470,896,725,94],[100,1190,346,541,260,1246,117],[727,1189,351,542,896,1245,99]],[[377,133,16],[1020,125,18],[390,728,19],[1025,723,16],[391,1249,18],[1029,1258,19]]],["url(@@57474cac96f401cb684b6ff863a6378ec1b191de0fccecdd0a1fc8841209ae43.webp@@)",1272,1746,[[96,87,318,481,260,129,90],[734,89,336,479,896,131,88],[88,684,339,466,260,735,96],[718,677,362,472,896,723,95],[98,1198,340,533,260,1253,116],[702,1192,364,539,896,1244,99]],[[382,128,13],[1021,123,12],[389,718,14],[1032,717,13],[392,1238,15],[1025,1245,10]]],["url(@@fc802bdbea0033e7ba4217034ffeaae3c4ca336e1e921c374748a5c9e9921007.webp@@)",1272,1746,[[96,86,311,482,260,129,90],[734,90,308,478,896,131,88],[88,684,335,466,260,735,96],[718,676,352,473,896,723,95],[98,1198,331,533,260,1253,116],[702,1192,359,539,896,1244,99]],[[370,135,17],[1006,137,15],[381,736,16],[1020,723,15],[380,1253,18],[1017,1265,16]]],["url(@@2915a17bac4ca4d2ed53addc1e1a46eb8120dbf4a4734017c91fbe64671e63d3.webp@@)",1272,1746,[[96,87,328,481,260,129,90],[734,90,327,478,896,131,88],[88,683,349,467,260,735,96],[718,677,350,472,896,723,95],[98,1199,340,532,260,1253,116],[702,1193,370,538,896,1244,99]],[[387,125,11],[1024,127,11],[397,723,12],[1021,723,12],[396,1239,12],[1026,1236,11]]],["url(@@159db279edd3a75134966dec346c10b0d9bb48c1c2b3aa5e8564c1de7a69ffee.webp@@)",1272,1746,[[96,87,321,481,260,129,90],[734,87,319,481,896,131,88],[88,682,344,468,260,735,96],[718,676,348,473,896,723,95],[98,1198,349,533,260,1253,116],[702,1192,373,539,896,1244,99]],[[370,124,18],[993,133,17],[380,728,17],[1009,719,16],[390,1250,20],[1026,1261,16]]],["url(@@42172da5f21c852554f033e26cbcd496f625ad1ada3cb975e6282cc3f68c250e.webp@@)",1272,1746,[[96,87,301,481,260,129,90],[734,90,318,478,896,131,88],[88,684,336,466,260,735,96],[718,677,347,472,896,723,95],[98,1199,339,532,260,1253,116],[702,1190,368,541,896,1244,99]],[[360,129,12],[1009,134,11],[380,718,14],[1012,717,14],[390,1244,12],[1024,1253,12]]],["url(@@4aedb6b159940c53d1ded144d4fd4cd9cf48a040a38595d04b307920902a152c.webp@@)",1272,1746,[[50,78,363,490,260,121,92],[674,76,400,491,896,118,90],[65,678,389,471,260,732,98],[699,667,416,482,896,716,95],[64,1190,371,541,260,1245,116],[697,1180,380,551,896,1236,101]],[[379,104,15],[1024,108,15],[410,713,16],[1052,704,16],[394,1225,15],[1036,1242,11]]],["url(@@17d235f43e8fd2d4bbcbd096db14295b49be32d254f7d9a58e8460c4ab184f39.webp@@)",1272,1746,[[50,77,370,491,260,121,92],[674,75,386,492,896,118,90],[65,677,387,472,260,732,98],[699,667,400,482,896,716,95],[64,1190,369,541,260,1245,116],[697,1178,379,553,896,1236,101]],[[367,131,14],[1019,130,15],[406,730,18],[1041,714,17],[383,1243,18],[1026,1250,17]]],["url(@@519016bc6a0ad50641c8e11d50bd40a27cfe73be18118bcd48ffc5c96ffe4a5f.webp@@)",1272,1746,[[50,78,363,490,260,121,92],[674,76,387,491,896,118,90],[65,678,386,471,260,732,98],[699,667,384,482,896,716,95],[64,1191,371,540,260,1245,116],[697,1181,384,550,896,1236,101]],[[368,121,15],[1023,118,14],[410,721,16],[1029,717,17],[385,1238,16],[1027,1227,17]]],["url(@@b253f6e5a5c12e4b16ada586d90b3643a0390aeefb072940ebe718790b4857a3.webp@@)",1272,1746,[[50,77,370,491,260,121,92],[674,73,400,494,896,118,90],[65,678,397,471,260,732,98],[699,667,433,482,896,716,95],[64,1190,371,541,260,1245,116],[697,1177,389,554,896,1236,101]],[[366,125,16],[1022,120,15],[405,720,19],[1063,719,18],[379,1253,20],[1029,1266,17]]],["url(@@f46bc37c8f370d9cd2f496bea43faa90944c91752c26d4eabf98239cd51e3cdb.webp@@)",1272,1746,[[50,80,363,488,260,121,92],[674,76,399,491,896,118,90],[65,678,366,471,260,732,98],[699,667,423,482,896,716,95],[64,1190,377,541,260,1245,116],[697,1177,380,554,896,1236,101]],[[347,120,14],[1023,120,14],[382,712,14],[1063,715,17],[387,1244,16],[1024,1237,13]]],["url(@@33bc963a0d0b55151c077b4c1f51f017862f36d3cd5c7a1364d29831bcc49d78.webp@@)",1272,1746,[[50,75,363,493,260,121,92],[674,73,385,494,896,118,90],[65,678,404,471,260,732,98],[699,666,435,483,896,716,95],[64,1190,386,541,260,1245,116],[697,1177,389,554,896,1236,101]],[[340,138,16],[989,133,15],[405,739,18],[1063,725,17],[382,1249,17],[1024,1245,14]]],["url(@@cf942c88fce28093d987e8229f25f0f8af419abfe6f6e105ff683418cb8b2f37.webp@@)",1272,1746,[[155,66,258,501,260,116,92],[788,69,286,498,896,117,90],[152,670,272,479,260,738,99],[776,662,307,487,896,713,99],[155,1206,274,525,260,1264,112],[786,1204,287,528,896,1256,96]],[[370,95,15],[1020,103,14],[392,696,14],[1033,702,14],[384,1259,14],[1025,1262,13]]],["url(@@7775df2b3ac7427badf6195d01635ad7965cfbad2ff1cc8a7b599938b7f8d812.webp@@)",1272,1746,[[155,67,262,500,260,116,92],[788,69,300,498,896,117,90],[152,671,265,478,260,738,99],[776,662,302,487,896,713,99],[155,1207,265,524,260,1264,112],[786,1204,289,528,896,1256,96]],[[383,118,14],[1044,114,13],[380,717,14],[1026,700,16],[370,1259,16],[1039,1266,15]]],["url(@@946b7a8a2b5767a30e8cdea5080a58e72cbab73d7b360109f6442d930332fefe.webp@@)",1272,1746,[[151,72,255,495,260,116,93],[771,71,291,496,896,114,91],[137,674,275,475,260,729,98],[740,661,334,488,896,714,97],[138,1201,283,530,260,1256,115],[777,1191,280,540,896,1249,98]],[[372,113,16],[1008,112,15],[375,707,15],[1025,703,15],[374,1246,15],[1018,1261,15]]],["url(@@0603ac05c9464b1a3b1ed1046abec33e469ab583e9fc09a4d0a20d4425cafe5c.webp@@)",1272,1746,[[151,72,257,495,260,116,93],[771,71,273,496,896,114,91],[137,673,273,476,260,729,98],[740,661,366,488,896,714,97],[138,1201,272,530,260,1256,115],[777,1191,269,540,896,1249,98]],[[376,113,16],[998,114,16],[370,719,17],[1053,705,17],[365,1253,19],[1006,1257,18]]],["url(@@59caf3bb474ec2a6bd056c5dc81d5c3b3cac222930d4c17c3096d9ca88c49b6d.webp@@)",1272,1746,[[151,72,270,495,260,116,93],[771,71,274,496,896,114,91],[137,673,282,476,260,729,98],[740,660,330,489,896,714,97],[138,1203,279,528,260,1256,115],[777,1191,285,540,896,1249,98]],[[383,111,13],[1008,109,13],[372,717,15],[1018,710,14],[367,1249,15],[1012,1240,15]]],["url(@@7a6303079f93d785892505886a387a4e34708e4b909e022ec47406d6b5724128.webp@@)",1272,1746,[[111,78,297,488,260,121,92],[722,79,332,490,896,120,90],[103,663,336,485,260,717,101],[713,652,384,498,896,704,100],[95,1219,322,512,260,1271,111],[702,1212,348,519,896,1266,95]],[[377,118,14],[1016,125,13],[409,696,17],[1048,685,16],[381,1261,15],[1017,1269,11]]],["url(@@f1d7672a761d2733f170109d3ce5e73e37772369f646bac923d81e7e10c88c11.webp@@)",1272,1746,[[111,78,322,488,260,121,92],[722,79,350,490,896,120,90],[103,662,332,486,260,717,101],[713,655,368,495,896,704,100],[95,1219,331,512,260,1271,111],[702,1213,349,518,896,1266,95]],[[388,125,14],[1026,126,15],[394,706,16],[1027,701,14],[384,1264,16],[1011,1283,14]]],["url(@@e8946cd5202c4cde4019588020a86e283ea6e248908de3e078fb7f3597681ea4.webp@@)",1272,1746,[[111,78,316,488,260,121,92],[722,78,345,491,896,120,90],[103,662,335,486,260,717,101],[713,655,368,495,896,704,100],[95,1219,337,512,260,1271,111],[702,1214,361,517,896,1266,95]],[[388,114,12],[1028,118,13],[395,708,14],[1033,707,12],[387,1264,11],[1015,1261,14]]],["url(@@9edba738756328d5043479e367b893d4c41316f0dc66b593a4e89397c9f6ca62.webp@@)",1272,1746,[[111,78,331,488,260,121,92],[722,81,354,488,896,120,90],[103,662,351,486,260,717,101],[713,655,377,495,896,704,100],[95,1219,340,512,260,1271,111],[702,1213,358,518,896,1266,95]],[[394,115,14],[1026,121,14],[404,704,17],[1021,705,15],[389,1261,15],[1016,1249,14]]],["url(@@0db4c8c103222a013a65b79d0f3882183baf0e7a0592001759007d8e3980be20.webp@@)",1272,1746,[[92,68,314,500,260,112,94],[704,67,366,500,896,110,92],[53,658,405,491,260,708,103],[707,646,389,503,896,694,102],[67,1222,376,510,260,1275,111],[694,1219,377,512,896,1267,95]],[[375,100,13],[1027,102,12],[421,686,14],[1041,683,13],[393,1265,15],[1031,1291,12]]],["url(@@c0ed69be6b7e8f4acf9bc691bf0432b9c613b48df683dbd0bee2f30fc5cc59ac.webp@@)",1272,1746,[[92,68,317,500,260,112,94],[704,67,383,500,896,110,92],[53,657,390,492,260,708,103],[707,646,370,503,896,694,102],[67,1222,368,510,260,1275,111],[694,1219,368,512,896,1267,95]],[[372,111,15],[1032,113,15],[404,707,18],[1024,693,16],[393,1266,16],[1021,1289,15]]],["url(@@a425ab9cddcb136095e4815d424111353b11a5f4561a9a5fa0fb0d483c7aed29.webp@@)",1272,1746,[[92,68,322,500,260,112,94],[704,67,351,500,896,110,92],[53,658,399,491,260,708,103],[707,645,383,504,896,694,102],[67,1221,378,511,260,1275,111],[694,1220,373,511,896,1267,95]],[[374,111,12],[1015,111,12],[406,701,13],[1039,696,13],[392,1269,13],[1024,1263,13]]],["url(@@4bae8630c01b546c66fc2dec7dcf459991eb2bc21c521e12ab80dedd3ea1c276.webp@@)",1272,1746,[[92,68,329,500,260,112,94],[704,67,409,500,896,110,92],[53,658,412,491,260,708,103],[707,646,399,503,896,694,102],[67,1221,376,511,260,1275,111],[694,1220,369,511,896,1267,95]],[[374,115,16],[1055,114,18],[411,706,20],[1042,690,18],[403,1269,16],[1022,1289,17]]],["url(@@74841cb23b30d095fca0e1488f6f3790de1df58ae10f0ed4a917b8a62f1ebc70.webp@@)",1272,1746,[[92,68,320,500,260,112,94],[704,67,385,500,896,110,92],[53,658,393,491,260,708,103],[707,646,387,503,896,694,102],[67,1222,381,510,260,1275,111],[694,1217,367,514,896,1267,95]],[[373,113,13],[1038,113,14],[401,701,16],[1038,699,16],[393,1274,16],[1020,1270,14]]],["url(@@3b2f132b0f263fe7008845d999ff8a7e4ec525eba09f850b6fb973027db15c3a.webp@@)",1272,1746,[[51,65,353,502,260,110,94],[705,69,362,501,896,112,92],[86,660,345,489,260,715,102],[702,652,384,500,896,703,101],[69,1218,369,514,260,1271,112],[699,1211,386,520,896,1261,96]],[[376,92,15],[1027,99,15],[394,684,15],[1041,686,17],[401,1261,17],[1038,1268,16]]],["url(@@9687447e8358dd1d7689c267ac28f732772a7399e15e09104e0ab0de8fa792c9.webp@@)",1272,1746,[[51,66,357,501,260,110,94],[705,69,356,501,896,112,92],[86,660,349,489,260,715,102],[702,654,389,498,896,703,101],[69,1218,367,514,260,1271,112],[699,1214,374,517,896,1261,96]],[[362,117,14],[1013,120,14],[385,716,17],[1031,706,14],[390,1264,15],[1025,1286,15]]],["url(@@b9b8fe4514403ec2c99252efbceb36c7d62d89f6558007a23f33516ebe754acb.webp@@)",1272,1746,[[51,66,352,501,260,110,94],[705,69,363,501,896,112,92],[86,659,345,490,260,715,102],[702,655,388,497,896,703,101],[69,1217,377,515,260,1271,112],[699,1214,374,517,896,1261,96]],[[365,108,12],[1025,110,12],[391,701,12],[1034,701,13],[396,1265,13],[1029,1265,13]]],["url(@@6745b34f2dc4ee869ab738d66bc3702fd86db3c9841b76574ef51eac859f3900.webp@@)",1272,1746,[[51,66,340,501,260,110,94],[705,69,388,501,896,112,92],[86,660,353,489,260,715,102],[702,652,378,500,896,703,101],[69,1217,381,515,260,1271,112],[699,1214,376,517,896,1261,96]],[[333,100,17],[1020,113,19],[386,709,20],[1018,700,18],[397,1260,18],[1026,1281,16]]],["url(@@3516261f28cec02fe3506124c370785b97bdb2320bbd3c6809983e2cc391c396.webp@@)",1272,1746,[[51,66,366,501,260,110,94],[705,69,366,501,896,112,92],[86,660,350,489,260,715,102],[702,656,378,496,896,703,101],[69,1218,380,514,260,1271,112],[699,1214,376,517,896,1261,96]],[[369,104,16],[1016,108,17],[387,698,18],[1016,699,18],[395,1264,17],[1032,1267,16]]],["url(@@3b892d453b1adddc62f41b7c4c25277357a1e7220abf2e6cf062b748c0f5d722.webp@@)",1272,1746,[[51,63,351,504,260,110,94],[705,66,350,504,896,112,92],[86,660,336,489,260,715,102],[702,654,430,498,896,703,101],[69,1217,389,515,260,1271,112],[699,1213,369,518,896,1261,96]],[[331,125,19],[981,132,18],[354,722,19],[1055,711,20],[391,1279,20],[1011,1281,18]]],["url(@@646a954e66d260efe3ad44ed48afc146eeb6c65a9dd641257574f51e9fc052f7.webp@@)",1272,1746,[[156,69,261,498,260,113,94],[791,72,275,495,896,115,92],[124,682,330,467,260,729,100],[747,658,368,492,896,709,99],[147,1210,284,521,260,1264,114],[798,1212,286,519,896,1258,98]],[[378,369,415,406,350,341,67,81,[[0,56],[56,0],[67,0],[67,81],[50,81],[0,66]]],[1013,370,1064,413,985,342,81,87,[[0,56],[56,0],[81,0],[81,87],[64,87],[0,66]]],[381,963,452,1037,355,937,99,116,[[0,52],[52,0],[99,0],[99,116],[84,116],[0,62]]],[1021,954,1113,1037,993,926,122,127,[[0,56],[56,0],[122,0],[122,127],[105,127],[0,66]]],[363,1524,429,1600,334,1495,97,121,[[0,58],[58,0],[97,0],[97,121],[79,121],[0,68]]],[1015,1525,1080,1600,986,1496,98,120,[[0,58],[58,0],[98,0],[98,120],[78,120],[0,68]]]]],["url(@@01f0d2b940c705ff671fc7a922ab9e1f6d7990a9f32e66fc377a2307f45f56ed.webp@@)",1272,1746,[[156,69,270,498,260,113,94],[791,72,281,495,896,115,92],[124,682,331,467,260,729,100],[747,658,375,492,896,709,99],[147,1210,279,521,260,1264,114],[798,1212,284,519,896,1258,98]],[[378,369,423,418,350,341,76,93,[[0,56],[56,0],[76,0],[76,93],[58,93],[0,66]]],[1013,370,1070,427,985,342,87,101,[[0,56],[56,0],[87,0],[87,101],[70,101],[0,66]]],[381,963,453,1038,355,937,100,117,[[0,52],[52,0],[100,0],[100,117],[85,117],[0,62]]],[1021,954,1120,1050,993,926,129,140,[[0,56],[56,0],[129,0],[129,140],[112,140],[0,66]]],[363,1524,423,1593,334,1495,92,114,[[0,58],[58,0],[92,0],[92,114],[73,114],[0,68]]],[1015,1525,1080,1601,986,1496,96,121,[[0,58],[58,0],[96,0],[96,121],[78,121],[0,68]]]]],["url(@@57bca7cc43ddcc74260b2373c3de98d31f3098954d7ca2ca4f84fdbf25d58298.webp@@)",1272,1746,[[166,67,261,500,260,111,94],[771,70,308,497,896,113,92],[130,678,329,471,260,726,101],[756,650,364,499,896,699,101],[163,1225,292,506,260,1277,110],[794,1225,301,506,896,1270,95]],[[376,368,426,422,348,340,79,98,[[0,56],[56,0],[79,0],[79,98],[63,98],[0,66]]],[1019,369,1078,423,991,341,88,98,[[0,56],[56,0],[88,0],[88,98],[72,98],[0,66]]],[383,962,457,1039,357,936,102,119,[[0,52],[52,0],[102,0],[102,119],[87,119],[0,62]]],[1023,951,1118,1031,995,923,125,124,[[0,56],[56,0],[125,0],[125,124],[108,124],[0,66]]],[385,1530,453,1604,357,1502,98,118,[[0,56],[56,0],[98,0],[98,118],[81,118],[0,66]]],[1013,1530,1091,1615,985,1502,110,129,[[0,56],[56,0],[110,0],[110,129],[91,129],[0,66]]]]],["url(@@004e8f8c1506853fe5ba601dd0299ba718e4e1d426dbe68cda5d04017d4f8dca.webp@@)",1272,1746,[[166,67,276,500,260,111,94],[771,70,320,497,896,113,92],[130,678,342,471,260,726,101],[756,650,377,499,896,699,101],[163,1225,300,506,260,1277,110],[794,1225,298,506,896,1270,95]],[[376,368,440,431,348,340,94,107,[[0,56],[56,0],[94,0],[94,107],[77,107],[0,66]]],[1019,369,1089,431,991,341,100,106,[[0,56],[56,0],[100,0],[100,106],[83,106],[0,66]]],[383,962,470,1046,357,936,115,126,[[0,52],[52,0],[115,0],[115,126],[100,126],[0,62]]],[1023,951,1131,1041,995,923,138,134,[[0,56],[56,0],[138,0],[138,134],[121,134],[0,66]]],[385,1530,460,1605,357,1502,106,119,[[0,56],[56,0],[106,0],[106,119],[88,119],[0,66]]],[1013,1530,1089,1613,985,1502,107,127,[[0,56],[56,0],[107,0],[107,127],[89,127],[0,66]]]]],["url(@@121df8e845e1fe6a86fd52f41b285311a2f521eca22827821fde8b891b30edc9.webp@@)",1272,1746,[[166,67,285,500,260,111,94],[771,70,338,497,896,113,92],[130,678,340,471,260,726,101],[756,650,376,499,896,699,101],[163,1225,298,506,260,1277,110],[794,1225,304,506,896,1270,95]],[[376,368,449,440,348,340,103,116,[[0,56],[56,0],[103,0],[103,116],[86,116],[0,66]]],[1019,369,1106,446,991,341,118,121,[[0,56],[56,0],[118,0],[118,121],[100,121],[0,66]]],[383,962,468,1046,357,936,113,126,[[0,52],[52,0],[113,0],[113,126],[98,126],[0,62]]],[1023,951,1130,1046,995,923,137,139,[[0,56],[56,0],[137,0],[137,139],[120,139],[0,66]]],[385,1530,459,1606,357,1502,104,120,[[0,56],[56,0],[104,0],[104,120],[87,120],[0,66]]],[1013,1530,1095,1618,985,1502,113,132,[[0,56],[56,0],[113,0],[113,132],[95,132],[0,66]]]]],["url(@@3e0a91fe64d72e75420e8b7cbb36268018f43a6095ec4d4458342ea8eabaad45.webp@@)",1272,1746,[[113,62,307,505,260,107,95],[755,69,321,501,896,112,92],[77,672,385,477,260,720,102],[718,656,397,493,896,706,99],[88,1213,350,518,260,1267,113],[746,1219,341,512,896,1265,96]],[[372,366,418,414,344,338,76,92,[[0,56],[56,0],[76,0],[76,92],[59,92],[0,66]]],[1014,369,1073,427,986,341,90,102,[[0,56],[56,0],[90,0],[90,102],[72,102],[0,66]]],[389,959,461,1029,362,932,100,113,[[0,54],[54,0],[100,0],[100,113],[85,113],[0,64]]],[1016,954,1113,1037,988,926,127,127,[[0,56],[56,0],[127,0],[127,127],[110,127],[0,66]]],[371,1525,435,1598,342,1496,96,118,[[0,58],[58,0],[96,0],[96,118],[77,118],[0,68]]],[1018,1528,1082,1597,989,1499,98,114,[[0,58],[58,0],[98,0],[98,114],[77,114],[0,68]]]]],["url(@@8510837639f7475d95ea993bf3db8fabcfe9b4b3ea2dcd325cc64059048ab904.webp@@)",1272,1746,[[113,62,305,505,260,107,95],[755,69,319,501,896,112,92],[77,672,380,477,260,720,102],[718,656,384,493,896,706,99],[88,1213,343,518,260,1267,113],[746,1219,333,512,896,1265,96]],[[372,366,416,410,344,338,74,88,[[0,56],[56,0],[74,0],[74,88],[57,88],[0,66]]],[1014,369,1072,419,986,341,88,94,[[0,56],[56,0],[88,0],[88,94],[71,94],[0,66]]],[389,959,455,1025,362,932,95,109,[[0,54],[54,0],[95,0],[95,109],[79,109],[0,64]]],[1016,954,1100,1033,988,926,114,123,[[0,56],[56,0],[114,0],[114,123],[97,123],[0,66]]],[371,1525,429,1589,342,1496,89,109,[[0,58],[58,0],[89,0],[89,109],[71,109],[0,68]]],[1018,1528,1077,1591,989,1499,90,108,[[0,58],[58,0],[90,0],[90,108],[72,108],[0,68]]]]],["url(@@65b8d05ff02bcdb6a21adb4d84bd591cf236ce156bb7e3bfd529263e9dc86c95.webp@@)",1272,1746,[[113,62,312,505,260,107,95],[755,69,328,501,896,112,92],[77,672,393,477,260,720,102],[718,656,415,493,896,706,99],[88,1213,345,518,260,1267,113],[746,1219,335,512,896,1265,96]],[[372,366,423,415,344,338,81,93,[[0,56],[56,0],[81,0],[81,93],[64,93],[0,66]]],[1014,369,1080,420,986,341,97,95,[[0,56],[56,0],[97,0],[97,95],[79,95],[0,66]]],[389,959,468,1042,362,932,108,126,[[0,54],[54,0],[108,0],[108,126],[92,126],[0,64]]],[1016,954,1132,1043,988,926,145,133,[[0,56],[56,0],[145,0],[145,133],[129,133],[0,66]]],[371,1525,431,1590,342,1496,91,110,[[0,58],[58,0],[91,0],[91,110],[73,110],[0,68]]],[1018,1528,1079,1591,989,1499,92,108,[[0,58],[58,0],[92,0],[92,108],[74,108],[0,68]]]]],["url(@@bb105465568813a1217feb265157684c0a0e7884495c584ddd4fad2498682afc.webp@@)",1272,1746,[[113,62,322,505,260,107,95],[755,69,337,501,896,112,92],[77,672,395,477,260,720,102],[718,656,414,493,896,706,99],[88,1213,373,518,260,1267,113],[746,1219,359,512,896,1265,96]],[[372,366,433,431,344,338,91,109,[[0,56],[56,0],[91,0],[91,109],[74,109],[0,66]]],[1014,369,1091,431,986,341,106,106,[[0,56],[56,0],[106,0],[106,106],[90,106],[0,66]]],[389,959,471,1044,362,932,110,128,[[0,54],[54,0],[110,0],[110,128],[95,128],[0,64]]],[1016,954,1131,1045,988,926,144,135,[[0,56],[56,0],[144,0],[144,135],[128,135],[0,66]]],[371,1525,458,1623,342,1496,119,143,[[0,58],[58,0],[119,0],[119,143],[100,143],[0,68]]],[1018,1528,1103,1618,989,1499,116,135,[[0,58],[58,0],[116,0],[116,135],[98,135],[0,68]]]]],["url(@@100a8b067f457edaaae3ae2e4eb09e34c2d638fb31fb5d21a7dd468e16879712.webp@@)",1272,1746,[[151,66,271,502,260,111,95],[775,73,295,495,896,116,92],[119,684,337,466,260,731,100],[743,671,373,479,896,720,96],[119,1201,311,530,260,1256,116],[764,1205,313,526,896,1253,99]],[[379,368,421,413,351,340,71,89,[[0,56],[56,0],[71,0],[71,89],[55,89],[0,66]]],[1015,371,1068,410,987,343,83,83,[[0,56],[56,0],[83,0],[83,83],[66,83],[0,66]]],[387,964,455,1040,361,938,95,118,[[0,52],[52,0],[95,0],[95,118],[81,118],[0,62]]],[1022,959,1114,1040,995,932,121,124,[[0,54],[54,0],[121,0],[121,124],[105,124],[0,64]]],[384,1520,428,1573,354,1490,76,99,[[0,60],[60,0],[76,0],[76,99],[57,99],[0,70]]],[1024,1522,1075,1581,995,1493,82,104,[[0,58],[58,0],[82,0],[82,104],[64,104],[0,68]]]]],["url(@@7454bfc5da03bf777b4231a8b6b29cf2253cd2fa24a9b4549daf18021d82110c.webp@@)",1272,1746,[[151,66,286,502,260,111,95],[775,73,311,495,896,116,92],[119,684,335,466,260,731,100],[743,671,378,479,896,720,96],[119,1201,334,530,260,1256,116],[764,1205,323,526,896,1253,99]],[[379,368,435,430,351,340,86,106,[[0,56],[56,0],[86,0],[86,106],[69,106],[0,66]]],[1015,371,1085,436,987,343,99,109,[[0,56],[56,0],[99,0],[99,109],[83,109],[0,66]]],[387,964,453,1031,361,938,93,109,[[0,52],[52,0],[93,0],[93,109],[79,109],[0,62]]],[1022,959,1119,1040,995,932,126,124,[[0,54],[54,0],[126,0],[126,124],[110,124],[0,64]]],[384,1520,450,1593,354,1490,99,119,[[0,60],[60,0],[99,0],[99,119],[79,119],[0,70]]],[1024,1522,1086,1599,995,1493,92,122,[[0,58],[58,0],[92,0],[92,122],[75,122],[0,68]]]]],["url(@@ada81013cb4dd9149433d8d33dbd466f20d5cc3813d649f200fd1f18a7f866e3.webp@@)",1272,1746,[[151,66,285,502,260,111,95],[775,73,320,495,896,116,92],[119,684,355,466,260,731,100],[743,671,395,479,896,720,96],[119,1201,344,530,260,1256,116],[764,1205,350,526,896,1253,99]],[[379,368,433,419,351,340,85,95,[[0,56],[56,0],[85,0],[85,95],[67,95],[0,66]]],[1015,371,1093,425,987,343,108,98,[[0,56],[56,0],[108,0],[108,98],[91,98],[0,66]]],[387,964,471,1044,361,938,113,122,[[0,52],[52,0],[113,0],[113,122],[97,122],[0,62]]],[1022,959,1135,1047,995,932,143,131,[[0,54],[54,0],[143,0],[143,131],[126,131],[0,64]]],[384,1520,461,1597,354,1490,109,123,[[0,60],[60,0],[109,0],[109,123],[90,123],[0,70]]],[1024,1522,1110,1616,995,1493,119,139,[[0,58],[58,0],[119,0],[119,139],[99,139],[0,68]]]]],["url(@@06a772c7eb943e8fb6f84eae3dcbace47ec08d06d4e53c8753ac0a55c532de0d.webp@@)",1272,1746,[[151,66,285,502,260,111,95],[775,73,313,495,896,116,92],[119,684,349,466,260,731,100],[743,671,380,479,896,720,96],[119,1201,339,530,260,1256,116],[764,1205,338,526,896,1253,99]],[[379,368,434,424,351,340,85,100,[[0,56],[56,0],[85,0],[85,100],[68,100],[0,66]]],[1015,371,1086,425,987,343,101,98,[[0,56],[56,0],[101,0],[101,98],[84,98],[0,66]]],[387,964,466,1042,361,938,107,120,[[0,52],[52,0],[107,0],[107,120],[92,120],[0,62]]],[1022,959,1121,1044,995,932,128,128,[[0,54],[54,0],[128,0],[128,128],[112,128],[0,64]]],[384,1520,456,1596,354,1490,104,122,[[0,60],[60,0],[104,0],[104,122],[85,122],[0,70]]],[1024,1522,1098,1600,995,1493,107,123,[[0,58],[58,0],[107,0],[107,123],[87,123],[0,68]]]]],["url(@@82df48caf4464476dba9b56330e48413d7f2a95c7be45483a5a480c00f91105e.webp@@)",1272,1746,[[151,66,272,502,260,111,95],[775,73,301,495,896,116,92],[119,684,335,466,260,731,100],[743,671,374,479,896,720,96],[119,1201,346,530,260,1256,116],[764,1205,345,526,896,1253,99]],[[379,368,420,413,351,340,72,89,[[0,56],[56,0],[72,0],[72,89],[54,89],[0,66]]],[1015,371,1074,422,987,343,89,95,[[0,56],[56,0],[89,0],[89,95],[72,95],[0,66]]],[387,964,452,1032,361,938,93,110,[[0,52],[52,0],[93,0],[93,110],[78,110],[0,62]]],[1022,959,1115,1039,995,932,122,123,[[0,54],[54,0],[122,0],[122,123],[106,123],[0,64]]],[384,1520,463,1599,354,1490,111,125,[[0,60],[60,0],[111,0],[111,125],[92,125],[0,70]]],[1024,1522,1105,1607,995,1493,114,130,[[0,58],[58,0],[114,0],[114,130],[94,130],[0,68]]]]],["url(@@8e8bb1390b267c6040563c166147cca3a27f428d0f72a46761ad0b963b15e7cf.webp@@)",1272,1746,[[105,69,313,498,260,113,94],[746,72,319,495,896,115,92],[97,680,351,469,260,727,100],[737,660,378,489,896,711,98],[98,1201,347,530,260,1256,116],[745,1201,338,530,896,1248,100]],[[383,369,417,404,355,341,63,79,[[0,56],[56,0],[63,0],[63,79],[47,79],[0,66]]],[1024,370,1063,402,996,342,69,76,[[0,56],[56,0],[69,0],[69,76],[52,76],[0,66]]],[392,962,447,1019,366,936,82,99,[[0,52],[52,0],[82,0],[82,99],[68,99],[0,62]]],[1030,954,1114,1022,1003,927,112,111,[[0,54],[54,0],[112,0],[112,111],[97,111],[0,64]]],[383,1520,442,1582,353,1490,92,108,[[0,60],[60,0],[92,0],[92,108],[72,108],[0,70]]],[1023,1520,1082,1591,993,1490,90,117,[[0,60],[60,0],[90,0],[90,117],[72,117],[0,70]]]]],["url(@@c356565ede81088b7510ef4568f8942e942b8e4ac499609ce62985a894d47387.webp@@)",1272,1746,[[105,69,327,498,260,113,94],[746,72,336,495,896,115,92],[97,680,365,469,260,727,100],[737,660,378,489,896,711,98],[98,1201,334,530,260,1256,116],[745,1201,344,530,896,1248,100]],[[383,369,429,417,355,341,77,92,[[0,56],[56,0],[77,0],[77,92],[59,92],[0,66]]],[1024,370,1079,418,996,342,86,92,[[0,56],[56,0],[86,0],[86,92],[68,92],[0,66]]],[392,962,461,1027,366,936,96,107,[[0,52],[52,0],[96,0],[96,107],[82,107],[0,62]]],[1030,954,1113,1031,1003,927,112,120,[[0,54],[54,0],[112,0],[112,120],[96,120],[0,64]]],[383,1520,430,1572,353,1490,79,98,[[0,60],[60,0],[79,0],[79,98],[60,98],[0,70]]],[1023,1520,1086,1591,993,1490,96,117,[[0,60],[60,0],[96,0],[96,117],[76,117],[0,70]]]]],["url(@@4bdac4a32a46f478a664846ff9d811e2f2f891bf13390fe1d76df241707dee97.webp@@)",1272,1746,[[105,69,315,498,260,113,94],[746,72,325,495,896,115,92],[97,680,375,469,260,727,100],[737,660,397,489,896,711,98],[98,1201,356,530,260,1256,116],[745,1201,352,530,896,1248,100]],[[383,369,418,404,355,341,65,79,[[0,56],[56,0],[65,0],[65,79],[48,79],[0,66]]],[1024,370,1069,404,996,342,75,78,[[0,56],[56,0],[75,0],[75,78],[58,78],[0,66]]],[392,962,469,1042,366,936,106,122,[[0,52],[52,0],[106,0],[106,122],[90,122],[0,62]]],[1030,954,1132,1043,1003,927,131,132,[[0,54],[54,0],[131,0],[131,132],[115,132],[0,64]]],[383,1520,452,1595,353,1490,101,121,[[0,60],[60,0],[101,0],[101,121],[82,121],[0,70]]],[1023,1520,1094,1595,993,1490,104,121,[[0,60],[60,0],[104,0],[104,121],[84,121],[0,70]]]]],["url(@@bfdd005628576c56f7a5616773208925c34a4cde2e5bdd924c01194d0729f8fd.webp@@)",1272,1746,[[105,69,333,498,260,113,94],[746,72,352,495,896,115,92],[97,680,375,469,260,727,100],[737,660,396,489,896,711,98],[98,1201,339,530,260,1256,116],[745,1201,345,530,896,1248,100]],[[383,369,436,430,355,341,83,105,[[0,56],[56,0],[83,0],[83,105],[66,105],[0,66]]],[1024,370,1096,432,996,342,102,106,[[0,56],[56,0],[102,0],[102,106],[85,106],[0,66]]],[392,962,470,1051,366,936,106,131,[[0,52],[52,0],[106,0],[106,131],[91,131],[0,62]]],[1030,954,1130,1047,1003,927,130,136,[[0,54],[54,0],[130,0],[130,136],[113,136],[0,64]]],[383,1520,435,1580,353,1490,84,106,[[0,60],[60,0],[84,0],[84,106],[65,106],[0,70]]],[1023,1520,1087,1590,993,1490,97,116,[[0,60],[60,0],[97,0],[97,116],[77,116],[0,70]]]]],["url(@@990910f8481a1a1f669e687d54b5bdebf7843513056c557287858a213dbece71.webp@@)",1272,1746,[[105,69,333,498,260,113,94],[746,72,344,495,896,115,92],[97,680,372,469,260,727,100],[737,660,396,489,896,711,98],[98,1201,352,530,260,1256,116],[745,1201,342,530,896,1248,100]],[[383,369,436,424,355,341,83,99,[[0,56],[56,0],[83,0],[83,99],[66,99],[0,66]]],[1024,370,1087,422,996,342,94,96,[[0,56],[56,0],[94,0],[94,96],[76,96],[0,66]]],[392,962,467,1034,366,936,103,114,[[0,52],[52,0],[103,0],[103,114],[88,114],[0,62]]],[1030,954,1131,1034,1003,927,130,123,[[0,54],[54,0],[130,0],[130,123],[114,123],[0,64]]],[383,1520,448,1591,353,1490,97,117,[[0,60],[60,0],[97,0],[97,117],[78,117],[0,70]]],[1023,1520,1085,1589,993,1490,94,115,[[0,60],[60,0],[94,0],[94,115],[75,115],[0,70]]]]],["url(@@2c0d302c230deea36263e8f88d8c7b18344b970fd728dfc822e23f44517ce2cd.webp@@)",1272,1746,[[105,69,322,498,260,113,94],[746,72,346,495,896,115,92],[97,680,368,469,260,727,100],[737,660,402,489,896,711,98],[98,1201,360,530,260,1256,116],[745,1201,360,530,896,1248,100]],[[383,369,425,411,355,341,72,86,[[0,56],[56,0],[72,0],[72,86],[55,86],[0,66]]],[1024,370,1089,424,996,342,96,98,[[0,56],[56,0],[96,0],[96,98],[78,98],[0,66]]],[392,962,464,1035,366,936,99,115,[[0,52],[52,0],[99,0],[99,115],[85,115],[0,62]]],[1030,954,1137,1040,1003,927,136,129,[[0,54],[54,0],[136,0],[136,129],[120,129],[0,64]]],[383,1520,456,1599,353,1490,105,125,[[0,60],[60,0],[105,0],[105,125],[86,125],[0,70]]],[1023,1520,1102,1610,993,1490,112,136,[[0,60],[60,0],[112,0],[112,136],[92,136],[0,70]]]]],["url(@@14622002e457e6d95f5234ffb98ae951b519d62bb4a5731dab9d0afd4edc2907.webp@@)",1272,1746,[[173,66,244,501,260,110,94],[783,74,281,493,896,117,91],[137,666,321,484,260,715,103],[770,652,357,497,896,702,100],[168,1212,267,519,260,1266,114],[798,1216,281,515,896,1263,97]],[[372,368,415,415,344,340,73,91,[[0,56],[56,0],[73,0],[73,91],[56,91],[0,66]]],[1000,371,1062,427,972,343,92,100,[[0,56],[56,0],[92,0],[92,100],[75,100],[0,66]]],[384,957,456,1041,357,930,101,127,[[0,54],[54,0],[101,0],[101,127],[85,127],[0,64]]],[1019,951,1125,1043,991,923,136,136,[[0,56],[56,0],[136,0],[136,136],[119,136],[0,66]]],[377,1525,433,1589,348,1496,87,109,[[0,58],[58,0],[87,0],[87,109],[69,109],[0,68]]],[1014,1527,1077,1602,985,1498,94,120,[[0,58],[58,0],[94,0],[94,120],[76,120],[0,68]]]]],["url(@@ea8e8749011bdd6d494284b2e36861ca6dc9887e62625571943ed656f0f87720.webp@@)",1272,1746,[[173,66,243,501,260,110,94],[783,74,279,493,896,117,91],[137,666,305,484,260,715,103],[770,652,335,497,896,702,100],[168,1212,279,519,260,1266,114],[798,1216,289,515,896,1263,97]],[[372,368,414,411,344,340,72,87,[[0,56],[56,0],[72,0],[72,87],[55,87],[0,66]]],[1000,371,1060,420,972,343,90,93,[[0,56],[56,0],[90,0],[90,93],[73,93],[0,66]]],[384,957,440,1019,357,930,85,105,[[0,54],[54,0],[85,0],[85,105],[69,105],[0,64]]],[1019,951,1103,1020,991,923,114,113,[[0,56],[56,0],[114,0],[114,113],[97,113],[0,66]]],[377,1525,444,1600,348,1496,99,120,[[0,58],[58,0],[99,0],[99,120],[80,120],[0,68]]],[1014,1527,1085,1607,985,1498,102,125,[[0,58],[58,0],[102,0],[102,125],[84,125],[0,68]]]]],["url(@@36dfb6ec4b6566a4851a16e2f83485186d07d813d9900e7ff82bd73882d25544.webp@@)",1272,1746,[[172,45,259,522,260,92,99],[785,50,293,517,896,95,95],[146,670,300,479,260,719,103],[749,644,352,505,896,693,103],[166,1233,276,501,260,1285,109],[780,1236,291,496,896,1280,93]],[[385,359,430,406,356,330,75,92,[[0,58],[58,0],[75,0],[75,92],[58,92],[0,68]]],[1027,361,1076,409,998,332,80,93,[[0,58],[58,0],[80,0],[80,93],[62,93],[0,68]]],[376,958,445,1026,349,931,97,111,[[0,54],[54,0],[97,0],[97,111],[82,111],[0,64]]],[1019,948,1100,1012,991,920,110,108,[[0,56],[56,0],[110,0],[110,108],[94,108],[0,66]]],[365,1533,440,1609,337,1505,105,120,[[0,56],[56,0],[105,0],[105,120],[88,120],[0,66]]],[1003,1534,1069,1606,975,1506,96,116,[[0,56],[56,0],[96,0],[96,116],[79,116],[0,66]]]]],["url(@@8ef3d146bfb0f912d11b8c4cf497a3d922081f18865eac3e5c7505fc478ad5e1.webp@@)",1272,1746,[[172,45,275,522,260,92,99],[785,50,311,517,896,95,95],[146,670,310,479,260,719,103],[749,644,379,505,896,693,103],[166,1233,260,501,260,1285,109],[780,1236,291,496,896,1280,93]],[[385,359,445,423,356,330,91,109,[[0,58],[58,0],[91,0],[91,109],[73,109],[0,68]]],[1027,361,1094,425,998,332,98,109,[[0,58],[58,0],[98,0],[98,109],[80,109],[0,68]]],[376,958,454,1044,349,931,107,129,[[0,54],[54,0],[107,0],[107,129],[91,129],[0,64]]],[1019,948,1126,1044,991,920,137,140,[[0,56],[56,0],[137,0],[137,140],[120,140],[0,66]]],[365,1533,424,1601,337,1505,89,112,[[0,56],[56,0],[89,0],[89,112],[72,112],[0,66]]],[1003,1534,1069,1606,975,1506,96,116,[[0,56],[56,0],[96,0],[96,116],[79,116],[0,66]]]]],["url(@@9dec5c4a9c83c4427be07c98debdb3dcf92bf76e472c3a4bd7319ede7758da64.webp@@)",1272,1746,[[172,45,268,522,260,92,99],[785,50,317,517,896,95,95],[146,670,311,479,260,719,103],[749,644,385,505,896,693,103],[166,1233,286,501,260,1285,109],[780,1236,310,496,896,1280,93]],[[385,359,437,416,356,330,84,102,[[0,58],[58,0],[84,0],[84,102],[65,102],[0,68]]],[1027,361,1099,430,998,332,104,114,[[0,58],[58,0],[104,0],[104,114],[85,114],[0,68]]],[376,958,456,1032,349,931,108,117,[[0,54],[54,0],[108,0],[108,117],[93,117],[0,64]]],[1019,948,1132,1060,991,920,143,156,[[0,56],[56,0],[143,0],[143,156],[126,156],[0,66]]],[365,1533,450,1629,337,1505,115,140,[[0,56],[56,0],[115,0],[115,140],[98,140],[0,66]]],[1003,1534,1088,1626,975,1506,115,136,[[0,56],[56,0],[115,0],[115,136],[98,136],[0,66]]]]],["url(@@70efd8e1118e4585d94de89fae08470dbf6b23203641c33a5bb6d004374cc071.webp@@)",1272,1746,[[116,67,308,500,260,112,95],[760,68,298,499,896,111,92],[95,666,354,485,260,716,104],[719,650,375,501,896,701,98],[110,1215,309,516,260,1270,112],[742,1215,323,516,896,1263,97]],[[377,368,421,413,349,340,75,89,[[0,56],[56,0],[75,0],[75,89],[57,89],[0,66]]],[1024,369,1056,412,996,341,62,87,[[0,56],[56,0],[62,0],[62,87],[45,87],[0,66]]],[378,957,448,1028,351,930,98,114,[[0,54],[54,0],[98,0],[98,114],[83,114],[0,64]]],[1005,951,1092,1018,977,923,117,111,[[0,56],[56,0],[117,0],[117,111],[100,111],[0,66]]],[383,1527,418,1570,354,1498,65,88,[[0,58],[58,0],[65,0],[65,88],[48,88],[0,68]]],[1018,1527,1062,1573,989,1498,76,91,[[0,58],[58,0],[76,0],[76,91],[57,91],[0,68]]]]],["url(@@b70c8ee851fb4cda4631e641d7114b6ea8ecfb65e2855b348b6f64516f6a99d1.webp@@)",1272,1746,[[116,67,322,500,260,112,95],[760,68,337,499,896,111,92],[95,666,356,485,260,716,104],[719,650,388,501,896,701,98],[110,1215,340,516,260,1270,112],[742,1215,341,516,896,1263,97]],[[377,368,436,428,349,340,89,104,[[0,56],[56,0],[89,0],[89,104],[72,104],[0,66]]],[1024,369,1096,430,996,341,101,105,[[0,56],[56,0],[101,0],[101,105],[85,105],[0,66]]],[378,957,448,1027,351,930,100,113,[[0,54],[54,0],[100,0],[100,113],[83,113],[0,64]]],[1005,951,1105,1030,977,923,130,123,[[0,56],[56,0],[130,0],[130,123],[113,123],[0,66]]],[383,1527,448,1594,354,1498,96,112,[[0,58],[58,0],[96,0],[96,112],[78,112],[0,68]]],[1018,1527,1080,1593,989,1498,94,111,[[0,58],[58,0],[94,0],[94,111],[75,111],[0,68]]]]],["url(@@e3983b5a41bd78f61323290c2a08c973fe98500dafcf3a17ae2fcc7634c69636.webp@@)",1272,1746,[[116,67,307,500,260,112,95],[760,68,334,499,896,111,92],[95,666,352,485,260,716,104],[719,650,398,501,896,701,98],[110,1215,352,516,260,1270,112],[742,1215,363,516,896,1263,97]],[[377,368,421,412,349,340,74,88,[[0,56],[56,0],[74,0],[74,88],[57,88],[0,66]]],[1024,369,1093,420,996,341,98,95,[[0,56],[56,0],[98,0],[98,95],[82,95],[0,66]]],[378,957,446,1024,351,930,96,110,[[0,54],[54,0],[96,0],[96,110],[81,110],[0,64]]],[1005,951,1115,1016,977,923,140,109,[[0,56],[56,0],[140,0],[140,109],[123,109],[0,66]]],[383,1527,460,1605,354,1498,108,123,[[0,58],[58,0],[108,0],[108,123],[90,123],[0,68]]],[1018,1527,1102,1618,989,1498,116,136,[[0,58],[58,0],[116,0],[116,136],[97,136],[0,68]]]]],["url(@@66ebfdab891f41864e091cadb8a42bac2362ffbb61aef1bb1fa81847ef80d2db.webp@@)",1272,1746,[[116,67,308,500,260,112,95],[760,68,329,499,896,111,92],[95,666,355,485,260,716,104],[719,650,392,501,896,701,98],[110,1215,318,516,260,1270,112],[742,1215,342,516,896,1263,97]],[[377,368,422,415,349,340,75,91,[[0,56],[56,0],[75,0],[75,91],[58,91],[0,66]]],[1024,369,1087,417,996,341,93,92,[[0,56],[56,0],[93,0],[93,92],[76,92],[0,66]]],[378,957,448,1032,351,930,99,118,[[0,54],[54,0],[99,0],[99,118],[83,118],[0,64]]],[1005,951,1109,1043,977,923,134,136,[[0,56],[56,0],[134,0],[134,136],[117,136],[0,66]]],[383,1527,426,1582,354,1498,74,100,[[0,58],[58,0],[74,0],[74,100],[56,100],[0,68]]],[1018,1527,1081,1598,989,1498,95,116,[[0,58],[58,0],[95,0],[95,116],[76,116],[0,68]]]]],["url(@@e33e29fdef1bf157f61af00b6fd8479ad75736eedcb30d513471ff2b18308e25.webp@@)",1272,1746,[[144,64,272,503,260,110,95],[763,67,307,500,896,110,92],[127,671,321,478,260,719,102],[736,662,384,487,896,709,99],[136,1203,292,528,260,1258,115],[748,1204,322,527,896,1251,99]],[[371,367,414,412,343,339,73,89,[[0,56],[56,0],[73,0],[73,89],[56,89],[0,66]]],[1011,368,1069,400,983,340,87,76,[[0,56],[56,0],[87,0],[87,76],[71,76],[0,66]]],[364,959,446,1047,337,932,111,131,[[0,54],[54,0],[111,0],[111,131],[95,131],[0,64]]],[1012,955,1118,1045,985,928,135,133,[[0,54],[54,0],[135,0],[135,133],[119,133],[0,64]]],[375,1521,426,1577,345,1491,83,102,[[0,60],[60,0],[83,0],[83,102],[64,102],[0,70]]],[1001,1521,1068,1607,971,1491,99,132,[[0,60],[60,0],[99,0],[99,132],[80,132],[0,70]]]]],["url(@@6d8cdd51efd096ef00ba90d335213bc67476e0eb991e7fd87fb1ec0552b4929d.webp@@)",1272,1746,[[144,64,274,503,260,110,95],[763,67,317,500,896,110,92],[127,671,315,478,260,719,102],[736,662,376,487,896,709,99],[136,1203,302,528,260,1258,115],[748,1204,320,527,896,1251,99]],[[371,367,416,414,343,339,75,91,[[0,56],[56,0],[75,0],[75,91],[58,91],[0,66]]],[1011,368,1079,424,983,340,97,100,[[0,56],[56,0],[97,0],[97,100],[81,100],[0,66]]],[364,959,440,1038,337,932,105,122,[[0,54],[54,0],[105,0],[105,122],[89,122],[0,64]]],[1012,955,1110,1043,985,928,127,131,[[0,54],[54,0],[127,0],[127,131],[111,131],[0,64]]],[375,1521,436,1589,345,1491,93,114,[[0,60],[60,0],[93,0],[93,114],[74,114],[0,70]]],[1001,1521,1066,1595,971,1491,97,120,[[0,60],[60,0],[97,0],[97,120],[78,120],[0,70]]]]],["url(@@f11b1c8683abd5525440046a421974c45e23611925fad669ce16b5653b295148.webp@@)",1272,1746,[[144,64,271,503,260,110,95],[763,67,305,500,896,110,92],[127,671,310,478,260,719,102],[736,662,379,487,896,709,99],[136,1203,303,528,260,1258,115],[748,1204,326,527,896,1251,99]],[[371,367,413,412,343,339,72,89,[[0,56],[56,0],[72,0],[72,89],[55,89],[0,66]]],[1011,368,1065,411,983,340,85,87,[[0,56],[56,0],[85,0],[85,87],[67,87],[0,66]]],[364,959,434,1029,337,932,100,113,[[0,54],[54,0],[100,0],[100,113],[83,113],[0,64]]],[1012,955,1113,1048,985,928,130,136,[[0,54],[54,0],[130,0],[130,136],[114,136],[0,64]]],[375,1521,436,1591,345,1491,94,116,[[0,60],[60,0],[94,0],[94,116],[74,116],[0,70]]],[1001,1521,1071,1605,971,1491,103,130,[[0,60],[60,0],[103,0],[103,130],[83,130],[0,70]]]]],["url(@@7eb94fce326278d6edab1943ee2a9f4824bbb676721f63a8085d1f9430efa100.webp@@)",1272,1746,[[144,64,281,503,260,110,95],[763,67,321,500,896,110,92],[127,671,314,478,260,719,102],[736,662,373,487,896,709,99],[136,1203,304,528,260,1258,115],[748,1204,326,527,896,1251,99]],[[371,367,423,424,343,339,82,101,[[0,56],[56,0],[82,0],[82,101],[65,101],[0,66]]],[1011,368,1082,428,983,340,101,104,[[0,56],[56,0],[101,0],[101,104],[84,104],[0,66]]],[364,959,439,1038,337,932,104,122,[[0,54],[54,0],[104,0],[104,122],[88,122],[0,64]]],[1012,955,1106,1040,985,928,124,128,[[0,54],[54,0],[124,0],[124,128],[107,128],[0,64]]],[375,1521,438,1593,345,1491,95,118,[[0,60],[60,0],[95,0],[95,118],[76,118],[0,70]]],[1001,1521,1071,1600,971,1491,103,125,[[0,60],[60,0],[103,0],[103,125],[83,125],[0,70]]]]],["url(@@c2530398140c5c75c4f24ff84762266f082f1e2724122ca3b818740b0f0674e4.webp@@)",1272,1746,[[144,64,271,503,260,110,95],[763,67,303,500,896,110,92],[127,671,305,478,260,719,102],[736,662,374,487,896,709,99],[136,1203,291,528,260,1258,115],[748,1204,315,527,896,1251,99]],[[371,367,413,409,343,339,72,86,[[0,56],[56,0],[72,0],[72,86],[55,86],[0,66]]],[1011,368,1065,412,983,340,83,88,[[0,56],[56,0],[83,0],[83,88],[67,88],[0,66]]],[364,959,430,1032,337,932,95,116,[[0,54],[54,0],[95,0],[95,116],[79,116],[0,64]]],[1012,955,1108,1025,985,928,125,113,[[0,54],[54,0],[125,0],[125,113],[109,113],[0,64]]],[375,1521,425,1578,345,1491,82,103,[[0,60],[60,0],[82,0],[82,103],[63,103],[0,70]]],[1001,1521,1060,1582,971,1491,92,107,[[0,60],[60,0],[92,0],[92,107],[72,107],[0,70]]]]],["url(@@b910606b9218b441a529cab7b52ebcf606128bff31843d079d1f0195e1f7c664.webp@@)",1272,1746,[[95,69,319,498,260,114,94],[742,74,330,494,896,118,91],[103,673,345,476,260,721,102],[737,660,382,490,896,708,99],[108,1208,335,524,260,1262,114],[743,1211,344,520,896,1258,98]],[[366,369,412,421,338,341,76,96,[[0,56],[56,0],[76,0],[76,96],[59,96],[0,66]]],[1008,371,1070,421,980,343,92,94,[[0,56],[56,0],[92,0],[92,94],[75,94],[0,66]]],[385,960,446,1027,358,933,90,110,[[0,54],[54,0],[90,0],[90,110],[74,110],[0,64]]],[1020,955,1117,1028,993,928,126,116,[[0,54],[54,0],[126,0],[126,116],[110,116],[0,64]]],[389,1523,441,1580,360,1494,83,102,[[0,58],[58,0],[83,0],[83,102],[65,102],[0,68]]],[1024,1525,1084,1592,995,1496,92,112,[[0,58],[58,0],[92,0],[92,112],[73,112],[0,68]]]]],["url(@@7624f5ada052a098b25a0815e69b3656462554af227166b2dc1d9e4881194e5e.webp@@)",1272,1746,[[95,69,315,498,260,114,94],[742,74,321,494,896,118,91],[103,673,337,476,260,721,102],[737,660,365,490,896,708,99],[108,1208,334,524,260,1262,114],[743,1211,347,520,896,1258,98]],[[366,369,407,412,338,341,72,87,[[0,56],[56,0],[72,0],[72,87],[54,87],[0,66]]],[1008,371,1060,414,980,343,83,87,[[0,56],[56,0],[83,0],[83,87],[65,87],[0,66]]],[385,960,437,1015,358,933,82,98,[[0,54],[54,0],[82,0],[82,98],[65,98],[0,64]]],[1020,955,1100,1015,993,928,109,103,[[0,54],[54,0],[109,0],[109,103],[93,103],[0,64]]],[389,1523,439,1581,360,1494,82,103,[[0,58],[58,0],[82,0],[82,103],[63,103],[0,68]]],[1024,1525,1089,1602,995,1496,95,122,[[0,58],[58,0],[95,0],[95,122],[78,122],[0,68]]]]],["url(@@2a6add056bd5cfd89e0992cd2665871489442f5a1030bd1a7c6d1851341e4983.webp@@)",1272,1746,[[95,69,319,498,260,114,94],[742,74,330,494,896,118,91],[103,673,347,476,260,721,102],[737,660,381,490,896,708,99],[108,1208,352,524,260,1262,114],[743,1211,354,520,896,1258,98]],[[366,369,412,418,338,341,76,93,[[0,56],[56,0],[76,0],[76,93],[59,93],[0,66]]],[1008,371,1069,426,980,343,92,99,[[0,56],[56,0],[92,0],[92,99],[74,99],[0,66]]],[385,960,448,1020,358,933,92,103,[[0,54],[54,0],[92,0],[92,103],[76,103],[0,64]]],[1020,955,1116,1020,993,928,125,108,[[0,54],[54,0],[125,0],[125,108],[109,108],[0,64]]],[389,1523,457,1595,360,1494,100,117,[[0,58],[58,0],[100,0],[100,117],[81,117],[0,68]]],[1024,1525,1094,1596,995,1496,102,116,[[0,58],[58,0],[102,0],[102,116],[83,116],[0,68]]]]],["url(@@a0f21250873dc3517f1630b722757bf4ed0bae17aca093648d0391a365d880b9.webp@@)",1272,1746,[[95,69,320,498,260,114,94],[742,74,331,494,896,118,91],[103,673,345,476,260,721,102],[737,660,369,490,896,708,99],[108,1208,344,524,260,1262,114],[743,1211,356,520,896,1258,98]],[[366,369,412,421,338,341,77,96,[[0,56],[56,0],[77,0],[77,96],[59,96],[0,66]]],[1008,371,1071,429,980,343,93,102,[[0,56],[56,0],[93,0],[93,102],[76,102],[0,66]]],[385,960,446,1026,358,933,90,109,[[0,54],[54,0],[90,0],[90,109],[74,109],[0,64]]],[1020,955,1104,1028,993,928,113,116,[[0,54],[54,0],[113,0],[113,116],[97,116],[0,64]]],[389,1523,449,1608,360,1494,92,130,[[0,58],[58,0],[92,0],[92,130],[73,130],[0,68]]],[1024,1525,1096,1613,995,1496,104,133,[[0,58],[58,0],[104,0],[104,133],[85,133],[0,68]]]]],["url(@@0a5170a4ac8aec6ed61d26e8d900f8a257c7c7ce6d5d4101d44357f0a84288c7.webp@@)",1272,1746,[[95,69,332,498,260,114,94],[742,74,340,494,896,118,91],[103,673,344,476,260,721,102],[737,660,386,490,896,708,99],[108,1208,359,524,260,1262,114],[743,1211,374,520,896,1258,98]],[[366,369,425,435,338,341,89,110,[[0,56],[56,0],[89,0],[89,110],[72,110],[0,66]]],[1008,371,1080,433,980,343,102,106,[[0,56],[56,0],[102,0],[102,106],[85,106],[0,66]]],[385,960,445,1030,358,933,89,113,[[0,54],[54,0],[89,0],[89,113],[73,113],[0,64]]],[1020,955,1121,1050,993,928,130,138,[[0,54],[54,0],[130,0],[130,138],[114,138],[0,64]]],[389,1523,464,1611,360,1494,107,133,[[0,58],[58,0],[107,0],[107,133],[88,133],[0,68]]],[1024,1525,1114,1629,995,1496,122,149,[[0,58],[58,0],[122,0],[122,149],[103,149],[0,68]]]]],["url(@@57db1e9fca8ea52666946e5b6a28aeaa1ef6b9c2fbe178535ae57389dac5bd96.webp@@)",1272,1746,[[95,69,305,498,260,114,94],[742,74,312,494,896,118,91],[103,673,346,476,260,721,102],[737,660,370,490,896,708,99],[108,1208,354,524,260,1262,114],[743,1211,357,520,896,1258,98]],[[366,369,398,401,338,341,62,76,[[0,56],[56,0],[62,0],[62,76],[45,76],[0,66]]],[1008,371,1053,404,980,343,74,77,[[0,56],[56,0],[74,0],[74,77],[58,77],[0,66]]],[385,960,447,1025,358,933,91,108,[[0,54],[54,0],[91,0],[91,108],[75,108],[0,64]]],[1020,955,1105,1026,993,928,114,114,[[0,54],[54,0],[114,0],[114,114],[98,114],[0,64]]],[389,1523,460,1605,360,1494,102,127,[[0,58],[58,0],[102,0],[102,127],[84,127],[0,68]]],[1024,1525,1096,1606,995,1496,105,126,[[0,58],[58,0],[105,0],[105,126],[85,126],[0,68]]]]]]
 // Rows in each group are ordered by unlock thresholds, then by the equipped appearance.
 // Ranks and weapon skins are zero-based. Lookups for visitors never borrow local equipment.
-const jewelColors171=['#2862ff','#0ac463','#82e8ff','#ffad16','#ff280a','#b450ff']
+
 function costume16(r,sex,rank,job,i,sword=0){
  const slot=Number.isInteger(sword)&&sword>=0&&sword<=5?sword:0
  const role=job===1||job===2?job:0
@@ -5912,31 +5925,14 @@ function costume16(r,sex,rank,job,i,sword=0){
 }
 function swatch171(m,x,y,w,h){
  let style='--ratio71:'+w/h+';--height71:'+100*m.H/h+'%;--width72:'+100*m.W/w+'%;background-image:'+m.image+';background-position:var(--point171);--point171:'+100*x/(m.W-w)+'% '+100*y/(m.H-h)+'%;'
- style+='--gem171:'+jewelColors171[m.frame]+';'
- if(m.gem){
-  const [cx,cy,radius]=m.gem
-  style+='--cx171:'+100*(cx-x)/w+'%;--cy171:'+100*(cy-y)/h+'%;--cw171:'+300*radius/w+'%;'
- }else{
-  const [ax,ay,bx,by]=m.edge
-  const mirror=m.mirror?-1:1,span=m.h*(m.sheet>=80 ? .016 : .021)
-  const point=(u,v)=>((u-x)/w*100).toFixed(3)+'% '+((v-y)/h*100).toFixed(3)+'%'
-  // Keep a narrow accent near the guard and fade back to the painted metal.
-  const shoulder=-m.h*(m.sheet>=80 ? .009 : .018)
-  const cx=ax-mirror*shoulder,cy=ay-shoulder
-  const boundary=[point(cx-mirror*span,cy+span),point(cx+mirror*span,cy-span),point(bx+mirror*span,by-span),point(bx+mirror*span,by+span),point(bx-mirror*span*1.15,by+span)].join(',')
-  const along=(u,v,delta)=>100*((mirror<0?x+w-u:u-x)+v-y+delta*m.h)/(w+h)+'%'
-  const fade=along(cx,cy,0),peak=along(ax,ay,.066),tip=along(bx,by,0)
-  style+='--wash171:linear-gradient('+(mirror<0?225:135)+'deg,transparent '+fade+',color-mix(in srgb,var(--gem171) 46%,transparent) '+peak+',transparent '+tip+');'
-  style+='--source171:'+m.image+';--edge171:polygon('+boundary+');'
- }
  return style
 }
 function clothing16(r,sex,rank,job,i,sword=0,m=costume16(r,sex,rank,job,i,sword)){
  const {x,y,w,h,center,outline,sheet,frame}=m
  const trim='--center171:'+100*(x-center)/w+'%;'+(outline?'clip-path:'+outline+';':'')
  const armor=Math.max(0,Math.min(5,i||0))
- const style=trim+swatch171(m,x,y,w,h)+'--cloth172:'+m.image+';--metal172:'+['#74583c','#ad7841','#acc7da','#e5bf69',jewelColors171[r],'#ffda68'][armor]+';--grade172:'+armor+';'+'--shine16:'+(0.96+armor*.026)+';--sat16:'+(0.84+armor*.074+(rank%5)*.018)+';--tone171:'+(1+Math.floor(rank/5)*.009)
- return '<i class="sprite a figure72 figure73 person16'+(m.gem?' crystal171':' blade171')+'" aria-hidden="true" data-set="'+sheet+'-'+frame+'" data-role="'+job+'" data-grade="'+rank+'" style="'+style+'"></i>'
+ const style=trim+swatch171(m,x,y,w,h)+'--shine16:'+(0.96+armor*.026)+';--sat16:'+(0.84+armor*.074+(rank%5)*.018)+';--tone171:'+(1+Math.floor(rank/5)*.009)
+ return '<i class="sprite a figure72 figure73 person16" aria-hidden="true" data-set="'+sheet+'-'+frame+'" data-role="'+job+'" data-grade="'+rank+'" style="'+style+'"></i>'
 }
 const lineages16=['Бурштинового лева','Лісової зорі','Мідних гір','Кривавого ікла','Чорної лави','Нічної крові']
 const titles16=[
@@ -5980,33 +5976,72 @@ function gearName(k,i,r=s.r,rank=rankIndex(),job=s.c){
  if(k!=='a')return t(k+i+'x')
  return suit16(i,r,rank,job)
 }
-// Inventory silhouettes are independent of the hand and costume in the portrait.
-function itemIcon173(r,job,i){
- const gem=jewelColors171[r],staff=job===1,short=job===2
- const metal=['#bf8854','#c3cbd2','#92d9f5','#edc272','#796080','#ffe19b'][i]
- const rim=['#c8b58f','#d5cf87','#bbcad5','#ba8961','#bb4e37','#ba93ba'][r]
- const dark=['#444048','#254635','#314654','#54362a','#321622','#321f39'][r]
- const guard=[
- 'M-20 4L-18 -2L-6 -3L0 -7L6 -3L18 -2L20 4L8 1L0 5L-8 1Z',
- 'M-19 10Q-18 -5 -5 -3L0 -9L5 -3Q18 -5 19 10Q11 1 0 5Q-11 1 -19 10Z',
- 'M-18 4V-4H-9L-5 -8H5L9 -4H18V4L13 7L9 2H-9L-13 7Z',
- 'M-19 10L-15 -5L-7 -2L-5 -7L6 -4L14 -7L19 9L10 2L-7 4L-13 2Z',
- 'M-21 12L-16 -6L-8 -1L-10 -11L0 -5L10 -11L8 -1L16 -6L21 12L9 3L0 7L-9 3Z',
- 'M-20 9Q-14 -5 -19 -10L-5 -2L0 -9L5 -2L19 -10Q14 -5 20 9L11 3L7 9L0 4L-7 9L-11 3Z'
- ][r]
- const stone='<path d="M0 -6L5 0L0 6L-5 0Z" fill="'+gem+'" stroke="'+rim+'"/><path fill="#fff" opacity=".85" d="M0 -4L-3 0H0Z"/>'
- const hilt='<path d="M-3 -28H3V0H-3Z" fill="'+dark+'" stroke="'+rim+'"/><path d="M-3 -23l6 3m-6 2l6 3m-6 2l6 3" stroke="'+metal+'"/><path d="M0 -34L5 -29L0 -24L-5 -29Z" fill="'+metal+'" stroke="'+rim+'"/>'
- const filigree=i<2?'':'<path d="M-13 0L-7 -1M7 -1L13 0" stroke="'+gem+'" stroke-width="2"/>'+(i<4?'':'<path d="M-11 1L0 11L11 1L0 6Z" fill="'+rim+'"/>')
- const cross='<path d="'+guard+'" fill="'+dark+'" stroke="'+rim+'" stroke-width="1.8"/><path d="'+guard+'" fill="url(#steel173)"/>'+filigree+stone
- const bend=short?[0,10,0,6,5,9][r]:[0,4,0,4,0,0][r]
- const edge=['L-7 44','Q-9 36 -4 53','L-9 34L-5 51','L-11 25L-6 22L-7 49','L-12 21L-6 18L-10 38L-5 35L-4 56','L-11 13L-6 23L-8 45'][r]
- const blade='<path d="M-7 0'+edge+'L'+bend+' 76Q10 42 7 0Z" fill="'+metal+'" stroke="#ede6c9" stroke-width="1.2"/><path d="M-7 0'+edge+'L'+bend+' 76Q10 42 7 0Z" fill="url(#steel173)"/><path d="M0 2L'+bend+' 76Q10 42 7 0Z" fill="'+dark+'" opacity=".48"/><path d="M0 4L-1.4 13L'+(bend*.48)+' 37L1.4 13Z" fill="'+gem+'"/><path d="M-5 7L-4 29" stroke="white" opacity=".8"/>'
- const etch=i<2?'':Array.from({length:i-1},(_,j)=>'<path d="M-3 '+(10+6*j)+'l3 3 3 -3" stroke="#fff9d7" stroke-width="1.3" fill="none"/>').join('')
- const rod='<path d="M-4 0H4L2 80L0 86L-2 80Z" fill="'+(i?metal:'#90603b')+'" stroke="'+rim+'"/><path d="M2 1L0 81" stroke="'+dark+'" stroke-width="2"/><path fill="url(#steel173)" d="M-4 0H4L2 80L0 86L-2 80Z"/><path d="M-4 10H4M-3 66H3M-3 70H3" stroke="'+rim+'" stroke-width="3"/><path d="M0 0Q-29 -16 0 -33Q29 -16 0 0Z" stroke="'+metal+'" stroke-width="3" fill="'+dark+'"/><g transform="translate(0 -17) scale(1.6)">'+stone+'</g><g transform="scale(.91 -1)">'+cross+'</g>'
- return '<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" style="--ratio71:.68"><svg viewBox="0 0 88 130" width="100%" height="100%" style="display:block"><g transform="'+(staff?'translate(35 39) rotate(-10)':short?'translate(32 51) rotate(-26) scale(1.13 .86)':'translate(33 45) rotate(-19) scale(1 1.06)')+'">'+(staff?rod:blade+etch+hilt+cross)+'</g></svg></i>'
+// Sprite, dimensions, then [x,y,w,h,axis in %,palm fraction].
+const heraldry170=[
+ ["url(@@ceb5b71e72345c07b4caea3fe3155de109b2dd047d8e57929809e8fdfedbacb3.webp@@)",1254,1254,[[128,8,264,1220,50,0.841],[505,8,246,1220,50.02,0.841],[871,8,246,1220,50.41,0.841]]],
+ ["url(@@e4910114548c6c607a3a2c8da820ad7a3cf513da4bd01dc40d71f38191f4e536.webp@@)",1536,1024,[[63,8,230,986,50.24,0.8296],[356,8,236,986,50.1,0.8073],[649,8,242,986,50.02,0.8164],[951,8,223,986,50.33,0.8134],[1232,8,243,986,49.67,0.8286]]]
+]
+const swords170=[
+ ["url(@@5ef52ccbd28986af7894898520b7e02753c7b15a84ed68f5ee3c8c74a0a1f146.webp@@)",1536,1024,[[90,12,207,967,49.54,0.8335],[367,11,231,968,50.3,0.8295],[653,11,233,968,50.66,0.8295],[938,10,237,975,50.2,0.8205],[1226,12,239,974,50.2,0.8244]]],
+ ["url(@@43fa16490cc405c13f60b851d024e08ed67f55e6ac5bf8420181255db10d8db9.webp@@)",1536,1024,[[91,6,188,991,50,0.8254],[392,7,184,995,49.73,0.8161],[663,6,212,991,49.86,0.8264],[947,7,220,994,50.23,0.8189],[1236,6,229,996,50,0.8213]]],
+ ["url(@@2717513c717bb70c13a50529b2b61a288a348e6a6d0c115467a75034132bf9a6.webp@@)",1536,1024,[[88,4,204,1003,51.03,0.8175],[364,4,235,1003,50.12,0.8086],[656,5,226,1002,50.8,0.8184],[943,5,230,1003,50.26,0.8086],[1227,4,245,1004,50.24,0.8287]]],
+ ["url(@@dd926dba970b5fc61083a3fafba547c91e22b5bd7b422487c6d991b1b6435691.webp@@)",1536,1024,[[109,14,177,965,50.33,0.8352],[399,14,179,970,50.56,0.8237],[668,14,200,971,50.84,0.8177],[936,14,227,971,50.81,0.8177],[1224,14,232,970,50.36,0.8289]]],
+ ["url(@@0c08080a966dd4cbdd00cff237ceaff0050108d1106454adafc4ac4040d7209c.webp@@)",1536,1024,[[105,10,196,972,49.74,0.82],[387,11,198,973,49.9,0.8191],[661,9,216,976,50.22,0.8135],[934,11,237,975,49.96,0.8123],[1223,11,228,975,50.85,0.8144]]]
+]
+const knives170=[
+ ["url(@@2604fb4cf47148c26c7c8099dd467075aef91fc150d4e7aecd79458599d35644.webp@@)",1774,887,[[120,26,212,823,50.23,0.753],[460,25,209,824,50.16,0.754],[769,25,236,824,50.85,0.756],[1093,26,234,823,50.2,0.756],[1435,26,226,823,49.88,0.756]]],
+ ["url(@@192a1cec807e2d2b03cb1acf1848314899e6648f503cea6faeedbc8e3bd0746f.webp@@)",1774,887,[[140,15,155,836,50.62,0.744],[472,14,153,838,50.21,0.744],[801,14,169,840,50.62,0.736],[1131,14,172,837,49.57,0.735],[1467,14,175,839,50.21,0.735]]],
+ ["url(@@08c55f3948cc927572e80cbc0886884fae353f6ab24091bfa52e36f0b447ff01.webp@@)",1774,887,[[109,14,201,852,50.1,0.752],[439,14,212,852,51.4,0.748],[768,14,240,852,49.8,0.747],[1100,14,246,852,50.1,0.749],[1447,14,235,852,50.6,0.755]]],
+ ["url(@@2864413fd4df72e9b18ff086906df8fa84b8e5701c4f29ec5b182efa474872d1.webp@@)",1774,887,[[104,14,189,838,50.03,0.752],[448,14,194,838,50.16,0.751],[789,14,199,838,50.41,0.75],[1124,14,207,838,50,0.758],[1468,15,203,837,50.23,0.763]]],
+ ["url(@@2e17a6a8951d20f591f69eb70674a2647c2209237a4b929345d2be687d503e42.webp@@)",1774,887,[[97,25,204,825,49.95,0.755],[434,25,207,825,50.7,0.753],[778,25,218,826,50.01,0.753],[1105,25,239,825,50.7,0.754],[1461,25,228,825,50.3,0.755]]]
+]
+function heritage170(job,r,i){
+ if(r<1||r>5||!(job===0||job===2)||i<0||i>5)return null
+ // Humans keep the original series. The final devil and vampire swords
+ // already have their own art on the dusk167 sheet.
+ if(job===0&&r>=4&&i===5)return null
+ const [image,W,H,frames]=i===5?heraldry170[job===2?1:0]:(job===2?knives170:swords170)[r-1]
+ return {image,W,H,frame:frames[i===5?r-1:i]}
+}
+
+// Use the original weapon sheets for the parts obscured by the character's hand.
+function legacyGrip176(job,r,i){
+ const variant=heritage170(job,r,i)
+ if(variant)return variant
+ if(job===0){
+  if(i===5&&r>=4)return {image:'url(@@e713b2d33f625e7aa3d194c4056569d9420aba0526c1dae8bd73bcccce661911.webp@@)',W:1254,H:1254,frame:[r===4?148:747,0,356,1254]}
+  return {image:'url(@@e8510ca0e346e8dd0e86f533f40322440db31e9b7d10b4f538db508391760f19.webp@@)',W:1536,H:1024,frame:[[49,268,490,720,958,1194][i],0,230.4,972.8]}
+ }
+ const staff=job===1,w=staff?204:178
+ const cx=(staff?[157,405,645,893,1138,1382]:[157,400,641,884,1135,1381])[i]
+ return {image:'url(@@eac248d9d03b2a95721d2702f20d1374c24273246661a98d23068dbfb34b0d4a.webp@@)',W:1536,H:1024,frame:[cx-w/2,staff?2:526,w,staff?508:464]}
+}
+function grip176(job,r,i,left,top){
+ const m=legacyGrip176(job,r,i),[x,y,w,h,axis=50]=m.frame
+ const staff=job===1,cut=staff?[.244,.262,.29,.275,.29,.303][i]:job===2?.55:.702
+ const length=staff?92:top-4,width=w*length/(h*(1-cut))
+ return '<span class="grip176" style="'+swatch171(m,x,y+cut*h,w,h*(1-cut))+'width:'+100*width/88+'%;height:'+100*length/130+'%;left:'+100*(left-width*axis/100)/88+'%;top:'+100*top/130+'%;transform-origin:'+axis+'% 0;transform:rotate('+(staff?0:163)+'deg)"></span>'
+}
+function itemIcon173(r,job,i,sex,rank){
+ const m=costume16(r,sex,rank,job,0,i)
+ const open='<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" data-art="'+m.sheet+'-'+m.frame+'" style="--ratio71:.68">'
+ if(m.gem){
+  const [x,y,radius]=m.gem,d=Math.min(132,Math.max(106,radius*6.8))
+  return open+grip176(job,r,i,44,34)+'<span class="crown175" style="'+swatch171(m,x-d/2,y-d/2,d,d)+'"></span></i>'
+ }
+ const [ax,ay,bx,by,x,y,w,h,points]=m.edge
+ const angle=Math.atan2(by-ay,bx-ax)*180/Math.PI
+ const scale=Math.min(job===2?.86:.4,(job===2?78:91)/Math.hypot(bx-ax,by-ay))
+ const left=job===2?34:32,top=job===2?44:33
+ // Keep the guard and taper the crop below it to exclude adjacent fabric.
+ const gap=ax-x, flare=job===2?gap*.79:gap*.76
+ const contour=[[gap-flare,gap+flare],[gap+flare,gap-flare],[w,0],[w,h],points[4],[gap-flare+4,gap+flare+5]]
+ const clip=contour.map(([u,v])=>100*u/w+'% '+100*v/h+'%').join(',')
+ const style=swatch171(m,x,y,w,h)+'width:'+100*w*scale/88+'%;height:'+100*h*scale/130+'%;left:'+100*(left-(ax-x)*scale)/88+'%;top:'+100*(top-(ay-y)*scale)/130+'%;transform-origin:'+100*(ax-x)/w+'% '+100*(ay-y)/h+'%;transform:rotate('+(73-angle)+'deg);clip-path:polygon('+clip+')'
+ return open+grip176(job,r,i,left,top+3)+'<span class="edge175" style="'+style+'"></span></i>'
 }
 function sprite(k,i,r=s.r,sex=s.sex70,rank=rankIndex(),job=s.c,sword=0){
- if(k==='w')return itemIcon173(r,job,i)
+ if(k==='w')return itemIcon173(r,job,i,sex,rank)
  if(k==='a')return clothing16(r,sex,rank,job,i,sword)
  return ''
 }
@@ -6141,6 +6176,7 @@ function character70(first=false,birth=false){
   box.close();render()
  }
  function draw(){
+  box.dataset.race140=r
   face70(pic,r,sex,rankIndex(),c,dressed('a'),dressed('w'));pic.hidden=!art
   heading.textContent=titles71(sex)[rankIndex()]+' · '+t('level')+' '+s.l
   job.textContent=description71(r,c,sex)
@@ -6222,7 +6258,7 @@ function bag(){
   tabs.push([key,label])
  }
  section('gear',words('Экипировка','Спорядження','Gear','Ekwipunek','Ausrüstung'),()=>{
-  const wornIcon=k=>art?'<i aria-hidden="true" class="gear140">'+sprite(k,dressed(k),s.r,s.sex70,rankIndex(),s.c,dressed('w'))+'</i>':''
+  const wornIcon=k=>art?'<i role="button" tabindex="0" aria-label="'+t('tryon')+' · '+gearName(k,dressed(k))+'" class="gear140" data-view176="'+k+'">'+sprite(k,dressed(k),s.r,s.sex70,rankIndex(),s.c,dressed('w'))+'</i>':''
   line(wornIcon('w')+gearName('w',dressed('w')),t('weapon')+' +'+s.w*4)
   line(wornIcon('a')+gearName('a',dressed('a')),t('defence')+' +'+s.a*2)
   if(s.amulet>=0)line(t('amu'+s.amulet),t('amulets'))
@@ -8820,6 +8856,8 @@ function online67(){
   add(body,'h3',title);box.scrollTop=0
  }
  function clear(){
+  if(main176?.source==='device'){accountSave176=()=>{};main176=null;window.location?.reload()}
+  choice176=null;main176=null
   if(guard79)leave79()
   ++serial71;ownLook79=null;stamp71='';draft71={};badges71({});leaveRoom70();drafts70={};selected70='world';$('chat70').hidden=true
   forgetSession()
@@ -8910,7 +8948,7 @@ function online67(){
   const social=op.startsWith('social/')
   const isChat=op.startsWith('chat/')
   const isMarket=op.startsWith('market/')
-  const result=op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
+  const result=op.startsWith('hero/')?await request('/rest/v1/rpc/roads_hero176',{op:op.slice(5),arg},session.access_token):op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
   if(epoch!==turn)throw Error('Сеанс завершено.')
   return result
  }
@@ -8999,10 +9037,124 @@ function online67(){
    add(body,'small','Це буде твій нік для входу. Пароль залишається той самий.')
    button('Вийти на площу онлайн',async()=>{
     const v=nickname(name.value)
-    me=await rpc('join',{name:v});rememberNick();home();beat();sync71()
+    me=await rpc('join',{name:v});rememberNick();await connect176()
    })
    button('Вийти з акаунта',logout)
-  }else{me=p;rememberNick();home();beat();sync71()}
+  }else{me=p;rememberNick();await connect176()}
+ }
+ let main176=null,choice176=null
+ const primary176=(op,arg={})=>rpc('hero/'+op,arg)
+ const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
+ function archive176(state){
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.6.16',state})],{type:'application/json'}))
+  const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+ }
+ function queue176(){
+  const a=main176
+  if(!a||a.source!=='device')return
+  const raw=JSON.stringify(s)
+  if(a.raw===raw)return
+  a.raw=raw
+  if(a.saved===raw&&!a.running){status176('✓ Героя збережено');return}
+  try{storage[a.key]=JSON.stringify({rev:a.rev,state:s})}catch{status176('Бракує місця для резервної копії')}
+  if(a.blocked)return
+  status176('Зберігаю…')
+  if(!a.timer&&!a.running)a.timer=setTimeout(()=>flush176(a),700)
+ }
+ async function flush176(a=main176){
+  if(!a||a!==main176||a.source!=='device'||a.blocked)return
+  clearTimeout(a.timer);a.timer=null
+  if(a.running)return a.running
+  a.running=(async()=>{
+   try{
+    while(a===main176&&a.raw!==a.saved){
+     const raw=a.raw
+     const result=await primary176('sync',{rev:a.rev,state:JSON.parse(raw)})
+     if(a!==main176)return
+     if(result.conflict){a.blocked=true;status176('Є новіший запис · переглянути');return}
+     if(result.rev!==a.rev+1)throw Error('rev')
+     a.rev=result.rev;a.saved=raw
+     if(a.raw!==raw)try{storage[a.key]=JSON.stringify({rev:a.rev,state:JSON.parse(a.raw)})}catch{}
+     try{if(JSON.parse(storage[a.key]||'null')?.rev===a.rev-1&&JSON.stringify(JSON.parse(storage[a.key]).state)===raw)delete storage[a.key]}catch{}
+    }
+    if(main176===a)status176(a.recovered?'Є резервна копія · переглянути':'✓ Героя збережено')
+   }catch{if(main176===a)status176('Не синхронізовано · повторити')}
+  })()
+  try{await a.running}finally{a.running=null}
+ }
+ function mount176(d){
+  const key='hero176.'+me.id
+  let cache
+  try{cache=JSON.parse(storage[key]||'null')}catch{}
+  const pending=cache?.state&&cache.rev===d.rev
+  if(!d.state||!Number.isInteger(d.state.l)||!Number.isInteger(d.state.k))throw Error('Копія пошкоджена.')
+  main176={source:'device',rev:d.rev,key,saved:JSON.stringify(d.state)}
+  accountSave176=queue176
+  s=pending?cache.state:d.state
+  if(cache?.state&&!pending){
+   try{storage[key+'.conflict']=JSON.stringify(cache)}catch{main176.blocked=true}
+   main176.recovered=cache.state
+  }
+  for(const id of ['create70','personal','tabletop','fields'])if($(id).open)$(id).close()
+  trail.length=0;footerKey63=hudKey63=timeKey63=''
+  normalizeTurns77(s);restorePets162();loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();loadWagon();normalizeClan();ranks110()
+  render();queue176()
+  if(main176.recovered)status176('Є резервна копія · переглянути')
+  if(!hasSex70()){box.close();character70(true)}
+ }
+ async function connect176(){
+  const d=await primary176('open')
+  choice176=d
+  if(d.source==='campaign'){await send79();main176={source:'campaign'}}
+  else if(d.source==='device')mount176(d)
+  else if(d.campaignRev===undefined)throw Error('Не вдалося перевірити збереження.')
+  home();beat();sync71()
+ }
+ function choose176(){
+  page('Один герой для акаунта',null)
+  add(body,'p','Вибери, за кого продовжиш на всіх пристроях. Іншого героя буде видалено після підтвердження. Речі, золото й перемоги не переносяться.')
+  const d=choice176
+  function option(source,title,v,desc){
+   const card=add(body,'section','')
+   add(card,'b',title)
+   if(v){
+    const look=v.look||look71()
+    if(look){chatFace176(card,look,me.name);add(card,'p',description71(look.race,look.job,look.sex))}
+    add(card,'p',summary(v.l,v.k,v.g))
+   }
+   add(card,'small',desc)
+   button('Обрати · '+title,async()=>{
+    const local=storage.road13
+    if(source==='device'&&!hasSex70()){say('Спочатку обери стать і расу в розділі «Герой».');return}
+    const losing=source==='device'?d.campaign:s
+    const warning=losing?'\nВидалити назавжди · '+(source==='device'?'героя з акаунта':'героя з пристрою')+'\n'+summary(losing.l,losing.k,losing.g)+'\nЦе неможливо скасувати.':''
+    if(!window.confirm('Залишити «'+title+'» для '+me.name+'?'+warning))return
+    if(local&&JSON.stringify(s)!==local)throw Error('Збереження змінилось. Відкрий гру заново.')
+    const result=await primary176('choose',{source,campaignRev:d.campaignRev,confirm:'keep-'+source+'-'+me.id,...(source==='device'?{state:s}:{})})
+    if(result.conflict){await connect176();say('Дані змінилися. Перевір героя.');return}
+    if(result.source!==source)throw Error('Вибір не збережено.')
+    if(source==='device')mount176({source,rev:result.rev,state:JSON.parse(JSON.stringify(s))})
+    else await connect176()
+    if(source==='device'){home();beat();sync71()}
+    if(local&&storage.road13===local&&(guard79||main176?.source==='device')){
+     delete storage.road13
+     if(source==='campaign')delete storage['roads.last']
+    }
+   },card)
+  }
+  option('device','Герой із пристрою',s,'Збережеться твоя пригода. Автозапис в акаунт, чат і друзі. Місцеві досягнення не зараховуються до серверного рейтингу.')
+  option('campaign',d.campaign?'Герой з акаунта':'Нова мережева пригода',d.campaign,'Спільні справи та рейтинг. Для ходів потрібен інтернет.'+(!d.campaign?' Початок з 1-го рівня.':''))
+
+  button('Вийти з акаунта',logout)
+ }
+ function chatFace176(parent,look,name){
+  if(!art)return
+  const n=(v,max)=>v!=null&&/^\d+$/.test(String(v))&&Number(v)<=max?Number(v):null
+  const race=n(look?.race,5),sex=n(look?.sex,1)
+  const el=add(parent,'i','')
+  if(race===null||sex===null){el.className='avatar70 initial176';el.textContent=Array.from(name||'?')[0].toUpperCase();return}
+  face70(el,race,sex,rankFromWins77(Number(look.wins)),n(look.job??look.profession,2)??0,n(look.armor,5)??0,n(look.weapon,5)??0)
  }
  const social71=(op,arg={})=>rpc('social/'+op,arg)
  let ownLook79=null
@@ -9019,7 +9171,7 @@ function online67(){
   for(const el of body.querySelectorAll?.('.notify71')||[])el.textContent=label
  }
  async function sync71(){
-  if(!me||working71||document.hidden)return
+  if(!me||!main176&&!guard79||working71||document.hidden)return
   const own=me,seq=++serial71,look=look71(),key=JSON.stringify(look)
   working71=true
   try{
@@ -9036,6 +9188,7 @@ function online67(){
  async function showLook71(p,back,post){
   const holder=add(body,'div','');holder.className='sheet71'
   let a=null
+  if(p.id===me?.id)a=look71()
   if(!a)try{a=await social71('view',{id:p.id})}catch{}
   if(!holder.isConnected)return
   if(a?.level){
@@ -9058,7 +9211,7 @@ function online67(){
     if(art)face70(add(holder,'i',''),post.race,post.sex,rankFromWins77(post.wins),post.profession??0,0)
     add(holder,'b',description71(post.race,post.profession,post.sex))
    }
-   add(holder,'small','Гравець ще не створив серверного героя.')
+   add(holder,'small','Гравець ще не обрав героя.')
   }
  }
  async function inspect71(p,back){
@@ -9174,7 +9327,7 @@ function online67(){
   const path13={guild:'fort',council:'court',kin:'heirs',secret:'drakes',honor:a.k?'shadow':null,market:'jobs',gods:'altar',news:'inbox'}[tab]
   if(mine&&path13)link(crown13[path13]+' ›',jump(path13)).className='minor70'
   if(!mine&&tab==='more'){
-   block('Серверний герой','В онлайн-меню натисни «Грати серверним героєм». Тоді тут з’являться спільні справи. Збереження на пристрої залишиться окремо.')
+   block('Спільні справи','Участь у рейтингових подіях потребує перевіреної серверної кампанії.')
    link('До онлайн-меню',home)
    return
   }
@@ -9900,18 +10053,22 @@ function online67(){
  }
  function home(){
   if(!me)return session?profile(pendingName):login()
+  if(!main176&&!guard79)return choice176&&!choice176.source?choose176():connect176()
   page(who(me));gate.textContent='Онлайн · '+who(me)
   add(body,'small','Вхід за ніком · '+me.name+(device?' · Автовхід увімкнено':''))
   if(device)button('Забути мене на цьому пристрої',()=>{forgetSession();home();say('Після перезапуску знадобиться пароль.')})
   $('chat70').hidden=!onSquare()
   summary71()
-  if(guard79){
-   button('Повернутися до місцевого героя',leave79)
-   button('Оновити з сервера',()=>send79())
-  }else{
-   button('Грати серверним героєм',()=>send79()).className='on'
-   add(body,'small','Перший вхід створить окремого героя 1-го рівня. Далі продовжиш з останньої дії. Місцеве збереження залишиться на пристрої. У профілі та Залі легенд враховуються лише серверні перемоги.')
+  if(guard79)button('Оновити героя',()=>send79())
+  else if(main176){
+   const a=main176
+   if(a.blocked||a.recovered){
+    add(body,'small','На іншому пристрої змінився прогрес. Збережи свою копію перед оновленням.')
+    button('Завантажити незбережену копію',()=>archive176(a.recovered||s))
+    if(a.blocked)button('Відкрити новіший запис',()=>connect176())
+   }else button('Синхронізувати героя',()=>flush176())
   }
+
   if(session?.user?.app_metadata?.draconia_admin===true)button('Огляд сервера',async()=>{
    const data=await rpc('realm/admin')
    page('Стан королівства · '+data.day,home)
@@ -9921,7 +10078,7 @@ function online67(){
   button('Чат',()=>discuss70())
   button('Світ · вісті й мешканці',()=>world90())
   button('Міська біржа · таверни й замки',exchange)
-  if(!guard79)button('Герой у хмарі',cloud)
+
   if(onSquare())button('Хто на площі',()=>town(0))
   button('Друзі й листи',friends)
   button('Вийти з акаунта',logout)
@@ -10034,39 +10191,16 @@ function online67(){
   button('Оновити',()=>directory(k,z,filter,start))
  }
  async function logout(){
+  await flush176()
   forgetSession()
   try{if(me)await rpc('leave');await request('/auth/v1/logout?scope=local',{},session.access_token)}
   finally{clear()}
  }
  const summary=(l,k,g)=>'Рівень '+l+' · Дракони '+k+' · '+g+' ⬡'
- async function cloud(){
-  const p=await rpc('info')
-  page('Герой у хмарі',home)
-  rev=p.rev
-  add(body,'p','На пристрої · '+summary(s.l,s.k,s.g))
-  add(body,'p',rev?'У хмарі · '+summary(p.level,p.wins,p.gold)+' · '+new Date(p.saved).toLocaleString():'У хмарі поки немає героя.')
-  add(body,'small','Одна копія на акаунт. Після входу на іншому пристрої спочатку віднови героя. У ній зберігаються всі дані героя, зокрема власні назви й тексти. Після відновлення гра перезапуститься.')
-  button(rev?'Замінити хмарну копію':'Скопіювати героя в хмару',async()=>{
-   if(!window.confirm('Передати поточного героя в особисту хмару '+who(me)+'?'+(rev?' Попередню хмарну копію буде замінено.':'')))return
-   if(storage!==window.localStorage||storage.road13!==JSON.stringify(s))throw Error('Локальне збереження не збігається з грою. Перезапусти її.')
-   const data={app:'draconia',format:1,version:'1.6.13',state:s}
-   await rpc('save',{rev,data})
-   await cloud();say('Хмарну копію збережено.')
-  })
-  if(rev)button('Відновити на пристрої',async()=>{
-   const copy=await rpc('read')
-   if(copy?.rev!==rev){await cloud();throw Error('Копія змінилася. Перевір її ще раз.')}
-   const code=$('rsCode'),old=code.value
-   $('rsStatus').textContent=''
-   try{code.value=JSON.stringify(copy.data);await $('rsPaste').onclick()}
-   finally{code.value=old}
-   if($('rsStatus').textContent?.startsWith('Помилка'))say($('rsStatus').textContent)
-  })
- }
  const onSquare=()=>s.place==='square'&&!s.dead&&!s.e&&!moving
  const count=n=>'Інші гравці на площі · '+n
  async function beat(){
-  if(!me||pulse||document.hidden)return
+  if(!me||!main176&&!guard79||pulse||document.hidden)return
   pulse=true
   try{
    if(!onSquare()){
@@ -10111,7 +10245,7 @@ function online67(){
   const el=button(label,fn,where);el.className='minor70';return el
  }
  function discuss70(room=selected70){
-  if(!me)return home()
+  if(!me||!main176&&!guard79)return home()
   if(room==='city'&&!onSquare())room='world'
   selected70=room
   const audience={room,zone:guard79?s.zone:ownLook79?.zone??0},key=room==='city'?room+audience.zone:room
@@ -10141,7 +10275,7 @@ function online67(){
    const fresh=n=>new Date(n.posted).getTime()>=Date.now()-7*86400000;rows=rows.filter(fresh);const combined=older?[...rows,...state.items.filter(fresh)]:rows
    const prev=state.items
    const first=!prev.length,atEnd=stream.scrollHeight-stream.scrollTop-stream.clientHeight<55
-   if(!older&&!first&&prev.length===rows.length&&prev.every((item,i)=>['id','sex','race','wins','name'].every(k=>item[k]===rows[i][k])))return
+   if(!older&&!first&&prev.length===rows.length&&prev.every((item,i)=>['id','sex','race','wins','name','profession','job','weapon','armor'].every(k=>item[k]===rows[i][k])))return
    state.items=combined
    const oldHeight=stream.scrollHeight,oldY=stream.scrollTop
    stream.replaceChildren()
@@ -10156,8 +10290,7 @@ function online67(){
    for(const n of combined){
     const line=add(stream,'section','')
     const author=button('',()=>showAuthor(n),line);author.className='author70'
-    const look=n
-    if(art&&look.sex!=null)face70(add(author,'i',''),look.race,look.sex,rankFromWins77(look.wins),look.job??look.profession??0,look.armor??0,look.weapon??0)
+    chatFace176(author,n.author===me.id?look71()??n:n,n.name)
     add(author,'b',n.name+(n.author===me.id?' · я':''))
     add(author,'time',new Date(n.posted).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}))
     add(line,'p',n.body)
@@ -10206,6 +10339,7 @@ function online67(){
    const raw=field.value,bodyText=raw.trim()
    if(!bodyText||!live())return
    ++state.serial
+   await flush176()
    const rows=await speech('post',{...audience,body:bodyText})
    if(!live())return
    if(raw===field.value){field.value='';delete drafts70[key]}
@@ -10269,8 +10403,7 @@ function online67(){
     const label=(n.mine?'Я':p.name)+' · '+new Date(n.at).toLocaleString('uk-UA')
     const who=n.mine?add(row,'small',label):button(label,()=>inspect71({...p,accepted:true},()=>chat(p)),row)
     who.className=n.mine?'private77':'peer71 private77'
-    const look=n.mine?ownLook79:peerLook
-    if(art&&look?.sex!=null)face70(add(who,'i',''),look.race,look.sex,rankFromWins77(look.wins),look.job??look.profession??0,look.armor??0,look.weapon??0)
+    chatFace176(who,n.mine?look71()??ownLook79:peerLook,n.mine?me.name:p.name)
     add(row,'p',n.text)
    }
   }
@@ -10293,7 +10426,7 @@ function online67(){
  function leave79(){
   if(!guard79)return
   guard79=null
-  pin79.hidden=false;pin79.textContent='Повернення до місцевого героя…'
+  pin79.hidden=false;pin79.textContent='Виходжу з акаунта…'
   s=local79
   location.reload()
  }
@@ -10307,7 +10440,7 @@ function online67(){
    let data=await rpc('guard',op)
    if(turn!==epoch||!me)return
    if(data.question){
-    if(!window.confirm(data.question)){pin79.textContent='✓ Серверний герой';return}
+    if(!window.confirm(data.question)){pin79.textContent='✓ Героя збережено';return}
     data=await rpc('guard',{...op,confirmed:true})
    }
    const changed=data.stale||data.slow
@@ -10316,7 +10449,7 @@ function online67(){
    if(!was){local79=s;box.close();dialog.close()}
    guard79={rev:data.rev}
    pin79.hidden=false
-   pin79.textContent=changed?'Стан оновлено · перевір дію':'✓ Серверний герой'
+   pin79.textContent=changed?'Стан оновлено · перевір дію':'✓ Героя збережено'
    unpack79(data)
    if(!was||prev!==s.place)scrollTo(0,0)
    if(data.create)character70(!was,!!was)
@@ -10326,7 +10459,9 @@ function online67(){
    guard79.retry=true
   }finally{pending79=false}
  }
- pin79.onclick=()=>send79()
+ pin79.onclick=()=>guard79?send79():!main176?open(home):main176?.blocked||main176?.recovered?open(home):flush176()
+ window.addEventListener?.('online',()=>flush176())
+ document.addEventListener?.('visibilitychange',()=>{if(document.hidden)flush176()})
  document.addEventListener?.('click',event=>{
   if(!guard79)return
   const target=event.target
@@ -10352,8 +10487,8 @@ function online67(){
  async function resume(){
   device=saved.id
   session={refresh_token:saved.token,expires_at:0}
-  try{await profile()}
-  catch(e){if(!me){session=null;device='';login(false);say(e.message)}}
+  try{await profile();if(me&&!main176&&!box.open){$('create70').close();box.showModal()}}
+  catch(e){if(!me){session=null;device='';login(false)}say(e.message);if(me)status176('Повторити вхід до героя')}
  }
  if(saved)resuming=resume()
  gate.onclick=()=>open(async()=>{if(resuming){say('Відновлюю вхід…');await resuming;resuming=null}await home()})
@@ -10370,7 +10505,7 @@ function online67(){
  document.addEventListener?.('visibilitychange',beat)
  let previous=''
  return ()=>{
-  $('chat70').hidden=!me||!onSquare()
+  $('chat70').hidden=!me||!main176&&!guard79||!onSquare()
   $('chat70').textContent=text70('chat')+' ›'
   if(me&&!busy&&JSON.stringify(look71())!==stamp71)sync71()
   const place=onSquare()?String(s.zone):'-'
@@ -10382,13 +10517,28 @@ function online67(){
 
 loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();loadWagon();normalizeClan();ranks110();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
+ const inspect176=document.createElement('dialog')
+ inspect176.id='view176';document.body.append(inspect176)
+ function enlarge176(e){
+  const target=e.target.closest?.('[data-view176]')
+  if(!target||e.type==='keydown'&&!['Enter',' '].includes(e.key))return
+  e.preventDefault()
+  const k=target.dataset.view176
+  inspect176.innerHTML='<h3>'+gearName(k,dressed(k))+'</h3><div class="compare176">'+sprite('w',dressed('w'))+sprite('a',dressed('a'),s.r,s.sex70,rankIndex(),s.c,dressed('w'))+'</div><button>'+t('close')+'</button>'
+  inspect176.lastElementChild.onclick=()=>inspect176.close()
+  inspect176.showModal()
+ }
+ actions.addEventListener?.('click',enlarge176)
+ actions.addEventListener?.('keydown',enlarge176)
  syncSquare67=online67()
- if(firstVisit70&&!hasSex70())character70(true)
+ if(firstVisit70&&!hasSex70()&&!storage.roadsSession69)character70(true)
  const checkpoint=document.createElement('small')
  checkpoint.id='saveInfo'
  $('service').append(checkpoint)
  const reportSave=()=>{
-  $('service').hidden=!!guard79
+  const pin79=$('pin79')
+  $('service').hidden=!!guard79||!!accountSave176
+  if(accountSave176){checkpoint.textContent=pin79.textContent;return}
   if(guard79){checkpoint.textContent='Збережено на сервері';return}
   try{
    const stored=JSON.parse(storage.road13||'null')

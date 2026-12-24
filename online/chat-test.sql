@@ -22,7 +22,7 @@ begin
  exception when others then if sqlerrm<>'room_unavailable' then raise;end if;end;
  if exists(select from jsonb_array_elements(public.roads_chat('page','{"room":"world"}')) m where (m->>'id')::bigint=note) then raise exception 'leak';end if;
  perform public.roads_online('town','{"zone":0}');
- if public.roads_chat('page','{"room":"city","zone":0}')->-1->>'race' is distinct from '0' then raise exception 'avatar';end if;
+ if public.roads_chat('page','{"room":"city","zone":0}')->-1->>'race' is not null then raise exception 'avatar';end if;
  begin
   perform public.roads_chat('erase',jsonb_build_object('room','city','zone',0,'id',note));raise exception 'erase';
  exception when others then if sqlerrm<>'no_message' then raise;end if;end;
