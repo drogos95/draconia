@@ -2743,8 +2743,9 @@ test(function poses166(){
    assert(m.center>m.x&&m.center<m.x+m.w&&m.eye>m.y&&m.eye<m.y+m.h)
    if(m.outline)assert(html.includes('clip-path:'+m.outline))
    const detail=sprite('w',w,r,sex,rank,job)
-   assert(detail.includes('data-item="'+set+'"')&&detail.includes(m.image))
-   assert(html.includes('--gem171:'+jewelColors171[r])&&detail.includes('--gem171:'+jewelColors171[r]))
+   assert(detail.includes('data-item="'+job+'-'+r+'-'+w+'"')&&detail.includes('<svg viewBox="0 0 88 130"'))
+   assert(!/clip-path|undefined|NaN|Infinity|background-image/.test(detail))
+   assert(html.includes('--gem171:'+jewelColors171[r])&&detail.includes(jewelColors171[r]))
    assert.equal(!!m.gem,job===1)
    if(job!==1){const [ax,ay,bx,by,ix,iy,iw,ih,cut]=m.edge;assert(iw>0&&ih>0&&ix>=m.x&&iy>=m.y&&ix+iw<=m.x+m.w&&iy+ih<=m.y+m.h&&cut.length>=2);assert(bx>=ix&&bx<=ix+iw&&by>=iy&&by<=iy+ih)}
    if(job===1)assert(m.gem[0]>m.x&&m.gem[0]<m.x+m.w&&m.gem[1]>=m.y&&m.gem[1]<m.y+m.h&&m.gem[2]>0)
@@ -2756,7 +2757,7 @@ test(function poses166(){
   for(let r=0;r<6;r++)for(let i=0;i<6;i++){
    s.r=r;s.c=job;s.sex70=0;s.k=200;s.w=tier(i);s.lookw=i
    const icon=sprite('w',i,r,0,29,job)
-   assert.notEqual(icon,sprite('w',i,r,1,0,job))
+   assert.equal(icon,sprite('w',i,r,1,0,job)) // the same item remains recognisable across owners
    assert(productIcon('w',tier(i)).includes(icon))
    assert(gearTitle('w',tier(i)).includes(gearName('w',i,r,29,job)))
    looks.add(icon)
