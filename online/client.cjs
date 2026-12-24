@@ -10,7 +10,7 @@ async function flow(){
  E.prototype.close=function(){this.open=false;this.onclose?.()}
  window.localStorage=storage
  let wallet={coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
- let notes=[],hidden=false,look71={armor:1,weapon:1,wins:0,fires:1},alerts=1,letters=[]
+ let notes=[],hidden=false,look71={armor:1,weapon:1,wins:0,fires:1},alerts=1,letters=[{mine:false,at:Date.now(),text:'Тест'}]
  let creates=0,failLogin=false
  let count=0,profile={},save,restored,stale=false,online=true
  const calls=[]
@@ -34,7 +34,7 @@ async function flow(){
    if(op==='unmute')hidden=false
    if(op==='muted')return reply(hidden?[{id:8,name:'Рута'}]:[])
    if(op==='erase')notes=notes.filter(m=>m.id!==arg.id)
-   const peer={id:1,name:'Рута',author:8,sex:1,profession:0,race:3,posted:Date.now(),body:'<i>Ринок</i>'}
+   const peer={id:1,name:'Рута',author:8,sex:1,profession:0,race:3,wins:200,posted:Date.now(),body:'<i>Ринок</i>'}
    return reply(arg.room==='world'?[...hidden?[]:[peer],...notes]:[])
   }
   if(url.endsWith('roads_market')){
@@ -83,6 +83,7 @@ async function flow(){
  L.value=1;s.sex70=1;render();await new Promise(resolve=>require('timers').setImmediate(resolve));syncSquare67()
  await tap('Чат');assert.equal(look71.sex,1)
  assert(all().some(e=>e.textContent==='<i>Ринок</i>'&&!e.innerHTML))
+ assert(all().some(e=>e.dataset.portrait76===look76(3,1,29).key))
  const message=()=>fields().find(e=>e.placeholder==='Повідомлення…')
  const author=async name=>{const a=all().find(e=>e.className==='author70'&&e.children.some(c=>c.textContent===name));assert(a,name);await a.onclick()}
  message().value='Моя чернетка';message().oninput()
@@ -108,6 +109,7 @@ async function flow(){
  await tap('Рута #9 ›');assert(all().some(e=>e.textContent.includes('13')&&e.textContent.includes('Селянка')))
  await tap('Запросити до друзів')
  assert(!$('inbox71').hidden);await tap('Листування');assert($('inbox71').hidden)
+ assert(all().some(e=>e.className==='peer71 private77'&&e.children.some(n=>n.dataset.portrait76===look76(1,1,0).key)))
  fields()[0].value='чернетка';fields()[0].oninput()
  await tap('Оновити листи');assert.equal(fields()[0].value,'чернетка')
  await tap('Профіль · Рута');await tap('‹ Назад');assert.equal(fields()[0].value,'чернетка')

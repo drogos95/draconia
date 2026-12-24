@@ -226,7 +226,7 @@ test(function guidedJourney(){
  s.x=0;s.turns=0;s.tickets=0;s.g=0;s.h=max();s.m=3;s.tav=0
  openPage('square');hint('tavern');tap('tavern');hint('supper');tap('supper');assert.equal(s.turns,3);assert(!button('supper'))
  s.turns=0;render();assert(!button('supper'))
- now+=period;render();assert.equal(s.turns,13);s.turns=0;render();assert(button('supper'))
+ now+=period;render();assert.equal(s.turns,25);s.turns=0;render();assert(button('supper'))
  s.turns=4;s.g=20;s.h=1;s.l=6;s.zone=0;openPage('wild');hint('tavern');tap('tavern');hint('royal');tap('royal');$('back').onclick();assert.equal(s.place,'wild')
  s.k=2;openPage('leisure');tap('ring');s.h=1;render();tap('tavern');$('back').onclick();assert.equal(s.room,'ring')
  for(let l=0;l<5;l++){L.value=l;s.turns=0;openPage('wild');tap('tavern');assert($('trailTip').textContent.length)}
@@ -998,7 +998,7 @@ test(function farmyard(){
  openPage('travel');actions.firstChild.firstChild.children[s.zone===0?1:0].onclick()
  const depart=get('depart');depart.onclick();depart.onclick();assert.equal(s.rides,j+1)
  }
- assert.equal(s.tickets,0);assert.equal(s.turns,12)
+ assert.equal(s.tickets,0);assert.equal(s.turns,24)
  openPage('estate');const quote0=offerAt(0,1);tap('penBuy5');nick(1,'Велет')
  assert.equal(offerAt(0,1),quote0+7);assert.equal(offerAt(1,1),0)
  openPage('market');tap('crateBuy');const from=s.zone;s.zone=0;render()
@@ -1273,7 +1273,7 @@ test(function pastime(){
  solve();assert.equal(s.g,10);assert.equal(s.tableBest[1],0)
  for(let i=0;i<5;i++){L.value=i;tap('again');solve();assert.equal(s.g,15)}
  assert.equal(s.tableWins[1],6);assert(s.tableBest[1]>=3);assert.equal(s.turns,0);assert.equal(s.tickets,0)
- tap('again');now+=period;solve();assert.equal(s.g,20);assert.equal(tablePaid(),1);assert.equal(s.turns,13)
+ tap('again');now+=period;solve();assert.equal(s.g,20);assert.equal(tablePaid(),1);assert.equal(s.turns,25)
  tap('tableClose');assert(!get('pastime'));openPage('tavern');tap('pastime');tap('tableClose')
  s.k=2;s.peak=4;s.turns=0;openPage('square');tap('pastime');assert(get('freeforge'));tap('freeleisure')
  assert.equal(s.room,'ring');assert(!modal.open)
@@ -1447,7 +1447,7 @@ test(function review052(){
  openPage('wild');tap('pastime');assert(!rows('resumeWild').length)
  const realNow=Date.now,next=(s.day+1)*period+1000
  try{Date.now=()=>next;tick()}finally{Date.now=realNow}
- assert.equal(s.turns,13);tap('resumeWild');assert(!modal.open)
+ assert.equal(s.turns,25);tap('resumeWild');assert(!modal.open)
  s.g=100;openPage('market');const buy=tap('buyPotion');buy.onclick();assert.equal(s.g,88)
  tap('buyPotion');assert.equal(s.g,76)
  console.log('PASS 25 city/language combinations, local refill, single links, daily rollover and stale purchase')
@@ -1641,7 +1641,7 @@ test(function companions(){
  now+=period;render();tap(family('Join03'));assert.equal(s.kin57[0].role,3)
  openPage('crew')
  for(let j=0;j<6;j++){const hire=tap(get('hire57'+j%3));hire.onclick()}
- assert.equal(s.g,320);assert.equal(team57().length,8);assert(get('hire570').disabled)
+ assert.equal(s.g,320);assert.equal(team57().length,8);assert(!get('hire570'))
  for(let j=0;j<5;j++){L.value=j;render();assert(get('escort577').textContent.includes('HP'))}
  const stale=get('send570_5');pick(0);stale.onclick();assert(!s.crew[0].trip);assert(!get('send570_5'))
  pick(1);assert.equal(companion57(),s.crew[1]);assert(get('send570_5'))
@@ -2461,4 +2461,43 @@ test(function portraits76(){
  assert(actions.parts.join('').includes('atlas73_2"'))
  face70(el,1,0,29);assert.equal(el.dataset.portrait76,'atlas73_14')
  console.log('PASS portrait and body agree in 360 frames, Ademar and independent peer rank')
+})
+
+test(function menuAndTurns77(){
+ assert.equal(s.turns,25)
+ for(const n of [0,5,13]){
+  const hero={turns:n,day:s.day}
+  normalizeTurns77(hero);normalizeTurns77(hero)
+  assert.equal(hero.turns,n+12)
+ }
+ for(let i=0;i<30;i++)assert.equal(rankFromWins77(milestones[i]),i)
+ assert.equal(rankFromWins77(undefined),0)
+ Object.assign(s,{k:0,l:1,r:0,x:5,turns:7,h:14,g:80})
+ switchRace(1);assert.equal(s.r,1);assert.equal(s.x,5);assert.equal(s.turns,7)
+ switchRace(3);assert.equal(s.r,1)
+ s.l=2;switchRace(0);assert.equal(s.r,1)
+ Object.assign(s,{k:1,l:1,property:1,h:1,p:2,beacons:5,g:800})
+ switchRace(3);assert.equal(s.r,3)
+ for(let lang=0;lang<5;lang++){
+  L.value=lang
+  openPage('estate')
+  assert(!actions.children.some(el=>el.dataset.id==='build'||String(el.textContent).includes(u64('need'))))
+  openPage('crew')
+  assert(!panel.children.some(el=>el.className?.includes('partyGuide')||String(el.textContent).includes(u64('need'))))
+  openPage('bag')
+  const tabs=$('innTabs74').children
+  assert.deepEqual(tabs.map(t=>t.dataset.bag77),['gear','stock'])
+  const potion=actions.children.find(el=>el.dataset.id==='potion')
+  assert.equal(potion.dataset.fold74,'no')
+  tabs[0].onclick();assert.equal(potion.dataset.fold74,'yes')
+  tabs[1].onclick();assert.equal(potion.dataset.fold74,'no')
+ }
+ s.loot[0]=1;s.gifts=1;render()
+ const tabs=$('innTabs74').children
+ assert.deepEqual(tabs.map(t=>t.dataset.bag77),['gear','stock','relics','gifts'])
+ tabs[2].onclick()
+ const relic=actions.children.find(el=>el.dataset.id==='relic0')
+ assert.equal(relic.dataset.fold74,'no');relic.onclick()
+ assert(s.worn.includes(0));assert.equal(bagPage77,'relics')
+ console.log('PASS 25 turns, one-time upgrade, first level with XP, 30 chat ranks, estate, crew and bag tabs')
 })
