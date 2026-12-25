@@ -9,7 +9,7 @@ function extract(a,b){
  return game.slice(i,j)
 }
 const handlers=extract(' function add(parent,tag,value){',' function clear(){')+
- extract(' async function open(fn){',' let pending79=')+
+ extract(' async function open(fn,',' let pending79=')+
  extract(' let resting126=',' // One folded headline')
 async function test(){
  const flight129=null,links129=[]

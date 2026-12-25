@@ -9,7 +9,7 @@ function part(start,end){
  return game.slice(pos,stop)
 }
 const helpers=part(' function add(parent,tag,value){',' function clear(){')+
- part(' async function open(fn){',' let pending79=')+
+ part(' async function open(fn,',' let pending79=')+
  part(' let resting126=',' // One folded headline')
 const test=async function(){
  const flight129=null,links129=[]

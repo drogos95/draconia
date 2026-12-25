@@ -9,7 +9,7 @@ function part(a,b){
  return script.slice(i,j)
 }
 const section=part(' function add(parent,tag,value){',' function clear(){')+
- part(' async function open(fn){',' let pending79=')+part(' const realm100=',' function home(){')
+ part(' async function open(fn,',' let pending79=')+part(' const realm100=',' function home(){')
 const run=async function(){
  const flight129=null,links129=[]
  E.prototype.isConnected=true

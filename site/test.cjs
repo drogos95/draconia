@@ -99,7 +99,7 @@ async function test(){
   }
   if(data.op==='info')return ++queries===1?Response.json({},{status:401}):Response.json({name:'Tester',id:123})
   if(url.endsWith('/roads_hero176'))return Response.json({source:'campaign',rev:2})
-  if(url.endsWith('/roads-guard')){
+  if(url.split('?')[0].endsWith('/roads-guard')){
    assert.equal(data.cmd,'')
    return Response.json({state:{...state,united127:true},rev:12,view:{"trail":[],"navGroup":"city","editingPath":null,"open78":"","log60":false,"expanded60":-1,"target":null,"visiting":null,"reply":"","playing":false,"rumorIndex":0,"gateOpen":-1,"clanOpen":false,"affairOpen66":-1,"projectOpen64":false,"bookOpen64":false,"tavern74":"","office74":"","innZone74":-1,"bagPage77":"gear","openBed":-1,"richSeed":false,"barnOpen":false,"priceOrigin":-1,"pricesOpen":false,"priceHere":-1,"wagonOpen":false,"wagonTarget":-1,"wagonQty":1,"wagonGuard":-1,"wagonOrigin":-1,"pubExpanded":false,"ledger60":-1,"festOpen":"","confirm55":-1,"familyOpen":false,"naming":false,"draft56":"","residentPage":"","residentIndex":-1,"wrong54":-1,"journal":[],"table79":-1,"editor79":null,"fields":false,"table":false,"hint":-1}})
   }

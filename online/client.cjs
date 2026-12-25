@@ -37,7 +37,7 @@ async function flow(){
   count++
   const {op,arg}=JSON.parse(o.body)
   const reply=(v,ok=true)=>({ok,json:async()=>v})
-  if(url.endsWith('/roads-guard')){
+  if(url.split('?')[0].endsWith('/roads-guard')){
    assert.equal(o.headers.Authorization,'Bearer only-memory')
    const body=JSON.parse(o.body)
    assert.equal(body.cmd,'');assert(!('state' in body))

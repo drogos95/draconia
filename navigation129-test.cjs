@@ -13,7 +13,7 @@ const server=read(baseline?baseline+'/guard.js':'online/guard/index.js').replace
 const stub=JSON.parse(read('test.cjs').match(/^const stub=(.*)$/m)[1])
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 let handle,frame,rev=1,pending=0,fault='',failure
-const sent=[]
+const sent=[],events=[]
 const endpoint=async (url,opts)=>{
  if(url==='/auth/v1/user')return Response.json({id:'fixture'})
  assert(['/rest/v1/rpc/roads_frame','/rest/v1/rpc/roads_unite127'].includes(url))
@@ -30,7 +30,9 @@ Object.assign(frame.state,{sex70:1,k:8,beacons:3,l:6,peak:6,p:4,tipsOff:true,uni
 frame.create=false
 const send=async (url,opts)=>{
  const {op,cmd,via}=JSON.parse(opts.body)
- if(url.endsWith('/roads-guard')){
+ const endpoint=url.split('?')[0].split('/').pop()
+ events.push({endpoint,op,cmd,url})
+ if(endpoint==='roads-guard'){
   pending++
   try{
    if(cmd){
@@ -47,6 +49,8 @@ const send=async (url,opts)=>{
  }
  if(url.includes('grant_type=refresh_token'))return Response.json({access_token:'fixture',refresh_token:'fixture',expires_at:Date.now()/1000+600})
  if(url.endsWith('/roads_hero176'))return Response.json({source:'campaign',rev:1,campaignRev:1})
+ if(op==='friends'||op==='sync')await wait(20)
+ if(op==='friends')return Response.json([])
  if(op==='info')return Response.json({id:7,name:'Крук',rev:0})
  if(op==='town')return Response.json({total:0,people:[]})
  if(url.endsWith('/roads_social'))return Response.json({requests:0,unread:{}})
@@ -59,7 +63,7 @@ const db={
  get error(){return failure},
  set failure(mode){fault=mode},
  otherTab(){rev++;frame.state.g+=10},
- sent
+ sent,events
 }
 async function bench(){
  E.prototype.isConnected=true
@@ -70,6 +74,7 @@ async function bench(){
  E.prototype.removeAttribute=function(k){delete this[k]}
  const clicks=[]
  document.addEventListener=(kind,fn,capture)=>{if(kind==='click'&&capture)clicks.push(fn)}
+ storage.roadsNick69='Крук'
  storage.roadsSession69=JSON.stringify({id:'fixture',token:'fixture'})
  window.localStorage=storage
  window.Roads={}
@@ -142,9 +147,14 @@ async function bench(){
  console.log('PASS navigation. RTT '+delay+' ms, gap '+pause+' ms, n='+results.length+', median '+pick(.5)+' ms, p95 '+pick(.95)+' ms, Guard writes '+db.sent.length)
  if(baseline)return
  assert(db.sent.length<results.length)
+ assert(db.events.filter(e=>e.endpoint==='roads-guard').every(e=>e.url.endsWith('?forceFunctionRegion=eu-central-1')))
+ // Simulate reading the shop menu before buying on a slow connection.
+ const priorWrites=db.sent.length
  const buy='actions/buyPotion/0'
  await visit('hub64/trade/0','trade')
  await visit('actions/market/0','market')
+ await wait(950)
+ const submitted=performance.now()
  press(buy);press(buy)
  assert.deepEqual([s.p,s.g],[startPotion,startGold],'purchase must wait for Guard')
  assert(!window.Roads.canRefresh())
@@ -153,13 +163,16 @@ async function bench(){
  assert(s.g<startGold)
  assert.equal(db.sent.filter(x=>x.cmd===buy).length,1)
  assert.deepEqual(db.sent.at(-1).via,['hub64/trade/0','actions/market/0'])
- console.log('PASS immediate purchase flushes both menu clicks and spends only once')
- // A second purchase while the first six links are still in flight has to
+ assert.equal(db.sent.length-priorWrites,1,'reading pause should not enqueue a separate save')
+ console.log('PASS shop after 950 ms pause, single write; button to result '+(performance.now()-submitted).toFixed(1)+' ms')
+ // A second purchase after the seventh link starts a six-link flush must
  // wait for the new revision and carry the route chosen in the meantime.
  const before=s.g
  for(const key of ['square','bag','hero','crew','travel','square'])await visit('footer/'+key+'/0',key)
  assert(!window.Roads.canRefresh())
+ assert.equal(db.pending,0,'the sixth link can still piggyback on an action')
  await visit('hub64/trade/0','trade')
+ assert.equal(db.pending,1)
  await visit('actions/market/0','market')
  press(buy);press(buy)
  assert.deepEqual([s.g,s.p],[before,startPotion+1])
@@ -188,12 +201,24 @@ async function bench(){
  await until(()=>guard79.retry,'lost response')
  assert.equal(s.p,potions)
  assert.equal(db.current.p,potions+1)
+ assert(db.events.filter(e=>e.endpoint==='roads-guard').at(-1).url.endsWith('/roads-guard'),'route after 503')
  const after=db.current.g
  db.failure=''
  await $('pin79').onclick()
  await idle('market')
  assert.deepEqual([s.g,s.p],[after,potions+1])
  console.log('PASS failed or lost purchase responses recover without double spending')
+ await visit('footer/square/0','square')
+ const startEvents=db.events.length
+ const inbox=$('inbox71').onclick()
+ await wait(1)
+ const overlap=db.events.slice(startEvents)
+ assert(overlap.some(x=>x.cmd==='navigate129'))
+ for(const op of ['friends','sync'])assert(overlap.some(x=>x.op===op),op+' serialized behind navigation')
+ await inbox
+ await idle('square')
+ assert($('net67').open)
+ console.log('PASS inbox + status reads alongside route, independent of Guard latency')
 }
 Function('require','fetch','wait','delay','repeat','pause','baseline','db',stub+'\nconst location={reload(){}};window.location=location;\n'+script+'\nreturn ('+bench.toString()+')()')(
  require,send,wait,delay,repeat,pause,baseline,db

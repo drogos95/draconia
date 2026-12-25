@@ -4,10 +4,24 @@ const base=Deno.env.get('SUPABASE_URL')
 const key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
 const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'OPTIONS,POST','Access-Control-Max-Age':'600','Cache-Control':'no-store'}
 const reply=(data,status=200)=>Response.json(data,{headers,status})
+// Only a committed frame can feed a rapid follow-up. Never answer a read,
+// migration, prompt or editor from memory. Every success requires the same
+// database revision check, even on a warm worker, after rechecking Auth.
+const recent=new Map()
+const rapid=/^actions\/(?:attack|fire|shield|potion|forest|hunt|work|buyPotion)\/0$/
+function remember(id,rev,frame){
+ recent.delete(id)
+ if(!frame.state?.united127||frame.state.night126||frame.create||frame.reborn||frame.heir13)return
+ // Serialize before redaction. step79 mutates its input, so don't share objects.
+ const json=JSON.stringify(frame)
+ if(json.length>64000)return
+ if(recent.size>=32)recent.delete(recent.keys().next().value)
+ recent.set(id,{rev,json,expires:Date.now()+30000})
+}
 async function rpc(args,endpoint='roads_frame'){
  const response=await fetch(base+'/rest/v1/rpc/'+endpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify(args)})
  const data=await response.json()
- if(!response.ok)throw Error(data.message)
+ if(!response.ok)throw Object.assign(Error(data.message),{throttled:data.message==='slow'&&response.status>=400&&response.status<500})
  return data
 }
 Deno.serve(async req=>{
@@ -33,7 +47,10 @@ Deno.serve(async req=>{
   // Accounts are server-only. No upload or client-provided import is accepted.
   if(body.cmd==='unite127')return reply({message:'changed'},409)
   const open=()=>rpc({owner_id:id},'roads_unite127')
-  const saved=await open()
+  const last=recent.get(id)
+  recent.delete(id)
+  const warm=last&&body.rev===last.rev&&last.expires>Date.now()&&rapid.test(body.cmd)&&!body.via
+  const saved=warm?{rev:last.rev,frame:JSON.parse(last.json)}:await open()
   // First access hydrates transient UI fields from the locked server copy.
   // Actions from an old open tab must refresh before continuing.
   const migrated=saved.frame?.migrating128===true
@@ -55,7 +72,13 @@ Deno.serve(async req=>{
    if((seed.state.b||seed.state.held110?.b||0)!==(current.b||current.held110?.b||0))throw Error('changed')
    saved.frame=seed
   }
-  const next=reborn?step79(null,{cmd:''}):step79(saved.frame,body)
+  let next
+  try{next=reborn?step79(null,{cmd:''}):step79(saved.frame,body)}
+  catch(err){
+   // No state may be returned from a warm calculation without a CAS.
+   if(warm&&err.question)return reply({stale:true})
+   throw err
+  }
   if(reborn){
    // Keep the purse and deposit once, using the verified prior state only.
    next.state.g=saved.frame.state.g
@@ -71,10 +94,12 @@ Deno.serve(async req=>{
   if(migrated||body.cmd||!saved.frame||prior!==null&&prior!==economy(next.state)){
    const write=()=>rpc({owner_id:id,expected:saved.rev,next_frame:next})
    try{rev=await write()}catch(err){
-    if((prior===null&&!body.via)||err.message!=='slow')throw err
+    // Only the explicit database throttle guarantees no commit took place.
+    if(!err.throttled)throw err
     await new Promise(done=>setTimeout(done,110))
     rev=await write()
    }
+   if(!reborn&&!migrated&&saved.frame)remember(id,rev,next)
   }
   if(heir||!saved.frame){
    const current=await open()
@@ -102,7 +127,7 @@ Deno.serve(async req=>{
  }catch(e){
   if(['changed','married127','range127'].includes(e.message))return reply({message:e.message},409)
   if(e.question)return reply({question:e.question})
-  if(e.message==='slow')return reply({slow:true})
+  if(e.throttled)return reply({slow:true})
   if(e.message==='stale'||e.message==='invalid action')return reply({stale:true})
   console.error('guard',e.name,e.stack?.split('\n')[1])
   return reply({message:'guard'},503)
