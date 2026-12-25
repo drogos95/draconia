@@ -137,6 +137,82 @@ run(function raceCombat125(){
  console.log('PASS distinct lore and skill descriptions for each of eight races in five locales')
 })
 
+run(function shadow131(){
+ const base=JSON.stringify(s)
+ function start(talents=[],job=2,k=7){
+  s=JSON.parse(base)
+  Object.assign(s,{r:1,lineage121:9,c:job,l:12,peak:15,k,w:2,a:2,m:3,guard:0,zone:0,dead:false,
+   talentPaths:[[],[],talents],e:{type:'wolf',full:1000,h:1000,round115:0}})
+  s.h=max()
+ }
+ // Forecast and the real strike must agree, including the non-magical opener on a Step.
+ start()
+ const before=JSON.stringify(s)
+ const basic=strikeBase(false),step=strikeBase(false,true)
+ assert.equal(step,basic+5)
+ assert.deepEqual(forecast115(false,true),{stops:false,lo:0,hi:0})
+ assert.match(strikeHint(false,true),/35% \+9/)
+ assert.match(strikeHint(true),/25% \+9/)
+ assert.match(raceCue125(false,true),/\+13$/)
+ assert.match(raceCue125(false,false),/\+8$/)
+ assert.equal(raceCue125(true,false),'')
+ assert.equal(JSON.stringify(s),before)
+ const hp=s.h
+ Math.random=()=>.30
+ hit(false,true)
+ assert.equal(s.e.h,1000-step-9-1)
+ assert.equal(s.h,hp)
+ assert.equal(s.m,3)
+ assert.equal(s.e.shadowWait,2)
+ assert.equal(strikeBase(false),basic-8)
+ assert.equal(strikeBase(false,true),step-8)
+ hit();hit();assert(artReady())
+ assert.match(raceCue125(false,true),/\+5$/)
+ assert.equal(lineageDamage121(false),0)
+ // Magic consumes the opener even if no physical attack has happened.
+ start()
+ assert.equal(raceTurn125(true).veil,false)
+ hit(true)
+ assert(!s.e.crit)
+ assert.equal(lineageDamage121(false,true),5)
+ hit(false,true)
+ assert.equal(s.m,2)
+ for(const [talents,phys,fire] of [[[],35,25],[[16,18,23],50,40],[[17,20,23],35,25]]){
+  for(const [magic,tech,rate] of [[false,false,phys],[false,true,phys],[true,false,fire]]){
+   for(const shift of [-.001,0]){
+    start(talents)
+    assert.equal(critRate(magic),rate)
+    assert.equal(critBoost(),talents.includes(18)?19:9)
+    Math.random=()=>rate/100+shift
+    hit(magic,tech)
+    assert.equal(s.e.crit,shift<0)
+   }
+  }
+ }
+ for(const c of [0,1]){
+  start([],c)
+  assert.equal(lineageDamage121(false),0)
+  assert.equal(lineageDamage121(true),7)
+  assert.equal(raceTurn125(true).veil,true)
+  s.e.struck=true
+  assert.equal(lineageDamage121(true),3)
+  assert(!raceTurn125(true).veil)
+ }
+ start([],2,6)
+ assert.equal(activeRace121(),1)
+ assert.equal(lineageDamage121(false,true),0)
+ assert.equal(critRate(),25)
+ start([16,18,22])
+ for(let lang=0;lang<5;lang++){
+  L.value=lang
+  assert.match(skillOf(9),/\+8.*\+5.*35.*50/)
+  assert.match(skillOf(9,1),/\+7.*\+3/)
+  assert.match(classHint131(2,9,true),/50%.*40%.*\+19/)
+  assert.match(talentEffect(16),/35% → 50%.*25% → 40%/)
+ }
+ console.log('PASS dark elf opener, repeated Shadow step, magic, crit thresholds, unlock, talents and five locales')
+})
+
 run(function raceHints125(){
  L.value=1
  const guide=guideTopics119().flatMap(([,rows])=>rows).find(([key])=>key==='origins123')[2]

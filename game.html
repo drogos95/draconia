@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.27.1</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.28.0</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2082,7 +2082,7 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.27.1</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.28.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2151,7 +2151,10 @@ function unpack79(data){
  if(v.fields&&s.property&&access64('farm'))fieldDialog(v.openBed)
  if(v.table){
   $('tabletop').showModal()
-  if(table79<0)tableMenu(true)
+  // The estate and the minigames share a dialog, never a navigation route.
+  // A legacy saved home page must not replace the games after reconnecting.
+  if(table79<0&&s.place==='estate'&&s.road15?.page&&tableFree())journey15()
+  else if(table79<0)tableMenu()
   else if(table79<2)drawTable(table79,v.hint)
   else playHobby(table79)
  }
@@ -2393,7 +2396,14 @@ const raceCopy125={
  5:{lore:["Чем глубже рана вампира, тем сильнее он жаждет крови врага.","Що глибша рана вампіра, то дужче він жадає крові ворога.","The deeper a vampire’s wound, the fiercer the thirst for enemy blood.","Im głębsza rana wampira, tym bardziej łaknie on krwi wroga.","Je tiefer die Wunde eines Vampirs, desto größer sein Blutdurst."],
     perk:["Каждое попадание лечит на 3 HP, а если у тебя 50% HP или меньше — на 6 HP.","Кожне влучання відновлює 3 HP, а коли в тебе 50% HP або менше — 6 HP.","Each hit restores 3 HP, or 6 HP instead if you have 50% HP or less.","Każde trafienie przywraca 3 HP, a gdy masz 50% HP lub mniej — 6 HP.","Jeder Treffer heilt dich um 3 HP. Bei höchstens 50% eigenen HP sind es 6 HP."]},
  9:{lore:["Под подземной луной тёмные эльфы учатся бить первыми из тени.","Темні ельфи під сяйвом підземного місяця вчаться бити першими з тіні.","Under a subterranean moon, dark elves learn to strike first from shadow.","Pod podziemnym księżycem mroczne elfy uczą się uderzać pierwsze z cienia.","Unter dem Mond der Tiefe lernen Dunkelelfen, zuerst aus dem Schatten zuzuschlagen."],
-    perk:["Начни бой огнём, чтобы получить +7 и вдвое ослабить ответный удар. Иначе огонь +3.","Почни бій вогнем, щоб отримати +7 і вдвічі послабити удар у відповідь. Інакше вогонь +3.","Open with fire for +7 and halve that counterattack. All other fire gets +3.","Zacznij od ognia, by dostać +7 i osłabić kontrę o połowę. Inaczej ogień +3.","Feuer als erster Angriff gibt +7 und halbiert den Konter. Sonst Feuer +3."]},
+    rogue:[
+     'Разбойник получает +8, если начинает бой физическим ударом. Каждый «Шаг в тень» даёт ещё +5. Шанс физического крита 35%, с талантом — 50%.',
+     'Розпочни бій фізичним ударом заради +8 шкоди. Кожен «Крок у тінь» дає ще +5. Шанс критичного удару без магії — 35%, із «Влучністю» — 50%.',
+     'Rogues get +8 for opening with a physical hit. Every Shadow step adds +5. Physical crit chance is 35%, or 50% with the crit chance talent.',
+     'Łotr zyskuje +8, gdy zaczyna walkę ciosem fizycznym. Każdy Krok w cień daje dodatkowo +5. Szansa na fizyczny cios krytyczny to 35%, z talentem 50%.',
+     'Schurken erhalten +8, wenn sie mit einem physischen Treffer beginnen. Jeder Schattenschritt bringt weitere +5. Physische Krit-Chance 35 %, mit Talent 50 %.'
+    ],
+    perk:["Начни бой огнём, чтобы получить +7 и вдвое ослабить ответный удар. Иначе огонь +3. Разбойник вместо этого усиливает физические атаки.","Почни бій вогнем, щоб отримати +7 і вдвічі послабити удар у відповідь. Інакше вогонь +3. Розбійник натомість посилює фізичні атаки.","Open with fire for +7 and halve that counterattack. All other fire gets +3. Rogues gain physical bonuses instead.","Zacznij od ognia, by dostać +7 i osłabić kontrę o połowę. Inaczej ogień +3. Łotr zamiast tego wzmacnia ataki fizyczne.","Feuer als erster Angriff gibt +7 und halbiert den Konter. Sonst Feuer +3. Schurken verstärken stattdessen physische Angriffe."]},
  18:{lore:["Элиры — падшие ангелы с надломленным нимбом и искрой света в груди.","Еліри — падші янголи з надламаним німбом та іскрою світла в грудях.","The Elir are fallen angels with broken halos and a spark of light within.","Elirowie to upadłe anioły z pękniętą aureolą i iskrą światła w sercu.","Elir sind gefallene Engel mit gebrochenem Heiligenschein und einem Funken Licht im Herzen."],
     perk:["Пока у тебя больше 50% HP, огонь +8 и входящий урон −2. Иначе только огонь +3.","Поки в тебе понад 50% HP, вогонь +8 і шкода від контрудару −2. Інакше лише вогонь +3.","Above 50% of your HP, fire +8 and damage taken −2. Otherwise only fire +3.","Gdy masz ponad 50% HP, ogień +8 i otrzymywane obrażenia −2. W innym razie tylko ogień +3.","Hast du mehr als 50% HP, gilt Feuer +8 und erlittener Schaden −2. Sonst nur Feuer +3."]}
 }
@@ -2470,7 +2480,7 @@ function raceTurn125(magic){
   id,
   heal:id===5?(s.h*2<=max()?6:3):lineages121[id-6]?.heal||0,
   refund:id===1&&!magic&&e?.usedMagic16&&!e.refund125,
-  veil:id===9&&magic&&!e?.struck,
+  veil:id===9&&s.c!==2&&magic&&!e?.struck,
   ward:id===18&&s.h*2>max()
  }
 }
@@ -2481,7 +2491,7 @@ function applyRaceHit125(turn){
   s.m=Math.min(3,s.m+1)
  }
 }
-function lineageDamage121(magic){
+function lineageDamage121(magic,tech=false){
  switch(activeRace121()){
   case 1:return magic?5:0
   case 2:return !magic&&s.guard>0?8:0
@@ -2489,7 +2499,10 @@ function lineageDamage121(magic){
   case 4:return s.h*2<=max()?(magic?8:6):(magic?3:0)
   case 6:return s.e&&!s.e.struck?8:0
   case 8:return s.guard?6:0
-  case 9:return !magic?0:s.e&&!s.e.struck?7:3
+  case 9:
+   // The opener is the first attack of the encounter. Fire spends it too.
+   if(s.c===2)return magic?0:(s.e&&!s.e.struck?8:0)+(tech?5:0)
+   return !magic?0:s.e&&!s.e.struck?7:3
   case 11:return magic?0:s.h*2<=max()?8:2
   case 12:return magic?4:0
   case 13:return magic?0:2
@@ -2672,7 +2685,7 @@ function talentEffect(i){
  const [key,amount]=[
  ['noFire','+3'],['armored','−2'],['firstBlow','+7'],['art0','+8'],['longShield'],['underGuard','+6'],['bloodied','+10'],['dragonWard','−4'],
  ['fireEcho','+3'],['longShield'],['art1','+8'],['lastSpark','+7'],['manaLock'],['underGuard','+6'],['burnDragon','+10'],['art1','+6 HP'],
- ['critOdds','25% → 40%'],['art2','+5'],['critExtra','+9 → +19'],['firstBlow','+8'],['shadowGuard'],['armored','−2'],['finishLow','+9'],['quickStep']
+ ['critOdds',accuracyHint131()],['art2','+5'],['critExtra','+9 → +19'],['firstBlow','+8'],['shadowGuard'],['armored','−2'],['finishLow','+9'],['quickStep']
  ][i]
  return t(key)+(amount?' · '+amount:'')
 }
@@ -2696,7 +2709,19 @@ function learned(id){
  return stage>=0&&stage<unlockedDepth()
 }
 const pendingTalent=()=>s.talentPaths[s.c].length<unlockedDepth()
-const critRate=()=>learned(16)?40:25
+// Keep class selection (including an unsaved draft), combat rolls and previews in sync.
+const rogueChance131=(id,magic,accuracy)=>(accuracy?40:25)+(id===9&&!magic?10:0)
+const critRate=(magic=false)=>rogueChance131(activeRace121(),magic,learned(16))
+function accuracyHint131(){
+ const id=activeRace121()
+ const odds=magic=>rogueChance131(id,magic,false)+'% → '+rogueChance131(id,magic,true)+'%'
+ return id===9?t('attack')+' '+odds(false)+' · '+t('fire')+' '+odds(true):odds(false)
+}
+function classHint131(c,id=activeRace121(),current=false){
+ if(c!==2||id!==9)return current&&c===2?critRate()+'% +'+critBoost():t('pass'+c)
+ const odds=magic=>rogueChance131(id,magic,current&&learned(16))+'%'
+ return t('critOdds')+' · '+t('attack')+' '+odds(false)+' · '+t('fire')+' '+odds(true)+' · +'+(current?critBoost():9)
+}
 const critBoost=()=>learned(18)?19:9
 const guardLength=()=>learned(4)||learned(9)?3:2
 const stepDelay=()=>learned(23)?1:2
@@ -2981,7 +3006,7 @@ function raceCue125(magic,tech,result){
  const e=s.e
  if(!e)return ''
  const turn=raceTurn125(magic),id=turn.id
- const bits=[],damage=lineageDamage121(magic)
+ const bits=[],damage=lineageDamage121(magic,tech)
  const counter=!result?.kill&&!result?.stops&&!(tech&&s.c===2)
  if(damage)bits.push('+'+damage)
  if(turn.refund&&s.m<3)bits.push('+1 MP')
@@ -3361,7 +3386,7 @@ function strikeBase(magic,tech=false){
  if(s.c===1)n+=7
  if(s.e?.rare===2)n+=8
  }
- n+=lineageDamage121(magic)
+ n+=lineageDamage121(magic,tech)
  if(tech&&s.c===0)n+=4+Math.ceil(s.l/2)+2*s.a
  const weak=weakSpot();if(weak&&weak.magic===magic)n+=weak.amount
  n+=bonus57(magic?2:0)+(!s.e?.struck?bonus57(5):0)
@@ -3381,7 +3406,7 @@ function strikeBase(magic,tech=false){
 }
 function strikeHint(magic,tech=false){
  const base=strikeBase(magic,tech)
- return base+'–'+(base+4)+(s.c===2?' · '+critRate()+'% +'+critBoost():'')
+ return base+'–'+(base+4)+(s.c===2?' · '+critRate(magic)+'% +'+critBoost():'')
 }
 function classArt(){
  if(!artReady())return
@@ -3434,7 +3459,7 @@ function hit(magic=false,tech=false){
  if(move)remember113(magic,tech,move)
  if(!s.e.struck)s.e.first16=magic||tech?'art':'attack';if(magic)s.e.usedMagic16=true;s.e.struck=true
  if(magic&&!tech)s.m--
- const crit=s.c===2&&Math.random()<critRate()/100
+ const crit=s.c===2&&Math.random()<critRate(magic)/100
  let d=base+(crit?critBoost():0)+Math.floor(Math.random()*5)
  s.e.crit=crit
  if(tech){
@@ -6204,7 +6229,7 @@ function pastimeLink(parent=actions){
  if(!tableFree())return
  const el=document.createElement('button')
  el.className='row wide';el.dataset.id='pastime'
- el.innerHTML=icon('pastime')+'<span><b>'+t('pastime')+'</b><small>'+caption15()+'</small></span><i>›</i>'
+ el.innerHTML=icon('pastime')+'<span><b>'+t('pastime')+'</b><small>'+tableKeys.filter((_,i)=>tableOpen(i)).slice(0,3).map(t).join(' · ')+'</small></span><i>›</i>'
  el.onclick=()=>{if(!tableFree()||$('tabletop').open)return;tableMenu();$('tabletop').showModal()}
  parent.append(el)
 }
@@ -6567,15 +6592,11 @@ function recall15(i){
  if(!m||!Object.hasOwn(memories15,m.key))return recent
  return '«'+(m.r!==s.r?'Інше обличчя, та голос той самий. ':'')+text172(memories15[m.key])+'»'+(recent?' '+recent:'')
 }
-function caption15(){
- const a=s.road15
- return (text172(scenesRoad15[a?.chapter||0])||en172('Вогні за брамою',"Lights beyond the gate"))+en172(' · без ходів'," · no turns needed")
-}
-function start15(housing=false){
- if(!tableFree())return
+function start15(){
+ if(s.place!=='estate'||!tableFree())return
  const box=$('tabletop')
  s.road15??=newHome127()
- s.road15.page=housing===true||s.road15.chapter>=6?'camp':'plot'
+ s.road15.page='camp'
  journey15();if(!box.open)box.showModal()
 }
 function journey15(){
@@ -6593,7 +6614,7 @@ function journey15(){
  function act(id,label,fn){
   add('button',label,'journey'+id,()=>{const day=s.day;clock();if(day!==s.day)return journey15();const before=homeTier118();fn()
    if(before!==homeTier118()&&['hero','estate'].includes(s.place))render()
-   if(a.page)journey15();else{saveRoads();if(s.place==='hero'||s.place==='estate'){box.close();render()}else tableMenu()}})
+   if(a.page)journey15();else{saveRoads();box.close();render()}})
  }
  const page=(id,label)=>act(id,label,()=>{a.page=id;a.reply=''})
  const seal=sealScene123()
@@ -6701,7 +6722,7 @@ function journey15(){
   }
   const start127=box.children.length
   if(a.pet!=null&&buddy<0)note(en172('Для підказок обери тварину в «Загін → Вихованці».',"Choose a pet under Party → Pets for hints."))
-  if(a.chapter<6)page('plot',en172('Продовжити · ',"Continue · ")+text172(scenesRoad15[a.chapter]))
+  if(a.chapter<6)page('plot',(a.chapter?en172('Продовжити · ',"Continue · "):en172('Почати пригоду · ','Start story · '))+text172(scenesRoad15[a.chapter]))
   if(a.reply)say(a.reply)
   if(a.pet!=null&&buddy>=0){
    const animal=petName163(buddy)
@@ -6744,20 +6765,18 @@ function journey15(){
    }
   }
  }
- act('exit',s.place==='estate'?en172('‹ До володінь','‹ Back to estate'):s.place==='hero'?en172('‹ До героя',"‹ Back to hero"):en172('‹ Інші розваги',"‹ Other games"),()=>{a.page='';a.reply=''})
+ act('exit',en172('‹ До володінь','‹ Back to estate'),()=>{a.page='';a.reply=''})
  saveRoads()
 }
 
-function tableMenu(restoring=false){table79=-1;
- if(s.road15?.page&&(restoring===true||s.road15.before!=null)&&tableFree())return journey15()
- if(s.road15?.page)s.road15.page=''
-
+function tableMenu(){
+ table79=-1
  const add=tablePage(t('pastime'))
  $('tabletop').dataset.screen='menu'
  $('tabletop').dataset.day=String(s.day)
  $('tabletop').dataset.reserve=String(s.turns)
  if(s.turns&&s.place!=='tavern')add('button',t('wild')+' · '+s.turns+'/'+turnCap164,'resumeWild',()=>{$('tabletop').close();openPage('wild')})
- add('small',t('freePlay'));add('button',s.road15?.chapter===6?en172('Повернутися в табір',"Return to camp"):(s.road15?.chapter?en172('Продовжити · ',"Continue · "):'')+text172(scenesRoad15[s.road15?.chapter||0]),'road15',()=>start15())
+ add('small',t('freePlay'))
  function section(key,items){
  const el=add('details','',key)
  el.setAttribute('name','pastimeSections')
@@ -6797,8 +6816,6 @@ function tableMenu(restoring=false){table79=-1;
  if(s.place!=='tavern'&&refillHint())link('tavern',refillHint())
  link('forge',job113()?jobLabel113(job113()):queueLabel114())
  link('market',t('noTurn113'))
- if(s.k>=10)link('estate',domainReady113()?'✓ '+t('claimAll'):t('noTurn113'),'domain113')
- else if(access64('cottage'))link('estate',craftPlan(2)?.ready?t('skill2'):t('noTurn113'))
  if(access64('ring')&&(s.ringUsed<3||s.ringWins>=3&&!s.cupDone))link('leisure',s.ringUsed<3?t('spar'):t('cup'),'ring')
  if(team57().length||access64('hire'))link('crew',team57().some(h=>h.trip?.done)?'✓':t('noTurn113'))
  }
@@ -7846,7 +7863,7 @@ function hub64(){
  if(suggest?.key==='pastime'&&townList.lastChild?.dataset.id==='pastime'){townList.lastChild.dataset.suggest='yes';marked=true}
  }
  if(ready()||s.l===15&&s.turns)entry(townList,'yard',ready()?t('ready'):t('level')+' 15')
- const rest=refillHint()||(!s.road15&&s.turns&&s.k===0?'Пригода без ходів':s.tav&&s.cash?t('collect')+' · '+s.cash+' ⬡':s.h<max()||s.m<3?restLabel67():s.tav?shortText(s.house):window.Roads||innDirectory119?ui74('directory'):started()?ui74('stories'):'')
+ const rest=refillHint()||(s.tav&&s.cash?t('collect')+' · '+s.cash+' ⬡':s.h<max()||s.m<3?restLabel67():s.tav?shortText(s.house):window.Roads||innDirectory119?ui74('directory'):started()?ui74('stories'):'')
  entry(townList,'tavern',rest,ui74('rest'),!refillHint()&&s.tav&&s.cash?visitTill74:undefined)
  if(window.Roads||city114)entry(townList,'bazaar114','Купити · Продати · Робота','Біржа п’яти міст',()=>city114?.()).dataset.city114='yes'
  if(!started()){
@@ -8395,7 +8412,8 @@ const freeRace=()=>s.l===1||(s.k>0&&s.l>=2&&s.l<=5)
 function raceLore125(id){
  return raceCopy125[id]?words(...raceCopy125[id].lore):''
 }
-function skillOf(id){
+function skillOf(id,c=s.c){
+ if(id===9&&c===2)return words(...raceCopy125[9].rogue)
  return raceCopy125[id]?words(...raceCopy125[id].perk):''
 }
 function switchRace(i,lineage){
@@ -8419,7 +8437,7 @@ function optionsRace(){
  for(const row of playable124)if(s.k>=row.need)b('lineage121_'+row.id,()=>switchRace(row.base,row.id))
  }else line(raceName121(s.r,s.lineage121,s.sex70),skillOf(activeRace121()))
  if(freeRace())classes.forEach((key,n)=>b(key,()=>{s.c=n}))
- else line(t('cls'),t(classes[s.c])+' · '+(s.c===2?critRate()+'% +'+critBoost():t('pass'+s.c)))
+ else line(t('cls'),t(classes[s.c])+' · '+classHint131(s.c,activeRace121(),true))
  artProfile()
 }
 
@@ -8517,8 +8535,8 @@ function character70(first=false,birth=false){
  choose(t('race'),choices123,()=>lineage??r,id=>{
   const row=lineages121[id-6]
   r=row?.base??id;lineage=row?.id
- },skillOf,!edit,true)
- choose(t('cls'),classes.map(t),()=>c,v=>c=v,i=>t('pass'+i),!edit)
+ },id=>skillOf(id,c),!edit,true)
+ choose(t('cls'),classes.map(t),()=>c,v=>c=v,i=>classHint131(i,lineage??r,c===2&&s.c===2&&i===c),!edit)
  if(!edit)put(panel,'small',t('classReset'))
  const error=put(panel,'small','','bad70');error.setAttribute('role','alert')
  const controls=put(panel,'div','','buttons70')
@@ -9305,7 +9323,7 @@ function estateMenu127(){
  entry.dataset.id='camp162';entry.className='enter127'
  entry.onclick=()=>{
   if(s.place!=='estate'||!tableFree()||$('tabletop').open||!Array.from(actions.children).includes(entry))return
-  start15(true)
+  start15()
  }
  if(typeof nightEntry126==='function'||window.Roads){
   const night=put65(actions,'button','☾ Лягти спати ›')
@@ -11259,7 +11277,7 @@ function buttonHint63(k){
 function b(k,fn,disabled=false,extra=''){
  let el=document.createElement('button');el.dataset.id=k
  let hint=buttonHint63(k)
- if(classes.includes(k))hint=t('pass'+classes.indexOf(k));if(races.includes(k))hint=skillOf(races.indexOf(k));if(k==='human'||k==='warrior')actions.insertAdjacentHTML('beforeend',heading(k==='human'?'race':'cls'))
+ if(classes.includes(k))hint=classHint131(classes.indexOf(k));if(races.includes(k))hint=skillOf(races.indexOf(k));if(k==='human'||k==='warrior')actions.insertAdjacentHTML('beforeend',heading(k==='human'?'race':'cls'))
  if(k.startsWith('lineage121_'))hint=skillOf(Number(k.split('_')[1]))
  if([classes[s.c],s.lineage121?'lineage121_'+s.lineage121:races[s.r],'attack'].includes(k)&&!(k==='attack'&&live115()))el.className='on'
  el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled;el.hidden=!!disabled&&k!=='work'
@@ -12529,7 +12547,7 @@ function guideTopics119(){
   ['start','Куди йти з площі?','Відкрий «'+t('wild')+'» → «'+t('forest')+'». Похід коштує один хід. За перемогу отримаєш досвід і золото. Коли здоров’я мало, повернись на площу й обери «Відпочинок».',progress,'старт новачок селянин як грати початок'],
   ['level','Рівень і звання — яка різниця?','За досвід XP можна викликати наставника в рідному місті. Перемога підвищує рівень. На 15-му рівні здолай дракона на сході. Новий похід почнеться з рівня 1. Звання залежить від перемог над драконами.',status,'переродження підняти'],
   ['xp','Як швидше набратися досвіду?',u64('learn'),'Коли завдання виконано, обов’язково забери нагороду. Для підвищення рівня відкрий «'+t('yard')+'».','прокачка досвід завдання'],
-  ['turns','Що робити, коли скінчилися ходи?','Кожні '+minutes+' хв додається '+turnBatch164+' ходів, максимум '+turnCap164+'. Якщо маєш нуль, у «Відпочинку» раз на ігровий день доступний безкоштовний обід на 3 ходи.','Без ходів можна грати в мініігри, розвивати поселення й заготовляти деревину на біржі. Ти маєш '+s.turns+' із '+turnCap164+' ходів.','енергія запас таймер відновлення ходів'],
+  ['turns','Що робити, коли скінчилися ходи?','Кожні '+minutes+' хв додається '+turnBatch164+' ходів, максимум '+turnCap164+'. Якщо маєш нуль, у «Відпочинку» раз на ігровий день доступний безкоштовний обід на 3 ходи.','У «Дозвіллі» можна грати в мініігри без ходів. Для пригод і розвитку оселі відкрий «Площа → Володіння → Оселя → У дім». Ти маєш '+s.turns+' із '+turnCap164+' ходів.','енергія запас таймер відновлення ходів дозвілля мініігри'],
   ['clock','Коли оновлюється день?','Ігровий день триває '+hours+' години. На початку нового дня відновлюються зміни в кузні, квитки й запас магії. Таймер унизу екрана показує час до зміни дня.','Біржа та окремі мережеві події живуть за власним розкладом. Для них дивись відлік у самому вікні.','доба опівночі час'],
   ['tips','Де підказка наступної дії?','Натисни значок налаштувань праворуч угорі та ввімкни підказки. На площі виділено одну рекомендовану дію. Її можна пропустити.','Знак питання відкриває цей довідник. Закрий його, щоб повернутися на той самий екран.','допомога порада']
  ]],
@@ -12553,21 +12571,22 @@ function guideTopics119(){
     [3,'Зніми вогнем першу половину здоров’я ворога й добий його звичайним ударом.'],
     [4,'На межі половини здоров’я перевір, чи вистачить одного удару для перемоги.'],
     [5,'У затяжній сутичці кожен удар допомагає вистояти.'],
-    [9,'Залиш 1 MP на початок наступного бою.'],
+    [9,'Для розбійника найкращий початок — «Крок у тінь». Це +13 шкоди без удару у відповідь. Якщо почати з вогню, бонус +8 зникає.'],
     [18,'Лікуйся до бою, щоб довше зберігати захист і силу вогню.']
    ].map(([id,plan])=>{
     const r=lineages121[id-6]?.base??id
-    return raceName121(r,id,0)+'\n'+raceLore125(id)+'\n'+plan+' '+skillOf(id)
+    const perks=id===9?skillOf(9,2)+'\nМаг і воїн зберігають магію тіні. '+skillOf(9,1):skillOf(id)
+    return raceName121(r,id,0)+'\n'+raceLore125(id)+'\n'+plan+' '+perks
    }).join('\n\n'),
-   'Підказка під ударом показує бонус раси. Його вже враховано в числах. Звичайний удар і фізичний прийом діють однаково для расових бонусів. Вогняний прийом мага теж вважається вогнем. Відповідь ворога забирає щонайменше 1 HP, якщо її не уникнути.',
-   'раси перки пасивні ефекти тактика підказка падший янгол ангел світло вогонь еліра ельфійка орчиня вампірка гномка асурка'],
+   'Підказка під ударом показує бонус раси. Його вже враховано в числах. Звичайний удар, «Натиск» і «Крок у тінь» є фізичними атаками. Вогняний прийом мага теж вважається вогнем. Відповідь ворога забирає щонайменше 1 HP, якщо її не уникнути.',
+   'раси темний ельф розбійник крок у тінь крит влучність перки пасивні ефекти тактика підказка падший янгол ангел світло вогонь еліра ельфійка орчиня вампірка гномка асурка'],
   ['gear','Як поліпшити зброю й броню?','На ринку порівняй ціни та бонуси. Аксесуари купуй та покращуй у «Речі → Спорядження». Перевір також поліпшення в кузні. Частина речей потребує вищого звання.','Вигляд одягу залежить від раси, класу й звання. Окремо дивись числові бонуси під портретом.','амулет аксесуари зброя обладунок комплект'],
   ['pet','Як обрати вихованця?','Загін → Вихованці. Натисни на доступну тварину. Бери з собою одного вихованця за раз. Повторне натискання прибирає його з походу.','Деякі тварини відкриваються за вогні або сюжет. Із п’ятьма вогнями додаткові вихованці доступні за 6, 12 і 20 перемог. Рідкість зростає зі званням.','кіт вовк дракончик улюбленець вихованець'],
   ['crew','Чому не виходить найняти ще когось?','Загін → Супутники. Перший найманець коштує 30 ⬡ і доступний після 4 драконів. Місця відкриваються після 4, 6, 8, 12, 20 та 30 перемог.','Супровід у бою й експедиція — різні завдання. Щоб відправити бійця в експедицію, звільни його від супроводу. Після повернення забери звіт.','партія загін найм помічник'],
   ['unlocks','Що відкриває моє звання?','Позначка ✓ показує доступ за званням. Для деяких дій потрібні також ресурси, місце або вільний час.',gate.join('\n'),'розблокування вимоги доступ таблиця']
  ]],
  ['Житло й господарство',[
-  ['home','Як поліпшити дім?','Площа → Володіння → Оселя. Під зображенням дому видно наступну споруду та її користь. Здобудь потрібне звання, збери колоди й золото. Кнопка підкаже один наступний крок. Якщо все є, натисни «Збудувати».','Виробництво → Заготівля й ремесло. За 30 хвилин отримаєш 10 колод. Також їх дають пригоди й новини в розділі «У дім». '+target,'будинок дім оселя намет будівництво дерево дошки колоди'],
+  ['home','Як поліпшити дім?','Площа → Володіння → Оселя. Під зображенням дому видно наступну споруду та її користь. Здобудь потрібне звання, збери колоди й золото. Кнопка підкаже один наступний крок. Якщо все є, натисни «Збудувати».','Виробництво → Заготівля й ремесло. За 30 хвилин отримаєш 10 колод. Їх також дають за пригоди й новини. Відкрий «Володіння → Оселя → У дім» і почни з «Розбитого колеса». '+target,'будинок дім оселя намет будівництво дерево дошки колоди розбите колесо пригода'],
   ['homeold','Куди поділася моя фортеця?','Для твоєї раси «'+dwelling118(12)+'» потребує 16 перемог, «'+dwelling118(13)+'» — 18, «'+dwelling118(14)+'» — 20. Раніше збудована оселя вищого рангу повернеться після підвищення без нової оплати.','Початкова оселя твоєї раси — «'+dwelling118(start)+'». У розділі «Житло за званнями» видно шлях цієї раси.','житло збережено будівля замок'],
   ['village','Як поселення приносить золото?','Площа → Володіння → Поселення. Спершу збери припаси. Наступного ігрового дня прийми жителів. Коли з’являться транспорт і запас товарів, продай частину припасів.','Доступне одне доручення на ігровий день. Торгівля починається з оселі Найманця. У маєтку Барона з жителями можна обирати ухвали ради на три дні.','дохід поселення мешканці село'],
   ['costs','Скільки золота потрібно на будівництво?','У вкладці «Господарство» можна купити землю окремо від оселі. Базова ціна без матеріалів. '+[80,250,1000].map((v,i)=>t(props[i+1])+' — '+v+' ⬡').join(', ')+'.','Особисті таверни відкривай по черзі.'+openingPrices.map((price,i)=>'\n'+titles71()[milestones.indexOf(inns64[i])]+' — '+price+' ⬡').join(''),'будівництво ціна вартість особиста таверна'],
@@ -12615,7 +12634,7 @@ function guideTopics119(){
    'Напад можливий після 90 секунд без зв’язку з грою. Кімната іншого гравця коштує 5 ⬡ одразу, напад на неї — ще 20 ⬡ для нападника. Незалежно від результату гроші за підкуп не повертаються. Вдома захищають стіни та Око порога, у казармі — клан. В Обителі бога напади неможливі. Ліміт оборони — три бої або одна поразка. Під ризиком лише вибрана сума.',
    'ніч сон лягти спати таверна нічліг шинкар кімната ночівля підкуп вулиця'],
   ['raids126','Як напасти, взяти реванш або оголосити розшук?',
-   'У Лягти спати → Вилазка доступні сплячі добровольці твого міста з різницею до двох рівнів і п’яти драконів. Для підбору всі результати понад 15 драконів рахуються як 15. За 4 години можеш напасти тричі, на кожного суперника лише раз. Бій автоматичний. Натиск пробиває щит, щит стримує вогонь. Для перевірки без ризику обери Бій із тінню.',
+   'У Лягти спати → Вилазка доступні сплячі добровольці твого міста з різницею до двох рівнів і п’яти драконів. Для підбору всі результати понад 15 драконів рахуються як 15. За 4 години можеш напасти тричі, на кожного суперника лише раз. Бій автоматичний. Натиск пробиває щит, щит стримує вогонь. Темний ельф-розбійник має 35% шансу фізичного криту й +8 за фізичний удар у першому раунді. У вилазках немає класових прийомів і талантів. Для перевірки без ризику обери Бій із тінню.',
    'За перемогу отримуєш ставку суперника. Після поразки в обороні протягом 24 годин можна оголосити розшук у звіті. Заставу 20 ⬡ отримує інший герой за перемогу над кривдником у нападі чи обороні. Якщо за 24 години ніхто не виграв, забери заставу у звіті. Для особистої помсти дочекайся, коли кривдник заночує у твоєму місті.',
    'ніч помста бій тактика вилазка розшук'],
   ['risk122','Що я втрачу в дуелі за славу?','Серверна кампанія → Світ → Справи → Дуелі. Відкрий виклик або прийми чужий. Граєте за 1 очко слави. За нічиєї нічого не втрачаєш. Раунд триває 4 години, на нього є 3 очки й до 3 дуелей. До відповіді виклик можна скасувати. Золото, речі та рівень не змінюються.'],
@@ -13044,7 +13063,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.27.1',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.28.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }

@@ -1281,6 +1281,48 @@ test(function sixProfessions(){
  }finally{Date.now=real}
 })
 
+test(function separatePastime131(){
+ const modal=$('tabletop')
+ modal.showModal=()=>modal.open=true;modal.close=()=>modal.open=false
+ const list=n=>n.children.flatMap(x=>[x,...list(x)])
+ const get=k=>(modal.open?list(modal):[...list(actions),...list($('hub64'))]).find(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
+ const tap=k=>{const el=get(k);assert(el,k);el.onclick()}
+ motion=false
+ for(let lang=0;lang<5;lang++){
+  L.value=lang
+  for(const k of [0,3,10]){
+   Object.assign(s,{turns:0,peak:k?15:1,k,property:k?1:0,road15:k?{...newHome127(),chapter:k===10?6:2,before:0,page:'camp'}:null})
+   for(const place of ['square','wild','tavern']){
+    openPage(place)
+    const label=get('pastime').innerHTML
+    assert(label.includes(t('cardPairs'))&&label.includes(t('lightRunes')))
+    const before=JSON.stringify(s.road15)
+    tap('pastime')
+    assert.equal(modal.dataset.screen,'menu')
+    assert(get('cardPairs')&&get('lightRunes'))
+    assert(!get('road15')&&!get('freeestate')&&!get('camp162')&&!get('journeyrecognize'))
+    assert.equal(JSON.stringify(s.road15),before)
+    tap('tableClose')
+   }
+  }
+ }
+ L.value=1
+ Object.assign(s,{k:0,peak:1,property:0,road15:null,turns:0})
+ openPage('estate');tap('camp162')
+ assert.equal(modal.dataset.screen,'road15')
+ assert(!get('pastime')&&!get('tableMenu')&&!get('cardPairs'))
+ tap('journeyplot');tap('journeywheel')
+ assert.equal(s.road15.chapter,1)
+ tap('journeyexit');assert.equal(s.place,'estate');assert(!modal.open)
+ openPage('square');tap('pastime');tap('cardPairs');tap('tile0')
+ const deck=JSON.stringify(s.pairsGame)
+ tap('tableClose')
+ openPage('estate');tap('camp162');tap('journeyplot')
+ assert.equal(s.road15.chapter,1)
+ assert.equal(JSON.stringify(s.pairsGame),deck)
+ console.log('PASS estate-only story, no pastime duplicates in 5 languages and 3 venues, separate story and game progress')
+})
+
 test(function pastime(){
  const real=Date.now
  try{

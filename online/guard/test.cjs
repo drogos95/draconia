@@ -118,6 +118,27 @@ async function run(cmd,args){
  await run('footer/hero/0')
  assert((await (await post('actions/camp162/0')).json()).stale)
  await run('footer/square/0')
+ {
+  const saved=structuredClone(frame),baseRev=rev
+  try{
+   Object.assign(frame.state,{turns:0,turnAt164:Date.now(),k:10,peak:15,property:1,
+    road15:{chapter:6,home:2,before:0,page:'camp'}})
+   await run('hub64/pastime/0')
+   assert(frame.view.table)
+   await run('')
+   for(const path of ['road15','freeestate','journeyrecognize','journeyplot']){
+    assert.equal((await (await post('tabletop/'+path+'/0')).json()).stale,true,path)
+   }
+   assert.equal((await run('tabletop/cardPairs/0')).pairsGame.deck.length,12)
+   await run('tabletop/tableClose/0')
+   await run('hub64/estate/0')
+   await run('actions/camp162/0')
+   await run('')
+   assert.equal((await run('tabletop/journeyrecognize/0')).road15.before,undefined)
+   assert.equal((await run('tabletop/journeyexit/0')).place,'estate')
+   console.log('PASS Guard restores games separately from home, rejects removed links and keeps rebirth for the estate')
+  }finally{frame=saved;rev=baseRev}
+ }
  await run('hub64/estate/0')
  await run('actions/camp162/0')
  assert(frame.view.table)
@@ -214,6 +235,32 @@ async function run(cmd,args){
  }
  console.log('PASS Elir and Dark Elf thresholds, family, reconnect, level 5/6 edits and base portraits')
  console.log('PASS auth, state isolation, actions, race locks, CAS, forge limits, shop, forest, reconnect')
+ // Compare the same opener in three races at identical rolls. Reloading cannot
+ // refresh a spent opener or manufacture a Shadow step.
+ {
+  const saved=structuredClone(frame),baseRev=rev,random=Math.random
+  try{
+   Math.random=()=>.30
+   const playStep=async(r,lineage121)=>{
+    frame=structuredClone(saved)
+    Object.assign(frame.state,{l:1,k:7,m:3,h:56,peak:15,r,lineage121,c:2,place:'wild',zone:0,
+     guard:0,dead:false,e:{type:'wolf',h:500,full:500,round115:0}})
+    const after=await run('actions/art2/0')
+    assert.equal(after.e.shadowWait,2)
+    assert.equal(after.m,3)
+    const again=await run('')
+    assert(again.e.struck)
+    assert.equal(again.e.h,after.e.h)
+    assert.equal((await (await post('actions/art2/0')).json()).stale,true)
+    const next=await run('actions/attack/0')
+    return [500-after.e.h,after.e.h-next.e.h,after.e.crit]
+   }
+   const normal=await playStep(5,null),dark=await playStep(1,9),orc=await playStep(3,null)
+   assert.deepEqual(dark,[normal[0]+13+9,normal[1]+9,true])
+   assert.deepEqual(orc,[normal[0]+4,normal[1]+4,false])
+  }finally{Math.random=random;frame=saved;rev=baseRev}
+  console.log('PASS Guard dark elf rogue, opener and crit vs vampire and orc, stale Step after reconnect')
+ }
  // Reconnect before and after an elf's first non-fire strike in the same fight.
  await run('identity',{identity:{sex:0,r:1,c:0,name:'',lineage121:null}})
  Object.assign(frame.state,{l:1,k:0,m:3,h:35,place:'wild',zone:0,e:{type:'wolf',h:500,full:500,round115:0}})

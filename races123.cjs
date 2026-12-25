@@ -109,6 +109,14 @@ run(function picker(){
   assert.deepEqual(selected(),[female])
   assert(find(row.lore[1]))
   assert(find(skillOf(id)));assert.equal(walk(box).find(e=>e.className==='avatar70').dataset.lineage121,String(id))
+  if(id===9){
+   const old=s.c
+   press(t(classes[2]))
+   assert(find(skillOf(9,2))&&find(classHint131(2,9)))
+   assert.equal(s.c,old,'draft class must not change the hero before save')
+   press(t(classes[1]));assert(find(skillOf(9,1)))
+   press(t(classes[old]))
+  }
   press(text70('save'));assert(!box.open)
   assert.equal(activeRace121(),id);assert.equal(s.r,base);assert.equal(max()-s.h,6)
   assert.equal(JSON.parse(storage.road13).lineage121,id)
