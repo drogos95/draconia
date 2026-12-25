@@ -119,7 +119,13 @@ test(function fiveBeacons(){
  }
  function counter(k,guard,magic){
   Object.assign(s,{k,guard,m:3,h:100,r:0,c:0,familiar:-1,e:{b:true,h:200,full:300,phase:2,type:'ogre'}})
-  render();assert($('notice').textContent.includes(t('warn'+k)))
+  render()
+  const warning=$('notice').textContent
+  if(guard){
+   assert(!warning.includes(t('warn'+k)))
+   assert(warning.includes(t('shield'))&&warning.includes('✓'))
+   assert(warning.includes(k===0?'+55%':t('drKind1')))
+  }else assert(warning.includes(t('warn'+k)))
   tap(magic?'fire':'attack');assert(!danger());return s.e.h
  }
  counter(0,0,false);const burned=s.h;counter(0,1,false);assert(s.h>burned)
@@ -616,7 +622,10 @@ test(function legendaryWorkshop(){
  assert.equal(s.g,gold+95);assert.equal(s.cityScore[0],score+5);assert.equal(ingots(),1);assert(!btn('cityOrder'))
  s.orderDay--;render();tap('cityOrder');assert.equal(ingots(),0)
  $('back').onclick();assert.equal(s.place,'forge');assert(!s.room);assert.equal(workPay(),17)
- for(let lang=0;lang<5;lang++){L.value=lang;art=!!(lang%2);openPage('forge');tap('starShop');openPage('hero');openPage('bag');assert(actions.parts.join('').includes(t('star2')))}
+ for(let lang=0;lang<5;lang++){L.value=lang;art=!!(lang%2);openPage('forge');tap('starShop');openPage('hero');openPage('bag')
+  const equipment=actions.children.find(el=>el.className==='wide kit180 market170')
+  assert(equipment.dataset.bag77==='gear'&&equipment.children.some(row=>row.children.some(copy=>copy.firstChild?.textContent?.includes(t('star2')))))
+ }
  s.p=1;s.h=1;render();tap('potion');assert.equal(s.h,36)
  s.e={h:500,full:500,type:'wolf'};s.h=50;hit();assert.equal(s.h,40)
  s.e={b:true,h:1,type:'ogre'};const dragon=strikeBase(false);s.runes=3;assert.equal(dragon-strikeBase(false),8);s.runes=7;hit()
@@ -2861,4 +2870,96 @@ test(function residence167(){
  }
  s.road15=null;assert.equal(home167(),0)
  console.log('PASS 192 residence and property combinations')
+})
+
+test(function finalLevel112(){
+ L.value=1;motion=false;Math.random=()=>.5
+ Object.assign(s,{l:13,k:0,oldStep64:0,r:0,zone:0,turns:4})
+ const promote=()=>{s.e={mentor:true,type:'rook',h:1,full:1};hit()}
+ const win=()=>{s.e={type:'wolf',h:1,full:1};hit()}
+ s.x=need()+31;promote()
+ assert.deepEqual([s.l,s.x],[14,31])
+ openPage('hero');assert(actions.parts.join('').includes('31 / '+need()))
+ s.x=900;promote()
+ assert.deepEqual([s.l,s.x,ready()],[15,300,false])
+ win();assert.equal(s.x,300);assert(!/\+[-0]\d* XP/.test(s.detail))
+ s.x=378;ranks110();assert.equal(s.x,300)
+ s.x=20;s.lessons170=3;win()
+ assert(s.x>20&&s.x<=300);assert.equal(s.lessons170,3)
+ soul16().choices=Array(15).fill(0)
+ for(let lang=0;lang<5;lang++){
+  L.value=lang;s.zone=0
+  assert(bookHint16().includes(marketName(4)))
+  s.zone=4;assert.equal(bookHint16(),t('goDragon'))
+  for(const page of ['hero','yard']){
+   openPage(page)
+   assert(actions.parts.join('').includes('<span>XP</span><b>MAX</b>'))
+  }
+ }
+ openPage('wild');assert(!actions.parts.join('').includes('+50% XP'))
+ console.log('PASS level 15, mentor overflow, saved XP, reward labels and guidance')
+})
+
+test(function legacyBelt112(){
+ L.value=1;motion=false
+ Object.assign(s,{l:1,k:0,r:0,made:1,runes:1,smith:5,p:1})
+ const hp=s.h=max()
+ ranks110();ranks110();openPage('bag')
+ assert.equal(s.h,hp-8);assert.equal(s.h,max())
+ assert.equal(s.made,0);assert.equal(s.runes,0)
+ assert(!commands79().has('actions/potion/0'));assert.equal(s.p,1)
+ s.h-=6;ranks110();assert.equal(s.h,hp-14)
+ s.k=1;ranks110()
+ assert.equal(s.made,1);assert.equal(s.runes,1)
+ assert.equal(max(),hp+3);assert.equal(potionHP(),35)
+ render();commands79().get('actions/potion/0').onclick()
+ assert.equal(s.h,max());assert.equal(s.p,0)
+ console.log('PASS legacy belt and rune parking, HP limits and potion use')
+})
+
+test(function unifiedGear112(){
+ motion=false;L.value=1
+ Object.assign(s,{k:5,l:11,smith:30,g:245,made:3,runes:1,kit180:[2,1,1,1,1,1],craft1:'A & B',amulet:0,shards:0,scales:0})
+ s.vaultWins.fill(3);s.loot.fill(2)
+ const stats=()=>[s.g,s.b,s.h,max(),potionHP(),workPay(),strikeBase(false),strikeBase(true),kitSet180(),s.amulet,s.runes,s.made]
+ const before=stats()
+ const inspect=node=>[node.textContent||'',...node.children.map(inspect)].join(' ')
+ const tabs=()=>$('innTabs74').children.map(el=>el.dataset.bag77)
+ for(const pics of [false,true])for(let lang=0;lang<5;lang++){
+  art=pics;L.value=lang
+  openPage('hero')
+  assert(![...commands79().keys()].some(k=>/^actions\/(kit180_|amu\d|amulet190|rune\d|refine\d)/.test(k)))
+  const view=actions.children.find(el=>el.className?.includes('overview112'))
+  const current=inspect(view)
+  assert(!current.includes('→')&&!current.includes('180 ⬡'))
+  assert(current.includes(t('star0'))&&current.includes('A & B')&&current.includes(t('star2')))
+  assert(current.includes('HP +22')&&current.includes(t('starFx0'))&&!current.includes(t('starFx1')))
+  assert(current.includes(t('bonusHit')+' +3')&&current.includes(t('defence')+' +2'))
+  assert(current.includes(amuStat183(0)))
+  openPage('bag');assert.deepEqual(tabs(),['gear','stock'])
+  const gear=actions.children.find(el=>el.className==='wide kit180 market170')
+  assert.equal(gear.dataset.bag77,'gear')
+  const listed=inspect(gear)
+  assert(listed.includes(t('starWear'))&&listed.includes('HP +22 → +25'))
+  assert(listed.includes(runeHint112(1))&&listed.includes(runeHint112(2))&&!listed.includes(runeHint112(0)))
+  assert.deepEqual(stats(),before)
+ }
+ s.passages[2]=2;render();assert(tabs().includes('gifts'))
+ s.passages[2]=0;s.gifts=1;render();assert(tabs().includes('gifts'))
+ openPage('forge');commands79().get('actions/starShop/0').onclick()
+ assert(actions.parts.join('').includes(runeHint112(2)))
+ assert(!commands79().has('actions/rune2/0'))
+ console.log('PASS read-only profile, combined equipment, rune costs, amulet and separate bonus tab in 5 languages')
+})
+
+test(function dragonAdvice112(){
+ motion=false;L.value=1
+ Object.assign(s,{k:0,place:'wild',zone:4,l:15,h:85,m:2,guard:0,e:{b:true,trial78:true,wyrmId:0,wait:0,h:16,full:285,type:'ogre'}})
+ const hint=()=>{render();return actions.children.find(el=>el.dataset.suggest==='yes')?.dataset.id}
+ assert.equal(hint(),'attack');assert(breathHint().includes(t('attack')))
+ s.e.h=strikeBase(false)+5;assert.equal(hint(),'fire')
+ s.e.h=285;assert.equal(hint(),'shield')
+ s.m=0;assert.equal(hint(),'cover78');assert(breathHint().includes(txt78('cover')))
+ s.e.h=1;s.tipsOff=true;assert(!hint())
+ console.log('PASS dragon finishing blows, shield and cover guidance')
 })

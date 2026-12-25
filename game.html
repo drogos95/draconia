@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.11.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.12.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -378,7 +378,7 @@ footer button[data-talent=yes]:after{content:"";position:absolute;top:7px;left:c
 :is(#banner,.echo61)[data-opponent=boss] h1{font-size:clamp(18px,5.5vw,30px);overflow-wrap:anywhere}
 :is(#banner,.echo61)[data-opponent=boss] #over{letter-spacing:.6px;line-height:1.5}
 #notice.duel[data-pulse=yes]{border-color:#d59b52;box-shadow:inset 0 0 16px #b968211a}
-.starIcon{display:block;flex:none;width:clamp(56px,17vw,88px);aspect-ratio:1;border-radius:10px;background:url(@@13727725a13f31b02c066afa6f476a92778af1ee4f6b968f9a0485cd78a0e756.webp@@) 0 0/200% 200%;box-shadow:0 0 0 1px color-mix(in srgb,var(--edge140) 40.0%,transparent)}
+i.starIcon{display:block;flex:none;width:clamp(56px,17vw,88px);aspect-ratio:1;border-radius:10px;background:url(@@13727725a13f31b02c066afa6f476a92778af1ee4f6b968f9a0485cd78a0e756.webp@@) 0 0/200% 200%;box-shadow:0 0 0 1px color-mix(in srgb,var(--edge140) 40.0%,transparent)}
 #actions>.starCard{display:flex;align-items:center;gap:12px;grid-column:1/-1;padding:12px;border-radius:13px;background:linear-gradient(110deg,var(--high140),var(--mid140));border:1px solid color-mix(in srgb,var(--edge140) 33.3%,transparent);overflow-wrap:anywhere}
 #actions>.starCard b{color:var(--glint140);font:600 17px Georgia,serif}
 #actions>.starCard small,#actions>.starAction small{display:block;font:14px/1.45 system-ui;margin-top:4px;color:#c6dcdb}
@@ -740,7 +740,7 @@ html[data-motion=yes] .fires62 .lit62:nth-child(even){animation-delay:-1.7s}
 #actions .identity70 small{display:block;margin:3px 0 0;color:#c1d4cb}
 .avatar70{display:block;flex:none;width:62px;aspect-ratio:1;height:auto;border-radius:50%;background-color:var(--high140);background-repeat:no-repeat;box-shadow:0 0 0 2px var(--edge140),0 5px 15px color-mix(in srgb,var(--base140) 53.3%,transparent)}
 .intro70 .avatar70{width:clamp(64px,20vw,78px);margin:2px}
-.intro70 input{width:100%;min-width:0;font:16px system-ui;padding:8px 7px;background:var(--mid140);color:#f9efd9;border:1px solid var(--edge140);border-radius:9px;margin-top:7px}
+.intro70 input{width:100%;min-width:0;min-height:44px;font:16px/1.5 system-ui;padding:8px 7px;background:var(--mid140);color:#f9efd9;border:1px solid var(--edge140);border-radius:9px;margin-top:7px}
 .panel70 small{display:block;margin:3px 0 0;line-height:1.35;font-size:13px;color:#c1d5d1}
 .choice70 b{color:var(--glint140);font-size:14px}
 .pick70,.buttons70{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:5px}
@@ -1370,16 +1370,11 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 #main64 #actions .profile .stage72 .slot180{position:absolute;inset:auto;top:calc(9px + var(--pos180) * (var(--sz180) + 8px));--sz180:clamp(44px,14cqw,56px);width:var(--sz180);height:var(--sz180);min-height:0;padding:5px;display:grid;place-items:center;z-index:4;background:linear-gradient(#100d0b55,#100d0b99),var(--surface);border:1px solid var(--line72);border-radius:10px;box-shadow:inset 0 0 0 2px #110e0e88,0 2px 6px #0008;color:var(--glint140)}
 #main64 #actions .stage72 .slot180[data-side=left]{left:8px}
 #main64 #actions .stage72 .slot180[data-side=right]{right:8px}
-#main64 #actions .profile .slot180[aria-pressed=true]{border-color:var(--glint140);box-shadow:0 0 9px var(--edge140),inset 0 0 9px var(--edge140)}
-#actions .slot180 span:not(.art182){position:absolute;bottom:-3px;right:-3px;font:600 12px/16px system-ui;min-width:17px;background:var(--base140);border:1px solid var(--edge140);border-radius:6px}
-#actions .kit180 .piece180 i{flex:0 0 32px;height:32px}
-#main64 #actions .focus180{background:var(--surface);padding:9px 12px 12px;border:1px solid var(--line72);border-radius:12px}
-#actions .kit180.focus180>small{display:block;color:var(--glint140);font:500 13px/1.45 system-ui;margin-bottom:6px}
+#actions .slot180 span:not(.art182){text-align:center;position:absolute;bottom:-3px;right:-3px;font:600 12px/16px system-ui;min-width:17px;background:var(--base140);border:1px solid var(--edge140);border-radius:6px}
 #main64 #actions .kit180 .piece180{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:left}
 #main64 #actions .kit180 .piece180>div{flex:1;min-width:0;overflow-wrap:anywhere}
 #actions .piece180 small{display:block;color:var(--muted);font:400 13px/1.4 system-ui;margin-top:3px}
 #actions .piece180 small+small{color:var(--edge140)}
-#main64 #actions .focus180 .piece180[data-selected=false]{display:none}
 #main64 #actions .kit180 .piece180 button{display:block;flex:none;width:auto;padding:8px;min-height:44px;color:var(--glint140);background:var(--base140);border:1px solid var(--edge140);border-radius:10px}
 #main64 #actions .kit180 .piece180 button:disabled{opacity:.65}
 #actions .market170 small+small,#actions .listing small+small{color:var(--edge140)}
@@ -1387,9 +1382,16 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 #main64[data-page74=bag] .gear140:has(.icon173){border-radius:12px;overflow:hidden}
 .art182{display:block;aspect-ratio:1;width:100%;border-radius:16%;background:url(@@d01134038b4af90d939082512cdf834761929e9ad32e6ecb7e49c654faf83268.webp@@) no-repeat;background-size:300% 200%;box-shadow:inset 0 0 5px #0008}
 #main64 #actions .profile .stage72 .slot180{padding:2px;background:#190f0a}
-#actions .slot180[data-tier="0"] .art182{filter:saturate(.92) brightness(1.2)}
+#actions .slot180[data-inactive] .art182{filter:grayscale(.7) brightness(.66)}
+#actions .slot180[data-rune]:after{content:'✦';position:absolute;top:-4px;right:-3px;color:var(--glint140);font:16px/1 system-ui;text-shadow:0 1px 4px #000}
+#actions .slot180 .starIcon,#actions .piece180 .starIcon{width:100%;border-radius:16%}
+#actions .kit180 .piece180 .forged112{color:var(--glint140)}
+#actions .kit180 .piece180 .rune112{color:var(--muted);font-size:13px}
+#actions .kit180 .piece180 b{line-height:1.3}
+#actions .kit180 .piece180 .amuPic{width:100%}
+#actions .kit180 .piece180 button{white-space:normal}
 #actions .slot180[data-tier]:not([data-tier="0"]) .art182{filter:brightness(1.35)}
-#actions .kit180 .piece180 i{flex-basis:clamp(36px,12vw,56px);height:auto}
+#actions .kit180 .piece180>span{flex:0 0 clamp(36px,12vw,56px);align-self:flex-start}
 #purchase182{width:min(90vw,365px);max-height:86dvh;overflow:auto;box-sizing:border-box;margin:auto;padding:21px 16px 16px;text-align:center;background:radial-gradient(ellipse at 50% 0,var(--high140),var(--base140) 86%);color:var(--glint140);border:1px solid var(--edge140);border-radius:19px;box-shadow:0 20px 60px #0009}
 #purchase182::backdrop{background:#050408bc;backdrop-filter:blur(3px)}
 #purchase182 .art182{width:min(112px,23dvh);margin:0 auto;border:1px solid var(--edge140)}
@@ -1398,19 +1400,13 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 #purchase182 section{margin-top:18px;display:flex;align-items:stretch;gap:8px}
 #purchase182 section button{margin:0;padding:10px 7px;min-height:48px;flex:1;width:auto;font:600 15px/1.3 system-ui;border:1px solid var(--line72);border-radius:11px}
 #purchase182 section button.on{flex:1.5;background:var(--glint140);color:var(--base140)}
-#main64 #actions .amulet190{padding:10px 12px 12px;background:var(--surface);border:1px solid var(--line72);border-radius:14px;cursor:pointer}
-#main64 #actions .amulet190>button{display:flex;width:100%;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;min-height:36px;background:none;box-shadow:none;border:0;padding:0;color:var(--glint140);font:15px/1.3 system-ui}
-#actions .amulet190 aside{display:flex;align-items:center;gap:10px;padding-top:5px}
-#actions .amulet190 aside i{width:40px}
 #actions .gem184{display:block;margin-top:5px;color:var(--glint140);font:13px/1.4 system-ui;overflow-wrap:anywhere}
 #actions .slot180[data-enhanced=yes]:before{content:'◆';position:absolute;top:-4px;left:-3px;color:var(--glint140);font:14px/1 system-ui;text-shadow:0 1px 4px #000}
 #actions div.enhanced184{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border:1px solid var(--line72);border-left:3px solid var(--rare);border-radius:12px;text-align:left;overflow-wrap:anywhere}
-#actions .amulet190 small{display:block;font:13px/1.48 system-ui;color:var(--muted);text-align:left}
 #actions .relic .art182{display:block;flex:none;width:56px}
 #actions .piece180 small.link183,#actions .relic small.link183{color:var(--glint140)}
 .profile .identity .dragonTotal183{display:block;color:var(--glint140);font:600 15px/1.45 system-ui;margin:2px 0}
 .person16>.body190{position:absolute;display:block;inset:0;min-width:0;margin:0;padding:0;background-size:var(--width72) var(--height71);background-repeat:no-repeat}
-#actions .amulet190 button .amuPic{width:38px}
 /* The painted silhouette includes equipment and wings. Leave both accessory rails clear. */
 .doll.stage72[data-hour="3"] .bearer166{filter:brightness(.85) saturate(.94)}
 .doll.stage72 .bearer166{left:50%;max-height:calc(94cqw * var(--fit110))}
@@ -1425,7 +1421,7 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.11.0 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.12.0 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -1490,17 +1486,18 @@ const hallPrices170=[
  [800,2600,7400,16500]
 ]
 const hallGates170=[[0,1,3,8,20,50],[0,2,5,12,30,70],[1,4,10,25]]
-// Accessories have a single persistent tier per slot. Only the selected detail is local UI state.
+// Accessories have a single persistent tier per slot.
 const kitGates180=[0,1,4,12,35,90,150]
 const kitPrices180=[180,450,1100,2600,5500,11000,21500]
 const kitIds180=[0,1,2,3,4,5]
-let selected180=0
 function kitLevel180(i){
  const v=s.kit180?.[i]
  return Array.isArray(s.kit180)&&Number.isInteger(v)&&v>0&&v<=kitGates180.length?v:0
 }
 function kitSet180(){return s.kit180?Math.min(...kitIds180.map(kitLevel180)):0}
+// A forged piece occupies the same slot. Gold levels, rune and trophy stay independent.
 function kitName180(i){
+ if(i<s.made)return t('star'+i)
  return [
   words('Пояс стража','Пояс вартового','Guard’s belt','Pas strażnika','Wachgürtel'),
   words('Рукавицы кузнеца','Рукавиці коваля','Smith’s gloves','Rękawice kowala','Schmiedehandschuhe'),
@@ -1511,7 +1508,7 @@ function kitName180(i){
  ][i]
 }
 function kitEffect180(i,n,short=false){
- const amount=[3,2,3,2,1,3][i]*n+(i===1?2*boost(5):i===0?4*boost(6):0)
+ const amount=[3,2,3,2,1,3][i]*n+(i===1?2*boost(5):i===0?4*boost(6)+(s.made?8:0):0)
  const cargo=words('Продажа груза','Продаж вантажу','Cargo sale','Sprzedaż towaru','Frachtverkauf')
  const label=['HP',t('work'),cargo,t('forest'),t('forest'),t('potion')][i]
  return (short?'':label+' ')+'+'+amount+['',' ⬡',' ⬡','% XP',' ⬡',' HP'][i]
@@ -1520,10 +1517,11 @@ function kitQuote180(i,n=kitLevel180(i)){
  return (kitPrices180[n]||0)*[10,10,10,15,15,12][i]/10
 }
 function kitIcon180(i){
+ if(i<s.made)return starIcon(i,true)
  return '<span aria-hidden="true" class="art182" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*100+'%"></span>'
 }
-function prompt182(id,question,blocked=''){
- const match=id.match(/kit180_(?:hero|market|bag)_(\d)_(\d)_/)
+function prompt182(id,question){
+ const match=id.match(/kit180_(?:market|bag)_(\d)_(\d)_/)
  const i=match?Number(match[1]):-1
  return new Promise(resolve=>{
   const box=document.createElement('dialog')
@@ -1533,19 +1531,17 @@ function prompt182(id,question,blocked=''){
   if(i>=0&&art)put65(box,'div','').innerHTML=kitIcon180(i)
   const title=put65(box,'h3',name);title.id='name182'
   for(const text of lines)put65(box,'p',text)
-  if(i>=0&&!blocked&&kitLevel180(i)===kitSet180()&&kitIds180.every(j=>j===i||kitLevel180(j)>kitSet180()))
+  if(i>=0&&kitLevel180(i)===kitSet180()&&kitIds180.every(j=>j===i||kitLevel180(j)>kitSet180()))
    put65(box,'p',words('Комплект','Комплект','Set','Zestaw','Set')+' · +4 HP')
-  if(blocked)put65(box,'p',blocked)
+  if(i===0&&s.made)put65(box,'p',t('star0')+' · '+starStat(0))
   if(i>=0&&extra183(i))put65(box,'p',extra183(i))
   const bar=put65(box,'section','')
-  const cancel=put65(bar,'button',blocked?t('close'):words('Отмена','Скасувати','Cancel','Anuluj','Abbrechen'))
+  const cancel=put65(bar,'button',words('Отмена','Скасувати','Cancel','Anuluj','Abbrechen'))
   cancel.onclick=()=>box.close()
-  if(!blocked){
-   const fee=Number(id.split('_').at(-1).split('/')[0])
-   const label=match&&(+match[2]||boost(linked183(i)))?words('Улучшить','Покращити','Upgrade','Ulepsz','Aufwerten'):words('Купить','Купити','Buy','Kup','Kaufen')
-   const yes=put65(bar,'button',label+' · '+fee+' ⬡')
-   yes.className='on';yes.onclick=()=>{yes.disabled=true;box.close('yes')}
-  }
+  const fee=Number(id.split('_').at(-1).split('/')[0])
+  const label=match&&(+match[2]||i<s.made||boost(linked183(i)))?words('Улучшить','Покращити','Upgrade','Ulepsz','Aufwerten'):words('Купить','Купити','Buy','Kup','Kaufen')
+  const yes=put65(bar,'button',label+' · '+fee+' ⬡')
+  yes.className='on';yes.onclick=()=>{yes.disabled=true;box.close('yes')}
   box.onclose=()=>{box.remove();resolve(box.returnValue==='yes')}
   box.showModal()
  })
@@ -1568,7 +1564,7 @@ function purchase182(row,id,price,run,question){
 function buyKit180(i,n,price){
  const place=s.place
  return ()=>{
-  const valid=()=>s.place===place&&!s.dead&&!s.e&&!moving&&!s.room&&kitLevel180(i)===n&&s.k>=kitGates180[n]&&price===kitQuote180(i)&&price>0&&Number.isSafeInteger(s.g)&&s.g>=price
+  const valid=()=>['bag','market'].includes(place)&&s.place===place&&!s.dead&&!s.e&&!moving&&!s.room&&kitLevel180(i)===n&&s.k>=kitGates180[n]&&price===kitQuote180(i)&&price>0&&Number.isSafeInteger(s.g)&&s.g>=price
   clock()
   if(!valid())return
   const title=kitName180(i)+' · '+(n+1)+'/7'
@@ -1583,48 +1579,77 @@ function buyKit180(i,n,price){
   s.msg='reward';s.detail=title+' · −'+price+' ⬡'
  }
 }
-function kitPanel180(profile=false){
- const stage=profile&&art&&actions.lastChild?.querySelector?.('.stage72')
- const box=put65(actions,stage?'div':'details','')
- box.className='wide kit180'+(stage?' focus180':' market170')
+const kitLabel112=()=>words('Аксессуары','Аксесуари','Accessories','Akcesoria','Accessoires')
+const kitCaption112=()=>words('Комплект','Комплект','Set','Zestaw','Set')
+const kitActive112=i=>!!(i<s.made||kitLevel180(i)||boost(linked183(i)))
+const runeCost112=i=>[0,2+i*2,i===2?1:0,25*(i+1)]
+const runeHint112=i=>t('starRune')+' · '+t('starFx'+i)+' · '+starPrice(runeCost112(i),true)
+function kitRow112(box,i,shop){
+ const row=put65(box,'div','');row.className='piece180'
+ if(art)put65(row,'span','').innerHTML=kitIcon180(i)
+ const copy=put65(row,'div',''),n=kitLevel180(i)
+ const custom=i<s.made&&shortText(s['craft'+i])
+ put65(copy,'b',(custom?custom+' · ':'')+kitName180(i)+(shop||n?' · '+n+'/7':''))
+ if(shop||n||i===0||(i===1&&boost(5))){
+  const next=shop&&n<7?' → '+kitEffect180(i,n+1,true):''
+  put65(copy,'small',kitEffect180(i,n)+next)
+ }
+ if(i<s.made){
+  const base=i?starStat(i):words('Основа','Основа','Base','Podstawa','Basis')+' +8 HP'
+  const rune=hasRune(i)?' · ✦ '+t('starFx'+i):''
+  put65(copy,'small',base+rune).className='forged112'
+ }
+ const bonus=extra183(i)
+ if(bonus)put65(copy,'small',bonus).className='link183'
+ if(shop&&i<s.made&&!hasRune(i))put65(copy,'small',t('forge')+' › '+t('starShop')+' · '+runeHint112(i)).className='rune112'
+ return {row,copy}
+}
+function profileGear112(){
+ const stage=art&&actions.lastChild?.querySelector?.('.stage72')
+ if(stage)for(const i of kitIds180){
+  const n=kitLevel180(i),slot=put65(stage,'span','')
+  slot.className='slot180'
+  slot.style.setProperty('--pos180',i%3)
+  slot.dataset.side=i<3?'left':'right'
+  slot.dataset.tier=n
+  if(!kitActive112(i))slot.dataset.inactive='yes'
+  if(boost(linked183(i)))slot.dataset.enhanced='yes'
+  if(i<s.made&&hasRune(i))slot.dataset.rune='yes'
+  slot.innerHTML=kitIcon180(i)+(n?'<span>'+n+'</span>':'')
+  slot.setAttribute('aria-hidden','true')
+ }
+ const active=kitIds180.filter(kitActive112),amu=s.amulet,set=kitSet180()
+ if(!active.length&&amu<0)return
+ const box=put65(actions,'details','')
+ box.className='wide kit180 market170 overview112'
+ box.open=!art
+ const head=put65(box,'summary',kitLabel112()+(amu>=0?' · '+t('amu'+amu):''))
+ if(set)put65(head,'small',kitCaption112()+' '+set+' · HP +'+set*4)
+ if(s.made)put65(head,'small',t('starName')+' · '+Array.from({length:s.made},(_,i)=>starStat(i)).join(' · '))
+ if(amu>=0){
+  const row=put65(box,'div','');row.className='piece180 worn112'
+  if(art)put65(row,'span','').innerHTML=amuIcon183(amu)
+  const copy=put65(row,'div','')
+  put65(copy,'b',t('amu'+amu)+' · '+['','I','II','III'][amuTier(amu)])
+  put65(copy,'small',amuStat183(amu))
+ }
+ for(const i of active)kitRow112(box,i,false)
+}
+function kitPanel180(){
+ const box=put65(actions,'details','')
+ box.className='wide kit180 market170'
  const set=kitSet180(),count=kitIds180.filter(i=>kitLevel180(i)>set).length
- const title=words('Комплект','Комплект','Set','Zestaw','Set')+' '+(set===7?'MAX':(set+1)+' · '+count+'/6')+' · HP +'+set*4+(set===7?'':' → +'+(set+1)*4)
- const head=put65(box,stage?'small':'summary',stage?title:words('Аксессуары','Аксесуари','Accessories','Akcesoria','Accessoires'))
- if(!stage)put65(head,'small',title)
- const slots=[],rows=[]
- function select(i){
-  selected180=i
-  slots.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)))
-  rows.forEach((row,j)=>row.dataset.selected=String(i===j))
+ const title=kitCaption112()+' '+(set===7?'MAX':(set+1)+' · '+count+'/6')+' · HP +'+set*4+(set===7?'':' → +'+(set+1)*4)
+ const head=put65(box,'summary',kitLabel112())
+ put65(head,'small',title)
+ if(s.made){
+  put65(head,'small',t('starName')+' · '+s.made+'/3 · '+t('work')+' +'+2*s.made+' ⬡')
+  put65(box,'small',t('starWear'))
+  if(s.place==='bag')box.open=true
  }
  for(const i of kitIds180){
   const n=kitLevel180(i),name=kitName180(i),price=kitQuote180(i,n)
-  const icon=kitIcon180(i)
-  if(stage){
-   const slot=put65(stage,'button','')
-   slot.type='button';slot.className='slot180'
-   slot.style.setProperty('--pos180',i%3)
-   slot.dataset.side=i<3?'left':'right'
-   slot.dataset.tier=n
-   if(boost(linked183(i)))slot.dataset.enhanced='yes'
-   slot.innerHTML=icon+'<span>'+(n||'+')+'</span>'
-   slot.setAttribute('aria-label',name+' · '+kitEffect180(i,n))
-   slot.addEventListener('click',()=>{
-    select(i)
-    const buy=rows[i].querySelector('button')
-    if(buy&&!buy.disabled)return buy.click()
-    const reason=!price?'MAX':s.k<kitGates180[n]?t('wins')+' · '+s.k+'/'+kitGates180[n]:shortage170(price)
-    prompt182('kit180_hero_'+i+'_'+n+'_'+price,name+' · '+n+'/7\n'+kitEffect180(i,n)+(price?' → '+kitEffect180(i,n+1,true)+'\n'+price+' ⬡':''),reason)
-   })
-   slots.push(slot)
-  }
-  const row=put65(box,'div','');row.className='piece180';rows.push(row)
-  if(!stage&&art)put65(row,'i','').innerHTML=icon
-  const copy=put65(row,'div','')
-  put65(copy,'b',name+' · '+n+'/7')
-  put65(copy,'small',kitEffect180(i,n)+(price?' → '+kitEffect180(i,n+1,true):' ✓'))
-  const bonus=extra183(i)
-  if(bonus)put65(copy,'small',bonus).className='link183'
+  const {row,copy}=kitRow112(box,i,true)
   if(!price)continue
   const locked=s.k<kitGates180[n]
   if(locked||s.g<price)put65(copy,'small',locked?t('wins')+' · '+s.k+'/'+kitGates180[n]:shortage170(price))
@@ -1633,7 +1658,6 @@ function kitPanel180(profile=false){
   btn.disabled=locked||s.g<price
   btn.setAttribute('aria-label',name+' · '+(n+1)+' · '+price+' ⬡')
  }
- if(stage)select(selected180)
 }
 const D={level:['Уровень','Рівень','Level','Poziom','Stufe'],gold:['Золото','Золото','Gold','Złoto','Gold'],rank:['Звание','Звання','Rank','Ranga','Rang'],wins:['Драконы','Дракони','Dragons','Smoki','Drachen'],forest:['Лес','Ліс','Forest','Las','Wald'],attack:['Атаковать','Атакувати','Attack','Atakuj','Angreifen'],inn:['Таверна: лечение','Таверна: лікування','Inn: heal','Karczma: leczenie','Gasthaus: heilen'],shop:['Купить оружие','Купити зброю','Buy weapon','Kup broń','Waffe kaufen'],dragon:['Пещера дракона','Печера дракона','Dragon cave','Jaskinia smoka','Drachenhöhle'],welcome:['Ты стоишь у ворот Драконии.','Ти стоїш біля воріт Драконії.','You stand at the gates of Draconia.','Stoisz u bram Draconii.','Du stehst vor den Toren Draconias.'],enemy:['Лесной зверь','Лісовий звір','Forest beast','Leśna bestia','Waldtier'],boss:['Дракон','Дракон','Dragon','Smok','Drache'],victory:['Победа!','Перемога!','Victory!','Zwycięstwo!','Sieg!'],death:['Тебя спасли. Потеря — до 100 монет.','Тебе врятували. Втрата — до 100 монет.','Rescued. You lose up to 100 coins.','Ocalono cię. Tracisz do 100 monet.','Gerettet. Du verlierst bis zu 100 Münzen.'],rebirth:['Дракон повержен! Новая жизнь начинается.','Дракона переможено! Починається нове життя.','Dragon defeated! A new life begins.','Smok pokonany! Zaczyna się nowe życie.','Drache besiegt! Ein neues Leben beginnt.'],heal:['Здоровье восстановлено.','Здоров’я відновлено.','Health restored.','Zdrowie odnowione.','Gesundheit wiederhergestellt.'],bought:['Оружие улучшено.','Зброю покращено.','Weapon upgraded.','Broń ulepszona.','Waffe verbessert.']};let s={l:1,x:0,g:300,h:35,w:0,k:0,a:0,r:0,m:3,b:0,q:0,e:null,msg:'welcome',detail:''};Object.assign(s,window.Roads?Roads.load():JSON.parse(storage.road13||"{}"));Object.assign(s,{a:s.a||0,r:s.r||0,m:s.m??3,b:s.b||0,q:s.q||0});const L=document.getElementById('lang');L.value=storage.road13Lang||0;const t=k=>k==='dead'&&s.sex70===1&&+L.value<2?D[k][+L.value].replace('помер','померла').replace('умер','умерла'):D[k][+L.value];const max=()=>30+3*kitLevel180(0)+4*kitSet180()+s.l*5+s.k*3+(s.r===2?10:0)+boost(2)*5+boost(6)*4+(s.made>=1?8:0);const cost=()=>25*(s.w+1);const need=()=>s.l*20+(s.l<4||s.l>=15||s.oldStep64===s.l?0:s.k?4*s.l:2*(s.l-3)**2);
 if(!s.paced64&&s.k){s.oldStep64=s.x>0?s.l:0}
@@ -1946,11 +1970,12 @@ function battle78(){
  if(!e.trial78)return
  if(e.crown78)$('notice').textContent+='\n'+txt78('ice')
  if(!danger())return
- $('notice').textContent+='\n'+txt78('counter')+' +'+(12+rankIndex())
+ const finishing=!s.tipsOff&&dragonFinish112()
+ if(!finishing)$('notice').textContent+='\n'+txt78('counter')+' +'+(12+rankIndex())
  if(!s.guard&&!e.cover78&&e.lastCover78!==dragonStage()){
   const el=option78(actions,'cover78',txt78('cover'),()=>{e.cover78=true;e.lastCover78=dragonStage()})
-  el.className='wide on'
- }else if(e.cover78)$('notice').textContent+='\n✓ '+txt78('cover')
+  el.className=finishing||(!s.tipsOff&&preferShield112())?'wide':'wide on'
+ }else if(e.cover78&&element()!==0)$('notice').textContent+='\n✓ '+txt78('cover')
 }
 function prepare78(){
  const cost=80+rankIndex()*5
@@ -2100,7 +2125,7 @@ function hit(magic=false,tech=false){
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
  if(s.r===5)s.h=Math.min(max(),s.h+3)
-s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.oldStep64=0;s.l++;s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+titles71()[rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.oldStep64=0;s.l++;capXP112();s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+titles71()[rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  let gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
@@ -2129,10 +2154,10 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
   if(lesson)s.lessons170--
  }
  s.g+=gg;s.x+=xp;s.cityScore[s.zone]++;if(s.club>=0)s.clubXP[s.club]=Math.min(40,s.clubXP[s.club]+1)
- if(s.l===15)s.x=Math.min(s.x,need())
+ capXP112()
  const drop=takeLoot(s.e.type,s.e.deep),potion=Math.random()<.18
  if(potion)s.p++
- s.msg='victory';s.detail='+'+gg+' ⬡ · +'+(s.x-prev)+' XP'+(potion?' · '+t('potion')+' +1':'')+(drop?'\n'+drop:'');finishWild()
+ s.msg='victory';s.detail='+'+gg+' ⬡'+(s.x>prev?' · +'+(s.x-prev)+' XP':'')+(potion?' · '+t('potion')+' +1':'')+(drop?'\n'+drop:'');finishWild()
  const regen=Math.min(bonus57(4)+amuBonus(2)+(!s.e.deep&&!s.e.ambush?gift(0):0),max()-s.h)
  if(regen>0){s.h+=regen;s.detail+=' · +'+regen+' HP'}
  const escort=companion57()
@@ -2528,7 +2553,7 @@ function scenic(){
  if(age78())$('local').textContent+=' · '+city78(s.zone)
  }
  $('hud').style.setProperty('--health',s.h/max()*100+'%')
- $('hud').style.setProperty('--xp',Math.min(1,s.x/need())*100+'%')
+ $('hud').style.setProperty('--xp',s.l===15?'100%':Math.min(1,s.x/need())*100+'%')
 }
 function fx(k,harm,delta,coins){
  const fx=$('fx');fx.replaceChildren()
@@ -2841,12 +2866,14 @@ function directions(){
  if(artReady()&&magic===(s.c===1)&&mark('art'+s.c))return
  mark(magic?'fire':'attack');return
  }
+ const finish=dragonFinish112()
+ if(finish&&mark(finish))return
+ if(preferShield112()&&mark('shield'))return
  if(s.e.trial78&&danger()&&!s.guard&&!s.e.cover78&&mark('cover78'))return
  if(s.e.trial78&&s.e.cover78&&s.m&&element()!==3&&mark('fire'))return
  if(!s.e.struck&&s.e.style78===0&&mark('attack'))return
  if(!s.e.struck&&s.e.style78===2&&!s.guard&&s.m>=2&&mark('shield'))return
  if(s.e.crown78&&s.e.lastMagic&&mark('attack'))return
- if(danger()&&[0,1,5].includes(element())&&mark('shield'))return
   if(s.e.b&&danger()&&[3,8].includes(element())&&(element()===3||s.e.lastMagic)&&mark('attack'))return
   if(s.e.b&&danger()&&[2,4,7,8].includes(element())&&mark('fire'))return
   if(s.e.h<=strikeBase(false)&&(started()||!s.m)&&mark('attack'))return
@@ -2914,7 +2941,7 @@ function directions(){
  if(local&&mark(taskKey[goal],chapterAction()))return
  }
  if(s.l<1+3*s.zone){if(!mark('travel',t('goCamp')))mark('wild',t('goCamp'));return}
- mark('forest',t('goXP')+' · '+Math.max(0,need()-s.x)+' XP')
+ if(s.l<15)mark('forest',t('goXP')+' · '+Math.max(0,need()-s.x)+' XP')
 }
 
 function openPage(k){if(moving||s.e||s.dead)return;if(k==='square')trail.length=0;go(k);render();scrollTo(0,0)}
@@ -3364,14 +3391,6 @@ function extra183(slot){
  const included=slot===0||slot===1
  return '◆ '+grade+' · '+(included?words('из них','з них','included','w tym','davon')+' +'+charms[i]*q+(slot?' ⬡':' HP'):relicStat183(i))
 }
-function amulet190(){
- if(!s.vaultWins.some(Boolean))return
- const box=put65(actions,'div','')
- box.className='wide amulet190'
- const go=option78(box,'amulet190','',()=>{bagPage77='gear';followPage('bag');actions.querySelector?.('.amu')?.scrollIntoView?.({block:'center'})})
- const i=s.amulet
- go.innerHTML=i<0?t('amulets')+' ›':amuIcon183(i)+'<span>'+t('amu'+i)+' · '+amuStat183(i)+' ›</span>'
-}
 function amuCard(i,bagView){
  const epoch=render78
  const tier=amuTier(i),on=s.amulet===i
@@ -3688,10 +3707,28 @@ function dragonCounter(a,move,magic){
  tickDragon(move,magic)
  return a
 }
+function preferShield112(){
+ if(!danger()||!s.m||s.guard||s.e.cover78)return false
+ const kind=element()
+ return kind===0||kind===5||(kind===1&&!learned(12))
+}
+function dragonFinish112(){
+ if(!s.e?.b)return ''
+ if(s.e.h<=strikeBase(false))return 'attack'
+ if(s.m&&s.e.h<=strikeBase(true))return 'fire'
+ return ''
+}
 function breathHint(){
+ const finish=dragonFinish112()
+ if(finish&&!s.tipsOff)return t(finish)+' · '+strikeHint(finish==='fire')
  const kind=element()
  if(!danger())return t('drNext')+' · '+(breathIn()+1)
- if(kind===1&&learned(12))return t('drKind1')+' · '+t('shield')+' ✓'
+ if(kind===1&&(learned(12)||s.guard))return t('drKind1')+' · '+t('shield')+' ✓'
+ if(kind===0){
+  const effect=words('Пламя','Полум’я','Flame','Ogień','Feuer')+' · +55%'
+  if(s.guard||s.e.cover78)return effect+' · ✓ '+(s.guard?t('shield'):txt78('cover'))
+  if(!s.m)return effect+(s.e.trial78&&s.e.lastCover78!==dragonStage()?' · '+txt78('cover'):'')
+ }
  return ['🔥 ','❄ ','❧ ','ϟ ','◆ ','☾ ','≈ ','☀ ','◉ '][kind]+t('warn'+kind)
 }
 
@@ -3827,6 +3864,7 @@ function soul16(){
 function bookHint16(){
  const a=s.soul16,n=a?.choices?.length||0
  if(n<15&&(n<s.l||s.k))return 'Журнал · '+(n+1)+'/15 · '+book16[n][0]
+ if(s.l===15&&s.turns)return s.zone===4?t('goDragon'):t('travel')+' → '+marketName(4)
  return ready()?t('goTrain'):s.turns?t('level')+' '+Math.min(15,s.l+1)+' · '+Math.max(0,need()-s.x)+' XP':t('pastime')+' · '+t('freePlay')
 }
 function journal16(){
@@ -5352,6 +5390,7 @@ function access64(id){
  return reached64(id==='own'?inns64[innCount()]:gate64[id])
 }
 function ranks110(){
+ capXP112()
  const vault=s.held110??={}
  const hold=(rank,empty,active)=>{
   for(const [key,zero] of Object.entries(empty)){
@@ -5378,6 +5417,7 @@ function ranks110(){
  }
  hold(1,{b:0},s.b)
  hold(1,{made:0,runes:0},s.made)
+ if(vault.made&&!s.dead&&s.h>max())s.h=max()
  hold(3,{load:null},s.load)
  hold(4,{crew:[],escort57:-1},s.crew.length)
  hold(6,{club:-1},s.club>=0)
@@ -6007,7 +6047,7 @@ const potionHP=()=>3*kitLevel180(5)+4*hall170(0)+(district78(s.zone)===4?8:0)+(h
 const starStat=i=>['HP +8',t('bonusHit')+' +3',t('defence')+' +2'][i]
 const starTitle=i=>i<s.made&&pubText('craft'+i)?pubText('craft'+i)+' · '+t('star'+i):t('star'+i)
 const workPay=()=>5+2*kitLevel180(1)+effects65().w+(site64()===1?3:0)+gift(2)+(s.zone===1?3:0)+boost(5)*2+Math.min(20,Math.floor((s.smith+1)/5))+2*s.made
-const starIcon=i=>art?'<i class="starIcon" aria-hidden="true" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></i>':''
+const starIcon=(i,slot=false)=>art?'<i class="'+(slot?'art182 ':'')+'starIcon" aria-hidden="true" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></i>':''
 function starCard(i,extra=''){
  const title=i===3?t('starMetal')+' · '+ingots():starTitle(i)
  const note=i===3?t('starSource'):starStat(i)+(hasRune(i)?' · ✦ '+t('starFx'+i):'')
@@ -6055,8 +6095,8 @@ function starWorkshop(){
  }
  if(s.made)actions.insertAdjacentHTML('beforeend',heading('starName'))
  for(let i=0;i<s.made;i++){
-  const cost=[0,2+i*2,i===2?1:0,25*(i+1)]
-  starCard(i)
+  const cost=runeCost112(i)
+  starCard(i,!hasRune(i)&&!starReady(cost)?runeHint112(i):'')
   personal('nameStar'+i,t('pubForge'),[['craft'+i,t('star'+i),28]])
   starButton('rune'+i,t('starRune')+' · '+t('starFx'+i),starPrice(cost),cost,()=>i<s.made&&!hasRune(i),()=>{
    s.runes|=1<<i;return t('star'+i)+' · ✦ '+t('starFx'+i)
@@ -6478,9 +6518,8 @@ function hero(){
   if(scene){scene.setAttribute('role','group');scene.append(button)}
   else actions.append(button)
  }
- kitPanel180(true)
- amulet190()
- line('XP',s.x+' / '+need())
+ profileGear112()
+ xpLine112()
  identity70()
  if(s.k)legacy78()
  if(name66()>=0){
@@ -6530,7 +6569,7 @@ function bag(){
  section('stock',t('pantry'),()=>{
   line(t('magic'),s.m+' / 3')
   line(t('potion')+' ×'+s.p,'+'+potionHP()+' HP')
-  b('potion',()=>{if(s.e)s.e.usedItem16=true;s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h===max())
+  b('potion',()=>{if(s.e)s.e.usedItem16=true;s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h>=max())
   row('market',t('buyPotion')+' · '+effects65().price+' ⬡')
   if(s.property||s.herbs||s.grain||s.dishes||s.barnBatches.some(Boolean)||s.batches.some(Boolean)){
    actions.insertAdjacentHTML('beforeend',heading('estate'))
@@ -6538,8 +6577,7 @@ function bag(){
    if(s.property)row('estate',t(props[s.property]))
   }
  })
- if(s.made||s.gifts||s.passages.includes(2))section('gifts',words('Бонусы','Бонуси','Bonuses','Premie','Boni'),()=>{
-  if(s.made){actions.insertAdjacentHTML('beforeend',heading('starName'));for(let i=0;i<s.made;i++)starCard(i)}
+ if(s.gifts||s.passages.includes(2))section('gifts',words('Бонусы','Бонуси','Bonuses','Premie','Boni'),()=>{
   giftBag();legacyBag()
  })
  function show(key){
@@ -6580,6 +6618,10 @@ reed|Камыш|Очерет|Reed|Trzcina|Schilf
 ember|Искра|Іскра|Ember|Iskra|Funke
 route|Куда дальше|Куди далі|Next step|Dalej|Nächster Schritt`.split('\n')){let [k,...v]=line.split('|');D[k]=v}
 s.tickets??=3;s.rate??=6;s.renown??=0;s.home??=0
+function capXP112(){
+ if(s.l===15)s.x=Math.min(s.x,need())
+}
+function xpLine112(){line('XP',s.l===15?'MAX':s.x+' / '+need())}
 const ready=()=>s.x>=need()&&s.l<15
 function challenge(){
  const h=18+s.l*8+rankIndex()*3
@@ -8749,7 +8791,7 @@ function owner74(){
  }}},s.tav>=20||s.g<price||s.renown<rep,' · '+price+' ⬡ / '+rep+' ★'+((s.tav+1)%5===0?' · ×'+(capacity()+1):''))
 }
 function yard(){
- line(t('home'),cities[s.home][+L.value]);line('XP',s.x+' / '+need())
+ line(t('home'),cities[s.home][+L.value]);xpLine112()
  const gear=!s.k&&!s.tipsOff&&s.msg==='trained'&&!ready()&&firstGear169()
  if(gear)row('market',gear)
  if(!ready()&&goalCity()!==null&&goalCity()!==s.zone&&s.turns&&(s.tickets||s.turns>1)){routeRow(goalCity());return}
@@ -8962,7 +9004,7 @@ function render(){
  if(p==='banking')actions.insertAdjacentHTML('beforeend','<p>'+t('bankHint')+'</p>');if(p==='banking'){line(t('gold'),s.g+' ⬡');line(t('banking'),s.b+' ⬡');line(t('interest'),'+'+depositYield()+' ⬡')}
  if(p!=='tavern')ledger60=-1
  if(!s.room&&['wild','forge','tasks'].includes(p))payout()
- if(p==='wild'&&s.lessons170>0)line(t('forest')+' · +50% XP','× '+s.lessons170)
+ if(p==='wild'&&s.l<15&&s.lessons170>0)line(t('forest')+' · +50% XP','× '+s.lessons170)
  if(p==='wild'&&s.zone===4&&s.l===15&&s.turns)line(t('dragon')+' №'+(s.k+1),t('wyrm'+wyrm())+' · '+t('drKind'+wyrm()))
  const currentJob=activeJob()
  if(currentJob&&!s.room&&p===(errands[currentJob.id]===1?'forge':'wild'))line(pname(currentJob.id),jobText(currentJob.id,currentJob.n))
@@ -9152,7 +9194,7 @@ function smithy(){
  if(s.smith>0&&s.smith<5)line(t('starMetal'),s.smith+'/5 XP')
 }
 
-function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=guardLength();s.msg='shield';s.detail=''},s.m<1||s.guard>0);b('potion',()=>{if(s.e)s.e.usedItem16=true;s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h===max());classArt();battle78();b('flee',()=>{if(s.e.match)return ringResult(false);s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});}else{if(s.place==='hero'){hero();if(s.romance)bondCard61();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'&&access64('fair')){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){if(s.turns&&!ready()&&canMap()){
+function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=guardLength();s.msg='shield';s.detail=''},s.m<1||s.guard>0);b('potion',()=>{if(s.e)s.e.usedItem16=true;s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h>=max());classArt();battle78();b('flee',()=>{if(s.e.match)return ringResult(false);s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});}else{if(s.place==='hero'){hero();if(s.romance)bondCard61();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'&&access64('fair')){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){if(s.turns&&!ready()&&canMap()){
  const dest=goalCity()
  if(dest!==null&&dest!==s.zone&&(s.tickets||s.turns>1))routeRow(dest)
  else if(s.l<1+3*s.zone&&!(dest===s.zone&&s.beacons===2))routeRow(0)
@@ -9398,7 +9440,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.11.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.12.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }

@@ -1,4 +1,4 @@
-// Run with node economy-balance169.cjs. In-memory clock and UI only.
+// Run with node equipment180.cjs. In-memory clock and UI only.
 const fs=require('node:fs')
 const raw=fs.readFileSync(__dirname+'/test.cjs','utf8')
 const stub=JSON.parse(raw.match(/^const stub=(.*)$/m)[1])
@@ -11,6 +11,8 @@ function check(){
  const model=()=>doll71(s.r,0,dressed('a'),dressed('w'))
  const before=model()
  render()
+ assert(!button(0))
+ openPage('bag')
  window.confirm=()=>false
  button(0).onclick()
  assert.equal(s.g,2217);assert(!s.kit180)
@@ -32,7 +34,7 @@ function check(){
  Object.assign(s,{place:'wild',zone:4,l:15,h:90,e:{b:true,h:1,type:'ogre'}})
  render();commands79().get('actions/attack/0').onclick()
  assert.equal(s.g,941);assert.equal(s.k,1);assert.equal(kitSet180(),1)
- s.g=449;openPage('hero');assert(!button(0))
+ s.g=449;openPage('hero');assert(!button(0));openPage('bag');assert(!button(0))
  s.g=450;render();button(0).onclick();assert.equal(s.g,0);assert.equal(kitLevel180(0),2)
  Object.assign(s,{k:150,g:500000});render()
  for(let n=1;n<7;n++)for(let i of kitIds180)if(kitLevel180(i)===n)button(i).onclick()
@@ -49,6 +51,10 @@ Object.assign(frame.state,{place:'hero',l:12,k:3,g:2217})
 for(const page of ['hero','bag','market']){
  frame.state.place=page
  const cmd='actions/kit180_'+page+'_4_0_270/0'
+ if(page==='hero'){
+  assert.throws(()=>run(frame,cmd),/invalid action/)
+  continue
+ }
  assert.throws(()=>run(frame,cmd,false),e=>!!e.question)
  const next=run(frame,cmd)
  assert.equal(next.state.g,1947)

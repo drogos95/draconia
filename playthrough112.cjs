@@ -1,0 +1,194 @@
+// Run with node playthrough112.cjs. Offline, in memory, no player saves.
+// Drive the shipped action handlers with the test.cjs DOM stub. Page navigation
+// is direct, dialogs and animations are skipped, and actions take no clock time.
+// When out of turns, advance to the next refill and let the game credit it.
+const fs = require('node:fs')
+const read = file => fs.readFileSync(__dirname + '/' + file, 'utf8')
+const source = read('game.html').split('<script>')[1].split('</script>')[0]
+const stub = JSON.parse(read('test.cjs').split('\n').find(line => line.startsWith('const stub=')).slice('const stub='.length))
+
+process.env.TZ = 'UTC'
+let now = Date.UTC(2026, 11, 24, 0, 30)
+class Clock extends Date {
+  static now() { return now }
+}
+let seed = 1783
+const rolls = Object.create(Math)
+rolls.random = () => (seed = seed * 16807 % 2147483647) / 2147483647
+const run = new Function('require', 'Math', 'Date', 'advance', stub + '\n' + source + '\n;(' + playthrough.toString() + ')()')
+run(require, rolls, Clock, deadline => { now = deadline })
+
+function playthrough() {
+  motion = false
+  L.value = 1
+  render()
+  const start = Date.now()
+  const count = { turns: 0, refills: 0, forest: 0, duels: 0, rests: 0, purchases: 0, strikes: 0 }
+  const report = label => console.log(label, JSON.stringify({
+    level: s.l, dragons: s.k, rank: titles71()[rankIndex()], beacons: s.beacons,
+    gold: s.g, equipment: [s.w, s.a], ...count, simulatedHours: (Date.now() - start) / 3600000
+  }))
+  function find(id, node = actions) {
+    if (node.dataset?.id === id) return node
+    for (const child of node.children || []) {
+      const match = find(id, child)
+      if (match) return match
+    }
+  }
+  function tap(id) {
+    const button = find(id)
+    assert(button?.onclick && !button.disabled && !button.hidden,
+      'Unavailable ' + id + ' on ' + s.place + ', level ' + s.l + ', dragons ' + s.k)
+    const turns = s.turns
+    button.onclick()
+    count.turns += turns - s.turns
+  }
+  function ensureTurn() {
+    if (s.turns) return
+    advance(s.turnAt164 + turnPeriod164)
+    render()
+    assert.equal(s.turns, turnBatch164)
+    count.refills++
+  }
+  function travel(to) {
+    if (!s.tickets && !freeRoad78()) ensureTurn()
+    openPage('travel')
+    actions.children[0].children[0].children[to].onclick()
+    tap('depart')
+    assert.equal(s.zone, to)
+  }
+  function rest() {
+    if (s.h === max() && s.m === 3) return
+    openPage('tavern')
+    tap('royal')
+    count.rests++
+  }
+  function gear(limit) {
+    openPage('market')
+    const tier = Math.min(limit, allowedTier())
+    for (const [key, action] of [['w', 'shop'], ['a', 'armor']]) {
+      while (s[key] < tier) {
+        const old = s[key]
+        tap(action)
+        assert.equal(s[key], old + 1)
+        count.purchases++
+      }
+    }
+  }
+  function fight() {
+    const first = count.strikes
+    while (s.e) {
+      if (s.e.b && danger() && find('cover78')) tap('cover78')
+      if (s.e.b && s.h <= max() * 0.65 && s.p) tap('potion')
+      if (s.e.crown78 && s.e.lastMagic && s.m) tap('attack')
+      else if (artReady()) tap('art' + s.c)
+      else if (s.m && (s.e.style78 !== 0 || s.e.struck)) tap('fire')
+      else tap('attack')
+      count.strikes++
+      assert(!s.dead && count.strikes - first <= 60, 'Combat failed at dragon ' + (s.k + 1))
+    }
+    return count.strikes - first
+  }
+  function claim() {
+    const before = s.beacons
+    openPage('tasks')
+    tap('claimLight')
+    assert.equal(s.beacons, before + 1)
+  }
+  function beacons() {
+    if (s.litReady) claim()
+    if (s.beacons === 1 && s.l >= 2) {
+      travel(1)
+      openPage('forge')
+      tap('work')
+      claim()
+      travel(2)
+      ensureTurn()
+      openPage('wild')
+      tap('hunt')
+      claim()
+      openPage('crew')
+      tap('pet1')
+      travel(0)
+    }
+    if (s.beacons === 3 && s.l >= 10) {
+      travel(3)
+      for (let attempt = 0; !s.litReady; attempt++) {
+        assert(attempt < 10, 'Northern beacon not progressing')
+        ensureTurn()
+        rest()
+        openPage('wild')
+        tap('dungeon')
+        fight()
+      }
+      claim()
+      travel(0)
+    }
+  }
+  function levelUp() {
+    for (let step = 0; s.l < 15; step++) {
+      assert(step < 250, 'Level progression stalled')
+      if (pendingTalent()) {
+        openPage('hero')
+        tap('talent' + optionsAt(s.c, s.talentPaths[s.c])[0])
+      }
+      if (!s.k) beacons()
+      if (s.q >= 5) {
+        openPage('tasks')
+        tap(chapterReady() ? 'claimLight' : 'quest')
+      }
+      if (!ready()) ensureTurn()
+      rest()
+      if (ready()) {
+        const level = s.l
+        openPage('yard')
+        tap('duel')
+        count.duels++
+        fight()
+        assert.equal(s.l, level + 1)
+      } else {
+        openPage('wild')
+        tap('forest')
+        count.forest++
+        fight()
+      }
+    }
+  }
+
+  assert.deepEqual([s.l, s.k, s.r, s.c, s.g, s.turns], [1, 0, 0, 0, 300, 15])
+  for (let wins = 0; wins <= 200; wins++) {
+    assert.deepEqual([s.l, s.k], [1, wins])
+    if (wins) {
+      openPage('hero')
+      tap('gift783') // Forest XP
+    }
+    gear(1)
+    levelUp()
+    assert.equal(s.l, 15)
+    if (!wins) report('First level cap')
+    gear(7)
+    if (wins === 200) break
+
+    travel(4)
+    ensureTurn()
+    rest()
+    openPage('wild')
+    tap('charm78')
+    tap('dragon')
+    assert(s.e?.b)
+    const dragonHP = s.e.h
+    const strikes = fight()
+    assert.deepEqual([s.l, s.k, s.beacons], [1, wins + 1, 5])
+    if ([1, 50, 100, 150, 200].includes(s.k)) report('Dragon ' + s.k + ' (' + dragonHP + ' HP, ' + strikes + ' strikes)')
+    if (s.k === 200) {
+      assert.equal(s.place, 'tasks')
+      assert.equal(rankIndex(), 29)
+      assert(find('continue78'))
+    }
+  }
+  openPage('hero')
+  assert.deepEqual([s.l, s.k, rankIndex(), s.w, s.a, s.beacons], [15, 200, 29, 7, 7, 5])
+  assert.equal(count.duels, 201 * 14)
+  assert.equal(count.turns + s.turns, 15 + count.refills * turnBatch164)
+  report('PASS level 15, highest rank, full equipment')
+}
