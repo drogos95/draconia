@@ -119,15 +119,6 @@ async function run(cmd,args){
  const asRace=(r,lineage121)=>post('identity',{identity:{sex:0,r,lineage121,c:1,name:''}})
  assert((await (await asRace(4,17)).json()).stale)
  assert((await (await asRace(3,17)).json()).stale)
- assert.equal((await (await asRace(4,6)).json()).state.lineage121,6)
- assert.equal(frame.look.lineage121,6)
- frame.state.l=6
- assert((await (await asRace(1,9)).json()).stale)
- assert.equal((await (await asRace(4)).json()).state.lineage121,6)
- frame.state.l=1
- assert.equal((await (await asRace(4)).json()).state.lineage121,undefined)
- assert(!('lineage121' in frame.look))
- console.log('PASS verified lineage, false family, locked race, old editor, base selection')
  // 1.23 primary choices still use their original family in saves and profiles.
  async function rejectRace(r,id,c=1){
   const before=rev,saved=frame
@@ -136,6 +127,24 @@ async function run(cmd,args){
   assert.equal(rev,before)
   assert.equal(frame,saved)
  }
+ // A client on the previous version cannot choose a suspended race.
+ const paused=[[4,6],[3,7],[0,8],[2,10],[0,11],[1,12],[4,13],[5,14],[5,15],[3,16],[3,17]]
+ for(const [r,id] of paused){
+  Object.assign(frame.state,{k:35,l:1,r})
+  await rejectRace(r,id)
+  Object.assign(frame.state,{lineage121:id,h:900,l:6})
+  const {g,b,turns}=frame.state
+  const saved=await run('')
+  assert.deepEqual([saved.r,saved.k,saved.l,saved.g,saved.b,saved.turns,saved.pausedLineage124],[r,35,6,g,b,turns,id])
+  assert(!('lineage121' in saved))
+  assert(saved.h>0&&saved.h<900)
+  const renamed=await run('identity',{identity:{sex:0,r,c:frame.state.c,name:'Крук'}})
+  assert.equal(renamed.pausedLineage124,id)
+  assert.equal(frame.look.race,r)
+  assert(!('lineage121' in frame.look))
+  await rejectRace(r,id)
+ }
+ console.log('PASS 11 suspended races rejected by server, existing heroes keep progress and public family portraits')
  Object.assign(frame.state,{r:0,l:2,k:0})
  await rejectRace(1,undefined)
  frame.state.l=1
@@ -151,7 +160,7 @@ async function run(cmd,args){
   const selected=await run('identity',{identity:{sex:1,r,lineage121:id,c:1,name:'Рута'}})
   assert.deepEqual([selected.r,selected.lineage121,frame.look.race,frame.look.lineage121],[r,id,r,id])
   assert.equal((await run('')).lineage121,id)
-  // All alternatives below are unlocked, so it is the level that blocks them.
+  // Changing race or class is blocked above level five.
   Object.assign(frame.state,{l:6,k:35})
   await rejectRace(r,alternate)
   await rejectRace(1-r,r===0?9:18)
@@ -159,7 +168,8 @@ async function run(cmd,args){
   const renamed=await run('identity',{identity:{sex:0,r,c:1,name:'Крук'}})
   assert.deepEqual([renamed.name70,renamed.lineage121,frame.look.lineage121],['Крук',id,id])
   frame.state.l=5
-  assert.equal((await (await asRace(r,alternate)).json()).state.lineage121,alternate)
+  await rejectRace(r,alternate)
+  assert.equal((await (await asRace(1-r,r===0?9:18)).json()).state.lineage121,r===0?9:18)
   assert.equal((await (await asRace(r,id)).json()).state.lineage121,id)
   if(id===18)assert.equal((await run('identity',{identity:{sex:0,r,c:1,name:'Крук'}})).lineage121,id)
   const base=await run('identity',{identity:{sex:0,r,c:1,name:'',lineage121:null}})
