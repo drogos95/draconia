@@ -1,9 +1,10 @@
 L.value='1'
 if(previous)unpack79(previous)
 else if(input.approved127)normalizeGoods127()
-else{ s.sex70=0;render() }
+else{ s.sex70=0;s.identityPending129=true;render() }
 const cmd79=input.cmd
 function invalid79(){throw Error('invalid action')}
+if(freeRace()&&(input.via||cmd79&&cmd79!=='identity'))invalid79()
 // Replay short routes through real, enabled controls from the locked save.
 // No action, confirmation, arbitrary destination or client-supplied state
 // is legal inside a route. At most one final gameplay command is accepted.
@@ -27,13 +28,16 @@ if(cmd79==='navigate129'){
   // deliberately switch back to human by sending an explicit null.
   const requested=input.identity?.lineage121
   const keep=s.r===r&&(!freeRace()||s.lineage121===18&&requested===undefined)
-  const lineage=requested??(keep?s.lineage121:undefined)
+  const lineage=requested===null?undefined:requested??(keep?s.lineage121:undefined)
   if(!validLineage121(r,lineage,s.k))invalid79()
   if(s.e||s.dead||![0,1].includes(sex)||!Number.isInteger(r)||!Number.isInteger(c)||!classes[c]||!races[r]||s.k<unlocks[r]||typeof name!=='string'||name.length>18||name&&!goodName70(name))invalid79()
   if((r!==s.r||c!==s.c||lineage!==s.lineage121)&&!freeRace())invalid79()
+  const msg=s.msg,detail=s.detail,birth=freeRace()&&s.k===200&&msg==='rebirth'
   if(s.r!==r||lineage!==s.lineage121)switchRace(r,lineage)
   if(s.r!==r||lineage!==s.lineage121)invalid79()
-  s.c=c;s.sex70=sex;s.name70=name;render()
+  s.c=c;s.sex70=sex;s.name70=name;s.identityPending129=false
+  if(msg==='rebirth'){s.msg=msg;s.detail=detail}
+  if(birth)openPage('tasks');else render()
  }else if(cmd79.startsWith('folk/')){
   const id=cmd79.slice(5)
   if($('folk').hidden||!/^([a-zA-Z0-9_-]+)$/.test(id)||!$('folk').innerHTML.includes('data-social="'+id+'"'))invalid79()
@@ -64,5 +68,5 @@ if(cmd79==='navigate129'){
 if(table79>=0&&!(table79===0?s.pairsGame:table79===1?s.runesGame:s.hobbyRounds[table79]))table79=-1
 const view={trail,navGroup,editingPath,open78,log60,expanded60,target,visiting,reply,playing,rumorIndex,gateOpen,clanOpen,affairOpen66,projectOpen64,bookOpen64,tavern74,office74,innZone74,bagPage77,openBed,richSeed,barnOpen,priceOrigin,pricesOpen,priceHere,wagonOpen,wagonTarget,wagonQty,wagonGuard,wagonOrigin,pubExpanded,ledger60,festOpen,confirm55,familyOpen,naming,draft56,residentPage,residentIndex,wrong54,journal,table79,editor79,fields:!!$('fields').open,table:!!$('tabletop').open,hint:hint79}
 const look={sex:s.sex70,race:s.r,...(s.lineage121?{lineage121:s.lineage121}:{}),job:s.c,level:s.l,wins:s.k,armor:dressed('a'),weapon:dressed('w'),fires:s.beacons||0,friend15:petView163[activePet163()]??null,camp15:profileHome116(),tier118:homeTier118()}
-return {state:s,view,look,law:law78(1)?1:2,create:!!$('create70').open}
+return {state:s,view,look,law:law78(1)?1:2,create:freeRace()}
 }

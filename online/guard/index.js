@@ -55,12 +55,13 @@ Deno.serve(async req=>{
   // Actions from an old open tab must refresh before continuing.
   const migrated=saved.frame?.migrating128===true
   if(body.cmd&&(migrated||!saved.frame||body.rev!==saved.rev||saved.frame.state?.night126))return reply({stale:true})
+  if(saved.frame?.state?.identityPending129===true&&body.cmd&&body.cmd!=='identity')return reply({stale:true})
   const heir=/^heir13:([1-9][0-9]{0,8})$/.exec(body.cmd)
   const reborn=body.cmd==='rebirth110'||!!heir
   if(reborn&&(body.confirmed!==true||!(saved.frame.state.k>=200)))return reply({stale:true})
   // A timer can earn gold and stock before the first click. Publish that tick
   // with the same optimistic lock as an action, before exposing the balance.
-  const economy=h=>JSON.stringify([h.g,h.b,h.grain,h.herbs,h.stock114,h.cash,h.branches?.map(x=>x?.cash),h.day])
+  const economy=h=>JSON.stringify([h.g,h.b,h.deposit129,h.grain,h.herbs,h.stock114,h.cash,h.branches?.map(x=>x?.cash),h.day])
   const prior=!body.cmd&&saved.frame?.state?.united127&&!saved.frame.state.night126?economy(saved.frame.state):null
   if(migrated){
    const current=saved.frame.state
@@ -83,6 +84,7 @@ Deno.serve(async req=>{
    // Keep the purse and deposit once, using the verified prior state only.
    next.state.g=saved.frame.state.g
    next.state.b=saved.frame.state.b??0
+   next.state.deposit129=saved.frame.state.deposit129===true
    // The common warehouse and paid branches outlive a campaign reset.
    for(const k of ['smith','brewXP','cookXP','farmXP','tradeXP','huntXP','minerXP127','stock114','herbs','grain','ownWood114','firstGrain','firstHerbs','united127',
     'branches','inCity','innPublic127','house','host','bio','pool','tav','tavAt','cash','guests','renown','rate','inHall','inStaff','inMenu','inTips','inMeals','inCosts','inSteps','stays','served','carried','qualityPay','recipe','logo','markup','cupCredit','cupSold','cupGross','poolDay']){

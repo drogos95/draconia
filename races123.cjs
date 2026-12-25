@@ -47,10 +47,10 @@ run(function picker(){
  assert.deepEqual(lineages121.filter(row=>row.primary).map(row=>row.id),[9,18])
  const {look71,chatFace176}=online67()
  art=true;L.value=1
- Object.assign(s,{k:0,l:1,sex70:0,r:0,c:0,place:'hero',e:null,dead:false})
+ Object.assign(s,{k:0,l:1,sex70:0,r:0,c:0,place:'hero',e:null,dead:false,identityPending129:true})
  character70(true);assert(!list())
  assert(!find(t('orc'))&&!find(t('devil'))&&!find(t('vampire')))
- press(text70('later'))
+ assert(find(t('close')).disabled);box.close() // synthetic preview fixture
  const topics=guideTopics119().flatMap(([,rows])=>rows)
  for(const term of ['темні ельфи','Елір','Еліра','янголи','німбом','світла']){
   assert(guideFind119(topics,term).some(([id])=>id==='origins123'),term)
@@ -64,7 +64,7 @@ run(function picker(){
   assert(!guide.includes(row.female),row.female+' in handbook')
  }
  for(const [k,n] of [[0,3],[1,4],[2,4],[3,6],[4,6],[5,7],[6,7],[7,8],[35,8],[200,8],[350,8]]){
-  s.k=k;character70()
+  s.k=k;s.identityPending129=true;character70()
   assert(!list(),'No additional race selector')
   const labels=primary().map(el=>el.textContent)
   const normal=races.filter((_,i)=>k>=unlocks[i]).map(t)
@@ -74,7 +74,7 @@ run(function picker(){
   assert.deepEqual(labels.sort(),normal.sort())
   const hints=walk(box).filter(el=>el.tag==='small').map(el=>el.textContent).join(' ')
   for(const row of paused)assert(!hints.includes(row.names[1]),row.names[1]+' in next unlock')
-  press(t('close'))
+  box.close() // reset synthetic choice fixture
  }
  for(const [i,row] of lineages121.entries()){
   const {base,id,need,names,female}=row
@@ -92,13 +92,13 @@ run(function picker(){
    continue
   }
   assert(validLineage121(base,id,need))
-  s.k=need-1;s.h=max()-6
+  s.k=need-1;s.identityPending129=true;s.h=max()-6
   switchRace(base,id);assert.notEqual(activeRace121(),id)
   character70()
   assert(!list())
   assert(!primary().some(el=>[names[1],female].includes(el.textContent)))
-  press(t('close'))
-  s.k=need;s.h=max()-6
+  box.close() // reset synthetic choice fixture
+  s.k=need;s.identityPending129=true;s.h=max()-6
   assert(rewards75(need).includes(names[1]))
   character70(false,true);assert(box.open)
   assert(!list())
@@ -138,32 +138,33 @@ run(function picker(){
   L.value=1
   character70();assert(!list())
   assert.deepEqual(selected(),[female])
+  assert(find(female).disabled);box.close();s.identityPending129=true;character70()
   press(t(races[base]));press(text70('save'))
   assert.equal(activeRace121(),base);assert(!('lineage121' in s))
   assert(!('lineage121' in look71()));assert.equal(max()-s.h,6)
  }
- s.k=35;s.h=max()
+ s.k=35;s.h=max();s.identityPending129=true
  character70()
  choice(9);press(t('elf'));assert.equal(walk(box).find(el=>el.className==='lore123').textContent,raceLore125(1))
  choice(18);assert.deepEqual(selected(),['Еліра'])
  press(text70('m'));assert.deepEqual(selected(),['Елір'])
- press(t('close'));assert(!('lineage121' in s))
+ assert(find(t('close')).disabled);box.close();assert(!('lineage121' in s))
  const old=s.r
  for(const id of ['17','18',-1,0,18,19,{},true,NaN]){switchRace(3,id);assert(!('lineage121' in s))}
  for(const r of [-1,6,'3',null]){switchRace(r);assert.equal(s.r,old)}
- s.l=5;switchRace(1,9);assert.equal(s.lineage121,9)
+ s.l=5;s.identityPending129=false;switchRace(1,9);assert(!('lineage121' in s));s.l=1;s.identityPending129=true;switchRace(1,9);assert.equal(s.lineage121,9);s.identityPending129=false
  s.l=6;switchRace(0,18);assert.equal(s.lineage121,9)
  character70();assert(!list());assert.equal(primary().length,1);assert(find(raceName121(s.r,s.lineage121,s.sex70)).disabled);press(t('close'))
  s.l=1;s.dead=true;switchRace(1);assert.equal(s.lineage121,9)
  s.dead=false;s.e={};switchRace(1);assert.equal(s.lineage121,9);s.e=null
  let sent
- guard79=true;send79=(cmd,payload)=>sent={cmd,...payload}
+ s.identityPending129=true;guard79=true;send79=(cmd,payload)=>sent={cmd,...payload}
  character70();choice(9);press(text70('save'))
  assert.equal(sent.cmd,'identity');assert.equal(sent.identity.r,1);assert.equal(sent.identity.lineage121,9)
  choice(18);press(text70('save'))
  assert.equal(sent.identity.r,0);assert.equal(sent.identity.lineage121,18)
  assert.equal(s.lineage121,9)
- press(t('orc'));press(text70('save'));assert(!('lineage121' in sent.identity))
+ press(t('orc'));press(text70('save'));assert.equal(sent.identity.lineage121,null)
  box.close()
  s.r=0;s.lineage121=18
  character70();press(t('human'));press(text70('save'));assert.equal(sent.identity.lineage121,null)
@@ -172,13 +173,10 @@ run(function picker(){
  for(const k of [0,2,3,5,7,35,200]){
   s.k=k;actions.replaceChildren();optionsRace()
   const ids=actions.children.map(el=>el.dataset.id).filter(id=>races.includes(id)||id?.startsWith('lineage121_'))
-  const expected=races.filter((_,i)=>k>=unlocks[i])
-  if(k>=3)expected.push('lineage121_18')
-  if(k>=7)expected.push('lineage121_9')
-  assert.deepEqual(ids.sort(),expected.sort())
+  assert.deepEqual(ids,[]) // no direct race/class actions outside the modal
   assert(!walk(actions).some(el=>el.tag==='select'))
  }
- assert.equal(actions.children.find(el=>el.dataset.id==='lineage121_18').className,'on')
+ assert(!actions.children.some(el=>el.dataset.id==='lineage121_18'))
  console.log('PASS 8 races only, no selector, thresholds, preview, save, profiles, chat, online identity and text controls')
 })
 run(function victoryMessages124(){
@@ -200,6 +198,7 @@ run(function abilities(){
  function prepare(id,foe={}){
   s=JSON.parse(seed)
   Object.assign(s,{k:35,l:1,r:0,c:0,w:0,a:0,h:35,x:0,g:0,e:null,zone:0,dead:false,guard:0})
+  s.identityPending129=true // synthetic race-choice fixture
   if(id<6)switchRace(id)
   else switchRace(lineages121[id-6].base,id)
   s.l=8;s.h=max()-10;s.e={type:'wolf',h:500,full:500,round115:0,...foe}
@@ -277,7 +276,7 @@ for(const [id,r,k] of [[6,4,3],[7,3,4],[8,0,6],[10,2,8],[11,0,10],[12,1,12],[13,
   const base=costume16(r,sex,rank,job)
   assert.equal(hero.firstChild.style.backgroundImage,base.image)
   // Simulate another viewer receiving a pre-update profile or chat record.
-  Object.assign(s,{l:1,k:35,sex70:1-sex,c:(job+1)%3})
+  Object.assign(s,{l:1,k:35,sex70:1-sex,c:(job+1)%3,identityPending129:true})
   switchRace(0,18)
   assert.equal(activeRace121(),18);assert(!('pausedLineage124' in s))
   const chat=new E()

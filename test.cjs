@@ -25,7 +25,7 @@ tap('refine0');tap('refine0');assert(btn('refine0').disabled)
 s.k=0;s.e={b:true,h:200,type:'ogre',phase:2,full:200};render();assert($('notice').textContent.includes('Полум’я'))
 tap('shield');tap('attack');assert.equal(s.guard,1);assert(!danger())
 s.e.h=1;tap('attack');assert.equal(s.scales,1);assert.equal(s.q,2);assert(freeRace());assert(s.loot.every((q,i)=>q===boost(i)))
-openPage('hero');tap(classes[1]);assert.equal(s.c,1)
+s.c=1;s.identityPending129=false;assert(!freeRace()) // confirmed selection fixture
 s.k=2;s.g=500;openPage('forge');tap('refine0');assert.equal(boost(0),4);assert.equal(s.scales,0);assert.equal(s.shards,0);assert.equal(s.g,185)
 assert(!btn('refine0'));s.tav=1;s.rate=5;let chance=visitChance();s.rate=15;assert(visitChance()<chance)
 console.log('PASS loot, duplicates, automatic enhancements, health, forge, scale, breath, quest, class, tavern')
@@ -364,7 +364,7 @@ test(function talentPaths(){
  s.l=15;s.zone=4;s.h=max();s.m=3;s.w=3;s.a=3;s.turns=4;openPage('wild');tap('dragon')
  let count=0;while(s.e){if(btn('cover78'))tap('cover78');tap(artReady()?'art'+c:s.m?'fire':'attack');assert(++count<30)}
  assert(!s.dead);assert.equal(s.l,1);assert.deepEqual(s.talentPaths[c],pick);assert(!learned(pick[0]))
- openPage('hero');tap(classes[(c+1)%3]);assert.equal(s.c,(c+1)%3);tap(classes[c]);s.l=7;render()
+ assert(freeRace());s.c=c;s.identityPending129=false;s.l=7;render() // confirmed same class
  assert(learned(pick[0])&&learned(pick[1])&&!learned(pick[2]));tested++
  }
  assert.equal(tested,24)
@@ -1062,9 +1062,9 @@ test(function balanceAndEvents(){
  const tap=k=>{const a=find(k);assert(a,k);a.onclick();return a}
  openPage('banking')
  const big=actions.children.find(e=>e.dataset.id==='bank'&&e.textContent.includes('1000'))
- big.onclick();big.onclick();assert.equal(s.b,1000);assert.equal(s.g,1030);assert.equal(depositYield(),0)
- s.turns=3;assert.equal(depositYield(),20)
- s.b=99999;now+=period;render();render();assert.equal(s.b,100039)
+ big.onclick();big.onclick();assert.equal(s.b,1000);assert.equal(s.g,1030);assert.equal(depositYield(),50)
+ s.turns=3;assert.equal(depositYield(),50)
+ s.b=99999;now+=period;render();render();assert.equal(s.b,104998)
  s.smith=99;const top=workPay();s.smith=10000;assert.equal(workPay(),top)
  s.k=7;openPage('crew');const hire=panel.children[0];hire.onclick();hire.onclick();assert.equal(s.crew.length,1)
  s.g=200;render();const send=panel.children[3].children[1];send.onclick();send.onclick()
@@ -2314,20 +2314,20 @@ test(function create70(){
  const positions=new Set()
  for(let lang=0;lang<5;lang++){
   L.value=lang
-  Object.assign(s,{l:1,k:0,r:0,c:0,x:0,w:0,lookw:0,sex70:undefined})
+  Object.assign(s,{l:1,k:0,r:0,c:0,x:0,w:0,lookw:0,sex70:undefined,identityPending129:true})
   openPage('square')
   character70(true);assert(box.open)
   assert(!button(t('devil'))&&!button(t('vampire')))
   choose(text70('f'));choose(t('dwarf'));choose(t('mage'))
-  choose(text70('later'));assert(!hasSex70()&&!s.c&&!s.r)
+  assert(button(t('close')).disabled);box.oncancel({preventDefault(){}});assert(box.open);box.close() // reset synthetic fixture, real dialog cannot dismiss
   for(let r=0;r<6;r++)for(let sex=0;sex<2;sex++){
-   s.k=5;s.h=max();character70()
+   s.k=5;s.identityPending129=true;s.h=max();character70()
    choose(text70(sex?'f':'m'));choose(t(races[r]));choose(t(classes[r%3]))
    const thumb=walk(box).find(e=>e.className==='avatar70');positions.add([thumb.style.backgroundImage,thumb.style.backgroundPosition,thumb.style.backgroundSize,thumb.dataset.portrait76].join('|'))
    const field=walk(box).find(e=>e.maxLength===18)
    field.value='<b>bad</b>';choose(text70('save'));assert(box.open)
    field.value='Зоря';choose(text70('save'))
-   assert.equal(s.sex70,sex);assert.equal(s.name70,'Зоря');assert.equal(s.r,r);assert.equal(s.c,r%3);assert.equal(s.h,max())
+   assert.equal(s.sex70,sex);assert.equal(s.name70,'Зоря');assert.equal(s.r,r);assert.equal(s.c,r%3);assert.equal(s.h,max());assert(!freeRace())
    assert.equal(JSON.parse(storage.road13).sex70,sex)
   }
   Object.assign(s,{l:13,k:0,r:1,c:2,x:45,h:48,g:76,w:1,sex70:undefined})
@@ -2338,7 +2338,7 @@ test(function create70(){
   assert.deepEqual([s.l,s.k,s.r,s.c,s.x,s.h,s.g,s.w,s.sex70],[13,0,1,2,45,48,76,1,1])
  }
  assert.equal(positions.size,12)
- console.log('PASS creator, 12 portraits, 5 languages, unlocks, cancel, validation, level 13 and saved appearance')
+ console.log('PASS creator, 12 portraits, 5 languages, unlocks, mandatory confirmation, validation, level 13 and saved appearance')
 })
 
 test(function outfits71(){
@@ -2534,18 +2534,14 @@ test(function rebirth75(){
  render();actions.children.find(el=>el.dataset.id==='attack').onclick()
  assert.equal(s.k,1);assert(box.open);assert.equal(opened,1)
  assert(find(t('orc'))&&!find(t('devil')))
- choose(text70('later'));render();assert.equal(opened,1)
- Object.assign(s,{l:2,x:12,g:38,turns:3,h:26})
- openPage('hero')
- actions.children.find(el=>el.dataset.id==='character70').onclick()
+ assert(find(t('close')).disabled)
+ const gold=s.g,turns=s.turns,deficit=max()-s.h
  choose(t('orc'));choose(t('mage'));choose(text70('save'))
- assert.deepEqual([s.r,s.c,s.l,s.x,s.g,s.turns,s.h,s.k],[3,1,2,12,38,3,26,1])
+ assert.deepEqual([s.r,s.c,s.l,s.g,s.turns,s.k],[3,1,1,gold,turns,1])
+ assert.equal(max()-s.h,deficit);assert(!freeRace())
  assert.equal(JSON.parse(storage.road13).r,3)
- s.l=5;s.x=need();assert(freeRace())
- const deficit=max()-s.h
- switchRace(2);assert.equal(s.r,2);assert.equal(max()-s.h,deficit)
- s.l=6;s.x=0;assert(!freeRace());switchRace(0);assert.equal(s.r,2)
- character70();assert(!find(t('orc')));choose(t('close'))
+ for(const l of [1,2,5,6]){s.l=l;assert(!freeRace());switchRace(2);assert.equal(s.r,3)}
+ character70();assert(!find(t('dwarf')));choose(t('close'))
  s.l=2;s.k=0;assert(!freeRace())
  for(let lang=0;lang<5;lang++)for(const k of [1,3,5,9,199,200,204]){
   L.value=lang;s.k=k;turn65();s.beacons=5
@@ -2557,7 +2553,7 @@ test(function rebirth75(){
   assert.deepEqual(labels,['gains','world','council','goal'].map(l75))
   assert(!/undefined|NaN/.test(rewards75(k)))
  }
- console.log('PASS dragon dialog once, orc on level 2, HP deficit, level 5/6 boundary, complete quest, max rank and chronicle')
+ console.log('PASS dragon dialog once, unlocked orc on level 1, HP deficit, persistent lock, complete quest, max rank and chronicle')
 })
 
 test(function portraits76(){
@@ -2634,11 +2630,11 @@ test(function menuAndTurns77(){
  }
  for(let i=0;i<30;i++)assert.equal(rankFromWins77(milestones[i]),i)
  assert.equal(rankFromWins77(undefined),0)
- Object.assign(s,{k:0,l:1,r:0,x:5,turns:7,h:14,g:80})
+ Object.assign(s,{k:0,l:1,r:0,x:5,turns:7,h:14,g:80,identityPending129:true})
  switchRace(1);assert.equal(s.r,1);assert.equal(s.x,5);assert.equal(s.turns,7)
  switchRace(3);assert.equal(s.r,1)
  s.l=2;switchRace(0);assert.equal(s.r,1)
- Object.assign(s,{k:1,l:1,property:1,h:1,p:2,beacons:5,g:800})
+ Object.assign(s,{k:1,l:1,property:1,h:1,p:2,beacons:5,g:800,identityPending129:true})
  switchRace(3);assert.equal(s.r,3)
  for(let lang=0;lang<5;lang++){
   L.value=lang
@@ -2705,6 +2701,10 @@ test(function legends78(){
  s.e.wait=0;render();tap('cover78');assert(s.e.cover78);assert(!find('cover78'))
  s.e.h=1;tap('attack')
  assert.equal(s.k,200);assert.equal(s.g,20+inheritance);assert.equal(s.bless78,0)
+ assert(freeRace());assert.equal(s.place,'square')
+ const picker=$('create70'),nodes=n=>n.children.flatMap(e=>[e,...nodes(e)])
+ picker.showModal=()=>picker.open=true;picker.close=()=>picker.open=false
+ character70(false,true);nodes(picker).find(e=>e.textContent===text70('save')&&e.onclick).onclick()
  assert.equal(s.place,'tasks');assert(all().includes(txt78('final')));assert(law78(2))
  tap('law781');assert(law78(1));assert.equal(JSON.parse(storage.road13).law78,1)
  tap('continue78');assert.equal(s.place,'wild')
@@ -3174,7 +3174,7 @@ test(function homes118(){
  assert.equal(homeTier118(),6);assert.equal(dwelling118(),'Готичний дім із двором')
  assert.equal(profileHome116(),3);assert.equal(activePet163(),2)
  journey15();assert(!find('build'))
- switchRace(0);assert.equal(homeTier118(),6);assert.equal(dwelling118(),'Дім із подвір’ям')
+ s.l=1;s.identityPending129=true;switchRace(0);assert.equal(homeTier118(),6);assert.equal(dwelling118(),'Дім із подвір’ям')
  s.k=17;assert.equal(homeTier118(),12)
  s.k=18;assert.equal(homeTier118(),13);assert.equal(stock114()[0],stock);assert.equal(s.g,gold);assert.equal(s.road15.build,0)
  s.road15={...fresh(),home:0,tier118:8,build:0};s.k=8

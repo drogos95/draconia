@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.28.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.29.0</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2082,7 +2082,7 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.28.0</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.29.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2600,8 +2600,22 @@ function hall121(){
 const cities=towns121.map((names,i)=>names.map((name,lang)=>name+' · '+[['Центр','Центр','Capital','Stolica','Zentrum'],['Запад','Захід','West','Zachód','Westen'],['Юг','Південь','South','Południe','Süden'],['Север','Північ','North','Północ','Norden'],['Восток','Схід','East','Wschód','Osten']][i][lang]))
 s.place=s.place||'square';s.property=s.property||0;s.smith=s.smith||0;s.sp=s.sp||0;s.dead=s.dead||false;s.jobs=s.jobs??5;s.harvest=s.harvest??-1;s.contest=s.contest??-1;
 function go(k){s.room='';if(k==='square'&&s.place!=='square'){s.visits=(s.visits||0)+1;if(s.squareNews?.seen)delete s.squareNews;if(s.squareNews?.zone===s.zone)s.squareNews.seen=true} s.place=k;s.msg=k;s.detail=''}
-function depositYield(){return s.turns<=3||s.lowTurns164===s.day?Math.min(40,Math.floor(s.b/50)):0}
-function clock(){let now=Date.now(),day=Math.floor(now/period);refreshTurns164(now);if(day>s.day){workers(day);s.b+=depositYield();s.day=day;s.roadCount=0;s.tickets=ticketCap();s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}settle(now);fieldWork(now);farmClock(now)}
+// Game day = 4 hours; integer gold, no gameplay cap and no turn requirement.
+function depositYield(){return Math.floor(s.b/20)}
+function accrueDeposit129(day){
+ // Existing balances start at the new rate on the first observed day change;
+ // do not retroactively compound periods from before the update.
+ let days=s.deposit129===true?day-s.day:1
+ // The Number limit is a storage/precision safeguard, not an economy cap.
+ while(days-->0){
+  const interest=depositYield()
+  const room=Number.MAX_SAFE_INTEGER-s.b
+  if(!interest||room<=0)break
+  s.b+=Math.min(interest,room)
+ }
+ s.deposit129=true
+}
+function clock(){let now=Date.now(),day=Math.floor(now/period);refreshTurns164(now);if(day>s.day){workers(day);accrueDeposit129(day);s.day=day;s.roadCount=0;s.tickets=ticketCap();s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}s.deposit129=true;settle(now);fieldWork(now);farmClock(now)}
 
 let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(deep&&!b)return enterDen();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={round115:0,b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};if(b){
  s.e.wyrmId=s.k%9;s.e.chain113=0;s.e.trial78=true;s.e.charm78=s.charm78===s.k;delete s.charm78
@@ -3471,7 +3485,7 @@ function hit(magic=false,tech=false){
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
  applyRaceHit125(turn)
-s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor)return pass113();if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;paperLocal121(t('dragon')+' №'+s.k+' · '+heroTitle122(),false);turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)||sky122.some(row=>row[0]===s.k)?'✦ '+heroTitle122():'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);for(const row of playable124)if(row.need===s.k)s.detail+=' · '+t('birth')+' — '+words(...row.names);news(27);s.squareNews.seen=true;victory113();const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if([10,30,50,70,100,150,200].includes(s.k))newPaths.push(t('estate')+' › '+t('domain113'));if(s.k===1)newPaths.push(t('forge')+' › '+t('engrave113'));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor)return pass113();if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;paperLocal121(t('dragon')+' №'+s.k+' · '+heroTitle122(),false);turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.identityPending129=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)||sky122.some(row=>row[0]===s.k)?'✦ '+heroTitle122():'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);for(const row of playable124)if(row.need===s.k)s.detail+=' · '+t('birth')+' — '+words(...row.names);news(27);s.squareNews.seen=true;victory113();const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if([10,30,50,70,100,150,200].includes(s.k))newPaths.push(t('estate')+' › '+t('domain113'));if(s.k===1)newPaths.push(t('forge')+' › '+t('engrave113'));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  let gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
@@ -4507,7 +4521,7 @@ breath|Дракон набирает воздух. Следующий ответ
 chance|Шанс визита|Шанс візиту|Visit chance|Szansa wizyty|Besuchschance
 bonusHit|Урон|Шкода|Damage|Obrażenia|Schaden
 earned|За победу|За перемогу|Per win|Za zwycięstwo|Pro Sieg
-classReset|После победы над драконом можно сменить расу и класс до конца 5-го уровня.|Після перемоги над драконом расу й клас можна змінити до кінця 5-го рівня.|After defeating a dragon, change race and class through level 5.|Po pokonaniu smoka możesz zmieniać rasę i klasę do końca 5. poziomu.|Nach einem Drachensieg kannst du Volk und Klasse bis einschließlich Stufe 5 ändern.
+classReset|Раса и класс закреплены до следующего перерождения.|Раса й клас закріплені до наступного переродження.|Race and class are locked until the next rebirth.|Rasa i klasa są zablokowane do następnego odrodzenia.|Volk und Klasse bleiben bis zur nächsten Wiedergeburt fest.
 `.trim().split('\n')){const [key,...v]=rec.split('|');D[key]=v}
 const safeCount=n=>Number.isSafeInteger(n)&&n>0?Math.min(n,1e9):0
 s.loot=Array.from({length:8},(_,i)=>Math.min(4,safeCount(s.loot?.[i])))
@@ -6949,7 +6963,7 @@ function flames62(){
 let pendingBirth75=false
 const labels75={
  birth:['Перерождение','Переродження','Rebirth','Odrodzenie','Wiedergeburt'],
- window:['Расу и класс можно менять до конца 5-го уровня.','Расу й клас можна змінювати до кінця 5-го рівня.','Change race and class through level 5.','Rasę i klasę możesz zmieniać do końca 5. poziomu.','Volk und Klasse sind bis einschließlich Stufe 5 frei wählbar.'],
+ window:['Подтверди расу и класс один раз.','Підтвердь расу й клас один раз.','Confirm your race and class once.','Potwierdź rasę i klasę tylko raz.','Bestätige Volk und Klasse einmalig.'],
  next:['Следующее звание','Наступне звання','Next rank','Następna ranga','Nächster Rang'],
  top:['Высшее звание','Найвище звання','Highest rank','Najwyższa ranga','Höchster Rang'],
  goal:['Следующая цель','Наступна мета','Next goal','Następny cel','Nächstes Ziel'],
@@ -8408,7 +8422,8 @@ Object.assign(D,{
  birth:['Новая раса','Нова раса','New race','Nowa rasa','Neues Volk']
 })
 for(const row of playable124)D['lineage121_'+row.id]=row.names
-const freeRace=()=>s.l===1||(s.k>0&&s.l>=2&&s.l<=5)
+// Persist the one-time choice in the hero frame; missing means an existing, locked hero.
+const freeRace=()=>s.identityPending129===true&&s.l===1
 function raceLore125(id){
  return raceCopy125[id]?words(...raceCopy125[id].lore):''
 }
@@ -8431,13 +8446,8 @@ function switchRace(i,lineage){
  s.h=Math.max(1,max()-deficit);s.msg='hero';s.detail=''
 }
 function optionsRace(){
- if(freeRace()){
- actions.insertAdjacentHTML('beforeend','<p>'+t('classReset')+'</p>')
- races.forEach((key,n)=>{if(s.k>=unlocks[n])b(key,()=>switchRace(n))})
- for(const row of playable124)if(s.k>=row.need)b('lineage121_'+row.id,()=>switchRace(row.base,row.id))
- }else line(raceName121(s.r,s.lineage121,s.sex70),skillOf(activeRace121()))
- if(freeRace())classes.forEach((key,n)=>b(key,()=>{s.c=n}))
- else line(t('cls'),t(classes[s.c])+' · '+classHint131(s.c,activeRace121(),true))
+ line(raceName121(s.r,s.lineage121,s.sex70),skillOf(activeRace121()))
+ line(t('cls'),t(classes[s.c])+' · '+classHint131(s.c,activeRace121(),true))
  artProfile()
 }
 
@@ -8485,7 +8495,7 @@ function character70(first=false,birth=false){
  const panel=put(box,'div','','panel70')
  const heading70=put(panel,'h2',birth?l75('birth'):text70(first?'title':'change'));heading70.tabIndex=-1;heading70.autofocus=true
  if(birth){put(panel,'small',l75('win')+' №'+s.k+' · '+rewards75(s.k));put(panel,'small',t('hero')+' › '+txt78('bless'))}
- if(edit)put(panel,'p',s.k?l75('window'):words('Расу и класс можно менять весь 1-й уровень.','Расу й клас можна змінювати протягом усього 1-го рівня.','Change race and class throughout level 1.','Rasę i klasę można zmieniać przez cały poziom 1.','Volk und Klasse sind auf Stufe 1 frei wählbar.'),'label75')
+ if(edit)put(panel,'p',l75('window')+' '+t('classReset'),'label75')
  const top=put(panel,'div','','intro70'),pic=put(top,'i'),about=put(top,'div')
  const heading=put(about,'strong'),job=put(about,'small')
  const name=put(about,'input')
@@ -8540,22 +8550,24 @@ function character70(first=false,birth=false){
  if(!edit)put(panel,'small',t('classReset'))
  const error=put(panel,'small','','bad70');error.setAttribute('role','alert')
  const controls=put(panel,'div','','buttons70')
- const cancel=put(controls,'button',first||birth?text70('later'):t('close'))
+ const cancel=put(controls,'button',t('close'))
+ cancel.hidden=edit;cancel.disabled=edit
+ box.oncancel=e=>{if(freeRace())e.preventDefault()}
  const apply=put(controls,'button',text70(first?'go':'save'),'on')
- cancel.onclick=()=>box.close()
+ cancel.onclick=()=>{if(!freeRace())box.close()}
  apply.onclick=()=>{
   if(!box.open||moving||s.e||s.dead||box.firstChild!==panel)return
   const value=name.value.trim().replace(/ +/g,' ')
   if(value&&!goodName70(value)){error.textContent=text70('invalid');return}
-  if(guard79){send79('identity',{identity:{sex,r,c,name:value,...(lineage?{lineage121:lineage}:s.lineage121===18?{lineage121:null}:{})}});return}
+  if(guard79){send79('identity',{identity:{sex,r,c,name:value,lineage121:lineage??null}});return}
   if(edit&&freeRace()&&s.k>=unlocks[r]){
    const msg=s.msg,detail=s.detail
    if(s.r!==r||s.lineage121!==lineage)switchRace(r,lineage)
-   s.c=c
+   s.c=c;s.identityPending129=false
    if(msg==='rebirth'){s.msg=msg;s.detail=detail}
   }
   s.name70=value;s.sex70=sex
-  box.close();render()
+  box.close();if(edit&&s.k===200&&s.msg==='rebirth')openPage('tasks');else render()
  }
  function draw(){
   box.dataset.race140=r;box.dataset.lineage121=lineage||''
@@ -8728,7 +8740,7 @@ less|Снизить цену|Знизити ціну|Lower price|Obniż cenę|Pr
 more|Поднять цену|Підняти ціну|Raise price|Podnieś cenę|Preis erhöhen
 guest|Низкая цена привлекает гостей. Расход на гостя — 2 монеты. Слава растёт с каждым визитом.|Низька ціна приваблює гостей. Витрати на гостя — 2 монети. Слава зростає з кожним візитом.|Lower prices attract guests. Each guest costs 2 coins and earns you renown.|Niższe ceny przyciągają gości. Każdy kosztuje 2 monety i zwiększa sławę.|Günstige Preise locken Gäste an. Jeder Gast kostet 2 Münzen und bringt Ruhm.
 rep|Слава|Слава|Renown|Sława|Ruhm
-bankHint|Оставь до 3 ходов перед пополнением или сменой дня. Раз в игровой день банк начислит 2% вклада, максимум 40 монет.|Залиш до 3 ходів перед поповненням або зміною дня. Раз на ігровий день банк нарахує 2% вкладу, щонайбільше 40 монет.|Keep 3 turns or fewer before a refill or day change to earn 2% on your deposit once per game day, up to 40 coins.|Zostaw do 3 tur przed uzupełnieniem lub zmianą dnia. Raz na dzień gry otrzymasz 2% lokaty, do 40 monet.|Bleiben vor dem Auffüllen oder Tageswechsel höchstens 3 Züge übrig, gibt es einmal pro Spieltag 2 % Zinsen, maximal 40 Münzen.
+bankHint|5% на вклад за каждый игровой день (4 часа), без лимита суммы и условий по ходам.|5% на вклад за кожен ігровий день (4 години), без ліміту суми та умов щодо ходів.|Earn 5% on your deposit each game day (4 hours), with no balance cap or turn requirement.|5% od lokaty za każdy dzień gry (4 godziny), bez limitu kwoty i wymogu tur.|5 % Zinsen pro Spieltag (4 Stunden), ohne Betragslimit oder Zugbedingung.
 interest|Проценты за день|Відсотки за день|Daily interest|Dzienne odsetki|Tageszinsen
 out|У ворот пахнет хвоей. Сторож советует сначала заглянуть в лес, а потом уже дразнить дракона.|Коло воріт пахне хвоєю. Вартовий радить спершу зазирнути до лісу, а вже потім дражнити дракона.|Pine scents the gate. The guard suggests trying the woods before teasing a dragon.|Przy bramie pachnie sosną. Strażnik radzi zacząć od lasu.|Es duftet nach Kiefern. Die Wache empfiehlt zuerst den Wald.
 ready|Пора к наставнику|Час до наставника|Visit your mentor|Czas do mistrza|Zum Meister
@@ -11520,10 +11532,9 @@ function render(){
  if(p==='square')trail.length=0;scenic();landscape();atmosphere62();blend61();path62();directions();mailHint();festival();residentsUI()
 
  familyUI();pricesUI();wagonUI();hub64();organize119?.(p,busy);schedule68(frameTime);saveRoads();syncSquare67?.()
- if(pendingBirth75&&!busy&&p==='square'){
+ if(freeRace()&&!busy){
   pendingBirth75=false
-  if(s.k===200){openPage('tasks');return}
-  character70(false,true)
+  character70(s.k===0,s.k>0)
  }
  tick()
 }
@@ -12562,7 +12573,7 @@ function guideTopics119(){
  ]],
  ['Герой, речі й загін',[
   ['hero','Що показує прапорець героя?','Римська цифра — кількість перемог над драконами. Наприклад, VI означає шість перемог. Рівень видно праворуч від звання.',status,'ранг звання ветеран дракони'],
-  ['race','Як змінити расу або клас?','Герой → Образ → кнопка з ім’ям або «Образ персонажа». Змінити расу та клас можна на 1-му рівні, а після першої перемоги над драконом — також на рівнях 2–5.','Людина, ельф і гном доступні від початку. За першу перемогу над драконом відкривається орк, за 3 — асур та елір, за 5 — вампір, за 7 — темний ельф. Бонус вибраної раси замінює попередній. Зведені споруди збережуться.','маг воїн розбійник вампір переродження'],
+  ['race','Як змінити расу або клас?','Герой → Образ → кнопка з ім’ям або «Образ персонажа». Раса та клас обираються один раз при створенні героя та після кожної перемоги над драконом. Після підтвердження їх не можна змінити до наступного переродження.','Людина, ельф і гном доступні від початку. За першу перемогу над драконом відкривається орк, за 3 — асур та елір, за 5 — вампір, за 7 — темний ельф. Бонус вибраної раси замінює попередній. Зведені споруди збережуться.','маг воїн розбійник вампір переродження'],
   ['origins123','Яку расу обрати для свого стилю гри?',
    [
     [0,'Полюй на слабших монстрів і бережи ману для сильних.'],
@@ -12602,7 +12613,7 @@ function guideTopics119(){
   ['inn','Де побачити таверни гравців?','Площа → Відпочинок → Таверни гравців. Увійди в акаунт і вибери місто. У списку тільки заклади гравців. Якщо він порожній, зміни місто або фільтр.','Раз на день за 20 ⬡ можна пообідати. За наступну міську роботу отримаєш додатково 25 ⬡.','таверна таверни обід відкрити'],
   ['owner','Як відкрити таверну для інших гравців?','Здолай 5 драконів, виконай 6 міських робіт і накопич 300 ⬡. Відкрий «Відпочинок → Відкрити таверну» в потрібному місті.','У серверній грі можна мати по таверні в кожному місті. У «Каса й таверни» забери виторг або відкрий свій заклад для гравців без доплати. Наступні таверни доступні після 8, 12, 16 і 20 перемог.','таверна створити відкрити дохід власник заснувати таверну каса виторг'],
   ['forge','Як заробити в кузні?','На початку шукай кузню на площі, згодом — у торгівлі. За зміну отримаєш '+workPay()+' ⬡. На цей ігровий день залишилося змін — '+s.jobs+' із 5.','У серверній грі оплата за кузню й міські роботи надходить у гаманець героя.','заробіток золото кузня робота кувати'],
-  ['bank','Де зберігати золото?','Банк відкривається після першої перемоги над драконом. Внеси золото героя на рахунок, щоб зменшити втрати під час поразки. Для покупок спочатку зніми потрібну суму.','У серверній кампанії банк може оплатити наступну зброю чи броню без відсотків у межах 20 ⬡ за рівень. Борг лишається після дракона й переродження. Погаси його повністю, щоб взяти нову позику чи надіслати золото другу. Обом потрібна перша перемога над драконом. Кожному другу можна надіслати один переказ на добу. Ліміти на всі вихідні та всі вхідні перекази — по 100 ⬡ за київську добу. Отримувач забирає гроші в банку.','депозит банк гроші позика борг кредит спорядження перекази друзям']
+  ['bank','Де зберігати золото?','Банк відкривається після першої перемоги над драконом. Внеси золото на рахунок: банк додає 5% за ігровий день (4 години), незалежно від ходів. Вклад захищений при поразці; для покупок зніми потрібну суму.','У серверній кампанії банк може оплатити наступну зброю чи броню без відсотків у межах 20 ⬡ за рівень. Борг лишається після дракона й переродження. Погаси його повністю, щоб взяти нову позику чи надіслати золото другу. Обом потрібна перша перемога над драконом. Кожному другу можна надіслати один переказ на добу. Ліміти на всі вихідні та всі вхідні перекази — по 100 ⬡ за київську добу. Отримувач забирає гроші в банку.','депозит банк гроші позика борг кредит спорядження перекази друзям']
  ]],
  ['Біржа й аукціон',[
   ['market','Де купувати спорядження, а де торгувати з людьми?','На звичайному ринку купуй речі для героя. У «'+cv('title')+'» вози товари між містами. Ціни на вози — '+wagonPrice.join(' / ')+' ⬡. Для торгівлі між гравцями відкрий на площі «Біржу п’яти міст». Потрібен вхід до акаунта.','У серверній грі золото й матеріали одразу доступні на біржі.','торгівля ринок'],
@@ -13063,7 +13074,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.28.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.29.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -16227,10 +16238,11 @@ function online67(){
  }
 }
 
+if(firstVisit70&&s.l===1&&s.k===0&&!hasSex70()&&typeof $('create70').showModal==='function')s.identityPending129=true
 loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();loadWagon();normalizeClan();ranks110();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
  syncSquare67=online67()
- if(firstVisit70&&!hasSex70()&&!storage.roadsSession69)character70(true)
+ if(freeRace()&&!guard79&&!storage.roadsSession69)character70(s.k===0,s.k>0)
  const checkpoint=document.createElement('small')
  checkpoint.id='saveInfo'
  if($('gate67').after)$('gate67').after(checkpoint)

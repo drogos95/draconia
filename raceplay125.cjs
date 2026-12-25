@@ -32,6 +32,7 @@ run(function raceCombat125(){
  function start(id,k=7,level=7){
   s=JSON.parse(initialHero)
   Object.assign(s,{k,l:1,r:0,c:0,w:0,a:0,x:0,g:0,h:35,m:3,e:null,zone:0,sex70:0,dead:false,guard:0})
+  s.identityPending129=true // synthetic race choice fixture
   if(id<6)switchRace(id)
   else switchRace(id===9?1:0,id)
   assert.equal(activeRace121(),id)
@@ -219,6 +220,7 @@ run(function raceHints125(){
  assert.equal(guide.split('\n\n').length,8)
  function setup(id){
   Object.assign(s,{l:1,k:7,e:null,guard:0,dead:false,sex70:0,r:0,c:0,zone:0})
+  s.identityPending129=true // synthetic race choice fixture
   if(id<6)switchRace(id)
   else switchRace(id===9?1:0,id)
   s.h=max();s.m=3;s.e={type:'wolf',full:500,h:500,round115:0}

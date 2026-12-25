@@ -31,7 +31,7 @@ class Clock extends Date{static now(){return now}}
 const step=Function('Deno','fetch','Date',src+'\nreturn step79')(Deno,backend,Clock)
 for(const [id,g] of [['A',300],['B',900]]){
  const frame=step(null,{cmd:''})
- Object.assign(frame.state,{place:'forge',g,sex70:1,united127:true,stock114:[0,0,0,0,0,0,0]})
+ Object.assign(frame.state,{place:'forge',g,sex70:1,identityPending129:false,united127:true,stock114:[0,0,0,0,0,0,0]})
  players.set(id,{frame,rev:id==='A'?1:2})
 }
 let calls=0

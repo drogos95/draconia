@@ -26,6 +26,10 @@ async function run(cmd,args){
  assert.equal((await post('',{},'invalid')).status,401)
  assert.equal((await post('',{state:{k:200}})).status,400)
  const first=await run('')
+ assert.equal(first.identityPending129,true)
+ assert((await (await post('hub64/wild/0')).json()).stale)
+ await run('identity',{identity:{sex:1,r:1,c:1,name:''}})
+ assert.equal(frame.state.identityPending129,false)
  {
   // A route may contain menu clicks only. The optional action is committed once.
   const origin=frame,start=rev,market='hub64/market/0',buy='actions/buyPotion/0',back='back/-/0'
@@ -100,11 +104,13 @@ async function run(cmd,args){
  assert.deepEqual([fresh.g,fresh.b],[purse,deposit])
  assert.equal(fresh.k,0);assert.equal(fresh.l,1);assert.equal(fresh.turns,15)
  assert((await (await post('heir13:7',{confirmed:true})).json()).stale)
+ await run('identity',{identity:{sex:0,r:0,c:0,name:''}})
  frame.state.k=200;frame.state.g=4397;frame.state.b=131
  assert((await (await post('heir13:7')).json()).stale)
  const heir=await run('heir13:7',{confirmed:true})
  assert.deepEqual([heir.g,heir.b],[4397,131])
  assert.deepEqual([heir.name70,heir.sex70,heir.c,heir.l,heir.k,heir.turns],['Рута',1,2,1,0,15])
+ await run('identity',{identity:{sex:1,r:0,c:2,name:'Рута'}})
  // Pre-1.6.2 online frames have only three pet XP slots.
  Object.assign(frame.state,{place:'crew',beacons:1,famXP:[2,6,11],familiar:0,road15:null})
  assert.equal((await run('actions/pet3/0')).familiar,3)
@@ -204,11 +210,11 @@ async function run(cmd,args){
  console.log('PASS 11 suspended races rejected by server, existing heroes keep progress and public family portraits')
  Object.assign(frame.state,{r:0,l:2,k:0})
  await rejectRace(1,undefined)
- frame.state.l=1
+ frame.state.l=1;frame.state.identityPending129=true
  await rejectRace(3,undefined)
  assert.equal((await (await asRace(1)).json()).state.r,1)
  for(const [r,id,need,alternate] of [[0,18,3,8],[1,9,7,12]]){
-  Object.assign(frame.state,{l:1,k:need-1})
+  Object.assign(frame.state,{l:1,k:need-1,identityPending129:true})
   await rejectRace(r,id)
   frame.state.k=need
   await rejectRace(1-r,id)
@@ -217,7 +223,7 @@ async function run(cmd,args){
   const selected=await run('identity',{identity:{sex:1,r,lineage121:id,c:1,name:'Рута'}})
   assert.deepEqual([selected.r,selected.lineage121,frame.look.race,frame.look.lineage121],[r,id,r,id])
   assert.equal((await run('')).lineage121,id)
-  // Changing race or class is blocked above level five.
+  // Changing race or class is blocked after confirmation, whatever the level.
   Object.assign(frame.state,{l:6,k:35})
   await rejectRace(r,alternate)
   await rejectRace(1-r,r===0?9:18)
@@ -226,14 +232,16 @@ async function run(cmd,args){
   assert.deepEqual([renamed.name70,renamed.lineage121,frame.look.lineage121],['Крук',id,id])
   frame.state.l=5
   await rejectRace(r,alternate)
-  assert.equal((await (await asRace(1-r,r===0?9:18)).json()).state.lineage121,r===0?9:18)
+  await rejectRace(1-r,r===0?9:18)
   assert.equal((await (await asRace(r,id)).json()).state.lineage121,id)
   if(id===18)assert.equal((await run('identity',{identity:{sex:0,r,c:1,name:'Крук'}})).lineage121,id)
+  await rejectRace(r,null)
+  frame.state.l=1;frame.state.identityPending129=true
   const base=await run('identity',{identity:{sex:0,r,c:1,name:'',lineage121:null}})
   assert.deepEqual([base.r,frame.look.race],[r,r])
   assert(!('lineage121' in base)&&!('lineage121' in frame.look))
  }
- console.log('PASS Elir and Dark Elf thresholds, family, reconnect, level 5/6 edits and base portraits')
+ console.log('PASS Elir and Dark Elf thresholds, family, reconnect, level 5/6 locks and base portraits')
  console.log('PASS auth, state isolation, actions, race locks, CAS, forge limits, shop, forest, reconnect')
  // Compare the same opener in three races at identical rolls. Reloading cannot
  // refresh a spent opener or manufacture a Shadow step.
@@ -262,6 +270,7 @@ async function run(cmd,args){
   console.log('PASS Guard dark elf rogue, opener and crit vs vampire and orc, stale Step after reconnect')
  }
  // Reconnect before and after an elf's first non-fire strike in the same fight.
+ frame.state.l=1;frame.state.identityPending129=true
  await run('identity',{identity:{sex:0,r:1,c:0,name:'',lineage121:null}})
  Object.assign(frame.state,{l:1,k:0,m:3,h:35,place:'wild',zone:0,e:{type:'wolf',h:500,full:500,round115:0}})
  assert.equal((await run('actions/fire/0')).m,2)
