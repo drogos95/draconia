@@ -67,6 +67,7 @@ async function flow(){
    if(exchangeFailure)return reply({message:exchangeFailure},false)
    return reply(structuredClone(exchangeResult))
   }
+  if(url.endsWith('roads_hall127')&&op==='terms')return reply({eligible:false})
   if(url.endsWith('roads_hero176')){
    if(op==='open')return reply(main||{source:null,campaignRev:0})
    if(op==='choose'){assert.equal(arg.confirm,'keep-device-7');return reply(main={rev:1,state:arg.state,source:'device'})}
@@ -375,7 +376,7 @@ async function flow(){
  await tap('Міські роботи й заклади');await tap('Таверни · пообідати')
  await tap('Нові');await tap('Пообідати · −20 ⬡, потім +25 ⬡')
  await tap('Доставити зерно · +75 ⬡');assert.equal(wallet.coins,21)
- await tap('Мої володіння · 0/2');await tap('‹ Назад');await tap('‹ Назад')
+ await tap('Мої заклади · 0');await tap('‹ Назад');await tap('‹ Назад')
  // Device hero. Play the actual exchange UI against scripted server transitions.
  const heroGold=s.g
  const boardLabel='Добові запаси та рейд'

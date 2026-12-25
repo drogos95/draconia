@@ -16,5 +16,6 @@ class Element79{
 }
 const store79=new Map(),get79=id=>{if(!store79.has(id))store79.set(id,new Element79());return store79.get(id)}
 const localStorage={setItem(){},road13Lang:'1',roadsMotion:'off'},document={getElementById:get79,createElement:tag=>new Element79(tag),documentElement:{dataset:{}},querySelector:get79}
+if(!previous&&input.approved127)localStorage.road13=JSON.stringify(input.approved127)
 const scrollTo=()=>{},setInterval=()=>{}
 const window={confirm:msg=>{if(!input.confirmed)throw Object.assign(Error('confirm'),{question:msg});return true},matchMedia:()=>({matches:true})}

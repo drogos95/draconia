@@ -131,7 +131,7 @@ const test=async function(){
  assert.deepEqual(calls.at(-1),['collect',{rev:25,tick:90,amount:25}])
  assert(!get('Забрати виторг')&&guard79.rev===26&&cache122===null)
  state.ready=false;s.k=0;await night126('sleep')
- assert(!get(sleep)&&get('Спробувати'))
+ assert(!get(sleep)&&!get('Спробувати'));await tap('Вилазка');assert(get('Спробувати'))
  const prior=calls.length
  main176.source='device';await night126('raid');assert.equal(calls.length,prior)
  console.log('PASS Night camp entry, shelter, risk, cancellation, hidden tab, lost wake, bounty, revenge, cap, shadow, earnings and resync')

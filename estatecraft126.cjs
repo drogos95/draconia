@@ -12,7 +12,7 @@ function local(){
   Date.now=()=>now
   const box=$('tabletop')
   motion=false;art=false
-  Object.assign(s,{place:'hero',room:'',r:0,k:0,l:1,g:400,property:0,held110:{},stock114:[10,0,0,3],ownWood114:8,shards:15,scales:4,h:1,m:0})
+  Object.assign(s,{place:'estate',room:'',r:0,k:0,l:1,g:400,property:0,held110:{},stock114:[10,0,0,3],ownWood114:8,shards:15,scales:4,h:1,m:0})
   const a=s.road15={page:'camp',chapter:0,origin:0,forms:1,marks:0,trials:0,home:0,build:0,log:[],tier118:5}
   const find=id=>commands79().get('tabletop/'+id+'/0')
   const pay=(key,cost)=>find('fit126_'+key+'126_'+cost)
@@ -27,7 +27,7 @@ function local(){
   window.confirm=()=>true
   const stale=chair();s.stock114[0]=2;stale.onclick();assert.equal(s.g,400);assert(!s.chair126)
   s.stock114[0]=10;preview(1);tap(chair())
-  assert.equal(s.g,380);assert.equal(s.stock114[0],7);assert.equal(s.ownWood114,5)
+  assert.equal(s.g,380);assert.equal(s.stock114[0],7);assert.equal(s.ownWood114,7)
   assert(!chair()&&rest());tap(rest());assert(!rest())
   assert.deepEqual([s.h,s.m],[9,1])
   preview(2);assert(!ward());tap(desk());assert(!ward())
@@ -59,6 +59,10 @@ const step=new Function(source.replace('export function','function')+';return st
 let frame=step(null,{cmd:''})
 const act=(cmd='',confirmed=false)=>step(structuredClone(frame),{cmd,confirmed})
 Object.assign(frame.state,{place:'hero',room:'',r:0,k:5,l:1,property:2,g:250,stock114:[10,0,0,2],shards:12,scales:3,road15:null,h:1,m:0})
+assert.throws(()=>act('actions/camp162/0'),/invalid action/)
+frame.state.place='square'
+frame=act('hub64/estate/0')
+assert.equal(frame.state.place,'estate')
 frame=act('actions/camp162/0')
 assert(frame.view.table)
 for(const item of ['desk126_40','ward126_65','chair126_20','heart126_115']){

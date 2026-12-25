@@ -1,5 +1,6 @@
 L.value='1'
 if(previous)unpack79(previous)
+else if(input.approved127)normalizeGoods127()
 else{ s.sex70=0;render() }
 const cmd79=input.cmd
 function invalid79(){throw Error('invalid action')}

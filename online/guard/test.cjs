@@ -6,7 +6,15 @@ let handle,rev=0,frame=null
 const Deno={env:{get:()=>''},serve:f=>handle=f}
 async function fetch(url,opts){
  if(url==='/auth/v1/user')return opts.headers.Authorization==='Bearer test'?Response.json({id:'test-player'}):new Response('',{status:401})
- assert.equal(url,'/rest/v1/rpc/roads_frame')
+ assert(['/rest/v1/rpc/roads_frame','/rest/v1/rpc/roads_unite127'].includes(url))
+ if(url.endsWith('unite127')&&JSON.parse(opts.body).expected!=null){
+  const {draft,expected}=JSON.parse(opts.body)
+  if(expected!==82)return Response.json({message:'changed'},{status:409})
+  if(!draft)return Response.json({legacy127:{...frame.state,held110:{},day:123,farmHand:true,property:2,g:165,b:72,e:null,k:8,l:7,r:0,sex70:1,c:0,stock114:[2,0,0,0,0,0,0],queue114:[{good:0,end:Date.now()+4000}],road15:{chapter:2,build:3,marks:0,forms:1,home:0,log:[],trials:0}}})
+  assert.equal(draft.state.sex70,1);assert.equal(draft.state.day,123);assert.equal(draft.state.g,165);assert.equal(draft.state.b,72)
+  assert.equal(draft.state.k,8);assert.equal(draft.state.stock114[0],32);assert.equal(draft.state.queue114.length,1)
+  return Response.json({joined:true})
+ }
  const {owner_id,expected,next_frame}=JSON.parse(opts.body)
  assert.equal(owner_id,'test-player')
  if(!next_frame)return Response.json({frame,rev})
@@ -85,6 +93,9 @@ async function run(cmd,args){
  await run('actions/pet3/0')
  assert.deepEqual(frame.state.famXP,[2,6,11,0,0,0,0])
  await run('footer/hero/0')
+ assert((await (await post('actions/camp162/0')).json()).stale)
+ await run('footer/square/0')
+ await run('hub64/estate/0')
  await run('actions/camp162/0')
  assert(frame.view.table)
  assert.equal(frame.look.camp15,0)
@@ -93,8 +104,9 @@ async function run(cmd,args){
  assert.equal((await run('tabletop/journeywheel/0')).road15.chapter,1)
  await run('tabletop/journeyexit/0')
  assert.equal(frame.view.table,false)
- assert.equal(frame.state.place,'hero')
+ assert.equal(frame.state.place,'estate')
  Object.assign(frame.state,{k:6,l:9,r:5,c:1,beacons:5,familiar:2,property:2})
+ const beforeLogs127=frame.state.stock114?.[0]||0
  Object.assign(frame.state.road15,{home:5,build:7})
  await run('actions/camp162/0')
  assert.deepEqual([frame.look.camp15,frame.look.tier118,frame.look.friend15],[3,6,3])
@@ -113,7 +125,8 @@ async function run(cmd,args){
  frame.state.k=18
  await run('tabletop/journeyexit/0')
  assert.equal(frame.look.tier118,13)
- assert.equal(frame.state.road15.build,7)
+ assert.equal(frame.state.road15.build,0)
+ assert.equal(frame.state.stock114[0],beforeLogs127+70)
  console.log('PASS settlement, veteran, repeated orders and fortress restoration')
  Object.assign(frame.state,{l:1,k:3,r:0,dead:false,e:null})
  const asRace=(r,lineage121)=>post('identity',{identity:{sex:0,r,lineage121,c:1,name:''}})
@@ -188,7 +201,21 @@ async function run(cmd,args){
  assert.equal((await run('actions/fire/0')).m,2)
  assert.equal((await run('actions/attack/0')).m,2)
  console.log('PASS elf mana returns only once across reconnects in one server fight')
+ const resume=structuredClone(frame)
+ Object.assign(frame.state,{united127:true,held110:{},k:8,day:Math.floor(Date.now()/14400000)-1,g:110,b:0,e:null,farmHand:true,property:2,grain:12,herbs:3})
+ const prev=rev
+ const firstRead=await run('')
+ assert.equal(firstRead.g,140);assert.equal(frame.state.g,140)
+ assert.equal(rev,prev+1)
+ assert.equal((await run('')).grain,firstRead.grain);assert.equal(frame.state.g,140)
+ assert.equal(rev,prev+1);frame=resume
+ console.log('PASS daily production saved before exchange access and awarded only once')
  // Account loading may see the sleep token but mutations must wait for wake.
+ assert.equal((await post('unite127',{rev:82})).status,400)
+ assert.equal((await post('unite127',{rev:82,confirmed:true,approved127:{g:200}})).status,400)
+ assert.equal((await post('unite127',{rev:81,confirmed:true})).status,409)
+ assert((await (await post('unite127',{rev:82,confirmed:true})).json()).joined)
+ console.log('PASS pinned migration uses the stored snapshot and preserves equipment, bank, queued work and lumber')
  frame.state.night126=56
  const sleeping=rev
  assert.equal((await run('')).night126,56)

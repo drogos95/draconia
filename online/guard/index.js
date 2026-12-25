@@ -4,8 +4,8 @@ const base=Deno.env.get('SUPABASE_URL')
 const key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
 const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'OPTIONS,POST','Cache-Control':'no-store'}
 const reply=(data,status=200)=>Response.json(data,{headers,status})
-async function rpc(args){
- const response=await fetch(base+'/rest/v1/rpc/roads_frame',{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify(args)})
+async function rpc(args,endpoint='roads_frame'){
+ const response=await fetch(base+'/rest/v1/rpc/'+endpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify(args)})
  const data=await response.json()
  if(!response.ok)throw Error(data.message)
  return data
@@ -26,21 +26,52 @@ Deno.serve(async req=>{
   if(!user.ok)return reply({},401)
   const {id}=await user.json()
   if(!id)return reply({},401)
-  const saved=await rpc({owner_id:id})
+  // Only an immutable server snapshot may be adopted. A supplied state,
+  // identity or posted balances cannot reach this code.
+  const open=()=>rpc({owner_id:id},'roads_unite127')
+  if(body.cmd==='unite127'){
+   if(body.confirmed!==true||body.rev<0)return reply({message:'confirmation'},400)
+   const before=await rpc({owner_id:id,expected:body.rev},'roads_unite127')
+   if(before?.frame?.state?.united127)return reply({joined:true})
+   if(!before?.legacy127)return reply({message:'changed'},409)
+   const draft=step79(null,{cmd:'',approved127:before.legacy127})
+   const accepted=await rpc({owner_id:id,expected:body.rev,draft},'roads_unite127')
+   return reply({joined:!!(accepted.joined||accepted.frame?.state?.united127)})
+  }
+  const saved=await open()
   if(body.cmd&&(!saved.frame||body.rev!==saved.rev||saved.frame.state?.night126))return reply({stale:true})
   const heir=/^heir13:([1-9][0-9]{0,8})$/.exec(body.cmd)
   const reborn=body.cmd==='rebirth110'||!!heir
   if(reborn&&(body.confirmed!==true||!(saved.frame.state.k>=200)))return reply({stale:true})
+  // A timer can earn gold and stock before the first click. Publish that tick
+  // with the same optimistic lock as an action, before exposing the balance.
+  const economy=h=>JSON.stringify([h.g,h.b,h.grain,h.herbs,h.stock114,h.cash,h.branches?.map(x=>x?.cash),h.day])
+  const prior=!body.cmd&&saved.frame?.state?.united127&&!saved.frame.state.night126?economy(saved.frame.state):null
   const next=reborn?step79(null,{cmd:''}):step79(saved.frame,body)
   if(reborn){
    // Keep the purse and deposit once, using the verified prior state only.
    next.state.g=saved.frame.state.g
    next.state.b=saved.frame.state.b??0
+   // The common warehouse and paid branches outlive a campaign reset.
+   for(const k of ['smith','brewXP','cookXP','farmXP','tradeXP','huntXP','minerXP127','stock114','herbs','grain','ownWood114','firstGrain','firstHerbs','united127',
+    'branches','inCity','innPublic127','house','host','bio','pool','tav','tavAt','cash','guests','renown','rate','inHall','inStaff','inMenu','inTips','inMeals','inCosts','inSteps','stays','served','carried','qualityPay','recipe','logo','markup','cupCredit','cupSold','cupGross','poolDay']){
+    if(Object.hasOwn(saved.frame.state,k))next.state[k]=saved.frame.state[k]
+   }
+   for(const k of Object.keys(saved.frame.state))if(/^label[0-9]+$/.test(k))next.state[k]=saved.frame.state[k]
    next.reborn=true;next.create=!heir;if(heir)next.heir13=Number(heir[1])}
-  const rev=body.cmd||!saved.frame?await rpc({owner_id:id,expected:saved.rev,next_frame:next}):saved.rev
-  if(heir){
-   const current=await rpc({owner_id:id})
-   if(current.rev!==rev)return reply({stale:true})
+  let rev=saved.rev
+  if(body.cmd||!saved.frame||prior!==null&&prior!==economy(next.state)){
+   const write=()=>rpc({owner_id:id,expected:saved.rev,next_frame:next})
+   try{rev=await write()}catch(err){
+    if(prior===null||err.message!=='slow')throw err
+    await new Promise(done=>setTimeout(done,110))
+    rev=await write()
+   }
+  }
+  if(heir||!saved.frame){
+   const current=await open()
+   if(heir&&current.rev!==rev)return reply({stale:true})
+   rev=current.rev
    Object.assign(next,current.frame)
   }
   // Hide the face-down deck from the browser.
@@ -61,6 +92,7 @@ Deno.serve(async req=>{
   if(herbs&&!herbs.preview)delete herbs.flowers
   return reply({rev,state:next.state,view:next.view,create:next.create||!saved.frame})
  }catch(e){
+  if(['changed','married127','range127'].includes(e.message))return reply({message:e.message},409)
   if(e.question)return reply({question:e.question})
   if(e.message==='slow')return reply({slow:true})
   if(e.message==='stale'||e.message==='invalid action')return reply({stale:true})
