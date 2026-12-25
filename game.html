@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.17.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.18.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1671,11 +1671,33 @@ html[data-art72=yes] #main64 #folk .folks button{
  inset:0;top:50%;bottom:auto;transform:translateY(-50%);width:100%;height:auto;min-height:100%;aspect-ratio:1.16;
  filter:brightness(.78) saturate(.96);background-blend-mode:normal
 }
+.sprite.w.facet171.icon173,.sprite.a.figure73.person16{filter:brightness(var(--shine16,1)) saturate(var(--sat16,1)) contrast(var(--tone171,1))}
+.stage72:is([data-rank="0"],[data-rank="1"],[data-rank="2"],[data-rank="3"],[data-rank="4"],[data-rank="5"]),.familiar[data-rarity118="0"]{--pet-glint118:#bba488;--pet-size118:0.840}
+.stage72:is([data-rank="6"],[data-rank="7"],[data-rank="8"],[data-rank="9"]),.familiar[data-rarity118="1"]{--pet-glint118:#95bc82;--pet-size118:0.875}
+.stage72:is([data-rank="10"],[data-rank="11"],[data-rank="12"],[data-rank="13"]),.familiar[data-rarity118="2"]{--pet-glint118:#77bfe8;--pet-size118:0.910}
+.stage72:is([data-rank="14"],[data-rank="15"],[data-rank="16"],[data-rank="17"],[data-rank="18"],[data-rank="19"],[data-rank="20"]),.familiar[data-rarity118="3"]{--pet-glint118:#ce90ec;--pet-size118:0.945}
+.stage72:is([data-rank="21"],[data-rank="22"],[data-rank="23"],[data-rank="24"],[data-rank="25"]),.familiar[data-rarity118="4"]{--pet-glint118:#f3be5e;--pet-size118:0.980}
+.stage72:is([data-rank="26"],[data-rank="27"],[data-rank="28"]),.familiar[data-rarity118="5"]{--pet-glint118:#81ecdd;--pet-size118:1.015}
+.stage72:is([data-rank="29"]),.familiar[data-rarity118="6"]{--pet-glint118:#fff4c7;--pet-size118:1.050}
+.doll.stage72 .companion162.pal163{transform:translateX(-50%) scale(var(--pet-size118,1));transform-origin:50% 96%;filter:var(--ambient163) brightness(.96) drop-shadow(0 0 2px color-mix(in srgb,var(--pet-glint118) 40%,transparent))}
+.familiar[data-rarity118] .petArt.pal163{box-shadow:inset 0 0 0 1px var(--pet-glint118)}
+.familiar[aria-pressed="true"][data-rarity118]{border-color:var(--pet-glint118)}
+/* A shared aperture for the public and private cards. Keep atlas edges out of view. */
+:is(.sheet71,.world90,.profile) .doll.stage72[data-home]:before,
+#actions .profile .doll.stage72[data-home]:before{
+ inset:0;transform:none;aspect-ratio:auto;height:100%;width:100%;background-position:var(--point72);background-size:var(--scale15)
+}
+#main64 #actions .profile .stage72 .camp162{width:auto;max-width:95%;inset:auto auto 0 0;min-height:36px;padding:7px 15px 7px 10px;text-align:left;background:linear-gradient(90deg,#100b1ee6,#100b1e88 88%,transparent);border-radius:0 12px 0 0;line-height:1.25}
+.stage72 .seal72[style]{width:clamp(36px,calc(14px + var(--digits118) * 8px),100px);font-size:clamp(9px,calc(18px - var(--digits118) * 1px),15px)}
+#tabletop[data-screen=road15] .project118{padding:12px;border:1px solid var(--edge140);border-radius:12px;background:#0002}
+#tabletop[data-screen=road15] .project118 b{color:var(--glint140)}
+#tabletop .campStory161 :is(small,b){display:block;padding:6px 3px;text-align:left;line-height:1.35}
+#tabletop .campStory161 b{color:var(--glint140)}
 </style>
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.17.0 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.18.0 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -1979,7 +2001,7 @@ function refreshTurns164(now){
  s.day=s.day??Math.floor(Date.now()/period);normalizeTurns77(s);s.zone=s.zone??0;s.tav=s.tav??0;s.cash=s.cash??0;s.guests=s.guests??0;s.tavAt=s.tavAt??Date.now();
 
 Object.assign(D,{
- square:['Площадь','Площа','Square','Rynek','Marktplatz'], wild:['За городом','За містом','Wilderness','Dzicz','Wildnis'], forge:['Кузница','Кузня','Forge','Kuźnia','Schmiede'], estate:['Владения','Володіння','Estate','Posiadłość','Anwesen'], tavern:['Таверны','Таверни','Taverns','Karczmy','Gasthäuser'], market:['Рынок','Ринок','Market','Rynek handlowy','Markt'], after:['Мир мёртвых','Світ мертвих','Underworld','Zaświaty','Totenreich'], revive:['Воскреснуть','Воскреснути','Resurrect','Wskrześ','Auferstehen'], spirit:['Испытание духа','Випробування духу','Spirit trial','Próba ducha','Geisterprüfung'], work:['Ковать подковы','Кувати підкови','Forge horseshoes','Kuj podkowy','Hufeisen schmieden'], hunt:['Охота на фазанов','Полювання на фазанів','Pheasant hunt','Polowanie na bażanty','Fasanenjagd'], build:['Построить / улучшить','Побудувати / покращити','Build / upgrade','Buduj / ulepsz','Bauen / verbessern'], harvest:['Собрать урожай','Зібрати врожай','Harvest','Zbierz plony','Ernten'], cottage:['Хижина','Хатина','Cottage','Chata','Hütte'], farm:['Ферма','Ферма','Farm','Farma','Bauernhof'], castle:['Замок','Замок','Castle','Zamek','Burg'], joke:['Гусь украл шляпу мэра. Награда за молчание: 3 золота.','Гусак вкрав капелюх мера. Нагорода за мовчання: 3 золота.','A goose stole the mayor’s hat. Hush money: 3 gold.','Gęś ukradła kapelusz burmistrza. Za milczenie: 3 złota.','Eine Gans stahl den Hut des Bürgermeisters. Schweigegeld: 3 Gold.'], contest:['Конкурс тыкв','Конкурс гарбузів','Pumpkin contest','Konkurs dyń','Kürbiswettbewerb'], dead:['Ты умер. Даже драконы смеются.','Ти помер. Навіть дракони сміються.','You died. Even dragons laugh.','Nie żyjesz. Nawet smoki się śmieją.','Du bist tot. Sogar Drachen lachen.']});
+ square:['Площадь','Площа','Square','Rynek','Marktplatz'], wild:['За городом','За містом','Wilderness','Dzicz','Wildnis'], forge:['Кузница','Кузня','Forge','Kuźnia','Schmiede'], estate:['Владения','Володіння','Estate','Posiadłość','Anwesen'], tavern:['Таверны','Таверни','Taverns','Karczmy','Gasthäuser'], market:['Рынок','Ринок','Market','Rynek handlowy','Markt'], after:['Мир мёртвых','Світ мертвих','Underworld','Zaświaty','Totenreich'], revive:['Воскреснуть','Воскреснути','Resurrect','Wskrześ','Auferstehen'], spirit:['Испытание духа','Випробування духу','Spirit trial','Próba ducha','Geisterprüfung'], work:['Ковать подковы','Кувати підкови','Forge horseshoes','Kuj podkowy','Hufeisen schmieden'], hunt:['Охота на фазанов','Полювання на фазанів','Pheasant hunt','Polowanie na bażanty','Fasanenjagd'], build:['Построить / улучшить','Побудувати / покращити','Build / upgrade','Buduj / ulepsz','Bauen / verbessern'], harvest:['Собрать урожай','Зібрати врожай','Harvest','Zbierz plony','Ernten'], cottage:['Участок','Ділянка','Plot','Działka','Grundstück'], farm:['Ферма','Ферма','Farm','Farma','Bauernhof'], castle:['Замок','Замок','Castle','Zamek','Burg'], joke:['Гусь украл шляпу мэра. Награда за молчание: 3 золота.','Гусак вкрав капелюх мера. Нагорода за мовчання: 3 золота.','A goose stole the mayor’s hat. Hush money: 3 gold.','Gęś ukradła kapelusz burmistrza. Za milczenie: 3 złota.','Eine Gans stahl den Hut des Bürgermeisters. Schweigegeld: 3 Gold.'], contest:['Конкурс тыкв','Конкурс гарбузів','Pumpkin contest','Konkurs dyń','Kürbiswettbewerb'], dead:['Ты умер. Даже драконы смеются.','Ти помер. Навіть дракони сміються.','You died. Even dragons laugh.','Nie żyjesz. Nawet smoki się śmieją.','Du bist tot. Sogar Drachen lachen.']});
 const cities=[['Центральный город','Центральне місто','Central City','Miasto centralne','Zentralstadt'],['Западный город','Західне місто','Western City','Miasto zachodnie','Weststadt'],['Южный город','Південне місто','Southern City','Miasto południowe','Südstadt'],['Северный город','Північне місто','Northern City','Miasto północne','Nordstadt'],['Восточный город','Східне місто','Eastern City','Miasto wschodnie','Oststadt']];
 s.place=s.place||'square';s.property=s.property||0;s.smith=s.smith||0;s.sp=s.sp||0;s.dead=s.dead||false;s.jobs=s.jobs??5;s.harvest=s.harvest??-1;s.contest=s.contest??-1;
 function go(k){s.room='';if(k==='square'&&s.place!=='square'){s.visits=(s.visits||0)+1;if(s.squareNews?.seen)delete s.squareNews;if(s.squareNews?.zone===s.zone)s.squareNews.seen=true} s.place=k;s.msg=k;s.detail=''}
@@ -2902,6 +2924,8 @@ change|Сменить роль|Змінити роль|Change role|Zmień rolę|
 `.trim().split('\n').reduce((o,row)=>{const [k,...a]=row.split('|');o[k]=a;return o},{})
 const pt57=k=>partyText[k][+L.value]
 const role57=r=>r<3?roles[r][0]+' '+words(...roles[r].slice(1)):['📖','🌿','♫'][r-3]+' '+pt57('role'+r)
+const hireWins118=[4,6,8,12,20,30]
+const hireLimit118=()=>hireWins118.filter(k=>s.k>=k).length
 const team57=()=>s.crew.concat(s.kin57.filter(Boolean))
 function eligible57(i,r){
  const c=s.children[i]
@@ -2978,12 +3002,14 @@ function expeditions(){
  parent.append(b)
  }
  function line(v,parent=panel){const p=document.createElement('p');p.textContent=v;parent.append(p)}
- if(access64('hire')&&s.crew.length<6)for(let i=0;i<3;i++){
+ if(access64('hire')&&s.crew.length<hireLimit118())for(let i=0;i<3;i++){
  add(pt57('hire')+' · '+role57(i)+' · 30 ⬡ · '+effect57({role:i,lv:1}),()=>{
- if(!access64('hire')||s.g<30||s.crew.length>=6)return
+ if(!access64('hire')||s.g<30||s.crew.length>=hireLimit118())return
  s.g-=30;s.crew.push({name:names[s.crew.length],role:i,lv:1,xp:0,trip:null})
- },s.g<30||s.crew.length>=6,panel,'hire57'+i)
+ },s.g<30||s.crew.length>=hireLimit118(),panel,'hire57'+i)
  }
+ if(access64('hire')&&s.crew.length===hireLimit118()&&s.crew.length<hireWins118.length)
+  line(pt57('hire')+' +1 · '+rank64(hireWins118[s.crew.length]))
  const active=companion57()
  for(const h of team){
  const box=document.createElement('section'),slot=h.role<3?s.crew.indexOf(h):6+s.kin57.indexOf(h)
@@ -3027,7 +3053,9 @@ function expeditions(){
   const help=document.createElement('details'),label=document.createElement('summary')
   help.className='wide taproom partyGuide'
   label.textContent=active?'✦ '+active.name+' · '+effect57(active):t('details')
-  help.append(label);line(pt57('guide')+' · '+s.crew.length+'/6 · '+ft('family')+' '+s.kin57.filter(Boolean).length+'/2',help)
+  const limit=hireLimit118(),next=hireWins118[Math.max(limit,s.crew.length)]
+  help.append(label);line(pt57('guide')+' · '+s.crew.length+'/'+Math.max(s.crew.length,limit)+' · '+ft('family')+' '+s.kin57.filter(Boolean).length+'/2',help)
+  if(next&&limit!==s.crew.length)line(pt57('hire')+' +1 · '+rank64(next),help)
   panel.append(help)
  }
  const pending=team.filter(h=>h.trip?.done).map(h=>[h,h.trip])
@@ -3803,7 +3831,7 @@ function interact(k){
 }
 $('folk').onclick=e=>{const b=e.target.closest('button[data-social]');if(b&&!b.disabled)interact(b.dataset.social)}
 function rankBook(rank){
- return '<details class="wide book"><summary>'+t('rank')+' · '+(rank+1)+' / 30'+'</summary>'+milestones.slice(0,rank+1).map((n,i)=>'<div class="line '+(i===rank?'now':'')+'"><span>'+(i<=rank?'✓ ':'')+titles71()[i]+(i?'<small>'+newRank78(i)+'</small>':'')+'</span><b>'+n+'</b></div>').join('')+'</details>'
+ return '<details class="wide book"><summary>'+t('rank')+' · '+(rank+1)+' / 30'+'</summary>'+milestones.slice(0,rank+1).map((n,i)=>'<div class="line '+(i===rank?'now':'')+'"><span>'+(i<=rank?'✓ ':'')+titles71()[i]+'<small>'+[i>=rankFromWins77(unlocks[s.r])?dwelling118(i):'',i?newRank78(i):''].filter(Boolean).join(' · ')+'</small>'+'</span><b>'+n+'</b></div>').join('')+'</details>'
 }
 
 for(const rec of `relics|Усиление снаряжения|Підсилення спорядження|Gear enhancements|Ulepszenia wyposażenia|Ausrüstungsverstärkung
@@ -4495,7 +4523,18 @@ s.litReady=s.litReady===true&&s.beacons<4
 // The egg teaches one expedition skill. Switching pets never rerolls that skill.
 const petGate=[1,3,5,1,3,5,1],petRole163=[0,1,2,0,1,2,0],petView163=[5,6,3,4,0,2,1]
 const storyPet163=()=>[4,6,5,2][s.road15?.pet]
-const petOpen163=i=>Number.isInteger(i)&&i>=0&&i<petGate.length&&((i<4&&s.beacons>=petGate[i])||storyPet163()===i)
+const extraPets118=[[6,6],[12,4],[20,5]]
+const rarityWins118=[0,6,12,20,50,100,200]
+const petGrade118=(wins=s.k)=>Math.max(0,rarityWins118.filter(k=>wins>=k).length-1)
+function petQuality118(wins=s.k){
+ const names=words('Обычный|Необычный|Редкий|Эпический|Легендарный|Мифический|Божественный',
+ 'Звичайний|Незвичайний|Рідкісний|Епічний|Легендарний|Міфічний|Божественний',
+ 'Common|Uncommon|Rare|Epic|Legendary|Mythic|Divine',
+ 'Zwykły|Niezwykły|Rzadki|Epicki|Legendarny|Mityczny|Boski',
+ 'Gewöhnlich|Ungewöhnlich|Selten|Episch|Legendär|Mythisch|Göttlich')
+ return names.split('|')[petGrade118(wins)]
+}
+const petOpen163=i=>Number.isInteger(i)&&i>=0&&i<petGate.length&&((i<4&&s.beacons>=petGate[i])||storyPet163()===i||(s.beacons>=5&&extraPets118.some(([k,id])=>i===id&&s.k>=k)))
 const activePet163=()=>petOpen163(s.familiar)?s.familiar:-1
 const petName163=i=>shortText(s['nick'+i],20)||t('pet'+i)
 function restorePets162(){
@@ -4520,12 +4559,19 @@ const petIcon=i=>art?'<i class="petArt pal163" data-pal="'+petView163[i]+'"></i>
 function pets(){
  if(!s.beacons&&storyPet163()==null)return
  actions.insertAdjacentHTML('beforeend',heading('petList'))
+ const grade=petGrade118(),nextGrade=rarityWins118[grade+1]
+ const rare=extraPets118.find(([k,id])=>k>s.k&&!petOpen163(id))
+ const info=document.createElement('small')
+ info.className='wide'
+ info.textContent=petQuality118()+(nextGrade?' → '+petQuality118(nextGrade)+' ('+titles71()[milestones.indexOf(nextGrade)]+')':'')+
+  (s.beacons>=5&&rare?' · '+t('pet'+rare[1])+' ('+titles71()[milestones.indexOf(rare[0])]+')':'')
+ actions.append(info)
  
  for(const i of [0,3,1,2,4,5,6]){
  if(!petOpen163(i))continue
  const active=s.familiar===i
  const el=document.createElement('button')
- el.className='wide familiar';el.dataset.id='pet'+i;el.setAttribute('aria-pressed',String(active))
+ el.dataset.rarity118=String(petGrade118());el.className='wide familiar';el.dataset.id='pet'+i;el.setAttribute('aria-pressed',String(active))
  const xp=s.famXP[i]||0
  el.innerHTML=petIcon(i)+'<span><b>'+(active?'✓ ':'')+(pubText('nick'+i)||t('pet'+i))+'</b><small>'+petText(i)+' · '+t('level')+' '+petLv(i)+' · '+(xp===60?'MAX':xp%15+'/15 XP')+'</small><em>'+t(active?'unequip':'follow')+'</em></span>'
  el.onclick=()=>{if(s.place==='crew'&&!s.dead&&!s.e&&petOpen163(i)&&Array.from(actions.children).includes(el)){s.familiar=active?-1:i;render()}}
@@ -4677,18 +4723,18 @@ function witness16(i){
  return ''
 }
 // Camp growth is independent of combat stats. Previously built homes remain intact.
-const stages16=[1,2,4,8,14,23,36]
+
 function groundwork16(a){
  return a.chapter+bitCount(a.trials)+(a.treks||0)+Math.min(7,a.care||0)+Math.floor(soul16().wins/4)+Math.min(10,s.k)+soul16().choices.length
 }
 function workshop16(){
  const camp=s.road15
- if(!camp||camp.home<1)return
+ if(!camp||profileHome116()<1)return
  const a=soul16(),names=['Ліхтарі на стежці','Герб над дверима','Вежа зоряних карт'],prices=[90,240,560]
  const i=a.craft||0
  if(i>=3)return
  const cost=prices[i]
- if(!s.w||!s.a||s.g<cost+60||camp.home<[1,3,5][i])return
+ if(!s.w||!s.a||s.g<cost+60||profileHome116()<[1,3,5][i])return
  const box=put65(actions,'details','');box.className='wide journal16'
  put65(box,'summary','Майстерня табору · '+names[i])
  put65(box,'small','Лише для оздоблення табору. Запас 60 ⬡ залишиться на лікування та дорогу.')
@@ -4702,7 +4748,7 @@ function trek16(a,note,say,act,page,log){
  if(!trip){
   say(en172('Донеси ліхтар до вежі за 6 переходів. Збери хоча б 4 зорі. Якщо вогонь згасне або забракне їжі, доведеться почати спочатку.',"Take the lantern to the tower in six stages. Collect at least four stars. If the flame dies or you run out of food, start again."))
   note(en172('Кожна дія займає один перехід, навіть збір ягід. Спроб стільки, скільки захочеш.',"Each choice takes one stage, even gathering berries. Try as often as you like."))
-  if(a.home<7)note(a.passage16===day?en172('Сьогодні нагорода за маршрут уже твоя.',"You have already claimed today’s trail reward."):en172('За перше проходження сьогодні отримаєш дошку.',"Your first success today earns one plank."))
+  if(built118()<29)note(a.passage16===day?en172('Сьогодні нагорода за маршрут уже твоя.',"You have already claimed today’s trail reward."):en172('За перше проходження сьогодні отримаєш дошку.',"Your first success today earns one plank."))
   act('go16',en172('Запалити ліхтар',"Light the lantern"),()=>{a.trip16={step:0,food:6,fire:2,star:0,seed:day%9};a.reply=''})
  }else{
   note(en172('Перехід ',"Stage ")+(trip.step+1)+en172('/6 · харчі ',"/6 · food ")+trip.food+en172(' · вогонь '," · flame ")+trip.fire+en172(' · зорі '," · stars ")+trip.star+'/4')
@@ -4733,7 +4779,7 @@ function trek16(a,note,say,act,page,log){
     const win=trip.star>=4
     a.reply=win?en172('Ліхтар досі горить. Варта впізнає зоряний знак і відчиняє браму.',"The lantern is still burning. The guard recognises the stars and opens the gate."):en172('Брама не відчинилася. Наступного разу двічі обери дію, що дає зорі.',"The gate stays shut. Collect four stars next time.")
     if(win&&a.passage16!==day){
-     a.passage16=day;a.treks=(a.treks||0)+1;if(a.home<7){a.build++;a.reply+=en172(' +1 дошка'," +1 plank")}
+     a.passage16=day;a.treks=(a.treks||0)+1;if(built118()<29){a.build++;a.reply+=en172(' +1 дошка'," +1 plank")}
      log(a.reply)
     }
     delete a.trip16
@@ -5447,20 +5493,160 @@ function tablePage(title){
  add('button','×','tableClose',()=>{box.close();render()}).setAttribute('aria-label',t('close'))
  return add
 }
-// The same soul crosses lives. No combat, economy, clock or ranking writes.
-const costs15=[1,2,4,7,10,14,20]
+// Exact dwelling tiers are separate from the eight legacy save/portrait stages.
+const oldHomes118=[0,1,4,5,10,13,14,17]
+const oldProperty118=[0,4,5,12]
+const built118=()=>{
+ const a=s.road15
+ const exact=Number.isInteger(a?.tier118)&&a.tier118>=0&&a.tier118<30?a.tier118:0
+ return Math.max(rankFromWins77(unlocks[s.r]),exact,oldHomes118[home167()],oldProperty118[s.property]||0,oldProperty118[s.held110?.property]||0)
+}
+function homeTier118(){return Math.min(rankIndex(),built118())}
+function stage118(tier){return oldHomes118.filter(n=>n<=tier).length-1}
+function profileHome116(){return stage118(homeTier118())}
+function visibleTier118(rank,stage,tier){
+ const index=Number.isInteger(tier)&&tier>=0&&tier<=29?tier:oldHomes118[stage]??0
+ return Math.max(0,Math.min(rank,index,29))
+}
+const dwellingNames118=[
+ 'Намет|Табір|Курінь|Халупа|Хатина|Дерев’яний дім|Дім із подвір’ям|Укріплена садиба|Кам’яний дім|Лицарська вежа|Маєток|Укріплений маєток|Малий замок|Фортеця|Великий замок|Княжий палац|Цитадель|Королівський палац|Імператорський палац|Власна столиця|Зала героїв|Драконяча твердиня|Драконяча цитадель|Обитель легенд|Вічний палац|Священний храм|Небесний палац|Небесне місто|Власний вимір|Власний світ',
+ 'Намет у гаю|Лісовий табір|Курінь із гілок|Прихисток друїда|Хатина в корінні|Дім під кроною|Квітуче подвір’я|Садиба з живоплотом|Дім із білого каменю|Вежа плюща|Маєток лотоса|Маєток тернів|Замок у гаю|Лісова фортеця|Замок Вітрів|Палац джерел|Цитадель гаїв|Палац королеви лісу|Палац тисячі крон|Столиця дібров|Зала предків|Твердиня крил|Цитадель лісових драконів|Обитель зірок|Палац вічної весни|Храм першого дерева|Палац світляків|Місто над кронами|Сад між світами|Світ Дерева життя',
+ 'Намет біля скелі|Гірський табір|Кам’яний навіс|Житло рудокопа|Хатина коваля|Дім із бруса|Двір із кузнею|Садиба за частоколом|Гранітний дім|Рунна вежа|Маєток майстра|Маєток за валом|Замок клану|Гірська фортеця|Замок залізних брам|Палац під горою|Мідна цитадель|Тронна зала гір|Палац семи кланів|Столиця надр|Чертог майстрів|Твердиня вогню|Цитадель мідного дракона|Обитель рун|Палац вічної кузні|Храм каменю|Палац на вершині|Місто небесних кузень|Кузня світів|Світ першої іскри',
+ 'Намет зі шкур|Степовий табір|Курінь мисливця|Хижа кочівника|Хатина зі шкур|Дім із колод|Двір мисливця|Садиба з палісадом|Дім із базальту|Вартова вежа|Двір вождя|Маєток клану|Замок у степу|Фортеця орди|Замок Великого Кола|Палац ватажка|Цитадель іклів|Палац орди|Палац усіх племен|Столиця степів|Зала вождів|Твердиня кігтя|Цитадель червоного дракона|Обитель пращурів|Палац вічного полювання|Храм духів|Палац грому|Місто на вітрах|Вимір предків|Світ вільних племен',
+ 'Намет на попелі|Табір біля жерла|Курінь із кісток|Хижа біса|Хатина над лавою|Обпалений дім|Двір із жаровнями|Садиба шипів|Обсидіановий дім|Вежа вугілля|Маєток жару|Маєток за ровом|Замок іскор|Пекельна фортеця|Замок багряних брам|Палац князя вогню|Цитадель попелу|Палац полум’я|Палац дев’яти кіл|Столиця безодні|Зала вогняних душ|Твердиня вогнекрила|Цитадель чорного дракона|Обитель тіней|Палац вічного жару|Храм безодні|Палац затемнення|Місто вогняних зірок|Вимір полум’я|Світ первісного вогню',
+ 'Намет біля склепу|Нічний табір|Курінь у тумані|Хижа сторожа|Похмура хатина|Дім під місяцем|Готичний дім із двором|Садиба за частоколом|Дім із чорного каменю|Стара кам’яна вежа|Маєток зі склепом|Маєток за брамою|Вампірський замок|Фортеця ночі|Замок кривавих троянд|Княжий палац тіней|Цитадель сутінків|Палац вічної ночі|Багряний палац|Столиця вічних|Зала безсмертних|Твердиня нічних крил|Цитадель кривавого дракона|Обитель мороку|Палац вічного місяця|Храм нічного сонця|Палац затемнення|Місто над туманом|Вимір сутінків|Царство вічної темряви',
+ 'Tent|Camp|Lean-to|Shack|Cottage|Timber house|House with a yard|Fortified homestead|Stone house|Knight’s tower|Manor|Fortified estate|Small castle|Fortress|Great castle|Princely palace|Citadel|Royal palace|Imperial palace|Capital|Hall of heroes|Dragon stronghold|Dragon citadel|Hall of legends|Eternal palace|Sacred temple|Celestial palace|Sky city|Private realm|Your own world'
+].map(row=>row.split('|'))
+function residence118(race,rank,stage,tier){
+ return (dwellingNames118[+L.value===2?6:race]||dwellingNames118[0])[visibleTier118(rank,stage,tier)]
+}
+const dwelling118=(tier=homeTier118())=>residence118(s.r,tier,stage118(tier),tier)
+const planks118=[0,1,1,1,2,2,2,3,3,3,4,4,5,5,6,6,7,8,8,9,10,11,12,13,14,15,16,18,20,24]
+function construction118(a,add,act,note){
+ const u=en172,built=built118(),tier=homeTier118(),rank=rankIndex(),names=titles71()
+ const box=add('div','');box.className='build161 project118'
+ const info=(v,tag='small')=>add(tag,v,null,null,box)
+ if(tier===29){info(u('Твій світ створено','Your world is complete'),'b');return}
+ const target=tier+1,cost=planks118[target],need=target+Math.floor(target/3),progress=groundwork16(a)
+ info(dwelling118(target),'b')
+ info(names[target]+' · '+t('wins')+' '+Math.min(s.k,milestones[target])+'/'+milestones[target])
+ if(built>tier){
+  info(u('Збудовано раніше. Відкриється без доплати.','Already built. Unlocks at no additional cost.'))
+  if(built>target)info(u('Збережено «','Saved “')+dwelling118(built)+u('». Повернеться зі званням «','”. Restored at “')+names[built]+u('» (','” (')+milestones[built]+').')
+  return
+ }
+ const bar=add('progress','',null,null,box)
+ bar.max=cost;bar.value=Math.min(cost,a.build);bar.setAttribute('aria-label',u('Дошки','Planks'))
+ info(u('Дошки ','Planks ')+a.build+'/'+cost+' · '+u('Розвиток ','Progress ')+Math.min(progress,need)+'/'+need)
+ if(a.build<cost)info(u('Дошки дають за пригоди, новини й перемоги в мінііграх.','Earn planks through stories, news and mini-games.'))
+ if(progress<need)info(u('Розвиток дають розділи, випробування й кожні 4 перемоги в лісі.','Chapters, trials and every four forest wins add progress.'))
+ if(target<=rank&&a.build>=cost&&progress>=need)act('build',u('Збудувати · ','Build · ')+dwelling118(target)+' · −'+cost,()=>{
+  if(s.road15!==a||built118()!==tier||rankIndex()<target||a.build<cost||groundwork16(a)<need)return
+  a.build-=cost;a.tier118=target;a.home=stage118(target);a.reply=u('Збудовано · ','Built · ')+dwelling118(target)
+ })
+}
+
+// Local settlement. A household can issue one order per game day.
+// Housing determines which infrastructure is active. Never delete stored
+// residents or supplies when the current title or dwelling is lower.
+const districts118=[
+ [0,'Вогнище','Campfire'],[1,'Спільний казан','Camp kitchen'],[2,'Сушарня трав','Herb racks'],
+ [3,'Ятка на узбіччі','Wayside stall'],[4,'Гончарня','Pottery'],[6,'Коптильня','Smokehouse'],
+ [8,'Сад і пасіка','Orchard and apiary'],[12,'Лісопильня','Sawmill'],[16,'Стайні','Stables'],
+ [24,'Ковальський двір','Smithy yard'],[40,'Сільський торг','Village market'],[65,'Водяний млин','Watermill'],
+ [90,'Квартал ткачів','Weavers’ quarter'],[140,'Оборонний мур','Town wall'],[220,'Купецька гавань','Merchant harbour'],
+ [350,'Княжа скарбниця','Princely treasury'],[500,'Верхній посад','High borough'],[750,'Королівська рада','Royal council'],
+ [1200,'Імперські верфі','Imperial shipyards'],[1800,'Столична біржа','Capital exchange'],[2600,'Академія героїв','Heroes’ academy'],
+ [3700,'Майстерні луски','Scale workshops'],[5000,'Причал драконів','Dragon landing'],[7500,'Архів легенд','Archive of legends'],
+ [10000,'Джерело вічності','Everlasting spring'],[16000,'Сад оракулів','Garden of oracles'],[25000,'Небесна кузня','Celestial forge'],
+ [40000,'Місто над хмарами','City above the clouds'],[65000,'Брама світів','Gate of worlds'],[100000,'Колиска життя','Cradle of life']
+]
+const routes118=[[3,'В’ючний віслюк','Pack donkey'],[6,'Віз','Cart'],[9,'Кінний обоз','Wagon train'],[12,'Річкова баржа','River barge'],[16,'Флотилія','Flotilla'],[21,'Драконячий караван','Dragon caravan'],[26,'Небесні вітрила','Sky sails'],[28,'Портал','Portal']]
+function settlementView118(){
+ const tier=Math.min(rankIndex(),safeCount(homeTier118())),[cap,ua,en]=districts118[tier]
+ const data=s.road15?.village118||{},day=s.day
+ const people=Math.min(100000,safeCount(data.people)),stock=Math.min(32,safeCount(data.stock))
+ const active=Math.min(cap,people),room=3+tier
+ const routes=routes118.filter(row=>row[0]<=tier),ship=routes.at(-1)
+ const edict=tier>=10&&data.until>day&&data.until<=day+3?safeCount(data.edict):0
+ const world=tier===29?safeCount(data.world):0
+ const crews=cap?Math.ceil(active*routes.length/cap):0
+ const gather=Math.max(0,Math.min(room-stock,2+crews+(edict===1?2:0)+(world===1?2:0)))
+ const cost=1+Math.floor(tier/10)
+ const settle=Math.min(cap-active,Math.ceil(cap/7)*(edict===2?2:1))
+ const load=Math.min(stock,crews),unit=2+Math.floor(tier/9)+(edict===3?1:0)+(world===2?1:0)
+ return {tier,cap,landmark:en172(ua,en),people,active,room,stock,day,ship,routes,edict,world,gather,cost,settle,load,unit,worked:data.day>=day}
+}
+function settlementLabel118(){
+ const v=settlementView118()
+ return en172('Поселення','Settlement')+' · '+v.landmark+' ›'
+}
+function settlement118(parent,add,act,note){
+ const a=s.road15,original=a.village118,v=settlementView118(),u=en172
+ const {tier,cap,landmark,people,active,room,stock,day,ship,routes,edict,world,gather,cost,settle,load,unit,worked}=v
+ const row=add('div','',null,null,parent);row.className='build161'
+ const info=label=>add('small',label,null,null,row)
+ add('b',landmark,null,null,row)
+ if(cap){
+  const label=u('Жителі','Residents')+' '+active+'/'+cap
+  const bar=add('progress','',null,null,row);bar.max=cap;bar.value=active;bar.setAttribute('aria-label',label)
+  info(label+(people>active?u(' · у резерві ',' · reserve ')+(people-active):''))
+ }
+ info(u('Припаси ','Supplies ')+stock+'/'+room+' · '+s.g+' ⬡')
+ if(ship)info(u(ship[1],ship[2])+u(' · до ',' · up to ')+routes.length+u(' од. за рейс',' per trip'))
+ const order=(id,label,changes,gold=0)=>{
+  act('village'+id,label,()=>{
+   if(s.road15!==a||a.page!=='village118'||day!==s.day||original!==a.village118||tier!==settlementView118().tier)return
+   a.village118={...original,...changes}
+   if(gold)s.g+=gold
+  })
+ }
+ if(tier===29){
+  if(!world){
+   note(u('Сотвори свій світ. Його природа залишиться з тобою.','Create your world. Its nature is permanent.'))
+   order('Dawn',u('Світ світанку · +2 до збору','Dawn world · +2 per harvest'),{world:1})
+   order('Stars',u('Зоряний світ · +1 ⬡ за одиницю товару','Starlit world · +1 ⬡ per unit sold'),{world:2})
+  }else info(world===1?u('Світ світанку · збір +2','Dawn world · harvest +2'):u('Зоряний світ · ціна +1 ⬡','Starlit world · price +1 ⬡'))
+ }
+ if(tier>=10&&active){
+  const edicts=[u('Комори · збір +2','Granaries · harvest +2'),u('Відкриті брами · вдвічі більше новоселів','Open gates · double settlers'),u('Мито · ціна +1 ⬡','Tolls · price +1 ⬡')]
+  if(edict)info(edicts[edict-1]+u(' · днів ',' · days ')+(original.until-day))
+  else{
+   note(u('Рада обирає одну ухвалу на три ігрові дні. Денне доручення залишиться.','Choose one policy for three game days. This does not use your daily order.'))
+   edicts.forEach((label,i)=>{if(i!==1||settle)order('Council'+i,label,{edict:i+1,until:day+3})})
+  }
+ }
+ if(worked){
+  const result=original.kind===1?u('Зібрано припасів','Supplies gathered'):original.kind===2?u('Прибуло жителів','New residents'):u('Дохід від торгівлі','Trade income')
+  note(result+' +'+safeCount(original.amount)+(original.kind===3?' ⬡':'')+u('. Нове доручення наступного ігрового дня.','. Next order tomorrow in game.'))
+ }else{
+  note(u('Одне доручення на ігровий день. Ходи не витрачаються.','One order per game day. No turns spent.'))
+  if(gather)order('Gather',u('Зібрати припаси','Gather supplies')+' +'+gather,{stock:stock+gather,day,kind:1,amount:gather})
+  if(settle&&stock>=cost)order('Invite',u('Прийняти жителів','Welcome residents')+' +'+settle+u(' · припаси −',' · supplies −')+cost,{stock:stock-cost,people:people+settle,day,kind:2,amount:settle})
+  else if(settle)note(u('Для новоселів потрібно припасів · ','Supplies needed to settle · ')+cost)
+  if(load)order('Trade',u('Продати припаси −','Sell supplies −')+load+' · +'+load*unit+' ⬡',{stock:stock-load,day,kind:3,amount:load*unit},load*unit)
+ }
+ if(tier<3)note(u('Збудуй табір для перших жителів. Торгівля відкриється з житлом Найманця.','Build a camp for your first residents. Trade starts at a Mercenary dwelling.'))
+ else if(!active)note(u('Прийми жителів, щоб возити товари на продаж.','Welcome residents to start trading.'))
+ if(tier<29){
+  const [limit,ua,en]=districts118[tier+1]
+  note(u('Далі · ','Next · ')+u(ua,en)+u(' · місць ',' · capacity ')+limit)
+ }
+ act('VillageBack',u('‹ До житла','‹ Back to residence'),()=>{a.page='camp';a.reply=''})
+}
+
 function home167(){
  const level=s.road15?.home
  return Number.isInteger(level)&&stages15[level]?level:0
 }
-function campPic15(el,r,level){
- const [image,size,pos]=view15(r,level)
+function campPic15(el,r,level,rank=rankIndex(),tier){
+ const [image,size,pos]=homeScene118(r,visibleTier118(rank,level,tier))
  el.className='camp15';el.dataset.hour=phaseAt(hour79());el.dataset.sky=climate();el.style.backgroundImage=image;el.style.setProperty('--scale15',size);el.style.setProperty('--point72',pos)
 }
 const en172=(ua,en)=>+L.value===2?en:ua
 const text172=k=>+L.value===2?(english172[k]||k):k
 const english172={"Намет":"Tent","Табір":"Camp","Хатина":"Cottage","Дім":"Home","Маєток":"Estate","Фортеця":"Fortress","Замок":"Castle","Королівство":"Kingdom","Ворон":"Raven","Вовченя":"Wolf cub","Бісеня":"Imp","Дракончик":"Hatchling","Рудий кіт":"Ginger cat","Сірий вовк":"Grey wolf","Сипуха":"Barn owl","Розбите колесо":"The broken wheel","Ключ без дверей":"A key without a door","Гість у шкаралупі":"A guest in a shell","Шість відбитків":"Six impressions","Податок на чудеса":"A tax on miracles","Брама без варти":"The unguarded gate","У книзі мешканців притулку бракує одного підпису. Поряд із порожнім рядком стоїть твоє ім’я.":"One signature is missing in the shelter register. The empty line bears your name.","Розписатися в книзі":"Sign the register","Писар звіряє підпис зі старим записом. «Збігається. За сто років почерк анітрохи не змінився».":"The clerk compares the signatures. “A century later and your handwriting hasn’t changed.”","Дуб шепоче ім’я того, хто вирізав першу руну. Воно твоє.":"The oak whispers the name of the first rune carver. Your name.","Відповісти дубові":"Answer the oak","З коріння виринає ключ від саду, який ти колись посадив у чужій подобі.":"A key rises from the roots. You planted this garden in another life.","Коваль ніяк не може підвісити печатку. У ланцюжку бракує однієї ланки.":"The smith needs one more link to hang the seal.","Викувати відсутню ланку":"Forge the missing link","Майстер упізнає твій удар молота й повертає родове тавро.":"The smith remembers your hammer stroke and returns the family stamp.","Старий барабан скликає загін, який присягав тобі в іншому житті.":"An old drum summons those who swore loyalty to you in another life.","Вибити ритм перемир’я":"Play the truce rhythm","На другому березі відповідають тим самим ритмом. Обидва загони пропускають дітей до переправи.":"The far bank answers in kind. Both sides let the children cross.","Побачивши роги, священник збирає валізу. «Знов перевірка знизу?»":"At the sight of your horns the priest starts packing. “Another inspection from below?”","Попросити старий дзвін для притулку":"Ask for the old bell","Священник дістає стару розписку. «Ви за нього ще сто років тому заплатили. Забирайте вже».":"The priest finds a receipt. “Paid a century ago. Take it.”","Ти не відбиваєшся в озері. Зате з води дивиться колишнє обличчя.":"Your reflection is missing. Another face looks up from the lake.","Показати відображенню мітку":"Show the seal to the reflection","З води піднімається долоня з такою самою міткою. На березі залишається мокра печатка.":"The lake returns the seal.","Твоє зілля врятувало мене в дорозі.":"Your potion saved me on the road.","Досі згадую той вечір у твоїй таверні.":"I still remember that evening.","Ти тримаєш слово. Я пам’ятаю виконане доручення.":"You keep your word.","Без тебе мій віз досі стояв би в багнюці.":"My cart would still be on that bridge without you.","Я пам’ятаю, як ти пішов слідом за злодієм. Колесо довелось лагодити самій.":"I remember you running after the boy.","Ти дав мені другий шанс біля мосту. Тепер я охороняю його.":"You gave me a second chance.","Після тієї ночі у в’язниці я навчився ходити без брязкоту ключів.":"After that night the watch changed.","Твій дзвін досі кличе нас до брами.":"Your bell still calls us home.","Під нашою яблунею вже ночують подорожні.":"There is shade under our apple tree."}
-const homeName172=n=>+L.value===2?['Tent','Camp','Cottage','Home','Estate','Fortress','Castle','Kingdom'][n]:stages15[n]
+
 const beast172=n=>+L.value===2?['Wild boar','Carpathian lynx','Giant raven','Brown bear','Antlered spirit','Moss golem','Snow leopard','Crimson griffin','Weaver spider','Ghost owl','Old forest spirit','Obsidian basilisk'][n]:beasts16[n]
 const stages15=['Намет','Табір','Хатина','Дім','Маєток','Фортеця','Замок','Королівство']
 const beasts15=['Ворон','Вовченя','Бісеня','Дракончик']
@@ -5490,23 +5676,27 @@ function caption15(){
  const a=s.road15
  return (text172(scenesRoad15[a?.chapter||0])||en172('Вогні за брамою',"Lights beyond the gate"))+en172(' · без ходів'," · no turns needed")
 }
-function start15(){
+function start15(housing=false){
  if(!tableFree())return
  const box=$('tabletop')
  s.road15??={chapter:0,origin:s.r,forms:1<<s.r,marks:0,home:0,build:0,log:[],trials:0}
- s.road15.page=s.road15.chapter>=6?'camp':'plot'
+ s.road15.page=housing===true||s.road15.chapter>=6?'camp':'plot'
  journey15();if(!box.open)box.showModal()
 }
 function journey15(){
  const a=s.road15,box=$('tabletop')
+ a.trials=safeCount(a.trials)&31;a.marks=safeCount(a.marks)&63
+ if(!Array.isArray(a.log))a.log=[]
+ if(!Number.isInteger(a.chapter)||a.chapter<0||a.chapter>6)a.chapter=0
+ a.forms=(safeCount(a.forms)&63)|(1<<s.r)
  table79=-1
- const add=tablePage(a.page==='camp'?en172('Вогні за брамою',"Lights beyond the gate"):a.page==='walk'?en172('Вільна стежка',"The open trail"):a.page==='book'?en172('Спогади',"Memories"):a.page==='trek16'?en172('Стежка ліхтаря',"The lantern trail"):text172(scenesRoad15[a.chapter]))
+ const add=tablePage(a.page==='village118'?en172('Поселення','Settlement'):a.page==='camp'?en172('Житло','Residence'):a.page==='walk'?en172('Вільна стежка',"The open trail"):a.page==='book'?en172('Спогади',"Memories"):a.page==='trek16'?en172('Стежка ліхтаря',"The lantern trail"):text172(scenesRoad15[a.chapter]))
  box.dataset.screen='road15'
  const note=x=>add('small',x),say=x=>add('p',x)
  const log=x=>{a.log=[x,...a.log].slice(0,12)}
  function act(id,label,fn){
-  add('button',label,'journey'+id,()=>{const day=s.day;clock();if(day!==s.day)return journey15();const before=home167();fn()
-   if(before!==home167()&&['hero','estate'].includes(s.place))render()
+  add('button',label,'journey'+id,()=>{const day=s.day;clock();if(day!==s.day)return journey15();const before=homeTier118();fn()
+   if(before!==homeTier118()&&['hero','estate'].includes(s.place))render()
    if(a.page)journey15();else{saveRoads();if(s.place==='hero'){box.close();render()}else tableMenu()}})
  }
  const page=(id,label)=>act(id,label,()=>{a.page=id;a.reply=''})
@@ -5550,6 +5740,8 @@ function journey15(){
    choice('boat',a.help?en172('Вивезти дітей караваном',"Take the children out by caravan"):en172('Переправити дітей плотом',"Ferry the children across"),()=>{a.guard=false;a.breachDay=s.day;a.breachWins=soul16().wins;log(a.help?en172('Дорога Рути',"Ruta’s road"):en172('Братство ріки',"River fellowship"))})
   }
   page('camp',en172('До табору · Дошки у запасі — ',"Camp · Planks in store — ")+a.build)
+ }else if(a.page==='village118'){
+  settlement118(box,add,act,note)
  }else if(a.page==='book'){
   if(a.pet!=null&&activePet163()>=0)note(petName163(s.familiar)+' · '+[en172('показує шлях у лісі',"shows the forest path"),en172('винюхує прохід у руїнах',"sniffs out a passage"),en172('бачить хитрощі на тренуванні',"spots feints in training"),en172('відгадує загадки привидів',"solves ghost riddles")][a.pet])
   for(const i of [0,1,11])if(recall15(i))note(pname(i)+' · '+recall15(i))
@@ -5584,14 +5776,22 @@ function journey15(){
   }
   page('camp',en172('‹ До табору',"‹ Back to camp"))
  }else{
-  const cost=costs15[a.home]
+  a.build=safeCount(a.build)
   if(art){
-   const el=add('div','');campPic15(el,s.r,home167())
+   const el=add('div','');campPic15(el,s.r,profileHome116(),rankIndex(),homeTier118())
    if(s.soul16?.craft){el.dataset.craft16=s.soul16.craft;el.textContent=['','✧    ✦    ✧','✧    ♜    ✧','✧    ♜    ✧    ✵'][s.soul16.craft]}
   }
   const age=bitCount(a.trials)+(a.care||0)
   const buddy=activePet163()
-  note(text172(stages15[home167()])+(buddy<0?'':' · '+petName163(buddy)+(a.pet==null?'':' · '+(age<2?en172('знайомство',"getting acquainted"):age<6?en172('слідопит',"tracker"):en172('вірний провідник',"faithful guide"))))).className='campMeta'
+  note(dwelling118()+(buddy<0?'':' · '+petName163(buddy)+(a.pet==null?'':' · '+(age<2?en172('знайомство',"getting acquainted"):age<6?en172('слідопит',"tracker"):en172('вірний провідник',"faithful guide"))))).className='campMeta'
+  page('village118',settlementLabel118())
+  construction118(a,add,act,note)
+  const route=add('details','');route.className='campStory161'
+  add('summary',en172('Житло за званнями','Housing by title')+' · '+t(races[s.r]),null,null,route)
+  for(let i=rankFromWins77(unlocks[s.r]);i<30;i++){
+   const label=(i===homeTier118()?'◆ ':i<=built118()?'✓ ':'')+milestones[i]+' · '+titles71()[i]+' — '+dwelling118(i)
+   add(i===homeTier118()?'b':'small',label,null,null,route)
+  }
   if(a.pet!=null&&buddy<0)note(en172('Щоб отримувати підказки, візьми супутника в «Загоні».',"Choose a companion in Party for hints."))
   if(a.chapter<6)page('plot',en172('Продовжити · ',"Continue · ")+text172(scenesRoad15[a.chapter]))
   if(a.reply)say(a.reply)
@@ -5601,22 +5801,6 @@ function journey15(){
     a.fed=s.day;a.care=(a.care||0)+1;a.reply=animal+en172(' тепер довіряє тобі більше.'," trusts you now.")
    })
   }
-  const progress=groundwork16(a)
-  if(cost){
-   const block=add('div','');block.className='build161'
-   add('b',text172(stages15[a.home+1])+en172(' · Дошки '," · Planks ")+a.build+'/'+cost,null,null,block)
-   const bar=add('progress','',null,null,block);bar.max=cost;bar.value=Math.min(cost,a.build);bar.setAttribute('aria-label',en172('Дошки для будівництва',"Building supplies"))
-   const info=x=>add('small',x,null,null,block)
-   if(a.build<cost){
-    const left=3-(a.woodDay===s.day?a.paid||0:0)
-    if(a.trials!==31)info(en172('За кожне нове випробування на Вільній стежці дають дошку.',"Earn a plank for each new trial."))
-    if(left)info(en172('По дошці за перемогу в мінііграх. На сьогодні лишилося ',"Win games to earn up to three planks per game day.")+left+'.')
-    else if(a.passage16!==s.day)info(en172('Обери «Стежку ліхтаря» і дістанься вежі, щоб отримати ще одну дошку.',"Follow the lantern trail for another plank."))
-    else if(a.trials===31)info(a.chapter<6?en172('Продовж історію, щоб отримати дошку.',"Continue the story to earn planks."):en172('Нові завдання й нагороди за ігри з’являться наступного ігрового дня.',"More tasks and rewards tomorrow."))
-   }
-   if(progress<stages16[a.home])info(en172('Розвиток ',"Progress ")+progress+'/'+stages16[a.home]+en172('. +1 за нове випробування, розділ або 4 перемоги в лісі.',". +1 per new trial, chapter or four forest victories."))
-  }
-  if(a.build>=cost&&progress>=stages16[a.home])act('build',en172('Збудувати · ',"Build · ")+text172(stages15[a.home+1])+en172(' · дощок '," · planks ")+cost,()=>{a.build-=cost;a.home++;a.reply=en172('Будівництво завершено!',"Construction complete!")})
   if(a.chapter>=4&&!(a.marks&1<<s.r)){
    say(text172(forms15[s.r][0]));act('echo',text172(forms15[s.r][1]),()=>{a.marks|=1<<s.r;a.reply=text172(forms15[s.r][2]);log(a.reply)})
   }
@@ -5632,7 +5816,7 @@ function journey15(){
    if(s.day===a.breachDay&&soul16().wins<(a.breachWins||0)+4)note(en172('Крук поки не готовий говорити. Дай йому добу або здобудь 4 перемоги в лісі.',"Kruk needs more time."))
    act('rival',en172('Провести караван в обхід',"Escort the caravan"),()=>{a.rival=true;a.rivalDay=s.day;a.reply=en172('Сьогодні караван у безпеці. Крук зник у тумані.',"Today’s caravan has departed.")})
   }
-  if(a.newsDay!==s.day){say(event[0]);if(a.home<7)note(en172('За будь-який вибір отримаєш дошку.',"Either choice earns one plank."));for(let i=1;i<=2;i++)act('news'+i,event[i],()=>{a.lastDay=a.newsDay=s.day;if(a.home<7)a.build++;a.decision=event[i+2];log(a.decision);a.reply=a.decision+(a.home<7?en172(' +1 дошка'," +1 plank"):'')})}
+  if(a.newsDay!==s.day){say(event[0]);if(built118()<29)note(en172('За будь-який вибір отримаєш дошку.',"Either choice earns one plank."));for(let i=1;i<=2;i++)act('news'+i,event[i],()=>{a.lastDay=a.newsDay=s.day;if(built118()<29)a.build++;a.decision=event[i+2];log(a.decision);a.reply=a.decision+(built118()<29?en172(' +1 дошка'," +1 plank"):'')})}
   page('walk',en172('Вільна стежка · Випробування ',"Open trail · Trials ")+bitCount(a.trials)+'/5')
   if(a.chapter===6&&a.marks===63)note(en172('✦ Шість облич, одна душа · усі народи визнали варту брами.',"✦ Six faces, one soul"))
   page('book',en172('Спогади · Печатки ',"Memories · Seals ")+bitCount(a.marks)+'/6')
@@ -5723,7 +5907,7 @@ function tableWin(i,round){
  if(!round||round!==(i>=2?s.hobbyRounds[i]:i?s.runesGame:s.pairsGame))return
  clock()
  s.tableWins[i]++
- const camp=s.road15,wood=camp&&camp.home<7&&(camp.woodDay!==s.day||camp.paid<3)
+ const camp=s.road15,wood=camp&&built118()<29&&(camp.woodDay!==s.day||camp.paid<3)
  if(wood){camp.build++;camp.paid=camp.woodDay===s.day?camp.paid+1:1;camp.woodDay=s.day}
  if(!round.helped&&(!s.tableBest[i]||round.steps<s.tableBest[i]))s.tableBest[i]=round.steps
  const paid=tablePaid()
@@ -5859,9 +6043,12 @@ function rankGoal75(){
 }
 function rewards75(k){
  const items=[t('scale')+' +1'],i=milestones.indexOf(k)
- if(i>0)items.push(titles71()[i],newRank78(i))
+ if(i>0)items.push(titles71()[i],newRank78(i),dwelling118(i))
  if(unlocks.includes(k))items.push(t('race')+' · '+t(races[unlocks.indexOf(k)]))
  items.push(...Object.keys(gate64).filter(id=>gate64[id]===k).map(unlockLabel64))
+ if(hireWins118.indexOf(k)>0)items.push(pt57('hire')+' ×'+(hireWins118.indexOf(k)+1))
+ if(rarityWins118.indexOf(k)>0)items.push(t('petList')+' · '+petQuality118(k))
+ if(i>0&&visualRanks111.includes(i))items.push(t('armory')+' · '+words('Новый облик','Новий вигляд','New look','Nowy wygląd','Neuer Look'))
  if(inns64.slice(1).includes(k))items.push(t('tavern')+' ×'+(inns64.indexOf(k)+1))
  return items.join(' · ')
 }
@@ -6148,7 +6335,7 @@ D.tasks=labels62.log
 D.trade=labels62.shops
 D.wild=labels62.trail
 // Only dragon titles grant new economic and social systems. Hold legacy purchases until their title returns.
-const gate64={cottage:1,banking:1,starShop:1,ring:2,dungeon:2,temper:2,farm:3,crateBuy:3,hire:4,locals:4,own:5,fair:5,seals:0,meet:6,events:7,wagon:8,festivals:8,castle:10,clan:14}
+const gate64={cottage:1,banking:1,starShop:1,ring:2,dungeon:2,temper:2,farm:3,crateBuy:3,hire:4,locals:4,own:5,fair:5,seals:0,meet:6,events:7,wagon:8,festivals:8,castle:16,clan:14}
 const inns64=[5,8,12,16,20]
 const reached64=n=>Number.isInteger(n)&&milestones[rankIndex()]>=n
 function access64(id){
@@ -6170,15 +6357,15 @@ function ranks110(){
   if(best>0&&locked(best)){vault[key]=best;s[key]=allowedTier()}
   else if(vault[key]){s[key]=best;delete vault[key]}
  }
- const limit=s.k>=10?3:s.k>=3?2:s.k>=1?1:0
+ const limit=s.k>=gate64.castle?3:s.k>=3?2:s.k>=1?1:0
  const owned=Math.max(s.property,vault.property||0)
  if(owned>limit){vault.property=owned;s.property=limit}
  else if(vault.property){s.property=owned;delete vault.property}
  hold(3,{pens:0,farmHand:false,pitHand:false,mineLv:0},s.pens||s.farmHand||s.mineLv||s.pitHand)
  hold(3,{beds:[null,null,null,null]},s.beds.some(Boolean))
- if(s.k<10&&s.beds.slice(2).some(Boolean)){
+ if(s.k<gate64.castle&&s.beds.slice(2).some(Boolean)){
   vault.backBeds=s.beds.splice(2,2,null,null)
- }else if(s.k>=10&&vault.backBeds){
+ }else if(s.k>=gate64.castle&&vault.backBeds){
   s.beds.splice(2,2,...vault.backBeds);delete vault.backBeds
  }
  hold(1,{b:0},s.b)
@@ -6732,7 +6919,7 @@ function description71(r,c,sex){
  if(sex===1&&+L.value===1)return ['Людина','Ельфійка','Гномка','Орчиня','Асурка','Вампірка'][r]+' · '+['Воїнка','Магиня','Розбійниця'][c]
  return t(races[r])+' · '+t(classes[c])
 }
-const numerals72='I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII XXIV XXV XXVI XXVII XXVIII XXIX XXX'.split(' ')
+
 const silks14=['#62421f','#174b38','#32435d','#783624','#641d25','#472746']
 const gems14=['#ffe0a1','#b0ecc3','#c0e2ff','#ffbc83','#ffa68a','#efb8eb']
 function personalLand14(){
@@ -6741,7 +6928,7 @@ function personalLand14(){
  if(!enabled){main.style.setProperty('--gem14','');main.style.setProperty('--veil14','');return}
  const r=s.r,rank=rankIndex()
  if(s.place==='estate'){
-  const [scene,scale,point]=view15(r,home167())
+  const [scene,scale,point]=homeScene118(r,homeTier118())
   bar.style.setProperty('--land14',scene)
   bar.style.setProperty('--scale15',scale)
   bar.style.setProperty('--point72',point)
@@ -6759,10 +6946,29 @@ function view15(r,n,residence=true){
  return [scenes15[r][+sheet],sheet?'206% 316%':'cover',sheet?([1.45,98.55][cell%2]+'% '+[1.23,50,98.77][Math.floor(cell/2)]+'%'):'center']
 }
 const thresholds162=[0,2,5,9,14,21,28]
-function look15(r,rank,home){
+const godHall118=r=>['url(@@9ea3c6f50e2defe48a61d577d34eed9d31f1e664b5b05807e986e9e06466554e.webp@@)','309% 206%',[1,50,99][r%3]+'% '+(r<3?1.5:98.5)+'%']
+const sheets118=["url(@@379be9d9ac8fd3b2a656e6281231de86619346503d085621833e1b0dc19c7eb3.webp@@)","url(@@02dfc60973f187a13111fb58baed46b96cc1e9247627c4788486b37138eed74a.webp@@)","url(@@0f0c25f2fdd7958c0e65c3f615fb17e1f554023c0989c50aabadc3b142f09a98.webp@@)","url(@@3e8313ef98bd5178be94e69301c6c323efadf8fb1046b61584ec4f04bd287529.webp@@)","url(@@1965ea8bd05e9172dce6c016ae7bf0ea95e5f2f3ab3eed13851e6ad83aa0d031.webp@@)","url(@@3d0f67d4f9840d42c766f56674ee2b1a9f9fd6d67333c27db6af413fb0d58ecb.webp@@)","url(@@420e33a02139fb4a5083bab56ac0b92df6736b8980730757d7b1999d049da422.webp@@)","url(@@7fa4fce125198ece57e3751ddc56cdb59d62fd851a710742f0952c8217686a0c.webp@@)","url(@@656191f693533dc85977feeea3bedd5ede9c0c6b3d5c92320c093a9dea08ed38.webp@@)","url(@@445da9142839fb7b196dd88e633e4630552079219a9eaea3487103657efb4f26.webp@@)","url(@@39bbd94f1aec11b6ab930ca1ba611c6ce0acfba9de2dc77d89b38e8e3505de23.webp@@)","url(@@e813c7c4e07808d8e1c5f9591bb7007110f492e819128b21bfbdee14f5c83971.webp@@)"]
+function homeScene118(r,tier){
+ // Positive values refer to the original artwork. A and B are the two new atlases for each race.
+ const ref=[0,1,'A0','A1',2,3,'A2','A3','A4','A5',4,'B0','A6',5,'A7','B1',6,'A8','B2','B3','B4','A9','B5','B6',7,'B7','A10','A11','B8',8][tier]
+ if(ref===8)return godHall118(r)
+ if(typeof ref==='number'){
+  const [image,size,point]=view15(r,ref)
+  if(ref===0||ref===7)return [image,size,point]
+  return cell118(image,2,3,ref===2?r:ref-1)
+ }
+ const second=ref[0]==='B'
+ return cell118(sheets118[r+(second?6:0)],3,second?3:4,Number(ref.slice(1)))
+}
+function cell118(image,cols,rows,index){
+ const w=cols*107,h=rows*107,x=index%cols,y=Math.floor(index/cols)
+ return [image,w+'% '+h+'%',((x*107+3.5)*100/(w-100)).toFixed(2)+'% '+((y*107+3.5)*100/(h-100)).toFixed(2)+'%']
+}
+
+function look15(r,rank,home,tier){
  const personal=Number.isInteger(home)&&home>=0&&home<=7
  const stage=personal?home:thresholds162.filter(i=>rank>=i).length-1
- const [image,size,base]=rank===29?['url(@@9ea3c6f50e2defe48a61d577d34eed9d31f1e664b5b05807e986e9e06466554e.webp@@)','309% 206%',[1,50,99][r%3]+'% '+(r<3?1.5:98.5)+'%']:view15(r,stage,personal)
+ const [image,size,base]=personal?homeScene118(r,visibleTier118(rank,home,tier)):rank===29?godHall118(r):view15(r,stage,false)
  const local=personal?0:rank-thresholds162[stage]
  const pos=personal||rank===29?base:stage?(parseFloat(base)+(stage%2?1:-1)*(local-3)*.30).toFixed(2)+'% '+base.split(' ')[1]:(44+local*12)+'% center'
  return '--tone15:'+(.95+rank%7*.016)+';--light15:'+['#ffc16375','#a0ffcf70','#9ddaff80','#ff984e80','#ff492fa6','#df9eff80'][r]+';--scale15:'+size+';--point72:'+pos+';--scene72:'+image
@@ -6773,13 +6979,13 @@ function bearer166(r,sex,rank,job,armor,sword){
  const fit=';--fit110:'+m.h/m.w
  return '<div class="bearer166" aria-hidden="true" data-class="'+job+'" data-weapon="'+sword+'" style="--standing171:'+height+'%'+fit+'">'+clothing16(r,sex,rank,job,m)+'</div>'
 }
-function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet){
+function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet,tier,wins=milestones[rank]){
  if(!art)return ''
- const style=look15(r,rank,home)+';--silk72:'+silks14[r]
+ const style=look15(r,rank,home,tier)+';--silk72:'+silks14[r]
  const label=titles71(sex)[rank]+' · '+gearName('a',armor,r,rank,job)+' · '+gearName('w',sword,r,rank,job)
  const friend=Number.isInteger(pet)&&pals163[pet]?'<i class="companion162 pal163" data-pal="'+pet+'" aria-hidden="true"></i>':''
- const crest=icon(['level','turn','evaded'][job])
- return '<div class="doll stage72" data-sky="'+climate()+'" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-order="'+Math.min(3,Math.floor(rank/7))+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" aria-hidden="true">'+crest+numerals72[rank]+'</i>'+friend+bearer166(r,sex,rank,job,armor,sword)+'<i class="light165" aria-hidden="true"></i></div>'
+ const score=roman115(safeCount(wins)),crest=icon(['level','turn','evaded'][job])
+ return '<div class="doll stage72" data-sky="'+climate()+'" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-order="'+Math.min(3,Math.floor(rank/7))+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" style="--digits118:'+score.length+'" aria-hidden="true">'+crest+score+'</i>'+friend+bearer166(r,sex,rank,job,armor,sword)+'<i class="light165" aria-hidden="true"></i></div>'
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -6969,7 +7175,7 @@ const warriors111=[["url(@@73a8472d91acbaed9440aea3daf662606b246c3229a3542e23e8a
 const mages111=[["url(@@ee7189ab816cb97653f4ecd517303fa759760f2a1353da388701d74abb1b73b7.webp@@)",1536,1024,[[161,5,235,454,270,52,95,161,17,98,132,[191,74,11,13,-5]],[633,3,275,456,779,51,96,647,9,98,133,[696,83,11,19,0]],[1142,0,271,459,1281,50,96,1145,0,99,134,[1194,89,11,36,0]],[128,503,301,490,290,567,103,129,509,124,167,[191,624,14,50,0]],[618,504,299,489,777,567,103,618,510,121,164,[677,623,14,48,0]],[1054,511,434,482,1270,564,101,1108,516,121,163,[1168,628,13,45,0]]]],["url(@@a903ef42058f2accd47cea1953df5207bebd748bdd29bac7fd3aef55f436318c.webp@@)",1254,1254,[[99,17,430,563,327,62,118,145,22,128,173,[209,141,15,51,0]],[679,0,514,582,927,63,122,717,0,176,238,[805,164,20,70,0]],[86,618,486,610,327,680,144,105,621,187,253,[198,795,20,70,0]],[658,607,534,624,928,688,147,690,610,207,280,[793,803,25,87,0]]]],["url(@@edcc572dc6696f75c4ad53a1dad16f159b745f4357628c20cd1b5ea42b894e28.webp@@)",1536,1024,[[160,2,216,478,268,53,100,160,9,103,139,[183,66,9,9,2]],[658,0,234,482,773,52,101,658,2,104,140,[687,78,12,17,0]],[1155,0,250,482,1284,52,101,1155,0,107,144,[1199,99,12,33,0]],[106,504,334,496,268,565,104,118,511,116,157,[176,619,12,42,0]],[604,508,308,494,773,565,104,625,515,113,153,[681,620,12,38,0]],[1057,504,445,498,1284,562,105,1125,510,115,156,[1182,617,12,40,0]]]],["url(@@3566be15473115447b2a7469ff63cc38b8a577234a46539c1bf1da444ce9c429.webp@@)",1254,1254,[[126,0,375,563,318,48,118,133,0,143,193,[204,133,17,58,0]],[682,0,516,562,942,51,118,751,0,139,188,[820,129,14,50,0]],[56,611,507,624,322,678,147,115,614,176,238,[203,778,19,67,0]],[667,601,534,634,945,687,150,707,606,193,261,[803,786,22,77,0]]]],["url(@@da2cb55ebd2afd00fe43bd6ac48de58cf778330043e8dfdcc07485c7fff7516b.webp@@)",1536,1024,[[143,0,265,469,264,34,98,143,9,101,137,[175,83,11,21,-6]],[647,0,272,467,770,34,97,647,4,101,136,[675,78,11,18,0]],[1151,0,280,468,1281,34,97,1151,3,110,148,[1187,105,11,29,0]],[115,501,300,492,265,547,102,115,506,123,166,[164,620,12,34,0]],[620,498,300,497,773,546,103,620,504,126,170,[669,621,12,38,0]],[1043,498,462,497,1281,549,103,1120,503,124,167,[1182,618,12,40,0]]]],["url(@@038942bba362420d4f21cd91f8468e6a3d849dad2df71b08736dc9c29ac07feb.webp@@)",1254,1254,[[101,0,441,587,324,47,122,133,0,142,192,[204,132,14,39,0]],[689,0,501,588,951,51,122,734,0,156,211,[812,145,14,45,0]],[60,627,521,615,334,693,144,131,632,159,215,[210,780,17,60,0]],[655,625,549,616,943,704,144,714,631,173,234,[800,792,17,58,0]]]],["url(@@d52e9703e05865c6067489bf23e2abf1791d917c9eb2f7664bb951d411b303bc.webp@@)",1536,1024,[[166,0,234,452,285,39,94,166,5,98,132,[195,77,10,10,-4]],[634,0,261,452,765,39,94,634,3,98,132,[665,80,11,20,0]],[1125,0,265,453,1264,39,94,1125,2,104,141,[1161,99,11,27,0]],[127,507,319,471,291,558,98,132,514,119,161,[191,625,11,35,0]],[605,507,308,474,771,562,99,614,514,107,145,[667,614,11,31,0]],[1043,507,433,475,1271,562,99,1110,514,107,145,[1163,614,11,31,0]]]],["url(@@76db13612fc87e3f7fbb9c38345007abeb36ae31d938280353386ae4d578bfe1.webp@@)",1254,1254,[[119,0,423,568,327,52,118,146,0,140,189,[216,130,14,43,0]],[669,0,505,567,927,54,118,722,0,149,202,[796,139,17,57,0]],[69,621,523,617,338,687,144,124,624,164,222,[206,777,17,58,0]],[646,619,540,619,932,699,145,712,621,171,231,[797,780,17,57,0]]]],["url(@@138f0c82fa11bc4221fabd709c191d36fd2dd4aacd61c12ff22d4948049268ec.webp@@)",1536,1024,[[114,16,318,456,283,61,141,119,24,98,133,[169,89,11,16,-3]],[613,6,330,466,789,61,144,613,13,101,136,[663,89,11,26,0]],[1119,2,335,470,1300,61,146,1122,9,107,145,[1175,109,11,27,0]],[75,512,384,487,286,582,151,107,519,123,166,[168,633,12,34,0]],[583,508,363,491,783,585,152,594,515,133,180,[660,639,12,37,0]],[1042,508,473,491,1301,585,152,1103,514,135,182,[1170,639,12,38,0]]]],["url(@@b55b98ed8260684e84544737403a1bc65a765302b39bfddd9727a043e0cf36f0.webp@@)",1254,1254,[[60,0,496,572,319,88,177,92,1,156,211,[170,146,14,43,0]],[660,0,535,574,937,89,178,696,0,173,234,[782,161,18,62,0]],[50,624,523,601,332,728,202,76,626,215,290,[183,826,23,80,0]],[629,625,600,601,939,729,202,666,627,235,317,[783,826,33,114,0]]]],["url(@@8e3216865499fba85d35b17d432c9c1c1bdc93b0e41f1823a69a1fc78a78e1ba.webp@@)",1536,1024,[[122,8,302,452,269,66,140,122,15,98,132,[158,82,11,14,0]],[622,4,313,455,775,66,141,622,10,98,132,[664,86,11,25,0]],[1107,0,325,460,1271,66,143,1107,5,99,134,[1152,92,11,26,0]],[90,507,373,487,286,595,151,93,513,147,198,[166,649,12,36,0]],[574,516,380,478,782,594,148,606,522,104,141,[658,619,11,27,0]],[1041,507,442,487,1271,595,151,1091,514,114,154,[1148,620,12,34,0]]]],["url(@@a348a3db55b96ba1152979cc1b075c4b0a59a4b627ac1bc678f7f6d3202cefeb.webp@@)",1254,1254,[[67,15,486,556,322,92,172,117,20,128,173,[181,139,13,36,0]],[659,0,523,569,936,94,176,711,1,155,209,[788,145,14,48,0]],[70,625,508,601,338,730,202,86,627,204,276,[188,817,22,75,0]],[656,622,539,603,938,735,203,678,635,192,260,[774,814,25,87,0]]]],["url(@@261b6cc5610f97a35f5049c9fcebefbee2260d1aaccd6ebbe552b7ee78f5d6bf.webp@@)",1536,1024,[[126,0,304,500,273,41,134,126,2,107,145,[161,53,12,12,0]],[630,0,311,500,784,41,134,630,2,107,145,[665,80,12,22,6]],[1111,0,338,500,1286,41,134,1111,2,107,145,[1156,87,12,30,0]],[70,506,391,510,279,552,136,99,511,110,148,[154,597,12,31,0]],[584,506,355,509,781,551,136,598,509,110,148,[653,606,12,32,0]],[1013,506,506,509,1280,555,136,1100,509,113,153,[1156,614,12,37,0]]]],["url(@@bdf66e5261b0bfbbc3a843656f1ea2eb87880204de1f3472307113567aef298e.webp@@)",1254,1254,[[89,0,450,602,339,57,161,120,0,138,186,[189,128,14,44,0]],[670,0,546,602,962,53,161,740,0,144,195,[812,134,14,50,0]],[60,616,504,634,341,680,186,90,621,183,247,[181,791,20,69,0]],[658,614,556,636,961,694,186,698,624,192,260,[794,803,21,72,0]]]],["url(@@bdc8994aeebed473a07a856ee0bfdc2b46cd245aaa49a099da0ecd75224fe7ce.webp@@)",1536,1024,[[149,0,268,500,286,46,134,149,10,107,145,[180,55,12,12,0]],[642,0,283,499,795,46,133,642,5,107,145,[684,78,12,24,0]],[1147,0,285,499,1302,46,133,1147,2,107,145,[1188,79,12,28,0]],[92,507,354,507,284,558,135,112,510,110,148,[167,601,12,34,0]],[592,507,336,507,796,558,135,624,512,110,148,[679,602,12,32,0]],[1032,507,498,507,1304,559,135,1124,512,110,148,[1179,602,12,35,0]]]],["url(@@326cb64985d6e1d0855f6ce638e7fcd8be60d4f574ee396d550412fb21a1fa25.webp@@)",1254,1254,[[94,0,466,589,335,57,157,149,5,127,171,[212,101,14,35,0]],[669,0,519,589,945,57,157,746,0,139,188,[815,129,14,46,0]],[52,615,497,621,336,685,182,120,620,162,219,[201,771,16,56,0]],[647,612,586,624,942,693,183,716,627,164,222,[798,780,18,62,0]]]],["url(@@8f40c78a49228fafb2054ab0fd41a48ce01ca8f2872dfdc655b6558476628ae6.webp@@)",1536,1024,[[163,0,250,493,280,51,136,163,13,106,143,[193,78,12,12,0]],[651,0,254,493,768,51,136,651,13,106,143,[683,91,12,17,0]],[1149,0,265,490,1274,51,135,1149,0,106,143,[1186,93,12,23,0]],[99,505,334,503,269,566,138,125,512,108,146,[179,608,12,25,0]],[625,505,290,503,767,566,138,625,512,110,148,[676,614,12,29,0]],[1037,505,487,503,1282,566,138,1127,512,109,147,[1181,613,12,32,0]]]],["url(@@2e0e769994e700400cbe4c38d6906a37db31430ed268db6d87c2cac2ec323f0a.webp@@)",1254,1254,[[105,0,420,603,318,64,166,125,0,135,183,[192,126,14,36,0]],[667,0,548,603,946,64,166,727,0,149,201,[801,138,14,48,0]],[34,616,562,624,322,695,188,97,621,164,222,[179,774,15,49,0]],[656,616,566,624,946,708,188,736,625,145,196,[808,760,19,65,0]]]],["url(@@60590c8c1836576a9e5387eec0ed0ec0dfdc0c15c1c1a4fdd96bedeac02fe464.webp@@)",1536,1024,[[155,0,238,489,262,59,134,155,12,105,142,[182,57,12,12,0]],[658,0,239,489,771,59,134,658,7,105,142,[688,76,12,17,0]],[1153,0,253,489,1283,59,134,1153,1,105,142,[1189,95,12,24,0]],[60,501,392,510,262,569,140,127,508,110,148,[182,606,12,28,0]],[601,502,329,510,771,572,140,616,510,119,161,[675,621,12,29,0]],[1038,501,487,511,1282,572,141,1125,508,125,169,[1187,624,12,37,0]]]],["url(@@592d79dcb002b515d983020f3fd8b9a18a939214d3b9ad1a5613a2a33c523d6d.webp@@)",1254,1254,[[68,0,495,598,313,81,164,118,0,162,219,[199,151,14,42,0]],[650,0,557,598,918,81,164,719,1,161,218,[799,151,14,45,0]],[40,619,552,628,318,699,189,119,624,170,230,[204,782,16,54,0]],[634,620,581,626,936,710,188,730,625,144,195,[802,759,20,69,0]]]],["url(@@ca673a9b8a7d27d9e1d01fca4eec74c350fdd2e954efd5b0a6734629460acfb9.webp@@)",1536,1024,[[145,0,244,484,263,33,101,145,4,104,141,[171,56,12,12,0]],[639,0,264,484,771,33,101,639,5,104,141,[675,78,12,18,0]],[1116,0,296,484,1273,33,101,1119,0,104,141,[1171,81,12,23,0]],[70,499,367,496,264,545,103,113,507,107,144,[166,588,12,26,0]],[628,499,299,495,772,547,103,628,507,107,144,[671,601,12,31,0]],[1021,495,509,500,1272,548,104,1117,507,107,145,[1170,603,12,36,0]]]],["url(@@c26d815d2d1fed78fb551820cefc98046513ac2ca2750503fd52277f31d3fddd.webp@@)",1254,1254,[[83,0,476,588,338,52,122,148,0,135,183,[215,126,14,38,0]],[671,0,537,589,950,49,123,754,0,135,182,[821,125,14,43,0]],[55,612,534,625,336,685,146,134,617,147,198,[207,753,16,55,0]],[638,612,586,625,954,690,146,727,617,174,235,[814,779,21,73,0]]]],["url(@@bc2196dcbcc65e6f73dcf34c863a0d35ee1f7918697a56ddd0516b01da0ba529.webp@@)",1536,1024,[[155,0,233,489,278,38,102,155,23,105,142,[180,63,12,12,3]],[655,0,245,489,791,38,102,655,16,105,142,[685,79,12,17,0]],[1132,0,282,489,1301,38,102,1134,3,105,142,[1186,85,12,24,0]],[75,500,361,511,278,550,106,119,506,110,149,[174,604,12,30,0]],[586,499,355,513,792,550,107,622,506,110,149,[677,605,12,39,0]],[1026,498,510,515,1298,550,107,1129,506,111,150,[1184,608,12,39,0]]]],["url(@@f2340ef4ae77180644b930bb83263490d69579ae818f618a1584b10c6ab0e600.webp@@)",1254,1254,[[68,0,494,598,324,53,124,143,0,139,188,[212,129,14,34,0]],[636,0,590,597,926,53,124,741,0,139,188,[810,129,14,35,0]],[28,612,559,631,319,687,148,120,624,150,203,[195,764,17,59,0]],[629,609,595,634,939,688,148,730,618,159,215,[809,766,21,73,0]]]]]
 const rogues110=[["url(@@253bbd04114e53c8656c4972777e283f37584a88e775f8fd818abf4fed0c0539.webp@@)",1536,1024,[[121,13,252,482,294,60,105,121,252,61,82],[616,14,287,481,793,61,105,616,272,70,94],[1103,10,299,481,1289,67,105,1103,270,81,109],[86,519,340,493,285,579,108,86,782,116,157],[603,522,317,490,787,570,107,603,777,103,139],[1100,515,335,497,1287,564,108,1100,778,115,156]]],["url(@@b3725d817da81fa4fcb1ae1cb0a9d32370b620133b2c830aa022bfd2e467e8a9.webp@@)",1218,1292,[[100,1,399,607,321,60,133,100,306,151,204],[649,3,440,604,917,62,132,691,313,101,136],[71,622,460,658,327,694,144,71,942,150,203],[609,622,576,658,916,715,144,642,938,207,280]]],["url(@@e69546a12a525927cf2d5dadb2ced85214171ffdb893fd7913097c0c44b973a0.webp@@)",1536,1024,[[145,9,230,486,295,57,106,145,247,49,66],[615,10,281,484,779,60,106,615,255,73,99],[1115,7,287,488,1281,58,106,1115,253,83,112],[94,520,338,495,290,569,108,94,778,112,151],[585,518,345,497,782,570,111,585,779,95,129],[1084,517,360,499,1283,575,109,1084,782,97,131]]],["url(@@4f90c97fb36a0b9b067976b3f99cfd43c4e922ad376e5ffb73fc732baf017162.webp@@)",1199,1312,[[94,7,417,633,307,70,138,94,324,142,192],[657,9,457,630,905,74,138,684,331,100,135],[56,650,468,653,310,719,143,56,983,133,180],[597,656,555,648,912,731,151,638,978,203,274]]],["url(@@587b683450301bfe9f62ab2008189caad8c3e9a321e5d0e428e253bbc8145ff2.webp@@)",1536,1024,[[167,13,226,481,326,60,107,167,245,56,76],[612,12,279,482,793,57,107,612,263,81,109],[1097,9,305,486,1296,61,108,1097,256,104,140],[108,521,347,496,315,569,110,108,790,120,162],[598,524,343,493,794,572,110,598,775,103,139],[1086,520,342,497,1291,573,110,1086,779,112,151]]],["url(@@3766f2e1ed5233afd34ba3f130383525177a32091d2fb627fbfe4356d2340aad.webp@@)",1222,1287,[[87,9,412,616,315,92,137,87,319,166,224],[650,8,435,617,927,91,137,709,330,111,150],[47,654,495,622,347,729,138,74,964,152,205],[624,654,560,625,936,722,149,660,954,181,244]]],["url(@@2fdbeedc26e9a209fc0c8ff1e0ccb442eacad2587897bc7cfe6aa8b479e8be7a.webp@@)",1536,1024,[[151,6,215,489,282,54,109,151,249,53,71],[621,7,267,486,766,54,108,621,263,64,86],[1107,6,285,488,1268,53,108,1107,259,79,107],[115,517,318,497,296,565,110,115,778,104,141],[585,520,343,491,770,568,109,585,773,118,159],[1088,516,344,498,1279,573,111,1088,774,115,155]]],["url(@@4400bd017b485147020d47c5c1e0d18d0324ced7676f4927af6ed65f75db318c.webp@@)",1199,1312,[[52,15,423,608,301,87,135,52,318,183,247],[612,9,477,621,920,91,138,692,350,114,154],[37,644,470,659,328,722,147,71,965,177,239],[590,670,580,633,896,729,150,638,964,204,275]]],["url(@@98a01545d91044d035cb2407b4b94777018091b89e3327739a20938a60ffd224.webp@@)",1536,1024,[[78,6,355,481,313,75,153,78,289,67,90],[568,6,378,481,807,74,151,568,295,89,120],[1071,7,395,480,1296,85,143,1071,294,112,151],[56,513,439,481,321,590,143,56,808,123,166],[561,516,415,478,797,576,142,561,796,128,173],[1049,513,428,481,1314,577,143,1055,801,128,173]]],["url(@@f856ea1604154f1a3b3e24b0552c6af2d54755792cf5a61ee6865d62714ae72f.webp@@)",1262,1246,[[93,18,460,573,371,95,171,93,330,162,219],[670,8,463,576,970,111,167,700,348,113,153],[75,608,478,606,349,691,179,75,929,174,235],[648,622,559,590,953,717,176,648,926,193,261]]],["url(@@50a020f18f5b2484803aabd8e5abde6cbb411896aecdf35a9b641ec5ded25314.webp@@)",1536,1024,[[102,28,333,470,312,86,140,102,285,78,106],[570,28,373,470,800,86,140,570,296,89,120],[1056,20,377,478,1285,84,142,1056,295,112,152],[69,530,420,476,316,586,142,78,820,124,167],[550,525,426,480,796,586,143,550,802,122,165],[1038,520,423,486,1279,585,145,1038,797,135,183]]],["url(@@3fc1f944c1f701877abde783cced3e6243514687dd1dffaca19351e8c712532b.webp@@)",1218,1291,[[54,14,469,587,326,91,175,54,323,175,237],[649,4,462,599,939,100,179,705,330,122,165],[60,648,442,622,326,730,185,65,960,164,221],[632,668,547,594,922,750,170,632,976,195,264]]],["url(@@3ad5e2746faefa349958c8dbf37ae2c20e342e25b7cde1371626be5be7e49c8f.webp@@)",1536,1024,[[124,13,268,477,281,63,116,124,254,67,91],[625,13,302,476,784,62,114,625,266,81,109],[1106,12,318,477,1285,66,121,1106,269,98,132],[83,516,366,490,284,576,123,83,793,114,154],[581,517,375,489,784,570,121,581,781,116,157],[1097,517,361,489,1290,574,122,1097,773,127,172]]],["url(@@9f24cbbc362fb9ac2f4a40774cc21322ab2dede375b00e69d7a72fa26ca0004d.webp@@)",1246,1263,[[80,9,451,593,319,71,144,80,331,145,196],[639,9,480,590,939,75,144,710,338,108,146],[45,618,512,635,336,704,152,52,944,163,220],[613,625,605,630,952,704,154,640,937,193,261]]],["url(@@38030245b450489cc8a32fc5983eead3cafdedbdae121ac851b2319adca608ac.webp@@)",1536,1024,[[146,7,254,497,281,59,114,146,260,67,91],[611,7,308,497,771,60,118,611,271,77,104],[1095,5,328,499,1282,63,116,1095,267,100,135],[96,513,363,504,301,572,121,96,784,125,169],[594,515,363,502,773,568,121,594,782,118,159],[1082,520,365,495,1280,574,125,1082,791,115,155]]],["url(@@44be97e015b059f1ab24e1b97854456614cb16a389d52dcc64d8a5d3a1687eb9.webp@@)",1217,1293,[[69,11,457,600,293,70,148,69,322,163,220],[646,4,472,605,920,78,148,730,329,115,156],[64,628,458,652,312,694,154,64,942,184,248],[638,636,530,643,918,705,154,671,942,204,275]]],["url(@@55f9b596b4d0cc4e53a7a6ea7025b80ca731a6313cb775c714432f5062d5f2e0.webp@@)",1536,1024,[[115,11,256,493,271,84,132,115,259,69,93],[596,10,301,491,768,83,131,596,260,86,116],[1086,7,327,497,1268,81,133,1086,271,104,141],[71,516,378,502,278,591,134,71,783,124,168],[573,516,357,501,770,591,134,573,779,125,169],[1074,516,361,499,1270,590,134,1074,783,127,172]]],["url(@@01294e5f98f243427328a5f1aa6d4c3d1ea3b9fcab65d8ba82294ec9eb474cbb.webp@@)",1517,1496,[[97,7,405,590,322,95,158,97,322,160,216],[684,5,433,592,948,98,162,740,316,112,151],[65,625,482,615,344,716,165,70,940,153,207],[687,621,803,873,1111,754,232,753,1065,200,270]]],["url(@@68b34c887cb3b9eaba7f4a3da7d2c68265ee86fc88ab5075ca818a083f4fba51.webp@@)",1536,1024,[[145,6,257,496,291,80,133,145,268,61,82],[611,5,295,497,768,79,133,611,269,78,105],[1087,5,311,496,1251,79,133,1087,262,97,131],[97,511,357,508,292,587,136,97,766,133,180],[586,512,358,507,777,587,136,586,786,124,167],[1080,511,368,507,1266,586,136,1080,779,127,171]]],["url(@@956296c355a3c6ec76d3a86fd3c0988da065f3c15cfde12b6052f5e78ee70193.webp@@)",1517,1481,[[105,3,411,582,317,89,156,105,309,149,201],[701,5,413,583,952,94,162,736,314,112,151],[86,604,439,643,331,699,173,86,932,150,203],[665,605,796,873,1067,740,229,742,1050,204,275]]],["url(@@e4ffb7b0ac1848dc57ac84d3108b3739e47525c27d5b857c7475912a5670001d.webp@@)",1536,1024,[[155,16,243,487,315,64,109,155,272,60,81],[608,16,287,487,778,64,109,608,268,78,106],[1074,9,307,496,1251,58,111,1074,276,90,122],[116,515,353,504,316,565,113,116,788,122,165],[586,523,342,495,780,572,110,586,777,112,151],[1069,515,348,503,1251,565,112,1069,783,110,149]]],["url(@@34dff799c0e3971df1d86046335787a74d003d719a5b29ff9007278f508c2d4f.webp@@)",1199,1312,[[77,12,449,613,327,72,137,77,333,149,202],[603,8,558,619,913,89,135,660,331,115,156],[82,648,428,643,326,720,140,82,964,169,228],[597,654,557,631,903,742,153,598,965,201,272]]],["url(@@7dfa17bace7d595bd235e49cf3e32e21629ef17e24ae1249203c9f73b49fd297.webp@@)",1536,1024,[[143,11,254,495,304,60,110,143,271,67,90],[612,10,283,497,778,59,111,612,273,86,116],[1075,4,306,503,1249,54,112,1075,274,95,129],[109,514,360,507,312,564,113,109,779,126,170],[575,518,364,503,776,568,112,575,776,124,167],[1052,514,363,506,1262,564,113,1052,785,129,174]]],["url(@@c5344b30510322456ec6936840f4909d65c7201a65849f8ad20ab0911da509ea.webp@@)",1230,1278,[[103,7,453,601,361,66,134,103,324,149,202],[637,7,432,601,919,78,134,697,321,95,128],[86,629,451,642,347,703,146,86,953,157,212],[628,634,535,636,912,721,150,640,954,193,261]]]]
 const portraits111=[warriors111,mages111,rogues110]
-const visualRanks111=[0,3,5,8,10,15,20,23,26,29]
+const visualRanks111=[0,3,8,10,13,16,19,23,26,29]
 function costume16(r,sex,rank,job){
  const race=Number.isInteger(r)&&r>=0&&r<6?r:0
  const level=Number.isInteger(rank)&&rank>=0&&rank<milestones.length?rank:0
@@ -6989,7 +7195,8 @@ function swatch171(m,x,y,w,h){
 }
 function clothing16(r,sex,rank,job,m=costume16(r,sex,rank,job)){
  const {sheet,frame,x,y,w,h}=m
- const style='--ratio71:'+w/h+';--center171:-50%;--shine16:1;--sat16:1'
+ const grade=Math.max(0,Math.min(29,rank))
+ const style='--ratio71:'+w/h+';--center171:-50%;--shine16:'+(.98+.003*grade).toFixed(3)+';--sat16:'+(.88+.006*grade).toFixed(3)+';--tone171:'+(.97+.003*grade).toFixed(3)
  return '<i class="sprite a figure72 figure73 person16" aria-hidden="true" data-set="'+sheet+'-'+frame+'" data-role="'+job+'" data-grade="'+rank+'" data-outfit="'+m.tier+'" style="'+style+'"><span class="body190" style="'+swatch171(m,x,y,w,h)+'"></span></i>'
 }
 const lineages16=['Бурштинового лева','Лісової зорі','Мідних гір','Кривавого ікла','Чорної лави','Нічної крові']
@@ -7084,7 +7291,7 @@ const daggerClips110={
 function itemIcon173(r,job,i,sex,rank){
  const m=costume16(r,sex,rank,job)
  const clip=job===2?daggerIcon110(m):weaponCrop111(m,job)
- return '<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" data-art="'+m.sheet+'-'+m.frame+'" style="--ratio71:.74"><span class="detail182" style="'+swatch171(m,...m.detail)+clip+'"></span></i>'
+ return '<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" data-art="'+m.sheet+'-'+m.frame+'" style="--ratio71:.74;--shine16:'+(.98+.003*rank).toFixed(3)+';--sat16:'+(.88+.006*rank).toFixed(3)+';--tone171:'+(.97+.003*rank).toFixed(3)+'"><span class="detail182" style="'+swatch171(m,...m.detail)+clip+'"></span></i>'
 }
 // Relative half-widths along each divine staff head, from its crest down to its shaft.
 // These trim out the wings behind the staff without adding a second layer to the hero.
@@ -7295,23 +7502,19 @@ function dragonFlag115(){
   '<i aria-hidden="true"><svg viewBox="0 0 32 29" fill="currentColor" fill-rule="evenodd"><path d="M16 4L20 8Q26 5 28 0Q29 7 24 11L32 8L26 17L28 18L21 21L20 26L16 29L12 26L11 21L4 18L6 17L0 8L8 11Q3 7 4 0Q6 5 12 8ZM8 13L14 15L14 18L10 17ZM24 13L18 15L18 18L22 17ZM13 22L15 23V25L13 24ZM19 22L17 23V25L19 24Z"/></svg>'+
   '<svg class="score115" viewBox="0 0 '+width+' 24"><text x="50%" y="18" fill="currentColor" text-anchor="middle" font-size="'+size+'"'+fit+'>'+value+'</text></svg></i></div>'
 }
-// A built property can outgrow the travelling camp. Only the view changes.
-function profileHome116(){
- return Math.max(home167(),[0,2,3,6][s.property]||0)
-}
 function hero(){
  const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]
- const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,profileHome116(),petView163[activePet163()])
+ const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,profileHome116(),petView163[activePet163()],homeTier118(),s.k)
  const equipment=['w','a'].map((k,j)=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b>'+gearNote113(k)+(extra183(6+j)?'<small class="gem184">'+extra183(6+j).replace(/^◆ /,'')+'</small>':'')+'</div>').join('')
  actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity">'+dragonFlag115()+'<strong><small class="rank172">'+t(classes[s.c])+' · '+t('rank')+'</small>'+titles71()[rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+(next?dragonGoal162(next):l75('top'))+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
- if(art){
-  const scene=actions.lastChild?.querySelector?.('.stage72')
+ {
+  const scene=art&&actions.lastChild?.querySelector?.('.stage72')
   const button=document.createElement('button')
   button.className='camp162';button.dataset.id='camp162'
-  button.textContent=(rank===29||profileHome116()!==home167()?words('Жильё','Житло','Home','Dom','Zuhause'):homeName172(home167()))+' ›'
+  button.textContent=dwelling118()+' ›'
   button.onclick=()=>{
    if(s.place!=='hero'||!tableFree()||$('tabletop').open)return
-   if(!s.road15)return start15()
+   if(!s.road15)return start15(true)
    s.road15.page='camp';s.road15.reply='';journey15();$('tabletop').showModal()
   }
   if(scene){scene.setAttribute('role','group');scene.append(button)}
@@ -9612,7 +9815,7 @@ function showHoldings(){
  const farm=s.room==='land'
  setVista(bar,farm?'farm':'estate',farm?s.garden:s.property)
  if(farm)$('title').textContent=t('gardenPlot')+' · '+s.garden+'/3'
- else $('title').textContent=s.room==='domain113'?t('domain113'):homeName172(home167())
+ else $('title').textContent=s.room==='domain113'?t('domain113'):dwelling118()
  }else if(s.place==='forge'){
  setVista(bar,'forge',s.made)
  if(s.made)$('over').textContent=city()+' · '+t('starRank'+(s.made-1))
@@ -11061,7 +11264,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.17.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.18.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -11176,7 +11379,8 @@ function online67(){
  let view71=null,unread71={},draft71={},stamp71='',working71=false,serial71=0
  const inbox71=$('inbox71')
  function look71(){
-  return hasSex70()?{sex:s.sex70,race:s.r,job:s.c,level:s.l,wins:s.k,armor:dressed('a'),weapon:dressed('w'),fires:s.beacons||0}:undefined
+  return hasSex70()?{sex:s.sex70,race:s.r,job:s.c,level:s.l,wins:s.k,armor:dressed('a'),weapon:dressed('w'),fires:s.beacons||0,
+   camp15:profileHome116(),friend15:petView163[activePet163()]??null,tier118:homeTier118()}:undefined
  }
  function badges71(data){
   unread71=data.unread||{}
@@ -11212,13 +11416,13 @@ function online67(){
    if(art)face70(add(heading,'i',''),a.race,a.sex,rank,a.job??0,a.armor,a.weapon)
    add(heading,'b',titles71(a.sex)[rank]+' · '+t('level')+' '+a.level)
    add(holder,'div',description71(a.race,a.job,a.sex))
-   if(art)holder.insertAdjacentHTML('beforeend',doll71(a.race,a.sex,a.armor,a.weapon,rank,a.job??0,a.camp15,a.friend15))
+   if(art)holder.insertAdjacentHTML('beforeend',doll71(a.race,a.sex,a.armor,a.weapon,rank,a.job??0,a.camp15,a.friend15,a.tier118,a.wins))
    add(holder,'div',gearName('a',a.armor,a.race,rank,a.job??0)+' · '+gearName('w',a.weapon,a.race,rank,a.job??0))
    add(holder,'small',t('wins')+' · '+a.wins+'   ✦   '+t('saga')+' · '+a.fires+'/5')
    if(Number.isInteger(a.camp15)&&stages15[a.camp15]){
     const visit=add(holder,'details','')
-    add(visit,'summary','Завітати в гості · '+text172(stages15[a.camp15]))
-    if(art)campPic15(add(visit,'div',''),a.race,a.camp15)
+    add(visit,'summary','Завітати в гості · '+residence118(a.race,rank,a.camp15,a.tier118))
+    if(art)campPic15(add(visit,'div',''),a.race,a.camp15,rank,a.tier118)
     add(visit,'small',pals163[a.friend15]?'Зустрічає '+pals163[a.friend15]:'Біля вогню є вільне місце.')
    }
   }else{
@@ -11407,8 +11611,11 @@ function online67(){
   }else if(tab==='person'){
    if(!x.name)return hint('Герой недоступний.')
    block(x.name,x.title?'Клан «'+x.title+'»':'')
-   const g=x.guise,rank=rankFromWins77(g.wins)
-   if(art)wrap.insertAdjacentHTML('beforeend',doll71(g.race,g.sex,g.armor,g.weapon,rank,g.job??0,g.camp15,g.friend15))
+   const g=opts.id===a.me?look71()||x.guise:x.guise
+   if(!g)return hint('Гравець ще не обрав героя.')
+   const rank=rankFromWins77(g.wins)
+   if(art)wrap.insertAdjacentHTML('beforeend',doll71(g.race,g.sex,g.armor,g.weapon,rank,g.job??0,g.camp15,g.friend15,g.tier118,g.wins))
+   if(Number.isInteger(g.camp15)&&stages15[g.camp15])hint(residence118(g.race,rank,g.camp15,g.tier118)+(pals163[g.friend15]?' · '+pals163[g.friend15]:''))
    hint(titles71(g.sex)[rank]+' · рівень '+g.level+' · дракони '+g.wins)
    if(mine)link('Життєпис ›',jump('life',{who:opts.id}))
    if(mine&&opts.id!==a.me){

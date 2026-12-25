@@ -390,7 +390,13 @@ async function flow(){
  assert(all().some(e=>e.className==='peer71 private77'&&e.children.some(n=>n.dataset.portrait76==='hd30_0')))
  fields()[0].value='чернетка';fields()[0].oninput()
  await tap('Оновити листи');assert.equal(fields()[0].value,'чернетка')
- await tap('Профіль · Рута');await tap('‹ Назад');assert.equal(fields()[0].value,'чернетка')
+ Object.assign(look71,{wins:6,camp15:3,tier118:6,friend15:3})
+ await tap('Профіль · Рута')
+ assert(all().some(e=>e.textContent==='Завітати в гості · '+residence118(1,6,3,6)))
+ assert(all().some(e=>e.textContent==='Зустрічає '+pals163[3]))
+ const portrait=all().find(e=>e.className==='sheet71').parts.join('')
+ assert(portrait.includes('data-home="3"')&&portrait.includes('data-pal="3"'))
+ await tap('‹ Назад');assert.equal(fields()[0].value,'чернетка')
  fields()[0].value='<b>Привіт</b>';await tap('Надіслати')
  assert(all().some(el=>el.textContent==='<b>Привіт</b>'&&!el.innerHTML))
  await tap('‹ Назад');await tap('‹ Назад')
@@ -400,6 +406,9 @@ async function flow(){
  assert.equal(fields().length,2)
  fields()[0].value='Зоря';fields()[1].value='abc'
  await tap('Створити й увійти');assert.equal(creates,0)
+ const remember=all().filter(e=>e.type==='checkbox').at(-1)
+ assert.equal(remember.checked,true)
+ remember.checked=false
  fields()[1].value='Example-Only-123'
  await tap('Створити й увійти')
  assert.equal(creates,1);assert($('gate67').textContent.includes('Зоря'))

@@ -55,6 +55,11 @@ async function run(cmd,args){
  const again=await run('')
  assert.deepEqual(again.held110,held.held110)
  frame.state.k=10
+ const waiting=await run('')
+ assert(waiting.property<3)
+ assert.equal(waiting.held110.property,3)
+ frame.state=JSON.parse(JSON.stringify(waiting))
+ frame.state.k=16
  const unlocked=await run('')
  assert.deepEqual([unlocked.property,unlocked.b,unlocked.tav,unlocked.wagonLevel,unlocked.beds[3].i],[3,200,1,2,0])
  frame.state.k=200
@@ -82,9 +87,33 @@ async function run(cmd,args){
  await run('footer/hero/0')
  await run('actions/camp162/0')
  assert(frame.view.table)
+ assert.equal(frame.look.camp15,0)
+ assert.equal(frame.look.tier118,0)
+ if(frame.state.road15.page==='camp')await run('tabletop/journeyplot/0')
  assert.equal((await run('tabletop/journeywheel/0')).road15.chapter,1)
  await run('tabletop/journeyexit/0')
  assert.equal(frame.view.table,false)
  assert.equal(frame.state.place,'hero')
+ Object.assign(frame.state,{k:6,l:9,r:5,c:1,beacons:5,familiar:2,property:2})
+ Object.assign(frame.state.road15,{home:5,build:7})
+ await run('actions/camp162/0')
+ assert.deepEqual([frame.look.camp15,frame.look.tier118,frame.look.friend15],[3,6,3])
+ assert((await (await post('tabletop/journeybuild/0')).json()).stale)
+ await run('tabletop/journeyvillage118/0')
+ const loaded=await run('tabletop/journeyvillageGather/0')
+ assert.equal(loaded.road15.village118.stock,2)
+ assert((await (await post('tabletop/journeyvillageGather/0')).json()).stale)
+ frame.state.road15.village118.day--
+ await run('tabletop/journeyvillageInvite/0')
+ frame.state.road15.village118.day--
+ const cash=frame.state.g
+ assert.equal((await run('tabletop/journeyvillageTrade/0')).g,cash+2)
+ assert((await (await post('tabletop/journeyvillageTrade/0')).json()).stale)
+ await run('tabletop/journeyVillageBack/0')
+ frame.state.k=18
+ await run('tabletop/journeyexit/0')
+ assert.equal(frame.look.tier118,13)
+ assert.equal(frame.state.road15.build,7)
+ console.log('PASS settlement, veteran, repeated orders and fortress restoration')
  console.log('PASS auth, state isolation, actions, race locks, CAS, forge limits, shop, forest, reconnect')
 })()
