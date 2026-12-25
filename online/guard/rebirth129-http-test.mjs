@@ -36,7 +36,7 @@ assert.deepEqual([victory.state.k,victory.state.g,victory.state.b],[1,5020,10000
 const born=await pick(3,2)
 assert.deepEqual([born.state.r,born.state.c,born.state.g,born.state.b],[3,2,5020,1000000])
 assert((await pick(0,0)).stale)
-now+=4*60*60*1000
+now+=7*86400000
 const receipt=await post()
 assert.equal(receipt.state.b,1050000)
 assert.equal(frame.state.b,1050000)

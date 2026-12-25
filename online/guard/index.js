@@ -61,7 +61,7 @@ Deno.serve(async req=>{
   if(reborn&&(body.confirmed!==true||!(saved.frame.state.k>=200)))return reply({stale:true})
   // A timer can earn gold and stock before the first click. Publish that tick
   // with the same optimistic lock as an action, before exposing the balance.
-  const economy=h=>JSON.stringify([h.g,h.b,h.deposit129,h.grain,h.herbs,h.stock114,h.cash,h.branches?.map(x=>x?.cash),h.day])
+  const economy=h=>JSON.stringify([h.g,h.b,h.held110?.b,h.deposit129,h.deposit130,h.grain,h.herbs,h.stock114,h.cash,h.branches?.map(x=>x?.cash),h.day])
   const prior=!body.cmd&&saved.frame?.state?.united127&&!saved.frame.state.night126?economy(saved.frame.state):null
   if(migrated){
    const current=saved.frame.state
@@ -84,6 +84,14 @@ Deno.serve(async req=>{
    // Keep the purse and deposit once, using the verified prior state only.
    next.state.g=saved.frame.state.g
    next.state.b=saved.frame.state.b??0
+   if(saved.frame.state.deposit130)next.state.deposit130=saved.frame.state.deposit130
+   // Only paid holdings and supplies follow the family, never the combat
+   // loadout, guards or progression flags. ranks110 parks locked holdings.
+   for(const k of ['property','garden','mineLv','pitHand','pitDay','farmHand','pens','beds','harvest',
+    'shards','wagonLevel','wagonTrip','made','runes']){
+    if(Object.hasOwn(saved.frame.state,k))next.state[k]=saved.frame.state[k]
+   }
+   delete next.state.ledger130
    next.state.deposit129=saved.frame.state.deposit129===true
    // The common warehouse and paid branches outlive a campaign reset.
    for(const k of ['smith','brewXP','cookXP','farmXP','tradeXP','huntXP','minerXP127','stock114','herbs','grain','ownWood114','firstGrain','firstHerbs','united127',

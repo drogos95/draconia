@@ -81,6 +81,26 @@
  window.addEventListener('pageshow',ask)
  setInterval(poll,90000)
  if(!sw){indicator.textContent='Автооновлення через GitHub · '+ver;return}
+ const gallery=item('button','Завантажити ілюстрації для гри офлайн')
+ const report=item('small','')
+ service.before(gallery);service.before(report)
+ gallery.hidden=true
+ const statusArt=()=>sw.controller?.postMessage('art-status130')
+ gallery.onclick=()=>{
+  if(!sw.controller||gallery.disabled)return
+  gallery.disabled=true;sw.controller.postMessage('art-load130')
+ }
+ sw.addEventListener('message',e=>{
+  if(e.source!==sw.controller||!e.data?.art130)return
+  const {art130,have,total}=e.data
+  const done=art130==='ready'&&have===total
+  gallery.hidden=done
+  gallery.disabled=art130==='busy'
+  gallery.textContent=gallery.disabled?'Завантаження…':art130==='retry'||art130==='error'?'Повторити завантаження':'Завантажити ілюстрації офлайн · до 71 МБ'
+  report.textContent=art130==='error'?'Перевір місце на пристрої та з’єднання.':
+   (done?'Усі ілюстрації доступні офлайн':art130==='retry'?'Частину ілюстрацій не отримано':'Ілюстрації на пристрої')+' · '+have+' / '+total
+ })
+ sw.addEventListener('controllerchange',statusArt)
  sw.addEventListener('message',e=>{
   const id=e.data?.roadsBuild
   if(e.source!==sw.controller||typeof id!=='string'||!/^[a-f0-9]{64}$/.test(id))return
@@ -103,7 +123,8 @@
   ask()
   return sw.ready
  }).then(()=>{
-  state.textContent='Гра доступна офлайн. Для біржі та хмари потрібен інтернет.'
+  statusArt()
+  state.textContent='Основа гри доступна офлайн. Для онлайн-героя та біржі потрібен інтернет.'
   ask()
  }).catch(()=>{indicator.textContent='Автооновлення тимчасово недоступне'})
 })()

@@ -47,12 +47,21 @@ async function validate(rec,online=false){
 }
 function valid(s){
  if(!s||typeof s!=='object'||Array.isArray(s))return false
- const ranges={l:[1,15],k:[0,1e8],g:[0,1e15],h:[0,1e10],x:[0,1e10],w:[0,1e6],a:[0,1e6],zone:[0,4],r:[0,5],c:[0,2],property:[0,3],m:[0,3],home:[0,4],looka:[0,7],lookw:[0,7]}
+ const ranges={l:[1,15],k:[0,1e8],g:[0,Number.MAX_SAFE_INTEGER],h:[0,1e10],x:[0,1e10],w:[0,1e6],a:[0,1e6],zone:[0,4],r:[0,5],c:[0,2],property:[0,3],m:[0,3],home:[0,4],looka:[0,7],lookw:[0,7]}
  if(!['l','k','g','h','x','w'].every(k=>Object.hasOwn(s,k)))return false
  for(const [k,[lo,hi]] of Object.entries(ranges))if(k in s&&(!Number.isSafeInteger(s[k])||s[k]<lo||s[k]>hi))return false
  const safe=o=>!o||typeof o!=='object'||Object.entries(o).every(([k,v])=>!['__proto__','constructor','prototype'].includes(k)&&safe(v))
  if(!safe(s)||/[<>]/.test(JSON.stringify(s)))return false
- for(const key of 'b cash q p m guard tickets turns tav tavAt guests jobs day visits smith sp renown rate'.split(' '))if(key in s&&(!Number.isSafeInteger(s[key])||s[key]<0))return false
+ // A legacy overflow in a valid wallet is swept into the vault by clock().
+ const amount=v=>Number.isSafeInteger(v)&&v>=0||typeof v==='string'&&/^[1-9][0-9]*$/.test(v)
+ if(!amount(s.b??0)||!amount(s.held110?.b??0))return false
+ const bank=s.deposit130
+ if(bank!==undefined){
+  if(!bank||![bank.at,bank.end,bank.remainder].every(Number.isSafeInteger)||bank.at<0||
+     bank.end<=bank.at||bank.end-bank.at>604800000||bank.remainder<0||bank.remainder>=12096000000||
+     !amount(bank.redeemed??0)||!amount(bank.paid)||BigInt(bank.paid)>BigInt(s.b||s.held110?.b||0))return false
+ }
+ for(const key of 'cash q p m guard tickets turns tav tavAt guests jobs day visits smith sp renown rate'.split(' '))if(key in s&&(!Number.isSafeInteger(s[key])||s[key]<0))return false
  if(s.crew?.some?.(h=>!Number.isSafeInteger(h?.xp)||h.xp<0||h.xp>=30||!Number.isSafeInteger(h.lv)||h.lv<1))return false
  if(s.place&&!'hero square yard trade market forge banking leisure tasks fair wild estate travel tavern bag crew'.split(' ').includes(s.place))return false
  if(s.e&&(!Number.isFinite(s.e.h)||!['wolf','goblin','skeleton','ogre','rook','reed','ember','boss'].includes(s.e.type)))return false
@@ -155,7 +164,9 @@ function ready(state,lang){
  button.onclick=run(()=>restore(get('roads.'+key)));el('rsBackups').append(button)
  }
  const prev=get('roads.rollback')
- if(goodVersion(prev)&&prev!==ver){el('rsReturn').hidden=false;el('rsReturn').onclick=run(()=>{if(confirm('Повернути гру до '+prev+'? Поточний герой залишиться.'))activate(prev)})}
+ if(goodVersion(prev)&&prev!==ver){el('rsReturn').hidden=false;el('rsReturn').onclick=run(()=>{const current=state()
+ if(newer('1.30.0',prev)&&(current.deposit130||typeof current.b==='string'||typeof current.held110?.b==='string'))throw Error('Ця версія не підтримує твій вклад. Збережи поточну версію гри.')
+ if(confirm('Повернути гру до '+prev+'? Поточний герой залишиться.'))activate(prev)})}
  if(store){try{put('roads.boot','')}catch{}if(fallback)warn(fallback)}
  else warn('Автозбереження недоступне. Збережи героя у файл через налаштування.')
  ok=true

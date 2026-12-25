@@ -1,9 +1,14 @@
 L.value='1'
+const beforeBank130=previous?.state?.b||0
 if(previous)unpack79(previous)
 else if(input.approved127)normalizeGoods127()
 else{ s.sex70=0;s.identityPending129=true;render() }
 const cmd79=input.cmd
+
 function invalid79(){throw Error('invalid action')}
+// In 1.29, the same command represented withdrawals of 1–9 and exactly 10.
+// Never silently redraw that legacy button with a different amount.
+if(cmd79==='actions/withdraw/0'&&beforeBank130<10&&s.b!==beforeBank130)invalid79()
 if(freeRace()&&(input.via||cmd79&&cmd79!=='identity'))invalid79()
 // Replay short routes through real, enabled controls from the locked save.
 // No action, confirmation, arbitrary destination or client-supplied state
@@ -45,6 +50,15 @@ if(cmd79==='navigate129'){
  }else{
   const root=cmd79.split('/')[0]
   if(!roots79.includes(root))invalid79()
+  if(/^actions\/bank(Put|Take)130\/0$/.test(cmd79)){
+   const values=input.values
+   if(s.place!=='banking'||!access64('banking')||s.e||s.dead||s.night126||
+      !Array.isArray(values)||values.length!==1||typeof values[0]!=='string'||!/^[1-9][0-9]{0,15}$/.test(values[0]))invalid79()
+   const field=nodes79('actions').find(el=>el.dataset.id==='bankAmount130')
+   if(!field)invalid79()
+   field.value=values[0];field.oninput()
+   // commands79 below accepts the request only if the real button is now enabled.
+  }
   if(root==='personal'||root==='family56'){
    const fields=nodes79(root).filter(el=>['INPUT','SELECT','TEXTAREA'].includes(el.tagName))
    if(fields.length!==(input.values||[]).length)invalid79()

@@ -26,6 +26,7 @@ const endpoint=async (url,opts)=>{
 }
 const step=Function('Deno','fetch',server+'\nreturn step79')({env:{get:()=>''},serve:fn=>handle=fn},endpoint)
 frame=step(null,{cmd:''})
+if(frame.state.identityPending129)frame=step(frame,{cmd:'identity',identity:{name:'',sex:1,r:0,c:0,lineage121:null}})
 Object.assign(frame.state,{sex70:1,k:8,beacons:3,l:6,peak:6,p:4,tipsOff:true,united127:true,stock114:[0,0,0,0,0,0,0],grain:0,g:300})
 frame.create=false
 const send=async (url,opts)=>{

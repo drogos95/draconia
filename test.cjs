@@ -1064,7 +1064,7 @@ test(function balanceAndEvents(){
  const big=actions.children.find(e=>e.dataset.id==='bank'&&e.textContent.includes('1000'))
  big.onclick();big.onclick();assert.equal(s.b,1000);assert.equal(s.g,1030);assert.equal(depositYield(),50)
  s.turns=3;assert.equal(depositYield(),50)
- s.b=99999;now+=period;render();render();assert.equal(s.b,104998)
+ s.b=99999;now+=week130;render();render();assert.equal(s.b,104998)
  s.smith=99;const top=workPay();s.smith=10000;assert.equal(workPay(),top)
  s.k=7;openPage('crew');const hire=panel.children[0];hire.onclick();hire.onclick();assert.equal(s.crew.length,1)
  s.g=200;render();const send=panel.children[3].children[1];send.onclick();send.onclick()
@@ -3285,4 +3285,42 @@ test(function vialAndGear129(){
  assert(!vial(actions.children.find(el=>el.dataset.id==='potion')))
  assert.equal(productIcon('p',0),'')
  console.log('PASS static gear, potion texture in inventory, market and battle, graphics off, map preview without travel')
+})
+
+test(function equipmentAndHud130(){
+ art=true;L.value=1
+ let tested=0
+ for(const [r,lineage] of [...races.map((_,i)=>[i,undefined]),...playable124.map(row=>[row.base,row.id])]){
+  for(let sex=0;sex<2;sex++)for(let job=0;job<3;job++)for(let rank=0;rank<milestones.length;rank++){
+   const n=gearRanks.filter(x=>x<=rank).length
+   const states=[[0,0],[0,n],[n,0],[n,n]].map(([a,w])=>{
+    const html=bearer166(r,sex,rank,job,a,w,lineage)
+    assert.equal(html.includes('class="edge130"'),w>0)
+    assert.equal(html.includes('class="enamel130"'),a>0)
+    assert(!/NaN|undefined|Infinity/.test(html))
+    return html
+   })
+   assert.equal(new Set(states).size,4)
+   tested++
+  }
+ }
+ assert.equal(tested,1440)
+ assert.equal(astral130(200,0),'')
+ for(const [i,row] of sky122.entries()){
+  const aura=astral130(row[0],0)
+  assert.equal((aura.match(/lit130/g)||[]).length,i+1)
+  assert(!/undefined|NaN|Infinity/.test(aura))
+ }
+ for(let lang=0;lang<5;lang++){
+  L.value=lang
+  for(const n of [0,999999,1000000,123456789,10**12,10**15]){
+   const text=hudNumber130(n)
+   assert(text.length<=12&&!/undefined|NaN|Infinity/.test(text))
+   if(n<1000000)assert.equal(text,String(n))
+  }
+  s.g=10**15;updateHud63()
+  assert($('hud').innerHTML.includes(String(s.g)))
+  assert($('hud').innerHTML.includes(hudNumber130(s.g)))
+ }
+ console.log('PASS 1440 independent equipment sets, ascension, full and compact balances in five languages')
 })

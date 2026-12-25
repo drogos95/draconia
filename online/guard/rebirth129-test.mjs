@@ -59,19 +59,20 @@ try{
  Object.assign(gold.state,{b:1000000,turns:60,deposit129:true})
  const initial=step(gold)
  assert.equal(initial.state.b,1000000)
- now+=4*60*60*1000
+ const week=7*86400000
+ now+=week
  const paid=step(initial)
  assert.equal(paid.state.b,1050000)
  assert.equal(step(paid).state.b,1050000)
- now+=3*4*60*60*1000
+ now+=3*week
  const compound=step(paid)
  assert.equal(compound.state.b,1215506) // 1,102,500 -> 1,157,625 -> 1,215,506
  const oldDeposit=clone(compound)
- oldDeposit.state.day-=30;delete oldDeposit.state.deposit129
- assert.equal(step(oldDeposit).state.b,Math.floor(1215506/20)+1215506)
+ oldDeposit.state.day-=30;delete oldDeposit.state.deposit129;delete oldDeposit.state.deposit130
+ assert.equal(step(oldDeposit).state.b,1215506)
  const huge=clone(compound);huge.state.b=1000000000
- now+=4*60*60*1000
+ now+=week
  assert.equal(step(huge).state.b,1050000000)
  console.log('PASS identity: creation, reload, legacy lock, invalid actions, race unlocks, dragon, preservation, confirmation, lineage')
- console.log('PASS deposit: 5% per game day, full turns, no gameplay amount cap, no duplicate payout, missed days, transition')
+ console.log('PASS deposit: 5% per real week, full turns, no gameplay amount cap, no duplicate payout, missed weeks, transition')
 }finally{Date.now=raw}

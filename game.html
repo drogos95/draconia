@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.29.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.30.0</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -1010,6 +1010,9 @@ html[data-art72=yes] :is(#menu .row,#actions button.row):is([data-id=wagon],[dat
 #main64[data-page74=banking] #actions{grid-template-columns:repeat(3,minmax(0,1fr))}
 #main64[data-page74=banking] #actions>button{font-size:14px;padding:10px 4px}
 #main64[data-page74=banking] #actions>button:only-of-type{grid-column:1/-1}
+#main64[data-page74=banking] #actions>input{display:block;grid-column:1/-1;box-sizing:border-box;min-width:0;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--gold);border-radius:10px;background:#101a20;color:#fff4d8;font:inherit;font-size:16px}
+#main64[data-page74=banking] #actions>input::placeholder{color:#dccca8}
+#main64[data-page74=banking] #actions :is(button,b,span){min-width:0;overflow-wrap:anywhere}
 #main64[data-page74=tavern] #actions>button.stay74[data-suggest=yes]{border-color:var(--edge140);box-shadow:inset 3px 0 var(--edge140)}
 #actions .row small:empty,#innTabs74[hidden]{display:none}
 
@@ -2071,6 +2074,143 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 #main64[data-page74=bag] #actions .line:has(.vial129){align-items:center}
 #main64[data-page74=bag] #actions .line>span:has(.vial129){display:flex;align-items:center}
 #main64[data-page74=bag] #actions .line:has(.vial129)>b{white-space:nowrap}
+#hud [data-full130]{cursor:help}
+#hud:has([data-full130]:focus){overflow:visible;z-index:18}
+#hud [data-full130]:focus::after{content:attr(data-full130);position:fixed;top:calc(env(safe-area-inset-top,0px) + 48px);left:50%;transform:translateX(-50%);z-index:19;white-space:nowrap;font-size:15px;color:#ffe7a7;background:#1c150f;border:1px solid #ac884c;border-radius:6px;box-shadow:0 3px 12px #0009;padding:10px 16px}
+#main64[data-page74=banking] #actions small.tip{white-space:pre-line;overflow-wrap:anywhere}
+.outfit130 small,.bill130 small{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.outfit130{padding:12px}.login130{display:block;width:100%;font-size:15px;margin:8px 0 12px}.bill130{font-size:14px;overflow-wrap:anywhere;margin-bottom:8px}.bill130 summary{cursor:pointer;padding:8px 0;color:var(--gold)}
+
+.watch130 details{margin:.6em 0;border-top:1px solid #bc9c5d4a;padding:.45em 0;min-width:0}
+.watch130 summary,.watch130 button{overflow-wrap:anywhere;white-space:normal}
+.watch130 button{display:block;width:100%;margin-top:.45em;text-align:left}
+.watch130 small{display:block;line-height:1.5}
+.chart .pin .watchStar130{position:absolute;left:calc(50% + 9px);top:calc(50% - 19px);font:700 17px/1.05 Georgia;color:#ffe48a;text-shadow:0 1px 3px #251408,0 0 3px #251408}
+.watchMap130{padding:.45em .65em;border-left:2px solid #caa267;background:#caa26710}
+
+/* When the race is locked on submit, keep the selected pair and the single
+   primary action visible while scrolling the long list of choices. */
+#create70{scroll-padding-block:8px 112px;overscroll-behavior:contain}
+#create70 .buttons70:has(.choice130){
+ position:sticky;bottom:-1px;z-index:3;align-self:end;grid-template-columns:minmax(0,1fr);
+ grid-auto-flow:row;gap:7px;margin:0 -5px -1px;padding:8px 5px 1px;
+ border-top:1px solid var(--line72);background:var(--mid140);
+ box-shadow:0 -7px 12px color-mix(in srgb,var(--base140) 62%,transparent),0 16px var(--mid140)}
+#create70 .buttons70 .choice130{font:600 13px/1.25 system-ui;text-align:center;overflow-wrap:anywhere;color:var(--glint140);margin:0}
+#create70 .buttons70:has(.choice130) button.on{width:100%;min-height:44px}
+#hud{flex-wrap:wrap;gap:4px}
+#hud span{white-space:nowrap}
+@media(max-width:370px){
+ header #hud{font-size:12px;padding-inline:8px}
+ header #hud span{gap:3px}
+ header #hud svg{width:15px;height:15px}
+}
+/* Keep the combat forecast beside the monster. Only the battle view uses
+   this compact grid, and every attack stays in its original DOM order. */
+@media(max-height:840px){
+ #notice.duel{padding:7px 9px;font-size:13px;line-height:1.28;margin-block:7px}
+ #notice.duel .tempo115{font-size:13px;padding-top:5px;margin-top:5px}
+ #main64:has(>#notice.duel) #actions{gap:6px;margin-top:0}
+ #main64:has(>#notice.duel) #actions>button{padding:7px 5px;min-height:44px}
+ #main64:has(>#notice.duel) #actions>button small{line-height:1.25}
+ #main64:has(>#notice.duel) #actions>button.school .schoolIcon{width:38px;height:38px}
+}
+@media(max-width:619px) and (max-height:840px){
+ #banner.art.opponent{height:clamp(100px,20svh,166px);min-height:0;aspect-ratio:auto;justify-content:center;padding:8px 12px}
+ #banner.art.opponent:before{inset:0 0 0 auto;height:100%;width:auto;aspect-ratio:1.66;max-width:71%;mask-image:linear-gradient(90deg,transparent,#000 24%)}
+ #banner.art.opponent:is([data-opponent=boss],[data-den=yes],[data-rare=yes]):before{aspect-ratio:1;right:3%;max-width:55%}
+ #banner.art.opponent:after{background:linear-gradient(90deg,var(--base140),transparent 68%)}
+ #banner.art.opponent :is(#title,#over){max-width:53%;overflow-wrap:anywhere}
+ #banner.art.opponent #title{font-size:clamp(18px,5.8vw,23px);line-height:1.12}
+}
+@media(max-height:530px) and (min-width:550px) and (orientation:landscape){
+ body:has(>#banner.opponent):has(#notice.duel){
+  display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);column-gap:10px;align-items:start;
+  grid-template-rows:auto auto 1fr;max-width:960px;padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
+ body:has(#banner.opponent):has(#notice.duel)>header{grid-column:1/-1;display:grid;grid-template-columns:42% 58%;align-items:center;margin-bottom:6px}
+ body:has(#banner.opponent):has(#notice.duel)>header :is(#warn,#pin79,#inbox71){grid-column:1/-1}
+ body:has(#banner.opponent):has(#notice.duel)>header .brand{padding-inline:2px;letter-spacing:1px;font-size:14px}
+ body:has(#banner.opponent):has(#notice.duel)>header .brand span:before,body:has(#banner.opponent):has(#notice.duel)>header .brand span:after{display:none}
+ body:has(#banner.opponent):has(#notice.duel)>header #hud{padding:4px 6px;font-size:13px}
+ #banner.opponent:has(+#main64>#notice.duel){grid-column:1;grid-row:2;min-width:0;height:clamp(84px,30svh,150px);min-height:0;padding:6px 9px;justify-content:center;border-radius:10px}
+ #banner.opponent:has(+#main64>#notice.duel) :is(#title,#over){max-width:57%;overflow-wrap:anywhere}
+ #banner.opponent:has(+#main64>#notice.duel) #title{font-size:clamp(17px,2.65vw,23px)}
+ #banner.opponent:has(+#main64>#notice.duel):before{max-width:57%}
+ #banner.opponent+#main64:has(>#notice.duel){display:contents}
+ #banner.opponent+#main64:has(>#notice.duel)>*{grid-column:1/-1}
+ #banner.opponent+#main64>#notice.duel{grid-column:1;grid-row:3;min-width:0}
+ #banner.opponent+#main64:has(>#notice.duel)>#actions{grid-column:2;grid-row:2/4;margin:0;align-content:start;min-width:0}
+ #banner.opponent+#main64:has(>#notice.duel)>#actions>button{font-size:14px;padding:6px 4px}
+ #banner.opponent+#main64:has(>#notice.duel)>#actions>button>.sprite.w.facet171{height:23px;float:left;margin:0 3px 0 0}
+}
+
+@media(max-width:650px) and (max-height:530px) and (orientation:landscape){
+ body:has(#banner.opponent):has(#notice.duel)>header .brand #brand{font-size:11px;letter-spacing:1px;min-width:0}
+ body:has(#banner.opponent):has(#notice.duel)>header .brand #brand b{font-size:12px;letter-spacing:1px}
+ body:has(#banner.opponent):has(#notice.duel)>header .brand #brand em{font-size:9px;letter-spacing:2px}
+}
+/* Materials are cut from each atlas frame. Transparent pixels, faces, hands,
+   original colors and painted contours remain separate from the insignia. */
+.stage72 .bearer166{isolation:isolate}
+.bearer166 .regalia130,.regalia130 i{
+ display:block;position:absolute;pointer-events:none;margin:0;padding:0}
+.bearer166 .regalia130{top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;mix-blend-mode:hard-light}
+.regalia130 .enamel130{
+ inset:0;opacity:var(--depth130);
+ mask:var(--cut130) var(--inkPos130) / var(--inkWidth130) var(--inkHeight130) no-repeat,
+  linear-gradient(transparent var(--neck130),#000 calc(var(--neck130) + 9%),#000 78%,transparent 99%);
+ mask-composite:intersect;
+ background:
+  linear-gradient(117deg,transparent 26%,#fff7 39%,transparent 42% 61%,#fffa 64%,transparent 66%),
+  linear-gradient(164deg,transparent 35%,color-mix(in srgb,var(--family130) 36%,transparent) 48%,transparent 65%),
+  linear-gradient(95deg,var(--alloy130),color-mix(in srgb,var(--alloy130) 65%,#1f2334) 41%,var(--alloy130) 58%,color-mix(in srgb,var(--alloy130) 30%,#312548));
+}
+.bearer166[data-class="1"] .enamel130{
+ background:repeating-conic-gradient(from 4deg at var(--axis130) 40%,transparent 0 11deg,#fff3 13deg,transparent 14deg 24deg),
+  linear-gradient(128deg,var(--family130),var(--alloy130) 35%,#39306d 65%,var(--alloy130))}
+.bearer166[data-class="2"] .enamel130{
+ background:linear-gradient(126deg,#0003 15%,var(--alloy130) 28%,transparent 30% 42%,var(--family130) 43%,transparent 45%),
+  linear-gradient(65deg,var(--alloy130),#30233f 39%,var(--alloy130) 57%,#212238)}
+.regalia130 .jewel130{
+ left:var(--axis130);transform:translate(-50%,-50%);aspect-ratio:.86;
+ background:conic-gradient(from -35deg,#ffffff,var(--alloy130),#302e45,var(--alloy130),#fff9d0);
+ clip-path:polygon(50% 0,100% 19%,86% 72%,50% 100%,14% 72%,0 19%)}
+.regalia130 .jewel130:before{content:"";position:absolute;inset:20%;background:linear-gradient(135deg,#fff,var(--alloy130) 43%,#100e2d 78%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.regalia130 .orb130{clip-path:circle(47%)}
+.regalia130 .leaf130{clip-path:polygon(50% 0,100% 32%,50% 100%,0 32%)}
+.regalia130 .edge130{
+ mask:var(--cut130) var(--edgePos130)/var(--edgeSize130) no-repeat;
+ background:linear-gradient(130deg,#fff8,var(--edge130) 30%,#fff 39%,var(--edge130) 45% 75%,#fff4);
+ opacity:var(--depth130)}
+.regalia130 .flare130{aspect-ratio:1;transform:translate(-50%,-50%);
+ background:radial-gradient(closest-side,#fff9de 4%,var(--edge130) 21%,transparent);
+ filter:drop-shadow(0 0 3px var(--edge130))}
+.regalia130 .flare130:after{content:"";position:absolute;inset:-12%;background:#fffedd;clip-path:polygon(50% 0,54% 44%,100% 50%,54% 55%,50% 100%,46% 55%,0 50%,46% 44%)}
+.bearer166[data-class="1"] .flare130:before{content:"";position:absolute;inset:6%;border-radius:50%;border:1px solid var(--edge130)}
+/* The same grade gem appears in the shop, the bag and the character's equipment line. */
+#actions .gear140,#actions .thumb{position:relative}
+#actions .mark130{
+ display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+ color:var(--tone130);border:1px solid color-mix(in srgb,var(--tone130) 75%,transparent);
+ min-width:20px;min-height:17px;padding:1px 3px;border-radius:6px 2px;background:#111320;
+ font:700 11px/1.1 Georgia,serif;text-shadow:0 0 4px color-mix(in srgb,var(--tone130) 54%,transparent)}
+#actions :is(.gear140,.thumb) .mark130{position:absolute;bottom:0;right:0;z-index:1}
+#actions .equipped .mark130{margin-inline-end:5px}
+#actions .icon173:not([data-item$="-0"]){filter:drop-shadow(0 0 3px color-mix(in srgb,var(--edge130) 64%,transparent)) contrast(1.12)}
+/* Ascension advances independently of the 30 saved dwelling ranks. */
+.stage72 .astral130{
+ display:block;position:absolute;left:50%;top:3.5%;transform:translateX(-50%);width:min(60%,232px);
+ aspect-ratio:1;pointer-events:none;border-radius:50%;border:1px solid color-mix(in srgb,var(--aura130) 70%,transparent);
+ box-shadow:inset 0 0 19px color-mix(in srgb,var(--aura130) 50%,transparent),0 0 11px #fff4;
+ background:radial-gradient(circle,transparent 55%,color-mix(in srgb,var(--aura130) 24%,transparent),transparent 73%)}
+.astral130:before,.astral130:after{content:"";position:absolute;border-radius:50%;inset:4%;border:1px solid color-mix(in srgb,var(--aura130) 62%,transparent)}
+.astral130:after{inset:8%;border-style:dotted}
+.astral130 .star130{position:absolute;inset:0;transform:rotate(var(--arc130))}
+.astral130 .star130:before{content:"";position:absolute;left:48.2%;top:-2%;width:3.6%;height:4%;background:#221d33;transform:rotate(45deg);border:1px solid var(--aura130);box-sizing:border-box}
+.astral130 .lit130:before{inset:-4% auto auto 46.5%;width:7%;height:8%;border:none;transform:none;background:radial-gradient(white 17%,var(--aura130) 57%);clip-path:polygon(50% 0,62% 35%,100% 50%,62% 66%,50% 100%,38% 66%,0 50%,38% 35%)}
+.astral130 .lit130{filter:drop-shadow(0 0 3px var(--aura130))}
+.astral130[data-stars130="9"]{
+ background:repeating-conic-gradient(from 1deg,#fff1 0 1deg,transparent 2deg 10deg),radial-gradient(circle,#ffffff12 30%,#ffd36840 53%,#fdbf446b 62%,transparent 70%)}
 </style>
 
 <svg id="silhouettes125" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -2082,7 +2222,7 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.29.0</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.30.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2600,22 +2740,122 @@ function hall121(){
 const cities=towns121.map((names,i)=>names.map((name,lang)=>name+' · '+[['Центр','Центр','Capital','Stolica','Zentrum'],['Запад','Захід','West','Zachód','Westen'],['Юг','Південь','South','Południe','Süden'],['Север','Північ','North','Północ','Norden'],['Восток','Схід','East','Wschód','Osten']][i][lang]))
 s.place=s.place||'square';s.property=s.property||0;s.smith=s.smith||0;s.sp=s.sp||0;s.dead=s.dead||false;s.jobs=s.jobs??5;s.harvest=s.harvest??-1;s.contest=s.contest??-1;
 function go(k){s.room='';if(k==='square'&&s.place!=='square'){s.visits=(s.visits||0)+1;if(s.squareNews?.seen)delete s.squareNews;if(s.squareNews?.zone===s.zone)s.squareNews.seen=true} s.place=k;s.msg=k;s.detail=''}
-// Game day = 4 hours; integer gold, no gameplay cap and no turn requirement.
-function depositYield(){return Math.floor(s.b/20)}
-function accrueDeposit129(day){
- // Existing balances start at the new rate on the first observed day change;
- // do not retroactively compound periods from before the update.
- let days=s.deposit129===true?day-s.day:1
- // The Number limit is a storage/precision safeguard, not an economy cap.
- while(days-->0){
-  const interest=depositYield()
-  const room=Number.MAX_SAFE_INTEGER-s.b
-  if(!interest||room<=0)break
-  s.b+=Math.min(interest,room)
- }
- s.deposit129=true
+// Balances use exact decimal strings above the safe JSON integer range.
+// Fractional carry is measured in gold-milliseconds / (20 * 7 days).
+const week130=7*86400000,denom130=BigInt(week130)*20n
+function bankStore130(n){return n<=BigInt(Number.MAX_SAFE_INTEGER)?Number(n):String(n)}
+function bankLimit130(){return server127()?10737418239:1000000000000000}
+function bankOwner130(){
+ // Even a deposit held during a voluntary restart keeps earning interest.
+ return s.b?s:s.held110?.b?s.held110:s.k>=1?s:(s.held110??={})
 }
-function clock(){let now=Date.now(),day=Math.floor(now/period);refreshTurns164(now);if(day>s.day){workers(day);accrueDeposit129(day);s.day=day;s.roadCount=0;s.tickets=ticketCap();s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}s.deposit129=true;settle(now);fieldWork(now);farmClock(now)}
+function depositYield(){
+ const b=BigInt(s.b||0),whole=b/20n,frac=Number(b%20n)*5
+ return frac?String(whole)+'.'+String(frac).padStart(2,'0'):bankStore130(whole)
+}
+function accrueDeposit130(now,transfer=false){
+ // A networked browser displays the authoritative receipt. Only the server
+ // and a standalone game advance the financial clock.
+ if(guard79||!transfer&&!s.b&&!s.held110?.b)return
+ const owner=bankOwner130()
+ let balance=BigInt(owner.b||0)
+ const prev=s.deposit130
+ if(!prev||!Number.isSafeInteger(prev.at)||prev.at<0||!Number.isSafeInteger(prev.end)||
+    prev.end<=prev.at||prev.end-prev.at>week130||!Number.isSafeInteger(prev.remainder)||
+    prev.remainder<0||prev.remainder>=Number(denom130)||!/^\d+$/.test(prev.paid)||
+    !/^\d+$/.test(prev.redeemed??0)||BigInt(prev.paid)>balance){
+  // Migration starts a new week on first use, preserving every credited coin.
+  if(owner.b)owner.b=bankStore130(balance)
+  s.deposit130={at:now,end:now+week130,remainder:0,paid:0,redeemed:0}
+  return
+ }
+ if(now<=prev.at)return
+ let {at,end,remainder,redeemed=0}=prev,paid=BigInt(prev.paid)
+ const initial=balance
+ if(!balance){
+  s.deposit130=redeemed&&now<end?{at:now,end,remainder,paid:0,redeemed}:
+   {at:now,end:now+week130,remainder,paid:0,redeemed:0}
+  return
+ }
+ // Interest is spendable once a whole coin is earned. Only capitalize it at
+ // fixed weekly boundaries, so opening the game more often never earns more.
+ while(at<now){
+  const until=Math.min(now,end)
+  const numerator=(balance-paid)*BigInt(until-at)+BigInt(remainder)
+  const gain=numerator/denom130
+  remainder=Number(numerator%denom130)
+  balance+=gain;paid+=gain;at=until
+  if(at===end){end+=week130;paid=0n;redeemed=0}
+ }
+ // With no whole coin earned, use the original time anchor and carry on
+ // subsequent reads. A transfer must first close the previous principal.
+ if(!transfer&&balance===initial)return
+ owner.b=bankStore130(balance)
+ s.deposit130={at,end,remainder,paid:bankStore130(paid),redeemed}
+}
+function bankAdjust130(owner,delta){
+ const balance=BigInt(owner.b||0)+delta,d=s.deposit130
+ // Withdraw principal first. Cashing out this week's interest and paying
+ // it back into the same account does not restart weekly compounding.
+ const current=BigInt(d.paid)+BigInt(d.redeemed??0)
+ const paid=current<balance?current:balance
+ d.paid=bankStore130(paid);d.redeemed=bankStore130(current-paid)
+ owner.b=bankStore130(balance)
+}
+function bankSweep130(now=Date.now()){
+ if(guard79||!(s.g>bankLimit130()))return
+ const extra=BigInt(s.g)-BigInt(bankLimit130())
+ accrueDeposit130(now,true)
+ bankAdjust130(bankOwner130(),extra)
+ s.g=bankLimit130()
+}
+function bankAvailable130(put){
+ if(put)return s.g
+ const room=Math.max(0,bankLimit130()-s.g)
+ return BigInt(s.b||0)>BigInt(room)?room:Number(s.b||0)
+}
+function bankTransfer130(put,amount){
+ if(guard79||s.place!=='banking'||!access64('banking')||s.dead||s.e||s.night126||
+  !Number.isSafeInteger(amount)||amount<=0||amount>bankAvailable130(put))return
+ accrueDeposit130(Date.now(),true)
+ const n=put?amount:-amount
+ bankAdjust130(s,BigInt(n))
+ s.g-=n
+ s.detail=(put?'+':'−')+amount+' ⬡'
+}
+function coins130(n){
+ const [whole,part]=String(n).split('.')
+ return whole.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(part?(+L.value===2?'.':',')+part:'')
+}
+function bankInput130(){
+ const max=bankAvailable130(false)
+ if(BigInt(s.b||0)>BigInt(max))put65(actions,'small',t('bankRoom130')+' '+coins130(max)+' ⬡').className='wide tip'
+ if(!s.g&&!max)return
+ const field=put65(actions,'input','')
+ field.dataset.id='bankAmount130';field.className='wide'
+ field.type='text';field.inputMode='numeric';field.autocomplete='off';field.maxLength=16
+ field.placeholder=t('bankAmount130');field.setAttribute('aria-label',field.placeholder)
+ const amount=()=>/^[1-9][0-9]{0,15}$/.test(field.value)?Number(field.value):0
+ const opts=[]
+ for(const put of [true,false]){
+  b(put?'bankPut130':'bankTake130',()=>bankTransfer130(put,amount()))
+  opts.push([actions.lastChild,put])
+ }
+ const message=put65(actions,'small','')
+ message.className='wide tip';message.setAttribute('aria-live','polite')
+ field.oninput=()=>{
+  const n=amount()
+  for(const [btn,put] of opts)btn.disabled=!Number.isSafeInteger(n)||n<=0||n>bankAvailable130(put)
+  message.hidden=!field.value
+  const previews=opts.filter(([btn])=>!btn.disabled).map(([btn,put])=>{
+   const amount=put?n:-n
+   return t(put?'bankPut130':'bankTake130')+' → '+t('gold')+' '+coins130(s.g-amount)+' · '+t('banking')+' '+coins130(BigInt(s.b)+BigInt(amount))
+  })
+  message.textContent=message.hidden?'':previews.join('\n')||t('bankInvalid130')
+ }
+ field.oninput()
+}
+function clock(){let now=Date.now(),day=Math.floor(now/period);refreshTurns164(now);bankSweep130(now);accrueDeposit130(now);if(day>s.day){workers(day);s.day=day;s.roadCount=0;s.tickets=ticketCap();s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}s.deposit129=true;settle(now);fieldWork(now);farmClock(now);bankSweep130(now)}
 
 let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(deep&&!b)return enterDen();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={round115:0,b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};if(b){
  s.e.wyrmId=s.k%9;s.e.chain113=0;s.e.trial78=true;s.e.charm78=s.charm78===s.k;delete s.charm78
@@ -2968,6 +3208,10 @@ function stop115(move,magic,stagger){
   if(s.c===1)s.m=Math.min(3,s.m+1)
   if(s.c===2)e.shadowWait=0
   s.detail=interrupt115()+' · '+benefit115()
+  if(watchFoe130()){
+   if(vow130(4)===1)watchHeal130(10)
+   if(vow130(4)===2){e.thread130=true;s.detail+=' · +30'}
+  }
  }else s.detail=t('evaded')
 }
 // One salvage bundle per city per Kyiv day.
@@ -3131,6 +3375,7 @@ function guide115(){
 }
 function battle78(){
  const e=s.e
+ if(watchFoe130())$('notice').textContent+='\n✦ '+watchName130()+' · '+cityTitle121(s.zone)
  if(!trained115()&&[0,1,2].includes(e.style78)&&!e.struck)$('notice').textContent+='\n'+(!s.m&&e.style78!==0?'Мани немає · '+t('attack'):(e.style78===0&&s.c===1?'Завіса гасить перший вогонь. Почни зі звичайного удару.':txt78('weak'+e.style78)))
  if(!e.trial78)return
  tell113()
@@ -3316,6 +3561,13 @@ function prepare78(){
  put65(box,'summary',txt78('buy')+' · №'+(s.k+1)+' · '+t('wyrm'+s.k%9)+' · '+bossLife()+' HP')
  put65(box,'p',t('warn'+s.k%9))
  prepare113(box)
+ if(s.k===199||sky122.some(row=>row[0]===s.k+1)){
+  const ready=s.charm78===s.k
+  if(!ready)box.open=true
+  put65(box,'strong',words('Чередуй огонь и физические атаки. Повтор −40%.','Чергуй вогонь і фізичні атаки. Повтор −40%.','Alternate fire and physical moves. Repeats deal 40% less.','Zmieniaj ogień i ataki fizyczne. Powtórka −40%.','Feuer und körperliche Angriffe abwechseln. Wiederholung −40%.'))
+  if(s.c===0)put65(box,'small',t('fire')+' → '+t('art0')+' · '+words('если готов','коли готовий','when ready','gdy gotowe','falls bereit'))
+  put65(box,'small',s.h+'/'+max()+' HP · '+s.m+'/3 MP · '+t('potion')+' +'+potionHP()+' HP'+(s.k>=200?' · '+words('до 3 за бой','до 3 за бій','up to 3 per battle','do 3 na walkę','bis zu 3 pro Kampf'):''))
+ }
  if(s.charm78===s.k)put65(box,'p','✓ '+txt78('prep'))
  else charmSupply115(box,cost)
 }
@@ -3362,6 +3614,7 @@ function legacy78(){
   }
  }
  if(s.k>=200)lawPanel78(panel78(txt78('law')+' · '+txt78(law78(1)?'storm':'peace'),'law'))
+ if(s.k>=200)watchPanel130()
 }
 function finale78(){
  const box=put65(actions,'section','');box.className='wide age65 sky78'
@@ -3377,6 +3630,7 @@ function finale78(){
  if(origin?.plan)put65(box,'p',cities[era65(origin.k).z][+L.value]+' · '+decision65(origin.plan))
  put65(box,'b',txt78('law'));lawPanel78(box)
  put65(box,'small',txt78('hallPath'))
+ watchPanel130()
  const more=panel78(txt78('endless'),'more')
  put65(more,'p',l75('nextDragon')+' №'+(s.k+1))
  option78(more,'continue78',s.l>=15&&s.zone!==4?t('travel'):ready()?t('yard'):s.l===15?t('dragon'):t('forest'),()=>followPage(s.l>=15&&s.zone!==4?'travel':ready()?'yard':'wild'))
@@ -3401,6 +3655,15 @@ function strikeBase(magic,tech=false){
  if(s.e?.rare===2)n+=8
  }
  n+=lineageDamage121(magic,tech)
+ if(watchField130()){
+  if(vow130(8)===(magic?1:2))n+=magic?6:5
+  if(watchFoe130()){
+   if(vow130(1)===(magic?2:1))n+=magic?10:8
+   if(vow130(2)===1&&!s.e.struck)n+=25
+   if(tech&&vow130(5)===1)n+=12
+   if(s.e.thread130&&vow130(4)===2)n+=30
+  }
+ }
  if(tech&&s.c===0)n+=4+Math.ceil(s.l/2)+2*s.a
  const weak=weakSpot();if(weak&&weak.magic===magic)n+=weak.amount
  n+=bonus57(magic?2:0)+(!s.e?.struck?bonus57(5):0)
@@ -3447,6 +3710,11 @@ function counterRoll115(move,magic,tech,roll,turn=raceTurn125(magic)){
   a+=Math.floor(s.k*.13)
   if(!move.wait&&!s.guard)a+=6+Math.floor(s.k/12)
  }
+ if(watchFoe130()){
+  a+=watchPressure130()
+  if(vow130(2)===2)a=Math.ceil(a*.9)
+  if(vow130(5)===2&&!s.e.ward130){a=Math.ceil(a/2);s.e.ward130=true}
+ }
  if(move)a=dragonCounter(a,move,magic)
  a=denCounter(rareCounter(a),magic);if(s.e.match)a=3+s.l+Math.min(2,safeCount(s.e.stage))*2+Math.floor(s.k*.12);a=Math.max(1,a-s.a*2-(s.e.b?runeValue113('a'):0)-(s.made>=3?2:0)-boost(4)+(s.e.deep?3:0)-(learned(1)||learned(21)?2:0)-(s.e.b&&learned(7)?4:0));if(s.guard>0){a=Math.max(1,Math.floor(a/3));s.guard--;}
  if(s.e.charm78)a=Math.ceil(a*.75)
@@ -3466,11 +3734,13 @@ function counterRoll115(move,magic,tech,roll,turn=raceTurn125(magic)){
 function hit(magic=false,tech=false){
  if(!s.e||s.dead||(tech&&(!artReady()||magic!==(s.c===1)))||(!tech&&magic&&s.m<1))return
  const turn=raceTurn125(magic)
+ if(!live115())delete s.e.lastDose130
  const dodge=tech&&s.c===2,stagger=step115(magic,tech)
  const move=s.e.b?dragonMove():null
  s.e.savedHit=false
  const base=strikeBase(magic,tech)
  if(move)remember113(magic,tech,move)
+ if(watchFoe130()){delete s.e.thread130;if(tech)s.e.art130=true}
  if(!s.e.struck)s.e.first16=magic||tech?'art':'attack';if(magic)s.e.usedMagic16=true;s.e.struck=true
  if(magic&&!tech)s.m--
  const crit=s.c===2&&Math.random()<critRate(magic)/100
@@ -3485,7 +3755,7 @@ function hit(magic=false,tech=false){
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
  applyRaceHit125(turn)
-s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor)return pass113();if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;paperLocal121(t('dragon')+' №'+s.k+' · '+heroTitle122(),false);turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.identityPending129=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)||sky122.some(row=>row[0]===s.k)?'✦ '+heroTitle122():'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);for(const row of playable124)if(row.need===s.k)s.detail+=' · '+t('birth')+' — '+words(...row.names);news(27);s.squareNews.seen=true;victory113();const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if([10,30,50,70,100,150,200].includes(s.k))newPaths.push(t('estate')+' › '+t('domain113'));if(s.k===1)newPaths.push(t('forge')+' › '+t('engrave113'));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor)return pass113();if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;paperLocal121(t('dragon')+' №'+s.k+' · '+heroTitle122(),false);turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.identityPending129=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;finishCycle130();s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)||sky122.some(row=>row[0]===s.k)?'✦ '+heroTitle122():'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);for(const row of playable124)if(row.need===s.k)s.detail+=' · '+t('birth')+' — '+words(...row.names);news(27);s.squareNews.seen=true;victory113();const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if([10,30,50,70,100,150,200].includes(s.k))newPaths.push(t('estate')+' › '+t('domain113'));if(s.k===1)newPaths.push(t('forge')+' › '+t('engrave113'));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  let gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
@@ -3519,6 +3789,11 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  gg+=coin125
  const extraXP115=s.e.pack115===2&&s.l<15?Math.round(xp*.15):0
  xp+=extraXP115
+ if(watchField130()&&s.l<15){
+  if(vow130(3)===s.zone+1)xp+=18
+  if(vow130(8)===1)xp+=10
+  if(watchFoe130())xp+=watchBonus130()
+ }
  if(s.club===0&&s.order117?.day===s.day&&s.order117.id===0)s.order117.wins=Math.min(2,s.order117.wins+1)
  s.g+=gg;s.x+=xp;s.cityScore[s.zone]++;if(s.club>=0)s.clubXP[s.club]=Math.min(40,s.clubXP[s.club]+1)
  capXP112()
@@ -3538,6 +3813,7 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  finishDen()
  if(!s.e.ambush)mark64('win')
  findFable();after16(s.e)
+ if(s.k>=200)watchWin130()
  }
  if(activePet163()>=0&&s.beacons>=petGate[s.familiar]){const i=s.familiar,old=petLv(i);s.famXP[i]=Math.min(60,(s.famXP[i]||0)+(s.e.b?5:1));if(petLv(i)>old)s.detail+='\n'+(shortText(s['nick'+i],20)||t('pet'+i))+' · '+t('level')+' '+petLv(i)}
  s.e=null;s.guard=0;return}
@@ -3976,7 +4252,7 @@ function drawMap(){
   actions.append(link)
  }
  const have=s.turns+s.tickets>0||freeRoad78(),chosen=target!==null&&target!==s.zone
- const cost=s.tickets?t('ticket'):t('turns')
+ const cost=s.tickets?words('билет','квиток','ticket','bilet','Ticket'):words('ход','хід','turn','ruch','Zug')
  const routeTarget=target,path=chosen?route(s.zone,target):''
  const pad=document.createElement('div');pad.className=art?'chart':'compact'
  if(art)pad.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${chosen?'<path stroke="#34261a" stroke-opacity=".85" stroke-width="1.4" fill="none" d="'+path+'"/><path class="trail" stroke="#ffdc87" stroke-width=".8" stroke-dasharray="1.8 1" fill="none" d="'+path+'"/>':''}</svg>`
@@ -3987,6 +4263,7 @@ function drawMap(){
  a.innerHTML='<i></i><span>'+(!art&&i===s.zone?'● ':'')+t('n'+i)+'</span>'
  if(now65()?.z===i)a.dataset.age65='yes'
  a.dataset.light62=i<s.beacons?'lit':'dim'
+ if(s.k>=200&&(vow130(3)===i+1||vow130(8)||(watchMask130(8)&(1<<i))))a.innerHTML+='<strong class="watchStar130" aria-hidden="true">✦</strong>'
  a.setAttribute('aria-label',cities[i][+L.value]+' · '+text62(i<s.beacons?'lit':'dim')+(i===s.zone?' · '+t('here'):''))
  a.setAttribute('aria-pressed',String(i===target))
  a.onclick=()=>{if(!moving){target=i;render();if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>{const el=document.querySelector?.('[data-id=depart]');if(el&&!el.hidden)el.scrollIntoView?.({block:'nearest',behavior:'instant'})})}}
@@ -4000,6 +4277,7 @@ function drawMap(){
  const region=chosen?target:s.zone
  info.innerHTML+='<small>'+t("trade")+" · "+hallName121(region)+" · "+service121(region)[1]+'</small>'
  if(age78())info.innerHTML+='<p>✦ '+eraName78()+' · '+city78(region)+'</p>'
+ if(s.k>=200)info.innerHTML+=watchMap130(region)
  if(s.cities66[region].due)info.innerHTML+='<small>'+news66(region)+'</small>'
  if(s.cities66[region].n)info.innerHTML+='<small>'+place66(region)+'</small>'
  if(now65()?.z===region||policy65(region)||s.cities66[region].n)info.innerHTML+='<small>✦ '+local65(region)+'</small>'
@@ -4126,7 +4404,7 @@ function routeRow(index){
 const lunchReady=()=>s.turns===0&&s.lunchDay!==s.day
 // A broke newcomer who has exhausted the other recovery routes may use the
 // existing basic bed once per game day. The bed never pays gold or restores MP.
-const relief169=()=>s.k<2&&!s.dead&&!s.e&&s.h*3<=max()&&s.g+s.b<3&&!s.p&&!s.jobs&&
+const relief169=()=>s.k<2&&!s.dead&&!s.e&&s.h*3<=max()&&s.g+Number(s.b)<3&&!s.p&&!s.jobs&&
  (!s.property||s.restDay===s.day)&&s.reliefDay169!==s.day
 const basicPrice169=()=>relief169()?0:3
 const canHeal=()=>s.h<max()&&s.g>=basicPrice169()
@@ -4244,6 +4522,10 @@ function directions(){
  const groups=p==='square'&&!s.e&&!s.dead?[$('path62'),actions]:[actions]
  function mark(k,text){
  for(const group of groups){
+ if((k==='attack'||k==='fire')&&s.e?.crown78&&live115()&&s.e.edge115===2&&artReady()&&s.e.h>strikeBase(false)){
+  if(k==='attack'&&(s.c===2||s.c===0&&s.e.lastMagic))k='art'+s.c
+  if(k==='fire'&&s.c===1&&!s.e.lastMagic&&s.m)k='art1'
+ }
  const el=Array.from(group.children).find(e=>e.dataset.id===k&&!e.disabled&&!e.hidden)
  if(!el)continue
  el.dataset.suggest='yes'
@@ -4293,7 +4575,7 @@ function directions(){
   mark('attack')
   return
  }
- if(p==='banking'&&s.h*3<=max()&&s.g<3&&s.g+s.b>=3&&mark('withdraw'))return
+ if(p==='banking'&&s.h*3<=max()&&s.g<3&&s.g+Number(s.b)>=3&&mark('withdraw'))return
  if(p==='hero'&&!editingPath){
   if(s.msg==='learned116'&&!pendingTalent())mark('square')
   if(typeof requestAnimationFrame==='function'&&(pendingTalent()&&backTo68()==='square'&&trail.length||s.msg==='learned116'))
@@ -5037,11 +5319,11 @@ function network60(){
  }
  return {seats,factor:1/(1+Math.max(0,seats-7)/40)}
 }
-function visitChance(day=s.day){
+function visitChance(day=s.day,rate=s.rate){
  const [cheap,royal]=rivalRates(day)
  const fair=5+Math.min(5,s.tav*.6+s.renown/100)
- const demand=(.55+s.tav*.055+Math.min(.21,s.renown/400))/(1+Math.pow(Math.max(0,s.rate-fair)/3,2))
- const share=Math.max(.4,1-.045*Math.max(0,s.rate-cheap)-.05*Math.max(0,s.rate-royal))
+ const demand=(.55+s.tav*.055+Math.min(.21,s.renown/400))/(1+Math.pow(Math.max(0,rate-fair)/3,2))
+ const share=Math.max(.4,1-.045*Math.max(0,rate-cheap)-.05*Math.max(0,rate-royal))
  // Passing traffic grows more slowly than seats. Regulars are seated separately.
  // Better service beyond level 10 gradually attracts more passing customers.
  const crowding=.25-.01*Math.max(0,s.tav-10)
@@ -5990,7 +6272,13 @@ function shades(){
  actions.insertAdjacentHTML('beforeend','<p>'+t('veil')+'</p>')
  const refund=Math.ceil(s.lostPurse/2)
  if(refund)trialButton('coinsPath',()=>{s.sp=1;s.g+=refund;s.lostPurse=0;s.detail='+'+refund+' ⬡'},' · +'+refund+' ⬡')
- trialButton('springPath',()=>{s.sp=1;s.m=3;s.p++;s.lostPurse=0;s.detail='+1 · MP 3/3'},' · +1 '+t('potion')+' · MP')
+ const spring=s.springDay130!==s.day
+ trialButton('springPath',()=>{
+  s.sp=1;s.m=3;s.lostPurse=0;s.detail='MP 3/3'
+  if(s.springDay130!==s.day){
+   s.p++;s.springDay130=s.day;s.detail+=' · +1 '+t('potion')
+  }
+ },' · MP 3/3 · '+(spring?'+1 '+t('potion'):words('Зелье уже получено','Зілля вже отримано','Potion already taken','Mikstura odebrana','Trank bereits erhalten')))
  return
  }
  if(s.sp===1){
@@ -6994,6 +7282,181 @@ const sky122=[
  [850,'Творець епох','Творчиня епох','Creator of ages','Удар по дракону +5','Dragon damage +5'],
  [1000,'Душа Драконії','Душа Драконії','Soul of Draconia','Вогонь +7 · зоряна корона','Fire +7 · star crown']
 ]
+
+// The Night Watch operates solely in the hero's five campaign cities.
+// Only a contract win can mark a city. Bit sets are bounded to the five cities.
+function watchName130(){return words('Небесная стража','Небесна варта','Sky Watch','Niebiańska straż','Himmelswache')}
+function watchMask130(i){
+ const n=s.sky130?.[i]?.mask
+ return s.k>=sky122[i][0]&&Number.isInteger(n)&&n>0&&n<=31?n:0
+}
+function watchCount130(mask){
+ let n=0
+ for(;mask;mask>>=1)n+=mask&1
+ return n
+}
+function watchNeed130(i){return i===8?5:i===6?3:i===3?2:1}
+function watchReady130(i){return watchCount130(watchMask130(i))>=watchNeed130(i)}
+function vow130(i){
+ const row=s.sky130?.[i]
+ if(!row||!Number.isSafeInteger(row.when)||row.when<sky122[i][0]||row.when>s.k||!watchReady130(i))return 0
+ const n=row.choice
+ if(i===3)return Number.isInteger(n)&&n>=1&&n<=5&&(watchMask130(i)&(1<<(n-1)))?n:0
+ return n===1||n===2?n:0
+}
+function watchField130(){
+ return s.k>=200&&fieldBattle()&&!s.e.deep&&!s.e.ambush
+}
+function watchFoe130(){return s.e?.watch130===s.zone+1&&watchField130()}
+function watchGoal130(i){
+ return [
+  en172('Захисти вогонь у будь-якому місті.','Defend a beacon in any city.'),
+  en172('Переможи зі зброєю або бронею V ступеня чи вище.','Win with a tier V or better weapon or armour.'),
+  en172('Переможи за 7 атак або швидше.','Win in 7 attacks or fewer.'),
+  en172('Допоможи двом містам. Обери одного союзника серед захищених міст.','Help two cities. Choose one defended city as your ally.'),
+  en172('Зірви відповідь ворога й переможи.','Interrupt a counter and win.'),
+  en172('Застосуй класовий прийом і переможи.','Use a class skill and win.'),
+  en172('Захисти вогні трьох різних міст.','Defend the beacons of three different cities.'),
+  en172('Переможи без зілля на рівні 12 або вище.','Win without a potion at level 12 or higher.'),
+  en172('Захисти всі п’ять міст і виріши долю дракона.','Defend all five cities and decide the dragon’s fate.')
+ ][i]
+}
+function watchOptions130(i){
+ if(i===3)return cities.map((_,z)=>cityTitle121(z)+' · '+t('forest')+' +18 XP')
+ return [
+  [en172('Золоте полум’я · +6% HP за перемогу','Golden flame · +6% HP per win'),en172('Синє полум’я · +1 MP за перемогу','Blue flame · +1 MP per win')],
+  [en172('Кузня клинків · фізичний удар +8','Blade forge · physical damage +8'),en172('Вогняна кузня · вогонь +10','Ember forge · fire damage +10')],
+  [en172('Світанок · перший удар +25','Dawn · opening damage +25'),en172('Сутінки · шкода у відповідь −10%','Dusk · counter damage −10%')],
+  [],
+  [en172('Нитка життя · зрив відновлює 10% HP','Life thread · interrupt heals 10% HP'),en172('Нитка помсти · удар після зриву +30','Vengeance thread · next strike after interrupt +30')],
+  [en172('Відвага предків · +12 шкоди від прийому','Ancestral courage · skill damage +12'),en172('Щит предків · перша відповідь −50%','Ancestral ward · first counter −50%')],
+  [en172('Сузір’я щита · почни зі щитом на 1 удар','Shield stars · start with a one-hit shield'),en172('Сузір’я сови · +20 XP за перемогу','Owl stars · +20 XP per win')],
+  [en172('Епоха вітру · вороги мають на 15% менше HP','Age of wind · foes have 15% less HP'),en172('Епоха грому · вороги мають на 20% більше HP, нагорода +30 XP','Age of thunder · foes have 20% more HP, reward +30 XP')],
+  [en172('Дати дракону волю · у лісах п’яти міст +10 XP і +6 до вогню','Free the dragon · forests of all five cities grant +10 XP and +6 fire damage'),en172('Укласти союз із драконом · у лісах п’яти міст +5 фізичної шкоди та +4% HP за перемогу','Ally with the dragon · forests of all five cities grant +5 physical damage and heal 4% HP per win')]
+ ][i]
+}
+function watchTarget130(i,e){
+ return [true,Math.max(s.w,s.a)>=5,e.round115<=7,true,e.edge115===2,e.art130===true,true,s.l>=12&&!e.usedItem16,true][i]
+}
+function watchSave130(i,record){
+ if(!Array.isArray(s.sky130))s.sky130=[]
+ s.sky130[i]=record
+}
+function watchHeal130(percent){
+ const hp=Math.min(Math.max(0,max()-s.h),Math.ceil(max()*percent/100))
+ s.h+=hp
+ if(hp)s.detail+=' · +'+hp+' HP'
+}
+function watchWin130(){
+ if(!watchField130())return
+ if(vow130(8)===2)watchHeal130(4)
+ if(!watchFoe130())return
+ if(vow130(0)===1)watchHeal130(6)
+ if(vow130(0)===2&&s.m<3){s.m++;s.detail+=' · +1 MP'}
+ const unlocked=[]
+ for(let i=0;i<sky122.length;i++){
+  if(s.k<sky122[i][0]||!watchTarget130(i,s.e))continue
+  const mask=watchMask130(i),bit=1<<s.zone
+  if((mask&bit)||(i!==3&&i!==8&&watchReady130(i)))continue
+  const chosen=vow130(i),wasReady=watchReady130(i)
+  const next={mask:mask|bit}
+  if(chosen){next.choice=chosen;next.when=s.sky130[i].when}
+  watchSave130(i,next)
+  if(!wasReady&&watchReady130(i))unlocked.push(skyName122(sky122[i]))
+ }
+ s.detail+='\n✦ '+watchName130()+' · '+cityTitle121(s.zone)
+ if(unlocked.length){
+  const text=en172('Новий вибір у спадку','New legacy choice')+' · '+unlocked.join(', ')
+  s.detail+='\n'+text
+  paperLocal121(text,false)
+ }
+}
+function watchDecision130(i,n){
+ const row=s.sky130?.[i]
+ if(s.e||s.dead||s.room||!['tasks','hero'].includes(s.place)||!watchReady130(i)||vow130(i)===n||!Number.isInteger(n)||n<1||n>watchOptions130(i).length)return
+ if(vow130(i)&&row.when===s.k)return
+ if(i===3&&!(watchMask130(i)&(1<<(n-1))))return
+ watchSave130(i,{mask:watchMask130(i),choice:n,when:s.k})
+ s.msg='reward'
+ s.detail='✦ '+skyName122(sky122[i])+' · '+watchOptions130(i)[n-1]
+ paperLocal121(s.detail,false,i===3?n-1:s.zone)
+}
+function watchRegions130(mask){
+ return cities.flatMap((_,z)=>mask&(1<<z)?[cityTitle121(z)]:[]).join(', ')
+}
+function watchPanel130(){
+ if(s.k<200)return
+ const unlocked=sky122.filter(row=>s.k>=row[0]).length
+ const pending=sky122.filter((_,i)=>watchReady130(i)&&!vow130(i)).length
+ const book=panel78('✦ '+watchName130()+' · '+unlocked+'/9'+(pending?' · '+en172('На вибір','Ready')+' '+pending:''),'watch130',pending>0&&s.place==='tasks')
+ book.className+=' watch130'
+ put65(book,'p',en172('Виконуй контракти в лісі. Одна перемога може зарахуватися для кількох відкритих цілей.','Take optional contracts in the forest. Each title’s goal counts on a contract win after unlocking that title.'))
+ put65(book,'small',en172('Рішення зберігаються. Змінити кожне можна один раз між переродженнями. Ефекти діють у контрактах, міський союз і доля дракона діють також у звичайному лісі.','Choices persist. Change each once per rebirth. Effects apply to contracts. Your city alliance and the dragon’s fate also apply to normal forests.'))
+ for(let i=0;i<sky122.length;i++){
+  const row=sky122[i],open=s.k>=row[0],choice=vow130(i),done=watchReady130(i),mask=watchMask130(i)
+  const lock=choice&&s.sky130[i].when===s.k
+  const part=put65(book,'details','')
+  part.open=!!(done&&!choice)
+  put65(part,'summary',(choice?'✓ ':done?'✦ ':'')+skyName122(row)+' · '+(open?(done?choice?watchOptions130(i)[choice-1]:en172('Обрати','Choose'):watchCount130(mask)+'/'+watchNeed130(i)):'№'+row[0]))
+  put65(part,'p',watchGoal130(i))
+  if(mask&&watchNeed130(i)>1)put65(part,'small','✓ '+watchRegions130(mask))
+  if(!done||lock){
+   if(lock)put65(part,'small',en172('Наступний вибір після переродження.','Change after your next rebirth.'))
+   else put65(part,'small',watchOptions130(i).join('  /  '))
+   continue
+  }
+  watchOptions130(i).forEach((label,j)=>{
+   const n=j+1
+   if(choice===n||i===3&&!(mask&(1<<j)))return
+   option78(part,'vow130_'+row[0]+'_'+n,label,()=>watchDecision130(i,n))
+  })
+ }
+}
+function watchMap130(z){
+ if(s.k<200)return ''
+ const notes=[]
+ if(vow130(3)===z+1)notes.push(en172('Місто-союзник · ліс +18 XP','Allied city · forest +18 XP'))
+ if(vow130(7))notes.push(watchOptions130(7)[vow130(7)-1])
+ if(vow130(8))notes.push(vow130(8)===1?
+  en172('Вільний дракон летить над містом · ліс +10 XP, вогонь +6','A free dragon flies above the city · forest +10 XP, fire +6'):
+  en172('Дракон оберігає місто · ліс +5 фізичної шкоди, +4% HP за перемогу','A dragon protects the city · forest +5 physical damage, +4% HP per win'))
+ else if(s.k>=1000)notes.push((watchMask130(8)&(1<<z))?en172('Вогонь захищено','Beacon defended'):en172('Вогонь потребує захисту','Beacon needs a guard'))
+ if(!notes.length)return ''
+ return '<p class="watchMap130">✦ '+watchName130()+' · '+notes.join(' · ')+'</p>'
+}
+function watchHealth130(){
+ const base=185+15*s.l+12*s.zone+Math.floor((Math.min(1000,s.k)-200)/10)
+ return Math.round(base*(vow130(7)===1?0.85:vow130(7)===2?1.2:1))
+}
+function watchPressure130(){return Math.ceil(max()*8/100)}
+function watchBonus130(){
+ return 30+(vow130(6)===2?20:0)+(vow130(7)===2?30:0)
+}
+function watchStart130(z,k){
+ clock()
+ if(s.k<200||s.k!==k||s.zone!==z||s.place!=='wild'||s.room||s.e||s.dead||s.turns<1||s.l<1+3*z)return
+ const h=watchHealth130(),type=['wolf','goblin','skeleton','ogre','ogre'][z]
+ s.turns--;s.guard=vow130(6)===1?1:0
+ s.e={round115:0,watch130:z+1,type,b:false,deep:false,h,full:h,style78:(k+s.q+z)%3}
+ startSupply115();track16(s.e)
+ s.msg=type;s.detail='✦ '+watchName130()
+}
+function watchOffer130(){
+ if(s.k<200||s.room||s.e||s.dead)return
+ const z=s.zone,k=s.k
+ const box=panel78('✦ '+watchName130()+' · '+en172('Контракт','Contract')+' · '+cityTitle121(z),'contract130')
+ box.className+=' watch130'
+ put65(box,'p',en172('Сильніший ворог загрожує вогню міста.','A stronger foe threatens the city beacon.'))
+ put65(box,'small',watchHealth130()+' HP · '+en172('Шкода ворога до захисту','Extra counter damage before defence')+' +'+watchPressure130()+' · '+(s.l===15?en172('Максимальний рівень','Max level'):'+'+watchBonus130()+' XP'))
+ const next=sky122.findIndex((row,i)=>k>=row[0]&&!watchReady130(i)&&!(watchMask130(i)&(1<<z)))
+ if(next>=0)put65(box,'p',skyName122(sky122[next])+' · '+watchGoal130(next))
+ else if(k<250)put65(box,'small',en172('Перша мета титулу відкриється після 250 перемог над драконами.','Your first title goal unlocks at 250 dragon wins.'))
+ if(k>=1000&&!watchReady130(8))put65(box,'small',en172('Потребують захисту','Need defence')+' · '+watchRegions130(31^watchMask130(8)))
+ const start=option78(box,'watch130_'+z+'_'+k,en172('Захистити вогонь · 1 хід','Defend the beacon · 1 turn'),()=>watchStart130(z,k))
+ start.disabled=!s.turns||s.l<1+z*3
+ if(s.l<1+z*3)put65(box,'small',t('level')+' '+(1+z*3))
+ option78(box,'watchJournal130',en172('Цілі й рішення','Goals and choices')+' ›',()=>{open78='watch130';followPage('tasks')})
+}
 function skyName122(row,sex=s.sex70){return row[+L.value===2?3:sex===1?2:1]}
 function heroTitle122(wins=s.k,sex=s.sex70){
  for(let i=sky122.length-1;i>=0;i--)if(wins>=sky122[i][0])return skyName122(sky122[i],sex)
@@ -7686,7 +8149,7 @@ function tips64(){
  if(!canHeal()){
  if(s.p)return tip('bag',t('potion')+' · +'+potionHP()+' HP',()=>{bagPage77='stock';followPage('bag')})
  if(s.tav&&s.cash)return tip('tavern',t('collect')+' · '+s.cash+' ⬡',visitTill74)
- if(s.g+s.b>=3&&s.b)return tip('banking',t('withdraw')+' · '+Math.min(10,s.b)+' ⬡')
+ if(s.g+Number(s.b)>=3&&s.b)return tip('banking',t('withdraw')+' · '+Math.min(10,s.b)+' ⬡')
  if(s.jobs)return tip('forge',t('work')+' · +'+workPay()+' ⬡')
  }
  }
@@ -7753,7 +8216,7 @@ function book64(host,create){
  const costs=[
  t('forest')+' · 1 '+t('turns')+' · '+t('level')+' '+(1+3*s.zone)+'\n'+t('dungeon')+' · '+rank64(2)+' · '+t('level')+' '+vaultGate(s.zone)+'\n'+u64('north')+'\n'+t('ring')+' · '+rank64(2),
  t('work')+' · +'+workPay()+' ⬡\n'+t('cheap')+' · '+basicPrice169()+' ⬡ · +'+(s.zone?25:35)+' HP\n'+t('royal')+' · 5 ⬡ · HP + MP',
- [80,250,1000].map((v,i)=>t(props[i+1])+' · '+v+' ⬡ · '+rank64(gate64[props[i+1]])).join('\n')+'\n'+openingPrices.map((v,i)=>t('inn119')+' '+(i+1)+' · '+v+' ⬡ · '+rank64(inns64[i])).join('\n')+'\n'+cv('title')+' · '+wagonPrice.join(' / ')+' ⬡ · '+rank64(gate64.wagon),
+ [80,250,1000].map((v,i)=>t(props[i+1])+' · '+v+' ⬡ · '+rank64(gate64[props[i+1]])).join('\n')+'\n'+(server127()?inns64.map(()=>300):openingPrices).map((v,i)=>t('inn119')+' '+(i+1)+' · '+v+' ⬡ · '+rank64(inns64[i])).join('\n')+'\n'+cv('title')+' · '+wagonPrice.join(' / ')+' ⬡ · '+rank64(gate64.wagon),
  pt57('hire')+' · 30 ⬡ · '+rank64(gate64.hire)+'\n'+t('seals')+' · '+rank64(gate64.seals)+'\n'+t('clanStart')+' · '+rank64(gate64.clan),
  u64('sites')+'\n'+cities.map((a,i)=>a[+L.value]+' · '+text62(i<s.beacons?'lit':'dim')+' · '+rank64(districtRanks64[i])).join('\n')
  ]
@@ -7824,6 +8287,10 @@ function innGroups74(keys){
 }
 function showStories74(){
  if(s.place==='tavern'&&!s.room)Array.from($('innTabs74').children).find(b=>b.dataset.tab74==='stories')?.onclick()
+}
+function fullRest130(){
+ if(s.g<5||s.dead||s.e||s.h===max()&&s.m===3)return
+ cycle130().rest+=5;s.g-=5;s.h=max();s.m=3
 }
 function stay74(id,label,effect,price,run,unneeded){
  if(unneeded)return
@@ -8000,11 +8467,58 @@ function look15(r,rank,home,tier,lineage){
  const pos=personal||own||rank===29?base:stage?(parseFloat(base)+(stage%2?1:-1)*(local-3)*.30).toFixed(2)+'% '+base.split(' ')[1]:(44+local*12)+'% center'
  return '--tone15:'+(.95+rank%7*.016)+';--light15:'+(own?lineage===9?'#c892ff80':'#ffdf9785':['#ffc16375','#a0ffcf70','#9ddaff80','#ff984e80','#ff492fa6','#df9eff80'][r])+';--scale15:'+size+';--point72:'+pos+';--scene72:'+image
 }
+
+function gem130(level){
+ return ['#aaa399','#ffb46a','#8adfff','#62f8bb','#c49bff','#ff7566','#ffdc78','#81edff'][visual(level)]
+}
+function mark130(level){
+ const n=visual(level)
+ return n?'<i aria-hidden="true" class="mark130" style="--tone130:'+gem130(n)+'">'+['','I','II','III','IV','V','VI','VII'][n]+'</i>':''
+}
+function detail130(m,job){
+ return m.anchor?itemCrop123(m,job):job===2?daggerIcon110(m):weaponCrop111(m,job)
+}
+function regalia130(m,r,job,armor,sword,lineage){
+ const a=visual(armor),w=visual(sword)
+ if(!a&&!w)return ''
+ const pct=(v,len)=>(v*100/len).toFixed(3)+'%'
+ const left=x=>pct(x-m.x,m.w),top=y=>pct(y-m.y,m.h)
+ const faceX=m.l+m.d/2
+ const raceColor=lineage===9?'#cf96ff':lineage===18?'#ffde85':gems14[r]
+ const size='--cut130:'+m.image+';--inkWidth130:'+pct(m.W,m.w)+';--inkHeight130:'+pct(m.H,m.h)+';--inkPos130:'+pct(m.x,m.W-m.w)+' '+pct(m.y,m.H-m.h)
+ const style='aspect-ratio:'+m.w+'/'+m.h+';--family130:'+raceColor+';--alloy130:'+gem130(a)+';--edge130:'+gem130(w)+';--axis130:'+left(faceX)+';--neck130:'+top(m.eye+m.d*.36)+';'+size
+ let layers=''
+ if(a){
+  layers+='<i class="enamel130" style="--depth130:'+(.40+a*.051).toFixed(2)+'"></i>'
+  const sigil=job===1?'orb130':job===2?'leaf130':'crest130'
+  layers+='<i class="jewel130 '+sigil+'" style="top:'+top(m.eye+m.d*.67)+';height:'+(2.5+a*.36).toFixed(1)+'%"></i>'
+ }
+ if(w){
+  const [x,y,width,height]=m.detail
+  const [cx,cy]=m.anchor||m.trim||[x+width*daggerShape110[m.pair][m.tier][0]/100,y+height*.27]
+  const box='left:'+left(x)+';top:'+top(y)+';width:'+pct(width,m.w)+';height:'+pct(height,m.h)
+  const clip=detail130(m,job).split(';')[0]
+  const ink=';--edgePos130:'+pct(x,m.W-width)+' '+pct(y,m.H-height)+';--edgeSize130:'+pct(m.W,width)+' '+pct(m.H,height)
+  layers+='<i class="edge130" style="'+box+';'+clip+ink+';--depth130:'+(.48+.055*w).toFixed(2)+'"></i>'
+  layers+='<i class="flare130" style="left:'+left(cx)+';top:'+top(cy)+';height:'+(4+w*1.45).toFixed(2)+'%"></i>'
+ }
+ return '<i class="regalia130" data-worn130="'+a+'-'+w+'" style="'+style+'" aria-hidden="true">'+layers+'</i>'
+}
+function astral130(wins,r,lineage){
+ const n=sky122.filter(([min])=>wins>=min).length
+ if(!n)return ''
+ const color=n===9?'#ffde85':lineage===9?'#dfaaff':lineage===18?'#a6e5ff':gems14[r]
+ let stars=''
+ for(let i=0;i<9;i++){
+  stars+='<i class="star130'+(i<n?' lit130':'')+'" style="--arc130:'+((i-4)*14)+'deg"></i>'
+ }
+ return '<i class="astral130" aria-hidden="true" data-stars130="'+n+'" style="--aura130:'+color+'">'+stars+'</i>'
+}
 function bearer166(r,sex,rank,job,armor,sword,lineage){
  const m=costume16(r,sex,rank,job,lineage)
  const height=r===2?80:89
  const fit=';--fit110:'+m.h/m.w
- return '<div class="bearer166" aria-hidden="true" data-class="'+job+'" data-weapon="'+sword+'" style="--standing171:'+height+'%'+fit+'">'+clothing16(r,sex,rank,job,m)+'</div>'
+ return '<div class="bearer166" aria-hidden="true" data-class="'+job+'" data-weapon="'+sword+'" style="--standing171:'+height+'%'+fit+'">'+clothing16(r,sex,rank,job,m)+regalia130(m,r,job,armor,sword,lineage)+'</div>'
 }
 function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet,tier,wins=milestones[rank],lineage){
  if(!art)return ''
@@ -8013,7 +8527,7 @@ function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet,tier,wins=mi
  const label=(race?raceName121(r,race.id,sex)+' · ':'')+heroTitle122(wins,sex)+' · '+gearName('a',armor,r,rank,job,lineage)+' · '+gearName('w',sword,r,rank,job,lineage)
  const friend=Number.isInteger(pet)&&pals163[pet]?'<i class="companion162 pal163" data-pal="'+pet+'" aria-hidden="true"></i>':''
  const score=roman115(safeCount(wins)),crest=icon(['level','turn','evaded'][job])
- return '<div class="doll stage72"'+(race?' data-lineage121="'+race.id+'"':'')+' data-sky="'+climate()+'" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-order="'+Math.min(3,Math.floor(rank/7))+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" style="--digits118:'+score.length+'" aria-hidden="true">'+crest+score+'</i>'+friend+bearer166(r,sex,rank,job,armor,sword,lineage)+'<i class="light165" aria-hidden="true"></i></div>'
+ return '<div class="doll stage72"'+(race?' data-lineage121="'+race.id+'"':'')+' data-sky="'+climate()+'" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-order="'+Math.min(3,Math.floor(rank/7))+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" style="--digits118:'+score.length+'" aria-hidden="true">'+crest+score+'</i>'+astral130(wins,r,lineage)+friend+bearer166(r,sex,rank,job,armor,sword,lineage)+'<i class="light165" aria-hidden="true"></i></div>'
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -8052,7 +8566,25 @@ s.orders=safeCount(s.orders)
 s.orderDay=Number.isInteger(s.orderDay)&&s.orderDay<=s.day?s.orderDay:-1
 const ingots=()=>Math.max(0,Math.floor(s.smith/5)-[0,1,2,4][s.made]-s.orders)
 const hasRune=i=>!!(s.runes&(1<<i))
-const potionHP=()=>(s.k>=250?5:0)+3*kitLevel180(5)+4*hall170(0)+(district78(s.zone)===4?8:0)+(hasRune(0)?35:25)+(inherited(1)?5:0)
+// Existing starter fights keep the original potion rules. After 200 dragon wins,
+// all battles permit one dose per attack and three in total.
+function scaledHeal130(){return !!s.e&&s.k>=200}
+function potionsLeft130(){return Math.max(0,3-safeCount(s.e?.doses130))}
+function potionBlocked130(){
+ return s.p<1||s.h>=max()||!!(live115()&&s.e.drank115)||
+  (scaledHeal130()&&(!potionsLeft130()||s.e.lastDose130===safeCount(s.e.round115)))
+}
+function drink130(){
+ if(!s.e||potionBlocked130())return
+ s.e.usedItem16=true
+ if(scaledHeal130()){
+  s.e.doses130=safeCount(s.e.doses130)+1
+  s.e.lastDose130=safeCount(s.e.round115)
+ }
+ if(live115()&&s.e.b)s.e.drank115=true
+ s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''
+}
+const potionHP=()=>(s.k>=250?5:0)+3*kitLevel180(5)+4*hall170(0)+(district78(s.zone)===4?8:0)+Math.max(25,Math.ceil(max()*6/100))+(hasRune(0)?10:0)+(inherited(1)?5:0)
 const starStat=i=>['HP +8',t('bonusHit')+' +3',t('defence')+' +2'][i]
 const starTitle=i=>i<s.made&&pubText('craft'+i)?pubText('craft'+i)+' · '+t('star'+i):t('star'+i)
 const workPay=()=>(s.k>=300?10:5)+2*kitLevel180(1)+effects65().w+(site64()===1?3:0)+gift(2)+(s.zone===1?3:0)+boost(5)*2+Math.min(20,Math.floor((s.smith+1)/5))+2*s.made
@@ -8368,8 +8900,8 @@ function itemCrop123(m,job){
 }
 function itemIcon173(r,job,i,sex,rank,lineage){
  const m=costume16(r,sex,rank,job,lineage)
- const clip=m.anchor?itemCrop123(m,job):job===2?daggerIcon110(m):weaponCrop111(m,job)
- return '<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" data-art="'+m.sheet+'-'+m.frame+'" style="--ratio71:.74;--shine16:'+(.98+.003*rank).toFixed(3)+';--sat16:'+(.88+.006*rank).toFixed(3)+';--tone171:'+(.97+.003*rank).toFixed(3)+'"><span class="detail182" style="'+swatch171(m,...m.detail)+clip+'"></span></i>'
+ const clip=detail130(m,job)
+ return '<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" data-art="'+m.sheet+'-'+m.frame+'" style="--edge130:'+gem130(i)+';--ratio71:.74;--shine16:'+(.98+.003*rank).toFixed(3)+';--sat16:'+(.88+.006*rank).toFixed(3)+';--tone171:'+(.97+.003*rank).toFixed(3)+'"><span class="detail182" style="'+swatch171(m,...m.detail)+clip+'"></span></i>'
 }
 // Relative half-widths along each divine staff head, from its crest down to its shaft.
 // These trim out the wings behind the staff without adding a second layer to the hero.
@@ -8409,9 +8941,82 @@ function sprite(k,i,r=s.r,sex=s.sex70,rank=rankIndex(),job=s.c,lineage=s.lineage
  if(k==='a')return clothing16(r,sex,rank,job,costume16(r,sex,rank,job,lineage))
  return ''
 }
+// A transfer between purse and vault must never count as income.
+function wealth130(){
+ return BigInt(s.g)+BigInt(s.b||s.held110?.b||0)
+}
+function cycle130(){
+ if(s.ledger130?.k!==s.k||!/^\d+$/.test(s.ledger130?.opening||'')){
+  s.ledger130={k:s.k,opening:String(wealth130()),gear:0,rest:0}
+ }
+ return s.ledger130
+}
+function finishCycle130(){
+ const last=s.ledger130
+ if(last?.k===s.k-1&&/^\d+$/.test(last.opening)){
+  s.lastCycle130={k:s.k,net:String(wealth130()-BigInt(last.opening)),gear:last.gear,rest:last.rest}
+ }
+ cycle130()
+}
+function bill130(panel){
+ const v=s.lastCycle130
+ if(!v||v.k!==s.k||!/^[-]?\d+$/.test(v.net))return
+ const group=put65(panel,'details','')
+ group.className='bill130'
+ const plus=BigInt(v.net)>0n?'+':''
+ put65(group,'summary',words('Итог жизни','Підсумок життя','Life summary','Bilans życia','Lebensbilanz')+' · '+plus+BigInt(v.net).toLocaleString('uk-UA')+' ⬡')
+ put65(group,'small',t('weapon')+' + '+t('suit')+' · −'+v.gear+' ⬡')
+ put65(group,'small',ui74('sleep')+' · −'+v.rest+' ⬡')
+ put65(group,'small',words('Итог включает вклад и все расходы.','Підсумок враховує гаманець, вклад і всі витрати.','Net change includes purse, deposit and all costs.','Bilans obejmuje depozyt i wydatki.','Saldo inklusive Einlage und Ausgaben.'))
+}
+// A set costs exactly the sum of the still missing upgrades.
+function setCost130(to){
+ return ['w','a'].reduce((total,k)=>total+gearCost130(k,to),0)
+}
+function gearCost130(k,to){
+ return (k==='a'?20:25)*Math.max(0,to*(to+1)-s[k]*(s[k]+1))/2
+}
+function setOffers130(){
+ const tier=allowedTier()
+ for(const n of new Set([1,tier])){
+  const fee=setCost130(n)
+  if(!fee||n===1&&(s.w||s.a)||n>1&&s.w+s.a===2*n-1)continue
+  const text=words('Купить комплект','Купити комплект','Buy set','Kup zestaw','Set kaufen')+' · '+['','I','II','III','IV','V','VI','VII'][n]
+  const effect=t('weapon')+' +'+4*n+' · '+t('defence')+' +'+2*n
+  const id='outfit130_'+n+'_'+s.w+'_'+s.a+'_'+fee
+  const el=document.createElement('button'),zone=s.zone,k=s.k
+  el.className='wide outfit130';el.dataset.id=id
+  put65(el,'b',text+' · '+fee+' ⬡')
+  put65(el,'small',effect)
+  const valid=()=>!moving&&!s.dead&&!s.e&&!s.room&&s.place==='market'&&s.zone===zone&&s.k===k&&n<=allowedTier()&&setCost130(n)===fee&&s.g>=fee&&Array.from(actions.children).includes(el)
+  el.disabled=s.g<fee
+  if(el.disabled)put65(el,'small',shortage170(fee))
+  el.onclick=async()=>{
+   if(el.disabled||!valid())return
+   const gold=s.g
+   const question=[text+' · '+fee+' ⬡',effect,t('gold')+' · '+gold+' → '+(gold-fee)+' ⬡'].join('\n')
+   if(!await prompt182(id,question)||gold!==s.g||!valid())return
+   complete()
+  }
+  function complete(){
+   el.disabled=true
+   for(const key of ['w','a'])if(s[key]<n)equip(key,n)
+   s.detail=text+' · −'+fee+' ⬡'
+   render()
+  }
+  // In the server runtime, confirm() either yields the same quote or
+  // validates the confirmed revision. This handler must be synchronous.
+  if(typeof HTMLDialogElement==='undefined')el.onclick=()=>{
+   if(el.disabled||!valid())return
+   if(window.confirm([text+' · '+fee+' ⬡',effect,t('gold')+' · '+s.g+' → '+(s.g-fee)+' ⬡'].join('\n'))&&valid())complete()
+  }
+  actions.append(el)
+ }
+}
 function equip(k,to){
- const current=s[k],fee=(k==='a'?20:25)*(to*(to+1)-current*(current+1))/2
+ const fee=gearCost130(k,to)
  if(locked(to)||fee<=0||s.g<fee)return
+ cycle130().gear+=fee
  s.g-=fee;s[k]=to;s['look'+k]=visual(to);s.msg='armory';s.detail=gearTitle(k,to)+(k==='a'?' · '+t('defence')+' +'+to*2:'')+'  −'+fee+' ⬡'
 }
 Object.assign(D,{
@@ -8483,6 +9088,14 @@ function face70(el,r,sex,rank=rankIndex(),job=s.c,armor,weapon,lineage){
  el.style.backgroundPosition=100*l/(W-d)+'% '+100*t/(H-d)+'%'
  el.setAttribute('aria-hidden','true')
 }
+function inheritance130(name){
+ const later=[s.b?t('banking'):null,s.property?t(props[s.property]):null,s.farmHand||s.beds?.some(Boolean)?'Грядки та господарство':null,s.mineLv?'Шахта':null,s.wagonLevel?'Караван':null,s.tav||s.branches?.some(x=>x?.tav)?'Таверни':null].filter(Boolean)
+ return [(name?'Продовжити за нащадка '+name+'?':'Безповоротно залишити трон?'),
+  'Залишаться золото, склад, досвід професій, родина, історія та колекції світу.',
+  later.length?'Знову відкриються за званням — '+later.join(', ')+'.':'',
+  'Скинуться рівень, перемоги, звання, спорядження, навички героя, загін та особисті рішення епох. Храм зникне. Повернути попередню кампанію не можна.'
+ ].filter(Boolean).join('\n\n')
+}
 function character70(first=false,birth=false){
  const box=$('create70')
  if(moving||s.e||s.dead||box.open||typeof box.showModal!=='function')return
@@ -8494,6 +9107,16 @@ function character70(first=false,birth=false){
  }
  const panel=put(box,'div','','panel70')
  const heading70=put(panel,'h2',birth?l75('birth'):text70(first?'title':'change'));heading70.tabIndex=-1;heading70.autofocus=true
+ if(first&&edit&&!guard79&&window.Roads){
+  const online=put(panel,'button',words('Уже есть герой · Войти','Уже маю героя · Увійти','Sign in to an existing hero','Mam już postać · Zaloguj','Vorhandener Held · Anmelden'),'login130')
+  online.type='button'
+  online.onclick=()=>{
+   if(!box.open||guard79||typeof $('gate67').onclick!=='function')return
+   box.close();$('gate67').onclick(true)
+   if(!$('net67').open&&freeRace())character70(true)
+  }
+ }
+ if(birth)bill130(panel)
  if(birth){put(panel,'small',l75('win')+' №'+s.k+' · '+rewards75(s.k));put(panel,'small',t('hero')+' › '+txt78('bless'))}
  if(edit)put(panel,'p',l75('window')+' '+t('classReset'),'label75')
  const top=put(panel,'div','','intro70'),pic=put(top,'i'),about=put(top,'div')
@@ -8550,6 +9173,8 @@ function character70(first=false,birth=false){
  if(!edit)put(panel,'small',t('classReset'))
  const error=put(panel,'small','','bad70');error.setAttribute('role','alert')
  const controls=put(panel,'div','','buttons70')
+ const choice130=edit?put(controls,'small','','choice130'):null
+ if(choice130)choice130.setAttribute('aria-live','polite')
  const cancel=put(controls,'button',t('close'))
  cancel.hidden=edit;cancel.disabled=edit
  box.oncancel=e=>{if(freeRace())e.preventDefault()}
@@ -8572,8 +9197,10 @@ function character70(first=false,birth=false){
  function draw(){
   box.dataset.race140=r;box.dataset.lineage121=lineage||''
   face70(pic,r,sex,rankIndex(),c,dressed('a'),dressed('w'),lineage);pic.hidden=!art
+  if(edit&&birth&&window.Roads)apply.textContent=r===s.r&&lineage===s.lineage121&&c===s.c?words('Оставить расу и класс','Залишити расу й клас','Keep race and class','Zachowaj rasę i klasę','Volk und Klasse behalten'):text70('save')
   heading.textContent=heroTitle122(s.k,sex)+' · '+t('level')+' '+s.l
   job.textContent=description71(r,c,sex,lineage)
+  if(choice130)choice130.textContent=job.textContent
   repaint.forEach(update=>update())
  }
  draw();box.showModal();box.scrollTop=0
@@ -8621,7 +9248,7 @@ function group119(start,name){
 function hero(){
  const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]||sky122.find(row=>row[0]>s.k)?.[0]
  const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,profileHome116(),petView163[activePet163()],homeTier118(),s.k,s.lineage121)
- const equipment=['w','a'].map((k,j)=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b>'+gearNote113(k)+(extra183(6+j)?'<small class="gem184">'+extra183(6+j).replace(/^◆ /,'')+'</small>':'')+'</div>').join('')
+ const equipment=['w','a'].map((k,j)=>'<div><small>'+(art?mark130(dressed(k)):'')+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b>'+gearNote113(k)+(extra183(6+j)?'<small class="gem184">'+extra183(6+j).replace(/^◆ /,'')+'</small>':'')+'</div>').join('')
  actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity">'+dragonFlag115()+'<strong><small class="rank172">'+(+L.value===1&&s.sex70===1?['Воїнка','Магиня','Розбійниця'][s.c]:t(classes[s.c]))+' · '+t('rank')+'</small>'+(s.k>=1000?'<span class="crown122">♛ </span>':'')+heroTitle122()+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+(next?dragonGoal162(next):l75('top'))+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
  profileGear112()
  xpLine112()
@@ -8691,7 +9318,7 @@ function bag(){
   tabs.push([key,label])
  }
  section('gear',words('Экипировка','Спорядження','Gear','Ekwipunek','Ausrüstung'),()=>{
-  const wornIcon=k=>art?'<i class="gear140" aria-hidden="true">'+sprite(k,dressed(k),s.r,s.sex70,rankIndex(),s.c,s.lineage121)+'</i>':''
+  const wornIcon=k=>art?'<i class="gear140" aria-hidden="true">'+sprite(k,dressed(k),s.r,s.sex70,rankIndex(),s.c,s.lineage121)+mark130(dressed(k))+'</i>':''
   line(wornIcon('w')+'<span>'+gearName('w',dressed('w'))+gearNote113('w')+(extra183(6)?'<small class="gem184">'+extra183(6)+'</small>':'')+'</span>',t('weapon')+' +'+s.w*4)
   line(wornIcon('a')+'<span>'+gearName('a',dressed('a'))+gearNote113('a')+(extra183(7)?'<small class="gem184">'+extra183(7)+'</small>':'')+'</span>',t('defence')+' +'+s.a*2)
   kitPanel180()
@@ -8740,8 +9367,14 @@ less|Снизить цену|Знизити ціну|Lower price|Obniż cenę|Pr
 more|Поднять цену|Підняти ціну|Raise price|Podnieś cenę|Preis erhöhen
 guest|Низкая цена привлекает гостей. Расход на гостя — 2 монеты. Слава растёт с каждым визитом.|Низька ціна приваблює гостей. Витрати на гостя — 2 монети. Слава зростає з кожним візитом.|Lower prices attract guests. Each guest costs 2 coins and earns you renown.|Niższe ceny przyciągają gości. Każdy kosztuje 2 monety i zwiększa sławę.|Günstige Preise locken Gäste an. Jeder Gast kostet 2 Münzen und bringt Ruhm.
 rep|Слава|Слава|Renown|Sława|Ruhm
-bankHint|5% на вклад за каждый игровой день (4 часа), без лимита суммы и условий по ходам.|5% на вклад за кожен ігровий день (4 години), без ліміту суми та умов щодо ходів.|Earn 5% on your deposit each game day (4 hours), with no balance cap or turn requirement.|5% od lokaty za każdy dzień gry (4 godziny), bez limitu kwoty i wymogu tur.|5 % Zinsen pro Spieltag (4 Stunden), ohne Betragslimit oder Zugbedingung.
-interest|Проценты за день|Відсотки за день|Daily interest|Dzienne odsetki|Tageszinsen
+bankHint|5% за 7 дней без лимита вклада. Проценты зависят от времени, дробная часть сохраняется. Капитализация раз в неделю.|5% за 7 реальних діб без ліміту вкладу. Дохід залежить від часу на рахунку. Дробова частина зберігається, відсотки капіталізуються щотижня.|5% per 7 days with no deposit cap. Earn by time held. Fractions carry over and interest compounds weekly.|5% za 7 dni bez limitu lokaty. Odsetki zależą od czasu. Ułamki zostają na koncie. Kapitalizacja co tydzień.|5% in 7 Tagen ohne Einlagenlimit. Zinsen nach Anlagedauer. Bruchteile bleiben erhalten. Wöchentlicher Zinseszins.
+interest|5% от вклада|5% від вкладу|5% of deposit|5% lokaty|5% der Einlage
+bankAmount130|Сумма в золоте|Сума в золоті|Gold amount|Kwota w złocie|Goldbetrag
+bankPut130|Внести|Внести|Deposit|Wpłać|Einzahlen
+bankTake130|Снять|Зняти|Withdraw|Wypłać|Abheben
+bankMax130|Макс.|Макс.|Max|Maks.|Max.
+bankInvalid130|Введи доступную целую сумму.|Введи доступну цілу суму.|Enter an available whole amount.|Podaj dostępną kwotę całkowitą.|Gib einen verfügbaren ganzen Betrag ein.
+bankRoom130|Свободно в кошельке|Вільно в гаманці|Wallet space|Miejsce w sakiewce|Platz im Geldbeutel
 out|У ворот пахнет хвоей. Сторож советует сначала заглянуть в лес, а потом уже дразнить дракона.|Коло воріт пахне хвоєю. Вартовий радить спершу зазирнути до лісу, а вже потім дражнити дракона.|Pine scents the gate. The guard suggests trying the woods before teasing a dragon.|Przy bramie pachnie sosną. Strażnik radzi zacząć od lasu.|Es duftet nach Kiefern. Die Wache empfiehlt zuerst den Wald.
 ready|Пора к наставнику|Час до наставника|Visit your mentor|Czas do mistrza|Zum Meister
 rook|Грач|Грак|Rook|Gawron|Saatkrähe
@@ -9386,6 +10019,7 @@ function homeEstate(){
  const upgrade=n<3&&access64(props[n+1])
  if(upgrade)build114(n,prices[n])
  if(!n){group119(farm127,'farm');return}
+ if(cash)put65(actions,'small',words('С фермером каждые 4 ч','З фермером кожні 4 год','With a farmer every 4 h','Z rolnikiem co 4 godz.','Mit Bauer alle 4 Std.')+' · '+cash*6+' ⬡ / 24 '+t('fieldHour')+' · '+words('офлайн до 6 сборов','офлайн до 6 зборів','up to 6 offline harvests','do 6 zbiorów offline','offline bis zu 6 Ernten')).className='wide'
  if(access64('farm'))fieldEntry()
  b('harvest',()=>{if(s.harvest===s.day)return;gather(s.day);s.detail=yieldText;practice(5)},s.harvest===s.day)
  if(s.harvest===s.day&&!s.farmHand)line(t('harvest'),t('landRest'))
@@ -10096,6 +10730,10 @@ function innOffice(){
  group('hall')
  line(t('rate'),s.rate+' ⬡')
  line(t('chance'),Math.round(visitChance()*100)+'%')
+ line(words('С гостя без еды','З гостя без їжі','Per guest before food','Za gościa bez posiłku','Pro Gast ohne Essen'),(s.rate-guestCost())+' ⬡')
+ const compare=[6,10,15].map(rate=>rate+' ⬡ → '+Math.round(100*visitChance(s.day,rate))+'%')
+ put65(actions,'small',t('chance')+' · '+compare.join(' / ')).className='wide'
+ put65(actions,'small',words('Гости каждые 10 мин · до 24 ч офлайн','Перевірка попиту кожні 10 хв · до 24 год офлайн','Guest rolls every 10 min · up to 24 h offline','Losowanie gości co 10 min · do 24 godz. offline','Gästechance alle 10 Min. · bis zu 24 Std. offline')).className='wide'
  b('less',()=>{if(s.rate>3)s.rate--},s.rate<=3);b('more',()=>{if(s.rate<15)s.rate++},s.rate>=15)
  const occupancy=capacity()>1?' '+words('Большой зал труднее заполнить. После 10-го уровня спрос растёт быстрее.','Великий зал важче заповнити. Після 10-го рівня попит зростає швидше.','Larger halls are harder to fill. Demand grows faster after level 10.','Dużą salę trudniej zapełnić. Po 10. poziomie popyt rośnie szybciej.','Große Säle sind schwerer zu füllen. Ab Stufe 11 steigt die Nachfrage schneller.'):''
  actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('inRules')+occupancy+'</small>')
@@ -11204,9 +11842,9 @@ function rooms(){
  stay74('cheap','heal','+'+gain+' HP'+aid,price,()=>{
   if(price!==basicPrice169()||s.g<price)return
   if(!price)s.reliefDay169=s.day
-  s.g-=price;s.h=Math.min(max(),s.h+gain)
+  cycle130().rest+=price;s.g-=price;s.h=Math.min(max(),s.h+gain)
  },gain<=0)
- stay74('royal','sleep','HP + MP · 100%',5,()=>{s.g-=5;s.h=max();s.m=3},full)
+ stay74('royal','sleep','HP + MP · 100%',5,fullRest130,full)
  if(window.Roads||innDirectory119){
   const list=document.createElement('button')
   list.type='button';list.className='wide';list.dataset.id='innDirectory119';list.dataset.city114='yes'
@@ -11279,7 +11917,7 @@ function buttonHint63(k){
  case 'dungeon':return t('level')+' '+Math.max(4,1+s.zone*3)
  case 'fire':return strikeHint(true)+' · −1 MP'
  case 'shield':return '−1 MP · ×'+guardLength()
- case 'potion':return '+'+potionHP()+' HP · ×'+s.p
+ case 'potion':return '+'+potionHP()+' HP · ×'+s.p+(scaledHeal130()?' · '+words('В бою','У бою','In battle','W walce','Im Kampf')+' '+potionsLeft130()+'/3':'')
  case 'flee':return s.e?.match?'':'−5 HP'
  case 'attack':return strikeHint(false)
  case 'build':return t(props[s.property+1]||'castle')
@@ -11365,13 +12003,25 @@ function label129(id,text){
  const el=$(id)
  if(el.textContent!==text)el.textContent=text
 }
+function hudNumber130(n){
+ if(n<1000000)return String(n)
+ const i=Math.min(3,Math.floor((String(n).length-7)/3))
+ const suffix=[['млн','млрд','трлн','квадр.'],['млн','млрд','трлн','квадр.'],['M','B','T','Q'],['mln','mld','bln','bld'],['Mio.','Mrd.','Bio.','Brd.']][+L.value]||['M','B','T','Q']
+ const tenths=Math.floor(n/10**(5+3*i))
+ return String(tenths/10).replace('.',+L.value===2?'.':',')+' '+suffix[i]
+}
 function updateHud63(){
  const hp=s.h+'/'+max(),values=[hp,s.g,s.turns+'/'+turnCap164,s.l]
  const key=L.value+'|'+values.join('|')
  if(key===hudKey63)return
  hudKey63=key
  const titles=['HP',t('gold'),t('turns'),t('level')]
- $('hud').innerHTML=['hp','coin','turn','level'].map((k,i)=>'<span title="'+titles[i]+'">'+icon(k)+values[i]+'</span>').join('')
+ const view=[hp.length>12?hp.split('/').map(n=>hudNumber130(+n)).join('/'):hp,hudNumber130(s.g),values[2],values[3]]
+ $('hud').innerHTML=['hp','coin','turn','level'].map((k,i)=>{
+  const label=titles[i]+' · '+values[i]
+  const full=i===1&&s.g>=1000000?' tabindex="0" data-full130="'+coins130(s.g)+' ⬡"':''
+  return '<span title="'+label+'" aria-label="'+label+'"'+full+'>'+icon(k)+view[i]+'</span>'
+ }).join('')
 }
 function updateFooter63(p,busy){
  const foot=document.querySelector('footer')
@@ -11405,7 +12055,7 @@ function updateFooter63(p,busy){
  }
 }
 function render(){
- if(moving)return;render78++;$('fx').replaceChildren();const frameTime=Date.now();clock();settle66();clanDay();progressUI();const lang116=['ru','uk','en','pl','de'][+L.value]
+ if(moving)return;cycle130();render78++;$('fx').replaceChildren();const frameTime=Date.now();clock();settle66();clanDay();progressUI();const lang116=['ru','uk','en','pl','de'][+L.value]
  if(document.documentElement.lang!==lang116)document.documentElement.lang=lang116
  const games=$('tabletop')
  if(games.open&&games.dataset.screen==='menu'&&(games.dataset.day!==String(s.day)||games.dataset.reserve!==String(s.turns)))tableMenu()
@@ -11482,7 +12132,7 @@ function render(){
  }
  row('market',(!s.tipsOff&&firstGear169())||(awake62()&&!already62()?text62('trade'):[t('potion'),t('weapon'),t('suit')].join(' · ')))
  row('forge',job113()||!s.jobs&&s.k<10?jobLabel113(job113()):s.jobs?t('work')+' × '+s.jobs+' · +'+workPay()+' ⬡':t('nextSun'))
- if(access64('banking'))row('banking',s.b+' ⬡ · '+t('interest')+' +'+depositYield()+' ⬡')
+ if(access64('banking'))row('banking',coins130(s.b)+' ⬡ · '+t('interest')+' +'+coins130(depositYield())+' ⬡')
  hall121()
  }
  else if(p==='leisure'){
@@ -11497,15 +12147,20 @@ function render(){
  }
  else{
  townEvent()
- if(p==='banking')actions.insertAdjacentHTML('beforeend','<p>'+t('bankHint')+'</p>');if(p==='banking'){line(t('gold'),s.g+' ⬡');line(t('banking'),s.b+' ⬡');line(t('interest'),'+'+depositYield()+' ⬡')}
+ if(p==='banking')actions.insertAdjacentHTML('beforeend','<p>'+t('bankHint')+'</p>');if(p==='banking'){line(t('gold'),coins130(s.g)+' ⬡');line(t('banking'),coins130(s.b)+' ⬡');line(t('interest'),'+'+coins130(depositYield())+' ⬡')}
  if(p!=='tavern')ledger60=-1
  if(!s.room&&['wild','forge','tasks'].includes(p))payout()
  if(p==='wild'&&s.l<15&&s.lessons170>0)line(t('forest')+' · +50% XP','× '+s.lessons170)
 
+ if(!s.room&&s.k>0&&['wild','yard'].includes(p)&&s.g>=5&&(s.h<max()||s.m<3)&&!s.dead&&!s.e){
+  b('royal',fullRest130,false,' · 5 ⬡ · HP + MP')
+  actions.lastChild.className='wide'
+ }
  const currentJob=activeJob()
  if(currentJob&&!s.room&&p===(errands[currentJob.id]===1?'forge':'wild'))line(pname(currentJob.id),jobText(currentJob.id,currentJob.n))
  if(p==='wild'){
   if(s.zone===4&&s.l===15)prepare78()
+  if(s.k>=200)watchOffer130()
   if(ready())row('yard',yardHint113())
   if(!s.turns){
    restLink()
@@ -11532,7 +12187,7 @@ function render(){
  if(p==='square')trail.length=0;scenic();landscape();atmosphere62();blend61();path62();directions();mailHint();festival();residentsUI()
 
  familyUI();pricesUI();wagonUI();hub64();organize119?.(p,busy);schedule68(frameTime);saveRoads();syncSquare67?.()
- if(freeRace()&&!busy){
+ if(freeRace()&&!busy&&(!window.Roads||!$('net67').open)){
   pendingBirth75=false
   character70(s.k===0,s.k>0)
  }
@@ -11541,7 +12196,7 @@ function render(){
 
 function productIcon(k,n){
  if(!art)return ''
- return '<span class="thumb">'+(k==='p'?vial129():sprite(k,visual(n),s.r,s.sex70,rankIndex(),s.c,s.lineage121))+'</span>'
+ return '<span class="thumb">'+(k==='p'?vial129():sprite(k,visual(n),s.r,s.sex70,rankIndex(),s.c,s.lineage121)+mark130(n))+'</span>'
 }
 function vial129(){
  return art?'<i class="vial129" aria-hidden="true"></i>':''
@@ -11666,6 +12321,7 @@ function market(){
  const n=s[k]+1
  if(!locked(n))rowItem(k,n,price(k,n),()=>equip(k,n))
  }
+ setOffers130()
  row('bag',t('bag')+' › '+words('Экипировка','Спорядження','Gear','Ekwipunek','Ausrüstung'),actions,kitLabel112())
  const accessories127=actions.lastChild
  accessories127.dataset.id='toAccessories127'
@@ -11712,24 +12368,25 @@ function smithy(){
  if(s.smith>0&&s.smith<5)line(t('starMetal'),s.smith+'/5 XP')
 }
 
-function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=guardLength();s.msg='shield';s.detail=''},s.m<1||s.guard>0||live115()&&s.e.cover78);b('potion',()=>{if(s.e)s.e.usedItem16=true;if(live115()&&s.e.b)s.e.drank115=true;s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h>=max()||live115()&&s.e.drank115);classArt();battle78();b('flee',()=>{if(s.e.match)return ringResult(false);s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});guide115()}else{if(s.place==='hero'){hero();if(s.romance)bondCard61();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'&&access64('fair')){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){if(s.turns&&!ready()&&canMap()){
+function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b('fire',()=>hit(true),s.m<1);b('shield',()=>{s.m--;s.guard=guardLength();s.msg='shield';s.detail=''},s.m<1||s.guard>0||live115()&&s.e.cover78);b('potion',drink130,potionBlocked130());classArt();battle78();b('flee',()=>{if(s.e.match)return ringResult(false);s.e=null;s.guard=0;s.h=Math.max(1,s.h-5);s.msg='escaped';s.detail=''});guide115()}else{if(s.place==='hero'){hero();if(s.romance)bondCard61();return}if(s.place==='travel'){drawMap();return}if(s.place==='square'){town();return}if(s.place==='fair'&&access64('fair')){b('contest',()=>{s.contest=s.day;news(29);s.g+=3;s.msg='joke';s.detail='+3'},s.contest===s.day);return}if(s.place==='wild'){if(s.turns&&!ready()&&canMap()){
  const dest=goalCity()
  if(dest!==null&&dest!==s.zone&&(s.tickets||s.turns>1))routeRow(dest)
  else if(s.l<1+3*s.zone&&!(dest===s.zone&&s.beacons===2))routeRow(0)
  }if(s.turns&&started())actions.insertAdjacentHTML('beforeend',heading('adventure'));b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);vaultButton();passageButton();b('hunt',()=>{if(!s.turns||s.dead||s.e)return;s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay;practice(3);mark64('hunt');learning64(2);advanceJob(2)},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);supplies115();return}if(s.place==='forge'){if(s.room==='starShop'&&access64('starShop'))return starWorkshop();smithy();workshop114();orders113();starEntry();runesPanel113();gearForge190();if(s.turns&&trail.at(-1)?.place==='square')row('square',t('guideContinue'));return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();return}
  if(s.place==='market'){market();return}if(s.place==='banking'&&access64('banking')){
+ bankInput130()
  for(const key of ['bank','withdraw']){
- if(key==='bank'?!s.g:!s.b)continue
+ const put=key==='bank',have=bankAvailable130(put)
+ if(!have)continue
  actions.insertAdjacentHTML('beforeend',heading(key))
- const put=key==='bank',have=put?s.g:s.b
- for(const amount of new Set([10,100,1000,have])){
- if(!amount||have<amount)continue
- b(key,()=>{
- if(s.place!=='banking'||(put?s.g:s.b)<amount)return
- const n=put?amount:-amount
- s.g-=n;s.b+=n;s.detail=(put?'+':'−')+amount+' ⬡'
- },false,' · '+amount+' ⬡')
- if(![10,100,1000].includes(amount)&&!(amount<10&&!put))actions.children[actions.children.length-1].dataset.command170=key+'_'+amount
+ for(const amount of [10,100,1000]){
+ if(have>=amount)b(key,()=>bankTransfer130(put,amount),false,' · '+amount+' ⬡')
+ }
+ if(![10,100,1000].includes(have)){
+ b(key,()=>bankTransfer130(put,have),false,' · '+t('bankMax130')+' '+coins130(have)+' ⬡')
+ const maxButton=actions.lastChild
+ maxButton.dataset.maxAmount130=String(have)
+ if(put||have>=10||s.b!==have)maxButton.dataset.command170=key+'_'+have
  }
  }
  if(guard79&&openBank126&&!s.night126){
@@ -12600,8 +13257,8 @@ function guideTopics119(){
   ['home','Як поліпшити дім?','Площа → Володіння → Оселя. Під зображенням дому видно наступну споруду та її користь. Здобудь потрібне звання, збери колоди й золото. Кнопка підкаже один наступний крок. Якщо все є, натисни «Збудувати».','Виробництво → Заготівля й ремесло. За 30 хвилин отримаєш 10 колод. Їх також дають за пригоди й новини. Відкрий «Володіння → Оселя → У дім» і почни з «Розбитого колеса». '+target,'будинок дім оселя намет будівництво дерево дошки колоди розбите колесо пригода'],
   ['homeold','Куди поділася моя фортеця?','Для твоєї раси «'+dwelling118(12)+'» потребує 16 перемог, «'+dwelling118(13)+'» — 18, «'+dwelling118(14)+'» — 20. Раніше збудована оселя вищого рангу повернеться після підвищення без нової оплати.','Початкова оселя твоєї раси — «'+dwelling118(start)+'». У розділі «Житло за званнями» видно шлях цієї раси.','житло збережено будівля замок'],
   ['village','Як поселення приносить золото?','Площа → Володіння → Поселення. Спершу збери припаси. Наступного ігрового дня прийми жителів. Коли з’являться транспорт і запас товарів, продай частину припасів.','Доступне одне доручення на ігровий день. Торгівля починається з оселі Найманця. У маєтку Барона з жителями можна обирати ухвали ради на три дні.','дохід поселення мешканці село'],
-  ['costs','Скільки золота потрібно на будівництво?','У вкладці «Господарство» можна купити землю окремо від оселі. Базова ціна без матеріалів. '+[80,250,1000].map((v,i)=>t(props[i+1])+' — '+v+' ⬡').join(', ')+'.','Особисті таверни відкривай по черзі.'+openingPrices.map((price,i)=>'\n'+titles71()[milestones.indexOf(inns64[i])]+' — '+price+' ⬡').join(''),'будівництво ціна вартість особиста таверна'],
-  ['farm','Навіщо потрібні володіння?','«'+farm+'» на площі — твоє господарство. Ділянка дає трави, ферма — зерно. На грядці обери насіння, посади й повернись після завершення таймера.','Урожай можна використовувати для страв. Додаткові грядки відкриває родовий замок. Вигляд дому й доручення поселення шукай у профілі героя.','город грядки зерно поле ферма будівлі']
+  ['costs','Скільки золота потрібно на будівництво?','У вкладці «Господарство» можна купити землю окремо від оселі. Базова ціна без матеріалів. '+[80,250,1000].map((v,i)=>t(props[i+1])+' — '+v+' ⬡').join(', ')+'.',server127()?'Нова таверна коштує 300 ⬡. Потрібно виконати 6 міських робіт. Заклади відкриваються після 5, 8, 12, 16 і 20 перемог над драконом. Відкрити вже придбану таверну для гравців можна без доплати.':'Особисті таверни відкривай по черзі.'+openingPrices.map((price,i)=>'\n'+titles71()[milestones.indexOf(inns64[i])]+' — '+price+' ⬡').join(''),'будівництво ціна вартість особиста таверна'],
+  ['farm','Навіщо потрібні володіння?','«'+farm+'» на площі — твоє господарство. Ділянка дає трави, ферма — зерно. На грядці обери насіння, посади й повернись після завершення таймера.','Ферма дає 30 ⬡ за збір, замок — 45 ⬡. З фермером за добу можна отримати 180 або 270 ⬡ і сировину. Під час відсутності накопичується не більше 6 зборів. Урожай можна використовувати для страв. Додаткові грядки відкриває родовий замок. Вигляд дому й доручення поселення шукай у профілі героя.','город грядки зерно поле ферма будівлі']
  ]],
  ['Місто та гільдії',[
   ['rest','Де відновити здоров’я?','Площа → Відпочинок. «Відновити здоров’я» за '+basicPrice169()+' ⬡ повертає до '+(s.zone?25:35)+' HP. «Повне відновлення» за 5 ⬡ одразу повертає всі HP і MP. У бою в пригоді стане зілля.','Якщо маєш власну ділянку, перевір безкоштовний відпочинок у володіннях раз на ігровий день.','поїсти лікування здоров’я таверна'],
@@ -12613,7 +13270,7 @@ function guideTopics119(){
   ['inn','Де побачити таверни гравців?','Площа → Відпочинок → Таверни гравців. Увійди в акаунт і вибери місто. У списку тільки заклади гравців. Якщо він порожній, зміни місто або фільтр.','Раз на день за 20 ⬡ можна пообідати. За наступну міську роботу отримаєш додатково 25 ⬡.','таверна таверни обід відкрити'],
   ['owner','Як відкрити таверну для інших гравців?','Здолай 5 драконів, виконай 6 міських робіт і накопич 300 ⬡. Відкрий «Відпочинок → Відкрити таверну» в потрібному місті.','У серверній грі можна мати по таверні в кожному місті. У «Каса й таверни» забери виторг або відкрий свій заклад для гравців без доплати. Наступні таверни доступні після 8, 12, 16 і 20 перемог.','таверна створити відкрити дохід власник заснувати таверну каса виторг'],
   ['forge','Як заробити в кузні?','На початку шукай кузню на площі, згодом — у торгівлі. За зміну отримаєш '+workPay()+' ⬡. На цей ігровий день залишилося змін — '+s.jobs+' із 5.','У серверній грі оплата за кузню й міські роботи надходить у гаманець героя.','заробіток золото кузня робота кувати'],
-  ['bank','Де зберігати золото?','Банк відкривається після першої перемоги над драконом. Внеси золото на рахунок: банк додає 5% за ігровий день (4 години), незалежно від ходів. Вклад захищений при поразці; для покупок зніми потрібну суму.','У серверній кампанії банк може оплатити наступну зброю чи броню без відсотків у межах 20 ⬡ за рівень. Борг лишається після дракона й переродження. Погаси його повністю, щоб взяти нову позику чи надіслати золото другу. Обом потрібна перша перемога над драконом. Кожному другу можна надіслати один переказ на добу. Ліміти на всі вихідні та всі вхідні перекази — по 100 ⬡ за київську добу. Отримувач забирає гроші в банку.','депозит банк гроші позика борг кредит спорядження перекази друзям']
+  ['bank','Де зберігати золото?','Банк відкривається після першої перемоги над драконом. Банк нараховує 5% за 7 реальних діб пропорційно часу на рахунку. Дробова частина зберігається, цілі монети можна зняти одразу. Раз на тиждень відсотки починають приносити дохід. Сума вкладу необмежена. Введи суму або натисни «Макс.», щоб переказати стільки, скільки вміститься. Поразка не зменшує вклад.','У серверній кампанії банк може оплатити наступну зброю чи броню без відсотків у межах 20 ⬡ за рівень. Борг лишається після дракона й переродження. Погаси його повністю, щоб взяти нову позику чи надіслати золото другу. Обом потрібна перша перемога над драконом. Кожному другу можна надіслати один переказ на добу. Ліміти на всі вихідні та всі вхідні перекази — по 100 ⬡ за київську добу. Отримувач забирає гроші в банку.','депозит банк гроші позика борг кредит спорядження перекази друзям']
  ]],
  ['Біржа й аукціон',[
   ['market','Де купувати спорядження, а де торгувати з людьми?','На звичайному ринку купуй речі для героя. У «'+cv('title')+'» вози товари між містами. Ціни на вози — '+wagonPrice.join(' / ')+' ⬡. Для торгівлі між гравцями відкрий на площі «Біржу п’яти міст». Потрібен вхід до акаунта.','У серверній грі золото й матеріали одразу доступні на біржі.','торгівля ринок'],
@@ -12638,7 +13295,7 @@ function guideTopics119(){
   ['places122','Яка користь від місцевих закладів?','Обери місто на карті. Відвідай його торговий квартал. Раз на ігровий день у кожному місті можна без ходу отримати квиток, зібрати трави, розвантажити човен, пройти вишкіл або просіяти попіл.'],
   ['tales122','Коли повернеться звістка з пригоди?','З 2 рівня перемагай у лісі й повертайся на площу. У кожному місті три історії. Наслідки вибору з’являться через 2–3 перемоги в лісі або наступного ігрового дня. Забирай нагороду на будь-якій площі.'],
   ['soul122','Як допомогти душі?','У потойбіччі обери монети або джерело, тоді «Допомогти душі». Знайди підказку, затуляй ліхтар від вітру, у затишшя давай спалах. Влуч тричі за шість раундів, щоб отримати славу міста або уламки. Загадки й порятунок душі ділять одну щоденну спробу. Пором завжди безкоштовний.'],
-  ['sky122','Що після 200 драконів?','Звання Бога дає право створити світ і зберігається як базовий ранг. Ще 9 звань до 1000 перемог дають постійні переваги в межах життя героя. Перелік і найближча мета є в профілі. Переродження після кожного дракона їх зберігає. Початок нового життя з нуля скидає їх.'],
+  ['sky122','Що після 200 драконів?','У лісі є добровільні контракти «Небесна варта» за один хід. За перемогу з потрібною умовою відкривається вибір дії титулу у «Герой → Спадок» або на сторінці мети. Після тисячної перемоги захисти вогні всіх п’яти міст і виріши долю дракона. Звання Бога дає право створити світ і зберігається як базовий ранг. Ще 9 звань до 1000 перемог дають постійні переваги в межах життя героя. Перелік і найближча мета є в профілі. Переродження після кожного дракона їх зберігає. Початок нового життя з нуля скидає їх.'],
   ['war122','Як долучитися до кланової війни?','Серверна кампанія → Світ → Справи → Клани → Кланова війна. Голова реєструє клан, учасники вступають добровільно. Один сезон триває 28 раундів по 4 години. Приховані накази дають очки за рубежі. Лідери та попередні переможці є в таблиці й газеті.'],
   ['night126','Як заночувати й захистити золото?',
    'Якщо просто закрити гру, на тебе ніхто не нападе. У серверній кампанії після першого дракона відкрий Площа → Відпочинок → Лягти спати або Володіння → Оселя → Лягти спати. У своїй таверні в поточному місті нічліг безплатний. Обери місце, оборону, суму під ризиком і підтвердь сон. Ніч триває до 8 годин. Щойно повернешся, відкрий ранковий звіт угорі.',
@@ -13074,7 +13731,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.29.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.30.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -13446,7 +14103,7 @@ function online67(){
     const row=block(v.title+(v.selected?' · спадкоємець':''),'Хист · '+t(classes[v.talent])+' · уроки '+v.skills.join(' / '))
     if(!used13('teach'))['Відвага','Мудрість','Спритність'].forEach((title,pick)=>{if(v.skills[pick]<3)act(title,'teach',{id:v.id,pick},row)})
     if(!used13('choose')&&!v.selected&&v.skills.reduce((a,b)=>a+b,0)>=3)act('Обрати спадкоємця','choose',{id:v.id},row)
-    if(v.selected&&a.k>=200)link('Продовжити за нащадка',()=>{if(window.confirm('Почати нове життя за '+v.title+' з першого рівня? Золото й вклад залишаться. Кампанія почнеться заново, спорядження та храм зникнуть. Родина та історія залишаться.')){box.close();return send79('heir13:'+v.id,{confirmed:true})}},row)
+    if(v.selected&&a.k>=200)link('Продовжити за нащадка',()=>{if(window.confirm(inheritance130(v.title))){box.close();return send79('heir13:'+v.id,{confirmed:true})}},row)
    }
   }else if(tab==='drakes'){
    const p=x.pet
@@ -13738,8 +14395,8 @@ function online67(){
    for(const v of rows)hint(v.title+' · '+spheres[v.sphere]+' · '+v.active)
    if(a.k>=200){
     const more=add(wrap,'details','');add(more,'summary','Повернення до смертних')
-    hint('Серверний герой почне з першого рівня без спорядження та звань. Золото й вклад залишаться. Храм зникне. Склад, таверни, досвід професій, історія, родина та колекції світу залишаться.',more)
-    link('Почати нове життя',()=>{if(window.confirm('Безповоротно залишити трон і почати героєм 1 рівня?')){box.close();return send79('rebirth110',{confirmed:true})}},more)
+    hint('Серверний герой почне з першого рівня без спорядження та звань. Золото збережеться. Вклад, маєток і підприємства знову відкриються за званням. Храм зникне. Склад, таверни, досвід професій, історія, родина та колекції світу залишаться.',more)
+    link('Почати нове життя',()=>{if(window.confirm(inheritance130())){box.close();return send79('rebirth110',{confirmed:true})}},more)
    }
   }else if(tab==='kin'){
    if(x.mate){
@@ -15915,7 +16572,7 @@ function online67(){
    if(!hidden.length)add(body,'p','Нікого не приховано.')
    for(const p of hidden)button(who(p)+' · Показати',async()=>{await speech('unmute',{id:p.id});resetPress122();await back()})
   })
-  timer70=setInterval(()=>refresh(),10000)
+  timer70=setInterval(()=>refresh(),10000+Date.now()%901)
   return refresh(true)
  }
 
@@ -16083,7 +16740,7 @@ function online67(){
    let data=await rpc('guard',op)
    if(turn!==epoch||!me)return
    if(data.question){
-    if(!(/^(actions|crew)\/(kit180|deal170|hall170|engrave113|supply113|domain113|project114|workshop114|feast114|banquet114|supply115)_/.test(cmd)&&typeof HTMLDialogElement!=='undefined'?await prompt182(cmd,data.question):window.confirm(data.question))){pin79.textContent='✓ Героя збережено';return}
+    if(!(/^(actions|crew)\/(outfit130|kit180|deal170|hall170|engrave113|supply113|domain113|project114|workshop114|feast114|banquet114|supply115)_/.test(cmd)&&typeof HTMLDialogElement!=='undefined'?await prompt182(cmd,data.question):window.confirm(data.question))){pin79.textContent='✓ Героя збережено';return}
     data=await rpc('guard',{...op,confirmed:true})
    }
    links129.length=0
@@ -16154,9 +16811,12 @@ function online67(){
    schedule129()
    return
   }
-  const values=['personal','family56'].includes(root)?nodes79(root).filter(el=>['INPUT','SELECT','TEXTAREA'].includes(el.tagName)).map(el=>el.value):[]
+  const maxAmount=button129.dataset.maxAmount130
+  const values=maxAmount?[maxAmount]:/^actions\/bank(Put|Take)130\/0$/.test(key)?[nodes79('actions').find(el=>el.dataset.id==='bankAmount130').value]:
+   ['personal','family56'].includes(root)?nodes79(root).filter(el=>['INPUT','SELECT','TEXTAREA'].includes(el.tagName)).map(el=>el.value):[]
   button129.dataset.wait130='1'
-  send79(key,{values}).finally(()=>{delete button129.dataset.wait130})
+  const command=maxAmount?(button129.dataset.id==='bank'?'actions/bankPut130/0':'actions/bankTake130/0'):key
+  send79(command,{values}).finally(()=>{delete button129.dataset.wait130})
  },true)
  // The site may reload only after the current hero has a durable save.
  if(window.Roads)window.Roads.canRefresh=()=>{
@@ -16209,7 +16869,7 @@ function online67(){
  window.addEventListener?.('online',reconnect117)
  document.addEventListener?.('visibilitychange',reconnect117)
  resume()
- gate.onclick=()=>open(async()=>{if(resuming||!session&&stored()){say('Відновлюю вхід…');await resume();if(!session&&stored()){login(false);say('Сеанс збережено. Перевір інтернет і повтори вхід.');return}}await home()})
+ gate.onclick=existing=>open(async()=>{if(existing===true&&!session&&!stored())return login(false);if(resuming||!session&&stored()){say('Відновлюю вхід…');await resume();if(!session&&stored()){login(false);say('Сеанс збережено. Перевір інтернет і повтори вхід.');return}}await home()})
  near.onclick=()=>open(()=>town(0))
  $('leave67').onclick=()=>resting126?rise126(true):box.close()
  box.oncancel=e=>{if(resting126){e.preventDefault();rise126(true)}}
@@ -16217,12 +16877,21 @@ function online67(){
 
  $('chat70').textContent=text70('chat')+' ›'
  $('chat70').onclick=()=>open(()=>discuss70(),selected70!=='city')
- box.onclose=()=>{leaveRoom70();if(resting126)rise126(false);if(!session)body.replaceChildren()}
+ box.onclose=()=>{leaveRoom70();if(resting126)rise126(false);if(!session)body.replaceChildren();if(!guard79&&freeRace()&&!box.open)character70(!s.k,!!s.k)}
  inbox71.onclick=()=>open(friends,true)
  inbox71.hidden=true
- setInterval(()=>{if(!busy)sync71()},15000)
+ // Offset client timers and back off social polling when the visible tab is idle.
+ let active130=Date.now(),syncDue130=0
+ const touched130=()=>{active130=Date.now()}
+ for(const type of ['pointerdown','keydown'])document.addEventListener?.(type,touched130,{passive:true})
+ setInterval(()=>{
+  const now=Date.now()
+  if(busy||document.hidden||now<syncDue130)return
+  syncDue130=now+(now-active130>90000&&!view71?57000:14500)
+  sync71()
+ },15000+Date.now()%1201)
  document.addEventListener?.('visibilitychange',()=>{if(!busy)sync71()})
- setInterval(beat,40000)
+ setInterval(beat,38500+Date.now()%1501)
  document.addEventListener?.('visibilitychange',beat)
  let previous='',presence129
  return ()=>{

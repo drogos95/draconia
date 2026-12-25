@@ -31,6 +31,21 @@ async function test(){
  const install=()=>new Promise(resolve=>handlers.install({waitUntil:resolve}))
  await install()
  const pictures=Object.values(app.assets)
+ const preloaded=content.size
+ assert.equal(preloaded,5)
+ assert.equal(missing,preloaded)
+ assert(preloaded<pictures.length)
+ let report
+ const artCall=data=>new Promise(resolve=>handlers.message({data,source:{postMessage:m=>report=m},waitUntil:resolve}))
+ await artCall('art-status130')
+ assert.equal(report.have,preloaded)
+ const later=pictures.find(p=>!content.has(p))
+ const lazy=()=>new Promise(resolve=>handlers.fetch({request:{url:origin+later,method:'GET'},respondWith:resolve}))
+ assert.equal((await lazy()).status,200)
+ assert.equal(content.size,preloaded+1)
+ await lazy();assert.equal(missing,preloaded+1)
+ await artCall('art-load130')
+ assert.equal(report.art130,'ready')
  assert.equal(missing,pictures.length)
  assert.equal(content.size,pictures.length)
  const [sample]=pictures
@@ -43,10 +58,12 @@ async function test(){
  assert.equal(missing,0)
  content.delete(sample)
  invalid=true
- await assert.rejects(install(),/Incomplete game artwork/)
+ await artCall('art-load130')
+ assert.equal(report.art130,'retry')
  assert.equal(content.size,pictures.length-1)
  invalid=false;missing=0
- await install()
+ await artCall('art-load130')
+ assert.equal(report.art130,'ready')
  assert.equal(missing,1)
  assert.equal(content.size,pictures.length)
  console.log('PASS offline art reuse, retry after interrupted install, integrity and recovery')
