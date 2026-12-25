@@ -178,4 +178,14 @@ async function run(cmd,args){
  }
  console.log('PASS Elir and Dark Elf thresholds, family, reconnect, level 5/6 edits and base portraits')
  console.log('PASS auth, state isolation, actions, race locks, CAS, forge limits, shop, forest, reconnect')
+ // Reconnect before and after an elf's first non-fire strike in the same fight.
+ await run('identity',{identity:{sex:0,r:1,c:0,name:'',lineage121:null}})
+ Object.assign(frame.state,{l:1,k:0,m:3,h:35,place:'wild',zone:0,e:{type:'wolf',h:500,full:500,round115:0}})
+ assert.equal((await run('actions/fire/0')).m,2)
+ assert.equal((await run('')).e.usedMagic16,true)
+ assert.equal((await run('actions/attack/0')).m,3)
+ assert.equal((await run('')).e.refund125,true)
+ assert.equal((await run('actions/fire/0')).m,2)
+ assert.equal((await run('actions/attack/0')).m,2)
+ console.log('PASS elf mana returns only once across reconnects in one server fight')
 })()

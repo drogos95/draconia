@@ -136,7 +136,7 @@ run(function picker(){
  }
  s.k=35;s.h=max()
  character70()
- choice(9);press(t('elf'));assert.equal(walk(box).find(el=>el.className==='lore123').textContent,'')
+ choice(9);press(t('elf'));assert.equal(walk(box).find(el=>el.className==='lore123').textContent,raceLore125(1))
  choice(18);assert.deepEqual(selected(),['Еліра'])
  press(text70('m'));assert.deepEqual(selected(),['Елір'])
  press(t('close'));assert(!('lineage121' in s))
@@ -213,7 +213,7 @@ run(function abilities(){
    s.h=max()/2+offset
    const expected=(id===18)===(offset>0)?8:3
    assert.equal(strikeBase(true),baseline+expected)
-   assert.equal(lineageDamage121(false),0)
+   assert.equal(lineageDamage121(false),id===4&&offset<=0?6:0)
   }
  }
  for(const [id,heal] of [[5,3],[9,0],[18,0]]){

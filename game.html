@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.23.1</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.24.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1838,6 +1838,10 @@ html[lang=uk] header #brand{grid-column:3;justify-content:center}
 #guideBody119 details[open] summary:after{content:"−"}
 #guideBody119 p{white-space:pre-line;text-align:left;color:inherit;margin:4px 4px 10px;font:15px/1.47 system-ui,sans-serif}
 #guideBody119 details p+p{border-top:1px solid var(--line72);padding-top:8px;color:var(--muted)}
+#guideBody119 .raceGuide125{margin:12px 4px;line-height:1.42}
+#guideBody119 .raceGuide125 strong{display:block;color:var(--glint140);margin-bottom:3px}
+#guideBody119 .raceGuide125 em{display:block;color:var(--muted);margin-bottom:4px}
+#guideBody119 .raceGuide125 p{margin:0}
 @media(max-height:449px){#handbook119[open]{height:96dvh;max-height:96dvh}#handbook119 .guideHead119{padding-block:0 6px}#handbook119 .guideHead119>div{margin:0}}
 /* The gold seal is reserved for announcements from the world feed. */
 #net67 #body67 .stream70 section.legend120{
@@ -1985,7 +1989,7 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 :is(html,#create70,.stage72,.avatar70)[data-lineage121="17"]{--edge140:#77c8f0;--glint140:#cdefff;--hue121:174deg;--sat121:.89;--rune121:"ϟ"}
 .avatar70[data-lineage121]{position:relative;filter:hue-rotate(var(--hue121)) saturate(var(--sat121))}
 .avatar70[data-lineage121]::after{content:var(--rune121);position:absolute;right:-2px;bottom:-2px;width:38%;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--edge140);border-radius:50%;color:var(--glint140);background:#13171d;font:700 13px/1 Georgia,serif}
-.doll.stage72[data-lineage121] .bearer166 .figure73.person16{filter:brightness(var(--shine16)) contrast(var(--tone171)) hue-rotate(var(--hue121)) saturate(var(--sat121)) drop-shadow(0 0 5px color-mix(in srgb,var(--edge140) 45%,transparent))}
+.doll.stage72[data-lineage121] .bearer166 .figure73.person16{filter:brightness(var(--shine16)) contrast(var(--tone171)) hue-rotate(var(--hue121)) saturate(var(--sat121))}
 #main64 #hub64 .paper122{grid-column:1/-1;min-width:0;margin:5px 0 8px;border-block:1px solid var(--line72);color:var(--muted);text-align:left;background:linear-gradient(90deg,#0002,transparent)}
 #hub64 .paper122 summary{display:flex;gap:10px;align-items:center;padding:11px 8px;min-height:44px;cursor:pointer;list-style:none}
 #hub64 .paper122 summary::-webkit-details-marker{display:none}
@@ -2011,11 +2015,28 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 #create70 .pick70.races123{display:flex;flex-wrap:wrap;gap:6px}
 #create70 .races123>button{flex:1 1 max(6.2em,calc(25% - 5px));min-width:0;min-height:44px;padding:5px 4px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
 #create70 .lore123:empty{display:none}
+#create70 .lore123{margin-top:7px;font:italic 15px/1.28 Georgia,serif;color:#e3dece}
+#create70 .perk125,#actions .identity70 .perk125{font:600 13.5px/1.35 system-ui;color:var(--glint140);overflow-wrap:anywhere}
+#create70 .perk125{border-inline-start:2px solid var(--edge140);padding:2px 0 2px 9px;margin:6px 0}
+#main64 #actions .raceNow125{display:block;font:600 12.5px/1.3 system-ui;color:var(--glint140);letter-spacing:0;white-space:normal;overflow-wrap:anywhere;margin-top:3px}
+/* Clear translucent atlas backdrops on the painted layer only. The
+   environment, pet, dropped foot shadow and text stay independent. */
+.person16[data-set^="74-"]>.body190,.person16[data-set^="75-"]>.body190,
+.icon173[data-art^="74-"]>.detail182,.icon173[data-art^="75-"]>.detail182{filter:url(#moon125)}
+.person16[data-set^="83-"]>.body190,.icon173[data-art^="83-"]>.detail182{filter:url(#feather125)}
+.person16[data-set^="78-"]>.body190,.icon173[data-art^="78-"]>.detail182{filter:url(#wing125)}
 </style>
 
+<svg id="silhouettes125" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <filter id="moon125" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="2.5" intercept="-1.375"/></feComponentTransfer></filter>
+  <filter id="feather125" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="1.55" intercept="-.465"/></feComponentTransfer></filter>
+  <filter id="wing125" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="1.35" intercept="-.297"/></feComponentTransfer></filter>
+ </defs>
+</svg>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.23.1</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.24.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2299,6 +2320,24 @@ function kitPanel180(){
 // The six original race indices remain the keys for homes, equipment and travel.
 // A lineage selects a separate playable race. Its passive replaces the base passive.
 const unlocks=[0,0,0,1,3,5]
+const raceCopy125={
+ 0:{lore:["Люди выносят из каждой схватки и урок, и пару монет.","Люди виносять із кожної сутички і науку, і кілька монет.","Humans leave every scrap a little wiser and a few coins richer.","Ludzie z każdej potyczki wynoszą naukę i parę monet.","Menschen nehmen aus jedem Kampf eine Lektion und ein paar Münzen mit."],
+    perk:["+2 базового опыта за монстра. За победу без огня +10% золота.","+2 до базового досвіду за монстра. За перемогу без вогню +10% золота.","+2 base XP per monster. Win without fire for +10% gold.","+2 do bazowego XP za potwora. Wygrana bez ognia daje +10% złota.","+2 Basis-EP pro Monster. Ein Sieg ohne Feuer bringt +10% Gold."]},
+ 1:{lore:["Эльфы вплетают жар заклинаний в сталь клинка.","Ельфи вплітають жар заклять у крицю клинка.","Elves weave the heat of a spell into the steel of a blade.","Elfy wplatają żar zaklęć w stal ostrza.","Elfen weben die Glut ihrer Zauber in den Stahl der Klinge."],
+    perk:["Огонь +5. Первый обычный удар после огня вернёт 1 MP раз за бой.","Вогонь +5. Перший звичайний удар після вогню повертає 1 MP раз за бій.","Fire +5. The first basic hit after fire restores 1 MP once per battle.","Ogień +5. Pierwszy zwykły cios po ogniu przywraca 1 MP raz na walkę.","Feuer +5. Der erste normale Treffer nach Feuer gibt einmal pro Kampf 1 MP zurück."]},
+ 2:{lore:["Гномы держат строй, как горы. Из-за щита бьют, как молотом.","Гноми стоять, як скелі. З-за щита б’ють, як молотом.","Dwarves stand like stone. From behind a shield, they strike like a hammer.","Krasnoludy stoją jak skały. Zza tarczy biją jak młotem.","Zwerge stehen wie Fels. Hinter dem Schild schlagen sie zu wie ein Hammer."],
+    perk:["Максимум HP +10. Под щитом обычный удар +8.","Максимум HP +10. Під щитом звичайний удар +8.","Max HP +10. Basic hits +8 while shielded.","Maks. HP +10. Pod osłoną tarczy zwykły cios +8.","Max. HP +10. Mit aktivem Schild normale Treffer +8."]},
+ 3:{lore:["Орку хватит одного неверного шага врага, чтобы закончить бой.","Оркові досить одного хибного кроку ворога, щоб скінчити бій.","An orc needs just one stumble from a foe to end the fight.","Orkowi wystarczy jedno potknięcie wroga, by zakończyć walkę.","Ein Fehltritt des Gegners genügt einem Ork, um den Kampf zu beenden."],
+    perk:["Обычный удар +4. Если у врага осталось 50% HP или меньше, вместо +4 получаешь +10.","Звичайний удар +4. Коли у ворога 50% HP або менше, замість +4 діє +10.","Basic hits +4, or +10 instead if the enemy has 50% HP or less.","Zwykły cios +4. Gdy wróg ma 50% HP lub mniej, +10 zamiast +4.","Normale Treffer +4. Hat der Gegner höchstens 50% HP, gilt stattdessen +10."]},
+ 4:{lore:["В жилах асуров течёт лава. Каждая рана выпускает пламя на волю.","У жилах асурів тече лава. Кожна рана випускає полум’я на волю.","Lava runs through Asur veins. Every wound lets the flame escape.","W żyłach asurów płynie lawa. Każda rana uwalnia płomień.","In den Adern der Asur fließt Lava. Jede Wunde setzt Feuer frei."],
+    perk:["Огонь +3. При твоих HP ≤ 50% огонь +8 вместо +3, обычный удар +6.","Вогонь +3. Коли в тебе 50% HP або менше, вогонь +8 замість +3, звичайний удар +6.","Fire +3. At 50% HP or less, your fire gets +8 instead and basic hits get +6.","Ogień +3. Gdy masz 50% HP lub mniej, ogień +8 zamiast +3 i zwykły cios +6.","Feuer +3. Hast du höchstens 50% HP, gilt Feuer +8 statt +3 und normale Treffer +6."]},
+ 5:{lore:["Чем глубже рана вампира, тем сильнее он жаждет крови врага.","Що глибша рана вампіра, то дужче він жадає крові ворога.","The deeper a vampire’s wound, the fiercer the thirst for enemy blood.","Im głębsza rana wampira, tym bardziej łaknie on krwi wroga.","Je tiefer die Wunde eines Vampirs, desto größer sein Blutdurst."],
+    perk:["Каждое попадание лечит на 3 HP, а если у тебя 50% HP или меньше — на 6 HP.","Кожне влучання відновлює 3 HP, а коли в тебе 50% HP або менше — 6 HP.","Each hit restores 3 HP, or 6 HP instead if you have 50% HP or less.","Każde trafienie przywraca 3 HP, a gdy masz 50% HP lub mniej — 6 HP.","Jeder Treffer heilt dich um 3 HP. Bei höchstens 50% eigenen HP sind es 6 HP."]},
+ 9:{lore:["Под подземной луной тёмные эльфы учатся бить первыми из тени.","Темні ельфи під сяйвом підземного місяця вчаться бити першими з тіні.","Under a subterranean moon, dark elves learn to strike first from shadow.","Pod podziemnym księżycem mroczne elfy uczą się uderzać pierwsze z cienia.","Unter dem Mond der Tiefe lernen Dunkelelfen, zuerst aus dem Schatten zuzuschlagen."],
+    perk:["Начни бой огнём, чтобы получить +7 и вдвое ослабить ответный удар. Иначе огонь +3.","Почни бій вогнем, щоб отримати +7 і вдвічі послабити удар у відповідь. Інакше вогонь +3.","Open with fire for +7 and halve that counterattack. All other fire gets +3.","Zacznij od ognia, by dostać +7 i osłabić kontrę o połowę. Inaczej ogień +3.","Feuer als erster Angriff gibt +7 und halbiert den Konter. Sonst Feuer +3."]},
+ 18:{lore:["Элиры — падшие ангелы с надломленным нимбом и искрой света в груди.","Еліри — падші янголи з надламаним німбом та іскрою світла в грудях.","The Elir are fallen angels with broken halos and a spark of light within.","Elirowie to upadłe anioły z pękniętą aureolą i iskrą światła w sercu.","Elir sind gefallene Engel mit gebrochenem Heiligenschein und einem Funken Licht im Herzen."],
+    perk:["Пока у тебя больше 50% HP, огонь +8 и входящий урон −2. Иначе только огонь +3.","Поки в тебе понад 50% HP, вогонь +8 і шкода від контрудару −2. Інакше лише вогонь +3.","Above 50% of your HP, fire +8 and damage taken −2. Otherwise only fire +3.","Gdy masz ponad 50% HP, ogień +8 i otrzymywane obrażenia −2. W innym razie tylko ogień +3.","Hast du mehr als 50% HP, gilt Feuer +8 und erlittener Schaden −2. Sonst nur Feuer +3."]}
+}
 const lineages121=[
  {id:6,base:4,need:3,names:['Бес','Біс','Imp','Bies','Imp'],female:'Бісівка',
   perk:['Первый удар +8','Перший удар +8','First hit +8','Pierwszy cios +8','Erster Treffer +8']},
@@ -2307,8 +2346,7 @@ const lineages121=[
  {id:8,base:0,need:6,names:['Викинг','Вікінг','Viking','Wiking','Wikinger'],female:'Вікінгка',hp:5,
   perk:['+5 HP, под щитом удар +6','+5 HP, під щитом удар +6','+5 HP, hits +6 while shielded','+5 HP, cios +6 z tarczą','+5 HP, Treffer mit Schild +6']},
  {id:9,base:1,need:7,primary:true,names:['Тёмный эльф','Темний ельф','Dark elf','Mroczny elf','Dunkelelf'],female:'Темна ельфійка',
-  lore:['Тёмные эльфы прячут пламя в тени до первого удара.','Темні ельфи ховають полум’я в тіні до першого удару.','Dark elves hide their flames in shadow until the first strike.','Mroczne elfy skrywają płomień w cieniu do pierwszego ciosu.','Dunkelelfen verbergen ihr Feuer bis zum ersten Schlag im Schatten.'],
-  perk:['Огонь +7 первым ударом, далее +3','Вогонь +7 першим ударом, далі +3','Fire +7 on opening hit, then +3','Ogień +7 na otwarcie, potem +3','Feuer +7 beim ersten Treffer, danach +3']},
+  ...raceCopy125[9]},
  {id:10,base:2,need:8,names:['Полурослик','Напіврослик','Halfling','Niziołek','Halbling'],female:'Напівросличка',
   perk:['+5 ⬡ и +1 XP за монстра','+5 ⬡ і +1 XP за монстра','+5 ⬡ and +1 XP per monster','+5 ⬡ i +1 XP za potwora','+5 ⬡ und +1 XP je Monster']},
  {id:11,base:0,need:10,names:['Варвар','Варвар','Barbarian','Barbarzyńca','Barbar'],female:'Варварка',
@@ -2326,8 +2364,7 @@ const lineages121=[
  {id:17,base:3,need:35,names:['Штормовой гигант','Штормовий гігант','Storm giant','Gigant burzowy','Sturmriese'],female:'Штормова гігантка',
   perk:['Удар +3, против дракона +8','Удар +3, проти дракона +8','Hits +3, +8 against dragons','Cios +3, przeciw smokowi +8','Treffer +3, gegen Drachen +8']},
  {id:18,base:0,need:3,primary:true,names:['Элир','Елір','Elir','Elir','Elir'],female:'Еліра',
-  lore:['Элиры — падшие ангелы с надломленным нимбом и почерневшими крыльями. Они сберегли частицу света.','Еліри — падші янголи з надламаним німбом і почорнілими крилами. Вони зберегли частину світла.','The Elir are fallen angels with broken halos and blackened wings. They kept a spark of light.','Elirowie to upadłe anioły o pękniętych aureolach i sczerniałych skrzydłach. Zachowali iskrę światła.','Elir sind gefallene Engel mit zerbrochenem Heiligenschein und geschwärzten Flügeln. Ein Funke Licht blieb ihnen.'],
-  perk:['Огонь +8 при HP выше 50%, иначе +3','Вогонь +8, коли HP понад 50%, інакше +3','Fire +8 above half HP, otherwise +3','Ogień +8 powyżej 50% HP, w innym razie +3','Feuer +8 bei über 50 % HP, sonst +3']}
+  ...raceCopy125[18]}
 ]
 // Keep historical IDs stable for old saves. Only published races can be
 // selected, announced, displayed on a visitor or used by the server rules.
@@ -2366,15 +2403,31 @@ function raceHP121(){
  const id=activeRace121()
  return id===2?10:lineages121[id-6]?.hp||0
 }
-function healHit121(){
- const id=activeRace121(),amount=id===5?3:lineages121[id-6]?.heal
- if(amount)s.h=Math.min(max(),s.h+amount)
+// Snapshot before the hit. Combat and preview must see the same HP,
+// shield and opener, even if a class skill also changes them.
+function raceTurn125(magic){
+ const id=activeRace121(),e=s.e
+ return {
+  id,
+  heal:id===5?(s.h*2<=max()?6:3):lineages121[id-6]?.heal||0,
+  refund:id===1&&!magic&&e?.usedMagic16&&!e.refund125,
+  veil:id===9&&magic&&!e?.struck,
+  ward:id===18&&s.h*2>max()
+ }
+}
+function applyRaceHit125(turn){
+ if(turn.heal)s.h=Math.min(max(),s.h+turn.heal)
+ if(turn.refund){
+  s.e.refund125=true
+  s.m=Math.min(3,s.m+1)
+ }
 }
 function lineageDamage121(magic){
  switch(activeRace121()){
   case 1:return magic?5:0
-  case 3:return magic?0:4
-  case 4:return !magic?0:s.h*2<=max()?8:3
+  case 2:return !magic&&s.guard>0?8:0
+  case 3:return magic?0:s.e?.full>0&&s.e.h*2<=s.e.full?10:4
+  case 4:return s.h*2<=max()?(magic?8:6):(magic?3:0)
   case 6:return s.e&&!s.e.struck?8:0
   case 8:return s.guard?6:0
   case 9:return !magic?0:s.e&&!s.e.struck?7:3
@@ -2846,7 +2899,7 @@ function forecast115(magic,tech=false){
  if(!live115()||tech&&!artReady()||magic&&!tech&&!s.m)return null
  const low=strikeBase(magic,tech),high=low+4+(s.c===2?critBoost():0)
  if(low>=foe.h)return {kill:true,lo:0,hi:0}
- const stops=willBreak115(magic,tech)
+ const stops=willBreak115(magic,tech),turn=raceTurn125(magic)
  if(stops||tech&&s.c===2)return {stops,lo:0,hi:0}
  function cost(d,roll){
   if(d>=foe.h)return 0
@@ -2856,23 +2909,42 @@ function forecast115(magic,tech=false){
    if(move)remember113(magic,tech,move)
    if(magic&&!tech)s.m--
    if(tech&&learned(15))s.h=Math.min(max(),s.h+6)
-   healHit121()
+   applyRaceHit125(turn)
    s.e.h-=d;s.e.struck=true
-   return counterRoll115(move,magic,tech,roll)
+   return counterRoll115(move,magic,tech,roll,turn)
   }finally{s=hero}
  }
  const costs=[cost(low,0),cost(low,3),cost(Math.min(high,foe.h-1),3)]
  return {lo:high>=foe.h?0:Math.min(...costs),hi:Math.max(...costs)}
 }
+// Show only effects of this action, not eight descriptions during a fight.
+function raceCue125(magic,tech,result){
+ const e=s.e
+ if(!e)return ''
+ const turn=raceTurn125(magic),id=turn.id
+ const bits=[],damage=lineageDamage121(magic)
+ const counter=!result?.kill&&!result?.stops&&!(tech&&s.c===2)
+ if(damage)bits.push('+'+damage)
+ if(turn.refund&&s.m<3)bits.push('+1 MP')
+ if(turn.heal){
+  const heal=Math.min(turn.heal,max()-s.h-(tech&&learned(15)?6:0))
+  if(heal>0)bits.push('+'+heal+' HP')
+ }
+ if(counter&&(turn.veil||turn.ward))bits.push(riposte115()+(turn.veil?' ÷2':' −2'))
+ if(id===0&&fieldBattle(e)&&!magic&&!e.usedMagic16)bits.push('+10% ⬡')
+ return bits.length?raceName121(s.r,s.lineage121,s.sex70)+' · '+bits.join(' · '):''
+}
 function response115(el,magic,tech=false){
  const r=forecast115(magic,tech)
+ const cue=raceCue125(magic,tech,r)
+ if(cue)put65(el,'small',cue).className='raceNow125'
  if(!r)return
  const line=r.kill?t('victory'):r.stops?interrupt115()+' · 0 HP':
   riposte115()+' '+r.lo+(r.lo===r.hi?'':'–'+r.hi)+' HP'
  const out=put65(el,'small',line)
  out.className='reply115'
  if(r.kill||!r.hi)out.dataset.safety='safe'
- else if(r.hi>=s.h)out.dataset.safety='danger'
+ else if(r.hi>=Math.min(max(),s.h+raceTurn125(magic).heal+(tech&&learned(15)?6:0)))out.dataset.safety='danger'
 }
 const planName115=mode=>[
  words('Завеса','Завіса','Veil','Zasłona','Schleier'),
@@ -3268,7 +3340,7 @@ function artProfile(){
  if(!trainedArt())return
  actions.insertAdjacentHTML('beforeend','<div class="wide school school'+s.c+'">'+schoolIcon()+'<span><b>'+t('art'+s.c)+'</b><small>'+t(learned(23)?'stepFast':'learn'+s.c)+'</small></span></div>')
 }
-function counterRoll115(move,magic,tech,roll){
+function counterRoll115(move,magic,tech,roll,turn=raceTurn125(magic)){
  const rush=tech&&s.c===0
  let a=(s.e.b?10+Math.min(18,s.k)+Math.floor(s.k*.14):2+s.l+Math.floor(Math.max(0,foes.indexOf(s.e.type))*.7))+roll;
  if(starterFight169())a-=s.l<4?2:1
@@ -3288,11 +3360,14 @@ function counterRoll115(move,magic,tech,roll){
  if(fieldBattle()&&inherited(3)&&!s.e.fangUsed){a=Math.max(1,a-3);s.e.fangUsed=true}
  a=Math.max(1,a-amuBonus(3)-(activeRace121()===13?1:0))
  if(tonic(1))a=Math.max(1,Math.round(a*(100-drinkPower(1))/100))
+ if(turn.veil)a=Math.ceil(a/2)
+ if(turn.ward)a=Math.max(1,a-2)
  if(s.e.b&&a>=s.h&&gift78(6)&&!s.e.rescue78){a=s.h-1;s.e.rescue78=true;s.e.savedHit=true}
  return a
 }
 function hit(magic=false,tech=false){
  if(!s.e||s.dead||(tech&&(!artReady()||magic!==(s.c===1)))||(!tech&&magic&&s.m<1))return
+ const turn=raceTurn125(magic)
  const dodge=tech&&s.c===2,stagger=step115(magic,tech)
  const move=s.e.b?dragonMove():null
  s.e.savedHit=false
@@ -3311,7 +3386,7 @@ function hit(magic=false,tech=false){
  if(s.c===1&&magic)s.e.technique=1
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
- healHit121()
+ applyRaceHit125(turn)
 s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor)return pass113();if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;paperLocal121(t('dragon')+' №'+s.k+' · '+heroTitle122(),false);turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)||sky122.some(row=>row[0]===s.k)?'✦ '+heroTitle122():'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);for(const row of playable124)if(row.need===s.k)s.detail+=' · '+t('birth')+' — '+words(...row.names);news(27);s.squareNews.seen=true;victory113();const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if([10,30,50,70,100,150,200].includes(s.k))newPaths.push(t('estate')+' › '+t('domain113'));if(s.k===1)newPaths.push(t('forge')+' › '+t('engrave113'));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
@@ -3342,6 +3417,8 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
   xp+=Math.round(xp*(3*hall170(1)+2*kitLevel180(3)+(lesson?50:0))/100)
   if(lesson)s.lessons170--
  }
+ const coin125=turn.id===0&&!s.e.usedMagic16?Math.max(1,Math.round(gg*.10)):0
+ gg+=coin125
  const extraXP115=s.e.pack115===2&&s.l<15?Math.round(xp*.15):0
  xp+=extraXP115
  if(s.club===0&&s.order117?.day===s.day&&s.order117.id===0)s.order117.wins=Math.min(2,s.order117.wins+1)
@@ -3350,7 +3427,7 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  if(validKind(s.e.rare)>=0)paperLocal121(t('victory')+' · '+t('rare'+s.e.rare),false)
  const drop=takeLoot(s.e.type,s.e.deep),potion=Math.random()<.18
  if(potion)s.p++
- s.msg='victory';s.detail='+'+gg+' ⬡'+(s.x>prev?' · +'+(s.x-prev)+' XP':'')+(potion?' · '+t('potion')+' +1':'')+(drop?'\n'+drop:'');finishWild()
+ s.msg='victory';s.detail='+'+gg+' ⬡'+(coin125?' ('+t('human')+' +'+coin125+')':'')+(s.x>prev?' · +'+(s.x-prev)+' XP':'')+(potion?' · '+t('potion')+' +1':'')+(drop?'\n'+drop:'');finishWild()
  const regen=Math.min(bonus57(4)+amuBonus(2)+(!s.e.deep&&!s.e.ambush?gift(0):0),max()-s.h)
  if(regen>0){s.h+=regen;s.detail+=' · +'+regen+' HP'}
  awardSupply115(extraXP115)
@@ -3367,7 +3444,7 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  if(activePet163()>=0&&s.beacons>=petGate[s.familiar]){const i=s.familiar,old=petLv(i);s.famXP[i]=Math.min(60,(s.famXP[i]||0)+(s.e.b?5:1));if(petLv(i)>old)s.detail+='\n'+(shortText(s['nick'+i],20)||t('pet'+i))+' · '+t('level')+' '+petLv(i)}
  s.e=null;s.guard=0;return}
  if(dodge||stagger){stop115(move,magic,stagger);return}
- const a=counterRoll115(move,magic,tech,Math.floor(Math.random()*4))
+ const a=counterRoll115(move,magic,tech,Math.floor(Math.random()*4),turn)
  s.h-=a;s.detail=`−${d} / −${a} HP`;if(s.h<=0){if(s.e.match)return ringResult(false);if(s.e.mentor||keeper()>=0){const keeperBefore=keeper();if(s.e.mentor)paperLocal121(en172('Наставник порадив повернутися з підручником.','The mentor recommends bringing a book.'),false);s.e=null;s.h=1;s.guard=0;s.msg=keeperBefore>=0?'gateLost':'lost';s.detail='';return}if(s.reprieve){s.reprieve=false;s.h=1;s.e.savedHit=true;return}
  paperLocal121(en172('Поромник привітав тебе як давнього знайомого.','The ferryman knows you by now.'),false);s.e=null;s.guard=0;s.lostPurse=Math.min(100,Math.floor(s.g/2));s.g-=s.lostPurse;s.h=0;s.dead=true;s.sp=0;s.msg='dead';s.detail=s.lostPurse?'−'+s.lostPurse+' ⬡':''}}
 const words=(...a)=>a[+L.value];
@@ -8104,15 +8181,11 @@ Object.assign(D,{
 })
 for(const row of playable124)D['lineage121_'+row.id]=row.names
 const freeRace=()=>s.l===1||(s.k>0&&s.l>=2&&s.l<=5)
-function skillOf(i){
- if(i>=6&&lineages121[i-6]?.primary)return words(...lineages121[i-6].perk)
- return [
- words('+2 XP за монстра','+2 XP за монстра','+2 XP per monster','+2 XP za potwora','+2 XP je Monster'),
- t('fire')+' +5','+10 HP',
- words('Обычный удар +4','Звичайний удар +4','Basic hit +4','Zwykły cios +4','Normaler Treffer +4'),
- words('Огонь +3, при HP ≤ 50% +8','Вогонь +3, при HP ≤ 50% +8','Fire +8 at half HP or below, else +3','Ogień +8 do połowy HP, inaczej +3','Feuer +8 bei halben HP oder weniger, sonst +3'),
- words('+3 HP за попадание','+3 HP за влучання','+3 HP per hit','+3 HP za trafienie','+3 HP je Treffer')
- ][i]
+function raceLore125(id){
+ return raceCopy125[id]?words(...raceCopy125[id].lore):''
+}
+function skillOf(id){
+ return raceCopy125[id]?words(...raceCopy125[id].perk):''
 }
 function switchRace(i,lineage){
  if(!freeRace()||!validLineage121(i,lineage,s.k)||s.e||s.dead)return
@@ -8202,8 +8275,8 @@ function character70(first=false,birth=false){
    btn.onclick=()=>{if(!locked){write(i);draw()}}
    buttons.push([i,btn])
   }
-  const hint=desc?put(block,'small'):null
   const lore=extra?put(block,'small','','lore123'):null
+  const hint=desc?put(block,'small','',extra?'perk125':''):null
   if(lore)lore.setAttribute('aria-live','polite')
   if(extra&&!locked){
    const goals=unlocks.map((need,i)=>[need,t(races[i])])
@@ -8221,10 +8294,7 @@ function character70(first=false,birth=false){
     if(extra&&locked)btn.textContent=raceName121(r,lineage,sex)
     else if(extra&&i>=6)btn.textContent=raceName121(lineages121[i-6].base,i,sex)
    }
-   if(extra){
-    const row=lineageFor121(r,lineage)
-    lore.textContent=row?.lore?words(...row.lore):''
-   }
+   if(extra)lore.textContent=raceLore125(selected)
    if(hint)hint.textContent=desc(selected)
   })
  }
@@ -8275,7 +8345,7 @@ function identity70(){
  heading.textContent=personal70()||text70(hasSex70()?'change':'title')
  sub.textContent=[hasSex70()?text70(s.sex70?'f':'m'):text70('sex'),description71(s.r,s.c,s.sex70,s.lineage121)].join(' · ')+(s.k&&freeRace()?' · '+l75('window'):'')
  info.append(heading,sub)
- if(s.lineage121)put65(info,'small',skillOf(activeRace121()))
+ put65(info,'small',skillOf(activeRace121())).className='perk125'
  card.append(info)
  const arrow=document.createElement('i');arrow.textContent='›';card.append(arrow)
  card.onclick=()=>{if(s.place==='hero'&&Array.from(actions.children).includes(card))character70()}
@@ -12116,7 +12186,22 @@ function guideTopics119(){
  ['Герой, речі й загін',[
   ['hero','Що показує прапорець героя?','Римська цифра — кількість перемог над драконами. Наприклад, VI означає шість перемог. Рівень видно праворуч від звання.',status,'ранг звання ветеран дракони'],
   ['race','Як змінити расу або клас?','Герой → Образ → кнопка з ім’ям або «Образ персонажа». Змінити расу та клас можна на 1-му рівні, а після першої перемоги над драконом — також на рівнях 2–5.','Людина, ельф і гном доступні від початку. За першу перемогу над драконом відкривається орк, за 3 — асур та елір, за 5 — вампір, за 7 — темний ельф. Бонус вибраної раси замінює попередній. Зведені споруди збережуться.','маг воїн розбійник вампір переродження'],
-  ['origins123','Чим особливі темні ельфи й еліри?',...playable124.filter(row=>row.lore).map(row=>row.names[1]+' / '+row.female+'. '+row.lore[1]+' '+row.perk[1]+'.'),'падший янгол ангел світло вогонь еліра ельфійка'],
+  ['origins123','Яку расу обрати для свого стилю гри?',
+   [
+    [0,'Полюй на слабших монстрів і бережи ману для сильних.'],
+    [1,'Витрать ману на вогонь, потім бий звичайним ударом.'],
+    [2,'Перед серією ударів увімкни магічний щит.'],
+    [3,'Зніми вогнем першу половину здоров’я ворога й добий його звичайним ударом.'],
+    [4,'На межі половини здоров’я перевір, чи вистачить одного удару для перемоги.'],
+    [5,'У затяжній сутичці кожен удар допомагає вистояти.'],
+    [9,'Залиш 1 MP на початок наступного бою.'],
+    [18,'Лікуйся до бою, щоб довше зберігати захист і силу вогню.']
+   ].map(([id,plan])=>{
+    const r=lineages121[id-6]?.base??id
+    return raceName121(r,id,0)+'\n'+raceLore125(id)+'\n'+plan+' '+skillOf(id)
+   }).join('\n\n'),
+   'Підказка під ударом показує бонус раси. Його вже враховано в числах. Звичайний удар і фізичний прийом діють однаково для расових бонусів. Вогняний прийом мага теж вважається вогнем. Відповідь ворога забирає щонайменше 1 HP, якщо її не уникнути.',
+   'раси перки пасивні ефекти тактика підказка падший янгол ангел світло вогонь еліра ельфійка орчиня вампірка гномка асурка'],
   ['gear','Як поліпшити зброю й броню?','На ринку порівняй ціни та бонуси. У «Речах» перевір спорядження, а в кузні — доступні поліпшення. Частина речей потребує вищого звання.','Вигляд одягу залежить від раси, класу й звання. Окремо дивись числові бонуси під портретом.','амулет зброя обладунок комплект'],
   ['pet','Як обрати вихованця?','Загін → Вихованці. Натисни на доступну тварину. Бери з собою одного вихованця за раз. Повторне натискання прибирає його з походу.','Деякі тварини відкриваються за вогні або сюжет. Із п’ятьма вогнями додаткові супутники доступні за 6, 12 і 20 перемог. Рідкість зростає зі званням.','кіт вовк дракончик улюбленець вихованець'],
   ['crew','Чому не виходить найняти ще когось?','Загін → Супутники. Перший найманець коштує 30 ⬡ і доступний після 4 драконів. Місця відкриваються після 4, 6, 8, 12, 20 та 30 перемог.','Супровід у бою й експедиція — різні завдання. Щоб відправити бійця в експедицію, звільни його від супроводу. Після повернення забери звіт.','партія загін найм помічник'],
@@ -12223,7 +12308,16 @@ function openGuide119(online=false){
  function answer([key,q,a,b],open=false){
   const row=put65(root,'details','')
   row.dataset.topic=key;row.open=open
-  put65(row,'summary',q);put65(row,'p',a);put65(row,'p',b)
+  put65(row,'summary',q)
+  if(key==='origins123'){
+   for(const entry of a.split('\n\n')){
+    const [name,lore,tip]=entry.split('\n')
+    const block=put65(row,'div','')
+    block.className='raceGuide125'
+    put65(block,'strong',name);put65(block,'em',lore);put65(block,'p',tip)
+   }
+  }else put65(row,'p',a)
+  put65(row,'p',b)
  }
  function nav(title,fn){
   const b=put65(root,'button',title)
@@ -12530,7 +12624,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.23.1',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.24.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }

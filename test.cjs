@@ -464,7 +464,7 @@ test(function guardianCharms(){
  s.h=30;s.amulet=-1;hit();const lost=30-s.h
  s.amulet=3;s.h=30;hit();assert.equal(30-s.h,lost-3)
  function win(id){s.amulet=id;s.e=enemy();s.e.h=1;const gold=s.g;hit();return s.g-gold}
- s.cityScore[0]=50;s.rareGap=0;const gold=win(-1);assert.equal(win(0),gold+10)
+ s.cityScore[0]=50;s.rareGap=0;const gold=win(-1);assert.equal(win(0),gold+11) // +10 amulet, +1 from the human bonus on that gold
  s.h=5;win(2);assert.equal(s.h,8);s.h=max()-1;win(2);assert.equal(s.h,max())
  s.e={type:'boss',b:true,h:1};hit();assert.equal(amuBonus(2),3)
  console.log('PASS charm unlock, upgrades, five effects, five languages, swaps, healing cap and rebirth')
@@ -911,7 +911,7 @@ test(function pubBalance(){
  // Unreborn level 5 in the central forest takes 9 − 1 damage before the tonic.
  const hp=s.h;tap('attack');assert.equal(hp-s.h,i===1?6:8)
  const g=s.g,x=s.x;s.e.h=1;tap('attack');assert.equal(s.sips,5)
- assert.equal(s.x-x,i===2?41:30);assert.equal(s.g-g,i===3?27:20)
+ assert.equal(s.x-x,i===2?41:30);assert.equal(s.g-g,i===3?30:22) // human bonus after tonic, rounded
  }
  s.beacons=5;s.familiar=0;openPage('crew');tap('pubNick');set('nick0','Сірко');tap('savePersonal');assert.equal(s.nick0,'Сірко')
  s.property=2;openPage('estate');tap('pubEstate');set('estateName','Дуби');set('motto','Шумимо');tap('savePersonal')
@@ -1696,7 +1696,8 @@ test(function companions(){
  s.x=0;s.h=2;s.escort57=id;const before=s.g;foe();hit();return [s.g-before,s.x,s.h]
  }
  const baseline=victory(-1)
- assert.equal(victory(1)[0],baseline[0]+1);assert.equal(victory(6)[1],baseline[1]+2);assert.equal(victory(7)[2],baseline[2]+3)
+ // 14 gold rounds to 15 with the human perk. With a companion, 15 rounds to 17.
+ assert.equal(baseline[0],15);assert.equal(victory(1)[0],17);assert.equal(victory(6)[1],baseline[1]+2);assert.equal(victory(7)[2],baseline[2]+3)
  openPage('hero');tap(family('Join05'));assert.equal(s.kin57[0].xp,1)
  foe();checkDamage(6,false,4);s.e.struck=true;checkDamage(6,false,0)
  s.kin57[0].xp=29;hit();assert.equal(s.kin57[0].lv,2);assert.equal(s.kin57[0].xp,0)
