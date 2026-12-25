@@ -52,6 +52,8 @@ function checks(){
    s.zone=z;s.storySeen121=0;s.roadEvent=-1;s.fable=null
    for(let c=0;c<3;c++){
     openPage('wild')
+    // The first win is never eligible. Then at most four eligible wins.
+    if(!soul16().wins){after16({});assert(!currentStory121())}
     for(let i=0;i<4&&!currentStory121();i++)after16({})
     const q=currentStory121()
     assert(q);assert.equal(Math.floor(q.id/3),z)

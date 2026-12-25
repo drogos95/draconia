@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.24.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.25.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1169,6 +1169,8 @@ html[data-race140] #tabletop .build161{background:var(--base140);border-radius:1
 #tabletop .build161 progress{width:100%;height:7px;display:block;margin:7px 0;accent-color:var(--edge140)}
 #tabletop .build161 small{margin:4px 0}
 #tabletop .campStory161 summary{font-size:15px}
+#tabletop .craft126>b{display:block;margin:4px 12px 3px;border-top:1px solid var(--line72);padding-top:9px;color:var(--glint140);overflow-wrap:anywhere}
+#tabletop .craft126 button{overflow-wrap:anywhere;line-height:1.35}
 html[data-race140] #tabletop .campStory161 p{padding:0 12px;font-size:16px}
 html[data-race140] #tabletop .campStory161 small{padding:0 12px 10px}
 #tabletop button:focus-visible{outline:2px solid var(--glint140);outline-offset:1px}
@@ -2025,6 +2027,18 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 .icon173[data-art^="74-"]>.detail182,.icon173[data-art^="75-"]>.detail182{filter:url(#moon125)}
 .person16[data-set^="83-"]>.body190,.icon173[data-art^="83-"]>.detail182{filter:url(#feather125)}
 .person16[data-set^="78-"]>.body190,.icon173[data-art^="78-"]>.detail182{filter:url(#wing125)}
+
+#net67 .night126{overflow-wrap:anywhere}
+#net67 .world90.night126 .moon126{background:linear-gradient(130deg,#24213caa,transparent 80%),var(--mid140);border:1px solid var(--edge140);padding:13px}
+#net67 .night126 .moon126>b{font:600 18px/1.3 Georgia,serif;color:var(--glint140)}
+#net67 .night126 label{display:block;text-align:left;font-size:14px;font-weight:600;color:var(--glint140);margin:11px 0 3px}
+#net67 .night126 select{display:block;width:100%;max-width:100%;font-size:16px;min-height:44px;white-space:nowrap;text-overflow:ellipsis;margin:3px 0 0}
+#net67 .world90.night126 small{display:block;line-height:1.45;color:var(--muted);font-size:14px;margin-block:6px}
+#net67 .world90.night126 summary{font:600 15px/1.38 system-ui;color:var(--glint140);padding:11px 0}
+#net67 .night126 p{font-size:15px;line-height:1.4}
+#net67 .world90.night126 .tabs126>button{flex:1 1 0;min-width:0;padding-inline:2px;font-size:14px}
+#net67 .night126 details details{margin-inline:0}
+#net67 .night126 details details small{font-variant-numeric:tabular-nums;border-top:1px solid var(--line72);padding-top:6px}
 </style>
 
 <svg id="silhouettes125" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -2036,7 +2050,7 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.24.0</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.25.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -6205,6 +6219,71 @@ function residence118(race,rank,stage,tier,lineage){
 }
 const dwelling118=(tier=homeTier118())=>residence118(s.r,tier,stage118(tier),tier,s.lineage121)
 const planks118=[0,1,1,1,2,2,2,3,3,3,4,4,5,5,6,6,7,8,8,9,10,11,12,13,14,15,16,18,20,24]
+// One workshop in the residence. Supplies are charged to the hero, never the exchange.
+function fittings126(a,add){
+ const tier=homeTier118()
+ if(tier<1||a.page!=='camp')return
+ const u=en172,day=s.day
+ const chair=s.chair126===1,desk=s.desk126===1,heart=chair&&s.heart126===1
+ const power=heart?2:1
+ const rest='+'+8*power+' HP · +'+power+' MP'
+ const recipes=[
+  ['chair126',1,u('Плетене крісло','Wicker chair'),u('Перепочинок раз за ігрову добу','One rest per game day')+' · '+rest,[3],0,0,20],
+  ['desk126',2,u('Стіл ювеліра',"Jeweller’s bench"),u('Тут можна огранити самоцвіти з уламків і відновити два артефакти.','Cut gems from shards here to restore two relics.'),[5,0,0,1],0,0,40],
+  ['ward126',3,u('Око порога','Threshold eye'),u('Сапфір світиться при чужих кроках. +1 до захисту під час нічного нападу вдома.','The sapphire glows at a stranger’s footsteps. +1 defence on night raids at home.'),[],4,1,65],
+  ['heart126',5,u('Серце вогнища','Hearthstone'),u('Рубін віддає тепло навіть у згаслому вогнищі. Подвоює відновлення у кріслі.','The ruby stays warm even in a cold hearth. Doubles the effect of the chair.'),[],8,2,115]
+ ]
+ const box=add('details','')
+ box.className='campStory161 craft126'
+ const write=(tag,msg)=>add(tag,msg,null,null,box)
+ write('summary',u('Меблі й артефакти','Furniture and relics')+' · '+recipes.filter(([key])=>s[key]===1).length+'/4')
+ const current=()=>s.road15===a&&a.page==='camp'&&s.day===day&&homeTier118()===tier&&tableFree()
+ function done(text){
+  a.reply=text
+  a.log=[text,...a.log].slice(0,12)
+  render();journey15()
+ }
+ if(chair){
+  const canRest=()=>s.chair126===1&&s.rest126!==day&&(s.h<max()||s.m<3)
+  if(s.rest126===day)write('small',u('Вже відпочили. Крісло знову дасть сили наступної ігрової доби.','Rest again next game day.'))
+  else if(canRest())add('button',u('Перепочити · ','Rest · ')+rest,'hearth126_'+day,()=>{
+   clock()
+   if(!current()||!canRest())return journey15()
+   const hp=Math.min(8*power,Math.max(0,max()-s.h)),mp=Math.min(power,Math.max(0,3-s.m))
+   s.h+=hp;s.m+=mp;s.rest126=day
+   done(u('Вогонь тихо потріскує. ','The fire crackles softly. ')+'+'+hp+' HP · +'+mp+' MP')
+  },box)
+ }
+ const have=stock114()
+ if(!chair||!desk)write('small',u('Кузня → Заготівля й ремесло. У запасі · ','Forge → Gather and craft. In stock · ')+words(...names114[0])+' ×'+have[0]+' · '+words(...names114[3])+' ×'+have[3])
+ if(desk&&(s.ward126!==1||!heart))write('small',t('dust')+' ×'+safeCount(s.shards)+' · '+t('scale')+' ×'+safeCount(s.scales)+' · '+u('Уламки дають повторні знахідки та шахта. Луску дає дракон.','Duplicates and the mine yield shards. Dragons drop scales.'))
+ for(const [key,need,name,effect,materials,shards,scales,price] of recipes){
+  if(shards&&(!desk||key==='heart126'&&!chair))continue
+  if(tier<need){
+   write('small',u('Далі · ','Next · ')+name+' · '+dwelling118(need))
+   break
+  }
+  const owned=s[key]===1
+  write('b',(owned?'✓ ':'')+name)
+  write('small',effect)
+  if(owned)continue
+  const cost=(shards?t('dust')+' ×'+shards+' · '+t('scale')+' ×'+scales:list114(materials))+' · '+price+' ⬡'
+  const ready=()=>current()&&s[key]!==1&&Number.isSafeInteger(s.g)&&s.g>=price&&
+    materials.every((n,i)=>stock114()[i]>=n)&&(!shards||s.desk126===1&&safeCount(s.shards)>=shards&&safeCount(s.scales)>=scales)
+  if(!ready()){write('small',u('Потрібно · ','Required · ')+cost);continue}
+  const label=shards?u('Відновити','Restore'):u('Змайструвати','Craft')
+  const button=add('button',label+' · '+cost,'fit126_'+key+'_'+price,()=>{
+   clock()
+   if(!ready())return journey15()
+   if(!window.confirm(label+' · '+name+'?\n'+cost+'\n'+effect))return
+   if(!ready()||materials.length&&!consume114(materials))return
+   if(shards){s.shards-=shards;s.scales-=scales}
+   s.g-=price;s[key]=1
+   done(name+' · '+effect)
+  },box)
+  button.setAttribute('aria-label',label+' · '+name+' · '+cost)
+ }
+}
 function construction118(a,add,act,note){
  const u=en172,built=built118(),tier=homeTier118(),rank=rankIndex(),names=titles71()
  const box=add('div','');box.className='build161 project118'
@@ -6482,6 +6561,10 @@ function journey15(){
   const buddy=activePet163()
   note(dwelling118()+(buddy<0?'':' · '+petName163(buddy)+(a.pet==null?'':' · '+(age<2?en172('знайомство',"getting acquainted"):age<6?en172('слідопит',"tracker"):en172('вірний провідник',"faithful guide"))))).className='campMeta'
   page('village118',settlementLabel118())
+  if(guard79&&typeof nightEntry126==='function'){
+   const sleep=add('button','☾ Нічліг і звіт','night126',()=>nightEntry126(true))
+   sleep.dataset.city114='yes'
+  }
   if(s.k>=30&&typeof portalEntry121==='function'){
    const door=add('button',s.k>=200?en172('Портал у світи богів','Portal to divine worlds'):en172('Королівства гравців','Player kingdoms'),'atlas121',()=>{
     $('tabletop').close();portalEntry121(s.k>=200?'world':'kingdom')
@@ -6489,6 +6572,7 @@ function journey15(){
    door.dataset.city114='yes'
   }
   construction118(a,add,act,note)
+  fittings126(a,add)
   const route=add('details','');route.className='campStory161'
   add('summary',en172('Житло за званнями','Housing by title')+' · '+raceName121(s.r,s.lineage121,s.sex70),null,null,route)
   for(let i=rankFromWins77(unlocks[s.r]);i<30;i++){
@@ -10900,6 +10984,11 @@ function rooms(){
   list.onclick=()=>{if(s.place==='tavern'&&!s.room&&!s.dead&&!s.e&&!moving&&Array.from(actions.children).includes(list))return innDirectory119?.()}
   actions.append(list)
  }
+ if(guard79&&typeof nightEntry126==='function'){
+  const row=put65(actions,'button','☾ Нічліг і звіт ›')
+  row.type='button';row.className='wide';row.dataset.id='night126';row.dataset.city114='yes'
+  row.onclick=()=>{if(row.isConnected&&s.place==='tavern'&&!s.e&&!s.dead)return nightEntry126()}
+ }
  taproom()
  pastimeLink()
  if(!s.tav)offerInn()
@@ -10955,6 +11044,7 @@ $('back').innerHTML=icon('back')
 $('gear').innerHTML=icon('gear');$('gear').onclick=()=>dialog.showModal()
 $('close').onclick=()=>dialog.close()
 $('toggle').onclick=()=>{art=!art;storage.road13Art=art?'on':'off';render()}
+let openBank126=null
 const parents={market:'trade',banking:'trade',forge:'trade',tasks:'square',fair:'leisure'}
 let journal=[],forgeTimer63=null,footerKey63='',hudKey63='',timeKey63=''
 function buttonHint63(k){
@@ -11393,6 +11483,11 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  },false,' · '+amount+' ⬡')
  if(![10,100,1000].includes(amount)&&!(amount<10&&!put))actions.children[actions.children.length-1].dataset.command170=key+'_'+amount
  }
+ }
+ if(guard79&&openBank126&&!s.night126){
+  const el=put65(actions,'button',en172('Спорядження в кредит і перекази ›','Gear loans and transfers ›'))
+  el.type='button';el.className='wide';el.dataset.city114='yes';el.dataset.id='bank126'
+  el.onclick=()=>{if(el.isConnected&&guard79&&s.place==='banking'&&!s.dead&&!s.e)openBank126()}
  }
  return}}}
 // Timed tasks and permanent equipment are part of the hero, never the shared silver purse.
@@ -12070,6 +12165,7 @@ let organize119
 let syncSquare67
 // Optional device session is isolated from the hero and cloud backups.
 let portalEntry121
+let nightEntry126
 // This navigation only filters existing controls. No state or command IDs are saved.
 if(typeof HTMLDetailsElement!=='undefined'&&$('sections119')){
  let last='',selected=''
@@ -12222,7 +12318,7 @@ function guideTopics119(){
   ['inn','Де побачити таверни гравців?','Площа → Відпочинок → Таверни гравців. Увійди в акаунт і вибери місто. У списку тільки заклади гравців. Якщо він порожній, зміни місто або фільтр.','Раз на день за 20 ⬡ з біржі можна пообідати. За наступну міську роботу отримаєш додатково 25 ⬡.','таверна таверни обід відкрити'],
   ['owner','Як відкрити таверну для інших гравців?','Здолай 5 драконів у серверній кампанії, виконай 6 міських робіт і накопич 300 ⬡ на біржі. Тоді у «Тавернах гравців» вибери «Заснувати таверну».','Перемоги героя з пристрою не зараховуються. «Відкрити особисту таверну» у «Відпочинку» дає заклад лише для твоєї пригоди.','таверна створити відкрити дохід власник'],
   ['forge','Як заробити в кузні?','На початку шукай кузню на площі, згодом — у торгівлі. За зміну отримаєш '+workPay()+' ⬡. На цей ігровий день залишилося змін — '+s.jobs+' із 5.','Золото змін надходить герою. Оплата роботи на міській біржі надходить на біржовий рахунок.','заробіток золото кузня робота кувати'],
-  ['bank','Де зберігати золото?','Банк відкривається після першої перемоги над драконом. Внеси золото героя на рахунок, щоб зменшити втрати під час поразки. Для покупок спочатку зніми потрібну суму.','Вклад героя і гроші на біржі обліковуються окремо.','депозит банк гроші']
+  ['bank','Де зберігати золото?','Банк відкривається після першої перемоги над драконом. Внеси золото героя на рахунок, щоб зменшити втрати під час поразки. Для покупок спочатку зніми потрібну суму.','Вклад героя і гроші на біржі обліковуються окремо. У серверній кампанії банк може оплатити наступну зброю чи броню без відсотків у межах 20 ⬡ за рівень. Борг лишається після дракона й переродження. Погаси його повністю, щоб взяти нову позику чи надіслати золото другу. Обом потрібна перша перемога над драконом. Кожному другу можна надіслати один переказ на добу. Ліміти на всі вихідні та всі вхідні перекази — по 100 ⬡ за київську добу. Отримувач забирає гроші в банку.','депозит банк гроші позика борг кредит спорядження перекази друзям']
  ]],
  ['Біржа й аукціон',[
   ['market','Де купувати спорядження, а де торгувати з людьми?','На звичайному ринку купуй речі для героя. У «'+cv('title')+'» вози товари між містами. Ціни на вози — '+wagonPrice.join(' / ')+' ⬡. Для торгівлі між гравцями відкрий на площі «Біржу п’яти міст». Потрібен вхід до акаунта.','На біржі окремі склад і баланс. Перевір їх перед купівлею або продажем.','торгівля ринок'],
@@ -12248,6 +12344,14 @@ function guideTopics119(){
   ['soul122','Як допомогти душі?','У потойбіччі обери монети або джерело, тоді «Допомогти душі». Знайди підказку, затуляй ліхтар від вітру, у затишшя давай спалах. Влуч тричі за шість раундів, щоб отримати славу міста або уламки. Загадки й порятунок душі ділять одну щоденну спробу. Пором завжди безкоштовний.'],
   ['sky122','Що після 200 драконів?','Звання Бога дає право створити світ і зберігається як базовий ранг. Ще 9 звань до 1000 перемог дають постійні переваги в межах життя героя. Перелік і найближча мета є в профілі. Переродження після кожного дракона їх зберігає. Початок нового життя з нуля скидає їх.'],
   ['war122','Як долучитися до кланової війни?','Серверна кампанія → Світ → Справи → Клани → Кланова війна. Голова реєструє клан, учасники вступають добровільно. Один сезон триває 28 раундів по 4 години. Приховані накази дають очки за рубежі. Лідери та попередні переможці є в таблиці й газеті.'],
+  ['night126','Як заночувати й захистити золото?',
+   'Якщо просто закрити гру, на тебе ніхто не нападе. У серверній кампанії після першого дракона відкрий Відпочинок → Нічліг і звіт. Також можна зайти через оселю або Дуелі. Обери місце, оборону, суму під ризиком і підтвердь сон. Ніч триває до 8 годин. Щойно повернешся, відкрий ранковий звіт угорі.',
+   'Напад можливий після 90 секунд без зв’язку з грою. Кімната іншого гравця коштує 5 ⬡ одразу, напад на неї — ще 20 ⬡ для нападника. Незалежно від результату гроші за підкуп не повертаються. Вдома захищають стіни та Око порога, у казармі — клан. В Обителі бога напади неможливі. Ліміт оборони — три бої або одна поразка. Під ризиком лише вибрана сума.',
+   'ніч сон спати таверна нічліг шинкар кімната ночівля підкуп вулиця'],
+  ['raids126','Як напасти, взяти реванш або оголосити розшук?',
+   'У Нічліг і звіт → Вилазка доступні сплячі добровольці твого міста з різницею до двох рівнів і п’яти драконів. Для підбору всі результати понад 15 драконів рахуються як 15. За 4 години можеш напасти тричі, на кожного суперника лише раз. Бій автоматичний. Натиск пробиває щит, щит стримує вогонь. Для перевірки без ризику обери Бій із тінню.',
+   'За перемогу отримуєш ставку суперника. Після поразки в обороні протягом 24 годин можна оголосити розшук у звіті. Заставу 20 ⬡ отримує інший герой за перемогу над кривдником у нападі чи обороні. Якщо за 24 години ніхто не виграв, забери заставу у звіті. Для особистої помсти дочекайся, коли кривдник заночує у твоєму місті.',
+   'ніч помста бій тактика вилазка розшук'],
   ['risk122','Що я втрачу в дуелі за славу?','Серверна кампанія → Світ → Справи → Дуелі. Відкрий виклик або прийми чужий. Граєте за 1 очко слави. За нічиєї нічого не втрачаєш. Раунд триває 4 години, на нього є 3 очки й до 3 дуелей. До відповіді виклик можна скасувати. Золото, речі та рівень не змінюються.'],
   ['plots122','Як розширити територію міста?','На карті королівства або світу відкрий місто → Землі міста. За 5 матеріалів правитель освоює одну з трьох ділянок і отримує 5 жителів. Гість може вирушити на одну відкриту ділянку за київську добу в кожному володінні. Похід збільшує населення або запаси міста.'],
   ['savesafe','Чому гра попереджає про новіший запис?','Це може статися, коли один герой відкритий на кількох пристроях. Завершуй дії на одному екрані та дочекайся синхронізації перед переходом на інший.','Якщо з’явилося попередження, спершу завантаж незбережену копію. Тоді відкрий новіший запис і порівняй прогрес.','конфлікт резерв копія синхронізація']
@@ -12257,6 +12361,7 @@ function guideTopics119(){
 function guideContext119(title){
  if(title!==undefined){
   const label=title.toLocaleLowerCase('uk')
+  if(/спорядження в кредит|перекази золота/.test(label))return 'bank'
   if(/світ бога|світи богів|новий світ/.test(label))return 'divine121'
   if(/королівств|карта володінь/.test(label))return 'rulers121'
   if(/мої володіння/.test(label))return 'owner'
@@ -12268,6 +12373,7 @@ function guideContext119(title){
   if(/геро.*акаунта/.test(label))return 'choice'
   if(/резерв|новіший/.test(label))return 'savesafe'
   if(/кланова війна/.test(label))return 'war122'
+  if(/ніч у драконії/.test(label))return 'night126'
   if(/дуель за славу/.test(label))return 'risk122'
   if(/клан|замок/.test(label))return 'clan'
   if(/площ|геро|профіль|друзі|^чат$/.test(label))return 'friends'
@@ -12391,7 +12497,7 @@ function online67(){
   add(body,'h3',title);box.scrollTop=0
  }
  function clear(){
-  resetPress122()
+  resetPress122();resting126=morning126=null
   if(main176?.source==='device'){accountSave176=()=>{};main176=null;window.location?.reload()}
   choice176=null;main176=null
   if(guard79)leave79()
@@ -12413,6 +12519,12 @@ function online67(){
    if(requestEpoch!==epoch)throw Error('Сеанс змінено.')
    if(res.ok)return val
    const code=val?.message
+   if(path.endsWith('roads_bank126')){
+    if(code==='limit126')throw Error('Цей переказ перевищить добовий ліміт отримувача.')
+    if(code==='changed')throw Error('Стан змінився. Перевір перекази й баланс.')
+    if(code==='profile')throw Error('Потрібно відкрити банк у серверній кампанії після першої перемоги над драконом.')
+    if(code==='requirements')throw Error('Перевір золото героя, ліміти, борг і доступність спорядження.')
+   }
    if(path.endsWith('roads_trade114')||path.endsWith('roads_port114')){
     if(code==='changed')throw Error('Залишок або заявка змінилися. Онови біржу й перевір героя.')
     if(code==='requirements')throw Error('Перевір запаси, ціну, чергу й доступне золото.')
@@ -12438,6 +12550,12 @@ function online67(){
      throw Error('Сеанс завершився. Увійди ще раз.')
     }
     throw Error('Вхід тимчасово недоступний. Повторю спробу.')
+   }
+   if(path.endsWith('roads_night126')){
+    if(code==='profile')throw Error('Потрібен герой серверної кампанії.')
+    if(code==='asleep')throw Error('Спершу прокинься.')
+    if(code==='changed'||val?.code==='23505')throw Error('Стан змінився. Онови список і перевір звіт.')
+    throw Error('Перевір рівень, золото й доступність нічлігу.')
    }
    if(path.endsWith('roads_realms121')){
     const reason={
@@ -12525,7 +12643,7 @@ function online67(){
   const social=op.startsWith('social/')
   const isChat=op.startsWith('chat/')
   const isMarket=op.startsWith('market/')
-  const result=op.startsWith('realms121/')?await request('/rest/v1/rpc/roads_realms121',{op:op.slice(10),arg},session.access_token):op.startsWith('paper122/')?await request('/rest/v1/rpc/roads_paper122',{op:op.slice(9),arg},session.access_token):op.startsWith('war122/')?await request('/rest/v1/rpc/roads_war122',{op:op.slice(7),arg},session.access_token):op==='metrics114'?await request('/rest/v1/rpc/roads_metrics114',{},session.access_token):op.startsWith('trade114/')?await request('/rest/v1/rpc/roads_trade114',{op:op.slice(9),arg},session.access_token):op.startsWith('port114/')?await request('/rest/v1/rpc/roads_port114',{op:op.slice(8),arg},session.access_token):op.startsWith('art114/')?await request('/rest/v1/rpc/roads_art114',{op:op.slice(7),arg},session.access_token):op.startsWith('exchange113/')?await request('/rest/v1/rpc/roads_exchange113',{op:op.slice(12),arg},session.access_token):op.startsWith('hero/')?await request('/rest/v1/rpc/roads_hero176',{op:op.slice(5),arg},session.access_token):op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
+  const result=op.startsWith('night126/')?await request('/rest/v1/rpc/roads_night126',{op:op.slice(9),arg},session.access_token):op.startsWith('realms121/')?await request('/rest/v1/rpc/roads_realms121',{op:op.slice(10),arg},session.access_token):op.startsWith('paper122/')?await request('/rest/v1/rpc/roads_paper122',{op:op.slice(9),arg},session.access_token):op.startsWith('bank126/')?await request('/rest/v1/rpc/roads_bank126',{op:op.slice(8),arg},session.access_token):op.startsWith('war122/')?await request('/rest/v1/rpc/roads_war122',{op:op.slice(7),arg},session.access_token):op==='metrics114'?await request('/rest/v1/rpc/roads_metrics114',{},session.access_token):op.startsWith('trade114/')?await request('/rest/v1/rpc/roads_trade114',{op:op.slice(9),arg},session.access_token):op.startsWith('port114/')?await request('/rest/v1/rpc/roads_port114',{op:op.slice(8),arg},session.access_token):op.startsWith('art114/')?await request('/rest/v1/rpc/roads_art114',{op:op.slice(7),arg},session.access_token):op.startsWith('exchange113/')?await request('/rest/v1/rpc/roads_exchange113',{op:op.slice(12),arg},session.access_token):op.startsWith('hero/')?await request('/rest/v1/rpc/roads_hero176',{op:op.slice(5),arg},session.access_token):op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
   if(epoch!==turn)throw Error('Сеанс завершено.')
   return result
  }
@@ -12624,7 +12742,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.24.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.25.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -12751,6 +12869,7 @@ function online67(){
   for(const el of body.querySelectorAll?.('.notify71')||[])el.textContent=label
  }
  async function sync71(){
+  if(resting126)return
   if(!me||!main176&&!guard79||working71||document.hidden)return
   const own=me,seq=++serial71,look=look71(),key=JSON.stringify(look)
   working71=true
@@ -13385,6 +13504,7 @@ function online67(){
   }
   else if(tab==='duels'){
    if(mine&&a.k)link('Дуель за славу ›',()=>war122('risk',reload))
+   if(guard79)link('☾ Нічні вилазки й розшук ›',()=>night126('raid',reload))
    hint('До трьох поєдинків за добу. Однакові прийоми дають нічию. Захист перемагає натиск, хитрість — захист, натиск — хитрість.')
    link('Обрати суперника ›',()=>world90('people'))
    for(const v of rows){
@@ -13395,6 +13515,7 @@ function online67(){
    link('Турнір тижня',()=>world90('board',{group:'cup'}))
   }else if(tab==='guild'){
    if(mine&&a.guild)link('Кланова війна ›',()=>war122('war',reload))
+   if(guard79&&mine&&a.guild)link('☾ Заночувати в казармі ›',()=>night126('sleep',reload))
    if(!a.guild){
     if(a.k>=14){
      const row=block('Заснувати клан'),e=field(row,'Назва клану',22)
@@ -13678,6 +13799,86 @@ function online67(){
   if(device)button('Забути мене на цьому пристрої',()=>{forgetSession();home();say('Після перезапуску знадобиться пароль.')},account)
   button('Вийти з акаунта',logout,account)
  }
+ // Bank services never expose the recipient's wallet, debts or saved hero.
+ async function bank126(op='read',arg={}){
+  if(!me||!box.open||!guard79||main176?.source==='device'||pending79||s.place!=='banking'||s.e||s.dead||s.night126)return
+  const title='Спорядження в кредит і перекази'
+  const refresh=()=>bank126()
+  let a
+  try{
+   a=await rpc('bank126/'+op,arg)
+   if(me&&guard79&&a.rev!==guard79.rev)await send79()
+  }catch(e){
+   if(!me||!box.open)return
+   page(title)
+   add(body,'p',e.message||'Немає зв’язку.')
+   if(op!=='read')add(body,'small','Перед повторною дією перевір результат у банку.')
+   button('Оновити банк',refresh)
+   return
+  }
+  if(!me||!box.open||!guard79)return
+  page(title)
+  if(a.note)add(body,'p',a.note)
+  if(a.rev!==guard79.rev||s.place!=='banking'||s.e||s.dead||s.night126){
+   add(body,'p','Онови стан героя й відкрий банк знову.')
+   button('Оновити героя',()=>send79())
+   return
+  }
+  const wrap=add(body,'div','');wrap.className='world90'
+  function section(label){
+   const row=add(wrap,'section','')
+   add(row,'b',label)
+   return row
+  }
+  function act(action,params){return bank126(action,{...params,rev:a.rev,day:a.day})}
+  const clear=section('У гаманці героя · '+a.gold+' ⬡')
+  for(const gift of a.pending)button('Забрати '+gift.amount+' ⬡ від '+gift.name,()=>act('collect',{id:gift.id}),clear)
+  if(a.debt){
+   const row=section('Борг · '+a.debt+' ⬡')
+   add(row,'small','Відсотків і автоматичних списань немає. Після перемоги над драконом борг зберігається.')
+   if(a.gold>=a.debt)button('Погасити · '+a.debt+' ⬡',()=>{
+    if(window.confirm('Погасити борг за '+a.debt+' ⬡ із гаманця героя?'))return act('repay')
+   },row)
+   else add(row,'small','Бракує '+(a.debt-a.gold)+' ⬡ для повного погашення.')
+  }else{
+   const row=section('На спорядження · до '+a.limit+' ⬡')
+   if(a.offers.length){
+    add(row,'small','Банк оплачує один предмет на ринку. Поверни всю суму без відсотків, коли будеш готовий.')
+    for(const line of a.offers){
+     const gear=gearTitle(line.kind,line.tier)
+     button(gear+' · '+line.price+' ⬡',()=>{
+      if(window.confirm('Взяти «'+gear+'» у кредит за '+line.price+' ⬡? Банк одразу оплатить предмет. Борг збережеться після дракона та переродження. До погашення не можна надсилати золото друзям.'))return act('finance',{kind:line.kind})
+     },row)
+    }
+   }else add(row,'small','Наступне поліпшення потребує вищого звання або більшого ліміту. За рівень додається 20 ⬡.')
+  }
+  const row=section('Переказ друзям · ще '+a.left+' ⬡ сьогодні')
+  if(a.debt)add(row,'small','Отримувати золото можна. Щоб надсилати його, погаси борг.')
+  else if(!a.left)add(row,'small','Ліміт поновиться опівночі за Києвом.')
+  else if(!a.friends.length)add(row,'small','Потрібен друг із серверної кампанії, який здолав дракона й не отримував від тебе переказу сьогодні.')
+  else if(!a.gold)add(row,'small','Для переказу потрібне золото у гаманці.')
+  else{
+   const maxGift=Math.min(a.gold,a.left)
+   const select=add(add(row,'label','Кому'),'select','')
+   for(const p of a.friends)add(select,'option',p.name).value=p.id
+   const amount=add(add(row,'label','Золото · від 1 до '+maxGift),'input','')
+   amount.type='number';amount.min=1;amount.max=maxGift;amount.step=1;amount.value=Math.min(10,maxGift)
+   add(row,'small','По одному переказу кожному другу. Загалом до 100 ⬡ на відправлення й до 100 ⬡ на отримання за київську добу.')
+   button('Надіслати золото',()=>{
+    const n=Number(amount.value),friend=a.friends.find(x=>x.id===Number(select.value))
+    if(!friend||!Number.isSafeInteger(n)||n<1||n>maxGift){say('Вибери друга й цілу суму від 1 до '+maxGift+' ⬡.');return}
+    if(window.confirm('Надіслати '+n+' ⬡ для '+friend.name+'? Золото одразу спишеться з твого гаманця. Переказ не можна скасувати. Друг забере його в банку.'))return act('send',{to:friend.id,name:friend.name,amount:n})
+   },row)
+  }
+  if(a.history.length){
+   const receipt=add(wrap,'details','')
+   add(receipt,'summary','Останні перекази')
+   for(const tx of a.history)add(receipt,'small',tx.issue+' · '+tx.name+' · '+tx.amount+' ⬡ · '+(tx.claimed?'отримано':'очікує'))
+  }
+  button('Оновити банк',refresh,wrap)
+ }
+ openBank126=()=>{if(guard79&&!pending79&&me&&s.place==='banking')return open(()=>bank126())}
+
  async function pilot114(){
   const data=await rpc('metrics114')
   page('Обіг біржі · '+data.coverage+'/14 діб',home)
@@ -14376,6 +14577,268 @@ function online67(){
   finally{clear()}
  }
  const summary=(l,k,g)=>'Рівень '+l+' · Дракони '+k+' · '+g+' ⬡'
+ // Night watch. All wagers and rolls are calculated by the campaign server.
+ let resting126=null,morning126=null,waking126=false
+ const nightMoves126=['Натиск','Вогонь','Щит']
+ const nightTips126=['Фізичний удар із натиском пробиває щит.','Витрачай ману на сильні удари. Коли вона скінчиться, бий звичайним ударом.','Витрачай 1 MP на два раунди захисту. Щит особливо дієвий проти вогню.']
+ const time126=stamp=>new Date(stamp).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
+ const delta126=value=>(value>0?'+':'')+value+' ⬡'
+ function nightLog126(el,d){
+  const view=add(el,'details','')
+  add(view,'summary','Хід бою · '+d.rounds+' р.')
+  add(view,'small','HP на початку · напад '+d.start[0]+' / оборона '+d.start[1])
+  for(const hit of d.log)add(view,'small',hit)
+  add(view,'b','Залишилось HP · '+d.hp[0]+' / '+d.hp[1])
+ }
+ function dream126(a){
+  resting126=a
+  page('Ніч у Драконії')
+  $('leave67').textContent='Прокинутися'
+  const wrap=add(body,'div','');wrap.className='world90 night126'
+  const card=add(wrap,'section','');card.className='moon126'
+  add(card,'b','☾  '+a.title)
+  add(card,'p',a.stake?nightMoves126[a.pick]+' · захист '+a.ward*3+'% · ризик '+a.stake+' ⬡':'У твоїй обителі напади неможливі.')
+  add(card,'small','Закрий або згорни гру. Ніч триває до '+time126(a.closes)+'. Після повернення чекає звіт.')
+  if(a.stake)add(card,'small','Напади відкриються через 90 секунд без зв’язку з грою. Перша поразка або три бої завершують оборону.')
+  button('Прокинутися зараз',()=>rise126(true),wrap)
+  status176('☾ Герой спить · прокинутися')
+ }
+ async function rise126(show=false){
+  if(!resting126||!guard79||!me||waking126)return
+  const id=resting126.sleep,turn=epoch
+  waking126=true
+  try{
+   const report=await rpc('night126/rise',{id})
+   if(turn!==epoch||!me)return
+   resting126=null
+   await send79()
+   if(turn!==epoch||!me)return
+   morning126=report
+   if(show&&box.open)drawNight126(report,'report',()=>box.close())
+   else if(!guard79?.retry)status176('☾ Ранковий звіт · '+(report.night?.hits||0)+' боїв ›')
+  }catch(e){
+   if(turn!==epoch||!me)return
+   // A wake-up may have succeeded before a response was lost.
+   status176('☾ Перевірити нічліг')
+   try{
+    const current=await rpc('night126/panel')
+    if(turn!==epoch||!me)return
+    if(!current.sleep){
+     resting126=null;await send79()
+     if(turn!==epoch||!me)return
+     morning126=current
+     if(show&&box.open)drawNight126(current,'report',()=>box.close())
+     else if(!guard79?.retry)status176('☾ Ранковий звіт ›')
+    }else{
+     resting126=current
+     if(box.open)dream126(current)
+     say('Герой ще спить. Перевір зв’язок і натисни «Прокинутися».')
+    }
+   }catch{say('Не вдалося перевірити нічліг. Спробуй ще раз.')}
+  }finally{waking126=false}
+ }
+ async function hold126(){
+  const a=resting126
+  if(!a||waking126||document.hidden||!guard79||!me)return
+  try{
+   const state=await rpc('night126/hold',{id:a.sleep})
+   if(resting126===a&&!state.resting)await rise126(true)
+  }catch{if(resting126===a)say('Перевір зв’язок. Через 90 секунд без зв’язку герой може стати ціллю.')}
+ }
+ async function night126(tab='sleep',back=home,op='panel',arg={}){
+  if(!box.open||!me||!guard79||main176?.source==='device')return
+  const turn=epoch
+  try{
+   const data=await rpc('night126/'+op,arg)
+   if(turn!==epoch||!me)return
+   if(data.sleep){
+    if(box.open)dream126(data)
+    else{resting126=data;await rise126(false)}
+    return
+   }
+   if(op!=='panel'||guard79.retry||data.rev!==guard79.rev)await send79()
+   if(turn!==epoch||!me||!box.open)return
+   if(data.note)cache122=null
+   drawNight126(data,tab,back)
+  }catch(err){
+   if(turn!==epoch||!me)return
+   if(op!=='panel')await send79()
+   if(turn!==epoch||!me||!box.open)return
+   page('Ніч у Драконії',back)
+   add(body,'p',err.message||'Не вдалося перевірити результат.')
+   if(op!=='panel')add(body,'small','Перед повтором звір звіт і баланс.')
+   button('Перевірити стан',()=>night126(tab,back))
+  }
+ }
+ function drawNight126(a,tab,back){
+  page('Ніч у Драконії',back)
+  const wrap=add(body,'div','');wrap.className='world90 night126'
+  const text=(root,str)=>add(root,'small',str)
+  const card=(title,desc,root=wrap)=>{
+   const e=add(root,'section','')
+   add(e,'b',title)
+   if(desc)text(e,desc)
+   return e
+  }
+  const fold=(root,title)=>{
+   const d=add(root,'details','');add(d,'summary',title);return d
+  }
+  const pick=(root,title,all,ix=0)=>{
+   const label=add(root,'label',title),select=add(label,'select','')
+   for(let i=0;i<all.length;i++)add(select,'option',all[i]).value=''+i
+   select.value=''+ix
+   return select
+  }
+  const choose=(root,title,i=0)=>{
+   const el=pick(root,title,nightMoves126,i),tip=text(root,nightTips126[i])
+   el.onchange=()=>tip.textContent=nightTips126[+el.value]
+   return el
+  }
+  const doIt=(op,args,question,target=tab)=>{
+   if(guard79?.retry)return night126(tab,back,'panel')
+   if(window.confirm(question))return night126(target,back,op,{rev:a.rev,tick:a.tick,...args})
+  }
+  const row=add(wrap,'div','');row.className='bar90 tabs126'
+  for(const [key,label] of [['sleep','Нічліг'],['raid','Вилазка'],['report','Звіт']]){
+   const el=button(label,()=>drawNight126({...a,note:''},key,back),row)
+   el.setAttribute('aria-pressed',String(key===tab))
+   if(key===tab)el.className='on'
+  }
+  const vitals=(a.hp??s.h)+' HP · '+(a.mp??s.m)+' MP'
+  text(wrap,cityTitle121(a.zone)+' · '+a.gold+' ⬡ · '+vitals)
+  if(a.hp!=null&&(a.hp!==s.h||a.mp!==s.m))text(wrap,'Уночі діють збережені HP та MP. Щоб оновити їх, повернись у місто й знову відкрий нічліг.')
+  if(guard79?.retry){
+   text(wrap,'Звіт із сервера отримано. Онови стан героя перед наступною дією.')
+   button('Оновити героя',()=>night126(tab,back,'panel'),wrap)
+  }
+  if(a.note)card(a.note,a.delta?'Зміна в гаманці · '+delta126(a.delta):'').className='moon126'
+  if(!a.ready)text(wrap,s.k?'Спочатку заверши бій або повернися з потойбіччя.':'Для боїв між героями здолай першого дракона. Поки доступне тренування.')
+  if(tab==='sleep'){
+   text(wrap,'Звичайний вихід завжди безпечний. Тільки ти вирішуєш, чи залишати героя на варті.')
+   if(a.ready){
+    const beds=[{spot:'field',name:'Просто неба',fee:0,ward:0}]
+    if(a.home)beds.push({spot:'home',name:dwelling118(),fee:0,ward:a.home})
+    if(a.clan)beds.push({spot:'clan',name:'Кланова казарма',fee:0,ward:a.clan})
+    for(const r of a.inns)beds.push({spot:'inn',name:'Таверна «'+r.title+'»',fee:r.fee,inn:r.id,ward:3})
+    if(a.shrine)beds.push({spot:'shrine',name:'Обитель бога',fee:0,ward:10})
+    const camp=card('☾  Де заночуєш?')
+    camp.className='moon126'
+    const where=pick(camp,'Місце',beds.map(r=>r.name+(r.fee?' · '+r.fee+' ⬡':'')),a.home?1:0)
+    const detail=text(camp,'')
+    const style=choose(camp,'Оборона',Math.floor(Math.random()*3))
+    const purse=pick(camp,'Золото під ризиком',['10 ⬡','30 ⬡','100 ⬡'])
+    const total=add(camp,'p','')
+    const current=()=>beds[+where.value]
+    const amount=()=>[10,30,100][+purse.value]
+    const sleep=button('Заснути до повернення',()=>{
+     const b=current(),safe=b.spot==='shrine',stake=amount()
+     const line=safe?'Тут недоторканні і ти, і твоє золото.':'Після 90 с без зв’язку можливі до трьох боїв. Перша поразка завершує оборону.\nВиграш за бій +'+stake+' ⬡. За поразку −'+stake+' ⬡.'
+     return doIt('sleep',{spot:b.spot,inn:b.inn,pick:+style.value,stake,fee:b.fee},
+      b.name+' · до 8 годин\n'+(safe?'':nightMoves126[+style.value]+' · '+vitals+'\n')+line+(b.fee?'\nКімната коштує '+b.fee+' ⬡ одразу, навіть якщо прокинешся раніше.':'')+'\nЗаснути?')
+    },camp)
+    sleep.className='on'
+    function preview(){
+     const b=current(),safe=b.spot==='shrine',cost=b.fee+(safe?0:amount())
+     purse.disabled=style.disabled=safe
+     detail.textContent=safe?'Напади неможливі.':'Шкода від суперника −'+b.ward*3+'%.'+(b.spot==='inn'?' Нападнику доведеться заплатити 20 ⬡ за підкуп.':b.spot==='home'&&s.ward126?' «Око порога» діє.':'')
+     total.textContent=(safe?'Без ризику.':(b.fee?'Кімната −'+b.fee+' ⬡. ':'')+'Найбільша втрата за ніч — '+cost+' ⬡.')+(a.gold<cost?' Бракує '+(cost-a.gold)+' ⬡.':'')
+     sleep.disabled=a.gold<cost
+    }
+    where.onchange=purse.onchange=preview;preview()
+    if(!a.inns.length)text(wrap,'У цьому місті ще немає таверн гравців.')
+    if(!a.home||!a.clan)text(wrap,(!a.home?'Збудуй оселю для захисту. ':'')+(!a.clan?'Учасники клану можуть обрати казарму.':''))
+   }
+   if(a.income>0&&a.ready){
+    const tills=card('Виторг шинкаря · '+a.income+' ⬡','За кімнати й підкупи. Золото отримає герой.')
+    button('Забрати виторг',()=>doIt('collect',{amount:a.income},'Забрати '+a.income+' ⬡?'),tills)
+   }
+  }
+  if(tab==='raid'){
+   const where=card('Вилазки · '+a.left+' з 3','Оновлення о '+time126(a.until)+'. Лише добровольці твого міста. Різниця до 2 рівнів і 5 драконів. Усі перемоги понад 15 для підбору рахуються як 15.')
+   button('Оновити список',()=>night126('raid',back),where)
+   if(!a.targets.length)text(where,a.left?'Зараз тут тихо. Спробуй тренування або завітай пізніше.':'Ліміт вичерпано. Тренування доступне завжди.')
+   for(const v of a.targets){
+    const prize=v.prize?' · розшук +20 ⬡':''
+    const e=fold(wrap,(v.revenge?'Помста · ':'')+v.name+' · рів. '+v.level+' · '+v.stake+' ⬡'+prize)
+    text(e,v.title+' · '+v.wins+' перемог над драконами · захист '+v.ward*3+'%')
+    const tactic=pick(e,'Твоя тактика',nightMoves126)
+    const empty=add(tactic,'option','Обери тактику')
+    empty.value='';empty.disabled=true;tactic.value=''
+    const hint=text(e,'')
+    const cost=v.fee+v.stake
+    text(e,'Ризик '+v.stake+' ⬡'+(v.fee?' і підкуп '+v.fee+' ⬡ незалежно від результату.':'.')+' Максимальна втрата '+cost+' ⬡.')
+    const run=button((v.fee?'Підкупити шинкаря й ':'')+(v.revenge?'взяти реванш':'напасти'),()=>{
+     if(tactic.value==='')return
+     return doIt('raid',{id:v.id,stake:v.stake,fee:v.fee,pick:+tactic.value},
+      v.name+' · '+nightMoves126[+tactic.value]+' · '+vitals+'\nПеремога '+delta126(v.stake-v.fee)+' без можливої нагороди. Поразка −'+cost+' ⬡.'+(v.fee?' Підкуп 20 ⬡ уже враховано.':'')+'\nПочати бій?','report')
+    },e)
+    run.disabled=true
+    tactic.onchange=()=>{
+     hint.textContent=nightTips126[+tactic.value]
+     run.disabled=cost>a.gold||tactic.value===''
+    }
+    if(cost>a.gold)text(e,'Бракує '+(cost-a.gold)+' ⬡.')
+   }
+   if(a.wanted.length){
+    const wall=fold(wrap,'Дошка розшуку · '+a.wanted.length)
+    for(const q of a.wanted)text(wall,(q.mine?'Розшукують тебе':q.name)+' · 20 ⬡ до '+time126(q.expires))
+    text(wall,'Перший сторонній переможець отримує одну заставу. Оборона теж зараховується.')
+   }
+  }
+  if(tab==='report'){
+   morning126=null
+   if(guard79&&!guard79.retry)status176('✓ Героя збережено')
+   const r=a.night
+   if(r){
+    const box126=card('Ранковий звіт · '+delta126(r.net-r.fee),r.title+' · '+time126(r.stamp))
+    box126.className='moon126'
+    text(box126,r.hits?'Відбито нападів · '+(r.hits-Number(r.lost))+' з '+r.hits+(r.lost?'. Варту завершено після поразки.':'.'):'Злодії оминули твоє ліжко.')
+    if(r.fee)text(box126,'Кімната −'+r.fee+' ⬡ · бої '+delta126(r.net))
+   }
+   if(a.mine){
+    const q=a.mine,c=card('Розшук · '+q.name,q.expired?'Час вийшов. Забери свою заставу.':'Закладено 20 ⬡ до '+time126(q.expires)+'.')
+    if(q.expired&&a.ready)button('Повернути 20 ⬡',()=>doIt('refund',{id:q.id},'Повернути заставу?'),c)
+   }
+   if(!a.history.length)text(wrap,'Тут з’являться твої нічні поєдинки. Спробуй тренування у «Вилазці».')
+   for(const v of a.history){
+    const win=v.attack===v.duel.won
+    const e=fold(wrap,(win?'Перемога':'Поразка')+' · '+v.name+' · '+delta126(v.net))
+    e.open=a.battle===v.id||!!a.last&&a.last===v.rest
+    text(e,(v.attack?v.revenge?'Реванш':'Твій напад':'Твоя оборона')+' · '+time126(v.stamp)+' · '+cityTitle121(v.zone))
+    text(e,v.title+' · '+nightMoves126[v.tactic]+' проти «'+nightMoves126[v.defence]+'»')
+    text(e,'Ставка '+v.stake+' ⬡'+(v.fee&&v.attack?' · підкуп −'+v.fee+' ⬡':'')+(v.prize&&win?' · розшук +20 ⬡':''))
+    nightLog126(e,v.duel)
+    if(v.post&&!a.mine&&a.ready){
+     text(e,'Розшук на 24 години. Якщо ніхто сторонній не переможе кривдника, поверни заставу тут.')
+     button('Оголосити розшук за 20 ⬡',()=>doIt('bounty',{id:v.id},'Заплатити 20 ⬡ за розшук '+v.name+'? Ти не отримаєш власну нагороду.'),e).disabled=a.gold<20
+    }
+   }
+  }else if(!s.dead&&!s.e){
+   const spar=fold(wrap,'Бій із тінню · без ризику')
+   text(spar,'Тінь має твої характеристики. Жодних ставок, витрат мани чи ходів.')
+   const first=choose(spar,'Твоя тактика',0),second=choose(spar,'Тактика тіні',2)
+   const zone=add(spar,'div','')
+   button('Спробувати',async()=>{
+    const roll=await rpc('night126/practice',{pick:+first.value,id:+second.value})
+    zone.replaceChildren()
+    add(zone,'b',roll.practice.won?'Ти перемагаєш тінь!':'Тінь встояла.')
+    nightLog126(zone,roll.practice)
+   },spar)
+  }
+  const rules=fold(wrap,'Як працює нічний бій')
+  text(rules,'У бою діють рівень, спорядження, клас, раса, супутник і вихованець. Починаєш із поточними HP та MP. Спершу віднови сили.')
+  text(rules,'До 10 раундів автоматично. Якщо обидва встояли, виграє більша частка здоров’я. Нічия за обороною. Після бою твої HP і MP не змінюються.')
+  text(rules,'Ризик тільки для обраної суми. Досвід, речі, вклад і біржа захищені. За 4 години на одного суперника можна напасти один раз. Реванш позначено протягом доби, якщо суперник сам обере нічліг.')
+ }
+
+ nightEntry126=async(fromCamp=false)=>{
+  if(!guard79||!me||pending79||busy)return
+  if(fromCamp){
+   await send79('tabletop/tableClose/0')
+   if(!guard79||guard79.retry||$('tabletop').open||pending79||busy)return
+  }
+  return open(()=>night126('sleep',()=>box.close()))
+ }
  // One folded headline on the square. Nobody can submit article text to the feed.
  function reportLine122(x){
   const verbs={dragon:'Дракон №'+x.n+' знову залишив скаргу на героя.',teacher:'Учитель переміг. Учень обіцяє цього разу відкрити підручник.',
@@ -14433,7 +14896,12 @@ function online67(){
      if(past)item('Переможці сезону №'+past.season,season.history.filter(e=>e.season===past.season).map(e=>'«'+e.title+'»').join(', ')+' · '+past.score+' оч.')
      for(const x of (issue.legends||[]).slice(0,2))item('Головна подія · '+x.issue,x.body)
     }
-    if(!recent.length)add(stories,'p',city===null?'За тиждень пригод ще не записано. Першим можеш бути ти.':'У цьому місті тихо. Переглянь події всього світу.')
+    for(const x of issue.night||[]){
+     const headline=x.won?(x.revenge?'Реванш! ':'')+x.raider+' перемагає у нічній сутичці з '+x.defender+'.':
+      x.defender+' відбиває нічний напад. '+x.raider+' пояснює, що просто помилився дверима.'
+     item('Нічна варта · '+cityTitle121(x.zone)+' · '+x.issue,headline+(x.prize?' Варта виплатила нагороду.':''))
+    }
+    if(!recent.length&&!issue.night?.length)add(stories,'p',city===null?'За тиждень пригод ще не записано. Першим можеш бути ти.':'У цьому місті тихо. Переглянь події всього світу.')
     for(const x of recent)item(cityTitle121(x.zone)+' · '+x.issue+(x.personal?' · особиста пригода':''),x.name+' — '+reportLine122(x))
    }catch{
     if(!valid()||n!==request122)return
@@ -14584,6 +15052,7 @@ function online67(){
  const onSquare=()=>s.place==='square'&&!s.dead&&!s.e&&!moving
  const count=n=>'Інші гравці на площі · '+n
  async function beat(){
+  if(resting126)return hold126()
   if(!me||!main176&&!guard79||pulse||document.hidden)return
   pulse=true
   try{
@@ -15210,6 +15679,7 @@ function online67(){
   location.reload()
  }
  send79=async(cmd='',extra={})=>{
+  if(resting126)return
   if(pending79||!me)return
   const turn=epoch,was=guard79,prev=s.place
   pending79=true
@@ -15225,10 +15695,25 @@ function online67(){
    const changed=data.stale||data.slow
    if(changed)data=await rpc('guard',{cmd:'',rev:0})
    if(turn!==epoch||!me||!data?.state||!data.view||!data.rev)throw Error('Онови стан героя.')
+   if(data.state.night126){
+    const id=data.state.night126
+    let report
+    try{report=await rpc('night126/rise',{id})}catch(err){
+     if(turn!==epoch||!me)return
+     const check=await rpc('night126/panel')
+     if(check.sleep)throw err
+     report=check
+    }
+    if(turn!==epoch||!me)return
+    morning126=report;resting126=null
+    data=await rpc('guard',{cmd:'',rev:0})
+    if(turn!==epoch||!me||!data?.state||!data.view||data.state.night126)throw Error('Перевір нічліг.')
+   }
    if(!was){local79=s;box.close();dialog.close()}
    guard79={rev:data.rev}
    pin79.hidden=false
    pin79.textContent=changed?'Стан оновлено · перевір дію':'✓ Героя збережено'
+   if(morning126)status176('☾ Ранковий звіт · '+(morning126.night?.hits||0)+' боїв ›')
    unpack79(data)
    if(!was||prev!==s.place)scrollTo(0,0)
    if(data.create)character70(!was,!!was)
@@ -15238,7 +15723,7 @@ function online67(){
    guard79.retry=true
   }finally{pending79=false}
  }
- pin79.onclick=()=>guard79?send79():!main176?open(home):main176?.blocked||main176?.recovered?open(home):flush176()
+ pin79.onclick=()=>guard79&&resting126?rise126(false):guard79&&guard79.retry?send79():guard79&&morning126?open(()=>night126('report',()=>box.close())):guard79?send79():!main176?open(home):main176?.blocked||main176?.recovered?open(home):flush176()
  window.addEventListener?.('online',()=>flush176())
  document.addEventListener?.('visibilitychange',()=>{if(document.hidden)flush176()})
  document.addEventListener?.('click',event=>{
@@ -15263,6 +15748,7 @@ function online67(){
  },true)
  // The site may reload only after the current hero has a durable save.
  if(window.Roads)window.Roads.canRefresh=()=>{
+  if(resting126||waking126)return false
   if(refreshing||resuming||session&&(!device||stored()?.id!==device)||moving||s.e||s.dead||s.room||pending79||busy||guard79?.retry)return false
   if(guard79)return !!me&&!!main176
   if(accountSave176){
@@ -15314,10 +15800,13 @@ function online67(){
  resume()
  gate.onclick=()=>open(async()=>{if(resuming||!session&&stored()){say('Відновлюю вхід…');await resume();if(!session&&stored()){login(false);say('Сеанс збережено. Перевір інтернет і повтори вхід.');return}}await home()})
  near.onclick=()=>open(()=>town(0))
- $('leave67').onclick=()=>box.close()
+ $('leave67').onclick=()=>resting126?rise126(true):box.close()
+ box.oncancel=e=>{if(resting126){e.preventDefault();rise126(true)}}
+ document.addEventListener?.('visibilitychange',()=>{if(resting126&&!document.hidden)rise126(true)})
+
  $('chat70').textContent=text70('chat')+' ›'
  $('chat70').onclick=()=>open(()=>discuss70())
- box.onclose=()=>{leaveRoom70();if(!session)body.replaceChildren()}
+ box.onclose=()=>{leaveRoom70();if(resting126)rise126(false);if(!session)body.replaceChildren()}
  inbox71.onclick=()=>open(friends)
  inbox71.hidden=true
  setInterval(()=>{if(!busy)sync71()},15000)

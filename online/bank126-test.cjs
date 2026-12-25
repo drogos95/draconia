@@ -1,0 +1,11 @@
+// node online/bank126-test.cjs emits a rollback-only transaction without live character data.
+const fs=require('node:fs')
+const read=f=>fs.readFileSync(__dirname+'/'+f,'utf8')
+const migration=read('034_bank126.sql')
+console.log('begin;')
+for(const table of ['player','campaign','account_hero','bond','silence'])
+ console.log('create temp table '+table+' as select * from roads.'+table+' with no data;')
+console.log('alter table pg_temp.player add primary key(pid);')
+console.log(migration.replaceAll('roads.','pg_temp.').replaceAll('public.roads_bank126','pg_temp.roads_bank126'))
+console.log(read('bank126-test.sql'))
+console.log("select 'PASS' as bank126; rollback;")

@@ -27,7 +27,7 @@ Deno.serve(async req=>{
   const {id}=await user.json()
   if(!id)return reply({},401)
   const saved=await rpc({owner_id:id})
-  if(body.cmd&&(!saved.frame||body.rev!==saved.rev))return reply({stale:true})
+  if(body.cmd&&(!saved.frame||body.rev!==saved.rev||saved.frame.state?.night126))return reply({stale:true})
   const heir=/^heir13:([1-9][0-9]{0,8})$/.exec(body.cmd)
   const reborn=body.cmd==='rebirth110'||!!heir
   if(reborn&&(body.confirmed!==true||!(saved.frame.state.k>=200)))return reply({stale:true})

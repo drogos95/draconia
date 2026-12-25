@@ -188,4 +188,12 @@ async function run(cmd,args){
  assert.equal((await run('actions/fire/0')).m,2)
  assert.equal((await run('actions/attack/0')).m,2)
  console.log('PASS elf mana returns only once across reconnects in one server fight')
+ // Account loading may see the sleep token but mutations must wait for wake.
+ frame.state.night126=56
+ const sleeping=rev
+ assert.equal((await run('')).night126,56)
+ assert((await (await post('actions/attack/0')).json()).stale)
+ assert((await (await post('rebirth110',{confirmed:true})).json()).stale)
+ assert.equal(rev,sleeping)
+ console.log('PASS sleeping accounts can reconnect but not play or reset until awake')
 })()
