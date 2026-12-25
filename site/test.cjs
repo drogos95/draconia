@@ -57,12 +57,13 @@ async function test(){
  assert.match(announced,/^[a-f0-9]{64}$/)
  assert(html.includes(announced))
  for(const req of [{method:'POST',url:origin},{method:'GET',url:'https://example.com/'}])handlers.fetch({request:req,respondWith:()=>assert.fail('unexpected cache')})
- async function boot(initial={}){
+ async function boot(initial={},mockFetch){
   const stub=JSON.parse(fs.readFileSync('test.cjs','utf8').match(/^const stub=(.*)$/m)[1])
   const storage={...initial,getItem(k){return this[k]??null},setItem(k,v){this[k]=v}}
-  const context=vm.createContext({require,crypto,TextEncoder,TextDecoder,atob,btoa,AbortController,setTimeout:()=>{},clearTimeout,matchMedia:()=>({matches:false}),navigator:{},storageMock:storage})
+  const events={}
+  const context=vm.createContext({events,fetch:mockFetch,require,crypto,TextEncoder,TextDecoder,atob,btoa,AbortController,setTimeout:()=>{},clearTimeout,matchMedia:()=>({matches:false}),navigator:{},storageMock:storage})
   const run=x=>vm.runInContext(x,context)
-  run(stub.replace('localStorage={setItem(){}}','localStorage=storageMock').split('const window=')[0]+'globalThis.window=globalThis;window.addEventListener=()=>{};E.prototype.prepend=function(x){this.children.unshift(x)};document.open=()=>{};document.close=()=>{};document.body=new E;document.readyState="complete"')
+  run(stub.replace('localStorage={setItem(){}}','localStorage=storageMock').split('const window=')[0]+'globalThis.window=globalThis;window.localStorage=storageMock;window.addEventListener=(name,fn)=>events[name]=fn;E.prototype.prepend=function(x){this.children.unshift(x)};document.open=()=>{};document.close=()=>{};document.body=new E;document.readyState="complete"')
   const get=id=>run("document.getElementById('"+id+"')")
   run('E.prototype.showModal=function(){this.open=true};E.prototype.close=function(){this.open=false}')
   get('builtin').textContent=raw
@@ -82,6 +83,34 @@ async function test(){
  assert.equal(run('s.e=null;moving=true;Roads.canRefresh()'),false)
  assert.equal(run('moving=false;Roads.canRefresh()'),true)
  assert.equal(run('accountSave176=()=>{};Roads.canRefresh()'),false)
+ // No real accounts, network or timers. Reconnect after a failed refresh,
+ // handle an expired access token once and reboot from the rotated token.
+ let rotations=0,queries=0
+ const state={...JSON.parse(storage.road13),sex70:1,club:4,clubXP:[1,2,3,4,5]}
+ const api=async(url,req)=>{
+  const data=JSON.parse(req.body)
+  if(url.includes('grant_type=refresh_token')){
+   if(++rotations===1)return Response.json({},{status:503})
+   return Response.json({access_token:'a'+rotations,refresh_token:'r'+rotations,expires_at:Date.now()/1000+3600})
+  }
+  if(data.op==='info')return ++queries===1?Response.json({},{status:401}):Response.json({name:'Tester',id:123})
+  if(url.endsWith('/roads_hero176'))return Response.json({source:'device',state,rev:1})
+  return Response.json({})
+ }
+ const tick=()=>new Promise(resolve=>setImmediate(resolve))
+ const online=await boot({roadsSession69:JSON.stringify({id:'fixture',token:'r1'})},api)
+ await tick()
+ assert.equal(JSON.parse(online.storage.roadsSession69).token,'r1')
+ online.run('const select117=document.querySelector;document.querySelector=k=>k==="dialog[open]"?null:select117(k);events.online()');await tick()
+ assert.equal(JSON.parse(online.storage.roadsSession69).token,'r3')
+ assert.equal(online.run('s.club'),4)
+ assert.match(online.get('gate67').textContent,/Tester/)
+ const again=await boot({roadsSession69:online.storage.roadsSession69},api)
+ await tick()
+ assert.equal(JSON.parse(again.storage.roadsSession69).token,'r4')
+ assert.equal(again.run('s.club'),4)
+ assert.match(again.get('gate67').textContent,/Tester/)
+ console.log('PASS reconnect, 401 retry, token rotation, guild and account reload')
  // A saved hero must survive a fresh boot with every attainable appearance.
  for(let tier=0;tier<=7;tier++){
   run("Object.assign(s,{k:200,l:15,g:5000,w:0,a:0,place:'hero',lookw:0,looka:0})")

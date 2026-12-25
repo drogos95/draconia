@@ -113,6 +113,7 @@ async function check(silent){
  status('Доступна '+p.version+'\n'+p.notes)
  el('rsApply').hidden=false
  el('gear').classList.add('hasUpdate')
+ if(autoApply&&p.version!==stagedVersion)await install()
  }catch(e){status('Перевірити оновлення не вдалося. Поточна версія працює офлайн. '+(silent?'':e.message))}
 }
 function activate(v){
@@ -122,7 +123,10 @@ function activate(v){
  put('roads.active',v);conflict=true
  location.reload()
 }
+let stagedVersion="",staging=false,autoApply=null
 async function install(){
+ if(staging||!pending)return
+ staging=true
  const {p,m}=pending
  el('rsApply').disabled=true
  try{
@@ -132,8 +136,8 @@ async function install(){
  await dbOp('readwrite',db=>db.put(rec,p.version))
  const saved=await dbOp('readonly',db=>db.get(p.version))
  await validate(saved)
- activate(p.version)
- }catch(e){status('Не встановлено. '+e.message);el('rsApply').disabled=false}
+ if(autoApply){stagedVersion=p.version;autoApply()}else activate(p.version)
+ }catch(e){status('Не встановлено. '+e.message);el('rsApply').disabled=false}finally{staging=false}
 }
 function ready(state,lang){
  const block=el('service')

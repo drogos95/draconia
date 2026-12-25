@@ -31,7 +31,7 @@
    await navigator.clipboard.writeText(url);hint.textContent='Посилання скопійовано.'
   }catch(e){if(e.name!=='AbortError')hint.textContent=url}
  }
- if(!('serviceWorker' in navigator))return
+ if(!window.addEventListener||!document.addEventListener||!service.before)return
  const build='__SITE_BUILD__',sw=navigator.serviceWorker
  const indicator=item('small','Автооновлення · перевіряю версію…')
  indicator.style.display='block'
@@ -41,7 +41,7 @@
  for(const name of ['pointerdown','keydown','input','scroll','touchmove'])
   document.addEventListener(name,idle,{capture:true,passive:true})
  function refresh(){
-  if(!next)return
+  if(!next&&!stagedVersion)return
   clearTimeout(timer)
   timer=setTimeout(refresh,2500)
   if(document.hidden||!navigator.onLine||Date.now()-lastAction<6000||
@@ -49,21 +49,43 @@
   try{
    if(!ok||!store||corrupt||conflict||!window.Roads?.canRefresh?.())return
    // One attempt for each transition, even if a proxy returns the stale document.
-   const key='roads.refresh',transition=build+'>'+next
+   const key='roads.refresh',transition=build+'>'+(stagedVersion||next)
    if(sessionStorage.getItem(key)===transition){
     indicator.textContent='Очікую на нову копію гри'
     return
+   }
+   if(stagedVersion){
+    const active=get('roads.active')
+    if(goodVersion(active)&&newer(active,stagedVersion))return
+    if(previous&&get('road13')===previous)put('roads.before',previous)
+    put('roads.rollback',ver);put('roads.active',stagedVersion)
    }
    sessionStorage.setItem(key,transition)
    clearTimeout(timer)
    location.reload()
   }catch{indicator.textContent='Оновлення зачекає на збереження'}
  }
- function ask(){sw.controller?.postMessage('roads-build')}
+ autoApply=()=>{
+  indicator.textContent='Оновлення '+stagedVersion+' готове · чекаю на збереження'
+  refresh()
+ }
+ function ask(){sw?.controller?.postMessage('roads-build')}
+ let lastCheck=Date.now()
+ function poll(){
+  if(document.hidden||!navigator.onLine)return
+  checkSite()
+  if(!staging&&Date.now()-lastCheck>=60000){lastCheck=Date.now();check(true)}
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){idle();poll()}})
+ window.addEventListener('online',()=>{lastCheck=0;poll()})
+ window.addEventListener('pageshow',ask)
+ setInterval(poll,90000)
+ if(!sw){indicator.textContent='Автооновлення через GitHub · '+ver;return}
  sw.addEventListener('message',e=>{
   const id=e.data?.roadsBuild
   if(e.source!==sw.controller||typeof id!=='string'||!/^[a-f0-9]{64}$/.test(id))return
   next=id===build?'':id
+  if(stagedVersion)return autoApply()
   indicator.textContent=next?'Оновлення готове · застосую після збереження':'Автооновлення увімкнено · '+ver
   if(next)refresh()
   else try{sessionStorage.removeItem('roads.refresh')}catch{}
@@ -76,13 +98,9 @@
   catch{indicator.textContent='Автооновлення · повторю перевірку згодом'}
   finally{checking=false}
  }
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){idle();checkSite()}})
- window.addEventListener('online',checkSite)
- window.addEventListener('pageshow',ask)
  sw.register('/sw.js',{updateViaCache:'none'}).then(reg=>{
   registration=reg
   ask()
-  setInterval(checkSite,5*60*1000)
   return sw.ready
  }).then(()=>{
   state.textContent='Гра доступна офлайн. Для біржі та хмари потрібен інтернет.'

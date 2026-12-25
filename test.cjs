@@ -185,7 +185,7 @@ test(function progression(){
  openPage('square')
  assert.deepEqual(ids(footer),['hero','square'])
  assert.deepEqual(ids($('path62')),['saga']);const groups=()=>$('hub64').children.find(e=>e.id==='menu').children
- assert.deepEqual(ids(groups()[0]),['tavern','market','forge'])
+ assert.deepEqual(ids(groups()[0]),['tavern','market','forge','leisure'])
  assert.deepEqual(ids(groups()[1]),['wild'])
  openPage('wild');assert.deepEqual(ids(actions),['forest']);tap('forest');assert(footer.hidden);fight()
  assert(ids(footer).includes('bag'));assert(ids(actions).includes('claimLight'))
@@ -195,7 +195,7 @@ test(function progression(){
  s.l=2;s.h=max();s.x=need();openPage('yard');tap('duel');fight()
  assert.equal(s.l,3);assert(!s.detail.includes(t('ring')))
  openPage('leisure');assert(!ids(actions).includes('ring'));s.k=2
- openPage('leisure');assert(!ids(actions).includes('seals'));tap('ring');assert(!ids(actions).includes('cup'))
+ openPage('leisure');assert(ids(actions).includes('seals'));tap('ring');assert(!ids(actions).includes('cup'))
  const q=s.q;const oldGold=s.g
  for(let n=0;n<3;n++){s.h=max();s.m=3;tap('spar');fight()}
  assert.equal(s.ringWins,3);assert.equal(s.q,q);assert(!ids(actions).includes('spar'));assert(ids(actions).includes('cup'))
@@ -205,7 +205,7 @@ test(function progression(){
  now+=period;render();tap('cup');tap('flee');assert(!ids(actions).includes('cup'))
  tap('spar');s.h=1;tap('attack');assert.equal(s.h,1);assert(!s.dead);assert.equal(s.g,oldGold+111)
  $('back').onclick();assert(ids(actions).includes('ring'))
- s.l=5;render();assert(!ids(actions).includes('seals'));s.k=6;render();tap('seals');tap('club1');assert(!ids(actions).includes('club2'))
+ s.l=5;render();assert(ids(actions).includes('seals'));s.k=6;render();tap('seals');tap('club1');assert(!ids(actions).includes('club2'))
  s.h=max();openPage('wild');tap('forest');fight();assert.equal(s.clubXP[1],1)
  s.zone=1;assert.equal(standing(),0)
  now+=period;openPage('leisure');tap('seals');tap('club2');assert.equal(s.club,2)
@@ -2018,9 +2018,9 @@ test(function titlesAndHub64(){
  click(hub,'hero');assert.equal(s.place,'hero')
  for(const level of [1,12,15]){
  Object.assign(s,{k:0,l:level,peak:15})
- for(const id of Object.keys(gate64))assert(!access64(id),id)
+ for(const id of Object.keys(gate64))assert.equal(access64(id),id==='seals',id)
  openPage('estate');assert(!get(actions,'build'))
- openPage('leisure');assert(!get(actions,'ring')&&!get(actions,'seals'))
+ openPage('leisure');assert(!get(actions,'ring')&&get(actions,'seals'))
  openPage('crew');assert(!get(panel,'hire570'))
  openPage('market');assert($('wagon58').hidden&&$('market59').hidden&&!get(actions,'crateBuy'))
  openPage('tavern');assert(!get(actions,'own'))
@@ -2029,7 +2029,7 @@ test(function titlesAndHub64(){
  s.zone=3;s.beacons=3;render();assert(get(actions,'dungeon'))
  s.zone=0;s.l=1
  for(const [id,n] of Object.entries(gate64)){
- s.k=n-1;assert(!access64(id),id)
+ if(n>0){s.k=n-1;assert(!access64(id),id)}
  s.k=n;assert(access64(id),id)
  }
  s.k=1;openPage('estate');click(actions,'build');assert.equal(s.property,1);assert(!get(actions,'build'))
@@ -2665,7 +2665,7 @@ test(function legends78(){
  console.log('PASS 30 titles, 5 languages, realm, free trip, charm, mirror, inheritance, constellation and laws')
 })
 test(function revision120(){
- const gates={cottage:1,banking:1,starShop:1,ring:2,dungeon:2,temper:2,farm:3,crateBuy:3,hire:4,locals:4,own:5,fair:5,seals:6,meet:6,events:7,wagon:8,festivals:8,castle:10,clan:14}
+ const gates={cottage:1,banking:1,starShop:1,ring:2,dungeon:2,temper:2,farm:3,crateBuy:3,hire:4,locals:4,own:5,fair:5,seals:0,meet:6,events:7,wagon:8,festivals:8,castle:10,clan:14}
  assert.deepEqual(gate64,gates)
  for(let i=0;i<30;i++)for(const k of [milestones[i],(milestones[i+1]||202)-1])for(const l of [1,5,15]){
   Object.assign(s,{k,l,peak:15,zone:0,beacons:5,property:3,crew:[{}],tav:1,inCity:0,wagonLevel:3,b:77,w:7,a:7,club:1,clanName:'Рід'})
@@ -2993,4 +2993,20 @@ test(function ownDragonFlag115(){
   }
  }
  console.log('PASS personal pennant counts dragons, text equivalent, post-200 victories')
+})
+test(function professions117(){
+ L.value=1;motion=false;Math.random=()=>.5
+ let now=Date.now();Date.now=()=>now
+ const tap=(id,n=0)=>{const btn=actions.children.filter(e=>e.dataset.id===id)[n];assert(btn&&!btn.disabled,id);btn.onclick();return btn}
+ for(let i=0;i<5;i++){
+  now+=period;Object.assign(s,{g:100,k:0,l:1,place:'leisure',room:'seals',dead:false,e:null})
+  render();tap('club'+i);tap('contract117')
+  assert.equal(s.order117.id,i)
+  s=JSON.parse(JSON.stringify(s));ranks110();render();assert.equal(s.club,i)
+  if(!i){assert(!actions.children.some(e=>e.dataset.id==='contract117'));s.order117.wins=2;render()}
+  const btn=tap('contract117',i===1||i===2?1:0)
+  const balance=s.g;assert(balance>100);btn.onclick();assert.equal(s.g,balance)
+  assert.equal(s.clubXP[i],2);assert.equal(s.guildPaid117,s.day)
+ }
+ console.log('PASS five professions, peasant access, persistence and single payout')
 })
