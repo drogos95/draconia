@@ -526,7 +526,7 @@ test(function tavernBusiness(){
  $('back').onclick();assert(!s.room&&s.place==='tavern')
  const g=s.g,c=s.cash;tap('collect');assert.equal(s.g,g+c);assert.equal(s.cash+s.inCosts+s.inTips+s.inMeals+s.stays+s.served,0)
  assert.equal(s.inStaff,7);assert.equal(s.inHall,2);assert.equal(s.inMenu,2)
- console.log('PASS staged tavern, unique hires, menu stock, variable costs, tips, rivals, navigation, payout')
+ console.log('PASS staged tavern, unique hires, menu stock, variable costs, tips, customer demand, navigation, payout')
  }finally{Date.now=original}
 })
 
@@ -804,12 +804,12 @@ test(function commerce(){
  s.guests=0;s.inHall=0;s.tavAt=now;s.pool=[];s.rate=5
  for(const roll of [0,.75,.999]){Math.random=()=>roll;now+=600000;render()}
  assert(!find('innOffice'));assert.equal(s.tav,0);s.zone=home;render()
- assert.equal(s.pool.reduce((a,b)=>a+b),3);assert(s.pool[0]&&s.pool[2])
+ assert.equal(s.pool.reduce((a,b)=>a+b),3);assert(s.pool[0]>0&&s.pool[0]<3)
  assert.equal(s.pool[0],s.guests);const pool=s.pool.slice()
  welcomeGuests(1);render();assert.deepEqual(s.pool,pool)
  now+=period*9;render();assert.equal(s.poolDay,s.day);assert(s.pool.reduce((a,b)=>a+b)<=24)
  find('innOffice').onclick();assert.equal(s.room,'innOffice')
- console.log('PASS 25 journeys, city demand, locked trades, stale prices, profit, rival guests, fair, offline day reset')
+ console.log('PASS 25 journeys, city demand, locked trades, stale prices, profit, passing travellers, fair, offline day reset')
  }finally{Date.now=saved}
 })
 
@@ -1409,6 +1409,7 @@ test(function venuePictures(){
  assert(top>idx*102.8&&top+100<(idx+1)*102.8)
  for(let lang=0;lang<5;lang++){
  L.value=lang;render();assert.equal($('title').textContent,t('innLook'+idx));assert($('over').textContent.includes(String(n)))
+ assert($('over').textContent.includes(s.house))
  }
  if(n<20)get('upgrade').onclick()
  }
@@ -2687,6 +2688,7 @@ test(function simpleCups13(){
  const cup=board.firstChild
  assert(cup.innerHTML.includes('<details><summary>')&&cup.innerHTML.startsWith('<strong>'))
  assert(!cup.innerHTML.includes('8 ⬡'))
+ assert(!cup.innerHTML.includes('★')&&!cup.innerHTML.includes('Рудий кіт')&&!cup.innerHTML.includes('Два дуби'))
  const buy=cup.firstChild
  assert.equal(buy.textContent,'Випити 8 ⬡')
  buy.onclick();buy.onclick();assert.equal(s.g,1025);assert.equal(s.sips,4)
@@ -3125,4 +3127,64 @@ test(function homes118(){
  s.road15={...fresh(),home:0,tier118:8};s.k=8
  for(let i=0;i<6;i++){switchRace(i);assert.equal(homeTier118(),8);assert.equal(s.road15.build,stock)}
  console.log('PASS 180 scenes, six race starts, title-by-title construction, old fortress and race changes')
+})
+
+
+test(function playerTaverns119(){
+ L.value=1
+ Object.assign(s,{k:5,l:7,peak:7,h:3,m:1,zone:0,inCity:0,room:'',turns:1,g:3000,sips:0,cupsToday:[],tav:0})
+ const item=id=>actions.children.find(e=>e.dataset.id===id)
+ let calls=0
+ innDirectory119=()=>calls++
+ for(let zone=0;zone<5;zone++)for(let lang=0;lang<5;lang++){
+  s.zone=zone;L.value=lang;openPage('tavern')
+  assert.equal($('title').textContent,ui74('rest'))
+  assert.equal(pubOffer(2),null)
+  for(const j of [0,1])assert.deepEqual(Object.keys(pubOffer(j)).sort(),['i','label','lv','price'])
+  assert(item('cheap').innerHTML.includes(ui74('heal')))
+  assert(item('royal').innerHTML.includes(ui74('sleep')))
+  assert(!item('pubBoard').children.some(el=>el.innerHTML.includes('★')))
+  const list=item('innDirectory119')
+  assert(list.textContent.includes(ui74('directory')))
+  assert(![...commands79().values()].includes(list))
+  list.onclick()
+  render();list.onclick()
+ }
+ assert.equal(calls,25)
+ L.value=1;s.zone=0;openPage('tavern');item('own').onclick()
+ Object.assign(s,{house:'Пристань & Копито',host:'Лада',recipe:0,logo:0,poolDay:s.day,pool:[3,2,1]})
+ render()
+ assert($('over').textContent.includes(s.house))
+ assert(item('pubBoard').children.some(el=>el.innerHTML.includes('Пристань &amp; Копито')&&el.innerHTML.includes('Лада')))
+ item('innOffice').onclick()
+ const chart=actions.parts.find(x=>x.includes('class="wide innRace"'))
+ assert(chart.includes('Пристань &amp; Копито')&&chart.includes('3/6'))
+ assert.equal(chart.match(/class="raceLine"/g).length,1)
+ console.log('PASS all towns and languages, rest, generic drinks, only owned inn and no stale directory action')
+})
+
+
+test(function handbook119(){
+ L.value=1
+ for(const [r,k] of [[0,0],[5,6],[4,18],[3,200]]){
+  s.r=r;s.k=k;s.zone=r%5
+  const before=JSON.stringify(s)
+  const sections=guideTopics119(),all=sections.flatMap(([,rows])=>rows)
+  assert.equal(sections.length,7)
+  assert(all.length>=35)
+  assert.equal(new Set(all.map(([id])=>id)).size,all.length)
+  assert(!/undefined|NaN|null/.test(JSON.stringify(all)))
+  assert.equal(before,JSON.stringify(s))
+  const matches=(q,id)=>assert(guideFind119(all,q).some(([key])=>key===id),q+' → '+id)
+  matches('здоров\'я','rest');matches('ГІЛЬДІЇ','guild');matches('біржа','exchange')
+  matches('заснувати таверну','owner');matches('ходи','turns');matches('фортеця','homeold')
+  assert.equal(guideFind119(all,'абвяґпф').length,0)
+ }
+ s.place='square';s.turns=0;assert.equal(guideContext119(),'turns')
+ s.place='travel';assert.equal(guideContext119(),'map')
+ s.place='leisure';s.room='seals';assert.equal(guideContext119(),'guild')
+ s.e={};assert.equal(guideContext119(),'fight')
+ s.dead=true;assert.equal(guideContext119(),'death')
+ for(const [page,expected] of [['Таверни гравців','inn'],['Біржа п’яти міст','exchange'],['Що купити?','lots'],['Склад','transfer'],['Аукціон печаток','auction'],['Один герой для акаунта','choice']])assert.equal(guideContext119(page),expected)
+ console.log('PASS handbook topics, context, search, read-only hero state')
 })

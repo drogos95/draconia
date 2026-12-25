@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.18.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.19.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1693,15 +1693,168 @@ html[data-art72=yes] #main64 #folk .folks button{
 #tabletop[data-screen=road15] .project118 b{color:var(--glint140)}
 #tabletop .campStory161 :is(small,b){display:block;padding:6px 3px;text-align:left;line-height:1.35}
 #tabletop .campStory161 b{color:var(--glint140)}
+/* Trade actions are distinct from the hero wallet and personal workshop. */
+#net67 #body67 .market119{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0;text-align:left}
+#net67 #body67 .market119 button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;min-width:0;min-height:52px;width:100%;margin:0;padding:10px 11px;border:1px solid var(--line72);background:var(--mid140);color:var(--glint140);font:600 16px/1.25 system-ui;text-align:left;letter-spacing:0;overflow-wrap:anywhere}
+#net67 #body67 .market119 button[data-hint]::after{content:attr(data-hint);font:400 13px/1.35 system-ui;color:var(--muted)}
+#net67 #body67 .market119 button:hover,#net67 #body67 .market119 button:focus-visible{border-color:var(--glint140)}
+#net67 #body67 .market119.primary119 button{background:linear-gradient(125deg,var(--high140),var(--mid140));border-color:var(--edge140)}
+#net67 #body67 .market119.primary119 button:first-child{background:var(--high140)}
+#net67 #body67 .market119.choices119{grid-template-columns:1fr;gap:5px}
+#net67 #body67 .market119.choices119 button{font-size:15px;padding:8px 11px}
+#net67 #body67 .market119 .wide119{grid-column:1/-1}
+#net67 #body67 .summary119{display:block;color:var(--glint140);text-align:left;font:600 16px/1.4 Georgia,serif;letter-spacing:.02em;padding:5px 0;margin:12px 0 3px}
+#net67 #body67 .route119{margin:10px 0;border-top:1px solid var(--line72);text-align:left;padding:0}
+#net67 #body67 .route119 summary{cursor:pointer;padding:12px 2px;color:var(--glint140);font:600 15px/1.35 system-ui}
+#net67 #body67 .route119 small{display:block;text-align:left;color:var(--muted);font:14px/1.5 system-ui;margin:0 0 10px}
+#net67 #body67 .price119{display:block;padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line72);font:600 15px/1.45 system-ui;color:var(--glint140);font-variant-numeric:tabular-nums;white-space:pre-line}
+#net67 #body67 .price119[data-short=yes]{color:var(--text)}
+#net67 #body67 .purse114.budget119{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:9px 0 12px;border-bottom:1px solid var(--line72);text-align:left;margin-bottom:10px}
+#net67 #body67 .budget119>div{min-width:0}
+#net67 #body67 .budget119>div+div{padding-left:12px;border-left:1px solid var(--line72)}
+#net67 #body67 .budget119 b{display:block;font:600 19px/1.35 Georgia,serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#net67 #body67 .budget119 small{margin:0;font:13px/1.4 system-ui;color:var(--muted)}
+#net67 #body67 .budget119>small{grid-column:1/-1}
+#net67 #body67 .exchange113.next119{border-left:3px solid var(--edge140)}
+#net67 #body67 .exchange113.next119 button{background:var(--high140)}
+#net67 #body67 .exchange113 input{box-sizing:border-box}
+#net67 #body67 .exchange113 input:focus-visible{outline:1px solid var(--glint140)}
+#net67 #body67 .exchange113 button:disabled{opacity:.6}
+#net67 #body67 .muted119{display:block;background:transparent;color:var(--muted);border:0;box-shadow:none;text-align:center;font:14px/1.4 system-ui;min-height:44px}
+@media(max-width:370px){#net67 #body67 .market119 button{padding:8px;font-size:14px}#net67 #body67 .market119 button[data-hint]::after{font-size:12px}#net67 #body67 .market119{gap:6px}}
+#net67 #body67 .market119 .exchange113.production119{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;margin:0;padding:9px}
+#net67 #body67 .production119>b,#net67 #body67 .production119>small{grid-column:1;margin:0;font-size:14px}
+#net67 #body67 .production119>button{grid-column:2;grid-row:1/3;min-height:44px;width:auto;display:block;padding:8px;font-size:14px}
+/* 1.19 · Keep navigation and decisions separate on narrow screens. */
+#main64 [data-away119],#sections119[hidden],#prefs119 #files119:has(#service[hidden])>summary,#prefs119 #files119:has(#service[hidden]):not(:has(>small)){display:none!important}
+#prefs119 #files119[open]>small{line-height:1.45;padding:9px 0 6px}
+#main64 #crew>section button[data-id^=send57]{grid-column:1/-1;text-align:left;padding:9px 12px;line-height:1.35;font-variant-numeric:tabular-nums}
+#main64 #crew>section button[data-id^=escort57]{order:-1}
+#main64 #crew>section>p.head61{order:-2}
+#main64 #crew>section:has(button[data-id^=send57]){gap:7px}
+#sections119:not([hidden]),#main64 #innTabs74:not([hidden]){
+ display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;
+ border:1px solid var(--line72);background:color-mix(in srgb,var(--base140) 88%,transparent);
+ padding:4px;margin:0 0 12px;border-radius:14px;box-shadow:0 3px 8px #0002
+}
+#sections119 button,#main64 #innTabs74>button{
+ padding:6px 4px;margin:0;min-height:44px;min-width:0;overflow-wrap:anywhere;
+ color:#f1ece6;background:none;border:1px solid transparent;border-radius:10px;
+ box-shadow:none;font:600 clamp(13px,3.5vw,15px)/1.24 system-ui
+}
+#sections119 button[aria-pressed=true],#main64 #innTabs74>button:is(.on,[aria-pressed=true],[aria-selected=true]){
+ background:color-mix(in srgb,var(--mid140) 72%,var(--edge140));border-color:var(--edge140);color:var(--glint140);
+ box-shadow:inset 0 1px #fff2,0 2px 6px #0003
+}
+#main64 #hub64 #menu>div>h3:not([hidden]){display:flex;margin:5px 0 1px;grid-column:1/-1;align-items:center;font:600 13px/1.3 system-ui;letter-spacing:.105em}
+#main64 #hub64 #menu>div+div>h3:not([hidden]){margin-top:9px}
+#main64 #hub64 #menu button.row:not([data-suggest=yes],[data-span116=yes]){min-height:85px}
+#main64 #hub64 #menu button.row:is([data-span116=yes],[data-suggest=yes]){min-height:64px}
+#main64 #hub64 #menu button.row>span{gap:5px}
+#main64 #hub64 #menu button.row small{line-height:1.27;color:#f4efe8}
+#main64 #hub64 #menu button.row b{line-height:1.15}
+#main64 #hub64 #menu button.row[data-suggest=yes]{border-color:var(--edge140)}
+#main64 #hub64 #menu button.row[data-suggest=yes]>i{background:var(--glint140);color:var(--base140)}
+#main64 #actions:has(>[data-width119]),#main64[data-page74=banking] #actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#main64 #actions>button[data-width119]{grid-column:1/-1;margin:0;min-width:0;min-height:48px;overflow-wrap:anywhere;line-height:1.32;padding:10px}
+#main64 #actions>button[data-width119=half]{grid-column:auto}
+#main64 #actions>button[data-id=contract117],#main64 #actions>button[data-id=harvest]{grid-column:1/-1}
+#main64 #actions>button.row,#main64 #actions>.listing,#main64 #actions>.familiar{margin-block:0;min-width:0}
+#main64 #actions>.line{margin:0;min-height:40px;align-items:center;gap:12px}
+#main64 #actions>small.wide:not(.log),#main64 #actions>p{line-height:1.45;margin:2px 0}
+#main64 #actions>details>summary,#main64 #crew>details>summary{min-height:44px;line-height:1.38}
+#main64 #actions>h3{margin:9px 0 1px;line-height:1.35}
+#main64 #actions>h3:first-child{margin-top:0}
+#main64 #crew:not([hidden]){gap:10px}
+#main64 #crew>button[data-id^=hire57]{grid-column:1/-1;text-align:left;min-height:48px;padding:10px 14px;margin:0}
+#main64 #crew>section{order:-1;min-width:0;padding:12px}
+#main64 #crew>details{order:2}
+#main64 #crew>section button{min-height:44px;line-height:1.34;overflow-wrap:anywhere}
+#prefs119{padding:16px;overflow-wrap:anywhere}
+#prefs119 .title119{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#prefs119 .title119 strong{font:600 clamp(17px,4.8vw,20px)/1.22 Georgia,serif;color:var(--glint140)}
+#prefs119 #close{float:none;display:block;width:auto;padding:8px 10px;min-height:44px;margin:0}
+#prefs119 #gate67{margin:0;width:100%;min-height:56px;text-align:left;padding-left:14px}
+#prefs119 #saveInfo:not(:empty){display:block;line-height:1.4;padding:8px 2px}
+#prefsGrid119,#net67 #body67 .online119{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+#prefs119 #prefsGrid119>* ,#net67 #body67 .online119>button{min-height:48px;width:100%;min-width:0;line-height:1.32;padding:8px;margin:0;overflow-wrap:anywhere}
+#prefs119 #lang,#net67 #body67 .online119>button:last-child:nth-child(odd){grid-column:1/-1}
+#files119,#net67 #body67 .account119{border-top:1px solid var(--line72);margin:12px 0 0;padding:2px 0 0}
+#files119 summary,#net67 #body67 .account119>summary{min-height:46px;padding:12px 2px;cursor:pointer;color:var(--glint140);line-height:1.4;font-weight:600}
+#prefs119 .version119{display:block;margin-top:6px;text-align:center;opacity:.8}
+#prefs119 #service{line-height:1.5}
+#net67 #body67 .online119>button{min-height:56px}
+#net67 #body67>h3{line-height:1.4;margin-block:14px 8px}
+#net67 #body67 :is(input,select,textarea){max-width:100%;min-width:0;font-size:16px}
+#net67 #body67>button,#tabletop button,#personal button,#fields button{min-height:44px;overflow-wrap:anywhere;line-height:1.32}
+:is(#net67,#tabletop,#personal,#fields,#prefs119) :is(input,textarea,button,select,summary):focus-visible,#sections119 button:focus-visible{outline:2px solid var(--glint140);outline-offset:2px}
+@media(max-width:365px){
+ #main64 #hub64 #menu{gap:7px}
+ #sections119:has(>button:nth-child(4)),#main64 #innTabs74:has(>button:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #prefs119{padding:12px}
+ #prefs119 #prefsGrid119 button{font-size:14px;padding:6px 4px}
+}
+/* Crop only the scenic header; leave the combat scene and hero portrait alone. */
+@media(min-height:551px){
+ html[data-art72=yes] #banner.art[data-vista165=yes]:not(.opponent){
+  height:clamp(136px,44vw,225px);min-height:fit-content;aspect-ratio:auto;justify-content:flex-end
+ }
+ html[data-art72=yes] #banner.art[data-vista165=yes]:not(.opponent):before{
+  width:100%;height:auto;min-width:0;inset:50% 0 auto;transform:translateY(-50%);aspect-ratio:2.25
+ }
+}
+
+html:not([lang=uk]) :is(#ask119,#askOnline119){display:none}
+html[lang=uk] header .brand{--space119:clamp(38px,11.7vw,44px);display:grid;grid-template-columns:var(--space119) var(--space119) minmax(0,1fr) var(--space119) var(--space119)}
+html[lang=uk] header .brand>button{margin:0;padding:0;min-width:0;width:100%;height:42px;display:grid;place-items:center;position:relative}
+html[lang=uk] header #gear.hasUpdate:after{position:absolute;right:0;top:0;font-size:10px}
+html[lang=uk] header #brand{grid-column:3;justify-content:center}
+@media(max-width:420px){html[lang=uk] #brand:before,html[lang=uk] #brand:after{display:none}}
+@media(max-width:309px){html[lang=uk] header .brand{padding-inline:2px;--space119:35px}html[lang=uk] header .brand b{letter-spacing:.08em}}
+#net67 .netHelp119{display:flex;align-items:center;width:max-content;margin:0 0 6px auto;position:relative;z-index:2}
+#net67 .netHelp119 #leave67{margin:0;min-height:40px;padding:6px 8px}
+#net67 .netHelp119 #askOnline119{margin:0;min-height:40px;width:40px;padding:0;border:none;background:none;box-shadow:none;color:var(--glint140)}
+#askOnline119:before,#ask119:before{content:"?";display:grid;place-items:center;width:22px;height:22px;margin:auto;border:1.7px solid currentColor;border-radius:50%;font:600 16px/1 Georgia,serif;letter-spacing:0}
+#main64 #hub64 button.guide119{display:block;width:100%;margin:14px 0 0;padding:13px;color:var(--glint140);background:none;border:1px solid var(--line72)}
+#handbook119[open]{display:flex;flex-direction:column;width:min(94%,500px);height:min(86dvh,690px);max-height:92dvh;padding:0;overflow:hidden;text-align:left}
+#handbook119>div{margin:0;padding-inline:clamp(12px,3.5vw,18px)}
+#handbook119 .guideHead119{padding-block:9px 13px;background:color-mix(in srgb,var(--base140) 40%,transparent);border-bottom:1px solid var(--line72)}
+#handbook119 .guideHead119>div{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0 0 8px}
+#guideTitle119{font:600 21px Georgia,serif;color:var(--glint140);margin:0}
+#handbook119 #guideClose119{width:auto;min-height:42px;margin:0;padding:6px 9px;color:var(--glint140);font-size:14px;white-space:nowrap;background:none;border:none;box-shadow:none}
+#guideSearch119{width:100%;max-width:100%;min-height:44px;background:var(--base140);color:inherit;border:1px solid var(--edge140);border-radius:10px;padding:8px 11px;font:16px system-ui}
+#guideSearch119::placeholder{color:var(--muted)}
+#guideBody119{flex:1;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding-block:0 14px}
+#guideBody119 h4{color:var(--edge140);font-size:12px;letter-spacing:1.3px;text-transform:uppercase;margin:16px 0 8px}
+#handbook119 #guideBody119 :is(button,summary){display:flex;align-items:center;justify-content:space-between;text-align:left;gap:9px;width:100%;min-height:46px;padding:10px 4px;line-height:1.4;font-weight:500;font-size:16px;cursor:pointer;color:inherit;border:0;box-shadow:none;background:none;margin:0}
+#handbook119 #guideBody119 button{border-radius:0;border-bottom:1px solid var(--line72);background-color:transparent}
+#handbook119 #guideBody119 button.all119{color:var(--glint140);margin-top:5px}
+#guideBody119 span{color:var(--edge140);white-space:pre}
+#guideBody119 details{border:1px solid var(--line72);border-radius:11px;padding:0 9px;background:color-mix(in srgb,var(--base140) 40%,transparent);margin:6px 0}
+#guideBody119 details[open]{border-color:var(--edge140);padding-bottom:4px}
+#guideBody119 summary::-webkit-details-marker{display:none}
+#guideBody119 summary:after{content:"+";color:var(--glint140);font-size:20px}
+#handbook119 #guideBody119 details[open] summary{color:var(--glint140);font-weight:600;padding-bottom:3px}
+#guideBody119 details[open] summary:after{content:"−"}
+#guideBody119 p{white-space:pre-line;text-align:left;color:inherit;margin:4px 4px 10px;font:15px/1.47 system-ui,sans-serif}
+#guideBody119 details p+p{border-top:1px solid var(--line72);padding-top:8px;color:var(--muted)}
+@media(max-height:449px){#handbook119[open]{height:96dvh;max-height:96dvh}#handbook119 .guideHead119{padding-block:0 6px}#handbook119 .guideHead119>div{margin:0}}
 </style>
 
-<header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
-<div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.18.0 · Online + Offline</small></dialog>
+<header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
+<div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.19.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
-<dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
+<dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
 <dialog id="fields"></dialog><dialog id="tabletop"></dialog>
+<dialog id="handbook119" aria-labelledby="guideTitle119">
+ <div class="guideHead119">
+  <div><h2 id="guideTitle119">Довідник</h2><button type="button" id="guideClose119" autofocus>Закрити ×</button></div>
+  <input id="guideSearch119" type="search" placeholder="Пошук у довіднику" aria-label="Пошук у довіднику" autocomplete="off" maxlength="64" enterkeyhint="search">
+ </div>
+ <div id="guideBody119"></div>
+</dialog>
 <script>
 const $=id=>document.getElementById(id),actions=$('actions'),panel=$('crew'),dialog=document.querySelector('dialog')
 const hour79=()=>guard79?new Date(Date.now()).getUTCHours():new Date(Date.now()).getHours()
@@ -1978,7 +2131,7 @@ if(!Number.isInteger(s.oldStep64)||s.oldStep64!==s.l)s.oldStep64=0
 const ranks=[["Крестьянин", "Странник", "Искатель приключений", "Наёмник", "Оруженосец", "Воин", "Ветеран", "Дружинник", "Рыцарь", "Рыцарь короны", "Барон", "Виконт", "Граф", "Маркиз", "Герцог", "Князь", "Великий князь", "Король", "Император", "Властелин земель", "Герой", "Драконоборец", "Великий драконоборец", "Живая легенда", "Бессмертный", "Избранник богов", "Полубог", "Небожитель", "Архонт", "Бог"], ["Селянин", "Мандрівник", "Шукач пригод", "Найманець", "Зброєносець", "Воїн", "Ветеран", "Дружинник", "Лицар", "Лицар корони", "Барон", "Віконт", "Граф", "Маркіз", "Герцог", "Князь", "Великий князь", "Король", "Імператор", "Володар земель", "Герой", "Драконоборець", "Великий драконоборець", "Жива легенда", "Безсмертний", "Обранець богів", "Напівбог", "Небожитель", "Архонт", "Бог"], ["Peasant", "Wayfarer", "Adventurer", "Mercenary", "Squire", "Warrior", "Veteran", "Retainer", "Knight", "Crown Knight", "Baron", "Viscount", "Count", "Marquess", "Duke", "Prince", "Grand Prince", "King", "Emperor", "Lord of the Lands", "Hero", "Dragonslayer", "Grand Dragonslayer", "Living Legend", "Immortal", "Chosen of the Gods", "Demigod", "Celestial", "Archon", "God"], ["Chłop", "Wędrowiec", "Poszukiwacz przygód", "Najemnik", "Giermek", "Wojownik", "Weteran", "Drużynnik", "Rycerz", "Rycerz Korony", "Baron", "Wicehrabia", "Hrabia", "Markiz", "Książę", "Kniaź", "Wielki książę", "Król", "Cesarz", "Władca ziem", "Bohater", "Pogromca smoków", "Wielki pogromca smoków", "Żywa legenda", "Nieśmiertelny", "Wybraniec bogów", "Półbóg", "Niebianin", "Archont", "Bóg"], ["Bauer", "Wanderer", "Abenteurer", "Söldner", "Knappe", "Krieger", "Veteran", "Gefolgsmann", "Ritter", "Kronritter", "Baron", "Vizegraf", "Graf", "Markgraf", "Herzog", "Fürst", "Großfürst", "König", "Kaiser", "Landesherr", "Held", "Drachentöter", "Großer Drachentöter", "Lebende Legende", "Unsterblicher", "Auserwählter der Götter", "Halbgott", "Himmlischer", "Archon", "Gott"]];Object.assign(D,{armor:['Купить броню','Купити броню','Buy armor','Kup zbroję','Rüstung kaufen'],magic:['Магия','Магія','Magic','Magia','Magie'],bank:['Банк: вклад','Банк: внесок','Bank: deposit','Bank: wpłata','Bank: Einzahlung'],withdraw:['Снять золото','Зняти золото','Withdraw','Wypłata','Abheben'],quest:['Задание: 5 побед','Завдання: 5 перемог','Quest: 5 victories','Misja: 5 zwycięstw','Auftrag: 5 Siege'],reward:['Награда получена','Нагороду отримано','Reward claimed','Nagroda odebrana','Belohnung erhalten'],event:['Ты нашёл клад!','Ти знайшов скарб!','You found treasure!','Znaleziono skarb!','Schatz gefunden!'],race:['Раса','Раса','Race','Rasa','Volk'],human:['Человек','Людина','Human','Człowiek','Mensch'],elf:['Эльф','Ельф','Elf','Elf','Elf'],dwarf:['Гном','Гном','Dwarf','Krasnolud','Zwerg'],flee:['Бежать','Втікти','Flee','Uciekaj','Fliehen'],escaped:['Ты отступил','Ти відступив','You retreated','Odwrót','Rückzug']});Object.assign(D,{
  warrior:['Воин','Воїн','Warrior','Wojownik','Krieger'],mage:['Маг','Маг','Mage','Mag','Magier'],rogue:['Разбойник','Розбійник','Rogue','Łotrzyk','Schurke'],cls:['Класс','Клас','Class','Klasa','Klasse'],potion:['Зелье лечения','Зілля лікування','Healing potion','Mikstura leczenia','Heiltrank'],buyPotion:['Купить зелье','Купити зілля','Buy potion','Kup miksturę','Trank kaufen'],dungeon:['Подземелье','Підземелля','Dungeon','Loch','Verlies'],wolf:['Волк','Вовк','Wolf','Wilk','Wolf'],goblin:['Гоблин','Гоблін','Goblin','Goblin','Goblin'],skeleton:['Скелет','Скелет','Skeleton','Szkielet','Skelett'],ogre:['Огр','Огр','Ogre','Ogr','Oger'],fire:['Огненный шар','Вогняна куля','Fireball','Kula ognia','Feuerball'],shield:['Магический щит','Магічний щит','Magic shield','Magiczna tarcza','Magieschild'],shrine:['Ты нашёл древний алтарь. Магия восстановлена.','Ти знайшов древній вівтар. Магію відновлено.','An ancient shrine restores your magic.','Starożytny ołtarz odnawia magię.','Ein alter Schrein erneuert deine Magie.'],loot:['Найдено зелье!','Знайдено зілля!','Potion found!','Znaleziono miksturę!','Trank gefunden!'],inventory:['Инвентарь','Інвентар','Inventory','Ekwipunek','Inventar']});s.c=s.c??0;s.p=s.p??0;s.guard=s.guard??0;
 Object.assign(D,{
- turns:['Походы','Походи','Turns','Wyprawy','Ausflüge'],day:['Новый день через','Новий день через','New day in','Nowy dzień za','Neuer Tag in'],town:['Город','Місто','Town','Miasto','Stadt'],area:['Земли','Землі','Lands','Karte','Gebiete'],a0:['Окрестности','Околиці','Outskirts','Okolice','Umland'],a1:['Темный лес','Темний ліс','Dark forest','Ciemny las','Dunkelwald'],a2:['Болота','Болота','Swamps','Bagna','Sümpfe'],a3:['Руины','Руїни','Ruins','Ruiny','Ruinen'],a4:['Горы дракона','Гори дракона','Dragon mountains','Góry smoka','Drachenberge'],own:['Открыть таверну','Відкрити таверну','Open tavern','Otwórz karczmę','Taverne eröffnen'],upgrade:['Улучшить таверну','Покращити таверну','Upgrade tavern','Ulepsz karczmę','Taverne verbessern'],collect:['Забрать прибыль','Забрати прибуток','Collect profit','Odbierz zysk','Gewinn abholen'],sim:['Таверна (гости NPC)','Таверна (гості NPC)','Tavern (NPC guests)','Karczma (goście NPC)','Taverne (NPC-Gäste)'],rest:['Нет походов. Жди нового дня.','Немає походів. Чекай нового дня.','No turns. Wait for a new day.','Brak wypraw. Czekaj na nowy dzień.','Keine Ausflüge. Warte auf den neuen Tag.']});
+ turns:['Походы','Походи','Turns','Wyprawy','Ausflüge'],day:['Новый день через','Новий день через','New day in','Nowy dzień za','Neuer Tag in'],town:['Город','Місто','Town','Miasto','Stadt'],area:['Земли','Землі','Lands','Karte','Gebiete'],a0:['Окрестности','Околиці','Outskirts','Okolice','Umland'],a1:['Темный лес','Темний ліс','Dark forest','Ciemny las','Dunkelwald'],a2:['Болота','Болота','Swamps','Bagna','Sümpfe'],a3:['Руины','Руїни','Ruins','Ruiny','Ruinen'],a4:['Горы дракона','Гори дракона','Dragon mountains','Góry smoka','Drachenberge'],own:['Открыть личную таверну','Відкрити особисту таверну','Open a personal inn','Otwórz prywatną karczmę','Privates Gasthaus eröffnen'],upgrade:['Улучшить таверну','Покращити таверну','Upgrade tavern','Ulepsz karczmę','Taverne verbessern'],collect:['Забрать прибыль','Забрати прибуток','Collect profit','Odbierz zysk','Gewinn abholen'],sim:['Таверна (гости NPC)','Таверна (гості NPC)','Tavern (NPC guests)','Karczma (goście NPC)','Taverne (NPC-Gäste)'],rest:['Нет походов. Жди нового дня.','Немає походів. Чекай нового дня.','No turns. Wait for a new day.','Brak wypraw. Czekaj na nowy dzień.','Keine Ausflüge. Warte auf den neuen Tag.']});
 // Economy, tickets, encounters and worker settlements stay on the original day.
 const period=14400000,turnPeriod164=90*60000,turnBatch164=15,turnCap164=60
 function normalizeTurns77(hero,now=Date.now()){
@@ -3024,7 +3177,7 @@ function expeditions(){
  // A single long dispatch needs fewer supplies than four separate half-hour trips.
  const cost=mins===120?2:1
  const supplied=mins>=30&&food113()>0
- add('🌲 '+mins+' min · −'+cost+' ⬡ → '+(supplied?100:Math.round(Math.min(.95,.75+h.lv*.025)*100))+'% · +'+expeditionPay(mins,h.lv)+' ⬡'+(supplied?' · '+t('provisions113')+' −1 · +3 XP · '+t('dust')+' +1':''),()=>{
+ add('🌲 '+mins+(+L.value===1?' хв':' min')+' · −'+cost+' ⬡ → '+(supplied?100:Math.round(Math.min(.95,.75+h.lv*.025)*100))+'% · +'+expeditionPay(mins,h.lv)+' ⬡'+(supplied?' · '+t('provisions113')+' −1 · +3 XP · '+t('dust')+' +1':''),()=>{
  if(h.trip||onWagon(h)||h===companion57()||s.g<cost)return
  if(supplied){if(!food113())return;s.rations113--}
  expanded60=-1;s.g-=cost;h.trip={end:Date.now()+mins*60000,mins,roll:Math.random(),done:false}
@@ -3354,7 +3507,7 @@ function drawMap(){
  }
  if(chosen&&info.children[2]?.after)info.children[2].after(start);else info.append(start);box.append(info);actions.append(box)
 }
-const descriptions={square:['На площади шумят торговцы. Из таверны доносится смех, а глашатай объявляет новый конкурс.','На площі гомонять торговці. З таверни чути сміх, а глашатай оголошує конкурс.','Merchants crowd the square. Laughter spills from the tavern.','Na placu gwar kupców.','Händler beleben den Platz.'],tavern:['Здесь можно отдохнуть или открыть собственную таверну.','Тут можна відпочити або відкрити власну таверну.','Rest here or open your own tavern.','Odpocznij lub otwórz karczmę.','Raste oder eröffne ein Gasthaus.'],wild:['За воротами начинаются лесные тропы и опасные приключения.','За воротами починаються лісові стежки та пригоди.','Forest trails and adventures await beyond the gates.','Za bramą czekają przygody.','Hinter dem Tor warten Abenteuer.'],market:['Торговцы предлагают оружие, броню и зелья.','Торговці пропонують зброю, броню та зілля.','Merchants offer weapons, armor and potions.','Kupcy oferują broń i mikstury.','Händler bieten Waffen und Tränke.'],forge:['У горна звенит молот. Здесь можно освоить ремесло.','Біля горна дзвенить молот. Тут можна освоїти ремесло.','A hammer rings at the forge. Learn the trade here.','W kuźni dźwięczy młot.','In der Schmiede klingt der Hammer.'],estate:['Здесь находятся ваши владения и хозяйство.','Тут розташовані ваші володіння та господарство.','Manage your property and farm here.','Zarządzaj posiadłością.','Verwalte deinen Besitz.'],travel:['Выберите направление путешествия.','Оберіть напрямок подорожі.','Choose your destination.','Wybierz cel podróży.','Wähle dein Reiseziel.']};
+const descriptions={square:['На площади шумят торговцы. Из таверны доносится смех, а глашатай объявляет новый конкурс.','На площі гомонять торговці. З таверни чути сміх, а глашатай оголошує конкурс.','Merchants crowd the square. Laughter spills from the tavern.','Na placu gwar kupców.','Händler beleben den Platz.'],tavern:['Восстанови здоровье и ману. В разделе «Разговоры» тебя ждут горожане.','Віднови здоров’я й ману. У «Розмовах» на тебе чекають містяни.','Restore health and mana. Meet the locals in Stories.','Odzyskaj zdrowie i manę. Mieszkańcy czekają w zakładce Rozmowy.','Erhole dich und triff die Stadtbewohner unter Gespräche.'],wild:['За воротами начинаются лесные тропы и опасные приключения.','За воротами починаються лісові стежки та пригоди.','Forest trails and adventures await beyond the gates.','Za bramą czekają przygody.','Hinter dem Tor warten Abenteuer.'],market:['Торговцы предлагают оружие, броню и зелья.','Торговці пропонують зброю, броню та зілля.','Merchants offer weapons, armor and potions.','Kupcy oferują broń i mikstury.','Händler bieten Waffen und Tränke.'],forge:['У горна звенит молот. Здесь можно освоить ремесло.','Біля горна дзвенить молот. Тут можна освоїти ремесло.','A hammer rings at the forge. Learn the trade here.','W kuźni dźwięczy młot.','In der Schmiede klingt der Hammer.'],estate:['Здесь находятся ваши владения и хозяйство.','Тут розташовані ваші володіння та господарство.','Manage your property and farm here.','Zarządzaj posiadłością.','Verwalte deinen Besitz.'],travel:['Выберите направление путешествия.','Оберіть напрямок подорожі.','Choose your destination.','Wybierz cel podróży.','Wähle dein Reiseziel.']};
 for(let line of `hero|Герой|Герой|Hero|Bohater|Held
 square|Площадь|Площа|Square|Plac|Platz
 bag|Вещи|Речі|Items|Rzeczy|Dinge
@@ -3410,7 +3563,7 @@ const line=(label,val)=>actions.insertAdjacentHTML('beforeend','<div class="line
 const heading=k=>'<h3>'+t(k)+'</h3>'
 for(const record of `tips|Подсказки|Підказки|Hints|Wskazówki|Hinweise
 supper|Обед путника|Обід мандрівника|Traveller’s lunch|Obiad podróżnika|Wandermahl
-mealHint|Сегодня в таверне есть бесплатный обед. Он вернёт 3 похода.|Сьогодні в таверні є безкоштовний обід. Він поверне 3 походи.|A free meal at the inn restores 3 turns today.|Darmowy obiad w karczmie przywróci dziś 3 tury.|Eine kostenlose Mahlzeit im Gasthaus gibt heute 3 Züge zurück.
+mealHint|Бесплатный обед вернёт 3 похода.|Безкоштовний обід поверне 3 походи.|A free meal restores 3 turns.|Darmowy obiad przywraca 3 wyprawy.|Ein kostenloses Essen bringt 3 Züge.
 goLight|Зажги огонь и забери награду за главу.|Запали вогонь і забери нагороду за розділ.|Light the beacon and collect your chapter reward.|Rozpal ogień i odbierz nagrodę.|Entzünde das Feuer und hol die Belohnung.
 goTrain|Опыта достаточно. Победи наставника, чтобы повысить уровень.|Досвіду достатньо. Здолай наставника, щоб підняти рівень.|You have enough XP. Defeat the mentor to level up.|Masz dość XP. Pokonaj mistrza, by awansować.|Du hast genug EP. Besiege den Meister für den Aufstieg.
 goHeal|Мало здоровья. Перед боем лучше отдохнуть.|Здоров’я мало. Перед боєм краще відпочити.|Low health. Rest before fighting.|Mało zdrowia. Odpocznij przed walką.|Wenig Leben. Ruhe dich vor dem Kampf aus.
@@ -4504,7 +4657,7 @@ wyrm2|Терновник|Терен|Briar|Cierń|Dorn
 warn0|Пламя • +55% урона. Подними щит.|Полум’я • +55% шкоди. Підніми щит.|Flame • +55% damage. Raise a shield.|Ogień • +55% obrażeń. Unieś tarczę.|Feuer • +55% Schaden. Schild heben.
 warn1|Стужа • потеря 1 MP. Щит спасёт ману.|Мороз • втрата 1 MP. Щит збереже ману.|Frost • lose 1 MP unless shielded.|Mróz • tracisz 1 MP bez tarczy.|Frost • ohne Schild verlierst du 1 MP.
 warn2|Корни лечат дракона. Атакуй огнём.|Коріння лікує дракона. Атакуй вогнем.|Roots heal the dragon. Use fire.|Korzenie leczą smoka. Użyj ognia.|Wurzeln heilen den Drachen. Nutze Feuer.
-perk0|Сонная сова • +35 HP за 3 ⬡|Сонна сова • +35 HP за 3 ⬡|Sleepy Owl • +35 HP for 3 ⬡|Senna Sowa • +35 HP za 3 ⬡|Schlafende Eule • +35 HP für 3 ⬡
+perk0|Отдых • до +35 HP|Відпочинок • до +35 HP|Rest • up to +35 HP|Odpoczynek • do +35 HP|Erholung • bis zu +35 HP
 perk1|Кузница • +3 ⬡ за работу|Кузня • +3 ⬡ за роботу|Forge • +3 ⬡ per job|Kuźnia • +3 ⬡ za pracę|Schmiede • +3 ⬡ je Auftrag
 perk2|Охота • двойная плата|Полювання • подвійна плата|Hunt • double pay|Polowanie • podwójna zapłata|Jagd • doppelter Lohn
 perk3|Подземелье • +25% XP|Підземелля • +25% XP|Dungeon • +25% XP|Lochy • +25% XP|Verlies • +25% XP
@@ -4827,7 +4980,9 @@ function archive16(card,a){
 }
 
 function saga(){
+ const story119=actions.children.length
  journal16()
+ group119(story119,'story')
  const n=s.beacons,here=n===s.zone
  if(s.k>=200){finale78();if(n>=5){chronicle65(actions,false);return}}
  if(n>=5){
@@ -5104,19 +5259,26 @@ function guildJob117(i){
  }else step((i===3?u('Продати фібулу','Sell brooch'):title)+' +'+(pay+(i===3?3:5))+' ⬡',()=>finish(pay+(i===3?3:5)))
 }
 function guildHall(){
+ const start119=actions.children.length
  clanHall()
+ group119(start119,'clan')
  actions.insertAdjacentHTML('beforeend','<p>'+t('joinInfo')+'</p>')
  if(s.club>=0){
  line(t('club'+s.club),guildDesc(s.club))
  guildJob117(s.club)
  line(t('level')+' '+guildLv(s.club),s.clubXP[s.club]===40?'MAX':s.clubXP[s.club]%10+'/10 XP')
  }
+ const joins119=actions.children.length
+ if(s.club>=0&&reached64(gate64.seals)&&s.clubDay!==s.day&&typeof HTMLDetailsElement!=='undefined')actions.insertAdjacentHTML('beforeend','<small class=wide>'+t('joinInfo')+'</small>')
  if(reached64(gate64.seals)&&s.clubDay!==s.day)for(let i=0;i<5;i++)if(i!==s.club){
  b('club'+i,()=>{if(s.clubDay===s.day)return;s.club=i;s.clubDay=s.day;s.detail=guildDesc(i)},false,' · '+guildDesc(i))
  }
+ if(s.club>=0)group119(joins119,'change')
+ const fame119=actions.children.length
  actions.insertAdjacentHTML('beforeend',heading('cityRep'))
  for(let i=0;i<5;i++)if(i===s.zone||s.visited.includes(i)||s.cityScore[i])line(cities[i][+L.value],s.cityScore[i]+' · +'+Math.min(5,Math.floor(s.cityScore[i]/10))+' ⬡')
  actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('cityHelp')+'</small>')
+ group119(fame119,'city')
 }
 function enterRing(cup){
  if(s.e||s.dead||!access64('ring')||s.room!=='ring'||(cup?s.cupDone||s.ringWins<3:s.ringUsed>=3))return
@@ -6049,7 +6211,7 @@ function rewards75(k){
  if(hireWins118.indexOf(k)>0)items.push(pt57('hire')+' ×'+(hireWins118.indexOf(k)+1))
  if(rarityWins118.indexOf(k)>0)items.push(t('petList')+' · '+petQuality118(k))
  if(i>0&&visualRanks111.includes(i))items.push(t('armory')+' · '+words('Новый облик','Новий вигляд','New look','Nowy wygląd','Neuer Look'))
- if(inns64.slice(1).includes(k))items.push(t('tavern')+' ×'+(inns64.indexOf(k)+1))
+ if(inns64.slice(1).includes(k))items.push(t('inn119')+' ×'+(inns64.indexOf(k)+1))
  return items.join(' · ')
 }
 
@@ -6078,6 +6240,7 @@ function notes62(){
   link.onclick=()=>{if(s.place==='tasks')followPage('crew')}
  }
  actions.append(history)
+ const local119=actions.children.length
  const job=activeJob()
  if(job||access64('locals')||!started())actions.insertAdjacentHTML('beforeend','<h3>'+text62('local')+'</h3>')
  if(job){
@@ -6101,6 +6264,7 @@ function notes62(){
  })
  if(!count&&!job&&started()&&access64('locals'))row('square',text62('noJobs'))
  else if(!count&&!job&&!started())actions.insertAdjacentHTML('beforeend','<p>'+t('firstSteps')+'</p>')
+ group119(local119,'local')
 }
 const already62=()=>s.beaconTrade?.[s.zone]===s.day
 // City affairs live inside the inn. One outstanding story per city.
@@ -6330,7 +6494,8 @@ function atmosphere62(){
  soundLabel62();mix62()
 }
 
-D.tavern=['Таверна','Таверна','Inn','Karczma','Taverne']
+D.inn119=['Таверна','Таверна','Inn','Karczma','Taverne']
+D.tavern=['Отдых','Відпочинок','Rest','Odpoczynek','Erholung']
 D.tasks=labels62.log
 D.trade=labels62.shops
 D.wild=labels62.trail
@@ -6713,6 +6878,12 @@ function openProject64(){
 }
 const chapterNames64=()=>[t('adventure'),t('life'),t('estate'),u64('people'),text62('log')]
 function book64(host,create){
+ if(+L.value===1&&typeof HTMLDialogElement!=='undefined'&&typeof openGuide119==='function'){
+  const trigger=create(host,'button',u64('book'),'guide119')
+  trigger.setAttribute('aria-haspopup','dialog')
+  trigger.addEventListener('click',()=>openGuide119())
+  return
+ }
  const box=create(host,'details','','hand64')
  box.open=bookOpen64
  box.ontoggle=()=>{
@@ -6733,7 +6904,7 @@ function book64(host,create){
  const costs=[
  t('forest')+' · 1 '+t('turns')+' · '+t('level')+' '+(1+3*s.zone)+'\n'+t('dungeon')+' · '+rank64(2)+' · '+t('level')+' '+vaultGate(s.zone)+'\n'+u64('north')+'\n'+t('ring')+' · '+rank64(2),
  t('work')+' · +'+workPay()+' ⬡\n'+t('cheap')+' · '+basicPrice169()+' ⬡ · +'+(s.zone?25:35)+' HP\n'+t('royal')+' · 5 ⬡ · HP + MP',
- [80,250,1000].map((v,i)=>t(props[i+1])+' · '+v+' ⬡ · '+rank64(gate64[props[i+1]])).join('\n')+'\n'+openingPrices.map((v,i)=>t('tavern')+' '+(i+1)+' · '+v+' ⬡ · '+rank64(inns64[i])).join('\n')+'\n'+cv('title')+' · '+wagonPrice.join(' / ')+' ⬡ · '+rank64(gate64.wagon),
+ [80,250,1000].map((v,i)=>t(props[i+1])+' · '+v+' ⬡ · '+rank64(gate64[props[i+1]])).join('\n')+'\n'+openingPrices.map((v,i)=>t('inn119')+' '+(i+1)+' · '+v+' ⬡ · '+rank64(inns64[i])).join('\n')+'\n'+cv('title')+' · '+wagonPrice.join(' / ')+' ⬡ · '+rank64(gate64.wagon),
  pt57('hire')+' · 30 ⬡ · '+rank64(gate64.hire)+'\n'+t('seals')+' · '+rank64(gate64.seals)+'\n'+t('clanStart')+' · '+rank64(gate64.clan),
  u64('sites')+'\n'+cities.map((a,i)=>a[+L.value]+' · '+text62(i<s.beacons?'lit':'dim')+' · '+rank64(districtRanks64[i])).join('\n')
  ]
@@ -6742,6 +6913,8 @@ function book64(host,create){
 }
 // Keep actions in their original parent so stale click and navigation guards still apply.
 const labels74={
+ directory:['Таверны игроков','Таверни гравців','Player inns','Karczmy graczy','Gasthäuser der Spieler'],
+ instant:['Мгновенный эффект','Миттєва дія','Instant effect','Efekt natychmiastowy','Sofortige Wirkung'],
  rest:['Отдых','Відпочинок','Rest','Odpoczynek','Erholung'],
  stories:['Вести','Розмови','Stories','Rozmowy','Gespräche'],
  owner:['Моя таверна','Моя таверна','My inn','Moja karczma','Mein Gasthaus'],
@@ -6808,7 +6981,7 @@ function stay74(id,label,effect,price,run,unneeded){
  b(id,run,s.g<price)
  const btn=actions.lastChild
  btn.className='wide stay74';btn.hidden=false
- btn.innerHTML='<span><b>'+ui74(label)+'</b><small>'+t(id)+' · '+effect+'</small></span><strong>'+price+' ⬡</strong>'
+ btn.innerHTML='<span><b>'+ui74(label)+'</b><small>'+effect+'</small></span><strong>'+price+' ⬡</strong>'
  if(btn.disabled)btn.insertAdjacentHTML('beforeend','<small>'+words('Не хватает','Бракує','Need','Brakuje','Fehlt')+' '+(price-s.g)+' ⬡</small>')
 }
 
@@ -6839,7 +7012,7 @@ function hub64(){
  el.innerHTML=icon(key==='bazaar114'?'trade':key)
  const text=create(el,'span','')
  create(text,'b',label)
- const detail=recommended?suggest.label:key==='bazaar114'?words('Аукцион · Рейд','Аукціон · Рейд','Auction · Raid','Aukcja · Rajd','Auktion · Raid'):hint
+ const detail=recommended?suggest.label:key==='bazaar114'?words('Работа и торговля','Купити · Продати · Робота','Buy · Sell · Jobs','Praca i handel','Arbeit und Handel'):hint
  if(detail&&detail!==label)create(text,'small',detail.startsWith(label+' · ')?detail.slice(label.length+3):detail)
  create(el,'i','›').setAttribute('aria-hidden','true')
  if(recommended){marked=true;el.dataset.suggest='yes'}
@@ -6855,9 +7028,9 @@ function hub64(){
  if(suggest?.key==='pastime'&&townList.lastChild?.dataset.id==='pastime'){townList.lastChild.dataset.suggest='yes';marked=true}
  }
  if(ready()||s.l===15&&s.turns)entry(townList,'yard',ready()?t('ready'):t('level')+' 15')
- const rest=refillHint()||(!s.road15&&s.turns&&s.k===0?'Пригода без ходів':s.tav&&s.cash?t('collect')+' · '+s.cash+' ⬡':s.h<max()||s.m<3?restLabel67():s.tav?houseName():started()?words('Отдых · Слухи','Відпочинок · Чутки','Rest · Rumors','Odpoczynek · Plotki','Rast · Gerüchte'):'')
- entry(townList,'tavern',rest,t('tavern'),!refillHint()&&s.tav&&s.cash?visitTill74:undefined)
- if(window.Roads||city114)entry(townList,'bazaar114','Торги · Аукціон · Робота · Рейд','Біржа п’яти міст',()=>city114?.()).dataset.city114='yes'
+ const rest=refillHint()||(!s.road15&&s.turns&&s.k===0?'Пригода без ходів':s.tav&&s.cash?t('collect')+' · '+s.cash+' ⬡':s.h<max()||s.m<3?restLabel67():s.tav?shortText(s.house):window.Roads||innDirectory119?ui74('directory'):started()?ui74('stories'):'')
+ entry(townList,'tavern',rest,ui74('rest'),!refillHint()&&s.tav&&s.cash?visitTill74:undefined)
+ if(window.Roads||city114)entry(townList,'bazaar114','Купити · Продати · Робота','Біржа п’яти міст',()=>city114?.()).dataset.city114='yes'
  if(!started()){
  entry(townList,'market',t('weapon')+' · '+t('suit'))
  entry(townList,'forge',t('work')+' × '+s.jobs)
@@ -6879,7 +7052,7 @@ function hub64(){
  const home=s.property?pubText('estateName')||t(s.property===3?'familyKeep':props[s.property]):t('build')+' · '+materials114(projects114[0],80).price+' ⬡'
  entry(outside,'estate',home+(s.k>=10?' · '+t('domain113')+(domainReady113()?' ✓':''):'')+(stock?' · '+t('barn')+' ×'+stock:''))
  }
- if(innCount()>1&&canMap()&&suggest?.key!=='travel')entry(outside,'travel',t('tavern')+' ×'+innCount())
+ if(innCount()>1&&canMap()&&suggest?.key!=='travel')entry(outside,'travel',t('inn119')+' ×'+innCount())
  if(access64('wagon')&&$('wagon58').hidden)entry(townList,'wagon',s.wagonTrip?ui74('route'):ui74('wagon'),cv('title'),openWagon68)
  if(access64('locals')&&(isMarried()||s.children.length)&&suggest?.key!=='hero')entry(outside,'hero',t('hero'),ft('family'),openFamily68)
  if(suggest?.key==='tasks'&&!$('path62').hidden&&$('path62').firstChild?.dataset.id==='saga'){
@@ -6895,8 +7068,11 @@ function hub64(){
  townList.insertBefore?.(el,townList.children[1])
  }
  const tiles=[...Array.from(townList.children),...Array.from(outside.children)].filter(el=>el.dataset.id&&!el.hidden)
- const compact=tiles.filter(el=>el.dataset.suggest!=='yes')
- if(compact.length%2)compact.at(-1).dataset.span116='yes'
+ for(const group of [townList,outside]){
+  const compact=Array.from(group.children).filter(el=>tiles.includes(el)&&el.dataset.suggest!=='yes')
+  if(compact.length%2)compact.at(-1).dataset.span116='yes'
+  if(!compact.length)group.children[0].hidden=true
+ }
  if(outside.children.length===1){outside.hidden=true;menu.dataset.single='yes'}
  book64(host,create)
 }
@@ -7502,6 +7678,11 @@ function dragonFlag115(){
   '<i aria-hidden="true"><svg viewBox="0 0 32 29" fill="currentColor" fill-rule="evenodd"><path d="M16 4L20 8Q26 5 28 0Q29 7 24 11L32 8L26 17L28 18L21 21L20 26L16 29L12 26L11 21L4 18L6 17L0 8L8 11Q3 7 4 0Q6 5 12 8ZM8 13L14 15L14 18L10 17ZM24 13L18 15L18 18L22 17ZM13 22L15 23V25L13 24ZM19 22L17 23V25L19 24Z"/></svg>'+
   '<svg class="score115" viewBox="0 0 '+width+' 24"><text x="50%" y="18" fill="currentColor" text-anchor="middle" font-size="'+size+'"'+fit+'>'+value+'</text></svg></i></div>'
 }
+// Visual sections leave the original action order intact for online replay.
+function group119(start,name){
+ if(typeof HTMLDetailsElement==='undefined')return
+ for(let i=start;i<actions.children.length;i++)actions.children[i].dataset.section119=name
+}
 function hero(){
  const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]
  const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,profileHome116(),petView163[activePet163()],homeTier118(),s.k)
@@ -7529,6 +7710,7 @@ function hero(){
   if(xp.previousElementSibling?.classList.contains('overview112'))xp.previousElementSibling.before(xp)
  }
  identity70()
+ const past119=actions.children.length
  if(s.k)legacy78()
  if(name66()>=0){
  const fame=put65(actions,'details','');fame.className='wide taproom'
@@ -7537,6 +7719,8 @@ function hero(){
  const best=name66()
  put65(fame,'p',best===1?t('buyPotion')+' −1 ⬡':best===0?choice66(0)+' −1 ⬡':choice66(best)+' · '+t('laterDays')+' 1'+(best===3?' · '+t('buyPotion')+' +1 ⬡':''))
  }
+ group119(past119,'legacy')
+ const skills119=actions.children.length
  if(!s.k&&s.l>=4&&s.l<15){
  const journal=barnGroup('training64',u64('progress')+' · '+t('level')+' '+s.l)
  const bits=s.study64?.level===s.l?s.study64.bits:0
@@ -7558,6 +7742,7 @@ function hero(){
  talentTree()
  if(unlockedDepth()&&!pendingTalent()&&!editingPath)
   fold116('talents',firstTalent116,t('talentTree')+' · '+unlockedDepth(),s.talentPaths[s.c].slice(0,unlockedDepth()).map(talentName).join(' · '))
+ group119(skills119,'skills')
  actions.insertAdjacentHTML('beforeend',rankBook(rank))
  const records116=actions.children.length
  if(s.made)line(t('smithJob'),t('starRank'+(s.made-1)))
@@ -7565,12 +7750,14 @@ function hero(){
  if(s.rareCount)line(t('rareMark'),s.rareCount)
  if(activePet163()>=0)line(pubText('nick'+s.familiar)||t('pet'+s.familiar),petText(s.familiar))
  if(actions.children.length>records116+1)fold116('records',records116,words('Достижения','Досягнення','Achievements','Osiągnięcia','Erfolge'))
+ const training119=actions.children.length
  if(hasSex70()||typeof $('create70').showModal==='function'){
   const beforeArt116=actions.children.length
   artProfile()
   if(s.k&&trainedArt())fold116('class',beforeArt116,t('art'+s.c))
  }else optionsRace()
  professions()
+ group119(training119,'skills')
 }
 let bagPage77='gear'
 function bag(){
@@ -7628,8 +7815,8 @@ ticket|Проездные|Квитки|Travel passes|Bilety|Fahrkarten
 road|Первая дорога дня покрыта туманом. Билет или один поход за переезд.|Ранковий туман стелиться дорогою. Переїзд коштує квиток або один похід.|Mist hangs over the road. Each journey costs a pass or one turn.|Mgła na drodze. Podróż kosztuje bilet lub jedną turę.|Nebel liegt auf der Straße. Jede Reise kostet einen Fahrschein oder einen Zug.
 home|Родной город|Рідне місто|Hometown|Rodzinne miasto|Heimatstadt
 practice|Победи наставника дома, чтобы получить уровень. Поражение не отнимает золото.|Перемож наставника вдома, щоб підняти рівень. Поразка не забирає золота.|Win a duel at home to level up. Losing costs no gold.|Wygraj pojedynek w domu, by awansować. Porażka nie kosztuje złota.|Siege daheim für den Aufstieg. Bei Niederlage verlierst du kein Gold.
-cheap|Сонная сова|Сонна сова|Sleepy Owl|Senna Sowa|Schlafende Eule
-royal|Семь свечей|Сім свічок|Seven Candles|Siedem Świec|Sieben Kerzen
+cheap|Короткий отдых|Перепочинок|Short rest|Krótki odpoczynek|Kurze Rast
+royal|Ночлег|Ночівля|Stay overnight|Nocleg|Übernachten
 rate|Цена ночлега|Ціна ночівлі|Room rate|Cena noclegu|Zimmerpreis
 less|Снизить цену|Знизити ціну|Lower price|Obniż cenę|Preis senken
 more|Поднять цену|Підняти ціну|Raise price|Podnieś cenę|Preis erhöhen
@@ -8220,6 +8407,7 @@ function homeEstate(){
   row('land',t('gardenPlot')+' '+s.garden+'/3'+(s.mineLv?' · '+t('pit')+' '+s.mineLv:''))
   actions.lastChild.onclick=()=>{enterRoom68('land')}
  }
+ const goods119=actions.children.length
  barnPanel()
  fieldStock()
  if(s.herbs||s.grain||s.dishes){actions.insertAdjacentHTML('beforeend',heading('pantry'));pantryStock()}
@@ -8228,6 +8416,7 @@ function homeEstate(){
  b('kitchen',()=>{if(s.grain<2)return;s.grain-=2;s.firstGrain=Math.max(0,s.firstGrain-2);s.dishes+=portions;s.detail='+'+portions+' '+t('dishes');practice(2)},s.grain<2,' · 2 '+t('grain')+' → '+portions+' × '+t('dishes'))
  if(s.tav)row('tavern',s.cash?t('collect')+' · '+s.cash+' ⬡':cities[s.inCity][+L.value])
  else if(access64('own')&&openingCost()&&s.g>=openingCost())row('tavern',t('own')+' · '+openingCost()+' ⬡')
+ group119(goods119,'stock')
  personal('pubEstate',t('pubEstate'),[['estateName',t('pubEstate'),28],['motto',t('pubMotto'),70]])
 }
 for(const row of `innOffice|Управление|Керування|Manage inn|Zarządzanie|Verwaltung
@@ -8253,10 +8442,8 @@ inFriend1|Дубок|Дубок|Oak|Dąbek|Eiche
 inFriend2|Финн|Фінн|Finn|Finn|Finn
 inReturn|Каждый приходит раз в час и оставляет 2 ⬡ чаевых.|Кожен приходить раз на годину й залишає 2 ⬡ чайових.|Each visits once an hour and tips 2 ⬡.|Każdy wraca co godzinę i zostawia 2 ⬡ napiwku.|Jeder kommt stündlich und gibt 2 ⬡ Trinkgeld.
 inTip|Чаевые|Чайові|Tips|Napiwki|Trinkgeld
-inRivals|Соседние таверны|Сусідні таверни|Nearby inns|Pobliskie karczmy|Andere Gasthäuser
-inOther0|Рыжий кот|Рудий кіт|Ginger Cat|Rudy Kot|Roter Kater
-inOther1|Два дуба|Два дуби|Two Oaks|Dwa Dęby|Zwei Eichen
-inRules|Соседи меняют цены каждый игровой день. Чем дороже у тебя по сравнению с ними, тем реже заходят гости.|Сусіди змінюють ціни кожного ігрового дня. Що дорожче в тебе порівняно з ними, то рідше заходять гості.|Rivals set rates each game day. Charging more than them reduces visits.|Sąsiedzi zmieniają ceny co dzień gry. Wyższa cena u ciebie zmniejsza liczbę wizyt.|Die Konkurrenz ändert täglich ihre Preise. Höhere Preise als dort senken die Besuchschance.
+inRivals|Спрос сегодня|Попит сьогодні|Demand today|Dzisiejszy popyt|Nachfrage heute
+inRules|Чем выше цена, тем реже заходят гости. Спрос меняется каждый день.|Що вища ціна, то рідше заходять гості. Попит змінюється щодня.|Higher prices attract fewer guests. Demand changes daily.|Wyższe ceny przyciągają mniej gości. Popyt zmienia się codziennie.|Bei höheren Preisen kommen weniger Gäste. Die Nachfrage ändert sich täglich.
 inFee|Расход на гостя|Витрати на гостя|Cost per guest|Koszt na gościa|Kosten pro Gast
 inFood|Гости заказывают блюдо, пока есть порции. Готовь во владениях.|Гості замовляють страву, доки є порції. Готуй у маєтку.|Guests buy meals while supplies last. Cook at your estate.|Goście jedzą, dopóki są porcje. Gotuj w posiadłości.|Gäste essen, solange der Vorrat reicht. Koch auf dem Anwesen.`.split('\n')){
  const [k,...v]=row.split('|');D[k]=v
@@ -8637,10 +8824,10 @@ function contested(day,chance){
  return false
 }
 function rivalsPanel(){
- const prices=[s.rate,...rivalRates(s.day)],pool=rivalBook(s.day),total=pool.reduce((v,n)=>v+n,0)
+ const pool=rivalBook(s.day),total=pool.reduce((v,n)=>v+n,0)
  actions.insertAdjacentHTML('beforeend','<h3>'+t('inRivals')+' · '+marketName(s.inCity)+'</h3>')
  if(fairCity()===s.inCity)actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('innCrowd')+'</small>')
- const rows=pool.map((n,i)=>'<div class="raceLine"><span>'+(i?t('inOther'+(i-1)):houseName())+'</span><span>'+prices[i]+' ⬡</span>'+(total?'<b>'+n+'</b><progress value="'+n+'" max="'+total+'"></progress>':'')+'</div>').join('')
+ const rows='<div class="raceLine"><span>'+houseName()+'</span><span>'+s.rate+' ⬡</span>'+(total?'<b>'+pool[0]+'/'+total+'</b><progress value="'+pool[0]+'" max="'+total+'"></progress>':'')+'</div>'
  actions.insertAdjacentHTML('beforeend','<section class="wide innRace">'+(total?'<small>'+t('innContest')+' · '+total+'</small>':'')+rows+(total?'<small>'+t('innWalk')+'</small>':'')+'</section>')
 }
 const rivalRates=day=>[4+day%4,8+(day*3+1)%5]
@@ -8665,8 +8852,7 @@ function innAction(id,title,detail,tile,price,apply){
  }
  actions.append(el)
 }
-for(const rec of `pubBoard|Таверны города|Таверни міста|Local inns|Miejscowe karczmy|Gasthäuser
-pubName|Название таверны|Назва таверни|Inn name|Nazwa karczmy|Name des Gasthauses
+for(const rec of `pubName|Название таверны|Назва таверни|Inn name|Nazwa karczmy|Name des Gasthauses
 pubBio|История|Історія|Story|Historia|Geschichte
 pubSign|Вывеска|Вивіска|Sign|Szyld|Schild
 pubHost|Хозяин|Власник|Owner|Gospodarz|Wirt
@@ -8684,8 +8870,6 @@ pubNick|Дать кличку|Дати кличку|Name pet|Nadaj imię|Tier be
 pubEstate|Название владения|Назва маєтку|Estate name|Nazwa majątku|Gutsname
 pubMotto|Девиз|Девіз|Motto|Motto|Wahlspruch
 pubForge|Дать имя изделию|Дати назву виробу|Name your work|Nazwij wyrób|Werk benennen
-pubA|Кот не ловит мышей. Он проверяет, все ли заплатили.|Кіт не ловить мишей. Він перевіряє, чи всі заплатили.|The cat ignores mice. He checks who paid.|Kot nie łapie myszy. Sprawdza rachunki.|Der Kater fängt keine Mäuse. Er prüft die Rechnungen.
-pubB|Под первым дубом клянутся вернуться. Под вторым вспоминают дорогу домой.|Під першим дубом обіцяють повернутися. Під другим згадують дорогу додому.|Under one oak they promise to return. Under the other they remember the way home.|Pod jednym dębem obiecują wrócić. Pod drugim przypominają sobie drogę do domu.|Unter der ersten Eiche verspricht man wiederzukommen. Unter der zweiten fällt einem der Heimweg ein.
 cup0|Кровь дракона|Кров дракона|Dragon blood|Smocza krew|Drachenblut
 cup1|Гномовка|Гномівка|Dwarven stout|Krasnoludzki stout|Zwergenbräu
 cup2|Мёд богов|Мед богів|Nectar of the gods|Miód bogów|Göttermet
@@ -8733,7 +8917,7 @@ function pubOffer(j){
  return {i,lv:s.tav,name:houseName(),label:pubText('label'+i)||t('cup'+i),host:pubText('host')||t('hero'),story:pubText('bio',180),price:pubCost(i),stars:Math.min(5,1+Math.floor(s.renown/25))}
  }
  const i=localCups[s.zone][j]
- return {i,lv:2+s.zone*2+j*4,name:t('inOther'+j),host:pname(s.zone+j*5),story:t(j?'pubB':'pubA'),label:t('cup'+i),price:pubPrices[i],stars:3+(s.zone+j)%3}
+ return {i,lv:2+s.zone*2+j*4,label:t('cup'+i),price:pubPrices[i]}
 }
 function mayDrink(o){
  if(!o||s.g<o.price||drinksToday().length>=2||drinksToday().includes(o.i))return false
@@ -8761,7 +8945,9 @@ function taproom(){
  const card=document.createElement('div')
  card.className='pubCard cup13'
  const effect=drinkEffect(o.i,o.lv)+(o.i<4?' · '+words('Бои','Бої','Fights','Walki','Kämpfe')+' ×'+drinkLength(o.lv):'')
- card.innerHTML='<strong>'+o.label+'</strong><small>'+effect+'</small><details><summary>'+o.name+' · ★ '+o.stars+'</summary><small>'+o.host+' · '+t('level')+' '+o.lv+'</small>'+(o.story?'<p>'+o.story+'</p>':'')+'</details>'
+ const details=j===2?o.name+' · ★ '+o.stars:t('level')+' '+o.lv
+ const info=j===2?o.host+' · '+t('level')+' '+o.lv:o.i<4?t('pubRun'):ui74('instant')
+ card.innerHTML='<strong>'+o.label+'</strong><small>'+effect+'</small><details><summary>'+details+'</summary><small>'+info+'</small>'+(o.story?'<p>'+o.story+'</p>':'')+'</details>'
  if(mayDrink(o)){
  const el=document.createElement('button'),day=s.day,zone=s.zone
  el.dataset.id='drink'+j;el.textContent=t('pubOrder')+' '+o.price+' ⬡'
@@ -8999,14 +9185,14 @@ liveTip1|Звери у ворот. Одержи две победы в мест�
 liveTip2|За столами хватит места всем. А вот пирогов не хватает.|За столами вистачить місця всім. А ось пирогів бракує.|Plenty of seats, too few pies.|Miejsc wystarczy, ale brakuje ciast.|Genug Plätze, zu wenig Kuchen.
 liveTip3|Трактирщик спрятал сундук под пнём. Только пень убежал… Победи в местном лесу.|Шинкар сховав скриню під пнем. Тільки пень утік… Переможи в місцевому лісі.|The innkeeper hid a chest under a stump. It ran away… Win a local forest fight.|Karczmarz ukrył skarb pod pniem. Pień uciekł… Wygraj w lesie.|Der Wirt vergrub die Truhe unter einem Baumstumpf. Er lief weg… Siege im Stadtwald.
 liveLimit|До конца игрового дня|До кінця ігрового дня|Until the game day ends|Do końca dnia gry|Bis Spieltagsende
-liveHint|Спроси в таверне|Розпитай у таверні|Ask at the inn|Zapytaj w karczmie|Im Gasthaus fragen
+liveHint|Расспроси горожан|Розпитай містян|Ask the locals|Zapytaj mieszkańców|Frag die Einwohner
 liveKeep|Взять плату|Взяти плату|Keep the reward|Weź zapłatę|Lohn nehmen
 liveGive|Отдать городу|Віддати місту|Donate to town|Oddaj miastu|Der Stadt spenden
 liveListen|Узнать тайник|Дізнатися про схованку|Get the clue|Weź wskazówkę|Hinweis holen`.split('\n')){
  const [key,...v]=row.split('|');D[key]=v
 }
-for(const line of `festAsk|Спросить в таверне|Розпитати в таверні|Ask at the inn|Zapytaj w karczmie|Im Gasthaus fragen
-festHeard|Слух из таверны|Чутка з таверни|Tavern rumour|Plotka z karczmy|Gerücht im Gasthaus
+for(const line of `festAsk|Расспросить горожан|Розпитати містян|Ask the locals|Zapytaj mieszkańców|Einwohner fragen
+festHeard|Городской слух|Міська чутка|Town rumour|Miejska plotka|Stadtgerücht
 festRule|Один поиск в день. Со второй попытки|Один пошук на день. З другої спроби|One search per day. Second try|Jedno poszukiwanie dziennie. Druga próba|Eine Suche pro Tag. Zweiter Versuch
 festMiss|Здесь пусто. Осталось одно место.|Тут порожньо. Лишилося одне місце.|Nothing here. One place left.|Tu nic nie ma. Zostało jedno miejsce.|Hier ist nichts. Ein Ort bleibt noch.
 fest0|День пекарей|День пекарів|Bakers’ Day|Dzień Piekarzy|Tag der Bäcker
@@ -9096,7 +9282,7 @@ close|Близкий друг|Близький друг|Close friend|Bliski przy
 chat|Поговорить|Поговорити|Talk|Porozmawiaj|Reden
 give|Подарить|Подарувати|Give|Podaruj|Schenken
 lost|В таверне пропала семейная реликвия. Поможешь найти?|У таверні зникла родинна реліквія. Допоможеш знайти?|A family heirloom went missing at the inn. Will you help?|W karczmie zaginęła rodzinna pamiątka. Pomożesz?|Im Gasthaus ging ein Erbstück verloren. Hilfst du mir?
-look|Найти в таверне|Знайти в таверні|Search the inn|Szukaj w karczmie|Im Gasthaus suchen
+look|Найти в «Разговорах»|Знайти в «Розмовах»|Find in Stories|Znajdź w zakładce Rozmowy|Unter Gespräche finden
 item0|Пряничная форма|Форма для пряників|Gingerbread mould|Forma do pierników|Lebkuchenform
 item1|Серебряный камертон|Срібний камертон|Silver tuning fork|Srebrny kamerton|Silberne Stimmgabel
 item2|Латунный компас|Латунний компас|Brass compass|Mosiężny kompas|Messingkompass
@@ -9787,7 +9973,8 @@ function offerInn(){
  }
  b('own',()=>{
  if(!access64('own')||s.zone!==z||s.inCity!==z||s.tav||s.g<price||openingCost()!==price||s.room)return
- if(!window.confirm(t('own')+' · '+label+'?')){s.msg='tavern';return}
+ const reach=words('Личное заведение не попадёт в общий список.','Особистий заклад не потрапить до списку таверн гравців.','A personal inn stays off the public list.','Prywatna karczma nie pojawi się na liście graczy.','Private Gasthäuser erscheinen nicht in der öffentlichen Liste.')
+ if(!window.confirm(t('own')+' · '+label+'?\n'+reach)){s.msg='tavern';return}
  s.g-=price;Object.assign(s,innSnapshot(null));s.tav=1;s.tavAt=Date.now();news(28);scrollTo(0,0)
  },false,' · '+label)
 }
@@ -9833,7 +10020,7 @@ function showInn(){
  const tier=innTier(s.tav),name=t('innLook'+tier)
  // Center each fifth of the sheet, keeping a small inset above and below.
  bar.style.setProperty('--innY',((tier*102.8+1.4)/414*100)+'%')
- $('over').textContent=city()+' · '+t('level')+' '+s.tav
+ $('over').textContent=(shortText(s.house)||city())+' · '+t('level')+' '+s.tav
  $('title').textContent=s.room?t(s.room):name
 }
 function rooms(){
@@ -9861,6 +10048,13 @@ function rooms(){
   s.g-=price;s.h=Math.min(max(),s.h+gain)
  },gain<=0)
  stay74('royal','sleep','HP + MP · 100%',5,()=>{s.g-=5;s.h=max();s.m=3},full)
+ if(window.Roads||innDirectory119){
+  const list=document.createElement('button')
+  list.type='button';list.className='wide';list.dataset.id='innDirectory119';list.dataset.city114='yes'
+  list.textContent=ui74('directory')+' ›'
+  list.onclick=()=>{if(s.place==='tavern'&&!s.room&&!s.dead&&!s.e&&!moving&&Array.from(actions.children).includes(list))return innDirectory119?.()}
+  actions.append(list)
+ }
  taproom()
  pastimeLink()
  if(!s.tav)offerInn()
@@ -10053,6 +10247,11 @@ function render(){
  forgeTimer63=null
  $('back').disabled=busy||p==='square';$('back').style.visibility=$('back').disabled?'hidden':'visible';$('back').onclick=previousPage
  for(let k of ['back','gear'])$(k).setAttribute('aria-label',t(k==='gear'?'settings':k))
+ if(typeof HTMLDetailsElement!=='undefined'){
+  $('preTitle119').textContent=t('settings')
+  $('filesTitle119').textContent=words('Обновления и копии','Оновлення й копії','Updates and backups','Aktualizacje i kopie','Updates und Sicherungen')
+  $('lang').setAttribute('aria-label',words('Язык','Мова','Language','Język','Sprache'))
+ }
  $('close').textContent=t('close')+' ×';$('toggle').textContent=(art?'✓ ':'○ ')+t('graphics')
  updateHud63()
  const scenes={square:['capital','west','south','north','east'][s.zone],wild:'wild',yard:'yard',estate:'estate',tavern:'tavern',market:'market',forge:'forge',fair:'fair',leisure:'board',tasks:'guild',trade:'trade',banking:'bank',crew:'camp',bag:'bag',hero:'hero',travel:'map'}
@@ -10155,7 +10354,7 @@ function render(){
  if($('fields').open&&openBed===-1)fieldDialog()
  if(p==='square')trail.length=0;scenic();landscape();atmosphere62();blend61();path62();directions();mailHint();festival();residentsUI()
 
- familyUI();pricesUI();wagonUI();hub64();schedule68(frameTime);saveRoads();syncSquare67?.()
+ familyUI();pricesUI();wagonUI();hub64();organize119?.(p,busy);schedule68(frameTime);saveRoads();syncSquare67?.()
  if(pendingBirth75&&!busy&&p==='square'){
   pendingBirth75=false
   if(s.k===200){openPage('tasks');return}
@@ -10263,9 +10462,11 @@ function goldMarket170(){
 
 function market(){
  if(!s.tipsOff&&s.msg==='armory'&&s.l>=4&&s.l<15&&!firstGear169())row('square',t('square'),actions,t('guideContinue'))
+ const trade119=actions.children.length
  trade62()
  if(s.load)cargoMarket()
  sellProduce()
+ group119(trade119,'trade')
  const next=allowedTier()+1
  const goods=['w','a']
  function rowItem(k,n,price,action){
@@ -10289,7 +10490,9 @@ function market(){
  }
  kitPanel180()
  goldMarket170()
+ const cargo119=actions.children.length
  if(!s.load)cargoMarket()
+ group119(cargo119,'trade')
  workshop16()
  if(stage66(s.zone)>0&&s.herbDay66!==s.day&&s.g>=6){
  const z=s.zone
@@ -11014,9 +11217,257 @@ function realm113(){
  }
 }
 
+let innDirectory119
 let city114
+let organize119
 let syncSquare67
 // Optional device session is isolated from the hero and cloud backups.
+// This navigation only filters existing controls. No state or command IDs are saved.
+if(typeof HTMLDetailsElement!=='undefined'&&$('sections119')){
+ let last='',selected=''
+ organize119=(page,busy)=>{
+  const nav=$('sections119'),main=$('main64'),key=busy?'':page+'/'+s.room
+  const entered=key!==last
+  last=key
+  if(entered)selected=''
+  nav.replaceChildren();nav.hidden=true
+  for(const el of main.querySelectorAll('[data-away119]'))el.removeAttribute('data-away119')
+  const items=[...actions.children].filter(el=>!el.hidden)
+  const top=items.map(el=>[el,el.dataset.section119||'main'])
+  const names={main:''}
+  if(busy)return
+  if(page==='banking'){
+   for(const el of items){
+    const op=el.dataset.id
+    if(!['bank','withdraw'].includes(op))continue
+    const amount=el.textContent.split(' · ').at(-1)
+    const caption=op==='bank'?words('Внести','Внести','Deposit','Wpłać','Einzahlen'):words('Снять','Зняти','Withdraw','Wypłać','Abheben')
+    el.textContent=caption+' '+amount.replace(' ⬡','\u00a0⬡')
+   }
+  }else if(page==='hero'){
+   names.main=words('Облик','Образ','Profile','Postać','Profil')
+   names.skills=words('Развитие','Розвиток','Skills','Rozwój','Talente')+(pendingTalent()?' •':'')
+   if(!$('family56').hidden)top.push([$('family56'),'main'])
+   names.legacy=words('Наследие','Спадок','Legacy','Dziedzictwo','Erbe')
+   if(editingPath||(entered&&!familyOpen&&(s.msg==='learned116'||(pendingTalent()&&trail.length&&backTo68()==='square'))))selected='skills'
+  }else if(page==='market'){
+   names.main=words('Покупки','Покупки','Shop','Zakupy','Einkauf')
+   names.trade=words('Торговля в городах','Торгівля в містах','City trade','Handel w miastach','Stadthandel')
+   for(const id of ['market59','wagon58'])if(!$(id).hidden)top.push([$(id),'trade'])
+   if(entered&&(s.load||wagonOpen||pricesOpen||$('wagon58').firstChild?.open))selected='trade'
+  }else if(page==='estate'&&!s.room){
+   names.main=t('estate')
+   names.stock=t('pantry')
+  }else if(page==='crew'){
+   names.main=words('Питомцы','Вихованці','Pets','Zwierzęta','Tiere')
+   names.team=words('Спутники','Супутники','Companions','Drużyna','Gefährten')
+   if(!panel.hidden&&panel.children.length){
+    top.push([panel,'team'])
+    if(entered&&team57().some(x=>x.trip?.done))selected='team'
+   }
+  }else if(page==='tasks'){
+   names.main=words('Цель','Мета','Goal','Cel','Ziel')
+   names.story=words('Сюжет','Сюжет','Story','Fabuła','Story')
+   names.local=words('Поручения','Доручення','Errands','Zlecenia','Aufträge')
+  }else if(page==='leisure'&&s.room==='seals'){
+   names.main=words('Гильдия','Гільдія','Guild','Gildia','Gilde')
+   names.change=words('Сменить','Змінити','Switch','Zmień','Wechsel')
+   names.clan=words('Клан','Клан','Clan','Klan','Clan')
+   names.city=words('Слава','Слава','Fame','Sława','Ruhm')
+  }
+  const groups=Object.keys(names).filter(id=>top.some(row=>row[1]===id))
+  if(groups.length>=2){
+   if(!groups.includes(selected))selected=groups[0]
+   nav.hidden=false
+   nav.setAttribute('aria-label',$('title').textContent)
+   for(const id of groups){
+    const button=document.createElement('button')
+    button.type='button';button.dataset.show119=id
+    button.textContent=names[id]
+    button.onclick=()=>{if(button.isConnected){selected=id;select()}}
+    nav.append(button)
+   }
+  }else selected=groups[0]||'main'
+  function select(){
+   for(const button of nav.children)button.setAttribute('aria-pressed',String(button.dataset.show119===selected))
+   for(const [el,group] of top)el.toggleAttribute('data-away119',group!==selected)
+   // Pair short alternatives, keeping destinations, principal actions and odd rows full width.
+   if(!['banking','wild','hero','estate','leisure','tasks','forge','fair','market','yard','trade','crew'].includes(page))return
+   let pending
+   for(const el of items){
+    if(el.hasAttribute('data-away119'))continue
+    const pair=el.matches('button[data-id]:not(.wide,.row,.listing,.on,.identity70,.familiar,[data-suggest=yes],[data-id=forest],[data-id=work],[data-id=build],[data-id=harvest],[data-id=contract117])')
+    if(!pair){pending=null;continue}
+    el.dataset.width119='full'
+    if(pending){pending.dataset.width119=el.dataset.width119='half';pending=null}
+    else pending=el
+   }
+  }
+  select()
+ }
+}
+
+// The handbook is read-only. It opens above the current game screen or online form.
+function guideTopics119(){
+ const count=milestones[rankIndex()+1],left=count?count-s.k:0
+ const status=count?'Наступне звання — '+titles71()[rankIndex()+1]+'. Потрібно ще перемог над драконами — '+left+'.':'Ти вже маєш найвище звання.'
+ const farm=t('estate'),leisure=t('leisure'),guild=leisure+' → '+t('seals')
+ const hours=period/3600000,minutes=turnPeriod164/60000
+ const start=rankFromWins77(unlocks[s.r]),tier=homeTier118()
+ const target=tier<29?'Далі — «'+dwelling118(tier+1)+'». Потрібне звання «'+titles71()[tier+1]+'» (перемог над драконами — '+milestones[tier+1]+').':'Можна вибрати природу свого світу в поселенні.'
+ const progress=s.l===15?'На 15-му рівні вирушай у Східне місто до дракона.':ready()?'Досвіду вже достатньо. У рідному місті шукай наставника.':'До наступного випробування бракує '+Math.max(0,need()-s.x)+' XP.'
+ const gate=Object.entries(gate64).sort((a,b)=>a[1]-b[1]).map(([k,n])=>(access64(k)?'✓ ':'')+unlockLabel64(k)+' — '+titles71()[milestones.indexOf(n)]+' ('+n+')')
+ return [
+ ['Перші кроки',[
+  ['start','Куди йти з площі?','Відкрий «'+t('wild')+'» → «'+t('forest')+'». Похід коштує один хід. За перемогу отримаєш досвід і золото. Коли здоров’я мало, повернись на площу й обери «Відпочинок».',progress,'старт новачок селянин як грати початок'],
+  ['level','Рівень і звання — яка різниця?','За досвід XP можна викликати наставника в рідному місті. Перемога підвищує рівень. На 15-му рівні здолай дракона на сході. Новий похід почнеться з рівня 1. Звання залежить від перемог над драконами.',status,'переродження підняти'],
+  ['xp','Як швидше набратися досвіду?',u64('learn'),'Коли завдання виконано, обов’язково забери нагороду. Для підвищення рівня відкрий «'+t('yard')+'».','прокачка досвід завдання'],
+  ['turns','Що робити, коли скінчилися ходи?','Кожні '+minutes+' хв додається '+turnBatch164+' ходів, максимум '+turnCap164+'. Якщо маєш нуль, у «Відпочинку» раз на ігровий день доступний безкоштовний обід на 3 ходи.','Без ходів можна грати в мініігри, розвивати поселення й заготовляти деревину на біржі. Ти маєш '+s.turns+' із '+turnCap164+' ходів.','енергія запас таймер відновлення ходів'],
+  ['clock','Коли оновлюється день?','Ігровий день триває '+hours+' години. На початку нового дня відновлюються зміни в кузні, квитки й запас магії. Таймер унизу екрана показує час до зміни дня.','Біржа та окремі мережеві події живуть за власним розкладом. Для них дивись відлік у самому вікні.','доба опівночі час'],
+  ['tips','Де підказка наступної дії?','Натисни значок налаштувань праворуч угорі та ввімкни підказки. На площі виділено одну рекомендовану дію. Її можна пропустити.','Знак питання відкриває цей довідник. Закрий його, щоб повернутися на той самий екран.','допомога порада']
+ ]],
+ ['Бій, вогні й мапа',[
+  ['fight','Як обрати дію в бою?','Серце показує здоров’я (HP), магія витрачає MP. Звичайна атака береже магію. Якщо ворог може добити тебе у відповідь, захистись або випий зілля.','Коли бачиш намір ворога, обирай вказаний прийом. Дві влучні відповіді поспіль зривають одну контратаку за бій. Зілля саме по собі серію не продовжує.','битва вогонь щит удар зірвати'],
+  ['death','Як повернутися після поразки?','Вибери часткове повернення втраченого золота, якщо воно доступне, або джерело із зіллям та магією. Потім переправся через річку й відродись.','Випробування духа добровільне. Дві правильні відповіді дають шанс уникнути наступної загибелі.','помер смерть воскреснути втрата'],
+  ['map','Як переїхати в інше місто?','Карта відкриється після першого вогню або на 2-му рівні. На ній обери місто, перевір вартість і підтвердь поїздку. Звичайна поїздка спершу витрачає квиток, а за його відсутності — хід.','Зараз ти тут — «'+city()+'». Мінімальний рівень для лісу — '+(1+3*s.zone)+'. Рідне місто — '+cities[s.home][+L.value]+'.','карта подорож переїзд дорога захід схід'],
+  ['fires','Для чого потрібні п’ять вогнів?','Натисни на вогні на площі, щоб побачити свою ціль. Виконай доручення й запали вогонь у відповідному місті. Перший відкриває карту й вихованця.','Запалено '+s.beacons+' із 5. Для підвищення звання потрібні перемоги над драконами. Відбудова міст — окрема пригода.','вогні місія завдання сюжет маяк'],
+  ['region','Що потрібно для відбудови міста?',u64('sites')+' Знайди відбудову в дорученнях п’яти вогнів.',cities.map((a,i)=>(i<s.beacons?'✓ ':'')+a[+L.value]+' — '+rank64(districtRanks64[i])).join('\n'),'вогні відбудова регіони'],
+  ['arena','Як потрапити на турнір?','Відкрий «'+leisure+'» → «Арена» після двох перемог над драконами. '+t('ringHelp'),'Після трьох перемог на арені відкриється турнір. '+t('cupHelp'),'арена турнір дуель'],
+  ['dungeon','Чому не видно підземелля?','Потрібні щонайменше 2 перемоги над драконами та відповідний рівень у поточному місті. Шукай вхід у «Лісових стежках».','У цьому місті потрібен рівень '+vaultGate(s.zone)+'. '+u64('north'),'підземелля печера ліс']
+ ]],
+ ['Герой, речі й загін',[
+  ['hero','Що показує прапорець героя?','Римська цифра — кількість перемог над драконами. Наприклад, VI означає шість перемог. Рівень видно праворуч від звання.',status,'ранг звання ветеран дракони'],
+  ['race','Як змінити расу або клас?','Герой → Образ → кнопка з ім’ям або «Образ персонажа». Змінити расу та клас можна на 1-му рівні, а після першої перемоги над драконом — також на рівнях 2–5.','Людина, ельф і гном доступні від початку. Орк відкривається після 1 дракона, асур — після 3, вампір — після 5. Архітектура зміниться, уже зведені споруди збережуться.','маг воїн розбійник вампір переродження'],
+  ['gear','Як поліпшити зброю й броню?','На ринку порівняй ціни та бонуси. У «Речах» перевір спорядження, а в кузні — доступні поліпшення. Частина речей потребує вищого звання.','Вигляд одягу залежить від раси, класу й звання. Окремо дивись числові бонуси під портретом.','амулет зброя обладунок комплект'],
+  ['pet','Як обрати вихованця?','Загін → Вихованці. Натисни на доступну тварину. Бери з собою одного вихованця за раз. Повторне натискання прибирає його з походу.','Деякі тварини відкриваються за вогні або сюжет. Із п’ятьма вогнями додаткові супутники доступні за 6, 12 і 20 перемог. Рідкість зростає зі званням.','кіт вовк дракончик улюбленець вихованець'],
+  ['crew','Чому не виходить найняти ще когось?','Загін → Супутники. Перший найманець коштує 30 ⬡ і доступний після 4 драконів. Місця відкриваються після 4, 6, 8, 12, 20 та 30 перемог.','Супровід у бою й експедиція — різні завдання. Щоб відправити бійця в експедицію, звільни його від супроводу. Після повернення забери звіт.','партія загін найм помічник'],
+  ['unlocks','Що відкриває моє звання?','Позначка ✓ показує доступ за званням. Для деяких дій потрібні також ресурси, місце або вільний час.',gate.join('\n'),'розблокування вимоги доступ таблиця']
+ ]],
+ ['Житло й господарство',[
+  ['home','Де будувати житло?','Герой → Образ → назва оселі на портреті. Тут видно наступну споруду та її вимоги. Дошки дають пригоди, новини й мініігри. Виконуй випробування, проходь розділи й перемагай у лісі, щоб розвивати оселю.','Твоя оселя — «'+dwelling118()+'». '+target,'будинок дім намет будівництво'],
+  ['homeold','Куди поділася моя фортеця?','Для твоєї раси «'+dwelling118(12)+'» потребує 16 перемог, «'+dwelling118(13)+'» — 18, «'+dwelling118(14)+'» — 20. Раніше збудована оселя вищого рангу повернеться після підвищення без нової оплати.','Початкова оселя твоєї раси — «'+dwelling118(start)+'». У розділі «Житло за званнями» видно шлях цієї раси.','житло збережено будівля замок'],
+  ['village','Як поселення приносить золото?','Герой → назва житла → Поселення. Спершу збери припаси. Наступного ігрового дня прийми жителів. Коли з’являться транспорт і запас товарів, продай частину припасів.','Доступне одне доручення на ігровий день. Торгівля починається з оселі Найманця. У маєтку Барона з жителями можна обирати ухвали ради на три дні.','дохід поселення мешканці село'],
+  ['costs','Скільки золота потрібно на будівництво?','Базова ціна володінь без знижок і матеріалів. '+[80,250,1000].map((v,i)=>t(props[i+1])+' — '+v+' ⬡').join(', ')+'.','Особисті таверни відкривай по черзі.'+openingPrices.map((price,i)=>'\n'+titles71()[milestones.indexOf(inns64[i])]+' — '+price+' ⬡').join(''),'будівництво ціна вартість особиста таверна'],
+  ['farm','Навіщо потрібні володіння?','«'+farm+'» на площі — твоє господарство. Ділянка дає трави, ферма — зерно. На грядці обери насіння, посади й повернись після завершення таймера.','Урожай можна використовувати для страв. Додаткові грядки відкриває родовий замок. Вигляд дому й доручення поселення шукай у профілі героя.','город грядки зерно поле ферма будівлі']
+ ]],
+ ['Місто та гільдії',[
+  ['rest','Де відновити здоров’я?','Площа → Відпочинок. «Відновити здоров’я» за '+basicPrice169()+' ⬡ повертає до '+(s.zone?25:35)+' HP. «Ночівля» за 5 ⬡ відновлює здоров’я й магію. У бою в пригоді стане зілля.','Якщо маєш власну ділянку, перевір безкоштовний відпочинок у володіннях раз на ігровий день.','поїсти лікування здоров’я таверна'],
+  ['guild','Яку гільдію обрати?',guild+'. Вартові посилюють удар. Купці дають додаткове золото за перемоги, Літописці — додатковий досвід. Ремісники продають фібули, Злодії обирають між доставкою та ризиком.','Гільдію можна змінити наступного ігрового дня. Перемоги в лісі й підземеллі дають репутацію. Кожні 10 очок підвищують рівень до п’ятого.','професія гільдії професійні спільноти'],
+  ['localClan','Чим відрізняються гільдія і клан?','У гільдії ти обираєш заняття й виконуєш доручення. На вкладці «Слава» видно окремий бонус за місцеві бої. Місцевий клан можна заснувати після вступу до гільдії й 14 перемог над драконами.','Клан у розділі «Гра онлайн» об’єднує реальних гравців. До чужого клану можна вступити з першого рівня.','гільдія гільдії клан слава замок'],
+  ['orders','Як завершити доручення гільдії?','Вартовому треба здолати двох чудовиськ у лісі і повернутися по нагороду. Купцю — знайти місто з попитом. Літописцю — повторити знак. Реміснику — викувати й продати фібулу.','Одне доручення на день. Успіх дає 2 очки репутації. У Злодіїв пограбування має 40% ризику втратити нагороду. Це обмежує лише доручення.','контракт замовлення караван гільдії'],
+  ['inn','Де побачити таверни гравців?','Площа → Відпочинок → Таверни гравців. Увійди в акаунт і вибери місто. У списку тільки заклади гравців. Якщо він порожній, зміни місто або фільтр.','Раз на день за 20 ⬡ з біржі можна пообідати. За наступну міську роботу отримаєш додатково 25 ⬡.','таверна таверни обід відкрити'],
+  ['owner','Як відкрити таверну для інших гравців?','Здолай 5 драконів у серверній кампанії, виконай 6 міських робіт і накопич 300 ⬡ на біржі. Тоді у «Тавернах гравців» вибери «Заснувати таверну».','Перемоги героя з пристрою не зараховуються. «Відкрити особисту таверну» у «Відпочинку» дає заклад лише для твоєї пригоди.','таверна створити відкрити дохід власник'],
+  ['forge','Як заробити в кузні?','На початку шукай кузню на площі, згодом — у торгівлі. За зміну отримаєш '+workPay()+' ⬡. На цей ігровий день залишилося змін — '+s.jobs+' із 5.','Золото змін надходить герою. Оплата роботи на міській біржі надходить на біржовий рахунок.','заробіток золото кузня робота кувати'],
+  ['bank','Де зберігати золото?','Банк відкривається після першої перемоги над драконом. Внеси золото героя на рахунок, щоб зменшити втрати під час поразки. Для покупок спочатку зніми потрібну суму.','Вклад героя і гроші на біржі обліковуються окремо.','депозит банк гроші']
+ ]],
+ ['Біржа й аукціон',[
+  ['market','Де купувати спорядження, а де торгувати з людьми?','На звичайному ринку купуй речі для героя. У «'+cv('title')+'» вози товари між містами. Ціни на вози — '+wagonPrice.join(' / ')+' ⬡. Для торгівлі між гравцями відкрий на площі «Біржу п’яти міст». Потрібен вхід до акаунта.','На біржі окремі склад і баланс. Перевір їх перед купівлею або продажем.','торгівля ринок'],
+  ['exchange','Як заробити перші 20 ⬡ на біржі?','Вибери «Заготовити деревину». Через 30 хв натисни «Забрати готові партії». Далі відкрий «Замовлення» → «Передати 10 колод».','Потрібні колоди власної заготівлі. Можна здати до двох партій на добу. Заготівля не витрачає ходи.','біржа робота деревина ліс колоди гроші'],
+  ['lots','Як купити або продати товар?','Натисни «Купити» або «Продати», обери товар, ціну за штуку й кількість лотів. Натисни «Перевірити заявку», звір суму й комісію та вибери «Підтвердити».','Продавець сплачує 5% з округленням угору за лот. Невиконана частина заявки лишається в резерві до 24 годин. Щоб зняти її, відкрий «Склад».','біржа товар лот заявка комісія резерв ціна'],
+  ['example','Як перевірити суму заявки?','Помнож ціну однієї штуки на розмір лота й кількість лотів. Якщо в лоті 10 штук по 3 ⬡, два лоти коштують 60 ⬡.','При продажу комісія з одного такого лота — 2 ⬡. Коли продаси обидва, отримаєш 56 ⬡.','біржа лоти розрахунок комісія податок ціни заявка'],
+  ['transfer','Як забрати товар зі складу біржі?','Біржа → Склад → Передати герою. Вибери кількість і перевір залишок перед підтвердженням.','Передача одностороння. Повернути ці матеріали з особистих запасів на біржу не вийде.','біржа перенести передача доставка'],
+  ['auction','Що продають на аукціоні?','На аукціоні змагаються за колекційні печатки. Бойових бонусів вони не дають. Торги тривають годину, крок ставки — 5 ⬡.','Шукай «Аукціон» на біржі в меню «Аукціон, рейд і рейтинг». Після завершення торгів онови аукціон.','аукціон торги печатки']
+ ]],
+ ['Онлайн і збереження',[
+  ['online','Як увійти у свій акаунт?','Налаштування → Гра онлайн. Введи нік або старий номер і пароль. На власному пристрої залиш позначку «Залишатися в системі».','Якщо зв’язок зник, дочекайся автоматичного входу після відновлення мережі. На чужому пристрої вимкни запам’ятовування й вийди після гри.','вхід аккаунт пароль логін'],
+  ['choice','Якого героя вибрати в акаунті?','«Герой із пристрою» зберігає особисту пригоду, дає автозапис і чат. Для спільних справ і рейтингу вибери мережеву пригоду. Її ходи потребують інтернету.','Спершу порівняй рівень, драконів і золото. Після підтвердження іншого героя буде видалено назавжди. Прогрес двох героїв не об’єднується.','вибір кампанія сервер герой акаунт'],
+  ['save','Як перенести героя на інший телефон?','Для героя в акаунті спочатку дочекайся повідомлення «Героя збережено». На новому телефоні увійди з тим самим ніком. Якщо гра пропонує вибір копії, звір рівень, драконів і золото.','Для локальної гри відкрий «Налаштування» → «Оновлення й копії» → «Зберегти героя у файл». На іншому пристрої вибери «Завантажити героя з файлу». До перевірки копії збережи оригінал.','збереження герой у хмарі прогрес оновлення втрата'],
+  ['clan','Як вступити до клану онлайн?','Налаштування → Гра онлайн → Світ · вісті й мешканці → Справи → Клани й місто → Клани. Вибери клан, де менше 30 учасників, і натисни «Вступити». Свій клан можна заснувати після 14 перемог над драконами.','Щодня додавай камінь. Кожні 10 каменів підвищують замок на один ярус. Учасники спілкуються на клановій дошці.','клан замок гравці гільдія'],
+  ['friends','Де побачити інших героїв?','Увійди до гри онлайн і вийди на площу. У списку поруч видно присутніх у тому самому місті. Натисни ім’я, щоб оглянути профіль.','Імена друзів і листи шукай через «Гра онлайн» → «Друзі й листи». Професійну гільдію для особистих доручень знайдеш у розділі «'+t('seals')+'».','клан друзі чат люди онлайн площа'],
+  ['savesafe','Чому гра попереджає про новіший запис?','Це може статися, коли один герой відкритий на кількох пристроях. Завершуй дії на одному екрані та дочекайся синхронізації перед переходом на інший.','Якщо з’явилося попередження, спершу завантаж незбережену копію. Тоді відкрий новіший запис і порівняй прогрес.','конфлікт резерв копія синхронізація']
+ ]]
+ ]
+}
+function guideContext119(title){
+ if(title!==undefined){
+  const label=title.toLocaleLowerCase('uk')
+  if(/мої володіння/.test(label))return 'owner'
+  if(/таверн|міськ.*бірж|заклад|роботи й/.test(label))return 'inn'
+  if(/аукціон|печатк/.test(label))return 'auction'
+  if(/торги|купити|продати|товар|заявк/.test(label))return 'lots'
+  if(/^склад$|передати герою/.test(label))return 'transfer'
+  if(/бірж|замовлення|робота|заготов/.test(label))return 'exchange'
+  if(/геро.*акаунта/.test(label))return 'choice'
+  if(/резерв|новіший/.test(label))return 'savesafe'
+  if(/клан|замок/.test(label))return 'clan'
+  if(/площ|геро|профіль|друзі/.test(label))return 'friends'
+  return 'online'
+ }
+ if(s.dead)return 'death'
+ if(s.e)return 'fight'
+ if(s.room==='ring')return 'arena'
+ if(s.place==='square'||s.place==='wild'){
+  if(!s.turns)return 'turns'
+  if(s.h*3<=max())return 'rest'
+  if(ready()||s.l===15)return 'level'
+  if(s.place==='wild'&&s.l<1+3*s.zone)return 'map'
+ }
+ return ({hero:'hero',bag:'gear',tavern:'rest',estate:'farm',market:'gear',trade:'market',yard:'level',banking:'bank',travel:'map',tasks:'fires',crew:access64('hire')?'crew':'pet',leisure:'guild',forge:'forge',wild:'fight'})[s.place]||'start'
+}
+function guideFind119(topics,query){
+ const norm=value=>value.toLocaleLowerCase('uk').replace(/['’ʼ`]/g,'').replace(/[^а-щьюяіїєґa-z0-9]+/g,' ').trim()
+ const terms=norm(query).split(' ').filter(t=>!['у','і','в','як','де','на','для'].includes(t))
+ if(!terms.length)return []
+ return topics.filter(([,q,a,b,keys])=>{
+  const haystack=norm(q+' '+a+' '+b+' '+keys)
+  return terms.every(term=>haystack.includes(term))
+ })
+}
+function openGuide119(online=false){
+ const box=$('handbook119'),root=$('guideBody119'),search=$('guideSearch119')
+ if(box.open||+L.value!==1)return
+ const groups=guideTopics119(),all=groups.flatMap(([,list])=>list)
+ const current=guideContext119(online?$('body67').querySelector('h3')?.textContent||'':undefined)
+ const tab=$('sections119')?.querySelector('button[aria-pressed=true]')?.dataset.show119
+ const local=!online&&!s.e&&!s.dead&&({
+  'hero/skills':'level','hero/legacy':'unlocks','estate/stock':'farm','crew/team':'crew','crew/main':'pet',
+  'leisure/change':'guild','leisure/clan':'localClan','leisure/city':'localClan','market/trade':'market','tasks/local':'fires'
+ })[s.place+'/'+tab]
+ const suggested=all.find(([id])=>id===(local||current))||all[0]
+ function answer([key,q,a,b],open=false){
+  const row=put65(root,'details','')
+  row.dataset.topic=key;row.open=open
+  put65(row,'summary',q);put65(row,'p',a);put65(row,'p',b)
+ }
+ function nav(title,fn){
+  const b=put65(root,'button',title)
+  b.type='button';b.onclick=fn
+  return b
+ }
+ function show(section){
+  root.replaceChildren();root.scrollTop=0
+  const query=search.value.trim()
+  if(query){
+   const matches=guideFind119(all,query)
+   put65(root,'h4','Знайдено відповідей — '+matches.length).setAttribute('role','status')
+   if(!matches.length)put65(root,'p','Спробуй коротше слово, як-от «ходи», «дім» або «біржа».')
+   for(const entry of matches)answer(entry,matches.length===1)
+   return
+  }
+  if(section){
+   const back=nav('‹ Усі теми',()=>{show();root.querySelectorAll('button')[groups.indexOf(section)]?.focus()})
+   back.className='all119'
+   put65(root,'h4',section[0])
+   for(const entry of section[1])answer(entry)
+   back.focus({preventScroll:true})
+   return
+  }
+  put65(root,'h4','На цьому екрані')
+  answer(suggested,true)
+  put65(root,'h4','Усі теми')
+  for(const group of groups){
+   const link=nav(group[0],()=>show(group))
+   put65(link,'span',group[1].length+'  ›').setAttribute('aria-hidden','true')
+  }
+ }
+ search.value='';search.oninput=()=>show()
+ $('guideClose119').onclick=()=>box.close()
+ show();box.showModal()
+}
+if(typeof HTMLDialogElement!=='undefined'){
+ $('ask119').onclick=()=>openGuide119()
+ $('askOnline119').onclick=()=>openGuide119(true)
+}
 function online67(){
  const base='https://qtdjympevcpzptzoehpc.supabase.co',key='sb_publishable_0649BglOTuPTQpH-QWA8ow_csy-65HY'
  const gateway='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0ZGp5bXBldmNwenB0em9laHBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNTgxMTMsImV4cCI6MjExMzYzNDExM30.IbR4_qMDApAoBtYshribXMfn7BHdEJJaJUyrLEQhEwo'
@@ -11264,7 +11715,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.18.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.19.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -12280,9 +12731,17 @@ function online67(){
   if(!main176&&!guard79)return choice176&&!choice176.source?choose176():connect176()
   page(who(me));gate.textContent='Онлайн · '+who(me)
   add(body,'small','Вхід за ніком · '+me.name+(device?' · Автовхід увімкнено':''))
-  if(device)button('Забути мене на цьому пристрої',()=>{forgetSession();home();say('Після перезапуску знадобиться пароль.')})
   $('chat70').hidden=!onSquare()
   summary71()
+  const links=add(body,'div','')
+  links.className='online119'
+  button('Мій профіль',()=>inspect71(me,home),links)
+  button('Світ · вісті й мешканці',()=>world90(),links)
+  button('Таверни гравців',()=>directory('inn',s.zone,'all',0,home),links)
+  if(onSquare())button('Хто на площі',()=>town(0),links)
+  button('Чат',()=>discuss70(),links)
+  button('Друзі й листи',friends,links)
+  add(body,'h3','Герой і збереження')
   if(guard79)button('Оновити героя',()=>send79())
   else if(main176){
    const a=main176
@@ -12299,13 +12758,11 @@ function online67(){
    button('Обіг біржі за 14 діб',pilot114)
    for(const [key,label] of Object.entries({heroes:'Герої',rookies:'Новачки',active:'Активні за добу',silver:'Золото на біржі',goods:'Товари на ринку',backups:'Копії кампаній',temples:'Храми',waiting:'Доставлено караванів до виплати'}))add(body,'p',label+' · '+(key==='silver'?exchangeGold114({coins:data.silver,change114:data.change114}):data[key]||0))
   })
-  button('Мій профіль',()=>inspect71(me,home))
-  button('Чат',()=>discuss70())
-  button('Світ · вісті й мешканці',()=>world90())
-
-  if(onSquare())button('Хто на площі',()=>town(0))
-  button('Друзі й листи',friends)
-  button('Вийти з акаунта',logout)
+  const account=add(body,'details','')
+  account.className='account119'
+  add(account,'summary','Вхід і вихід з акаунта')
+  if(device)button('Забути мене на цьому пристрої',()=>{forgetSession();home();say('Після перезапуску знадобиться пароль.')},account)
+  button('Вийти з акаунта',logout,account)
  }
  async function pilot114(){
   const data=await rpc('metrics114')
@@ -12336,6 +12793,29 @@ function online67(){
    if(label===selected)el.setAttribute('aria-current','page')
   }
  }
+ function routes119(rows,parent=body,variant=''){
+  const grid=add(parent,'div','');grid.className='market119 '+variant
+  for(const [title,hint,fn] of rows){
+   const b=button(title,fn,grid)
+   b.dataset.hint=hint
+   if(hint)b.setAttribute('aria-label',title+' · '+hint)
+  }
+  if(rows.length%2&&grid.lastChild)grid.lastChild.className='wide119'
+ }
+ function more119(title,note=''){
+  const group=add(body,'details','');group.className='route119'
+  add(group,'summary',title)
+  if(note)add(group,'small',note)
+  return group
+ }
+ function budget119(d){
+  const purse=add(body,'div','');purse.className='purse114 budget119'
+  for(const [label,n] of [['На біржі',d.gold],['У героя',s.g]]){
+   const col=add(purse,'div','')
+   add(col,'small',label);add(col,'b',n+' ⬡')
+  }
+  if(d.locked)add(purse,'small','У резерві ще '+d.locked+' ⬡ за заявками й ставками.')
+ }
  function number114(c,label,lo,hi,n){
   const input=add(add(c,'label',label),'input','')
   input.type='number';input.min=lo;input.max=hi;input.step=1;input.inputMode='numeric';input.value=String(n)
@@ -12352,11 +12832,11 @@ function online67(){
   button('Скасувати',back)
  }
  city114=()=>open(()=>openBazaar114())
- async function openBazaar114(tab='board',filter=-1,offset=0){
+ async function openBazaar114(tab='start',filter=-1,offset=0){
   const enter=()=>{box.close();followPage('forge')}
   if(!me||!main176&&!guard79){
    page(hub114)
-   const c=card114('Торгівля з першого дня','Аукціон, заявки гравців, робота, спільний рейд і рейтинг багатства доступні після входу. Підходить будь-яке звання.')
+   const c=card114('Торгуй з іншими гравцями','Увійди, щоб заготовляти матеріали, заробляти золото й укладати угоди. Доступно з першого рівня.')
    button('Увійти у гру',home,c)
    button('Заготівля для себе · кузня',enter)
    return
@@ -12389,46 +12869,88 @@ function online67(){
     throw e
    }
   }
-  function offer(g,buy,price=mid114[g]){
+  function pick(buy){
+   page(buy==null?'Вибери товар':buy?'Що купити?':'Що продати?',back)
+   const entries=[]
+   for(let g=0;g<goods114.length;g++){
+    if(buy===false&&d.stock[g]<lot114[g])continue
+    const mine=d.mine.some(x=>x.good===g)
+    const choice=()=>buy==null?go('board',g):mine?go('stock'):offer(g,buy,mid114[g],1,()=>pick(buy))
+    const hint=buy==null?'Переглянути заявки':mine?'Відкрити свою заявку на складі':buy?'За лот від '+(lo114[g]*lot114[g])+' ⬡':'На складі '+d.stock[g]+' шт.'
+    entries.push([goods114[g]+' ×'+lot114[g]+' · '+lo114[g]+'–'+hi114[g]+' ⬡/шт.',hint,choice])
+   }
+   if(entries.length){
+    add(body,'small','Число після × показує, скільки одиниць у лоті. Товар продається цілими лотами.')
+    routes119(entries,body,'choices119')
+   }else card114(d.stock.some(Boolean)?'Замало на цілий лот':'Склад порожній','Заготуй матеріали в розділі «Робота». Для продажу придатні лише запаси біржі.')
+   if(buy===false)button('Робота',()=>go('work'))
+  }
+  function offer(g,buy,price=mid114[g],quantity=1,prev=back){
    const name=goods114[g],size=lot114[g],label=buy?'Купити':'Продати'
    if(d.mine.some(x=>x.good===g)){say('Уже є заявка на цей товар. Зніми її на складі.');return}
-   page(label+' · '+name,back)
+   page(label+' · '+name,prev)
    const c=card114(size+' шт. у лоті','У запасі '+d.stock[g]+' шт. · доступно '+d.gold+' ⬡')
    const p=number114(c,'За 1 шт. · '+lo114[g]+'–'+hi114[g]+' ⬡',lo114[g],hi114[g],price)
-   const n=number114(c,'Лотів · 1–100',1,100,1),preview=add(c,'small','')
+   const n=number114(c,'Кількість лотів · 1–100',1,100,quantity),preview=add(c,'small','')
+   preview.className='price119';preview.setAttribute('aria-live','polite')
    const submit=button('Перевірити заявку',()=>{
     const arg=check()
     if(!arg)return
-    yes114(label+' · '+name,preview.textContent+'\n'+(buy?'Золото':'Товар')+' перейде в резерв. Спочатку виконаємо найвигідніші зустрічні заявки. Залишок чекатиме до 24 годин.',()=>send(buy?'buy':'sell',arg,'stock'),()=>offer(g,buy,arg.price))
+    yes114(label+' · '+name,preview.textContent+'\n'+(buy?'Золото':'Товар')+' перейде в резерв. Спочатку виконаємо найвигідніші зустрічні заявки. Залишок чекатиме до 24 годин.',()=>send(buy?'buy':'sell',arg,'stock'),()=>offer(g,buy,arg.price,arg.lots,prev))
    },c)
    function check(){
     const unit=integer114(p),lots=integer114(n),gross=unit*size*lots,fee=lots*Math.ceil(unit*size/20)
     const err=!unit||!lots?'Введи цілі числа в указаних межах.':buy&&d.gold<gross?'Бракує '+(gross-d.gold)+' ⬡.':!buy&&d.stock[g]<lots*size?'Бракує '+(lots*size-d.stock[g])+' шт.':''
-    preview.textContent=err||lots+' × '+size+' шт. по '+unit+' ⬡ · '+(buy?'до сплати щонайбільше '+gross+' ⬡':'комісія за цією ціною '+fee+' ⬡ · отримаєш від '+(gross-fee)+' ⬡')
+    const summary=unit&&lots?(lots*size)+' шт. × '+unit+' ⬡ = '+gross+' ⬡\n':''
+    preview.dataset.short=err?'yes':'no'
+    preview.textContent=summary+(err||(buy?'У резерв підуть '+gross+' ⬡. Залишок на біржі '+(d.gold-gross)+' ⬡.':'Комісія '+fee+' ⬡. Якщо продаси всі лоти, отримаєш від '+(gross-fee)+' ⬡.'))
     submit.disabled=!!err
     return err?null:{good:g,price:unit,lots}
    }
    p.oninput=n.oninput=check;check()
-   add(body,'small','Продавець сплачує 5% за кожен проданий лот з округленням до цілого вгору. За рівної ціни заявки виконуються по черзі.')
+   more119('Як визначається ціна?',(buy?'Купуєш за своєю ціною або дешевше. Різницю отримаєш назад.':'Продаєш за своєю ціною або дорожче. Із кожного проданого лота біржа утримує 5% з округленням угору.')+' Заявка діє до 24 годин. Залишок заявки можна зняти в розділі «Склад».')
    button('Робота й заготівля',()=>go('work'))
   }
-  page(hub114)
-  const purse=add(body,'div','');purse.className='purse114'
-  add(purse,'b','На біржі '+d.gold+' ⬡')
-  add(purse,'span','Резерв '+d.locked+' ⬡')
-  const tabs=[['board','Торги'],['auction','Аукціон'],['work','Робота'],['orders','Замовлення'],['stock','Склад'],['rich','Багатії']]
-  tabs114(tabs.map(([k,name])=>[name,k==='auction'?()=>openArt114():()=>go(k)]),tabs.find(([k])=>k===tab)?.[1])
-  if(d.queue.some(q=>!q.left))button('Забрати готові партії',()=>send('claim'))
-  if(tab==='board'){
-   if(d.queue.length&&d.queue.every(x=>x.left))button('Черга · '+goods114[d.queue[0].good]+' · '+time(d.queue[0].left),()=>go('work'))
-   if(d.xp===0&&!d.queue.length){
-    const c=card114('Перша заготівля','10 колод за 30 хв без ходів. Продай їх гравцям або віддай гільдії за 20 ⬡.')
-    button('Заготовити деревину',()=>send('queue',{good:0,lots:1},'work'),c)
+  const names={start:hub114,board:'Торги між гравцями',work:'Робота',orders:'Замовлення',stock:'Склад',rich:'Багатії'}
+  const start=()=>go('start')
+  page(names[tab]||hub114,tab==='start'?null:filter>=0?()=>go('board'):start)
+  budget119(d)
+  const ready=d.queue.filter(x=>!x.left),next=d.queue.find(x=>x.left>0)
+  const nav=[
+   ['Торги','Заявки гравців',()=>go('board'),'board'],
+   ['Склад',d.mine.length?'Мої заявки · '+d.mine.length:'Передати герою',()=>go('stock'),'stock'],
+   ['Робота','Заготівля й заробіток',()=>go('work'),'work'],
+   ['Замовлення','Продати місту',()=>go('orders'),'orders'],
+   ['Аукціон','Колекція печаток',()=>openArt114(),'auction'],
+   ['Спільний рейд','Битва за нагороду',()=>openExchange113('raid'),'raid'],
+   ['Багатії','Рейтинг і літопис',()=>go('rich'),'rich']
+  ]
+  if(ready.length){
+   const c=card114('Партії готові · '+ready.length,ready.map(x=>goods114[x.good]+' ×'+x.qty).join(' · '));c.className+=' next119'
+   button('Забрати готові партії',()=>send('claim'),c)
+  }
+  if(tab==='start'){
+   if(!ready.length){
+    let c
+    if(d.wood>=10&&d.woodLeft){
+     c=card114('Деревина готова до продажу','Лісова гільдія дає 20 ⬡ за 10 власноруч заготовлених колод. Гравцям можна продати дорожче.')
+     button('Передати 10 колод',()=>yes114('Лісова гільдія','10 колод за 20 ⬡',()=>send('guild',{},'orders'),back),c)
+    }else if(next){
+     c=card114('У роботі · '+goods114[next.good]+' ×'+next.qty,'Залишилося '+time(next.left)+'. Навіть після виходу робота триватиме.')
+     button('Перевірити чергу',()=>go('work'),c)
+    }else if(d.xp===0){
+     c=card114('Перший заробіток','За 30 хв отримаєш 10 колод без витрати ходів. Забери їх і передай гільдії за 20 ⬡.')
+     button('Заготовити деревину',()=>send('queue',{good:0,lots:1},'work'),c)
+    }
+    if(c)c.className+=' next119'
    }
-   tabs114([['Створити заявку',()=>{
-    page('Вибери товар',back)
-    goods114.forEach((name,g)=>button(name+' ×'+lot114[g]+' · '+lo114[g]+'–'+hi114[g]+' ⬡/шт.',()=>go('board',g)))
-   }],['Спільний рейд',()=>openExchange113('raid')]])
+   routes119([['Купити','За золото біржі',()=>pick(true)],['Продати','Зі складу біржі',()=>pick(false)]],body,'primary119')
+   routes119(nav.slice(0,4))
+   const secondary=more119('Аукціон, рейд і рейтинг')
+   routes119(nav.slice(4),secondary)
+   more119('Як працює біржа?','У героя та на біржі окремі запаси. Збери матеріали через «Роботу», отримай їх на склад і вистав на торги. Заявка шукає покупця або продавця до 24 годин. Зароблене можна передати герою зі «Складу» лише в один бік.')
+  }else if(tab==='board'){
+   button('Створити заявку',()=>pick(null)).className='on'
    const select=add(body,'select','')
    select.setAttribute('aria-label','Вибери товар')
    ;['Усі товари',...goods114].forEach((name,k)=>{add(select,'option',name).value=String(k-1)})
@@ -12440,9 +12962,13 @@ function online67(){
     if(d.mine.some(x=>x.good===g))button('Моя заявка · склад',()=>go('stock'))
     else tabs114([['Купити',()=>offer(g,true)],['Продати',()=>offer(g,false)]])
    }
-   if(!d.orders.length)add(body,'small','Відкритих заявок немає. Запропонуй свою ціну або виконай замовлення міста.')
+   if(!d.orders.length){
+    const empty=card114('Відкритих заявок немає','Можна запропонувати власну ціну або продати запаси місту.')
+    button('Переглянути замовлення',()=>go('orders'),empty)
+   }
    for(const x of d.orders){
-    const c=card114(goods114[x.good]+' · '+x.price+' ⬡/шт.',x.name+(x.buy?' купує ':' продає ')+x.lots+' × '+lot114[x.good]+' шт. · '+time(x.left))
+    const size=lot114[x.good],gross=x.price*size
+    const c=card114(goods114[x.good]+' ×'+size+' · '+gross+' ⬡ за лот',x.name+(x.buy?' купує':' продає')+' · '+x.price+' ⬡/шт. · лотів '+x.lots+' · ще '+time(x.left))
     if(x.pid===d.pid||d.mine.some(m=>m.good===x.good))button('Моя заявка · склад',()=>go('stock'),c)
     else button(x.buy?'Продати за цією ціною':'Купити за цією ціною',()=>offer(x.good,!x.buy,x.price),c)
    }
@@ -12451,19 +12977,27 @@ function online67(){
   }else if(tab==='work'){
    const q=card114('Черга · '+d.queue.length+'/'+d.cap,'Отримано партій · '+d.xp+(d.xp<12?' · після 12 черга зросте до 8 місць.':'')+' Час іде й після виходу.')
    for(const x of d.queue)add(q,'small',goods114[x.good]+' ×'+x.qty+' · '+time(x.left))
-   button('Міські роботи й заклади',exchange)
-   button('Добові запаси та рейд',()=>openExchange113('stock'))
+   routes119([['Міські роботи й заклади','Щоденні зміни за золото',exchange],['Добові запаси та рейд','Винагороди за участь',()=>openExchange113('stock')]])
+   if(d.wood>=10&&d.woodLeft)button('Передати 10 колод',()=>yes114('Лісова гільдія','10 власних колод за 20 ⬡',()=>send('guild',{},'orders'),back))
+   if(d.queue.length<d.cap)add(body,'b','Заготівля матеріалів').className='summary119'
    if(d.queue.length<d.cap){
     const room=d.cap-d.queue.length
-    const count=number114(q,'Нових партій · 1–'+room,1,room,1)
+    add(body,'small','Партії готуються по черзі. Для однієї вибери товар і натисни «У чергу».')
+    const holder=card114('Обсяг роботи')
+    const count=number114(holder,'Нових партій · 1–'+room,1,room,1)
+    const materials=add(body,'div','');materials.className='market119 choices119'
     for(const g of [0,5,3,6,1,2,4]){
      const craft=g===2||g===4
-     const c=card114(goods114[g]+' ×'+quantities114[g]+' · '+(craft?10:30)+' хв','На складі '+d.stock[g]+(craft?' · за партію 1 колода + 1 × '+goods114[g-1]:' · без витрат'))
+     const c=add(materials,'div','');c.className='exchange113 production119'
+     const label=goods114[g]+' ×'+quantities114[g]+' · '+(craft?10:30)+' хв'
+     add(c,'b',label)
+     add(c,'small',craft?'Потрібно 1 колоду й 1 × '+goods114[g-1]:'На складі '+d.stock[g]+' шт.')
      button('У чергу',()=>{
       const lots=integer114(count)
       if(!lots)return say('Введи від 1 до '+room+' партій.')
       const run=()=>send('queue',{good:g,lots})
-      if(!craft)return run()
+      if(!craft&&lots===1)return run()
+      if(!craft)return yes114(goods114[g]+' ×'+quantities114[g]*lots,'Партій '+lots+' · загалом '+lots*30+' хв після поточної черги.',run,back)
       if(Math.min(d.stock[0],d.stock[g-1])<lots)return say('Бракує матеріалів на біржі.')
       yes114(goods114[g]+' ×'+lots,'Зі складу · Деревина ×'+lots+' · '+goods114[g-1]+' ×'+lots,run,back)
      },c)
@@ -12474,6 +13008,7 @@ function online67(){
    add(body,'small','Міські замовлення оновлюються о 00:00 за Києвом. Досвід ремесла зростає з кожною отриманою партією. Звання не впливає на оплату.')
    const guild=card114('Лісова гільдія · 20 ⬡','10 власноруч заготовлених колод · є '+d.wood+' · лишилося угод '+d.woodLeft+'/2')
    if(d.woodLeft&&d.wood>=10)button('Передати 10 колод',()=>yes114('Лісова гільдія','10 колод за 20 ⬡',()=>send('guild'),back),guild)
+   else if(d.woodLeft)button('До заготівлі',()=>go('work'),guild)
    for(const x of d.contracts){
     const title=['Ремонт мосту','Валка постачання','Великий ярмарок'][x.id]+' · '+x.gold+' ⬡'
     const c=card114(title,list114(x.need))
@@ -12497,8 +13032,10 @@ function online67(){
   }else if(tab==='stock'){
    const c=card114('Біржовий склад',list114(d.stock)||'Зараз порожньо')
    add(c,'small','У героя '+s.g+' ⬡ · '+(list114(stock114())||'особистий склад порожній'))
-   button('Передати герою',()=>delivery114(d,refresh,back),c)
+   if(d.gold||d.stock.some(Boolean))button('Передати герою',()=>delivery114(d,refresh,back),c)
+   else button('Заготовити матеріали',()=>go('work'),c)
    button('Добові запаси та рейд',()=>openExchange113('stock'))
+   if(d.mine.length)add(body,'b','Мої заявки · '+d.mine.length).className='summary119'
    for(const x of d.mine){
     const c=card114((x.buy?'Купую · ':'Продаю · ')+goods114[x.good],x.lots+' × '+lot114[x.good]+' шт. по '+x.price+' ⬡ · '+time(x.left))
     button('Зняти заявку',()=>yes114('Зняти заявку',x.buy?'До повернення '+x.price*lot114[x.good]*x.lots+' ⬡':goods114[x.good]+' ×'+lot114[x.good]*x.lots,()=>send('cancel',{id:x.id}),back),c)
@@ -12509,7 +13046,8 @@ function online67(){
     card114(goods114[x.good]+' ×'+amount+' · '+(x.bought?'−'+amount*x.price:'+'+(amount*x.price-x.fee))+' ⬡',(x.name||'Гравець')+(x.bought?' · куплено':' · продано · комісія '+x.fee+' ⬡'))
    }
   }
-  button('Оновити біржу',refresh)
+  if(tab!=='start')routes119(nav.filter(x=>x[3]!==tab),more119('Інші розділи біржі'))
+  button('Оновити біржу',refresh).className='muted119'
  }
  function delivery114(d,refresh,back){
   page('Передати герою',back)
@@ -12610,7 +13148,8 @@ function online67(){
   page('Аукціон печаток',()=>openBazaar114())
   add(body,'b','Доступно · '+d.gold+' ⬡')
   if(d.locked)add(body,'small','У ставках на печатки · '+d.locked+' ⬡')
-  add(body,'small','Торги тривають годину. Крок ставки 5 ⬡. Якщо твою ставку переб’ють, золото повернеться одразу. Щоб отримати виграш або виторг, онови торги.')
+  add(body,'small','Печатки прикрашають колекцію. Онови торги, щоб забрати виграш або виторг.')
+  more119('Ставки й повернення золота','Лот виставляють на годину. Крок ставки 5 ⬡. Золото в резерві повернеться одразу, якщо твою ставку переб’ють. Продавець сплачує 5% з округленням угору.')
   button('Оновити торги',refresh)
   const collection=add(body,'details','')
   collection.open=!d.lots.length
@@ -12689,8 +13228,8 @@ function online67(){
     button('Скасувати',refresh,card)
    },parent)
   }
-  page(hall113,()=>openBazaar114('board'))
-  button('Біржа п’яти міст',()=>openBazaar114())
+  page(hall113,()=>openBazaar114())
+  add(body,'small',hub114)
   add(body,'b',balance(d))
   add(body,'small',names.map((name,i)=>name+' × '+stock[i]).join(' · '))
   if(d.blessedBy)add(body,'small','✦ '+d.blessedBy+' дарує тобі смолоскип за участь у сьогоднішньому рейді.')
@@ -12776,6 +13315,16 @@ function online67(){
   return send(value/5)
  }
  function crest(n){return n>=50?'Цитадель':n>=15?'Фортеця':n>=5?'Форт':'Вежа'}
+ innDirectory119=()=>open(async()=>{
+  const back=()=>box.close()
+  page(ui74('directory'),back)
+  if(!me||!main176&&!guard79){
+   add(body,'p','Увійди в гру, щоб побачити таверни інших гравців і пообідати перед роботою.')
+   button('Увійти у гру',home)
+   return
+  }
+  await directory('inn',s.zone,'all',0,back)
+ })
  async function exchange(){
   const w=await market('wallet')
   page('Міська біржа',()=>openBazaar114('work'))
@@ -12849,26 +13398,44 @@ function online67(){
    if(window.confirm(value+' · '+cities[zone][+L.value]+' · −'+cost*5+' ⬡. Місто не можна змінити. Заснувати?'))await perform(w,'build',{kind:k,title:value,zone})
   })
  }
- async function directory(k,z,filter,start=0){
-  const [w,rows]=await Promise.all([market('wallet'),market('list',{kind:k,zone:z,filter,offset:start})])
-  const inn=k==='inn'
-  page(inn?'Таверни':'Замки',exchange)
-  add(body,'small',balance(w)+' · Першими бачиш заклади з менш ніж 5 відвідинами. Добірка змінюється щодня.')
+ async function directory(k,z,filter,start=0,back=exchange){
+  const inn=k==='inn',title=inn?ui74('directory'):'Замки'
+  const show=(zone=z,tab=filter,offset=0)=>directory(k,zone,tab,offset,back)
+  let w,items
+  try{[w,items]=await Promise.all([market('wallet'),market('list',{kind:k,zone:z,filter,offset:start})])}
+  catch(e){
+   page(title,back)
+   add(body,'p','Не вдалося завантажити заклади. Перевір з’єднання.')
+   button('Спробувати ще раз',()=>show(z,filter,start))
+   return
+  }
+  const owned=inn&&w.mine.find(v=>v.kind==='inn')
+  const rows=inn?items.filter(v=>v&&v.id>0&&v.pid>0&&v.pid!==me.id&&v.name&&v.title&&(!v.kind||v.kind==='inn')&&(v.zone==null||v.zone===z)):items
+  page(title,back)
+  add(body,'b',balance(w))
+  add(body,'small',inn?'Один обід на день дає +25 ⬡ за наступну міську роботу. Обід коштує 20 ⬡ з біржі.':'Першими бачиш заклади з менш ніж 5 відвідинами. Добірка змінюється щодня.')
   region68(z,async zone=>{
    busy=true
-   try{await directory(k,zone,filter)}catch(e){say(e.message);await exchange().catch(()=>home())}finally{busy=false}
+   try{await show(zone)}catch(e){say(e.message);await exchange().catch(()=>home())}finally{busy=false}
   })
   const tabs=add(body,'div','');tabs.className='filters68'
   for(const [id,label] of [['all','Усі'],['fresh','Нові'],['friends','Друзі'],...inn?[]:[['jobs','Є робота']]]){
-   const t=button(label,()=>directory(k,z,id),tabs)
+   const t=button(label,()=>show(z,id),tabs)
    if(filter===id)t.className='on'
   }
-  if(!rows.length)add(body,'p','За цим вибором закладів немає. Зміни місто або фільтр. Звичайна робота доступна на біржі.')
+  const mine=owned&&owned.zone===z&&filter==='all'&&!start
+  if(mine){
+   const own=add(body,'section','')
+   add(own,'b',owned.title+' · твоя таверна')
+   add(own,'small','Обідів '+owned.visits+' · Виторг '+owned.earned*5+' ⬡')
+   button('Керувати таверною',properties,own)
+  }
+  if(!rows.length&&!mine)add(body,'p',inn&&filter==='all'&&!start?'У цьому місті гравці ще не відкрили таверн. Вибери інше місто.':'За цим вибором закладів немає. Зміни місто або фільтр.')
   const job=jobs68.findIndex((_,i)=>!(w.mask&(1<<i)))
   for(const v of rows.slice(0,8)){
    const block=add(body,'section','')
    add(block,'b',(v.fresh?'✦ ':'')+v.title)
-   button(who({...v,id:v.pid})+' ›',()=>inspect71({...v,id:v.pid},()=>directory(k,z,filter,start)),block).className='peer71'
+   button(who({...v,id:v.pid})+' ›',()=>inspect71({...v,id:v.pid},()=>show(z,filter,start)),block).className='peer71'
    add(block,'small',(inn?'Обідів '+v.visits:crest(v.visits)+' · Замовлень '+v.fund))
    const why=job<0?'Сьогодні роботи завершено':inn?w.meal?'Обід уже був':w.coins<4?'Потрібно 20 ⬡':'':w.contract?'Замкову роботу вже виконано':!v.fund?'Немає замовлень':''
    if(why)add(block,'small',why)
@@ -12876,9 +13443,17 @@ function online67(){
     if(window.confirm(v.title+' · '+(inn?'Витратити 20 ⬡ на обід?':'Використати одну з денних робіт?')))await perform(w,inn?'meal':'work',inn?{id:v.id}:{id:v.id,job})
    },block)
   }
-  if(start)button('‹ Попередні',()=>directory(k,z,filter,Math.max(0,start-8)))
-  if(rows.length>8)button('Наступні ›',()=>directory(k,z,filter,start+8))
-  button('Оновити',()=>directory(k,z,filter,start))
+  if(start)button('‹ Попередні',()=>show(z,filter,Math.max(0,start-8)))
+  if(rows.length>8)button('Наступні ›',()=>show(z,filter,start+8))
+  if(inn){
+   if(owned&&!mine)button('Моя таверна · '+cities[owned.zone][+L.value],properties)
+   if(!owned){
+    if(w.wins>=5)button('Заснувати таверну',properties)
+    else add(body,'small','Щоб заснувати таверну для гравців, здолай 5 драконів у серверній кампанії, виконай 6 міських робіт і накопич 300 ⬡ на біржі.')
+   }
+   button('Міські роботи',exchange)
+  }
+  button('Оновити',()=>show(z,filter,start))
  }
  async function logout(){
   await flush176()
@@ -13267,7 +13842,8 @@ loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();load
  if(firstVisit70&&!hasSex70()&&!storage.roadsSession69)character70(true)
  const checkpoint=document.createElement('small')
  checkpoint.id='saveInfo'
- $('service').append(checkpoint)
+ if($('gate67').after)$('gate67').after(checkpoint)
+ else $('service').append(checkpoint)
  const reportSave=()=>{
   const pin79=$('pin79')
   $('service').hidden=!!guard79||!!accountSave176
@@ -13279,5 +13855,5 @@ loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();load
    checkpoint.textContent=match?words('Сохранено на устройстве','Збережено на пристрої','Saved on this device','Zapisano na urządzeniu','Auf diesem Gerät gespeichert')+' · '+t('level')+' '+s.l+' · '+t('wins')+' '+s.k+' · '+s.g+' ⬡':words('Сохраните героя в файл','Збережи героя у файл','Export your hero now','Zapisz bohatera do pliku','Held als Datei sichern')
   }catch{checkpoint.textContent='⚠ '+$('rsExport').textContent}
  }
- $('gear').onclick=()=>{reportSave();dialog.showModal()}
+ $('gear').onclick=()=>{reportSave();$('files119').open=$('service').hidden;dialog.showModal();dialog.scrollTop=0}
 }</script></html>

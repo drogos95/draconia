@@ -9,6 +9,7 @@ async function flow(){
  E.prototype.showModal=function(){this.open=true}
  E.prototype.close=function(){this.open=false;this.onclose?.()}
  window.localStorage=storage
+ let list119=null
  let wallet={wins:10,coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
  let main=null
  let notes=[],hidden=false,look71={sex:1,armor:1,weapon:1,wins:0,fires:1},alerts=1,letters=[{mine:false,at:Date.now(),text:'Тест'}]
@@ -121,7 +122,7 @@ async function flow(){
   }
   if(url.endsWith('roads_market')){
    if(op==='wallet')return reply(wallet)
-   if(op==='list')return reply([{title:'Сова',id:8,pid:9,name:'Крук',visits:0}])
+   if(op==='list')return reply(list119?list119(arg):[{title:'Сова',id:8,pid:9,name:'Крук',visits:0}])
    if(op==='meal'){assert.equal(arg.rev,1);assert.equal(arg.id,8);wallet={...wallet,rev:2,bonus:5,coins:6};return reply(wallet)}
    if(op==='work'){assert.equal(arg.job,1);assert.equal(arg.rev,2);wallet={...wallet,rev:3,bonus:0,coins:21,mask:3};return reply(wallet)}
    throw Error(op)
@@ -157,6 +158,10 @@ async function flow(){
   await el.onclick()
  }
  syncSquare67=online67()
+ await innDirectory119()
+ assert(all().some(el=>el.textContent==='Увійти у гру'))
+ assert.equal(count,0)
+ $('net67').close()
  await $('gate67').onclick()
  assert.equal(count,0)
  await tap('Уже є акаунт? Увійти')
@@ -243,12 +248,65 @@ async function flow(){
  const visible114=label=>all().some(e=>e.textContent===label)
  assert(!visible114('Міська біржа · таверни й замки')&&!visible114('Склад і спільний рейд'))
  s.place='square';s.e=null;s.dead=false;render()
+ // Empty directory, city changes, retries and owner controls use the real UI.
+ {
+  const walletBefore=wallet
+  const zone=s.zone
+  $('net67').close()
+  list119=()=>[]
+  wallet={...wallet,wins:0}
+  await innDirectory119()
+  const includes=v=>all().some(e=>e.textContent?.includes(v))
+  assert(includes('У цьому місті гравці ще не відкрили таверн'))
+  assert(!includes('Пообідати ·')&&!includes('Заснувати таверну'))
+  assert(includes('серверній кампанії'))
+  online=false;await tap('Оновити');online=true
+  assert(includes('Не вдалося завантажити заклади'))
+  wallet={...wallet,wins:5,jobs:6,coins:60}
+  const venue={kind:'inn',id:11,pid:7,zone,title:'Моя пристань',visits:2,earned:4}
+  list119=()=>[null,{...venue,pid:0,name:'Хтось'},{...venue,pid:8,kind:'keep',name:'Замок'},{...venue,pid:8,name:'Не тут',zone:(zone+1)%5},{...venue,name:'Я'}]
+  await tap('Спробувати ще раз')
+  assert(!includes('Моя пристань')&&!includes('Пообідати ·'))
+  await tap('Заснувати таверну');await tap('Заснувати · 300 ⬡')
+  assert(includes('Публічна назва')&&includes('Заснувати · −300 ⬡'))
+  $('net67').close()
+  wallet={...wallet,mine:[venue]}
+  await innDirectory119()
+  assert(includes('Моя пристань · твоя таверна')&&!includes('Пообідати ·')&&!includes('ще не відкрили'))
+  assert(includes('Керувати таверною'))
+  const next=(zone+1)%5
+  list119=arg=>arg.zone===next?Array.from({length:9},(_,i)=>({pid:i+12,id:i+17,zone:next,name:'Господар',title:'Приморська '+i,kind:'inn',visits:i})).slice(arg.offset):[]
+  const select=all().find(e=>e.onchange&&e.children?.length===5)
+  assert(select);select.value=String(next);select.onchange();await new Promise(resolve=>require('timers').setImmediate(resolve))
+  assert(includes('Приморська 0')&&!includes('Приморська 8')&&!includes('Моя пристань'))
+  assert.equal(all().filter(e=>e.textContent?.startsWith('Пообідати ·')).length,8)
+  await tap('Наступні ›');assert(includes('Приморська 8')&&!includes('Приморська 0'))
+  await tap('‹ Попередні');assert(includes('Приморська 0'))
+  await tap('‹ Назад');assert(!$('net67').open)
+  wallet=walletBefore;list119=null
+  console.log('PASS player inn directory, sign-in, empty, retry, opening, no self-meals, city switching and paging')
+ }
  const cityButton=deep($('hub64')).find(e=>e.dataset.city114)
  assert(cityButton&&!Array.from(commands79().values()).includes(cityButton))
  await city114()
+ assert(visible114('Купити')&&visible114('Продати')&&visible114('Аукціон, рейд і рейтинг'))
+ await tap('Купити');await tap('Деревина ×10 · 3–5 ⬡/шт.')
+ const amounts119=all().filter(e=>e.type==='number')
+ assert.equal(amounts119.length,2)
+ amounts119[1].value='11';amounts119[1].oninput()
+ assert(all().some(e=>e.textContent.includes('Бракує 140 ⬡')))
+ amounts119[1].value='2';amounts119[1].oninput()
+ await tap('Перевірити заявку')
+ assert(all().some(e=>e.textContent.includes('80 ⬡')))
+ await tap('Скасувати')
+ assert.equal(all().filter(e=>e.type==='number')[1].value,'2')
+ await tap('‹ Назад');await tap('‹ Назад')
+ await tap('Продати');assert(visible114('Склад порожній'))
+ await tap('‹ Назад')
  await tap('Заготовити деревину');await tap('Забрати готові партії')
  assert.equal(merchant.stock[0],10)
- await tap('Торги');await tap('Створити заявку');await tap('Деревина ×10 · 3–5 ⬡/шт.')
+ assert(visible114('Передати 10 колод'))
+ await tap('‹ Назад');await tap('Торги');await tap('Створити заявку');await tap('Деревина ×10 · 3–5 ⬡/шт.')
  await tap('Продати');await tap('Перевірити заявку')
  assert(all().some(e=>e.textContent.includes('від 38 ⬡')))
  await tap('Підтвердити');assert.equal(merchant.stock[0],0)
@@ -259,7 +317,7 @@ async function flow(){
  assert.equal(merchant.stock[0],0,$('status67').textContent);assert.equal(s.stock114[0],10)
  await tap('Багатії');assert(visible114('№1 · Крук · ти'))
  await tap('Літопис п’яти міст');await tap('‹ Назад')
- console.log('PASS city exchange, gather, sell, fee preview, return, transfer, chronicle and ranking')
+ console.log('PASS direct purchase, shortage, cancellation, city exchange, gather, sell, fee preview, return, transfer, chronicle and ranking')
  await tap('Робота')
  await tap('Міські роботи й заклади');await tap('Таверни · пообідати')
  await tap('Нові');await tap('Пообідати · −20 ⬡, потім +25 ⬡')
