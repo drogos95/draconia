@@ -1286,7 +1286,10 @@ test(function pastime(){
  const get=k=>(modal.open?list(modal):[...list(actions),...list($('path62')),...list($('hub64'))]).find(x=>x.dataset.id===k&&!x.disabled&&!x.hidden)
  const tap=k=>{const a=get(k);assert(a,k);a.onclick();return a}
  Object.assign(s,{day:500,lunchDay:500,turns:0,tickets:0,g:0,peak:1,jobs:0})
- openPage('wild');tap('pastime');assert(!get('freeforge')&&!get('freeleisure')&&!get('freetavern'))
+ openPage('wild');tap('pastime')
+ assert(get('freeforge')&&get('freemarket')&&!get('freeleisure')&&!get('freetavern')&&!get('freeestate'))
+ tap('freeforge');assert.equal(s.place,'forge');assert(get('labour113_0'));assert(!modal.open)
+ openPage('wild');tap('pastime')
  for(let i=0;i<512;i++)assert.equal(runeBoard(i)===511,i===0)
  tap('cardPairs')
  const deck=s.pairsGame.deck

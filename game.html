@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.12.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.13.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1417,11 +1417,34 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 .icon173[data-item^="2-"]>.detail182{filter:none;mask-image:linear-gradient(transparent,#000 16%)}
 .icon173[data-item^="0-"]>.detail182{filter:none;mask-image:linear-gradient(transparent,#000 11%)}
 .icon173[data-item^="1-"]>.detail182{filter:none;mask-image:linear-gradient(#000 65%,transparent 84%)}
+#main64 :is(#actions,#crew) :is(.activity113,.domain113),#net67 #body67 .exchange113{
+ display:block;grid-column:1/-1;min-width:0;max-width:100%;padding:12px 14px;
+ text-align:left;overflow-wrap:anywhere;color:var(--text);background:linear-gradient(125deg,var(--high140),var(--mid140) 64%);
+ border:1px solid var(--line72);border-radius:14px;box-shadow:inset 0 1px #ffffff09
+}
+#main64 :is(#crew,#actions) details:is(.activity113,.domain113):not([open])>:not(summary){display:none}
+#main64 :is(.activity113,.domain113) summary{cursor:pointer;padding:3px 0;color:var(--glint140);font:600 17px/1.35 Georgia,serif}
+#main64 :is(.activity113,.domain113) :is(p,small),#net67 .exchange113 small{display:block;margin:6px 0 0;font:14px/1.48 system-ui;color:var(--muted)}
+#main64 .domain113 h3,#net67 .exchange113>b{display:block;font:600 18px/1.35 Georgia,serif;letter-spacing:0;text-transform:none;color:var(--glint140);margin:0}
+#main64 :is(#crew,#actions) :is(.activity113,.domain113) button,#net67 .exchange113 button{
+ width:100%;min-width:0;margin:9px 0 0;min-height:44px;white-space:normal;padding:9px;
+ font:600 15px/1.4 system-ui;border:1px solid var(--edge140);color:var(--glint140);background:var(--base140);border-radius:10px
+}
+#main64 :is(#crew,#actions) .buy113{display:flex;align-items:center;justify-content:space-between;gap:9px;padding-top:10px;margin-top:10px;border-top:1px solid var(--line72)}
+#main64 :is(#crew,#actions) .buy113 button{width:auto;margin:0;flex:none}
+#main64 :is(#crew,#actions) :is(.activity113,.domain113) button:disabled{opacity:.66}
+#net67 .exchange113{margin:10px 0}
+#net67 #body67 .tabs113{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+#net67 #body67 .tabs113 button{flex:1 1 auto;width:auto;margin:0;padding:10px 8px;font-size:15px}
+#net67 #body67 .tabs113 button[aria-pressed=true]{border-color:var(--glint140);color:var(--glint140);background:var(--high140)}
+#main64 #actions .domain113 h3::before,#main64 #actions .domain113 h3::after{display:none}
+#main64 #actions .domain113>div,#main64 #actions .domain113 details{border-top:1px solid var(--line72);margin-top:10px;padding-top:10px}
+#main64 #actions .domain113 button small{margin:4px 0 0;font-size:13px}
 </style>
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.12.0 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.13.0 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -1659,7 +1682,7 @@ function kitPanel180(){
   btn.setAttribute('aria-label',name+' · '+(n+1)+' · '+price+' ⬡')
  }
 }
-const D={level:['Уровень','Рівень','Level','Poziom','Stufe'],gold:['Золото','Золото','Gold','Złoto','Gold'],rank:['Звание','Звання','Rank','Ranga','Rang'],wins:['Драконы','Дракони','Dragons','Smoki','Drachen'],forest:['Лес','Ліс','Forest','Las','Wald'],attack:['Атаковать','Атакувати','Attack','Atakuj','Angreifen'],inn:['Таверна: лечение','Таверна: лікування','Inn: heal','Karczma: leczenie','Gasthaus: heilen'],shop:['Купить оружие','Купити зброю','Buy weapon','Kup broń','Waffe kaufen'],dragon:['Пещера дракона','Печера дракона','Dragon cave','Jaskinia smoka','Drachenhöhle'],welcome:['Ты стоишь у ворот Драконии.','Ти стоїш біля воріт Драконії.','You stand at the gates of Draconia.','Stoisz u bram Draconii.','Du stehst vor den Toren Draconias.'],enemy:['Лесной зверь','Лісовий звір','Forest beast','Leśna bestia','Waldtier'],boss:['Дракон','Дракон','Dragon','Smok','Drache'],victory:['Победа!','Перемога!','Victory!','Zwycięstwo!','Sieg!'],death:['Тебя спасли. Потеря — до 100 монет.','Тебе врятували. Втрата — до 100 монет.','Rescued. You lose up to 100 coins.','Ocalono cię. Tracisz do 100 monet.','Gerettet. Du verlierst bis zu 100 Münzen.'],rebirth:['Дракон повержен! Новая жизнь начинается.','Дракона переможено! Починається нове життя.','Dragon defeated! A new life begins.','Smok pokonany! Zaczyna się nowe życie.','Drache besiegt! Ein neues Leben beginnt.'],heal:['Здоровье восстановлено.','Здоров’я відновлено.','Health restored.','Zdrowie odnowione.','Gesundheit wiederhergestellt.'],bought:['Оружие улучшено.','Зброю покращено.','Weapon upgraded.','Broń ulepszona.','Waffe verbessert.']};let s={l:1,x:0,g:300,h:35,w:0,k:0,a:0,r:0,m:3,b:0,q:0,e:null,msg:'welcome',detail:''};Object.assign(s,window.Roads?Roads.load():JSON.parse(storage.road13||"{}"));Object.assign(s,{a:s.a||0,r:s.r||0,m:s.m??3,b:s.b||0,q:s.q||0});const L=document.getElementById('lang');L.value=storage.road13Lang||0;const t=k=>k==='dead'&&s.sex70===1&&+L.value<2?D[k][+L.value].replace('помер','померла').replace('умер','умерла'):D[k][+L.value];const max=()=>30+3*kitLevel180(0)+4*kitSet180()+s.l*5+s.k*3+(s.r===2?10:0)+boost(2)*5+boost(6)*4+(s.made>=1?8:0);const cost=()=>25*(s.w+1);const need=()=>s.l*20+(s.l<4||s.l>=15||s.oldStep64===s.l?0:s.k?4*s.l:2*(s.l-3)**2);
+const D={level:['Уровень','Рівень','Level','Poziom','Stufe'],gold:['Золото','Золото','Gold','Złoto','Gold'],rank:['Звание','Звання','Rank','Ranga','Rang'],wins:['Драконы','Дракони','Dragons','Smoki','Drachen'],forest:['Лес','Ліс','Forest','Las','Wald'],attack:['Атаковать','Атакувати','Attack','Atakuj','Angreifen'],inn:['Таверна: лечение','Таверна: лікування','Inn: heal','Karczma: leczenie','Gasthaus: heilen'],shop:['Купить оружие','Купити зброю','Buy weapon','Kup broń','Waffe kaufen'],dragon:['Пещера дракона','Печера дракона','Dragon cave','Jaskinia smoka','Drachenhöhle'],welcome:['Ты стоишь у ворот Драконии.','Ти стоїш біля воріт Драконії.','You stand at the gates of Draconia.','Stoisz u bram Draconii.','Du stehst vor den Toren Draconias.'],enemy:['Лесной зверь','Лісовий звір','Forest beast','Leśna bestia','Waldtier'],boss:['Дракон','Дракон','Dragon','Smok','Drache'],victory:['Победа!','Перемога!','Victory!','Zwycięstwo!','Sieg!'],death:['Тебя спасли. Потеря — до 100 монет.','Тебе врятували. Втрата — до 100 монет.','Rescued. You lose up to 100 coins.','Ocalono cię. Tracisz do 100 monet.','Gerettet. Du verlierst bis zu 100 Münzen.'],rebirth:['Дракон повержен! Новая жизнь начинается.','Дракона переможено! Починається нове життя.','Dragon defeated! A new life begins.','Smok pokonany! Zaczyna się nowe życie.','Drache besiegt! Ein neues Leben beginnt.'],heal:['Здоровье восстановлено.','Здоров’я відновлено.','Health restored.','Zdrowie odnowione.','Gesundheit wiederhergestellt.'],bought:['Оружие улучшено.','Зброю покращено.','Weapon upgraded.','Broń ulepszona.','Waffe verbessert.']};let s={l:1,x:0,g:300,h:35,w:0,k:0,a:0,r:0,m:3,b:0,q:0,e:null,msg:'welcome',detail:''};Object.assign(s,window.Roads?Roads.load():JSON.parse(storage.road13||"{}"));Object.assign(s,{a:s.a||0,r:s.r||0,m:s.m??3,b:s.b||0,q:s.q||0});const L=document.getElementById('lang');L.value=storage.road13Lang||0;const t=k=>k==='dead'&&s.sex70===1&&+L.value<2?D[k][+L.value].replace('помер','померла').replace('умер','умерла'):D[k][+L.value];const max=()=>30+3*kitLevel180(0)+4*kitSet180()+s.l*5+s.k*3+(s.r===2?10:0)+boost(2)*5+boost(6)*4+(s.made>=1?8:0);const cost=()=>25*(s.w+1);const needLevel113=l=>l*20+(l<4||l>=15||s.oldStep64===l?0:s.k?4*l:2*(l-3)**2);const need=()=>needLevel113(s.l);
 if(!s.paced64&&s.k){s.oldStep64=s.x>0?s.l:0}
 s.paced64=true
 if(s.oldStep64===undefined)s.oldStep64=s.x>0?s.l:0
@@ -1698,7 +1721,7 @@ function depositYield(){return s.turns<=3||s.lowTurns164===s.day?Math.min(40,Mat
 function clock(){let now=Date.now(),day=Math.floor(now/period);refreshTurns164(now);if(day>s.day){workers(day);s.b+=depositYield();s.day=day;s.roadCount=0;s.tickets=ticketCap();s.jobs=5;s.m=3;if(!s.e&&!s.dead)s.h=max()}settle(now);fieldWork(now);farmClock(now)}
 
 let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(deep&&!b)return enterDen();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};if(b){
- s.e.wyrmId=s.k%9;s.e.trial78=true;s.e.charm78=s.charm78===s.k;delete s.charm78
+ s.e.wyrmId=s.k%9;s.e.chain113=0;s.e.trial78=true;s.e.charm78=s.charm78===s.k;delete s.charm78
  if(s.k===199)s.e.crown78=true
 }else{
  const tier=rankIndex()
@@ -1968,6 +1991,7 @@ function battle78(){
  const e=s.e
  if([0,1,2].includes(e.style78)&&!e.struck)$('notice').textContent+='\n'+(!s.m&&e.style78!==0?'Мани немає · '+t('attack'):(e.style78===0&&s.c===1?'Завіса гасить перший вогонь. Почни зі звичайного удару.':txt78('weak'+e.style78)))
  if(!e.trial78)return
+ tell113()
  if(e.crown78)$('notice').textContent+='\n'+txt78('ice')
  if(!danger())return
  const finishing=!s.tipsOff&&dragonFinish112()
@@ -1977,12 +2001,99 @@ function battle78(){
   el.className=finishing||(!s.tipsOff&&preferShield112())?'wide':'wide on'
  }else if(e.cover78&&element()!==0)$('notice').textContent+='\n✓ '+txt78('cover')
 }
+// The encounter marker keeps mid-fight saves from earlier versions on their old rules.
+const elite113=(wins=s.k)=>wins%10===9
+const chapter113=(wins=s.k)=>wins<200&&wins%50===49?Math.floor(wins/50)+1:0
+const active113=()=>!!s.e?.b&&Number.isInteger(s.e.chain113)&&modernDragon()
+const opening113=()=>active113()&&elite113()&&s.e.broken113!==dragonStage()
+const adapted113=()=>active113()&&!s.e.crown78&&s.e.chain113>=2
+const reprisal113=()=>10+Math.min(10,Math.floor(s.k/20))
+const affinity113=kind=>[1,2,4,7].includes(kind)
+const scales113=(wins=s.k)=>chapter113(wins)?4:elite113(wins)?2:1
+function title113(wins=s.k){
+ return [
+  words('Старший дракон','Старший дракон','Elder dragon','Prastary smok','Uralter Drache'),
+  words('Хранитель перевала','Вартовий перевалу','Keeper of the Pass','Strażnik przełęczy','Passwächter'),
+  words('Пепельный король','Попелястий король','The Ash King','Król popiołu','Aschenkönig'),
+  words('Похититель звёзд','Викрадач зірок','Star Thief','Złodziej gwiazd','Sternendieb'),
+  words('Зеркало вечности','Дзеркало вічності','Mirror of Eternity','Zwierciadło wieczności','Spiegel der Ewigkeit')
+ ][chapter113(wins)]
+}
+function story113(){
+ return [
+  '',
+  words('Кремень запер горный проход. Огонь пробьёт печать.','Кремінь замкнув гірський перевал. Вогонь проб’є печать.','Flint sealed the pass. Fire breaks the seal.','Krzemień zamknął przełęcz. Ogień przełamie pieczęć.','Feuerstein versiegelte den Pass. Feuer bricht das Siegel.'),
+  words('Жарокрыл вернулся за пятью маяками. Прикрой огни.','Жарокрил повернувся по п’ять маяків. Прикрий вогні.','Emberwing returns for the five beacons. Shield their flames.','Żaroskrzydły wraca po pięć latarni. Osłoń płomienie.','Glutflügel kehrt zurück. Schütze die fünf Leuchtfeuer.'),
+  words('Морок гасит созвездия. Разорви круг повторяющихся атак.','Морок гасить сузір’я. Розірви коло повторних атак.','Gloom is swallowing the stars. Break the cycle of repeated attacks.','Mrok gasi gwiazdy. Przerwij ciąg tych samych ataków.','Dämmer verschlingt die Sterne. Durchbrich dein Angriffsmuster.'),
+  words('Иней стережёт врата богов. Обмани его отражение.','Іній стереже браму богів. Перехитри його відображення.','Rime guards the gate of the gods. Outwit its reflection.','Szron strzeże bramy bogów. Przechytrz jego odbicie.','Raureif bewacht das Göttertor. Überliste sein Spiegelbild.')
+ ][chapter113()]
+}
+function seal113(){
+ return words('Первый удар каждой фазы','Перший удар кожної фази','First strike each phase','Pierwszy cios każdej fazy','Erster Treffer jeder Phase')+' · '+t('attack')+' −'+(chapter113()===1?50:25)+'% · '+t('fire')+' 100%'
+}
+function tactic113(){
+ if(chapter113()===2)return words('Дыхание без щита или укрытия','Подих без щита чи укриття','Breath without shield or cover','Oddech bez tarczy lub osłony','Atem ohne Schild oder Deckung')+' +18'
+ if(chapter113()===3)return words('Повтор с третьего удара лечит Морока','Повтор із третього удару лікує Морока','Repeats from the third strike heal Gloom','Powtórki od trzeciego ciosu leczą Mrok','Wiederholungen ab dem dritten Treffer heilen Dämmer')+' +14 HP'
+ return chapter113()===4?txt78('ice'):''
+}
+function prepare113(box){
+ if(elite113()){
+  box.open=true
+  put65(box,'strong',title113()+' · №'+(s.k+1))
+  if(chapter113())put65(box,'p',story113())
+  put65(box,'p',seal113())
+  put65(box,'p',words('Оберег при смене фазы','Оберіг при зміні фази','Charm at phase change','Amulet przy zmianie fazy','Talisman bei Phasenwechsel')+' +1 MP')
+  if(tactic113())put65(box,'p',tactic113())
+  put65(box,'small',t('scale')+' ×'+scales113())
+ }
+ const kind=s.k%9
+ put65(box,'p',words('Оберег против стихии','Оберіг проти стихії','Charm against','Amulet przeciw','Talisman gegen')+' «'+t('drKind'+kind)+'» · '+t(affinity113(kind)?'fire':'attack')+' +12')
+}
+function tell113(){
+ if(!active113()||dragonFinish112()&&!s.tipsOff)return
+ const notice=$('notice')
+ if(opening113())notice.textContent+='\n◆ '+seal113()
+ if(chapter113()===2&&danger()&&!s.guard&&!s.e.cover78)notice.textContent+='\n'+tactic113()
+ if(adapted113()){
+  const repeat=t(s.e.lastMagic?'fire':'attack')
+  notice.textContent+='\n'+words('Ещё раз','Ще раз','Repeat','Powtórka','Wiederholung')+' «'+repeat+'» → '+words('ответ','відповідь','counter','kontra','Konter')+' +'+reprisal113()+(chapter113()===3?' · '+t('wyrm5')+' +14 HP':'')
+ }
+}
+function power113(damage,magic){
+ if(!active113())return damage
+ if(s.e.charm78&&element()===s.e.wyrmId&&magic===affinity113(element()))damage+=12
+ if(opening113()&&!magic)damage=Math.ceil(damage*(chapter113()===1 ? .5 : .75))
+ return damage
+}
+function remember113(magic,tech,move){
+ if(!active113())return
+ const e=s.e
+ e.broken113=move.stage
+ e.chain113=tech?0:e.lastMagic===magic?Math.min(3,e.chain113+1):1
+}
+function counter113(a,move){
+ if(!active113())return a
+ const e=s.e
+ if(e.chain113===3&&!e.crown78){
+  a+=reprisal113()
+  if(chapter113()===3)e.h=Math.min(e.full,e.h+14)
+ }
+ if(chapter113()===2&&!move.wait&&!s.guard&&!e.cover78)a+=18
+ return a
+}
+function victory113(){
+ // Called after rebirth. Old fights still receive their usual single scale.
+ const amount=active113()?scales113(s.k-1):1
+ s.scales+=amount
+ s.detail+=(s.detail?' · ':'')+t('scale')+' +'+amount
+ if(amount>1)s.detail+='\n✦ '+title113(s.k-1)+' · '+t('victory')
+}
 function prepare78(){
  const cost=80+rankIndex()*5
  const box=put65(actions,'details','');box.className='wide age65'
  put65(box,'summary',txt78('buy')+' · '+t('wyrm'+s.k%9)+' · '+bossLife()+' HP')
  put65(box,'p',t('warn'+s.k%9))
- if(s.k===199)put65(box,'p',txt78('ice'))
+ prepare113(box)
  if(s.charm78===s.k)put65(box,'p','✓ '+txt78('prep'))
  else if(s.g>=cost)option78(box,'charm78',txt78('prep')+' · '+cost+' ⬡',()=>{
   if(s.e||s.g<cost||s.charm78===s.k)return
@@ -2073,7 +2184,7 @@ function strikeBase(magic,tech=false){
  if(tech&&s.c===0)n+=4+Math.ceil(s.l/2)+2*s.a
  const weak=weakSpot();if(weak&&weak.magic===magic)n+=weak.amount
  n+=bonus57(magic?2:0)+(!s.e?.struck?bonus57(5):0)
- const damage=n+(s.made>=2?3:0)+(magic&&hasRune(1)?5:0)+(s.e?.b&&hasRune(2)?8:0)-scaleGuard(magic)+talentDamage(magic,tech)+(s.e&&!s.e.struck?amuBonus(1):0)+(magic?amuBonus(4):0)
+ const damage=n+domainPower113()+(s.e?.b?runeValue113('w'):0)+(s.made>=2?3:0)+(magic&&hasRune(1)?5:0)+(s.e?.b&&hasRune(2)?8:0)-scaleGuard(magic)+talentDamage(magic,tech)+(s.e&&!s.e.struck?amuBonus(1):0)+(magic?amuBonus(4):0)
  let power=tonic(0)?Math.round(damage*(100+drinkPower(0))/100):damage
  if(s.e){
   if(s.e.style78===0&&magic&&!s.e.struck)power=Math.ceil(power*.42)
@@ -2082,6 +2193,7 @@ function strikeBase(magic,tech=false){
   if(s.e.trial78&&danger()&&s.guard)power+=12+rankIndex()
   if(gift78(1)&&!s.e.struck)power+=giftPower78(1)
   if(law78(1)&&magic&&s.e.style78!=null)power+=8
+  power=power113(power,magic)
   if(s.e.trial78&&s.e.crown78&&s.e.lastMagic===magic)power=Math.ceil(power*.6)
  }
  return Math.max(1,power)
@@ -2111,6 +2223,7 @@ function hit(magic=false,tech=false){
  const move=s.e.b?dragonMove():null
  s.e.savedHit=false
  const base=strikeBase(magic,tech)
+ if(move)remember113(magic,tech,move)
  if(!s.e.struck)s.e.first16=magic||tech?'art':'attack';if(magic)s.e.usedMagic16=true;s.e.struck=true
  if(magic&&!tech)s.m--
  const crit=s.c===2&&Math.random()<critRate()/100
@@ -2125,7 +2238,7 @@ function hit(magic=false,tech=false){
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
  if(s.r===5)s.h=Math.min(max(),s.h+3)
-s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor){s.x-=need();s.oldStep64=0;s.l++;capXP112();s.h=max();s.m=3;s.msg='trained';news(30);s.e=null;s.guard=0;return}if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+titles71()[rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;s.scales++;s.detail+=(s.detail?" · ":"")+t("scale")+" +1";const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor)return pass113();if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+titles71()[rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;victory113();const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if([10,30,50,70,100,150,200].includes(s.k))newPaths.push(t('estate')+' › '+t('domain113'));if(s.k===1)newPaths.push(t('forge')+' › '+t('engrave113'));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  let gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
@@ -2185,7 +2298,7 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
   if(!move.wait&&!s.guard)a+=6+Math.floor(s.k/12)
  }
  if(move)a=dragonCounter(a,move,magic)
- a=denCounter(rareCounter(a),magic);if(s.e.match)a=3+s.l+Math.min(2,safeCount(s.e.stage))*2+Math.floor(s.k*.12);a=Math.max(1,a-s.a*2-(s.made>=3?2:0)-boost(4)+(s.e.deep?3:0)-(learned(1)||learned(21)?2:0)-(s.e.b&&learned(7)?4:0));if(s.guard>0){a=Math.max(1,Math.floor(a/3));s.guard--;}
+ a=denCounter(rareCounter(a),magic);if(s.e.match)a=3+s.l+Math.min(2,safeCount(s.e.stage))*2+Math.floor(s.k*.12);a=Math.max(1,a-s.a*2-(s.e.b?runeValue113('a'):0)-(s.made>=3?2:0)-boost(4)+(s.e.deep?3:0)-(learned(1)||learned(21)?2:0)-(s.e.b&&learned(7)?4:0));if(s.guard>0){a=Math.max(1,Math.floor(a/3));s.guard--;}
  if(s.e.charm78)a=Math.ceil(a*.75)
  if(s.e.trial78&&s.e.cover78){a=Math.max(1,Math.floor(a/4));s.e.cover78=false}
  if(gift78(2)&&!s.e.grace78){a=Math.max(1,a-giftPower78(2));s.e.grace78=true}
@@ -2240,7 +2353,7 @@ function loadParty(){
  if(!h||!eligible57(i,h.role)||h.name!==s.children[i].name)return null
  const q=h.trip
  const trip=q&&[5,30,120].includes(q.mins)&&Number.isSafeInteger(q.end)&&q.end>0&&Number.isFinite(q.roll)&&q.roll>=0&&q.roll<1?
- {mins:q.mins,end:q.end,roll:q.roll,done:false}:null
+ {mins:q.mins,end:q.end,roll:q.roll,done:false,...(q.supplied113===true?{supplied113:true}:{})}:null
  return {name:s.children[i].name,role:h.role,lv:safeCount(h.lv)||1,xp:Math.min(29,safeCount(h.xp)),trip}
  })
  if(!companion57())s.escort57=-1
@@ -2277,8 +2390,10 @@ function familyRecruit57(i,add,button){
 }
 function takeReport60(h,q){
  if(!q?.done||h.trip!==q)return 0
- const gold=q.win?expeditionPay(q.mins,h.lv):0,xp=q.win?Math.max(1,Math.round(q.mins/5)):1
+ const provisioned=q.supplied113===true&&q.mins>=30
+ const gold=q.win?expeditionPay(q.mins,h.lv):0,xp=q.win?Math.max(1,Math.round(q.mins/5))+(provisioned?3:0):1
  s.g+=gold;gain57(h,xp);if(q.win)clanCredit(2)
+ if(provisioned&&q.win){s.shards++;s.detail+=(s.detail?' · ':'')+t('dust')+' +1'}
  s.exReports.unshift({name:h.name,win:q.win,gold,xp});s.exReports=s.exReports.slice(0,20);h.trip=null
  return gold
 }
@@ -2287,7 +2402,7 @@ function expeditions(){
  const now=Date.now(),team=team57()
  for(const h of team){
  const q=h.trip
- if(q&&!q.done&&now>=q.end){q.done=true;q.win=q.roll<Math.min(.95,.75+h.lv*.025)}
+ if(q&&!q.done&&now>=q.end){q.done=true;q.win=(q.supplied113===true&&q.mins>=30)||q.roll<Math.min(.95,.75+h.lv*.025)}
  }
  if(panel.firstChild)panel.replaceChildren()
  if(panel.hidden)return
@@ -2321,9 +2436,12 @@ function expeditions(){
  if(h!==active)for(const mins of [5,30,120]){
  // A single long dispatch needs fewer supplies than four separate half-hour trips.
  const cost=mins===120?2:1
- add('🌲 '+mins+' min · −'+cost+' ⬡ → '+Math.round(Math.min(.95,.75+h.lv*.025)*100)+'% · +'+expeditionPay(mins,h.lv)+' ⬡',()=>{
+ const supplied=mins>=30&&food113()>0
+ add('🌲 '+mins+' min · −'+cost+' ⬡ → '+(supplied?100:Math.round(Math.min(.95,.75+h.lv*.025)*100))+'% · +'+expeditionPay(mins,h.lv)+' ⬡'+(supplied?' · '+t('provisions113')+' −1 · +3 XP · '+t('dust')+' +1':''),()=>{
  if(h.trip||onWagon(h)||h===companion57()||s.g<cost)return
+ if(supplied){if(!food113())return;s.rations113--}
  expanded60=-1;s.g-=cost;h.trip={end:Date.now()+mins*60000,mins,roll:Math.random(),done:false}
+ if(supplied)h.trip.supplied113=true
  },s.g<cost,box,'send57'+slot+'_'+mins)
  }
  add((h===active?pt57('camp'):pt57('take'))+' · '+effect57(h),()=>{
@@ -2343,6 +2461,7 @@ function expeditions(){
  },false,box,'report57'+slot)
  }
  }
+ provisionPanel113()
  if(team.length||access64('hire')){
   const help=document.createElement('details'),label=document.createElement('summary')
   help.className='wide taproom partyGuide'
@@ -2454,6 +2573,7 @@ function portrait(foe){
   bar.dataset.elder=id>=3?'yes':''
   bar.style.setProperty('--beast',id%3*50+'%')
   bar.style.setProperty('--elderY',id>=6?'100%':'0%')
+  if(active113()&&elite113())$('title').textContent=title113()
   if(s.e)$('over').textContent=t('drWave')+' '+dragonStage()+'/3 · '+t('drKind'+element())
  }
  if(i<0)return
@@ -2876,6 +2996,11 @@ function directions(){
  if(s.e.crown78&&s.e.lastMagic&&mark('attack'))return
   if(s.e.b&&danger()&&[3,8].includes(element())&&(element()===3||s.e.lastMagic)&&mark('attack'))return
   if(s.e.b&&danger()&&[2,4,7,8].includes(element())&&mark('fire'))return
+  if(opening113()&&s.m&&mark('fire'))return
+  if(adapted113()&&!danger()){
+   if(artReady()&&mark('art'+s.c))return
+   if(s.e.lastMagic&&mark('attack')||s.m&&mark('fire'))return
+  }
   if(s.e.h<=strikeBase(false)&&(started()||!s.m)&&mark('attack'))return
   if(artReady()&&mark('art'+s.c))return
   if(s.m>0&&mark('fire',!started()?t('aimFight'):''))
@@ -2915,7 +3040,7 @@ function directions(){
  }
  if(p==='yard'){
  if(needsRest()&&mark('tavern',t('goHeal')))return
- if(ready()&&mark('duel'))return
+ if(ready()&&(mark('exam113_'+exam113().count)||mark('duel')))return
  if(mark('market'))return
  for(const key of ['travel','wild','tavern'])if(mark(key))return
  }
@@ -2945,7 +3070,7 @@ function directions(){
 }
 
 function openPage(k){if(moving||s.e||s.dead)return;if(k==='square')trail.length=0;go(k);render();scrollTo(0,0)}
-function row(k,h='',parent=actions,label=t(k)){let a=document.createElement('button');a.className='row';a.dataset.id=k;a.innerHTML=icon(({guideContinue:'wild',land:'estate',starShop:'forge',innOffice:'tavern',saga:'tasks',ring:'yard',seals:'crew'})[k]||k)+'<span><b>'+label+'</b><small>'+h+'</small></span><i>›</i>';a.onclick=()=>{if(Array.from(parent.children).includes(a))followPage(k==='saga'?'tasks':k)};parent.append(a)}
+function row(k,h='',parent=actions,label=t(k)){let a=document.createElement('button');a.className='row';a.dataset.id=k;a.innerHTML=icon(({guideContinue:'wild',domain113:'estate',land:'estate',starShop:'forge',innOffice:'tavern',saga:'tasks',ring:'yard',seals:'crew'})[k]||k)+'<span><b>'+label+'</b><small>'+h+'</small></span><i>›</i>';a.onclick=()=>{if(Array.from(parent.children).includes(a))followPage(k==='saga'?'tasks':k)};parent.append(a)}
 const people=[["Рута", "Ruta", "Скидка? Сначала подружимся.", "Знижка? Спершу потоваришуймо.", "A discount? Let's be friends first.", "Rabat? Najpierw się zaprzyjaźnijmy.", "Rabatt? Erst werden wir Freunde."], ["Ясен", "Yasen", "За мной шёл волк. До первого кабана.", "За мною йшов вовк. До першого кабана.", "A wolf followed me until it spotted a boar.", "Wilk szedł za mną, aż zobaczył dzika.", "Ein Wolf folgte mir, bis er einen Eber sah."], ["Ная", "Naya", "На юге швартуемся прямо у рынка.", "На півдні швартуємось біля самого ринку.", "Down south we moor beside the market.", "Na południu cumujemy przy targu.", "Im Süden legen wir am Markt an."], ["Ульф", "Ulf", "На севере даже у ветра есть борода.", "На півночі навіть вітер має бороду.", "Up north even the wind has a beard.", "Na północy nawet wiatr ma brodę.", "Im Norden hat sogar der Wind einen Bart."], ["Грета", "Greta", "За пять смен у горна я начинаю слышать музыку.", "За п’ять змін біля горна я починаю чути музику.", "Five shifts at the forge and I hear music.", "Po pięciu zmianach w kuźni słyszę muzykę.", "Nach fünf Schichten höre ich Musik."], ["Арден", "Arden", "Наставник ждёт тебя в родном городе.", "Наставник чекає на тебе в рідному місті.", "Your mentor waits in your home city.", "Mistrz czeka w rodzinnym mieście.", "Dein Meister wartet in deiner Heimatstadt."], ["Лея", "Lea", "У западных сосен есть память. И уши.", "Західні сосни мають пам’ять. І вуха.", "Western pines have memories. And ears.", "Zachodnie sosny mają pamięć. I uszy.", "Die Kiefern im Westen haben Ohren."], ["Самір", "Samir", "Мой корабль быстрее слухов. Почти.", "Мій корабель швидший за чутки. Майже.", "My ship outruns gossip. Almost.", "Mój statek wyprzedza plotki. Prawie.", "Mein Schiff ist schneller als Gerüchte. Fast."], ["Фрея", "Freya", "Проверим, кто быстрее? Без синяков.", "Перевіримо, хто спритніший? Без синців.", "A friendly match? No bruises.", "Sparing bez siniaków?", "Ein Duell ohne blaue Flecken?"], ["Оран", "Oran", "Пещера дракона на востоке. Дождись 15 уровня.", "Печера дракона на сході. Дочекайся 15 рівня.", "The dragon waits in the east at level 15.", "Smok czeka na wschodzie od poziomu 15.", "Im Osten wartet ab Stufe 15 der Drache."], ["Левко", "Levko", "За ужин спою. За два помолчу.", "За вечерю заспіваю. За дві помовчу.", "One meal buys a song. Two buy silence.", "Za kolację śpiewam. Za dwie milczę.", "Für ein Essen singe ich. Für zwei schweige ich."], ["Крук", "Kruk", "Сова знает дорогу. Я просто иду следом.", "Сова знає дорогу. Я просто йду слідом.", "The owl knows the way. I just follow.", "Sowa zna drogę. Ja tylko idę za nią.", "Die Eule kennt den Weg. Ich folge ihr."], ["Зара", "Zara", "Зелье лечит раны. От похмелья не поможет.", "Зілля лікує рани. Від похмілля не врятує.", "Potions heal wounds, not hangovers.", "Eliksiry leczą rany, kaca nie.", "Tränke heilen Wunden, keinen Kater."], ["Сивий", "Siv", "Северное сияние? Я просто чихнул.", "Північне сяйво? Я просто чхнув.", "The northern lights? I sneezed.", "Zorza polarna? Tylko kichnąłem.", "Nordlicht? Ich habe nur geniest."], ["Варг", "Varg", "Мои латы ещё помнят жар вулкана.", "Мої лати досі пам’ятають жар вулкана.", "My armour remembers the volcano’s heat.", "Moja zbroja pamięta żar wulkanu.", "Meine Rüstung erinnert sich an den Vulkan."]]
 for(const rec of `wardrobe|Снаряжение|Спорядження|Equipment|Ekwipunek|Ausrüstung
 err0|Расчисти тропу. Победы в лесу|Звільни стежку. Перемоги в лісі|Clear the trail. Forest wins|Oczyść szlak. Wygrane w lesie|Räume den Pfad. Waldsiege
@@ -3690,10 +3815,12 @@ function tickDragon(move,magic){
  if(!modernDragon())return
  e.lastMagic=magic
  e.wave=Math.max(move.stage,dragonStage())
+ if(active113()&&e.charm78&&elite113()&&e.wave>move.stage)s.m=Math.min(3,s.m+e.wave-move.stage)
  if(!move.wait)e.lastBreath=move.kind
  e.wait=Math.min(move.wait?move.wait-1:2,e.wave===3?1:2)
 }
 function dragonCounter(a,move,magic){
+ a=counter113(a,move)
  const {kind,stage,wait}=move
  a+=stage-1
  if(!wait){
@@ -4121,7 +4248,7 @@ s.clubXP=Array.from({length:3},(_,i)=>Math.min(40,safeCount(s.clubXP?.[i])))
 s.club=[0,1,2].includes(s.club)?s.club:-1
 for(const k of ['ringWins','cups','ringUsed','rounds','lostPurse'])s[k]=safeCount(s[k])
 s.rounds=Math.min(3,s.rounds);if(s.rounds===3)s.cupDone=true
-s.room=s.place==='estate'&&s.property&&s.room==='land'?'land':s.place==='forge'&&s.smith>=5&&s.room==='starShop'?'starShop':s.place==='tavern'&&s.tav&&s.room==='innOffice'?'innOffice':['ring','seals'].includes(s.room)&&s.place==='leisure'?s.room:''
+s.room=s.place==='estate'&&s.room==='domain113'&&s.k>=10?'domain113':s.place==='estate'&&s.property&&s.room==='land'?'land':s.place==='forge'&&s.smith>=5&&s.room==='starShop'?'starShop':s.place==='tavern'&&s.tav&&s.room==='innOffice'?'innOffice':['ring','seals'].includes(s.room)&&s.place==='leisure'?s.room:''
 const standing=()=>Math.min(5,Math.floor(s.cityScore[s.zone]/10))
 const guildLv=i=>1+Math.floor(s.clubXP[i]/10)
 const guildBonus=i=>i===s.club?guildLv(i):0
@@ -4931,10 +5058,12 @@ function tableMenu(restoring=false){table79=-1;
  }
  if(!s.turns){
  if(s.place!=='tavern'&&refillHint())link('tavern',refillHint())
- if(s.jobs)link('forge',t('work')+' ×'+s.jobs)
+ if(s.jobs||s.k<10||job113())link('forge',s.k<10||job113()?jobLabel113(job113()):t('work')+' ×'+s.jobs)
+ link('market',t('noTurn113'))
+ if(s.k>=10)link('estate',domainReady113()?'✓ '+t('claimAll'):t('noTurn113'),'domain113')
+ else if(access64('cottage'))link('estate',craftPlan(2)?.ready?t('skill2'):t('noTurn113'))
  if(access64('ring')&&(s.ringUsed<3||s.ringWins>=3&&!s.cupDone))link('leisure',s.ringUsed<3?t('spar'):t('cup'),'ring')
- if(craftPlan(2)?.ready)link('estate',t('skill2'))
- if(team57().some(h=>h.trip?.done))link('crew','✓')
+ if(team57().length||access64('hire'))link('crew',team57().some(h=>h.trip?.done)?'✓':t('noTurn113'))
  }
 }
 function startTable(i){
@@ -5390,6 +5519,7 @@ function access64(id){
  return reached64(id==='own'?inns64[innCount()]:gate64[id])
 }
 function ranks110(){
+ if(s.room==='domain113'&&s.k<10)s.room=''
  capXP112()
  const vault=s.held110??={}
  const hold=(rank,empty,active)=>{
@@ -5918,7 +6048,7 @@ function hub64(){
  if(s.property||access64('cottage')){
  const stock=s.larder.reduce((a,b)=>a+b,0)
  const home=s.property?pubText('estateName')||t(s.property===3?'familyKeep':props[s.property]):t('build')+' · 80 ⬡'
- entry(outside,'estate',home+(stock?' · '+t('barn')+' ×'+stock:''))
+ entry(outside,'estate',home+(s.k>=10?' · '+t('domain113')+(domainReady113()?' ✓':''):'')+(stock?' · '+t('barn')+' ×'+stock:''))
  }
  if(innCount()>1&&canMap()&&suggest?.key!=='travel')entry(outside,'travel',t('tavern')+' ×'+innCount())
  if(access64('wagon')&&$('wagon58').hidden)entry(townList,'wagon',s.wagonTrip?ui74('route'):ui74('wagon'),cv('title'),openWagon68)
@@ -6503,7 +6633,7 @@ function identity70(){
 function hero(){
  const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]
  const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,home167(),petView163[activePet163()])
- const equipment=['w','a'].map((k,j)=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b>'+(extra183(6+j)?'<small class="gem184">'+extra183(6+j)+'</small>':'')+'</div>').join('')
+ const equipment=['w','a'].map((k,j)=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b>'+gearNote113(k)+(extra183(6+j)?'<small class="gem184">'+extra183(6+j)+'</small>':'')+'</div>').join('')
  actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity"><strong><small class="rank172">'+t(classes[s.c])+' · '+t('rank')+'</small>'+titles71()[rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins"><b class="dragonTotal183">'+words('Повержено драконов','Здолано драконів','Dragons defeated','Pokonane smoki','Besiegte Drachen')+' · '+s.k+'</b>'+(next?dragonGoal162(next):l75('top'))+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
  if(art){
   const scene=actions.lastChild?.querySelector?.('.stage72')
@@ -6561,8 +6691,8 @@ function bag(){
  }
  section('gear',words('Экипировка','Спорядження','Gear','Ekwipunek','Ausrüstung'),()=>{
   const wornIcon=k=>art?'<i role="button" tabindex="0" aria-label="'+t('tryon')+' · '+gearName(k,dressed(k))+'" class="gear140" data-view176="'+k+'">'+sprite(k,dressed(k),s.r,s.sex70,rankIndex(),s.c,dressed('w'))+'</i>':''
-  line(wornIcon('w')+'<span>'+gearName('w',dressed('w'))+(extra183(6)?'<small class="gem184">'+extra183(6)+'</small>':'')+'</span>',t('weapon')+' +'+s.w*4)
-  line(wornIcon('a')+'<span>'+gearName('a',dressed('a'))+(extra183(7)?'<small class="gem184">'+extra183(7)+'</small>':'')+'</span>',t('defence')+' +'+s.a*2)
+  line(wornIcon('w')+'<span>'+gearName('w',dressed('w'))+gearNote113('w')+(extra183(6)?'<small class="gem184">'+extra183(6)+'</small>':'')+'</span>',t('weapon')+' +'+s.w*4)
+  line(wornIcon('a')+'<span>'+gearName('a',dressed('a'))+gearNote113('a')+(extra183(7)?'<small class="gem184">'+extra183(7)+'</small>':'')+'</span>',t('defence')+' +'+s.a*2)
   kitPanel180()
   amuBag()
  })
@@ -6623,6 +6753,56 @@ function capXP112(){
 }
 function xpLine112(){line('XP',s.l===15?'MAX':s.x+' / '+need())}
 const ready=()=>s.x>=need()&&s.l<15
+// Bank normal forest XP for a combined trial. Defeat and retreat never spend XP.
+function exam113(){
+ const limit=Math.min(15-s.l,s.k>=150?4:s.k>=100?3:s.k>=50?2:1)
+ let count=1,cost=need(),next=0
+ for(let i=1;i<limit;i++){
+  const total=cost+Math.ceil(needLevel113(s.l+i)*.8)
+  if(total>s.x){next=total;break}
+  cost=total;count++
+ }
+ return {count,cost,next,limit,h:18+(s.l+count-1)*8+rankIndex()*3+(count-1)*30}
+}
+const trialName113=()=>words('Большое испытание','Велике випробування','Grand trial','Wielka próba','Große Prüfung')
+function yardHint113(){
+ const {count,next,limit}=exam113()
+ if(limit<2)return t('ready')
+ const available=count>1?trialName113()+' · +'+count:t('ready')
+ return available+(next?' · '+t('level')+' '+(s.l+count+1)+' · '+s.x+'/'+next+' XP':'')
+}
+function yard113(){
+ const {count,cost,next,limit,h}=exam113()
+ if(limit<2)return
+ const label=trialName113()
+ put65(actions,'small',words('Каждый дополнительный уровень','Кожен додатковий рівень','Each extra level','Każdy dodatkowy poziom','Jede weitere Stufe')+' · −20% XP').className='wide'
+ if(count>1){
+  const button=option78(actions,'exam113_'+count,label+' · '+t('level')+' '+s.l+' → '+(s.l+count)+' · '+cost+' XP · '+h+' HP',()=>{
+   clock()
+   const fresh=exam113()
+   if(s.e||s.room||s.dead||s.zone!==s.home||s.place!=='yard'||!ready()||count!==fresh.count||cost!==fresh.cost)return
+   challenge()
+   s.e.exam113=count
+   s.e.full=s.e.h=h
+  })
+  button.className='wide'
+ }
+ if(next){
+  put65(actions,'small',label+' · '+t('level')+' '+s.l+' → '+(s.l+count+1)+' · '+s.x+' / '+next+' XP').className='wide'
+  if(s.turns)row('wild',t('forest')+' · '+words('Копить опыт','Накопичити досвід','Bank more XP','Zbieraj PD','EP sammeln'))
+ }
+}
+function pass113(){
+ const n=s.e.exam113
+ const exam=n&&exam113()
+ const valid=exam&&n===exam.count&&n>1&&s.x>=exam.cost
+ s.x-=valid?exam.cost:need()
+ s.oldStep64=0
+ s.l+=valid?n:1
+ capXP112();s.h=max();s.m=3;s.msg='trained'
+ s.detail=valid?t('level')+' '+(s.l-n)+' → '+s.l:''
+ news(30);s.e=null;s.guard=0
+}
 function challenge(){
  const h=18+s.l*8+rankIndex()*3
  s.e={mentor:true,type:['rook','reed','ember'][(s.l-1)%3],h,full:h}
@@ -7123,6 +7303,11 @@ function sellProduce(){
 function homeEstate(){
  const prices=[80,250,1000],n=s.property
  if(s.room==='land'&&n)return plot()
+ if(s.k>=10){
+  if(s.room==='domain113')return realm113()
+  row('domain113',domainReady113()?'✓ '+t('claimAll'):t('noTurn113'))
+  actions.lastChild.onclick=()=>{if(s.place==='estate'&&s.k>=10)enterRoom68('domain113')}
+ }
  const [greens,cereal,cash]=crop()
  const yieldText=t('fieldDaily')+' · +'+greens+' '+t('herbs')+(cereal?' · +'+cereal+' '+t('grain')+' · +'+cash+' ⬡':'')
  if(n)landScene(n-1,(+L.value===1?'Господарство · ':t('estate')+' · ')+t(n===3?'familyKeep':props[n])+(pubText('estateName')?' · '+pubText('estateName'):''),(pubText('motto')?pubText('motto')+' · ':'')+(s.farmHand?t('autoCrop'):t('onceDay'))+' · '+yieldText)
@@ -8711,7 +8896,7 @@ function showHoldings(){
  const farm=s.room==='land'
  setVista(bar,farm?'farm':'estate',farm?s.garden:s.property)
  if(farm)$('title').textContent=t('gardenPlot')+' · '+s.garden+'/3'
- else $('title').textContent=homeName172(home167())
+ else $('title').textContent=s.room==='domain113'?t('domain113'):homeName172(home167())
  }else if(s.place==='forge'){
  setVista(bar,'forge',s.made)
  if(s.made)$('over').textContent=city()+' · '+t('starRank'+(s.made-1))
@@ -8799,7 +8984,10 @@ function yard(){
  actions.insertAdjacentHTML('beforeend','<p>'+t('practice')+'</p>')
  if(s.zone!==s.home)routeRow(s.home)
  else if(!ready()){if(s.turns)row('wild',t('forest'));else restLink()}
- else b('duel',challenge,false,' · '+t(['rook','reed','ember'][(s.l-1)%3]))
+ else{
+  b('duel',challenge,false,' · '+t(['rook','reed','ember'][(s.l-1)%3]))
+  yard113()
+ }
  if((canHeal()||s.m<3&&s.g>=5)&&!Array.from(actions.children).some(a=>a.dataset.id==='tavern'))row('tavern',restLabel67())
 }
 
@@ -8871,6 +9059,8 @@ function schedule68(now){
  for(const h of team57())if(h.trip&&!h.trip.done)(s.place==='crew'?countdown:next)(h.trip.end)
  if(s.wagonTrip)(s.place==='market'?countdown:next)(s.wagonTrip.end)
  const farm=s.place==='estate'?countdown:next
+ farm(domainDeadline113())
+ if(job113())(s.place==='forge'?countdown:next)(job113().end)
  for(const end of s.duePen)farm(end)
  for(const bed of s.beds)if(bed)farm(bed.end)
  refreshAt68=due
@@ -8965,6 +9155,7 @@ function render(){
  if(validKind(s.e?.rare)>=0&&!(s.e.rare===1&&learned(12))&&(s.e.rare===2||s.e.strikes<(s.e.rare===0?2:1)))$('notice').textContent+='\n'+t('trick'+s.e.rare)
  $('notice').dataset.pulse=danger()?'yes':''
  if(s.e?.b)$('notice').textContent+='\n'+breathHint()
+ if(s.e?.mentor&&s.e.exam113)$('notice').textContent+='\n'+t('level')+' '+s.l+' → '+(s.l+s.e.exam113)
  if(s.e&&s.e.savedHit)$('notice').textContent+='\n'+(s.e.rescue78?txt78('rescue'):t('grimSave'))
  else if(s.e&&keeper()<0&&s.reprieve&&!s.e.mentor&&!s.e.match)$('notice').textContent+='\n✦ '+t('grimGift')
  if(keeper()>=0)$('notice').textContent+='\n'+gateRule(keeper(),secondBeat())
@@ -8986,7 +9177,7 @@ function render(){
   btn.onclick=()=>{if(s.place==='trade'&&s.load&&Array.from(actions.children).includes(btn))openCargo74()}
  }
  row('market',(!s.tipsOff&&firstGear169())||(awake62()&&!already62()?text62('trade'):[t('potion'),t('weapon'),t('suit')].join(' · ')))
- row('forge',s.jobs?t('work')+' × '+s.jobs+' · +'+workPay()+' ⬡':t('nextSun'))
+ row('forge',job113()||!s.jobs&&s.k<10?jobLabel113(job113()):s.jobs?t('work')+' × '+s.jobs+' · +'+workPay()+' ⬡':t('nextSun'))
  if(access64('banking'))row('banking',s.b+' ⬡ · '+t('interest')+' +'+depositYield()+' ⬡')
  }
  else if(p==='leisure'){
@@ -9010,7 +9201,7 @@ function render(){
  if(currentJob&&!s.room&&p===(errands[currentJob.id]===1?'forge':'wild'))line(pname(currentJob.id),jobText(currentJob.id,currentJob.n))
  if(p==='wild'){
   if(s.zone===4&&s.l===15)prepare78()
-  if(ready())row('yard',t('ready'))
+  if(ready())row('yard',yardHint113())
   if(!s.turns){restLink();pastimeLink()
    const q=offer170(0)
    if(q.available&&s.g>=q.price)row('market',dealName170(0)+' · '+q.price+' ⬡')
@@ -9198,7 +9389,7 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  const dest=goalCity()
  if(dest!==null&&dest!==s.zone&&(s.tickets||s.turns>1))routeRow(dest)
  else if(s.l<1+3*s.zone&&!(dest===s.zone&&s.beacons===2))routeRow(0)
- }if(s.turns&&started())actions.insertAdjacentHTML('beforeend',heading('adventure'));b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);vaultButton();passageButton();b('hunt',()=>{if(!s.turns||s.dead||s.e)return;s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay;practice(3);mark64('hunt');learning64(2);advanceJob(2)},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){if(s.room==='starShop'&&access64('starShop'))return starWorkshop();smithy();starEntry();gearForge190();if(s.turns&&trail.at(-1)?.place==='square')row('square',t('guideContinue'));return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();return}
+ }if(s.turns&&started())actions.insertAdjacentHTML('beforeend',heading('adventure'));b('forest',()=>spawn(false),s.turns<1||s.l<1+s.zone*3);vaultButton();passageButton();b('hunt',()=>{if(!s.turns||s.dead||s.e)return;s.turns--;trackLight('hunt');const pay=s.zone===2?14:7;s.g+=pay;s.msg='hunt';s.detail='+'+pay;practice(3);mark64('hunt');learning64(2);advanceJob(2)},s.turns<1||!started());b('dragon',()=>spawn(true),s.l<15||s.zone!==4||s.turns<1);return}if(s.place==='forge'){if(s.room==='starShop'&&access64('starShop'))return starWorkshop();smithy();orders113();starEntry();runesPanel113();gearForge190();if(s.turns&&trail.at(-1)?.place==='square')row('square',t('guideContinue'));return}if(s.place==='estate'){homeEstate();return}if(s.place==='yard'){yard();return}if(s.place==='tavern'){rooms();return}if(s.place==='bag'){bag();return}
  if(s.place==='market'){market();return}if(s.place==='banking'&&access64('banking')){
  for(const key of ['bank','withdraw']){
  if(key==='bank'?!s.g:!s.b)continue
@@ -9215,6 +9406,372 @@ function play(){if(s.dead){shades();return}if(s.e){b('attack',()=>hit(false));b(
  }
  }
  return}}}
+// Timed tasks and permanent equipment are part of the hero, never the shared silver purse.
+Object.assign(D,{
+ engrave113:['Драконьи руны','Драконячі руни','Dragon runes','Smocze runy','Drachenrunen'],
+ power113:['Сила миров','Сила світів','Power of worlds','Siła światów','Weltenkraft'],
+ supply113:['Снабжение отряда','Постачання загону','Party supplies','Zaopatrzenie drużyny','Gruppenvorräte'],
+ provisions113:['Припасы','Провіант','Rations','Prowiant','Proviant'],
+ labour113:['Заказы ремесленников','Ремісничі замовлення','Craft orders','Zlecenia rzemieślnicze','Handwerksaufträge'],
+ noTurn113:['Без затрат ходов','Без витрат ходів','No turns needed','Bez zużycia tur','Ohne Züge'],
+ minutes113:['мин','хв','min','min','Min.']
+})
+function block113(parent,title,opened=false){
+ const box=put65(parent,'details','')
+ box.className='wide activity113'
+ box.open=opened
+ put65(box,'summary',title)
+ return box
+}
+function pay113(parent,id,price,title,benefit,allowed,award){
+ const question=()=>[title,benefit,t('gold')+' · '+s.g+' → '+(s.g-price)+' ⬡'].join('\n')
+ const run=()=>{
+  const valid=()=>!s.e&&!s.dead&&!s.room&&Number.isSafeInteger(s.g)&&s.g>=price&&allowed()
+  clock()
+  if(!valid())return
+  if(typeof HTMLDialogElement==='undefined'&&!window.confirm(question()))return
+  if(!valid())return
+  s.g-=price;award();s.msg=id.startsWith('engrave')?'engrave113':'supply113';s.detail='· '+title+' · −'+price+' ⬡'
+ }
+ const b=purchase182(parent,id+'_'+price,price,run,question)
+ b.disabled=!allowed()||s.g<price
+ b.setAttribute('aria-label',title+' · '+price+' ⬡')
+ return b
+}
+const runePrices113=[500,1200,2600,5000,9000,15000]
+const runeWins113=[1,5,15,30,70,125]
+function engraving113(k){
+ const n=s.engraving113?.[k]
+ return Number.isInteger(n)&&n>0&&n<=runePrices113.length&&runeWins113[n-1]<=s.k?n:0
+}
+function runeValue113(k){return s[k]>0?engraving113(k)*(k==='w'?2:1):0}
+function runeStat113(k,n){
+ return k==='w'?t('starFx2').replace('+8','+'+n*2):words('Защита от драконов','Захист від драконів','Defence against dragons','Obrona przed smokami','Schutz gegen Drachen')+' +'+n
+}
+function gearNote113(k){
+ const n=engraving113(k),power=k==='w'?domainPower113():0
+ const lines=[]
+ if(n)lines.push((s[k]?'✦ ':'○ ')+runeStat113(k,n)+(s[k]?'':' · '+t(k==='w'?'weapon':'suit')+' 0'))
+ if(power)lines.push(t('power113')+' · '+t('bonusHit')+' +'+power)
+ return lines.map(v=>'<small class="gem184">'+v+'</small>').join('')
+}
+function runesPanel113(){
+ if(s.k<1)return
+ const box=block113(actions,t('engrave113')+' · '+(engraving113('w')+engraving113('a'))+'/12')
+ put65(box,'small',words('Руны сохраняются после перерождения. Действуют против драконов, когда предмет надет.','Руни зберігаються після переродження. Діють проти драконів, коли відповідну річ одягнено.','Runes survive rebirth and work against dragons while the item is equipped.','Runy pozostają po odrodzeniu i działają na smoki po założeniu przedmiotu.','Runen bleiben nach der Wiedergeburt und wirken mit angelegter Ausrüstung gegen Drachen.'))
+ for(const k of ['w','a']){
+  const n=engraving113(k),price=runePrices113[n],wins=runeWins113[n]
+  const title=t(k==='w'?'weapon':'suit'),next=title+' · '+(n+1)+'/6'
+  const row=put65(box,'div','');row.className='buy113'
+  const copy=put65(row,'div','')
+  put65(copy,'b',title+' · '+n+'/6')
+  const gain=runeStat113(k,n)+(price?' → +'+(n+1)*(k==='w'?2:1):' · MAX')
+  put65(copy,'small',gain)
+  if(!price)continue
+  if(s.k<wins||s.g<price)put65(copy,'small',s.k<wins?t('wins')+' · '+s.k+'/'+wins:shortage170(price))
+  pay113(row,'engrave113_'+k+'_'+n,price,next,gain,()=>s.place==='forge'&&s.k>=wins&&engraving113(k)===n,()=>{
+   s.engraving113={w:engraving113('w'),a:engraving113('a'),[k]:n+1}
+  })
+ }
+}
+const food113=()=>Number.isSafeInteger(s.rations113)&&s.rations113>=1&&s.rations113<=60?s.rations113:0
+function provisionPanel113(){
+ if(!team57().length||!access64('hire'))return
+ const stock=food113(),box=block113(panel,t('supply113')+' · '+stock)
+ put65(box,'small',words('Один паёк на поход от 30 минут. Успех 100%, +3 XP спутнику и 1 осколок. Без пайка остаются обычные условия.','Один пайок на похід від 30 хв. Успіх 100%, +3 XP супутнику й 1 уламок. Без пайка діють звичайні умови.','One ration per expedition of 30 min or longer. Guaranteed success, +3 companion XP and 1 shard. Normal odds without supplies.','Jedna racja na wyprawę od 30 min. Pewny sukces, +3 PD i 1 odłamek. Bez racji obowiązują zwykłe zasady.','Eine Ration pro Expedition ab 30 Min. Erfolg garantiert, +3 Begleiter-EP und 1 Splitter. Sonst gelten normale Chancen.'))
+ for(const [n,price] of [[5,100],[28,500],[60,1000]]){
+  if(stock+n>60)continue
+  const row=put65(box,'div','');row.className='buy113'
+  const title=t('provisions113')+' × '+n
+  put65(row,'b',title)
+  pay113(row,'supply113_'+stock+'_'+n,price,title,t('provisions113')+' · '+stock+' → '+(stock+n),()=>s.place==='crew'&&team57().length&&access64('hire')&&food113()===stock,()=>{s.rations113=stock+n})
+ }
+}
+const tasks113=[
+ [10,12,0,['Подковы для почты','Підкови для пошти','Postal horseshoes','Podkowy pocztowe','Posthufeisen']],
+ [30,55,2,['Травы для каравана','Трави для каравану','Herbs for a caravan','Zioła dla karawany','Kräuter für die Karawane']]
+]
+function job113(){
+ const job=s.job113
+ return job&&[0,1].includes(job.id)&&Number.isSafeInteger(job.end)&&job.end>0?job:null
+}
+function jobLabel113(job){
+ if(!job)return t('labour113')
+ const minutes=Math.ceil((job.end-Date.now())/60000)
+ return t('labour113')+' · '+(minutes>0?minutes+' '+t('minutes113'):'✓')
+}
+function orders113(){
+ const job=job113()
+ if(!job&&(s.k>=10||!s.k&&s.turns&&s.jobs===5))return
+ const box=block113(actions,jobLabel113(job),!!job||!s.turns)
+ put65(box,'small',t('noTurn113')+' · '+words('Один заказ за раз','Одне замовлення за раз','One order at a time','Jedno zlecenie naraz','Ein Auftrag gleichzeitig'))
+ if(job){
+  const [,gold,,titles]=tasks113[job.id],title=words(...titles)
+  put65(box,'p',title+' · +'+gold+' ⬡')
+  if(job.end<=Date.now())option78(box,'deliver113_'+job.end,t('claimAll'),()=>{
+   if(job113()!==job||Date.now()<job.end)return
+   delete s.job113;s.g+=gold;s.msg='reward';s.detail=title+' · +'+gold+' ⬡'
+  })
+  return
+ }
+ tasks113.forEach(([minutes,gold,cost,titles],id)=>{
+  if(cost&&!s.property&&s.herbs<cost)return
+  const name=words(...titles)
+  const btn=option78(box,'labour113_'+id,name+' · '+minutes+' '+t('minutes113')+(cost?' · '+t('herbs')+' −'+cost:'')+' → +'+gold+' ⬡',()=>{
+   if(s.place!=='forge'||s.k>=10||job113()||s.herbs<cost)return
+   if(cost){s.herbs-=cost;s.firstHerbs=Math.max(0,s.firstHerbs-cost)}
+   s.job113={id,end:Date.now()+minutes*60000}
+   s.msg='labour113';s.detail='· '+name+' · '+minutes+' '+t('minutes113')
+  })
+  btn.disabled=s.herbs<cost
+ })
+}
+
+// The estate owns a single dispatch slot. Only the player can start and collect a job.
+// Persist the recipe, target and start time, never an arbitrary reward from a save.
+Object.assign(D,{domain113:['Земли и подданные','Землі й піддані','Lands and subjects','Ziemie i poddani','Land und Leute']})
+const works113=[
+ ['Лавка','Крамниця','Shop','Sklep','Laden'],
+ ['Глубокая жила','Глибока жила','Deep vein','Głęboka żyła','Tiefenader'],
+ ['Цитадель','Цитадель','Citadel','Cytadela','Zitadelle'],
+ ['Восстановление города','Відбудова міста','Rebuild the city','Odbudowa miasta','Wiederaufbau'],
+ ['Королевство','Королівство','Kingdom','Królestwo','Königreich'],
+ ['Сердце миров','Серце світів','Heart of Worlds','Serce światów','Herz der Welten']
+]
+const spheres113=[
+ ['Сады тумана','Сади туману','Mist Gardens','Ogrody Mgieł','Nebelgärten'],
+ ['Гора рассвета','Гора світанку','Mount Dawn','Góra Świtu','Morgenberg'],
+ ['Море звёзд','Море зірок','Sea of Stars','Morze Gwiazd','Sternenmeer'],
+ ['Ледяные врата','Крижані брами','Ice Gates','Lodowe Wrota','Eistore'],
+ ['Город пепла','Місто попелу','City of Ash','Miasto Popiołu','Aschenstadt']
+]
+const rivals113=[
+ ['Хранитель терновника','Вартовий терну','Thorn Warden','Strażnik Cierni','Dornenwächter'],
+ ['Владычица солнца','Володарка сонця','Lady of the Sun','Pani Słońca','Sonnenherrin'],
+ ['Старец приливов','Старець припливів','Elder of the Tide','Starzec Przypływów','Gezeitenältester'],
+ ['Ледяной князь','Крижаний князь','Frost Prince','Książę Mrozu','Frostfürst'],
+ ['Мать вулканов','Мати вулканів','Mother of Volcanoes','Matka Wulkanów','Vulkanmutter']
+]
+const dispatches113=[
+ ['Городские поручения','Міські доручення','Town errands','Zlecenia miasta','Stadtaufträge'],
+ ['Торговля зерном','Торгівля зерном','Grain trade','Handel zbożem','Kornhandel'],
+ ['Смена в шахте','Зміна в шахті','Mine shift','Zmiana w kopalni','Bergschicht'],
+ ['Сопровождение послов','Супровід послів','Escort envoys','Eskorta posłów','Geleitschutz'],
+ ['Городская ярмарка','Міський ярмарок','City fair','Jarmark miejski','Stadtmarkt'],
+ ['Королевский караван','Королівський караван','Royal caravan','Karawana królewska','Königskarawane'],
+ ['Разведать путь','Розвідати шлях','Scout a path','Zbadaj drogę','Weg erkunden'],
+ ['Союз с местными','Союз із місцевими','Ally with locals','Sojusz z ludnością','Bündnis schließen'],
+ ['Сломить печати','Зламати печаті','Break the seals','Złam pieczęcie','Siegel brechen']
+]
+const prices113=[10000,25000,50000,100000,250000,500000]
+const thresholds113=[10,10,30,50,70,200]
+const needs113=[10,10,10,30,50,70,100,150,150]
+const shifts113=[30,60,120,180,240,480,90,120,60]
+function supplies113(kind,z){
+ if(kind===8)return z===0||z===3?['grain',10]:['shards',4]
+ return ['grain',[0,3,0,0,8,15,0,0][kind]]
+}
+const zone113=i=>Number.isInteger(i)&&i>=0&&i<5
+function controlled113(d){
+ if(!Array.isArray(d?.influence))return 0
+ let total=0
+ for(let z=0;z<5;z++)if(d.influence[z]===3&&(d.maps&(1<<z)))total++
+ return total
+}
+function domainPower113(){
+ if(s.k<150||!s.domain113)return 0
+ const d=s.domain113,n=controlled113(d)
+ return n+(s.k>=200&&n===5&&(d.owned&32)?8:0)
+}
+function ledger113(){
+ const d=s.domain113||{}
+ const maps=Number.isInteger(d.maps)&&d.maps>=0&&d.maps<=31?d.maps:0
+ const levels=Array.isArray(d.influence)?d.influence:[]
+ const influence=spheres113.map((_,z)=>maps&(1<<z)?Math.min(3,safeCount(levels[z])):0)
+ const owned=Number.isInteger(d.owned)&&d.owned>=0&&d.owned<=63?d.owned:0
+ const seat=zone113(d.seat)?d.seat:0
+ const cult=d.cult===1||d.cult===2?d.cult:0
+ return {owned,seat,maps,influence,cult,faith:safeCount(d.faith),serial:safeCount(d.serial)}
+}
+function domainJob113(d){
+ const job=s.domain113?.job
+ if(!job)return null
+ const {kind,z,k,start}=job
+ if(!Number.isInteger(kind)||kind<0||kind>=shifts113.length||!zone113(z)||
+   !Number.isSafeInteger(start)||start<0||start>Number.MAX_SAFE_INTEGER-28800000||
+   !Number.isSafeInteger(k)||k<needs113[kind]||k>s.k)return null
+ if(kind>=1&&kind<=5&&!(d.owned&(1<<(kind-1))))return null
+ if(kind>=7&&(!(d.maps&(1<<z))||d.influence[z]>=3))return null
+ return {kind,z,k,start,devotion:job.devotion===true&&k>=200&&!!d.cult}
+}
+function domainDeadline113(){
+ if(s.k<10||!s.domain113?.job)return 0
+ const job=domainJob113(ledger113())
+ return job?job.start+shifts113[job.kind]*60000:0
+}
+function domainReady113(now=Date.now()){
+ const end=domainDeadline113()
+ return end>0&&end<=now
+}
+function yield113({kind,z,k},d){
+ const gold=[160+2*Math.min(100,k),1150,1750,5600,10600,29400,2600,3600,2600][kind]
+ const dust=kind===2?5:kind===6?[0,3,0,2,1][z]:0
+ const potions=kind===6?[4,0,1,2,0][z]:0
+ const extra=kind===6?[0,0,1050,0,1300][z]:0
+ const coins=gold+extra+(kind===6&&d.influence[z]===3?2000:0)
+ return {coins,dust,potions,influence:kind===7?1:kind===8?2:0,rep:kind>=6?0:kind===4?10:2}
+}
+function realm113(){
+ if(s.k<10||s.dead||s.e||s.place!=='estate'||s.room!=='domain113')return
+ const d=ledger113(),job=domainJob113(d),now=Date.now(),here=s.zone
+ const active=i=>s.k>=thresholds113[i]&&!!(d.owned&(1<<i))
+ const work=i=>words(...works113[i]),order=i=>words(...dispatches113[i]),sphere=i=>words(...spheres113[i])
+ const power=controlled113(d)
+ const minutes=words('мин','хв','min','min','Min.')
+ const minutesText=n=>n+' '+minutes
+ const territory=words('Влияние','Вплив','Influence','Wpływy','Einfluss')
+ const faith=words('Вера','Віра','Faith','Wiara','Glaube')
+ const add=put65
+ const section=(title,fold=false)=>{
+  const el=add(actions,fold?'details':'section','')
+  el.className='wide domain113'
+  add(el,fold?'summary':'h3',title)
+  return el
+ }
+ const id=key=>'domain113_'+d.serial+'_'+key
+ const valid=()=>s.place==='estate'&&s.room==='domain113'&&!s.e&&!s.dead&&!moving&&s.zone===here&&safeCount(s.domain113?.serial)===d.serial
+ const commit=(detail,next=job)=>{
+  s.domain113={...d,serial:(d.serial+1)%1000000000,job:next}
+  s.msg='domain113';s.detail='· '+detail
+  scrollTo(0,0)
+ }
+ const button=(el,key,label,act,disabled=false)=>{
+  const b=option78(el,id(key),label,()=>{clock();if(valid())act()})
+  b.disabled=disabled;return b
+ }
+ const costText=(kind,z)=>{
+  const [resource,amount]=supplies113(kind,z)
+  return amount?' · '+t(resource==='grain'?'grain':'dust')+' −'+amount:''
+ }
+ const output=j=>{
+  const {coins,dust,potions,influence,rep}=yield113(j,d)
+  const gain=['+'+coins+' ⬡']
+  if(dust)gain.push(t('dust')+' +'+dust)
+  if(potions)gain.push(t('potion')+' +'+potions)
+  if(influence)gain.push(territory+' +'+Math.min(3-d.influence[j.z],influence))
+  if(rep)gain.push(t('cityRep')+' +'+rep)
+  if(j.devotion)gain.push(faith+' +1')
+  return gain.join(' · ')
+ }
+ const progress=words('Осталось','Залишилося','Time left','Pozostało','Noch')
+ function dispatch(el,kind,z=here){
+  const [res,amount]=supplies113(kind,z),stock=s[res]||0
+  const r=res==='shards'?t('dust'):t('grain')
+  const j={kind,z,k:s.k,devotion:s.k>=200&&!!d.cult}
+  const text=order(kind)+' · '+minutesText(shifts113[kind])+costText(kind,z)
+  const b=button(el,'start_'+kind+'_'+z,text,()=>{
+   if(s.k<needs113[kind]||domainJob113(ledger113())||amount&&(!Number.isSafeInteger(s[res])||s[res]<amount))return
+   if(amount){
+    s[res]-=amount
+    if(res==='grain')s.firstGrain=Math.min(s.grain,s.firstGrain)
+   }
+   commit(text,{...j,start:Date.now()})
+  },stock<amount)
+  add(b,'small',output(j)+(stock<amount?' · '+r+' '+stock+'/'+amount:''))
+ }
+ if(job){
+  const end=domainDeadline113()
+  const el=section(order(job.kind)+' · '+(job.kind>=6?sphere(job.z):marketName(job.z)))
+  add(el,'p',output(job))
+  if(end<=now)button(el,'collect_'+job.start,t('claimAll'),()=>{
+   if(!domainReady113()||s.domain113.job.start!==job.start)return
+   const {coins,dust,potions,influence,rep}=yield113(job,d)
+   if(!Number.isSafeInteger(s.g+coins)||s.g+coins>1e15)return
+   const reward=output(job)
+   s.g+=coins;s.shards+=dust;s.p+=potions
+   if(rep)s.cityScore[job.z]+=rep
+   if(job.kind===6)d.maps|=1<<job.z
+   if(influence)d.influence[job.z]=Math.min(3,d.influence[job.z]+influence)
+   if(job.devotion)d.faith++
+   commit(reward,null)
+  })
+  else add(el,'small',progress+' · '+minutesText(Math.ceil((end-now)/60000)))
+ }else{
+  const el=section(words('Заказы','Замовлення','Orders','Zamówienia','Aufträge'))
+  add(el,'small',words('Один заказ за раз. Походы не нужны.','Одне замовлення за раз. Ходи не потрібні.','One order at a time. No turns needed.','Jedno zlecenie naraz. Bez tur.','Ein Auftrag zur Zeit. Keine Züge nötig.'))
+  for(let i=4;i>=0;i--)if(active(i))dispatch(el,i+1,i===3?d.seat:here)
+  dispatch(el,0)
+ }
+ // Purchase rights extend the existing mine and family keep. They never reset the farm.
+ const projects=section(words('Развитие владений','Розвиток володінь','Develop the domain','Rozwój włości','Ausbau'),s.k>=100)
+ if(s.k>=70&&s.k<100)add(projects,'small',t('wins')+' 100 · '+words('Другие миры','Інші світи','Other worlds','Inne światy','Andere Welten'))
+ let next=false
+ for(let i=0;i<works113.length;i++){
+  if(thresholds113[i]>s.k){
+   if(!next&&(i!==5||s.k>=100))add(projects,'small',t('wins')+' '+thresholds113[i]+' · '+work(i))
+   next=true;continue
+  }
+  const price=prices113[i],capital=i===3?active(i)?d.seat:here:null
+  const name=work(i)+(capital===null?'':' · '+marketName(capital))
+  if(active(i)){add(projects,'small','✓ '+name);continue}
+  const missing=i===1&&!s.mineLv?t('estate')+' › '+t('land')+' › '+t('pit'):
+   i===2&&s.property!==3?t('familyKeep'):
+   i===3&&!active(2)?work(2):i===4&&!active(3)?work(3):i===5&&power<5?territory+' '+power+'/5':''
+  const effect=i===5?t('bonusHit')+' +8':order(i+1)+' · '+minutesText(shifts113[i+1])+costText(i+1,here)+' → '+output({kind:i+1,k:s.k,z:here})
+  const row=add(projects,'div','')
+  add(row,'b',name)
+  add(row,'small',effect)
+  if(missing)add(row,'small',words('Нужно','Потрібно','Requires','Wymaga','Benötigt')+' · '+missing)
+  if(s.g<price)add(row,'small',shortage170(price))
+  const quote=()=>name+'\n'+effect+'\n'+t('gold')+' · '+s.g+' → '+(s.g-price)+' ⬡'
+  const buy=purchase182(row,id('build_'+i+'_'+here+'_'+price),price,()=>{
+   if(!valid()||active(i)||missing||!Number.isSafeInteger(s.g)||s.g<price)return
+   if(typeof HTMLDialogElement==='undefined'&&!window.confirm(quote()))return
+   if(!valid()||s.g<price)return
+   s.g-=price;d.owned|=1<<i
+   if(i===3){d.seat=here;s.cityScore[here]+=25}
+   commit(name+' · −'+price+' ⬡')
+  },quote)
+  buy.disabled=!!missing||s.g<price
+  buy.setAttribute('aria-label',name+' · '+price+' ⬡')
+ }
+ if(s.k>=100){
+  const map=section(words('Другие миры','Інші світи','Other worlds','Inne światy','Andere Welten')+' · '+spheres113.filter((_,z)=>d.maps&(1<<z)).length+'/5')
+  if(s.k>=150)add(map,'p',words('Война богов','Війна богів','War of the Gods','Wojna bogów','Götterkrieg')+' · '+power+'/5 · '+t('bonusHit')+' +'+domainPower113())
+  add(map,'small',words('Сначала разведай путь. После 150 драконов за влияние 3/3 в каждом мире получишь +1 к урону и +2000 ⬡ за разведку этого мира.','Спершу розвідай шлях. Після 150 драконів за вплив 3/3 у кожному світі отримаєш +1 до шкоди та +2000 ⬡ за розвідку цього світу.','Scout a path first. After 150 dragons, full influence in a world grants +1 damage and +2000 ⬡ for scouting it.','Najpierw zbadaj drogę. Po 150 smokach pełne wpływy dają +1 do obrażeń i +2000 ⬡ za badanie tego świata.','Erkunde zuerst den Weg. Ab 150 Drachen gibt voller Einfluss +1 Schaden und +2000 ⬡ für die Erkundung dieser Welt.'))
+  for(let z=0;z<5;z++){
+   const charted=!!(d.maps&(1<<z))
+   const el=add(map,'details','')
+   add(el,'summary',(charted?'✓ ':'')+sphere(z)+(s.k>=150?' · '+territory+' '+d.influence[z]+'/3':''))
+   if(job){add(el,'small',words('Сначала заверши заказ','Спершу заверши замовлення','Finish your order first','Najpierw dokończ zamówienie','Schließe zuerst den Auftrag ab')+' · '+order(job.kind));continue}
+   if(s.k>=150&&charted&&d.influence[z]<3){
+    add(el,'p',words('Соперник','Суперник','Rival','Rywal','Gegner')+' · '+words(...rivals113[z]))
+    dispatch(el,7,z)
+    dispatch(el,8,z)
+   }else dispatch(el,6,z)
+  }
+ }
+ if(s.k>=200){
+  const cult=section(words('Культ','Культ','Cult','Kult','Kult')+' · '+faith+' '+d.faith)
+  add(cult,'small',words('После основания каждый новый заказ даёт +1 веры.','Після заснування кожне нове замовлення дає +1 віри.','After founding, each new order grants +1 faith.','Po założeniu każde nowe zlecenie daje +1 wiary.','Nach der Gründung gibt jeder neue Auftrag +1 Glauben.'))
+  const names=[words('Храм рассвета','Храм світанку','Temple of Dawn','Świątynia Świtu','Tempel der Morgenröte'),words('Храм сумерек','Храм сутінків','Temple of Twilight','Świątynia Zmierzchu','Tempel der Dämmerung')]
+  const choose=words('Выбрать','Обрати','Choose','Wybierz','Wählen')
+  names.forEach((name,i)=>{
+   const chosen=d.cult===i+1
+   const prize=i?t('dust')+' +6':t('turns')+' +3'
+   const cost=chosen?2:0
+   button(cult,'cult_'+i+'_'+cost,(chosen?'✓ ':choose+' · ')+name+' · '+(chosen?faith+' −2 → ':'')+prize,()=>{
+    if(!chosen){d.cult=i+1;commit(name);return}
+    if(d.faith<2||(!i&&s.turns>turnCap164-3))return
+    d.faith-=2
+    if(i)s.shards+=6
+    else s.turns+=3
+    commit(prize)
+   },chosen&&(d.faith<2||!i&&s.turns>turnCap164-3))
+  })
+ }
+}
+
 let syncSquare67
 // Optional device session is isolated from the hero and cloud backups.
 function online67(){
@@ -9269,6 +9826,10 @@ function online67(){
    const val=await res.json().catch(()=>null)
    if(res.ok)return val
    const code=val?.message
+   if(path.endsWith('roads_exchange113')){
+    if(code==='changed')throw Error('Стан змінився. Онови аукціон і перевір залишок срібла.')
+    if(['requirements','profile'].includes(code))throw Error('Дія недоступна. Перевір запаси, ставку й денні ліміти.')
+   }
    if(path.endsWith('roads_world')||path.endsWith('roads_realm')){
     if(code==='changed')throw Error('Дані змінилися. Перевір оновлений стан.')
     if(code==='slow')throw Error('Зачекай 20 секунд перед наступним записом.')
@@ -9342,7 +9903,7 @@ function online67(){
   const social=op.startsWith('social/')
   const isChat=op.startsWith('chat/')
   const isMarket=op.startsWith('market/')
-  const result=op.startsWith('hero/')?await request('/rest/v1/rpc/roads_hero176',{op:op.slice(5),arg},session.access_token):op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
+  const result=op.startsWith('exchange113/')?await request('/rest/v1/rpc/roads_exchange113',{op:op.slice(12),arg},session.access_token):op.startsWith('hero/')?await request('/rest/v1/rpc/roads_hero176',{op:op.slice(5),arg},session.access_token):op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
   if(epoch!==turn)throw Error('Сеанс завершено.')
   return result
  }
@@ -9440,7 +10001,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.12.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.13.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -10471,11 +11032,119 @@ function online67(){
   button('Мій профіль',()=>inspect71(me,home))
   button('Чат',()=>discuss70())
   button('Світ · вісті й мешканці',()=>world90())
+  button(hall113,()=>openExchange113())
   button('Міська біржа · таверни й замки',exchange)
 
   if(onSquare())button('Хто на площі',()=>town(0))
   button('Друзі й листи',friends)
   button('Вийти з акаунта',logout)
+ }
+  const hall113='Аукціон і спільний рейд'
+ const stockNames113=['Деревина','Смола','Смолоскип','Залізо','Підкова']
+ const raidNames113=['Розвідка','Оборона','Чари']
+ async function openExchange113(tab='auction',offset=0){
+  const data=await rpc('exchange113/board',{offset})
+  exchangeView113(data,tab,offset)
+ }
+ function exchangeView113(d,tab,offset){
+  const refresh=()=>openExchange113(tab,offset)
+  const stock=d.stock
+  const names=stockNames113
+  const mine=lot=>lot.seller===d.pid
+  const item=(label,note)=>{
+   const row=add(body,'section','')
+   row.className='exchange113'
+   add(row,'b',label)
+   if(note)add(row,'small',note)
+   return row
+  }
+  const run=async(op,params,message)=>{
+   const pageOffset=op==='sell'?0:offset
+   const next=await rpc('exchange113/'+op,{...params,day:d.day,rev:d.rev,offset:pageOffset})
+   exchangeView113(next,tab,pageOffset)
+   say(message)
+  }
+  const action=(parent,label,op,params,message,check='')=>{
+   button(label,()=>{
+    if(!check)return run(op,params,message)
+    page(label,refresh)
+    const card=item('Підтвердження',check)
+    button('Підтвердити',()=>run(op,params,message),card)
+    button('Скасувати',refresh,card)
+   },parent)
+  }
+  page(hall113,home)
+  add(body,'b',balance(d))
+  add(body,'small',names.map((name,i)=>name+' × '+stock[i]).join(' · '))
+  if(d.blessedBy)add(body,'small','✦ '+d.blessedBy+' дарує тобі смолоскип за участь у сьогоднішньому рейді.')
+  const nav=add(body,'div','');nav.className='tabs113'
+  for(const [id,name] of [['auction','Аукціон'],['stock','Склад'],['raid','Рейд']]){
+   const key=button(name,()=>openExchange113(id),nav)
+   key.setAttribute('aria-pressed',String(tab===id))
+  }
+  button('Оновити',refresh)
+  if(tab==='stock'){
+   const work=item('Постачання',d.harvested?'Наступна партія після опівночі за Києвом.':'Виконай будь-яку сьогоднішню роботу на міській біржі. За день можна забрати одну партію матеріалів.')
+   if(!d.harvested&&d.worked)action(work,'Забрати деревину й смолу','harvest',{},'Деревина +1 · Смола +1')
+   if(!d.allJobs)add(work,'small','Виконай усі три роботи за день, щоб забрати залізо та відкрити замовлення стайні.')
+   else if(!d.ironTaken)action(work,'Забрати залізо','iron',{},'Залізо +1')
+   button('Міська біржа · робота за срібло',exchange,work)
+   const make=item('Смолоскип','1 деревина + 1 смола. У рейді один смолоскип збільшує твою нагороду з 10 до 20 ◇.')
+   if(stock[0]>0&&stock[1]>0)action(make,'Виготовити смолоскип','craft',{},'Смолоскип +1')
+   const smith=item('Кузня · підкова','1 залізо + 1 деревина. Продай підкову на аукціоні або віддай стайні за 12 ◇ після трьох робіт на біржі.')
+   if(stock[0]>0&&stock[3]>0)action(smith,'Викувати підкову','forge',{},'Підкова +1')
+   if(d.delivered)add(smith,'small','✓ Стайня прийняла підкову. Наступне замовлення після опівночі за Києвом.')
+   else if(d.allJobs&&stock[4])action(smith,'Передати стайні · +12 ◇','deliver',{},'Підкова −1 · Срібло +12 ◇','Стайня забере одну підкову. Замовлення можна виконати раз на добу.')
+   const offer=item('Виставити на годину','Один лот кожного виду. Якщо ніхто не зробить ставку, річ повернеться на склад.')
+   names.forEach((name,good)=>{
+    if(!stock[good])return
+    const price=[3,3,7,4,8][good]
+    if(d.lots.some(x=>mine(x)&&x.good===good))add(offer,'small',name+' · вже на торгах')
+    else action(offer,name+' · від '+price+' ◇','sell',{good},'Лот виставлено. Відкрий «Аукціон», щоб стежити за ставками.',name+' × 1 залишиться на аукціоні до години. Зняти лот можна до першої ставки.')
+   })
+   if(!stock.some(Boolean))add(offer,'small','Поки що на складі порожньо.')
+   return
+  }
+  if(tab==='raid'){
+   const a=d.raid,joined=a.role!=null
+   const dragon=item('Дракон п’яти міст',a.won?'Дракона подолано. Учасники можуть забрати нагороду до опівночі за Києвом.':'Потрібні двоє гравців із різними ролями. Обери одну роль до кінця доби за Києвом. Ходи героя не витрачаються.')
+   add(dragon,'small',raidNames113.map((n,i)=>n+' · '+a.counts[i]).join('   '))
+   if(joined)add(dragon,'small','Твоя роль · '+raidNames113[a.role])
+   else raidNames113.forEach((label,role)=>action(dragon,label,'raid',{role},'Ти в рейді · '+label))
+   if(a.won&&joined&&!a.claimed){
+    if(stock[2])action(dragon,'Використати смолоскип · +20 ◇','claim',{torch:true},'Смолоскип −1 · Срібло +20 ◇')
+    action(dragon,'Забрати 10 ◇','claim',{torch:false},'Срібло +10 ◇',stock[2]?'Без смолоскипа отримаєш 10 ◇. Повторно забрати нагороду сьогодні не вийде.':'')
+   }
+   if(a.claimed)add(dragon,'small','✓ Нагороду отримано')
+   if(d.god)add(body,'small',d.given?'Твоє благословення вже прийнято.':'Раз на добу можеш подарувати іншому учаснику смолоскип.')
+   for(const player of d.participants){
+    const row=item(player.name,raidNames113[player.role]+(player.blessed?' · ✦':''))
+    if(d.god&&!d.given&&!player.blessed)action(row,'Благословити','bless',{pid:player.pid},'Благословення надіслано',player.name+' отримає один смолоскип. Наступне благословення можна буде дати завтра.')
+   }
+   return
+  }
+  add(body,'small','Ставка до 99 ◇ резервує срібло. Якщо її переб’ють, срібло повернеться. Онови торги після закінчення часу, щоб забрати товар або виторг.')
+  if(!d.lots.length){
+   const empty=item('Поки немає лотів','Матеріали й готові вироби можна виставити зі складу.')
+   button('Відкрити склад',()=>openExchange113('stock'),empty)
+  }
+  for(const lot of d.lots){
+   const title=names[lot.good]+' · '+lot.price+' ◇'
+   const row=item(title,(mine(lot)?'Твій лот':lot.name)+' · '+Math.ceil(lot.left/60)+' хв')
+   add(row,'small',lot.bidder==null?'Ставок ще немає':lot.bidder===d.pid?'Твоя ставка найвища':'Є ставка')
+   if(mine(lot)){
+    if(lot.bidder==null)action(row,'Зняти з торгів','cancel',{id:lot.id},'Лот повернувся на склад')
+   }else if(lot.bidder!==d.pid&&lot.next!=null){
+    if(d.coins<lot.next)add(row,'small','Для ставки бракує '+(lot.next-d.coins)+' ◇')
+    else action(row,'Ставка · '+lot.next+' ◇','bid',{id:lot.id,price:lot.next},'Ставку прийнято',title+' · '+lot.name+'. Після резервування залишиться '+(d.coins-lot.next)+' ◇.')
+   }
+  }
+  if(offset)button('‹ Попередні лоти',()=>openExchange113(tab,offset-12))
+  if(d.more)button('Наступні лоти ›',()=>openExchange113(tab,offset+12))
+  if(d.recent.length){
+   const row=item('Завершені угоди')
+   for(const receipt of d.recent)add(row,'small',names[receipt.good]+' · '+(receipt.bought?'−':'+')+receipt.price+' ◇'+(receipt.name?' · '+receipt.name:''))
+  }
  }
  const market=(op,arg={})=>rpc('market/'+op,arg)
  const jobs68=['Розвантажити віз','Доставити зерно','Віднести пошту']
@@ -10487,6 +11156,7 @@ function online67(){
   page('Міська біржа',home)
   add(body,'b',balance(w))
   add(body,'small','Спільний гаманець п’яти міст. Золото офлайн-героя залишається в одиночній грі.')
+  button(hall113,()=>openExchange113())
   const left=jobs68.filter((_,i)=>!(w.mask&(1<<i)))
   add(body,'p',left.length?'Роботи на сьогодні · '+left.length+'/3':'Роботи завершено · нові о 00:00 за Києвом')
   if(left.length){
@@ -10834,7 +11504,7 @@ function online67(){
    let data=await rpc('guard',op)
    if(turn!==epoch||!me)return
    if(data.question){
-    if(!(/^actions\/(kit180|deal170|hall170)_/.test(cmd)&&typeof HTMLDialogElement!=='undefined'?await prompt182(cmd,data.question):window.confirm(data.question))){pin79.textContent='✓ Героя збережено';return}
+    if(!(/^(actions|crew)\/(kit180|deal170|hall170|engrave113|supply113|domain113)_/.test(cmd)&&typeof HTMLDialogElement!=='undefined'?await prompt182(cmd,data.question):window.confirm(data.question))){pin79.textContent='✓ Героя збережено';return}
     data=await rpc('guard',{...op,confirmed:true})
    }
    const changed=data.stale||data.slow
@@ -10912,6 +11582,10 @@ function online67(){
  document.addEventListener?.('visibilitychange',beat)
  let previous=''
  return ()=>{
+  if(me&&(main176||guard79)&&s.place==='trade'&&!s.e&&!s.dead&&!actions.querySelector?.('[data-exchange113]')){
+   const a=add(actions,'button',hall113+' ›');a.type='button';a.className='wide';a.dataset.exchange113='yes'
+   a.addEventListener?.('click',()=>open(()=>openExchange113()))
+  }
   $('chat70').hidden=!me||!main176&&!guard79||!onSquare()
   $('chat70').textContent=text70('chat')+' ›'
   if(me&&!busy&&JSON.stringify(look71())!==stamp71)sync71()

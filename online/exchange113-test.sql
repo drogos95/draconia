@@ -1,0 +1,167 @@
+-- Use only on a disposable database after migrations 001–019.
+begin;
+create function pg_temp.go113(cmd text, args jsonb default '{}') returns jsonb language plpgsql as $$
+declare data jsonb:=public.roads_exchange113('board');
+begin
+ return public.roads_exchange113(cmd,jsonb_build_object('day',data->'day','rev',data->'rev')||args);
+end $$;
+create function pg_temp.blocked113(cmd text,args jsonb,expected text) returns void language plpgsql as $$
+begin
+ begin perform pg_temp.go113(cmd,args);
+ exception when others then
+  if sqlerrm=expected then return;end if;
+  raise;
+ end;
+ raise exception 'Accepted invalid action %', cmd;
+end $$;
+do $$
+declare
+ u uuid:=gen_random_uuid();v uuid:=gen_random_uuid();y uuid:=gen_random_uuid();z uuid:=gen_random_uuid();
+ p int;q int;r int;k int;before_coins int;lot int;last jsonb;result jsonb;wi jsonb;who uuid;
+begin
+ if exists(select from roads.player) then raise exception 'Use an isolated empty test database';end if;
+ insert into auth.users(id) values(u),(v),(y),(z);
+ insert into roads.player(uid,name) values(u,'Aspen') returning pid into p;
+ insert into roads.player(uid,name) values(v,'Beech') returning pid into q;
+ insert into roads.player(uid,name) values(y,'Cedar') returning pid into r;
+ insert into roads.player(uid,name) values(z,'Elm') returning pid into k;
+ insert into roads.account_hero(pid,source,state) values
+  (p,'device','{"k":200,"g":300}'),(q,'campaign',null),(r,'device','{"k":12}'),(k,'device','{"k":5}');
+ insert into roads.campaign(pid,rev,frame) values(q,1,'{"state":{"zone":0,"k":200,"g":1000}}');
+ if has_function_privilege('anon','public.roads_exchange113(text,jsonb)','EXECUTE') then raise exception 'anonymous RPC access';end if;
+ if exists(select from pg_class c where c.relnamespace='roads'::regnamespace and c.relkind='r'
+  and c.relname like '%113' and (not c.relrowsecurity or has_table_privilege('authenticated',c.oid,'UPDATE,INSERT,DELETE,SELECT')))
+  then raise exception 'unprotected ledger';end if;
+ set local role authenticated;
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ result:=public.roads_exchange113('board');
+ assert result->>'god'='false' and result->>'worked'='false' and result->>'harvested'='false';
+ assert result#>'{raid,role}'='null'::jsonb;
+ perform pg_temp.blocked113('harvest','{"worked":true,"coins":999}','requirements');
+ perform pg_temp.blocked113('bless',jsonb_build_object('pid',r,'k',200),'requirements');
+ perform pg_temp.blocked113('craft','{}','requirements');
+ perform pg_temp.blocked113('sell','{"good":-1}','requirements');
+ perform pg_temp.blocked113('sell','{"good":2}','requirements');
+ foreach who in array array[u,v,y] loop
+  perform set_config('request.jwt.claim.sub',who::text,true);
+  wi:=public.roads_market('wallet');
+  perform public.roads_market('work',jsonb_build_object('job',0,'rev',wi->'rev'));
+  last:=public.roads_exchange113('board');
+  assert last->>'worked'='true' and last->>'coins'='10';
+  perform pg_temp.blocked113('harvest','{"day":"2000-01-01"}','changed');
+  result:=pg_temp.go113('harvest','{"stock":[12,12,12]}');
+  assert result->'stock'='[1,1,0,0,0]'::jsonb;
+  perform pg_temp.blocked113('harvest','{}','requirements');
+  perform pg_temp.blocked113('craft',jsonb_build_object('rev',last->'rev'),'changed');
+ end loop;
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ result:=pg_temp.go113('craft');assert result->'stock'='[0,0,1,0,0]'::jsonb;
+ result:=pg_temp.go113('sell','{"good":2,"price":999999}');
+ lot:=(result#>>'{lots,0,id}')::int;
+ assert result#>>'{lots,0,next}'='7' and (result#>>'{lots,0,left}')::int between 3595 and 3600 and result->'stock'='[0,0,0,0,0]'::jsonb;
+ perform pg_temp.blocked113('bid',jsonb_build_object('id',lot,'price',7),'requirements');
+ perform set_config('request.jwt.claim.sub',z::text,true);
+ perform pg_temp.blocked113('bid',jsonb_build_object('id',lot,'price',7),'requirements');
+ perform pg_temp.blocked113('cancel',jsonb_build_object('id',lot),'changed');
+ perform set_config('request.jwt.claim.sub',v::text,true);
+ perform pg_temp.blocked113('bid',jsonb_build_object('id',lot,'price',-1),'changed');
+ result:=pg_temp.go113('bid',jsonb_build_object('id',lot,'price',7));
+ assert result->>'coins'='3' and result#>>'{lots,0,next}'='8';
+ perform pg_temp.blocked113('bid',jsonb_build_object('id',lot,'price',8),'requirements');
+ perform set_config('request.jwt.claim.sub',y::text,true);
+ perform pg_temp.blocked113('bid',jsonb_build_object('id',lot,'price',7),'changed');
+ result:=pg_temp.go113('bid',jsonb_build_object('id',lot,'price',8));
+ assert result->>'coins'='2';
+ perform set_config('request.jwt.claim.sub',v::text,true);
+ assert public.roads_exchange113('board')->>'coins'='10';
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ perform pg_temp.blocked113('cancel',jsonb_build_object('id',lot),'changed');
+ reset role;
+ assert (select sum(coins) from roads.purse)=22;
+ update roads.auction113 set ends=now()-interval '1 minute' where id=lot;
+ set local role authenticated;
+ result:=public.roads_exchange113('board');
+ assert result->>'coins'='18' and result->'lots'='[]'::jsonb and result#>>'{recent,0,name}'='Cedar';
+ assert public.roads_exchange113('board')->>'coins'='18';
+ perform pg_temp.blocked113('bid',jsonb_build_object('id',lot,'price',9),'changed');
+ perform set_config('request.jwt.claim.sub',y::text,true);
+ result:=public.roads_exchange113('board');
+ assert result->'stock'='[1,1,1,0,0]'::jsonb and result#>>'{recent,0,bought}'='true';
+ result:=pg_temp.go113('sell','{"good":0}');
+ result:=pg_temp.go113('cancel',jsonb_build_object('id',result#>'{lots,0,id}'));
+ assert result->'stock'='[1,1,1,0,0]'::jsonb and result->'lots'='[]'::jsonb;
+ result:=pg_temp.go113('sell','{"good":1}');
+ reset role;
+ assert (select sum(coins) from roads.purse)=30;
+ update roads.auction113 set ends=now()-interval '1 minute';
+ set local role authenticated;
+ assert public.roads_exchange113('board')->'stock'='[1,1,1,0,0]'::jsonb;
+ perform pg_temp.blocked113('raid','{"role":3}','requirements');
+ result:=pg_temp.go113('raid','{"role":0}');
+ assert result#>>'{raid,role}'='0' and result#>>'{raid,won}'='false';
+ perform pg_temp.blocked113('raid','{"role":1}','changed');
+ perform pg_temp.blocked113('claim','{"torch":true}','requirements');
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ result:=pg_temp.go113('raid','{"role":0}');
+ assert result#>>'{raid,won}'='false' and result#>'{raid,counts}'='[2,0,0]'::jsonb;
+ perform set_config('request.jwt.claim.sub',v::text,true);
+ result:=pg_temp.go113('raid','{"role":1}');
+ assert result#>>'{raid,won}'='true' and result->>'god'='true';
+ assert jsonb_array_length(result->'participants')=2;
+ perform pg_temp.blocked113('claim','{"torch":true}','requirements');
+ perform pg_temp.blocked113('bless',jsonb_build_object('pid',q),'requirements');
+ result:=pg_temp.go113('bless',jsonb_build_object('pid',p));
+ assert result->>'given'='true' and result#>>'{participants,0,blessed}'='true';
+ perform pg_temp.blocked113('bless',jsonb_build_object('pid',r),'changed');
+ result:=pg_temp.go113('claim','{"torch":false,"amount":50000}');
+ assert result->>'coins'='20';
+ perform pg_temp.blocked113('claim','{"torch":false}','requirements');
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ result:=public.roads_exchange113('board');
+ assert result->>'blessedBy'='Beech' and result->'stock'='[0,0,1,0,0]'::jsonb;
+ perform pg_temp.blocked113('claim','{"torch":"true"}','requirements');
+ result:=pg_temp.go113('claim','{"torch":true}');
+ assert result->>'coins'='38' and result->'stock'='[0,0,0,0,0]'::jsonb and result#>>'{raid,claimed}'='true';
+ perform pg_temp.blocked113('claim','{"torch":false}','requirements');
+ perform set_config('request.jwt.claim.sub',z::text,true);
+ perform pg_temp.blocked113('claim','{"torch":false}','requirements');
+ -- One iron ingot after all three jobs, forging and a timed sale to another account.
+ perform set_config('request.jwt.claim.sub',y::text,true);
+ perform pg_temp.blocked113('iron','{"allJobs":true}','requirements');
+ perform pg_temp.blocked113('forge','{}','requirements');
+ foreach who in array array[y,v] loop
+  perform set_config('request.jwt.claim.sub',who::text,true);
+  wi:=public.roads_market('wallet');
+  wi:=public.roads_market('work',jsonb_build_object('job',1,'rev',wi->'rev'));
+  perform pg_temp.blocked113('iron','{}','requirements');
+  perform public.roads_market('work',jsonb_build_object('job',2,'rev',wi->'rev'));
+  result:=pg_temp.go113('iron');
+  assert result->>'allJobs'='true' and result->>'ironTaken'='true' and result#>>'{stock,3}'='1';
+  perform pg_temp.blocked113('iron','{}','requirements');
+  result:=pg_temp.go113('forge');
+  assert result#>>'{stock,4}'='1' and result#>>'{stock,3}'='0' and result#>>'{stock,0}'='0';
+  perform pg_temp.blocked113('craft','{}','requirements');
+ end loop;
+ result:=pg_temp.go113('sell','{"good":4}');
+ lot:=(result#>>'{lots,0,id}')::int;
+ assert result#>>'{lots,0,next}'='8' and result#>>'{stock,4}'='0';
+ perform pg_temp.blocked113('deliver','{}','requirements');
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ perform pg_temp.blocked113('deliver','{}','requirements');
+ perform set_config('request.jwt.claim.sub',y::text,true);
+ result:=pg_temp.go113('bid',jsonb_build_object('id',lot,'price',8));
+ reset role;
+ update roads.auction113 set ends=now()-interval '1 second' where id=lot;
+ set local role authenticated;
+ result:=public.roads_exchange113('board');
+ assert result->'stock'='[0,1,1,0,2]'::jsonb;
+ before_coins:=(result->>'coins')::int;
+ result:=pg_temp.go113('deliver','{"amount":5000}');
+ assert (result->>'coins')::int=before_coins+12 and result->>'delivered'='true' and result#>>'{stock,4}'='1';
+ perform pg_temp.blocked113('deliver','{}','requirements');
+ assert public.roads_exchange113('board')#>>'{stock,4}'='1';
+ reset role;
+ assert (select state from roads.account_hero where pid=p)='{"k":200,"g":300}'::jsonb;
+ assert (select frame from roads.campaign where pid=q)='{"state":{"zone":0,"k":200,"g":1000}}'::jsonb;
+end $$;
+rollback;

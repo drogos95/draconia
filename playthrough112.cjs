@@ -1,4 +1,5 @@
 // Run with node playthrough112.cjs. Offline, in memory, no player saves.
+// Add --exams to save XP for the largest available combined mentor trial.
 // Drive the shipped action handlers with the test.cjs DOM stub. Page navigation
 // is direct, dialogs and animations are skipped, and actions take no clock time.
 // When out of turns, advance to the next refill and let the game credit it.
@@ -15,8 +16,8 @@ class Clock extends Date {
 let seed = 1783
 const rolls = Object.create(Math)
 rolls.random = () => (seed = seed * 16807 % 2147483647) / 2147483647
-const run = new Function('require', 'Math', 'Date', 'advance', stub + '\n' + source + '\n;(' + playthrough.toString() + ')()')
-run(require, rolls, Clock, deadline => { now = deadline })
+const run = new Function('require', 'Math', 'Date', 'advance', 'useExams', stub + '\n' + source + '\n;(' + playthrough.toString() + ')()')
+run(require, rolls, Clock, deadline => { now = deadline }, process.argv.includes('--exams'))
 
 function playthrough() {
   motion = false
@@ -137,15 +138,17 @@ function playthrough() {
         openPage('tasks')
         tap(chapterReady() ? 'claimLight' : 'quest')
       }
-      if (!ready()) ensureTurn()
+      const levels = useExams ? Math.min(15 - s.l, 4, 1 + Math.floor(s.k / 50)) : 1
+      const canTrain = () => ready() && (levels === 1 || exam113().count === levels)
+      if (!canTrain()) ensureTurn()
       rest()
-      if (ready()) {
+      if (canTrain()) {
         const level = s.l
         openPage('yard')
-        tap('duel')
+        tap(levels === 1 ? 'duel' : 'exam113_' + levels)
         count.duels++
         fight()
-        assert.equal(s.l, level + 1)
+        assert.equal(s.l, level + levels)
       } else {
         openPage('wild')
         tap('forest')
@@ -188,7 +191,7 @@ function playthrough() {
   }
   openPage('hero')
   assert.deepEqual([s.l, s.k, rankIndex(), s.w, s.a, s.beacons], [15, 200, 29, 7, 7, 5])
-  assert.equal(count.duels, 201 * 14)
+  assert.equal(count.duels, useExams ? 50 * 14 + 50 * 7 + 50 * 5 + 51 * 4 : 201 * 14)
   assert.equal(count.turns + s.turns, 15 + count.refills * turnBatch164)
   report('PASS level 15, highest rank, full equipment')
 }
