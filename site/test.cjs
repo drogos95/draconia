@@ -21,16 +21,20 @@ async function test(){
  assert.match(announced,/^[a-f0-9]{64}$/)
  assert(html.includes(announced))
  for(const req of [{method:'POST',url:origin},{method:'GET',url:'https://example.com/'}])handlers.fetch({request:req,respondWith:()=>assert.fail('unexpected cache')})
- const stub=JSON.parse(fs.readFileSync('test.cjs','utf8').match(/^const stub=(.*)$/m)[1])
- const storage={getItem(k){return this[k]??null},setItem(k,v){this[k]=v}}
- const context=vm.createContext({require,crypto,TextEncoder,TextDecoder,atob,btoa,AbortController,setTimeout:()=>{},clearTimeout,matchMedia:()=>({matches:false}),navigator:{},storageMock:storage})
- const run=x=>vm.runInContext(x,context)
- run(stub.replace('localStorage={setItem(){}}','localStorage=storageMock').split('const window=')[0]+'globalThis.window=globalThis;window.addEventListener=()=>{};E.prototype.prepend=function(x){this.children.unshift(x)};document.open=()=>{};document.close=()=>{};document.body=new E;document.readyState="complete"')
- const get=id=>run("document.getElementById('"+id+"')")
- run('E.prototype.showModal=function(){this.open=true};E.prototype.close=function(){this.open=false}')
- get('builtin').textContent=raw
- run('document').write=s=>{assert(s.includes('rel="manifest"'));assert(!s.includes('@@'));run(s.split('<script>')[1].split('</script>')[0])}
- await run(code.split('</script>')[0])
+ async function boot(initial={}){
+  const stub=JSON.parse(fs.readFileSync('test.cjs','utf8').match(/^const stub=(.*)$/m)[1])
+  const storage={...initial,getItem(k){return this[k]??null},setItem(k,v){this[k]=v}}
+  const context=vm.createContext({require,crypto,TextEncoder,TextDecoder,atob,btoa,AbortController,setTimeout:()=>{},clearTimeout,matchMedia:()=>({matches:false}),navigator:{},storageMock:storage})
+  const run=x=>vm.runInContext(x,context)
+  run(stub.replace('localStorage={setItem(){}}','localStorage=storageMock').split('const window=')[0]+'globalThis.window=globalThis;window.addEventListener=()=>{};E.prototype.prepend=function(x){this.children.unshift(x)};document.open=()=>{};document.close=()=>{};document.body=new E;document.readyState="complete"')
+  const get=id=>run("document.getElementById('"+id+"')")
+  run('E.prototype.showModal=function(){this.open=true};E.prototype.close=function(){this.open=false}')
+  get('builtin').textContent=raw
+  run('document').write=s=>{assert(s.includes('rel="manifest"'));assert(!s.includes('@@'));run(s.split('<script>')[1].split('</script>')[0])}
+  await run(code.split('</script>')[0])
+  return {storage,run,get}
+ }
+ const {storage,run,get}=await boot()
  assert.equal(get('create70').open,true)
  assert.equal(run('document.body.textContent'),undefined)
  assert.equal(run('document.documentElement.lang'),'uk')
@@ -42,6 +46,25 @@ async function test(){
  assert.equal(run('s.e=null;moving=true;Roads.canRefresh()'),false)
  assert.equal(run('moving=false;Roads.canRefresh()'),true)
  assert.equal(run('accountSave176=()=>{};Roads.canRefresh()'),false)
+ // A saved hero must survive a fresh boot with every attainable appearance.
+ for(let tier=0;tier<=7;tier++){
+  run("Object.assign(s,{k:200,l:15,g:5000,w:0,a:0,place:'hero',lookw:0,looka:0})")
+  run("equip('w',"+tier+");equip('a',"+tier+");Roads.save(s,1)")
+  const saved=JSON.parse(storage.road13)
+  assert.deepEqual([saved.lookw,saved.looka],[tier,tier])
+  const next=await boot({road13:storage.road13})
+  const read=()=>JSON.parse(next.run('JSON.stringify([s.k,s.l,s.w,s.a,s.g])'))
+  assert.deepEqual(read(),[200,15,tier,tier,saved.g])
+  next.run('s.g++;Roads.save(s,1)')
+  assert.equal(JSON.parse(next.storage.road13).g,saved.g+1)
+ }
+ for(const value of [-1,8,2.5,'7']){
+  const raw=JSON.stringify({...JSON.parse(storage.road13),lookw:value})
+  const invalid=await boot({road13:raw})
+  assert.equal(invalid.run('s.k'),0)
+  assert.equal(invalid.storage.road13,raw)
+ }
+ console.log('PASS reload, wallet and autosave for tiers 0–7, invalid records preserved')
  console.log('PASS site bootstrap, Ukrainian, service controls, saved game, offline routes, cache files',paths.length)
 }
 test().catch(e=>{console.error(e);process.exitCode=1})

@@ -47,7 +47,7 @@ async function validate(rec,online=false){
 }
 function valid(s){
  if(!s||typeof s!=='object'||Array.isArray(s))return false
- const ranges={l:[1,15],k:[0,1e8],g:[0,1e15],h:[0,1e10],x:[0,1e10],w:[0,1e6],a:[0,1e6],zone:[0,4],r:[0,5],c:[0,2],property:[0,3],m:[0,3],home:[0,4],looka:[0,5],lookw:[0,5]}
+ const ranges={l:[1,15],k:[0,1e8],g:[0,1e15],h:[0,1e10],x:[0,1e10],w:[0,1e6],a:[0,1e6],zone:[0,4],r:[0,5],c:[0,2],property:[0,3],m:[0,3],home:[0,4],looka:[0,7],lookw:[0,7]}
  if(!['l','k','g','h','x','w'].every(k=>Object.hasOwn(s,k)))return false
  for(const [k,[lo,hi]] of Object.entries(ranges))if(k in s&&(!Number.isSafeInteger(s[k])||s[k]<lo||s[k]>hi))return false
  const safe=o=>!o||typeof o!=='object'||Object.entries(o).every(([k,v])=>!['__proto__','constructor','prototype'].includes(k)&&safe(v))
