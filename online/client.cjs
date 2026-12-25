@@ -309,6 +309,24 @@ async function flow(){
  await exchangeTap('Наступні лоти ›',{lots:[{...peer,id:63,bidder:9,price:99,next:null}],more:false},'board',{},12)
  assert(shown('Деревина · 495 ⬡'))
  await exchangeTap('‹ Попередні лоти',{lots,more:true})
+ // Simulate a different Kyiv day with no other human at the gate.
+ const today115=structuredClone(board)
+ const team115={role:null,counts:[0,0,0],won:false,claimed:false,helper:null,weak:1,bonus:false,iron:false,grain:0}
+ await exchangeTap('Рейд',{raid:team115})
+ assert(all().some(el=>el.textContent.includes('пікірує на браму')))
+ const scout115={...team115,role:0,counts:[1,0,0]}
+ await exchangeTap('Розвідка',{raid:scout115,stock:[0,0,0,0,0]},'raid',{role:0})
+ assert(shown('Знайти зерно на торгах')&&shown('Знайти підкову на торгах')&&!shown('Найняти · Оборона'))
+ await exchangeTap('Оновити',{raid:{...scout115,grain:1},stock:[0,0,0,0,1]})
+ await tap('Найняти · Оборона');assert(shown('Підтвердити')&&!exchangeRequests.length)
+ await exchangeTap('Скасувати')
+ const ally115={...scout115,counts:[1,1,0],helper:1,won:true,bonus:true}
+ await confirmExchange('Найняти · Оборона',{raid:ally115,stock:[0,0,0,0,0]},'hire',{role:1})
+ assert(shown('Підкріплення до кінця доби · Оборона')&&!shown('Найняти · Оборона'))
+ await exchangeTap('Забрати 50 ⬡',{coins:board.coins+10,raid:{...ally115,claimed:true,iron:true},stock:[0,0,0,1,0]},'claim',{torch:false})
+ assert(shown('✓ Нагороду отримано · Залізо +1')&&!shown('Забрати 50 ⬡'))
+ console.log('PASS paid support, missing goods, confirmation, daily role, single raid bonus')
+ await exchangeTap('Оновити',today115)
  await exchangeTap('Рейд')
  await exchangeTap('Розвідка',{raid:{role:0,counts:[1,0,0],won:false,claimed:false}},'raid',{role:0})
  assert(shown('Твоя роль · Розвідка')&&!shown('Чари')&&!shown('Забрати 50 ⬡'))

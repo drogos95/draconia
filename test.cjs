@@ -2966,3 +2966,21 @@ test(function dragonAdvice112(){
  s.e.h=1;s.tipsOff=true;assert(!hint())
  console.log('PASS dragon finishing blows, shield and cover guidance')
 })
+
+test(function ownDragonFlag115(){
+ L.value=1
+ const checks=[[0,'0'],[4,'IV'],[6,'VI'],[9,'IX'],[40,'XL'],[90,'XC'],[188,'CLXXXVIII'],[199,'CXCIX'],[200,'CC'],[201,'CCI'],[444,'CDXLIV'],[3999,'MMMCMXCIX'],[4000,'4000']]
+ for(const [k,label] of checks){
+  assert.equal(roman115(k),label)
+  for(const on of [true,false]){
+   art=on
+   Object.assign(s,{k,r:k%6,l:1})
+   openPage('hero')
+   const head=actions.parts.find(a=>a.includes('class="dragonTotal183"'))
+   assert(head.includes('Здолано драконів · '+k+'</b>'))
+   assert(head.includes('>'+label+'</text>'))
+   assert.equal((head.match(/class="flag115"/g)||[]).length,1)
+  }
+ }
+ console.log('PASS personal pennant counts dragons, text equivalent, post-200 victories')
+})
