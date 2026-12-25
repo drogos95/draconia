@@ -128,5 +128,44 @@ async function run(cmd,args){
  assert.equal((await (await asRace(4)).json()).state.lineage121,undefined)
  assert(!('lineage121' in frame.look))
  console.log('PASS verified lineage, false family, locked race, old editor, base selection')
+ // 1.23 primary choices still use their original family in saves and profiles.
+ async function rejectRace(r,id,c=1){
+  const before=rev,saved=frame
+  const reply=await post('identity',{identity:{sex:0,r,lineage121:id,c,name:''}})
+  assert.equal((await reply.json()).stale,true,'unexpected race edit '+r+'/'+id)
+  assert.equal(rev,before)
+  assert.equal(frame,saved)
+ }
+ Object.assign(frame.state,{r:0,l:2,k:0})
+ await rejectRace(1,undefined)
+ frame.state.l=1
+ await rejectRace(3,undefined)
+ assert.equal((await (await asRace(1)).json()).state.r,1)
+ for(const [r,id,need,alternate] of [[0,18,3,8],[1,9,7,12]]){
+  Object.assign(frame.state,{l:1,k:need-1})
+  await rejectRace(r,id)
+  frame.state.k=need
+  await rejectRace(1-r,id)
+  await rejectRace(id,undefined)
+  await rejectRace(r,String(id))
+  const selected=await run('identity',{identity:{sex:1,r,lineage121:id,c:1,name:'Рута'}})
+  assert.deepEqual([selected.r,selected.lineage121,frame.look.race,frame.look.lineage121],[r,id,r,id])
+  assert.equal((await run('')).lineage121,id)
+  // All alternatives below are unlocked, so it is the level that blocks them.
+  Object.assign(frame.state,{l:6,k:35})
+  await rejectRace(r,alternate)
+  await rejectRace(1-r,r===0?9:18)
+  await rejectRace(r,id,2)
+  const renamed=await run('identity',{identity:{sex:0,r,c:1,name:'Крук'}})
+  assert.deepEqual([renamed.name70,renamed.lineage121,frame.look.lineage121],['Крук',id,id])
+  frame.state.l=5
+  assert.equal((await (await asRace(r,alternate)).json()).state.lineage121,alternate)
+  assert.equal((await (await asRace(r,id)).json()).state.lineage121,id)
+  if(id===18)assert.equal((await run('identity',{identity:{sex:0,r,c:1,name:'Крук'}})).lineage121,id)
+  const base=await run('identity',{identity:{sex:0,r,c:1,name:'',lineage121:null}})
+  assert.deepEqual([base.r,frame.look.race],[r,r])
+  assert(!('lineage121' in base)&&!('lineage121' in frame.look))
+ }
+ console.log('PASS Elir and Dark Elf thresholds, family, reconnect, level 5/6 edits and base portraits')
  console.log('PASS auth, state isolation, actions, race locks, CAS, forge limits, shop, forest, reconnect')
 })()

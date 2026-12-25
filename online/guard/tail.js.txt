@@ -6,7 +6,11 @@ function invalid79(){throw Error('invalid action')}
 if(cmd79){
  if(cmd79==='identity'){
   const {sex,r,c,name}=input.identity||{}
-  const lineage=input.identity?.lineage121??(s.r===r&&!freeRace()?s.lineage121:undefined)
+  // Editors before 1.23 see an Elir as human. Only a current editor can
+  // deliberately switch back to human by sending an explicit null.
+  const requested=input.identity?.lineage121
+  const keep=s.r===r&&(!freeRace()||s.lineage121===18&&requested===undefined)
+  const lineage=requested??(keep?s.lineage121:undefined)
   if(!validLineage121(r,lineage,s.k))invalid79()
   if(s.e||s.dead||![0,1].includes(sex)||!Number.isInteger(r)||!Number.isInteger(c)||!classes[c]||!races[r]||s.k<unlocks[r]||typeof name!=='string'||name.length>18||name&&!goodName70(name))invalid79()
   if((r!==s.r||c!==s.c||lineage!==s.lineage121)&&!freeRace())invalid79()
