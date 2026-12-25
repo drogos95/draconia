@@ -41,7 +41,7 @@ const run=async function(){
    if(op==='accept')realm.ties[0].accepted=true
    realm.rev++
   }
-  return {...d,mine,residence,realm}
+  return {...d,mine,residence,realm,plots:realm.mine?[]:[10,11,12]}
  }
  /*HELPERS*/
  await realms121()
@@ -49,11 +49,13 @@ const run=async function(){
  fail=true;await node().find(e=>e.dataset.action121==='found').onclick();assert.equal(out.textContent,'Вже використано');assert.strictEqual(draftInput.value,'Вогонь')
  fail=false;confirm=false;await tap('found');assert.strictEqual(mine.length,0)
  confirm=true;await tap('found');assert.equal(latest.sigil,4);assert.equal(latest.nature,0);assert.equal(latest.race,5)
+ await tap('claim122',1);assert.equal(latest.slot,1);assert.equal(latest.plot,1)
  await tap('develop');assert.equal(latest.slot,1)
  await tap('rule');field('town','Вітрова вежа');field('race','1');await tap('town',1);assert.equal(latest.race,1)
  await tap('rule');field('law','2');await tap('edit');assert.equal(latest.law,2);await tap('ties')
  remote=true;wins=200;await tap('back74')
  await tap('roadPin121');assert.equal(entered,1)
+ await tap('explore122',2);assert.equal(latest.slot,1);assert.equal(latest.plot,2)
  await tap('help');await tap('settle');assert.equal(residence.id,42)
  await tap('leave');assert.equal(residence,null)
  await tap('ties');await tap('trade');assert.equal(latest.from,cards.id)

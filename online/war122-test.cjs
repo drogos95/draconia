@@ -1,0 +1,11 @@
+// node online/war122-test.cjs emits one isolated SQL transaction. No live rows or sequences.
+const fs=require('node:fs')
+const read=f=>fs.readFileSync(__dirname+'/'+f,'utf8')
+const sql=read('030_war122.sql')
+console.log('begin;')
+for(const table of ['player','campaign','account_hero','citizen','household','silence'])
+ console.log('create temp table '+table+' as select * from roads.'+table+' with no data;')
+console.log('alter table pg_temp.player add primary key(pid);')
+console.log(sql.replaceAll('roads.','pg_temp.').replaceAll('public.roads_war122','pg_temp.roads_war122'))
+console.log(read('war122-test.sql'))
+console.log('rollback;')

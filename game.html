@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.21.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.22.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1969,11 +1969,51 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 #main64 #actions>button.atlasLink121 small{display:block;margin-top:4px;font-size:13px;color:#f1ebda}
 #main64 #actions>button.atlasLink121 i{font:22px Georgia,serif;margin-left:auto}
 #net67 #body67 .online119 button.roadOpen121{grid-column:1/-1;border-color:var(--edge140)}
+/* Each lineage has its own enamel, portrait mark and costume palette. */
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="6"]{--edge140:#e08c52;--glint140:#ffe4b0;--hue121:-19deg;--sat121:1.3;--rune121:"✹"}
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="7"]{--edge140:#9ebd67;--glint140:#e3f6b7;--hue121:48deg;--sat121:.85;--rune121:"◈"}
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="8"]{--edge140:#9fc3ce;--glint140:#e4f4fd;--hue121:-12deg;--sat121:.65;--rune121:"ᛟ"}
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="9"]{--edge140:#bc8de2;--glint140:#f0d9ff;--hue121:-50deg;--sat121:.78;--rune121:"☾"}
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="10"]{--edge140:#debc6c;--glint140:#fff1bd;--hue121:17deg;--sat121:1.22;--rune121:"♣"}
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="11"]{--edge140:#cf795c;--glint140:#ffdcc0;--hue121:-23deg;--sat121:1.37;--rune121:"◆"}
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="12"]{--edge140:#e9a6d6;--glint140:#ffe1fb;--hue121:-77deg;--sat121:1.2;--rune121:"✧"}
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="13"]{--edge140:#83cf9c;--glint140:#c6ffdf;--hue121:86deg;--sat121:1.06;--rune121:"⬡"}
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="14"]{--edge140:#d6ac60;--glint140:#fff2b7;--hue121:33deg;--sat121:1.35;--rune121:"✦"}
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="15"]{--edge140:#a09ae2;--glint140:#e9e3ff;--hue121:-64deg;--sat121:.8;--rune121:"✵"}
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="16"]{--edge140:#bcaa88;--glint140:#f9ecc9;--hue121:7deg;--sat121:.54;--rune121:"▲"}
+:is(html,#create70,.stage72,.avatar70)[data-lineage121="17"]{--edge140:#77c8f0;--glint140:#cdefff;--hue121:174deg;--sat121:.89;--rune121:"ϟ"}
+.avatar70[data-lineage121]{position:relative;filter:hue-rotate(var(--hue121)) saturate(var(--sat121))}
+.avatar70[data-lineage121]::after{content:var(--rune121);position:absolute;right:-2px;bottom:-2px;width:38%;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--edge140);border-radius:50%;color:var(--glint140);background:#13171d;font:700 13px/1 Georgia,serif}
+.doll.stage72[data-lineage121] .bearer166 .figure73.person16{filter:brightness(var(--shine16)) contrast(var(--tone171)) hue-rotate(var(--hue121)) saturate(var(--sat121)) drop-shadow(0 0 5px color-mix(in srgb,var(--edge140) 45%,transparent))}
+.panel70 .choice70 select.race121{display:block;margin-top:6px;min-height:44px;width:100%;min-width:0;padding:7px 10px;border:1px solid var(--mid140);border-radius:9px;color:var(--glint140);background:var(--high140);font:500 16px/1.3 system-ui}
+.panel70 .choice70 select.race121[data-active=yes]{border-color:var(--edge140)}
+#main64 #hub64 .paper122{grid-column:1/-1;min-width:0;margin:5px 0 8px;border-block:1px solid var(--line72);color:var(--muted);text-align:left;background:linear-gradient(90deg,#0002,transparent)}
+#hub64 .paper122 summary{display:flex;gap:10px;align-items:center;padding:11px 8px;min-height:44px;cursor:pointer;list-style:none}
+#hub64 .paper122 summary::-webkit-details-marker{display:none}
+#hub64 .paper122 summary b{color:var(--glint140);font:600 17px Georgia,serif;white-space:nowrap;margin-right:7px}
+#hub64 .paper122 summary span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:14px/1.4 system-ui;flex:1;min-width:0}
+#hub64 .paper122 summary:after{content:'+';color:var(--glint140)}
+#hub64 .paper122[open] summary:after{content:'−'}
+.pages122{max-height:54vh;overflow:auto;overscroll-behavior:contain;padding:0 10px 12px;overflow-wrap:anywhere}
+.pages122 article{border-top:1px solid var(--line72);padding:10px 0}
+.pages122 article small{font:12px/1.35 system-ui;color:var(--glint140)}
+#hub64 .pages122 p{font:16px/1.43 Georgia,serif;margin:4px 0;color:#f1e8d8}
+.pressTabs122{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:5px}
+#hub64 .pressTabs122 button{min-height:44px;padding:6px 3px;font:14px system-ui;min-width:0;margin-bottom:6px}
+#hub64 .pressTabs122 button[aria-pressed=true]{border:1px solid var(--glint140);color:var(--glint140);background:#0003}
+#net67 .plots122{border-top:1px solid var(--line72);padding-top:6px;margin:10px 0 0}
+#net67 .plots122 summary{cursor:pointer;font:600 15px system-ui;min-height:42px;display:flex;align-items:center;color:var(--glint140)}
+#net67 .plots122 summary:before{content:'▸';margin-right:7px}
+#net67 .plots122[open] summary:before{content:'▾'}
+#net67 .parcel122{border-left:2px solid var(--edge140);padding-left:10px;margin-top:14px}
+#main64 .profile .identity .crown122{color:var(--glint140);letter-spacing:.05em}
+
+.pick70>button:only-child{grid-column:1/-1}
 </style>
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.21.0</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.22.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2018,6 +2058,7 @@ function commands79(){
 function unpack79(data){
  const v=data.view
  s=data.state
+ normalizeLineage121()
  normalizeTurns77(s)
  restorePets162()
  ranks110()
@@ -2253,7 +2294,84 @@ function kitPanel180(){
   btn.setAttribute('aria-label',name+' · '+(n+1)+' · '+price+' ⬡')
  }
 }
-const D={level:['Уровень','Рівень','Level','Poziom','Stufe'],gold:['Золото','Золото','Gold','Złoto','Gold'],rank:['Звание','Звання','Rank','Ranga','Rang'],wins:['Драконы','Дракони','Dragons','Smoki','Drachen'],forest:['Лес','Ліс','Forest','Las','Wald'],attack:['Атаковать','Атакувати','Attack','Atakuj','Angreifen'],inn:['Таверна: лечение','Таверна: лікування','Inn: heal','Karczma: leczenie','Gasthaus: heilen'],shop:['Купить оружие','Купити зброю','Buy weapon','Kup broń','Waffe kaufen'],dragon:['Пещера дракона','Печера дракона','Dragon cave','Jaskinia smoka','Drachenhöhle'],welcome:['Ты стоишь у ворот Драконии.','Ти стоїш біля воріт Драконії.','You stand at the gates of Draconia.','Stoisz u bram Draconii.','Du stehst vor den Toren Draconias.'],enemy:['Лесной зверь','Лісовий звір','Forest beast','Leśna bestia','Waldtier'],boss:['Дракон','Дракон','Dragon','Smok','Drache'],victory:['Победа!','Перемога!','Victory!','Zwycięstwo!','Sieg!'],death:['Тебя спасли. Потеря — до 100 монет.','Тебе врятували. Втрата — до 100 монет.','Rescued. You lose up to 100 coins.','Ocalono cię. Tracisz do 100 monet.','Gerettet. Du verlierst bis zu 100 Münzen.'],rebirth:['Дракон повержен! Новая жизнь начинается.','Дракона переможено! Починається нове життя.','Dragon defeated! A new life begins.','Smok pokonany! Zaczyna się nowe życie.','Drache besiegt! Ein neues Leben beginnt.'],heal:['Здоровье восстановлено.','Здоров’я відновлено.','Health restored.','Zdrowie odnowione.','Gesundheit wiederhergestellt.'],bought:['Оружие улучшено.','Зброю покращено.','Weapon upgraded.','Broń ulepszona.','Waffe verbessert.']};let s={l:1,x:0,g:300,h:35,w:0,k:0,a:0,r:0,m:3,b:0,q:0,e:null,msg:'welcome',detail:''};Object.assign(s,window.Roads?Roads.load():JSON.parse(storage.road13||"{}"));Object.assign(s,{a:s.a||0,r:s.r||0,m:s.m??3,b:s.b||0,q:s.q||0});const L=document.getElementById('lang');L.value=storage.road13Lang||0;const t=k=>k==='dead'&&s.sex70===1&&+L.value<2?D[k][+L.value].replace('помер','померла').replace('умер','умерла'):D[k][+L.value];const max=()=>30+3*kitLevel180(0)+4*kitSet180()+s.l*5+s.k*3+(s.r===2?10:0)+boost(2)*5+boost(6)*4+(s.made>=1?8:0);const cost=()=>25*(s.w+1);const needLevel113=l=>l*20+(l<4||l>=15||s.oldStep64===l?0:s.k?4*l:2*(l-3)**2);const need=()=>needLevel113(s.l);
+// The six original race indices remain the keys for homes, equipment and travel.
+// A lineage selects a separate playable race. Its passive replaces the base passive.
+const unlocks=[0,0,0,1,3,5]
+const lineages121=[
+ {id:6,base:4,need:3,names:['Бес','Біс','Imp','Bies','Imp'],female:'Бісівка',
+  perk:['Первый удар +8','Перший удар +8','First hit +8','Pierwszy cios +8','Erster Treffer +8']},
+ {id:7,base:3,need:4,names:['Тролль','Троль','Troll','Troll','Troll'],female:'Тролиця',hp:8,heal:1,
+  perk:['+8 HP, +1 HP за попадание','+8 HP, +1 HP за влучання','+8 HP, +1 HP per hit','+8 HP, +1 HP za trafienie','+8 HP, +1 HP je Treffer']},
+ {id:8,base:0,need:6,names:['Викинг','Вікінг','Viking','Wiking','Wikinger'],female:'Вікінгка',hp:5,
+  perk:['+5 HP, под щитом удар +6','+5 HP, під щитом удар +6','+5 HP, hits +6 while shielded','+5 HP, cios +6 z tarczą','+5 HP, Treffer mit Schild +6']},
+ {id:9,base:1,need:7,names:['Тёмный эльф','Темний ельф','Dark elf','Mroczny elf','Dunkelelf'],female:'Темна ельфійка',
+  perk:['Огонь +7 первым ударом, далее +3','Вогонь +7 першим ударом, далі +3','Fire +7 on opening hit, then +3','Ogień +7 na otwarcie, potem +3','Feuer +7 beim ersten Treffer, danach +3']},
+ {id:10,base:2,need:8,names:['Полурослик','Напіврослик','Halfling','Niziołek','Halbling'],female:'Напівросличка',
+  perk:['+5 ⬡ и +1 XP за монстра','+5 ⬡ і +1 XP за монстра','+5 ⬡ and +1 XP per monster','+5 ⬡ i +1 XP za potwora','+5 ⬡ und +1 XP je Monster']},
+ {id:11,base:0,need:10,names:['Варвар','Варвар','Barbarian','Barbarzyńca','Barbar'],female:'Варварка',
+  perk:['Обычный удар +2, при HP ≤ 50% +8','Звичайний удар +2, при HP ≤ 50% +8','Basic hit +2, +8 at half HP or below','Zwykły cios +2, przy HP ≤ 50% +8','Normaler Treffer +2, bei HP ≤ 50% +8']},
+ {id:12,base:1,need:12,names:['Фея','Фея','Fairy','Wróżka','Fee'],female:'Фея',heal:2,
+  perk:['Огонь +4, +2 HP за попадание','Вогонь +4, +2 HP за влучання','Fire +4, +2 HP per hit','Ogień +4, +2 HP za trafienie','Feuer +4, +2 HP je Treffer']},
+ {id:13,base:4,need:14,names:['Ящеролюд','Ящеролюд','Lizardfolk','Jaszczurolud','Echsenmensch'],female:'Ящеролюдка',
+  perk:['Обычный удар +2, ответ врага −1','Звичайний удар +2, відповідь ворога −1','Basic hit +2, enemy counter −1','Zwykły cios +2, kontra wroga −1','Normaler Treffer +2, gegnerischer Konter −1']},
+ {id:14,base:5,need:16,names:['Фелин','Фелін','Feline','Felin','Felin'],female:'Фелінка',
+  perk:['Удар +2, при HP врага ≤ 50% +6','Удар +2, при HP ворога ≤ 50% +6','Hits +2, +6 against foes at half HP or below','Cios +2, przy HP wroga ≤ 50% +6','Treffer +2, bei Gegner-HP ≤ 50% +6']},
+ {id:15,base:5,need:20,names:['Дроу','Дроу','Drow','Drow','Drow'],female:'Дроу',
+  perk:['В подземелье удар +5, вне его обычный удар +3','У підземеллі удар +5, поза ним звичайний удар +3','Hits +5 in dungeons, basic hits +3 elsewhere','Cios +5 w lochu, poza nim zwykły cios +3','Treffer +5 im Verlies, sonst normaler Treffer +3']},
+ {id:16,base:3,need:26,names:['Гигант','Гігант','Giant','Gigant','Riese'],female:'Гігантка',hp:18,
+  perk:['+18 HP, удар +1','+18 HP, удар +1','+18 HP, hits +1','+18 HP, cios +1','+18 HP, Treffer +1']},
+ {id:17,base:3,need:35,names:['Штормовой гигант','Штормовий гігант','Storm giant','Gigant burzowy','Sturmriese'],female:'Штормова гігантка',
+  perk:['Удар +3, против дракона +8','Удар +3, проти дракона +8','Hits +3, +8 against dragons','Cios +3, przeciw smokowi +8','Treffer +3, gegen Drachen +8']}
+]
+function lineageFor121(r,id){
+ const row=Number.isInteger(id)?lineages121[id-6]:null
+ return row&&row.id===id&&row.base===r?row:null
+}
+function validLineage121(r,id,wins){
+ return Number.isSafeInteger(wins)&&Number.isInteger(r)&&wins>=unlocks[r]&&
+  (id==null||wins>=lineageFor121(r,id)?.need)
+}
+function normalizeLineage121(){
+ if(!Number.isInteger(s.r)||!Number.isInteger(unlocks[s.r]))s.r=0
+ if(s.lineage121==null||!validLineage121(s.r,s.lineage121,s.k))delete s.lineage121
+}
+function activeRace121(){
+ const id=s.lineage121
+ return id!=null&&validLineage121(s.r,id,s.k)?id:s.r
+}
+function raceName121(r,id,sex){
+ const row=lineageFor121(r,id)
+ if(+L.value===1&&sex===1)return row?.female||['Людина','Ельфійка','Гномка','Орчиня','Асурка','Вампірка'][r]
+ return row?words(...row.names):t(races[r])
+}
+function raceHP121(){
+ const id=activeRace121()
+ return id===2?10:lineages121[id-6]?.hp||0
+}
+function healHit121(){
+ const id=activeRace121(),amount=id===5?3:lineages121[id-6]?.heal
+ if(amount)s.h=Math.min(max(),s.h+amount)
+}
+function lineageDamage121(magic){
+ switch(activeRace121()){
+  case 1:return magic?5:0
+  case 3:return magic?0:4
+  case 4:return !magic?0:s.h*2<=max()?8:3
+  case 6:return s.e&&!s.e.struck?8:0
+  case 8:return s.guard?6:0
+  case 9:return !magic?0:s.e&&!s.e.struck?7:3
+  case 11:return magic?0:s.h*2<=max()?8:2
+  case 12:return magic?4:0
+  case 13:return magic?0:2
+  case 14:return s.e&&s.e.h*2<=s.e.full?6:2
+  case 15:return s.e?.deep?5:magic?0:3
+  case 16:return 1
+  case 17:return s.e?.b?8:3
+  default:return 0
+ }
+}
+const D={level:['Уровень','Рівень','Level','Poziom','Stufe'],gold:['Золото','Золото','Gold','Złoto','Gold'],rank:['Звание','Звання','Rank','Ranga','Rang'],wins:['Драконы','Дракони','Dragons','Smoki','Drachen'],forest:['Лес','Ліс','Forest','Las','Wald'],attack:['Атаковать','Атакувати','Attack','Atakuj','Angreifen'],inn:['Таверна: лечение','Таверна: лікування','Inn: heal','Karczma: leczenie','Gasthaus: heilen'],shop:['Купить оружие','Купити зброю','Buy weapon','Kup broń','Waffe kaufen'],dragon:['Пещера дракона','Печера дракона','Dragon cave','Jaskinia smoka','Drachenhöhle'],welcome:['Ты стоишь у ворот Драконии.','Ти стоїш біля воріт Драконії.','You stand at the gates of Draconia.','Stoisz u bram Draconii.','Du stehst vor den Toren Draconias.'],enemy:['Лесной зверь','Лісовий звір','Forest beast','Leśna bestia','Waldtier'],boss:['Дракон','Дракон','Dragon','Smok','Drache'],victory:['Победа!','Перемога!','Victory!','Zwycięstwo!','Sieg!'],death:['Тебя спасли. Потеря — до 100 монет.','Тебе врятували. Втрата — до 100 монет.','Rescued. You lose up to 100 coins.','Ocalono cię. Tracisz do 100 monet.','Gerettet. Du verlierst bis zu 100 Münzen.'],rebirth:['Дракон повержен! Новая жизнь начинается.','Дракона переможено! Починається нове життя.','Dragon defeated! A new life begins.','Smok pokonany! Zaczyna się nowe życie.','Drache besiegt! Ein neues Leben beginnt.'],heal:['Здоровье восстановлено.','Здоров’я відновлено.','Health restored.','Zdrowie odnowione.','Gesundheit wiederhergestellt.'],bought:['Оружие улучшено.','Зброю покращено.','Weapon upgraded.','Broń ulepszona.','Waffe verbessert.']};let s={l:1,x:0,g:300,h:35,w:0,k:0,a:0,r:0,m:3,b:0,q:0,e:null,msg:'welcome',detail:''};Object.assign(s,window.Roads?Roads.load():JSON.parse(storage.road13||"{}"));Object.assign(s,{a:s.a||0,r:s.r||0,m:s.m??3,b:s.b||0,q:s.q||0});const L=document.getElementById('lang');L.value=storage.road13Lang||0;const t=k=>k==='dead'&&s.sex70===1&&+L.value<2?D[k][+L.value].replace('помер','померла').replace('умер','умерла'):D[k][+L.value];const max=()=>30+3*kitLevel180(0)+4*kitSet180()+s.l*5+s.k*3+raceHP121()+boost(2)*5+boost(6)*4+(s.made>=1?8:0);const cost=()=>25*(s.w+1);const needLevel113=l=>l*20+(l<4||l>=15||s.oldStep64===l?0:s.k?4*l:2*(l-3)**2);const need=()=>needLevel113(s.l);
+normalizeLineage121()
 if(!s.paced64&&s.k){s.oldStep64=s.x>0?s.l:0}
 s.paced64=true
 if(s.oldStep64===undefined)s.oldStep64=s.x>0?s.l:0
@@ -2285,7 +2403,57 @@ function refreshTurns164(now){
 
 Object.assign(D,{
  square:['Площадь','Площа','Square','Rynek','Marktplatz'], wild:['За городом','За містом','Wilderness','Dzicz','Wildnis'], forge:['Кузница','Кузня','Forge','Kuźnia','Schmiede'], estate:['Владения','Володіння','Estate','Posiadłość','Anwesen'], tavern:['Таверны','Таверни','Taverns','Karczmy','Gasthäuser'], market:['Рынок','Ринок','Market','Rynek handlowy','Markt'], after:['Мир мёртвых','Світ мертвих','Underworld','Zaświaty','Totenreich'], revive:['Воскреснуть','Воскреснути','Resurrect','Wskrześ','Auferstehen'], spirit:['Испытание духа','Випробування духу','Spirit trial','Próba ducha','Geisterprüfung'], work:['Ковать подковы','Кувати підкови','Forge horseshoes','Kuj podkowy','Hufeisen schmieden'], hunt:['Охота на фазанов','Полювання на фазанів','Pheasant hunt','Polowanie na bażanty','Fasanenjagd'], build:['Построить / улучшить','Побудувати / покращити','Build / upgrade','Buduj / ulepsz','Bauen / verbessern'], harvest:['Собрать урожай','Зібрати врожай','Harvest','Zbierz plony','Ernten'], cottage:['Участок','Ділянка','Plot','Działka','Grundstück'], farm:['Ферма','Ферма','Farm','Farma','Bauernhof'], castle:['Замок','Замок','Castle','Zamek','Burg'], joke:['Гусь украл шляпу мэра. Награда за молчание: 3 золота.','Гусак вкрав капелюх мера. Нагорода за мовчання: 3 золота.','A goose stole the mayor’s hat. Hush money: 3 gold.','Gęś ukradła kapelusz burmistrza. Za milczenie: 3 złota.','Eine Gans stahl den Hut des Bürgermeisters. Schweigegeld: 3 Gold.'], contest:['Конкурс тыкв','Конкурс гарбузів','Pumpkin contest','Konkurs dyń','Kürbiswettbewerb'], dead:['Ты умер. Даже драконы смеются.','Ти помер. Навіть дракони сміються.','You died. Even dragons laugh.','Nie żyjesz. Nawet smoki się śmieją.','Du bist tot. Sogar Drachen lachen.']});
-const cities=[['Центральный город','Центральне місто','Central City','Miasto centralne','Zentralstadt'],['Западный город','Західне місто','Western City','Miasto zachodnie','Weststadt'],['Южный город','Південне місто','Southern City','Miasto południowe','Südstadt'],['Северный город','Північне місто','Northern City','Miasto północne','Nordstadt'],['Восточный город','Східне місто','Eastern City','Miasto wschodnie','Oststadt']];
+// Keep the stable zone index for old saves and the compass captions on the map.
+const towns121=[
+ ['Ладоград','Ладоград','Ladohrad','Ładogród','Ladograd'],
+ ['Кронолес','Кроноліс','Kronolis','Kronolas','Kronenwald'],
+ ['Солегавань','Солегавань','Solehavan','Solny Port','Salzhafen'],
+ ['Инеж','Інеж','Inezh','Ineż','Inesch'],
+ ['Жарокрай','Жарокрай','Zharokrai','Żarokraj','Glutmark']
+]
+function cityTitle121(index){return towns121[index]?.[+L.value]||''}
+const halls121=[
+ ['Королівська пошта','Royal post','У місті зійшлися п’ять доріг. На шосту листоноші скинулися самі, бо хотіли скоротити шлях додому.','Five roads meet here. The postmen paid for a sixth so they could get home sooner.'],
+ ['Розсадник під дубом','Oak nursery','Тут будують оселі на гілках. Коли сусідній дуб зацвітає, міська рада оголошує день чхання.','Houses hang from the boughs. When the next oak blooms, the council declares Sneezing Day.'],
+ ['Соляна пристань','Salt wharf','Колись моряки платили мито сіллю. Після першої зливи скарбник навчився плавати.','Sailors used to pay customs in salt. After the first downpour, the treasurer learned to swim.'],
+ ['Школа полярної варти','Aurora school','Під сяйвом на крижаних мурах читають старі літописи. Навесні доводиться вчитися напам’ять.','The aurora lights up the chronicles carved into the ice walls. By spring you need to know them by heart.'],
+ ['Склярня під вулканом','Volcano glassworks','Перші вікна тут зробив дракон, чхнувши на пісок. Зате відтоді ніхто не миє шибок ззовні.','A dragon made the first windows here by sneezing on sand. Nobody has dared wash the outside since.']
+]
+function hallName121(z){return en172(halls121[z][0],halls121[z][1])}
+function service121(z){
+ const u=en172
+ return [
+  [3,u('Взяти місце в поштовій кареті','Book the mail coach')+' · +1 '+(+L.value===1?'квиток':t('ticket')),s.tickets<ticketCap(),()=>s.tickets++],
+  [2,u('Зібрати трави','Gather herbs')+' · +2 '+t('herbs'),s.herbs<=1e9-2,()=>s.herbs+=2],
+  [0,u('Розвантажити човен','Unload a boat')+' · +12 ⬡',s.g<=1e9-12,()=>s.g+=12],
+  [4,u('Пройти вишкіл · +50% XP у двох боях у лісі','Train · +50% XP in two forest fights'),s.l<15&&!s.lessons170,()=>s.lessons170=2],
+  [6,u('Просіяти попіл','Sift ashes')+' · +1 '+(+L.value===1?'уламок':t('dust')),s.shards<1e9,()=>s.shards++]
+ ][z]
+}
+function hall121(){
+ if(!canMap()||s.room||!cityId(s.zone))return
+ const z=s.zone,day=s.day,u=en172,[price,title,ready,gain]=service121(z)
+ const card=put65(actions,'div','')
+ card.className='wide journal16'
+ put65(card,'b',hallName121(z))
+ put65(card,'p',u(halls121[z][2],halls121[z][3]))
+ if(s.halls121?.[z]===day){
+  put65(card,'small','✓ '+title+' · '+t('nextSun'))
+  return
+ }
+ const label=title+(price?' · −'+price+' ⬡':'')
+ const unavailable=z===3?(s.l===15?t('level')+' 15':u('Заверши попередній вишкіл','Finish training first')):u('Немає вільного місця','Already full')
+ put65(card,'small',!ready?unavailable:s.g<price?u('Бракує ','Need ')+(price-s.g)+' ⬡':u('Раз на ігровий день · без ходу','Once a game day · no turn needed'))
+ const el=option78(card,'hall121_'+z,label,()=>{
+  clock()
+  if(s.place!=='trade'||s.room||s.zone!==z||s.day!==day||s.halls121?.[z]===day||s.e||!canMap()||s.g<price||!service121(z)[2])return
+  if(!Array.isArray(s.halls121))s.halls121=[]
+  s.halls121[z]=day
+  s.g-=price;gain();s.msg='reward';s.detail=label
+ })
+ el.disabled=!ready||s.g<price
+}
+const cities=towns121.map((names,i)=>names.map((name,lang)=>name+' · '+[['Центр','Центр','Capital','Stolica','Zentrum'],['Запад','Захід','West','Zachód','Westen'],['Юг','Південь','South','Południe','Süden'],['Север','Північ','North','Północ','Norden'],['Восток','Схід','East','Wschód','Osten']][i][lang]))
 s.place=s.place||'square';s.property=s.property||0;s.smith=s.smith||0;s.sp=s.sp||0;s.dead=s.dead||false;s.jobs=s.jobs??5;s.harvest=s.harvest??-1;s.contest=s.contest??-1;
 function go(k){s.room='';if(k==='square'&&s.place!=='square'){s.visits=(s.visits||0)+1;if(s.squareNews?.seen)delete s.squareNews;if(s.squareNews?.zone===s.zone)s.squareNews.seen=true} s.place=k;s.msg=k;s.detail=''}
 function depositYield(){return s.turns<=3||s.lowTurns164===s.day?Math.min(40,Math.floor(s.b/50)):0}
@@ -2293,7 +2461,7 @@ function clock(){let now=Date.now(),day=Math.floor(now/period);refreshTurns164(n
 
 let navGroup='city';Object.assign(D,{travel:['Путешествия','Подорожі','Travel','Podróże','Reisen'],details:['Подробнее','Докладніше','Details','Szczegóły','Details']});function spawn(b,deep=false){clock();if(deep&&!b)return enterDen();if(s.turns<1){s.msg="rest";return}s.turns--;if(!b&&Math.random()<0.07){s.m=3;s.msg="shrine";s.detail="";return}if(!b&&Math.random()<0.12){s.g+=10+s.l*2;s.msg='event';s.detail='+'+(10+s.l*2);return} let types=deep?['skeleton','ogre']:[['wolf'],['wolf','goblin'],['goblin','skeleton'],['skeleton','ogre'],['ogre']][s.zone];let type=types[Math.floor(Math.random()*types.length)];s.e={round115:0,b,deep,type,h:b?bossLife():8+s.l*4+(deep?12:0)+(type==='ogre'?8:0)};if(b){
  s.e.wyrmId=s.k%9;s.e.chain113=0;s.e.trial78=true;s.e.charm78=s.charm78===s.k;delete s.charm78
- if(s.k===199)s.e.crown78=true
+ if(s.k===199||sky122.some(row=>row[0]===s.k+1))s.e.crown78=true
 }else{
  const tier=rankIndex()
  s.e.h+=Math.min(21,(s.l-1)*7)+tier*3+age78()*4+s.zone*2+(law78(1)?20:0)
@@ -2668,7 +2836,7 @@ function forecast115(magic,tech=false){
    if(move)remember113(magic,tech,move)
    if(magic&&!tech)s.m--
    if(tech&&learned(15))s.h=Math.min(max(),s.h+6)
-   if(s.r===5)s.h=Math.min(max(),s.h+3)
+   healHit121()
    s.e.h-=d;s.e.struck=true
    return counterRoll115(move,magic,tech,roll)
   }finally{s=hero}
@@ -2828,7 +2996,7 @@ function prepare113(box){
   put65(box,'p',seal113())
   put65(box,'p',words('Оберег при смене фазы','Оберіг при зміні фази','Charm at phase change','Amulet przy zmianie fazy','Talisman bei Phasenwechsel')+' +1 MP')
   if(tactic113())put65(box,'p',tactic113())
-  put65(box,'small',t('scale')+' ×'+scales113())
+  put65(box,'small',t('scale')+' ×'+(scales113()+Number(s.k>=680)))
  }
  const kind=s.k%9
  put65(box,'p',words('Оберег против стихии','Оберіг проти стихії','Charm against','Amulet przeciw','Talisman gegen')+' «'+t('drKind'+kind)+'» · '+t(affinity113(kind)?'fire':'attack')+' +12')
@@ -2867,10 +3035,10 @@ function counter113(a,move){
 }
 function victory113(){
  // Called after rebirth. Old fights still receive their usual single scale.
- const amount=active113()?scales113(s.k-1):1
+ const amount=(active113()?scales113(s.k-1):1)+Number(s.k>680)
  s.scales+=amount
  s.detail+=(s.detail?' · ':'')+t('scale')+' +'+amount
- if(amount>1)s.detail+='\n✦ '+title113(s.k-1)+' · '+t('victory')
+ if(active113()&&scales113(s.k-1)>1)s.detail+='\n✦ '+title113(s.k-1)+' · '+t('victory')
 }
 // The battle owns the charge once an enemy appears. Visiting the forest,
 // rerendering, opening an old save or taking a secret path cannot spend one.
@@ -3009,8 +3177,9 @@ function finale78(){
  const box=put65(actions,'section','');box.className='wide age65 sky78'
  put65(box,'div','✦   ✧   ✦   ✧   ✦').setAttribute('aria-hidden','true')
  eraPanel78(box,200);put65(box,'strong',txt78('final'))
- put65(box,'p',txt78('ending'))
- if(art){const face=put65(box,'i','');face70(face,s.r,s.sex70,29,s.c,dressed('a'),dressed('w'));face.style.margin='16px auto'}
+ put65(box,'p',s.k===200?txt78('ending'):heroTitle122())
+ put65(box,'small',skyGoal122().title+' · '+skyGoal122().progress)
+ if(art){const face=put65(box,'i','');face70(face,s.r,s.sex70,29,s.c,dressed('a'),dressed('w'),s.lineage121);face.style.margin='16px auto'}
  put65(box,'b',txt78('legend')+' · '+(personal70()||titles71()[29]))
  put65(box,'p',titles71()[0]+' → '+titles71()[29]+' · '+t('wins')+' '+s.k)
  put65(box,'small',t('wyrm1')+' · №200 · '+cities[4][+L.value])
@@ -3034,13 +3203,14 @@ function strikeBase(magic,tech=false){
  if(s.c===1&&!magic&&starterFight169())n++
  if(s.e?.b&&s.zone===4)n+=5
  if(s.e?.b&&inherited(4))n+=6
+ if(s.e?.b)n+=(s.k>=500?5:0)+(s.k>=850?5:0)
+ if(magic&&s.k>=1000)n+=7
  if(magic){
  n+=10+boost(7)*4+3*bond(2)
  if(s.c===1)n+=7
- if(s.r===1)n+=5
- if(s.r===4)n+=s.h*2<=max()?8:3
  if(s.e?.rare===2)n+=8
- }else if(s.r===3)n+=4
+ }
+ n+=lineageDamage121(magic)
  if(tech&&s.c===0)n+=4+Math.ceil(s.l/2)+2*s.a
  const weak=weakSpot();if(weak&&weak.magic===magic)n+=weak.amount
  n+=bonus57(magic?2:0)+(!s.e?.struck?bonus57(5):0)
@@ -3096,7 +3266,7 @@ function counterRoll115(move,magic,tech,roll){
  if(rush)a=Math.ceil(a/2)
  else if(s.c===0&&trainedArt())s.e.technique=0
  if(fieldBattle()&&inherited(3)&&!s.e.fangUsed){a=Math.max(1,a-3);s.e.fangUsed=true}
- a=Math.max(1,a-amuBonus(3))
+ a=Math.max(1,a-amuBonus(3)-(activeRace121()===13?1:0))
  if(tonic(1))a=Math.max(1,Math.round(a*(100-drinkPower(1))/100))
  if(s.e.b&&a>=s.h&&gift78(6)&&!s.e.rescue78){a=s.h-1;s.e.rescue78=true;s.e.savedHit=true}
  return a
@@ -3121,14 +3291,16 @@ function hit(magic=false,tech=false){
  if(s.c===1&&magic)s.e.technique=1
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
- if(s.r===5)s.h=Math.min(max(),s.h+3)
-s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor)return pass113();if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)?'✦ '+titles71()[rankIndex()]:'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);news(27);s.squareNews.seen=true;victory113();const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if([10,30,50,70,100,150,200].includes(s.k))newPaths.push(t('estate')+' › '+t('domain113'));if(s.k===1)newPaths.push(t('forge')+' › '+t('engrave113'));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+ healHit121()
+s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor)return pass113();if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;paperLocal121(t('dragon')+' №'+s.k+' · '+heroTitle122(),false);turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)||sky122.some(row=>row[0]===s.k)?'✦ '+heroTitle122():'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);for(const row of lineages121)if(row.need===s.k)s.detail+=' · '+t('birth')+' — '+words(...row.names);news(27);s.squareNews.seen=true;victory113();const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if([10,30,50,70,100,150,200].includes(s.k))newPaths.push(t('estate')+' › '+t('domain113'));if(s.k===1)newPaths.push(t('forge')+' › '+t('engrave113'));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  let gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
- let xp=(!s.e.deep&&!s.e.ambush?gift(1):0)+Math.round(((s.r===0?2:0)+8+s.l*4+tough*2+(s.e.deep?10:0))*benefit()*(1+.08*boost(3)+.04*bond(1)+.04*guildBonus(2))*(s.e.deep&&s.zone===3?1.25:1))
+ let xp=(!s.e.deep&&!s.e.ambush?gift(1):0)+Math.round(((activeRace121()===0?2:0)+8+s.l*4+tough*2+(s.e.deep?10:0))*benefit()*(1+.08*boost(3)+.04*bond(1)+.04*guildBonus(2))*(s.e.deep&&s.zone===3?1.25:1))
  const prev=s.x
  gg+=bonus57(1);xp+=bonus57(3)
+ if(activeRace121()===10){gg+=5;xp++}
+ if(s.k>=600&&!s.e.deep&&!s.e.ambush&&s.l<15)xp+=5
  if(!s.e.ambush&&!s.e.deep){
   gg+=kitLevel180(4)
   xp+=effects65().xp
@@ -3155,6 +3327,7 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  if(s.club===0&&s.order117?.day===s.day&&s.order117.id===0)s.order117.wins=Math.min(2,s.order117.wins+1)
  s.g+=gg;s.x+=xp;s.cityScore[s.zone]++;if(s.club>=0)s.clubXP[s.club]=Math.min(40,s.clubXP[s.club]+1)
  capXP112()
+ if(validKind(s.e.rare)>=0)paperLocal121(t('victory')+' · '+t('rare'+s.e.rare),false)
  const drop=takeLoot(s.e.type,s.e.deep),potion=Math.random()<.18
  if(potion)s.p++
  s.msg='victory';s.detail='+'+gg+' ⬡'+(s.x>prev?' · +'+(s.x-prev)+' XP':'')+(potion?' · '+t('potion')+' +1':'')+(drop?'\n'+drop:'');finishWild()
@@ -3175,8 +3348,8 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  s.e=null;s.guard=0;return}
  if(dodge||stagger){stop115(move,magic,stagger);return}
  const a=counterRoll115(move,magic,tech,Math.floor(Math.random()*4))
- s.h-=a;s.detail=`−${d} / −${a} HP`;if(s.h<=0){if(s.e.match)return ringResult(false);if(s.e.mentor||keeper()>=0){const keeperBefore=keeper();s.e=null;s.h=1;s.guard=0;s.msg=keeperBefore>=0?'gateLost':'lost';s.detail='';return}if(s.reprieve){s.reprieve=false;s.h=1;s.e.savedHit=true;return}
- s.e=null;s.guard=0;s.lostPurse=Math.min(100,Math.floor(s.g/2));s.g-=s.lostPurse;s.h=0;s.dead=true;s.sp=0;s.msg='dead';s.detail=s.lostPurse?'−'+s.lostPurse+' ⬡':''}}
+ s.h-=a;s.detail=`−${d} / −${a} HP`;if(s.h<=0){if(s.e.match)return ringResult(false);if(s.e.mentor||keeper()>=0){const keeperBefore=keeper();if(s.e.mentor)paperLocal121(en172('Наставник порадив повернутися з підручником.','The mentor recommends bringing a book.'),false);s.e=null;s.h=1;s.guard=0;s.msg=keeperBefore>=0?'gateLost':'lost';s.detail='';return}if(s.reprieve){s.reprieve=false;s.h=1;s.e.savedHit=true;return}
+ paperLocal121(en172('Поромник привітав тебе як давнього знайомого.','The ferryman knows you by now.'),false);s.e=null;s.guard=0;s.lostPurse=Math.min(100,Math.floor(s.g/2));s.g-=s.lostPurse;s.h=0;s.dead=true;s.sp=0;s.msg='dead';s.detail=s.lostPurse?'−'+s.lostPurse+' ⬡':''}}
 const words=(...a)=>a[+L.value];
 s.crew=s.crew||[];s.exReports=s.exReports||[];
 const roles=[['⚔️','Воин','Воїн','Warrior','Wojownik','Krieger'],['🏹','Следопыт','Слідопит','Scout','Zwiadowca','Späher'],['🔮','Маг','Маг','Mage','Mag','Magier']];
@@ -3621,6 +3794,7 @@ function drawMap(){
  info.innerHTML+='<p>'+text62((chosen?target:s.zone)<s.beacons?'lit':'dim')+' · '+skyText(chosen?target:s.zone)+' · '+t('perk'+(chosen?target:s.zone))+'</p>'+(!chosen&&s.beacons<5?'<small>'+chapterAction()+'</small>':'')
  if((access64('events')||todayEvent())&&liveKind()===2&&!todayEvent()?.done&&s.dishes>=2)info.innerHTML+='<small>◆ '+t('live2')+' · '+marketName(fairCity())+' · −2 '+t('dishes')+'</small>'
  const region=chosen?target:s.zone
+ info.innerHTML+='<small>'+t("trade")+" · "+hallName121(region)+" · "+service121(region)[1]+'</small>'
  if(age78())info.innerHTML+='<p>✦ '+eraName78()+' · '+city78(region)+'</p>'
  if(s.cities66[region].due)info.innerHTML+='<small>'+news66(region)+'</small>'
  if(s.cities66[region].n)info.innerHTML+='<small>'+place66(region)+'</small>'
@@ -4774,7 +4948,7 @@ function breathHint(){
  return ['🔥 ','❄ ','❧ ','ϟ ','◆ ','☾ ','≈ ','☀ ','◉ '][kind]+t('warn'+kind)
 }
 
-const bossLife=()=>285+Math.min(200,s.k*9)+Math.round(1.55*(s.k<=200?s.k:200+100*(s.k-200)/(s.k-100)))+rankIndex()*6+(s.k===199?95:0)
+const bossLife=()=>285+Math.min(200,s.k*9)+Math.round(1.55*(s.k<=200?s.k:200+100*(s.k-200)/(s.k-100)))+rankIndex()*6+(s.k===199?95:sky122.some(row=>s.k+1===row[0])?110:0)
 const benefit=()=>1+s.zone*.12+Math.min(.55,s.k*.018)
 
 for(const rec of `saga|Пять огней|П’ять вогнів|Five Beacons|Pięć ogni|Fünf Leuchtfeuer
@@ -4964,6 +5138,7 @@ function after16(e){
  const a=soul16()
  if(!e.deep&&!e.ambush){
   a.wins++
+  forestStory121(a.wins)
   const id=e.creature16
   if(Number.isInteger(id)&&!a.seen.includes(id))a.seen.push(id)
   if(a.wins%4===0){
@@ -5519,6 +5694,88 @@ function trialRiddle(){
  const shift=(permutation+step)%3
  return {q,choices:list.slice(shift).concat(list.slice(0,shift))}
 }
+// A second path across the river. This uses the same daily attempt as the
+// riddles, never a forest turn. Ferry and ordinary resurrection stay free.
+const ferrymen121=[
+ ['Лист без адреси','A letter with no address','Писар переплутав адреси живих і мертвих. Адресат не дихає, але раз на годину б’є.','The clerk mixed up the living and the dead. The recipient has no breath but strikes every hour.',
+ 'Віднести годиннику','Take it to the clock','Віднести вартовому','Take it to the guard','Годинник раптом показав учора. Є час урятувати листоношу.','The clock showed yesterday. There is time to save the postman.',
+ 'Повернути лист матері','Return it to his mother','Віддати хлопцю','Give it to the boy','Зранку біля пошти мати обійняла сина. Сумку з листами обіймала ще довше.','At dawn a mother hugged her son at the post office. She hugged the mailbag even longer.','Листоноша впізнав свій почерк. Уперше в житті доставив листа собі.','The postman recognised his handwriting. For once he delivered his own letter.'],
+ ['Ім’я старого дуба','The oak’s name','Дух лісу забув своє ім’я. Шукати радить у книзі, де щороку виростає кільце.','A forest spirit forgot its name. Look in a book that grows a ring every year.',
+ 'Гортати літопис','Browse the annals','Порахувати кільця пня','Count the growth rings','Зі зрізу озвався Дід Корінь. Поки згадував власне ім’я, згадав і твій борг.','Old Root answered. Remembering his name also reminded him of your debt.',
+ 'Посадити жолудь','Plant an acorn','Вирізьбити ім’я','Carve his name','Новий дубок уже торгується з білками за оренду дупла.','The new oak is already charging squirrels rent.','Ліс нарешті знає, кому вітати день народження. Свічки рахують досі.','The forest knows whose birthday it is. They are still counting the candles.'],
+ ['Четвертий маяк','The fourth beacon','Троє моряків заблукали в тумані. Сліпий капітан просить знак, який почує навіть крізь бурю.','Three sailors are lost in fog. Their blind captain needs a signal he can hear in a storm.',
+ 'Ударити в дзвін','Ring the bell','Запалити смолоскип','Light a torch','З туману чути три відповіді. Четверта належить глухуватій чайці.','Three answers out of the fog. The fourth comes from a hard-of-hearing gull.',
+ 'Повернути корабель','Bring the ship home','Віддати компас','Give up the compass','До причалу пришвартувалися три моряки та човен, якому вже сто років винні плату за стоянку.','Three sailors landed in a boat with a century of overdue docking fees.','Капітан взяв курс на дім. Чайка призначила себе штурманом.','The captain set a course for home. The gull appointed herself navigator.'],
+ ['Сліди на кризі','Tracks on the ice','Вартова шукає загублену тінь. Тінь не важить нічого. Яка стежка її?','A guard lost her shadow. A shadow weighs nothing. Which trail is hers?',
+ 'Слідом за чобітьми','Follow the boots','По незайманому снігу','Cross untouched snow','Під сяйвом видно слід без жодної ямки. Тінь просить вихідний.','The aurora reveals a track without a dent. The shadow asks for a day off.',
+ 'Помінятися змінами','Swap shifts','Дати їй ліхтар','Give her a lantern','Варта вперше виспалась. Тінь нарікає, що уві сні теж доводиться стояти.','The guard slept at last. The shadow grumbles she still stands in her dreams.','При світлі ліхтаря тіней стало дві. Відтепер чергують позмінно.','The lantern cast another shadow. Now they work shifts.'],
+ ['Жарина для скляра','An ember for the glassmaker','Ліхтар згас. Скляр просить роздмухати останню жарину, щоб показати дорогу додому.','The lantern is out. A glassmaker needs the last ember rekindled to guide him home.',
+ 'Взяти міхи','Take the bellows','Принести снігу','Fetch snow','У попелі засвітилося вікно склярні. За склом хтось махає рукою.','A workshop window glows in the ash. Someone waves behind the glass.',
+ 'Засвітити браму','Light the gate','Викупити вікно','Redeem the window','Дорогу побачив навіть вулкан. Відтоді він чемно притримує лаву біля воріт.','Even the volcano found its way. It politely holds back the lava at the gate.','Скляр упізнав вікно дитячої кімнати. На підвіконні досі теплий пиріг.','The glassmaker recognised his childhood window. A warm pie was still on the sill.']
+]
+function crossing121(){
+ const q=s.crossing121
+ if(!s.dead||s.sp!==1||!q||!cityId(q.z)||q.z!==s.zone||![0,1,2].includes(q.step)||
+    !Number.isInteger(q.light)||q.light<1||q.light>5||!Number.isInteger(q.fog)||q.fog<0||q.fog>6||
+    !Number.isInteger(q.round)||q.round<0||q.round>6||q.round===6&&q.step!==2||!Number.isInteger(q.id)||q.id<0||q.id>=ferrymen121.length||
+    (q.step===2)!==(q.fog===0))return null
+ return q
+}
+const ghostText121=(id,line)=>ferrymen121[id][line*2+(+L.value===2?1:0)]
+function crossingButton121(id,label,fn){
+ // Reuse the ordinary trial button's day, stage and stale-handler guards.
+ trialButton('spirit',fn)
+ const b=actions.lastChild
+ b.dataset.id='cross121_'+id;b.textContent=label
+}
+function crossingOffer121(){
+ const id=Number.isInteger(s.nextCross121)&&cityId(s.nextCross121)?s.nextCross121:s.zone
+ crossingButton121('start',en172('Допомогти душі · ','Guide a soul · ')+ghostText121(id,0),()=>{
+  if(s.grimDay===s.day||crossing121())return
+  s.grimDay=s.day;s.crossing121={id,z:s.zone,step:0,round:0,light:3,fog:6}
+ })
+}
+function crossingPage121(q){
+ const u=en172,line=i=>ghostText121(q.id,i),act=crossingButton121
+ const card=put65(actions,'div','');card.className='wide journal16'
+ put65(card,'b',line(0)+' · '+(q.step+1)+'/3')
+ if(q.step===0){
+  put65(card,'p',line(1))
+  put65(card,'small',u('Знайди підказку й отримай дві додаткові іскри для бою з тінню.','Find the clue for two extra sparks in the fight with the shade.'))
+  for(const i of [0,1])act('clue'+i,line(2+i),()=>{
+   q.step=1
+   if(i===q.id%2){q.light=5;s.detail=line(4)}
+   else s.detail=u('Сліди губляться. У темряві доведеться берегти вогонь.','The trail fades. Save your light in the dark.')
+  })
+ }else if(q.step===1){
+  const gale=(q.round+q.id)%2===0
+  put65(card,'p',u('Вогонь ','Light ')+q.light+'/5 · '+u('Тінь ','Shade ')+q.fog+'/6')
+  put65(card,'small',u('Спалах забирає 2 сили тіні. Ліхтар відновлює 2 іскри. Після шостого раунду відпливає пором.','A flash drains 2 shade points. Shield the lantern to regain 2 sparks. The ferry leaves after six rounds.'))
+  put65(card,'p',(q.round+1)+'/6 · '+(gale?u('Порив вітру загасить 3 іскри, якщо не затулиш ліхтар.','A gust will cost 3 sparks unless you shield the lantern.'):u('Тихо. Час для спалаху.','All quiet. A good time to flash.')))
+  for(const shield of [false,true])act(shield?'cover':'flash',shield?u('Затулити ліхтар','Shield the lantern'):u('Спалах','Flash'),()=>{
+   q.round++
+   if(shield)q.light=Math.min(5,q.light+2)
+   else{q.fog-=2;if(gale&&q.fog)q.light-=3}
+   if(q.fog===0){q.step=2;s.detail=u('Тінь відступає. Кого покличеш на берег?','The shade retreats. Someone is waiting at the landing.')}
+   else if(q.light<=0||q.round>=6){
+    delete s.crossing121;s.sp=3;s.verdict=''
+    s.detail=u('Туман повернувся. Перевізник забрав тебе на борт. Наступна спроба завтра.','Fog returns. The ferryman takes you aboard. Try again tomorrow.')
+   }else s.detail=shield?u('Вогонь розгорівся.','The flame grows.'):gale?u('Вітер зриває три іскри.','The wind steals three sparks.'):u('Тінь втрачає силу.','The shade weakens.')
+  })
+ }else{
+  put65(card,'p',u('На пристані засяяв останній вогник. Як попрощаєшся?','One last light at the landing. How will you say goodbye?'))
+  for(const i of [0,1]){
+   const gain=i?'+1 '+t('dust'):'+2 '+t('cityRep')+' · '+cityTitle121(q.z)
+   act('farewell'+i,line(5+i)+' · '+gain,()=>{
+    if(i)s.shards++;else s.cityScore[q.z]+=2
+    delete s.crossing121;s.sp=3;s.verdict='';s.nextCross121=(q.id+1)%ferrymen121.length
+    s.detail=line(7+i)+' · '+gain
+    if(typeof paperLocal121==='function')paperLocal121(line(0)+' · '+line(7+i))
+   })
+  }
+ }
+ trialButton('ferry',()=>{delete s.crossing121;s.sp=3;s.verdict='';s.trial=null})
+}
 function shades(){
  if(s.sp<1){
  actions.insertAdjacentHTML('beforeend','<p>'+t('veil')+'</p>')
@@ -5528,12 +5785,15 @@ function shades(){
  return
  }
  if(s.sp===1){
+ const crossing=crossing121()
+ if(crossing)return crossingPage121(crossing)
  if(s.grimDay!==s.day){
   spiritCard(0,t('grimOffer'),t('grimHelp'))
   trialButton('grimStart',()=>{
    s.grimDay=s.day;s.trial={seed:Math.floor(Math.random()*162),step:0,score:0}
    s.sp=2;s.msg='spirit'
   })
+  crossingOffer121()
  }
  }else if(s.sp===2&&s.trial){
  const r=s.trial,{q,choices}=trialRiddle()
@@ -5550,7 +5810,8 @@ function shades(){
  if(s.verdict)spiritCard(0,t(s.verdict==='won'?'grimWin':'grimLoss'),s.verdict==='won'?t('grimHelp'):'')
  trialButton('revive',()=>{
   const won=s.verdict==='won'
-  s.dead=false;s.sp=0;s.h=max();s.lostPurse=0;s.verdict='';s.trial=null;s.reprieve=won
+  delete s.crossing121
+  paperLocal121(won?en172('Смерть програла в загадки й вимагає реваншу.','Death demands a rematch.'):en172('Повернення з потойбіччя. На поромі досі не дають решти.','Back from the other side. The ferryman still has no change.'),false);s.dead=false;s.sp=0;s.h=max();s.lostPurse=0;s.verdict='';s.trial=null;s.reprieve=won
   go('square')
   if(won){s.msg='reward';s.detail=t('grimGift')+' · '+t('grimHelp')}
  })
@@ -6093,7 +6354,7 @@ function journey15(){
   }
   construction118(a,add,act,note)
   const route=add('details','');route.className='campStory161'
-  add('summary',en172('Житло за званнями','Housing by title')+' · '+t(races[s.r]),null,null,route)
+  add('summary',en172('Житло за званнями','Housing by title')+' · '+raceName121(s.r,s.lineage121,s.sex70),null,null,route)
   for(let i=rankFromWins77(unlocks[s.r]);i<30;i++){
    const label=(i===homeTier118()?'◆ ':i<=built118()?'✓ ':'')+milestones[i]+' · '+titles71()[i]+' — '+dwelling118(i)
    add(i===homeTier118()?'b':'small',label,null,null,route)
@@ -6339,8 +6600,66 @@ function dragonGoal162(n){
  if(+L.value===1)return 'Для нового звання здолай ще '+left+(left%10===1&&left%100!==11?' дракона':' драконів')
  return words('Драконов до нового звания','','Dragons left to rank up','Smoki do awansu','Drachen bis zum Aufstieg')+' · '+left
 }
+// The 30 equipment / dwelling tiers remain save-compatible. Ascension is a
+// separate title track; effects derive from wins, never from a submitted title.
+const sky122=[
+ [250,'Вартовий світанку','Вартова світанку','Dawn sentinel','Лікування зіллям +5','Potion healing +5'],
+ [300,'Зоряний зодчий','Зоряна зодча','Star architect','Робота в кузні +5 ⬡','Forge pay +5'],
+ [400,'Хранитель часу','Хранителька часу','Keeper of time','Квиток на кожну ігрову добу','Extra travel ticket each day'],
+ [500,'Владика небес','Владичиця небес','Sovereign of heaven','Удар по дракону +5','Dragon damage +5'],
+ [600,'Ткач доль','Ткаля доль','Fateweaver','Досвід у лісі +5','Forest XP +5'],
+ [680,'Прародитель богів','Прародителька богів','Ancestor of gods','Луска за дракона +1','One extra scale per dragon'],
+ [750,'Володар сузір’їв','Володарка сузір’їв','Lord of constellations','Ще один квиток на добу','Another travel ticket each day'],
+ [850,'Творець епох','Творчиня епох','Creator of ages','Удар по дракону +5','Dragon damage +5'],
+ [1000,'Душа Драконії','Душа Драконії','Soul of Draconia','Вогонь +7 · зоряна корона','Fire +7 · star crown']
+]
+function skyName122(row,sex=s.sex70){return row[+L.value===2?3:sex===1?2:1]}
+function heroTitle122(wins=s.k,sex=s.sex70){
+ for(let i=sky122.length-1;i>=0;i--)if(wins>=sky122[i][0])return skyName122(sky122[i],sex)
+ return titles71(sex)[rankFromWins77(wins)]
+}
+function skyGoal122(){
+ const next=sky122.find(e=>e[0]>s.k)
+ return next?{title:l75('next')+' · '+skyName122(next),progress:dragonGoal162(next[0]),step:next[+L.value===2?5:4]}:
+ {title:'✦ '+heroTitle122(),progress:t('wins')+' · '+s.k,step:txt78('legend')}
+}
+function skyList122(){
+ if(s.k<200)return ''
+ return '<details class="wide book skyRanks122"><summary>'+en172('Після трону','Beyond the throne')+' · '+sky122.filter(row=>s.k>=row[0]).length+'/9</summary>'+
+ sky122.map(row=>'<div class="line '+(s.k>=row[0]?'now':'')+'"><span>'+(s.k>=row[0]?'✓ ':'')+skyName122(row)+'<small>'+row[+L.value===2?5:4]+'</small></span><b>'+row[0]+'</b></div>').join('')+'</details>'
+}
+function paperLocal121(body,adventure=true,town=s.zone){
+ if(!Array.isArray(s.paper122))s.paper122=[]
+ s.paper122=[{body:String(body).replace(/[<>]/g,'').slice(0,210),town,day:s.day},...s.paper122.slice(0,7)]
+ if(adventure)s.journalCount122=Number.isSafeInteger(s.journalCount122)&&s.journalCount122<999999998?s.journalCount122+1:1
+}
+let onlinePaper122
+function localPaper122(root){
+ const lines=Array.isArray(s.paper122)?s.paper122.filter(a=>typeof a?.body==='string').slice(0,8):[]
+ if(!lines.length)put65(root,'p',en172('Твої пригоди з’являться тут після першої події.','Your next adventure will appear here.'))
+ for(const row of lines){
+  const art=put65(root,'article','')
+  put65(art,'small',cityTitle121(row.town)+' · '+(row.day===s.day?en172('сьогодні','today'):en172('раніше','earlier')))
+  put65(art,'p',row.body)
+ }
+}
+function sheet122(host){
+ const fold=put65(host,'details','');fold.className='paper122'
+ const summary=put65(fold,'summary','')
+ put65(summary,'b',en172('Вісник','Gazette'))
+ const title=put65(summary,'span',cityTitle121(s.zone))
+ const list=put65(fold,'div','');list.className='pages122'
+ // Fetch only on demand. Offline the first view is always the private edition.
+ fold.ontoggle=()=>{
+  if(!fold.open){list.replaceChildren();return}
+  if(list.firstChild)return
+  if(onlinePaper122?.(list,title))return
+  localPaper122(list)
+ }
+}
+
 function rankGoal75(){
- if(s.k>=200)return {title:l75('top')+' · '+titles71()[29],progress:eraName78(),step:txt78('legend')}
+ if(s.k>=200)return skyGoal122()
  const i=rankIndex()+1,n=milestones[i]
  const title=n?l75('next')+' · '+titles71()[i]:l75('top')+' · '+titles71()[i-1]
  const progress=n?dragonGoal162(n):l75('nextDragon')+' №'+(s.k+1)
@@ -6348,9 +6667,12 @@ function rankGoal75(){
  return {title,progress,step}
 }
 function rewards75(k){
- const items=[t('scale')+' +1'],i=milestones.indexOf(k)
+ const items=[t('scale')+' +'+(scales113(k-1)+Number(k>680))],i=milestones.indexOf(k)
  if(i>0)items.push(titles71()[i],newRank78(i),dwelling118(i))
+ const rise=sky122.find(row=>row[0]===k)
+ if(rise)items.push(skyName122(rise),rise[+L.value===2?5:4])
  if(unlocks.includes(k))items.push(t('race')+' · '+t(races[unlocks.indexOf(k)]))
+ for(const row of lineages121)if(k===row.need)items.push(t('race')+' · '+words(...row.names))
  items.push(...Object.keys(gate64).filter(id=>gate64[id]===k).map(unlockLabel64))
  if(hireWins118.indexOf(k)>0)items.push(pt57('hire')+' ×'+(hireWins118.indexOf(k)+1))
  if(rarityWins118.indexOf(k)>0)items.push(t('petList')+' · '+petQuality118(k))
@@ -6878,14 +7200,14 @@ function homeLetter65(a,log){
 function chronicle65(root,front){
  const a=now65(),log=s.logs65
  if(!a||!Array.isArray(log)||log.at(-1)?.k!==a.k||!Array.isArray(s.towns65))return
- const last=log.at(-1),win=front&&s.msg==='rebirth',title=milestones.includes(a.k)
+ const last=log.at(-1),win=front&&s.msg==='rebirth',title=milestones.includes(a.k)||sky122.some(row=>row[0]===a.k)
  if(front&&!win&&last.plan)return
  const card=put65(root,win?'section':'details','')
  card.className='wide age65'+(win&&title?' crown65':'')
  if(win){
  $('notice').hidden=true
- put65(card,'strong',title?'✦ '+titles71()[rankIndex()]+' ✦':t('dragon')+' №'+a.k)
- put65(card,'small',t('rebirth')+' · '+String(s.detail||'').replace('✦ '+titles71()[rankIndex()],'').replace(/^ · /,''))
+ put65(card,'strong',title?'✦ '+heroTitle122()+' ✦':t('dragon')+' №'+a.k)
+ put65(card,'small',t('rebirth')+' · '+String(s.detail||'').replace('✦ '+heroTitle122(),'').replace(/^ · /,''))
  }else put65(card,'summary',chron65()+' · '+l75('win')+' №'+a.k)
  function section(key){
   if(!front)put65(card,'b',l75(key)).className='label75'
@@ -6922,7 +7244,7 @@ function chronicle65(root,front){
  if(!front){
   section('goal')
   const goal=rankGoal75()
-  put65(card,'p',s.k>=200?txt78('endless'):s.beacons<5?chapterAction():goal.step+' · '+l75('nextDragon')+' №'+(s.k+1))
+  put65(card,'p',s.k>=200?goal.step:s.beacons<5?chapterAction():goal.step+' · '+l75('nextDragon')+' №'+(s.k+1))
  }
  if(!front&&log.length>1){
  const older=put65(card,'details','')
@@ -7218,6 +7540,7 @@ function hub64(){
   if(!compact.length)group.children[0].hidden=true
  }
  if(outside.children.length===1){outside.hidden=true;menu.dataset.single='yes'}
+ sheet122(host)
  book64(host,create)
 }
 
@@ -7235,9 +7558,9 @@ const women71=[
  'Bäuerin|Wanderin|Abenteurerin|Söldnerin|Knappin|Kriegerin|Veteranin|Gefolgsfrau|Ritterin|Kronritterin|Baronin|Vizegräfin|Gräfin|Markgräfin|Herzogin|Fürstin|Großfürstin|Königin|Kaiserin|Landesherrin|Heldin|Drachentöterin|Große Drachentöterin|Lebende Legende|Unsterbliche|Auserwählte der Götter|Halbgöttin|Himmlische|Archontin|Göttin'
 ].map(row=>row.split('|'))
 function titles71(sex=s.sex70){return (sex===1?women71:ranks)[+L.value]}
-function description71(r,c,sex){
- if(sex===1&&+L.value===1)return ['Людина','Ельфійка','Гномка','Орчиня','Асурка','Вампірка'][r]+' · '+['Воїнка','Магиня','Розбійниця'][c]
- return t(races[r])+' · '+t(classes[c])
+function description71(r,c,sex,lineage){
+ const role=sex===1&&+L.value===1?['Воїнка','Магиня','Розбійниця'][c]:t(classes[c])
+ return raceName121(r,lineage,sex)+' · '+role
 }
 
 const silks14=['#62421f','#174b38','#32435d','#783624','#641d25','#472746']
@@ -7299,13 +7622,14 @@ function bearer166(r,sex,rank,job,armor,sword){
  const fit=';--fit110:'+m.h/m.w
  return '<div class="bearer166" aria-hidden="true" data-class="'+job+'" data-weapon="'+sword+'" style="--standing171:'+height+'%'+fit+'">'+clothing16(r,sex,rank,job,m)+'</div>'
 }
-function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet,tier,wins=milestones[rank]){
+function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet,tier,wins=milestones[rank],lineage){
  if(!art)return ''
  const style=look15(r,rank,home,tier)+';--silk72:'+silks14[r]
- const label=titles71(sex)[rank]+' · '+gearName('a',armor,r,rank,job)+' · '+gearName('w',sword,r,rank,job)
+ const race=lineageFor121(r,lineage)
+ const label=(race?raceName121(r,race.id,sex)+' · ':'')+heroTitle122(wins,sex)+' · '+gearName('a',armor,r,rank,job)+' · '+gearName('w',sword,r,rank,job)
  const friend=Number.isInteger(pet)&&pals163[pet]?'<i class="companion162 pal163" data-pal="'+pet+'" aria-hidden="true"></i>':''
  const score=roman115(safeCount(wins)),crest=icon(['level','turn','evaded'][job])
- return '<div class="doll stage72" data-sky="'+climate()+'" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-order="'+Math.min(3,Math.floor(rank/7))+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" style="--digits118:'+score.length+'" aria-hidden="true">'+crest+score+'</i>'+friend+bearer166(r,sex,rank,job,armor,sword)+'<i class="light165" aria-hidden="true"></i></div>'
+ return '<div class="doll stage72"'+(race?' data-lineage121="'+race.id+'"':'')+' data-sky="'+climate()+'" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-order="'+Math.min(3,Math.floor(rank/7))+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" style="--digits118:'+score.length+'" aria-hidden="true">'+crest+score+'</i>'+friend+bearer166(r,sex,rank,job,armor,sword)+'<i class="light165" aria-hidden="true"></i></div>'
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -7344,10 +7668,10 @@ s.orders=safeCount(s.orders)
 s.orderDay=Number.isInteger(s.orderDay)&&s.orderDay<=s.day?s.orderDay:-1
 const ingots=()=>Math.max(0,Math.floor(s.smith/5)-[0,1,2,4][s.made]-s.orders)
 const hasRune=i=>!!(s.runes&(1<<i))
-const potionHP=()=>3*kitLevel180(5)+4*hall170(0)+(district78(s.zone)===4?8:0)+(hasRune(0)?35:25)+(inherited(1)?5:0)
+const potionHP=()=>(s.k>=250?5:0)+3*kitLevel180(5)+4*hall170(0)+(district78(s.zone)===4?8:0)+(hasRune(0)?35:25)+(inherited(1)?5:0)
 const starStat=i=>['HP +8',t('bonusHit')+' +3',t('defence')+' +2'][i]
 const starTitle=i=>i<s.made&&pubText('craft'+i)?pubText('craft'+i)+' · '+t('star'+i):t('star'+i)
-const workPay=()=>5+2*kitLevel180(1)+effects65().w+(site64()===1?3:0)+gift(2)+(s.zone===1?3:0)+boost(5)*2+Math.min(20,Math.floor((s.smith+1)/5))+2*s.made
+const workPay=()=>(s.k>=300?10:5)+2*kitLevel180(1)+effects65().w+(site64()===1?3:0)+gift(2)+(s.zone===1?3:0)+boost(5)*2+Math.min(20,Math.floor((s.smith+1)/5))+2*s.made
 const starIcon=(i,slot=false)=>art?'<i class="'+(slot?'art182 ':'')+'starIcon" aria-hidden="true" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></i>':''
 function starCard(i,extra=''){
  const title=i===3?t('starMetal')+' · '+ingots():starTitle(i)
@@ -7663,9 +7987,10 @@ Object.assign(D,{
  raceHint:['Расу можно менять до первого опыта в каждой жизни.','Расу можна змінювати до першого досвіду в кожному житті.','Choose a race before earning XP in each life.','Wybierz rasę przed zdobyciem XP w każdym życiu.','Wähle dein Volk in jedem Leben vor den ersten XP.'],
  birth:['Новая раса','Нова раса','New race','Nowa rasa','Neues Volk']
 })
-const unlocks=[0,0,0,1,3,5]
+for(const row of lineages121)D['lineage121_'+row.id]=row.names
 const freeRace=()=>s.l===1||(s.k>0&&s.l>=2&&s.l<=5)
 function skillOf(i){
+ if(i>=6&&lineages121[i-6])return words(...lineages121[i-6].perk)
  return [
  words('+2 XP за монстра','+2 XP за монстра','+2 XP per monster','+2 XP za potwora','+2 XP je Monster'),
  t('fire')+' +5','+10 HP',
@@ -7674,17 +7999,21 @@ function skillOf(i){
  words('+3 HP за попадание','+3 HP за влучання','+3 HP per hit','+3 HP za trafienie','+3 HP je Treffer')
  ][i]
 }
-function switchRace(i){
- if(!freeRace()||s.k<unlocks[i]||s.e||s.dead)return
+function switchRace(i,lineage){
+ if(!freeRace()||!validLineage121(i,lineage,s.k)||s.e||s.dead)return
  const deficit=max()-s.h
  if(s.road15&&i!==s.r){if(s.road15.chapter)s.road15.before=s.r;s.road15.forms|=1<<i}
- s.r=i;s.h=Math.max(1,max()-deficit);s.msg='hero';s.detail=''
+ s.r=i
+ if(lineage==null)delete s.lineage121
+ else s.lineage121=lineage
+ s.h=Math.max(1,max()-deficit);s.msg='hero';s.detail=''
 }
 function optionsRace(){
  if(freeRace()){
  actions.insertAdjacentHTML('beforeend','<p>'+t('classReset')+'</p>')
  races.forEach((key,n)=>{if(s.k>=unlocks[n])b(key,()=>switchRace(n))})
- }else line(t(races[s.r]),skillOf(s.r))
+ for(const row of lineages121)if(s.k>=row.need)b('lineage121_'+row.id,()=>switchRace(row.base,row.id))
+ }else line(raceName121(s.r,s.lineage121,s.sex70),skillOf(activeRace121()))
  if(freeRace())classes.forEach((key,n)=>b(key,()=>{s.c=n}))
  else line(t('cls'),t(classes[s.c])+' · '+(s.c===2?critRate()+'% +'+critBoost():t('pass'+s.c)))
  artProfile()
@@ -7709,11 +8038,13 @@ function text70(k){
 const hasSex70=()=>s.sex70===0||s.sex70===1
 const goodName70=v=>typeof v==='string'&&/^[a-zA-Z0-9А-Яа-яІіЇїЄєҐґŁłĄąĆćĘęŃńÓóŚśŹźŻżÄäÖöÜüß _-]{2,18}$/.test(v)&&v.trim().length>=2
 const personal70=()=>goodName70(s.name70)?s.name70:''
-function face70(el,r,sex,rank=rankIndex(),job=s.c){
+function face70(el,r,sex,rank=rankIndex(),job=s.c,armor,weapon,lineage){
  r=Number.isInteger(r)&&r>=0&&r<6?r:0
  rank=Number.isInteger(rank)&&rank>=0&&rank<milestones.length?rank:0
  const {image,W,H,l,t,d,sheet,frame}=costume16(r,sex,rank,job)
  el.className='avatar70'
+ if(lineageFor121(r,lineage))el.dataset.lineage121=String(lineage)
+ else delete el.dataset.lineage121
  el.dataset.portrait76='hd'+sheet+'_'+frame
  el.style.backgroundImage=image
  el.style.backgroundSize=100*W/d+'% '+100*H/d+'%'
@@ -7724,7 +8055,7 @@ function character70(first=false,birth=false){
  const box=$('create70')
  if(moving||s.e||s.dead||box.open||typeof box.showModal!=='function')return
  const edit=freeRace()
- let sex=hasSex70()?s.sex70:0,r=s.r,c=s.c
+ let sex=hasSex70()?s.sex70:0,r=s.r,c=s.c,lineage=s.lineage121
  box.replaceChildren()
  function put(parent,tag,value='',cls=''){
   const el=document.createElement(tag);el.className=cls;el.textContent=value;parent.append(el);return el
@@ -7739,7 +8070,7 @@ function character70(first=false,birth=false){
  name.placeholder=text70('name');name.setAttribute('aria-label',name.placeholder)
  name.maxLength=18;name.value=personal70();name.autocomplete='off'
  const repaint=[]
- function choose(label,items,read,write,desc,locked=false){
+ function choose(label,items,read,write,desc,locked=false,extra=false){
   const block=put(panel,'div','','choice70')
   put(block,'b',label)
   const group=put(block,'div','','pick70')
@@ -7751,14 +8082,42 @@ function character70(first=false,birth=false){
    btn.onclick=()=>{if(!locked){write(i);draw()}}
    buttons.push([i,btn])
   }
+  let list
+  if(extra&&!locked){
+   const rows=lineages121.filter(row=>row.need<=s.k)
+   if(rows.length){
+    const title=words('Другие расы','Інші раси','More races','Inne rasy','Weitere Völker')
+    list=put(block,'select','','race121')
+    list.setAttribute('aria-label',title)
+    const empty=put(list,'option',title+' · '+rows.length)
+    empty.value='';empty.disabled=true
+    for(const row of rows)put(list,'option',words(...row.names)).value=String(row.id)
+    list.onchange=()=>{
+     const row=rows.find(v=>String(v.id)===list.value)
+     if(row){r=row.base;lineage=row.id}
+     draw()
+    }
+   }
+  }
   const hint=desc?put(block,'small'):null
+  if(extra&&!locked){
+   const goals=unlocks.map((need,i)=>[need,t(races[i])])
+   for(const row of lineages121)goals.push([row.need,words(...row.names)])
+   const next=Math.min(...goals.map(([k])=>k).filter(k=>k>s.k))
+   if(Number.isFinite(next)){
+    const names=goals.filter(([k])=>k===next).map(([,name])=>name)
+    put(block,'small',t('wins')+' · '+s.k+'/'+next+' → '+names.join(', '))
+   }
+  }
   repaint.push(()=>{
-   for(const [i,btn] of buttons)btn.setAttribute('aria-pressed',String(i===read()))
+   for(const [i,btn] of buttons)btn.setAttribute('aria-pressed',String(i===read()&&(!extra||locked||!lineage)))
+   if(list){list.value=String(lineage??'');list.dataset.active=lineage?'yes':'no'}
+   if(extra&&locked&&buttons[0])buttons[0][1].textContent=raceName121(r,lineage,sex)
    if(hint)hint.textContent=desc(read())
   })
  }
  choose(text70('sex'),[text70('m'),text70('f')],()=>sex,v=>sex=v)
- choose(t('race'),races.map((k,i)=>s.k>=unlocks[i]||i===s.r?t(k):''),()=>r,v=>r=v,skillOf,!edit)
+ choose(t('race'),races.map((k,i)=>s.k>=unlocks[i]||i===s.r?(!edit?raceName121(i,lineage,sex):t(k)):''),()=>r,v=>{r=v;lineage=undefined},i=>skillOf(lineage??i),!edit,true)
  choose(t('cls'),classes.map(t),()=>c,v=>c=v,i=>t('pass'+i),!edit)
  if(!edit)put(panel,'small',t('classReset'))
  const error=put(panel,'small','','bad70');error.setAttribute('role','alert')
@@ -7770,10 +8129,10 @@ function character70(first=false,birth=false){
   if(!box.open||moving||s.e||s.dead||box.firstChild!==panel)return
   const value=name.value.trim().replace(/ +/g,' ')
   if(value&&!goodName70(value)){error.textContent=text70('invalid');return}
-  if(guard79){send79('identity',{identity:{sex,r,c,name:value}});return}
+  if(guard79){send79('identity',{identity:{sex,r,c,name:value,...(lineage?{lineage121:lineage}:{})}});return}
   if(edit&&freeRace()&&s.k>=unlocks[r]){
    const msg=s.msg,detail=s.detail
-   if(s.r!==r)switchRace(r)
+   if(s.r!==r||s.lineage121!==lineage)switchRace(r,lineage)
    s.c=c
    if(msg==='rebirth'){s.msg=msg;s.detail=detail}
   }
@@ -7781,10 +8140,10 @@ function character70(first=false,birth=false){
   box.close();render()
  }
  function draw(){
-  box.dataset.race140=r
-  face70(pic,r,sex,rankIndex(),c,dressed('a'),dressed('w'));pic.hidden=!art
-  heading.textContent=titles71(sex)[rankIndex()]+' · '+t('level')+' '+s.l
-  job.textContent=description71(r,c,sex)
+  box.dataset.race140=r;box.dataset.lineage121=lineage||''
+  face70(pic,r,sex,rankIndex(),c,dressed('a'),dressed('w'),lineage);pic.hidden=!art
+  heading.textContent=heroTitle122(s.k,sex)+' · '+t('level')+' '+s.l
+  job.textContent=description71(r,c,sex,lineage)
   repaint.forEach(update=>update())
  }
  draw();box.showModal();box.scrollTop=0
@@ -7792,11 +8151,13 @@ function character70(first=false,birth=false){
 function identity70(){
  const card=document.createElement('button')
  card.className='wide identity70';card.dataset.id='character70'
- if(art&&hasSex70()){const avatar=document.createElement('i');face70(avatar,s.r,s.sex70,rankIndex(),s.c,dressed('a'),dressed('w'));card.append(avatar)}
+ if(art&&hasSex70()){const avatar=document.createElement('i');face70(avatar,s.r,s.sex70,rankIndex(),s.c,dressed('a'),dressed('w'),s.lineage121);card.append(avatar)}
  const info=document.createElement('span'),heading=document.createElement('b'),sub=document.createElement('small')
  heading.textContent=personal70()||text70(hasSex70()?'change':'title')
- sub.textContent=[hasSex70()?text70(s.sex70?'f':'m'):text70('sex'),description71(s.r,s.c,s.sex70)].join(' · ')+(s.k&&freeRace()?' · '+l75('window'):'')
- info.append(heading,sub);card.append(info)
+ sub.textContent=[hasSex70()?text70(s.sex70?'f':'m'):text70('sex'),description71(s.r,s.c,s.sex70,s.lineage121)].join(' · ')+(s.k&&freeRace()?' · '+l75('window'):'')
+ info.append(heading,sub)
+ if(s.lineage121)put65(info,'small',skillOf(activeRace121()))
+ card.append(info)
  const arrow=document.createElement('i');arrow.textContent='›';card.append(arrow)
  card.onclick=()=>{if(s.place==='hero'&&Array.from(actions.children).includes(card))character70()}
  actions.append(card)
@@ -7828,10 +8189,10 @@ function group119(start,name){
  for(let i=start;i<actions.children.length;i++)actions.children[i].dataset.section119=name
 }
 function hero(){
- const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]
- const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,profileHome116(),petView163[activePet163()],homeTier118(),s.k)
+ const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]||sky122.find(row=>row[0]>s.k)?.[0]
+ const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,profileHome116(),petView163[activePet163()],homeTier118(),s.k,s.lineage121)
  const equipment=['w','a'].map((k,j)=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b>'+gearNote113(k)+(extra183(6+j)?'<small class="gem184">'+extra183(6+j).replace(/^◆ /,'')+'</small>':'')+'</div>').join('')
- actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity">'+dragonFlag115()+'<strong><small class="rank172">'+t(classes[s.c])+' · '+t('rank')+'</small>'+titles71()[rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+(next?dragonGoal162(next):l75('top'))+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
+ actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity">'+dragonFlag115()+'<strong><small class="rank172">'+(+L.value===1&&s.sex70===1?['Воїнка','Магиня','Розбійниця'][s.c]:t(classes[s.c]))+' · '+t('rank')+'</small>'+(s.k>=1000?'<span class="crown122">♛ </span>':'')+heroTitle122()+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+(next?dragonGoal162(next):l75('top'))+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
  {
   const scene=art&&actions.lastChild?.querySelector?.('.stage72')
   const button=document.createElement('button')
@@ -7887,7 +8248,7 @@ function hero(){
  if(unlockedDepth()&&!pendingTalent()&&!editingPath)
   fold116('talents',firstTalent116,t('talentTree')+' · '+unlockedDepth(),s.talentPaths[s.c].slice(0,unlockedDepth()).map(talentName).join(' · '))
  group119(skills119,'skills')
- actions.insertAdjacentHTML('beforeend',rankBook(rank))
+ actions.insertAdjacentHTML('beforeend',rankBook(rank)+skyList122())
  const records116=actions.children.length
  if(s.made)line(t('smithJob'),t('starRank'+(s.made-1)))
  if(s.vaultWins.some(Boolean))line(t('denCount'),s.vaultWins.reduce((n,v)=>n+v,0))
@@ -8028,6 +8389,7 @@ function pass113(){
  s.l+=valid?n:1
  capXP112();s.h=max();s.m=3;s.msg='trained'
  s.detail=valid?t('level')+' '+(s.l-n)+' → '+s.l:''
+ if(s.l%5===0)paperLocal121(t('level')+' '+s.l+' · '+t('victory'),false)
  news(30);s.e=null;s.guard=0
 }
 function challenge(){
@@ -8421,7 +8783,7 @@ s.duePen=Array.from({length:4},(_,i)=>{
  return hasPen(i)&&Number.isSafeInteger(end)&&end>0?end:0
 })
 const mountName=i=>pubText('mount'+i,20)||t(i?'pen5':'rideHorse')
-const ticketCap=()=>3+hall170(2)+Number(hasPen(4))
+const ticketCap=()=>3+Number(s.k>=400)+Number(s.k>=750)+hall170(2)+Number(hasPen(4))
 const freight=()=>hasPen(5)?7:0
 const penOpen=i=>s.property>=2&&i>=0&&i<6&&(i!==5||hasPen(4)&&s.rides>=5)
 function farmClock(now){
@@ -10009,6 +10371,154 @@ function mailCard(node,m){
   node.append(btn)
  }
 }
+// Three independent stories per city. Each route has its own later scene.
+// Roll only on a forest victory, never on render, so reconnecting cannot reroll.
+const stories121=[
+ ['Печатка на млинці','A pancake seal',
+ 'Писар поставив королівську печатку на сніданок. Млинець тепер має силу указу.','A clerk stamped his breakfast. The pancake now has the force of law.',
+ 'Оголосити обід','Declare lunch','З’їсти доказ','Eat the evidence',
+ 'Перерву затвердили. Пекарі зробили тебе почесним ополуднілим.','Lunch is official. The bakers appoint you an honorary nooncomer.',
+ 'Писар виписав тобі відрижку в трьох примірниках. Два вже продано колекціонерам.','The clerk recorded your burp in triplicate. Collectors bought two copies.'],
+ ['Час іде боком','Sideways time',
+ 'Ратушний годинник пішов боком. Позаду біжить майстер із сачком.','The town clock is scuttling sideways. A watchmaker follows with a net.',
+ 'Підставити драбину','Offer a ladder','Покликати краба','Fetch a crab',
+ 'Годинник сам поліз на вежу. Кажуть, він просто боявся висоти.','The clock climbed back up. It was just afraid of heights.',
+ 'Краб узяв ранкову зміну. Першу годину він відщипнув на обід.','The crab took the morning shift. He pinched the first hour for lunch.'],
+ ['Фонтан бажань','Wishing fountain',
+ 'З фонтана висунулася рука з табличкою «Дрібнішими немає?».','A hand rises from the fountain with a sign. “Got anything smaller?”',
+ 'Дати ґудзик','Offer a button','Лишити записку','Leave a note',
+ 'Водяник нарешті застебнув камзол. Обіцяв більше не фонтанувати на перехожих.','The water spirit buttoned his coat at last. No more splashing passers-by.',
+ 'У відповідь прийшла суха записка. На дні відкрили першу підводну пошту.','A dry reply arrived. The first underwater post office is in business.'],
+ ['Сова на варті','Owl on duty',
+ 'Сова заснула над списком нічних порушників. У ньому одна сова.','An owl fell asleep over a list of night offenders. It lists one owl.',
+ 'Підмінити варту','Stand watch','Знайти будильник','Find an alarm',
+ 'Сова виспалась і вирахувала злочинця. То було її відображення у вікні.','Rested, the owl caught the culprit. It was her reflection in the window.',
+ 'Дятел відпрацював будильником цілу ніч. Тепер у місті новий тунель.','A woodpecker worked the alarm all night. The town has a new tunnel.'],
+ ['Мандрівний пень','The wandering stump',
+ 'На стежці сидить пень у чоботях. Зітхає, що пустив коріння не там.','A stump in boots sits on the path. It put down roots in the wrong place.',
+ 'Показати галявину','Point to a glade','Дати карту','Give it a map',
+ 'Пень пустив паросток. Садівник знайшов на першій гілці пару капців.','A shoot grew on the stump. Its first branch bore a pair of slippers.',
+ 'Пень став провідником. Уперше за літо в лісі ніхто не заблукав, крім провідника.','The stump became a guide. Nobody got lost all summer except the guide.'],
+ ['Грибна рада','Mushroom council',
+ 'Мухомор просить бути свідком. Його вже втретє обрали головою без його згоди.','A toadstool asks you to witness his third election against his will.',
+ 'Порахувати голоси','Count the votes','Сховати капелюх','Hide his cap',
+ 'Усі голоси належали одній грибниці. Вибори перенесли до весни.','One patch of mycelium cast every vote. Elections are postponed until spring.',
+ 'Без капелюха його прийняли за ніжку столу. Каже, працювати стало легше.','Without his cap he passed for a table leg. He says the work is easier.'],
+ ['Рибальська честь','Fisher’s honour',
+ 'Рибалка показує величину минулого улову. Йому забракло третьої руки.','A fisher is showing how big the last catch was. He needs a third arm.',
+ 'Позичити свою','Lend a hand','Принести мотузку','Bring a rope',
+ 'У порту відкрили пам’ятник трирукому рибалці. Твою руку відлили першою.','The harbour put up a statue of a three-armed fisher. Your hand was cast first.',
+ 'Мотузкою обвели гавань. Риба побачила розмір і написала спростування.','The rope went round the harbour. The fish saw the result and issued a denial.'],
+ ['Морська пошта','Bottled mail',
+ 'У пляшці записка «Випустіть звідси корок». Зсередини чемно стукають.','A note in a bottle reads “Let the cork out.” There is a polite knock inside.',
+ 'Відкоркувати','Uncork it','Постукати у відповідь','Knock back',
+ 'Корок відплив на волю й повернувся капітаном цілого плота.','The cork sailed free and came back as captain of an entire raft.',
+ 'Виявилося, це урок морської абетки. Тобі прислали диплом у банці.','It was a lesson in naval signals. Your certificate arrived in a jar.'],
+ ['Велика втеча','Great escape',
+ 'З казана на пристані виліз рак. Просить політичного притулку й кропу.','A crayfish climbs out of the harbour stew. It requests asylum and dill.',
+ 'Повернути до моря','Take it to sea','Знайти адвоката','Find a lawyer',
+ 'Рак очолив рятувальну службу. Заднім ходом витяг два човни.','The crayfish runs the rescue service. It towed two boats in reverse.',
+ 'Суд визнав, що рак свистів на горі. Кухар досі чекає виконання всіх обіцянок.','The crayfish won its case. The cook was ordered to serve only cold soup.'],
+ ['Митниця снігу','Snow customs',
+ 'Вартові затримали хмару. Вона ввезла три лікті снігу без дозволу.','The watch detained a cloud for importing three cubits of snow without a permit.',
+ 'Видати дозвіл','Issue a permit','Зважити сніг','Weigh the snow',
+ 'Папір промок. Тепер у вартових перша в світі мокра печатка без чорнила.','The permit got soaked. The guards now own a wet stamp that needs no ink.',
+ 'У теплому приміщенні вантаж зник. На митниці записали справу на відлигу.','The cargo vanished indoors. Customs issued a warrant for the thaw.'],
+ ['Північний шарф','Northern scarf',
+ 'Бабуся дов’язала шарф до міської брами. Другий кінець загубився у заметілі.','A grandmother has knitted as far as the gate. The other end is lost in a blizzard.',
+ 'Піти вздовж нитки','Follow the yarn','Згорнути в клубок','Roll it up',
+ 'На тому кінці виявився дракон із нежитем. Дякував пошепки, щоб не розтопити міст.','A dragon with a cold was at the other end. He whispered thanks to spare the bridge.',
+ 'Клубок замінив снігоочисну машину. Навесні обіцяють повернути спиці.','The ball now clears the roads. They promise to return the needles in spring.'],
+ ['Безсонний ведмідь','Sleepless bear',
+ 'Ведмідь не може заснути. За стіною миші репетирують оперу.','A bear cannot sleep. Mice next door are rehearsing an opera.',
+ 'Заспівати басом','Sing bass','Дати беруші','Bring earplugs',
+ 'Ведмідь вступив на приспіві. Лавина аплодувала стоячи.','The bear joined the chorus. An avalanche gave a standing ovation.',
+ 'Ведмідь проспав прем’єру. Миші заборгували тобі за порятунок вистави.','The bear slept through opening night. The mice thank you for saving the show.'],
+ ['Попелястий слід','Ash trail',
+ 'На білому килимі цитаделі сліди з попелу. Остання лапа досі стоїть у кутку.','Ash prints cross the white carpet. The last paw is still in the corner.',
+ 'Дати капці','Offer slippers','Покликати маляра','Fetch a painter',
+ 'Драконеня почало витирати лапи. Килим цілий, але ґанок зник.','The hatchling started wiping its feet. The carpet is fine. The porch is gone.',
+ 'Маляр домалював решту дракона. Варта тричі намагалася його спіймати.','The painter added the rest of the dragon. The watch tried to catch it three times.'],
+ ['Чайник під горою','Kettle on the hill',
+ 'Гора засвистіла. Скляр запевняє, що просто поставив грітися воду.','The mountain whistles. A glassmaker insists he only put the kettle on.',
+ 'Зняти чайник','Take it off','Принести чашки','Bring cups',
+ 'Вулкан замовк. Геологи прислали премію за найкоротшу експедицію.','The volcano went quiet. The geologists awarded a prize for the shortest expedition.',
+ 'Чаю вистачило на всю варту. Дракон обурився, що йому не залишили печива.','The whole watch got tea. The dragon complained there were no biscuits left.'],
+ ['Вогняний лист','A fiery letter',
+ 'Крихітний саламандр носить листа. Дорогою згоріли вже чотири конверти.','A tiny salamander is carrying a letter. Four envelopes have burned up already.',
+ 'Вирізати на черепиці','Carve it on tile','Навчити напам’ять','Teach it by heart',
+ 'Адресат добудував дах. Тепер перечитує зізнання щоразу, як латає димар.','The recipient finished the roof and rereads the love letter while fixing the chimney.',
+ 'Саламандр передав лист дослівно. Включно зі словами «цю частину не читай».','The salamander delivered it word for word, including “skip this bit”.']
+]
+const storyLine121=(id,line)=>stories121[id][line*2+(+L.value===2?1:0)]
+function currentStory121(){
+ const a=s.story121
+ return a&&Number.isInteger(a.id)&&a.id>=0&&a.id<stories121.length&&[-1,0,1].includes(a.choice)&&
+  Number.isInteger(a.left)&&a.left>=0&&a.left<=3&&Number.isSafeInteger(a.day)&&a.day>=0&&a.day<=s.day?a:null
+}
+function storyReady121(a){return a.choice>=0&&(!a.left||s.day>a.day)}
+function forestStory121(wins){
+ const a=currentStory121()
+ if(a){
+  if(a.choice>=0&&!storyReady121(a)&&!--a.left)s.detail+='\n✉ '+storyLine121(a.id,0)+' · '+t('square')
+  return
+ }
+ if((!s.k&&s.l<2)||s.fable&&s.fable.choice<0||wins<2||!cityId(s.zone))return
+ const today=s.storyDay121===s.day?safeCount(s.storyCount121):0
+ if(today>=3)return
+ const roll=roll59(s.day,wins,s.zone,1921+s.k)
+ s.storyGap121=Math.min(safeCount(s.storyGap121)+1,4)
+ if(s.storyGap121<4&&roll%4!==0)return
+ const base=s.zone*3,mask=7<<base
+ let seen=safeCount(s.storySeen121)&32767
+ if((seen&mask)===mask){
+  seen&=~mask
+  if(Number.isInteger(s.lastStory121)&&s.lastStory121>=base&&s.lastStory121<base+3)seen|=1<<s.lastStory121
+ }
+ const pool=[base,base+1,base+2].filter(i=>!(seen&(1<<i)))
+ const id=pool[(roll>>>8)%pool.length]
+ s.storySeen121=seen|1<<id;s.lastStory121=id
+ s.storyDay121=s.day;s.storyCount121=today+1;s.storyGap121=0
+ s.story121={id,choice:-1,day:s.day,left:0}
+ s.detail+='\n◆ '+storyLine121(id,0)+' · '+t('square')
+}
+function squareStory121(node,a){
+ const day=s.day,id=a.id,choice=a.choice,answer=storyReady121(a)
+ if(choice>=0&&!answer)return false
+ const line=i=>storyLine121(id,i),u=en172
+ const stage=render78
+ node.hidden=false
+ const text=put65(put65(node,'div',''),'span','')
+ put65(text,'b',line(0)+' · '+cityTitle121(Math.floor(id/3)))
+ put65(text,'p',line(answer?4+choice:1))
+ const rewards=[['g',15,t('gold')],['herbs',2,t('herbs')],['p',1,t('potion')],['shards',1,t('dust')],['fame',2,t('cityRep')]]
+ if(!answer)put65(text,'small',u('Звістка після 2–3 перемог у лісі або завтра.','A reply after 2–3 forest wins or on the next game day.'))
+ for(const pick of answer?[choice]:[0,1]){
+  const [key,n,name]=rewards[(id+pick*2)%rewards.length]
+  const prize='+'+n+' '+name
+  const button=put65(node,'button',answer?t('takeNow')+' · '+prize:line(2+pick))
+  button.type='button'
+  button.dataset.id='story121_'+id+'_'+choice+'_'+pick
+  if(answer)button.className='mailClaim'
+  button.onclick=()=>{
+   if(button.disabled||s.e||s.dead||s.room||moving||s.place!=='square'||stage!==render78||a!==currentStory121()||a.choice!==choice)return
+   button.disabled=true;clock()
+   if(day!==s.day)return render()
+   if(answer){
+    if(key==='fame')s.cityScore[Math.floor(id/3)]+=n
+    else s[key]+=n
+    delete s.story121
+    s.msg='reward';s.detail=line(0)+' · '+prize
+    if(typeof paperLocal121==='function')paperLocal121(line(4+pick),true,Math.floor(id/3))
+   }else{
+    a.choice=pick;a.day=day;a.left=2+pick
+    s.msg='meet';s.detail=line(2+pick)+' · '+t('forest')+' ×'+a.left+u(' або наступного ігрового дня',' or next game day')
+   }
+   render()
+  }
+ }
+ return true
+}
 function mailHint(){
  const m=s.fable
  if(s.place==='square'&&!s.e&&!s.dead&&m&&m.due>s.day)$('local').textContent+=' · '+t('laterDays')+' '+(m.due-s.day)
@@ -10018,6 +10528,8 @@ function encounter(){
  const node=$('roadCard'),id=s.roadEvent
  if(node.firstChild)node.replaceChildren()
  if(s.place==='square'&&!s.e&&!s.dead&&s.fable&&(s.fable.choice<0||s.fable.due<=s.day))return mailCard(node,s.fable)
+ const a=currentStory121()
+ if(s.place==='square'&&!s.e&&!s.dead&&a&&squareStory121(node,a))return
  node.hidden=id<0||s.place!=='square'||s.e!=null||s.dead
  if(node.hidden)return
  const options=[
@@ -10274,7 +10786,8 @@ function b(k,fn,disabled=false,extra=''){
  let el=document.createElement('button');el.dataset.id=k
  let hint=buttonHint63(k)
  if(classes.includes(k))hint=t('pass'+classes.indexOf(k));if(races.includes(k))hint=skillOf(races.indexOf(k));if(k==='human'||k==='warrior')actions.insertAdjacentHTML('beforeend',heading(k==='human'?'race':'cls'))
- if([classes[s.c],races[s.r],'attack'].includes(k)&&!(k==='attack'&&live115()))el.className='on'
+ if(k.startsWith('lineage121_'))hint=skillOf(Number(k.split('_')[1]))
+ if([classes[s.c],s.lineage121?'lineage121_'+s.lineage121:races[s.r],'attack'].includes(k)&&!(k==='attack'&&live115()))el.className='on'
  el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled;el.hidden=!!disabled&&k!=='work'
  if(!disabled&&(k==='attack'||k==='fire'))response115(el,k==='fire')
  const owner=s.e,originPage=s.place,originCity=s.zone
@@ -10383,7 +10896,7 @@ function render(){
  const tabs74=$('innTabs74'),main74=$('main64')
  if(s.place!=='bag')bagPage77=s.p&&s.h*3<=max()?'stock':'gear'
  tabs74.replaceChildren();tabs74.hidden=true
- theme116('race140',s.r);theme116('era78',age78());main74.dataset.page74=s.place;main74.dataset.pane74=''
+ theme116('race140',s.r);theme116('lineage121',s.lineage121||'');theme116('era78',age78());main74.dataset.page74=s.place;main74.dataset.pane74=''
  if(s.place!=='tavern'||s.dead||s.e||s.zone!==innZone74){
   tavern74=office74='';innZone74=s.zone
  }
@@ -10451,6 +10964,7 @@ function render(){
  row('market',(!s.tipsOff&&firstGear169())||(awake62()&&!already62()?text62('trade'):[t('potion'),t('weapon'),t('suit')].join(' · ')))
  row('forge',job113()||!s.jobs&&s.k<10?jobLabel113(job113()):s.jobs?t('work')+' × '+s.jobs+' · +'+workPay()+' ⬡':t('nextSun'))
  if(access64('banking'))row('banking',s.b+' ⬡ · '+t('interest')+' +'+depositYield()+' ⬡')
+ hall121()
  }
  else if(p==='leisure'){
  if(s.room==='ring'&&access64('ring'))ringPage()
@@ -11455,7 +11969,7 @@ if(typeof HTMLDetailsElement!=='undefined'&&$('sections119')){
 // The handbook is read-only. It opens above the current game screen or online form.
 function guideTopics119(){
  const count=milestones[rankIndex()+1],left=count?count-s.k:0
- const status=count?'Наступне звання — '+titles71()[rankIndex()+1]+'. Потрібно ще перемог над драконами — '+left+'.':'Ти вже маєш найвище звання.'
+ const status=count?'Наступне звання — '+titles71()[rankIndex()+1]+'. Потрібно ще перемог над драконами — '+left+'.':s.k<1000?skyGoal122().title+'. '+skyGoal122().progress+'.':'Ти вже маєш найвище звання.'
  const farm=t('estate'),leisure=t('leisure'),guild=leisure+' → '+t('seals')
  const hours=period/3600000,minutes=turnPeriod164/60000
  const start=rankFromWins77(unlocks[s.r]),tier=homeTier118()
@@ -11482,7 +11996,7 @@ function guideTopics119(){
  ]],
  ['Герой, речі й загін',[
   ['hero','Що показує прапорець героя?','Римська цифра — кількість перемог над драконами. Наприклад, VI означає шість перемог. Рівень видно праворуч від звання.',status,'ранг звання ветеран дракони'],
-  ['race','Як змінити расу або клас?','Герой → Образ → кнопка з ім’ям або «Образ персонажа». Змінити расу та клас можна на 1-му рівні, а після першої перемоги над драконом — також на рівнях 2–5.','Людина, ельф і гном доступні від початку. Орк відкривається після 1 дракона, асур — після 3, вампір — після 5. Архітектура зміниться, уже зведені споруди збережуться.','маг воїн розбійник вампір переродження'],
+  ['race','Як змінити расу або клас?','Герой → Образ → кнопка з ім’ям або «Образ персонажа». Змінити расу та клас можна на 1-му рівні, а після першої перемоги над драконом — також на рівнях 2–5.','Людина, ельф і гном доступні від початку. Орк відкривається після 1 дракона, асур — після 3, вампір — після 5. Інші раси відкриваються за перемоги над драконами. '+lineages121.map(row=>row.names[1]+' — '+row.need).join(', ')+'. Бонус вибраної раси замінює попередній. Зведені споруди збережуться.','маг воїн розбійник вампір переродження'],
   ['gear','Як поліпшити зброю й броню?','На ринку порівняй ціни та бонуси. У «Речах» перевір спорядження, а в кузні — доступні поліпшення. Частина речей потребує вищого звання.','Вигляд одягу залежить від раси, класу й звання. Окремо дивись числові бонуси під портретом.','амулет зброя обладунок комплект'],
   ['pet','Як обрати вихованця?','Загін → Вихованці. Натисни на доступну тварину. Бери з собою одного вихованця за раз. Повторне натискання прибирає його з походу.','Деякі тварини відкриваються за вогні або сюжет. Із п’ятьма вогнями додаткові супутники доступні за 6, 12 і 20 перемог. Рідкість зростає зі званням.','кіт вовк дракончик улюбленець вихованець'],
   ['crew','Чому не виходить найняти ще когось?','Загін → Супутники. Перший найманець коштує 30 ⬡ і доступний після 4 драконів. Місця відкриваються після 4, 6, 8, 12, 20 та 30 перемог.','Супровід у бою й експедиція — різні завдання. Щоб відправити бійця в експедицію, звільни його від супроводу. Після повернення забери звіт.','партія загін найм помічник'],
@@ -11523,6 +12037,14 @@ function guideTopics119(){
   ['divine121','Як створити власний світ?','За 200 перемог відкрий «Карта → Королівства й світи → Світи богів → Створити світ». Ти отримаєш свій портал і столицю. В одному світі можна мати до п’яти міст, у королівстві — до трьох, разом зі столицею.','Світ зберігається поряд із королівством і доступний гостям усіх звань. Благословення особистого поселення діє окремо.','бог богиня 200 портал світи боги створення всесвіт'],
   ['city121','Як розвивати міста й переселятися?','Обери місто у володінні. Власник щодня розвиває одне місто, а кожен гість може раз на добу допомогти одному місту в кожному володінні. За 10 матеріалів власник засновує нове місто й обирає його народ. Закон можна змінити раз на добу, а природу — після 100 перемог.','У чужому місті натисни «Оселитися тут». Нова оселя замінить попередню. Твоє житло героя й маршрут у п’яти містах збережуться. Нова доба для володінь починається опівночі за Києвом.','місто столиця переїзд мешканці гість герб народ напівбог закон природа матеріали'],
   ['ties121','Як укласти союз або створити імперію?','Відвідай землі іншого правителя й відкрий «Зв’язки». Тут можна відправити караван або запропонувати союз. З 35 перемог імператор може запрошувати інші королівства до імперії. Друга сторона має прийняти запрошення.','Власники зберігають свої землі й можуть вийти з угоди. Кожне володіння відправляє один караван на добу. Обидві сторони отримують матеріали, чинний союз або імперія додає по два матеріали.','караван торгівля імперія створити імперію союзники дипломатія імператор'],
+  ['paper122','Де читати газету?','Розгорни «Вісник» на площі. Після входу є події світу та міста за сім днів, по одній свіжій історії про кожного з 12 героїв. Із власних записів у газету не надсилається вільний текст. «Моя історія» показує до восьми твоїх останніх звісток, доступних і без мережі.'],
+  ['places122','Яка користь від місцевих закладів?','Обери місто на карті. Відвідай його торговий квартал. Раз на ігровий день у кожному місті можна без ходу отримати квиток, зібрати трави, розвантажити човен, пройти вишкіл або просіяти попіл.'],
+  ['tales122','Коли повернеться звістка з пригоди?','З 2 рівня перемагай у лісі й повертайся на площу. У кожному місті три історії. Наслідки вибору з’являться через 2–3 перемоги в лісі або наступного ігрового дня. Забирай нагороду на будь-якій площі.'],
+  ['soul122','Як допомогти душі?','У потойбіччі обери монети або джерело, тоді «Допомогти душі». Знайди підказку, затуляй ліхтар від вітру, у затишшя давай спалах. Влуч тричі за шість раундів, щоб отримати славу міста або уламки. Загадки й порятунок душі ділять одну щоденну спробу. Пором завжди безкоштовний.'],
+  ['sky122','Що після 200 драконів?','Звання Бога дає право створити світ і зберігається як базовий ранг. Ще 9 звань до 1000 перемог дають постійні переваги в межах життя героя. Перелік і найближча мета є в профілі. Переродження після кожного дракона їх зберігає. Початок нового життя з нуля скидає їх.'],
+  ['war122','Як долучитися до кланової війни?','Серверна кампанія → Світ → Справи → Клани → Кланова війна. Голова реєструє клан, учасники вступають добровільно. Один сезон триває 28 раундів по 4 години. Приховані накази дають очки за рубежі. Лідери та попередні переможці є в таблиці й газеті.'],
+  ['risk122','Що я втрачу в дуелі за славу?','Серверна кампанія → Світ → Справи → Дуелі. Відкрий виклик або прийми чужий. Граєте за 1 очко слави. За нічиєї нічого не втрачаєш. Раунд триває 4 години, на нього є 3 очки й до 3 дуелей. До відповіді виклик можна скасувати. Золото, речі та рівень не змінюються.'],
+  ['plots122','Як розширити територію міста?','На карті королівства або світу відкрий місто → Землі міста. За 5 матеріалів правитель освоює одну з трьох ділянок і отримує 5 жителів. Гість може вирушити на одну відкриту ділянку за київську добу в кожному володінні. Похід збільшує населення або запаси міста.'],
   ['savesafe','Чому гра попереджає про новіший запис?','Це може статися, коли один герой відкритий на кількох пристроях. Завершуй дії на одному екрані та дочекайся синхронізації перед переходом на інший.','Якщо з’явилося попередження, спершу завантаж незбережену копію. Тоді відкрий новіший запис і порівняй прогрес.','конфлікт резерв копія синхронізація']
  ]]
  ]
@@ -11540,6 +12062,8 @@ function guideContext119(title){
   if(/бірж|замовлення|робота|заготов/.test(label))return 'exchange'
   if(/геро.*акаунта/.test(label))return 'choice'
   if(/резерв|новіший/.test(label))return 'savesafe'
+  if(/кланова війна/.test(label))return 'war122'
+  if(/дуель за славу/.test(label))return 'risk122'
   if(/клан|замок/.test(label))return 'clan'
   if(/площ|геро|профіль|друзі|^чат$/.test(label))return 'friends'
   return 'online'
@@ -11653,6 +12177,7 @@ function online67(){
   add(body,'h3',title);box.scrollTop=0
  }
  function clear(){
+  resetPress122()
   if(main176?.source==='device'){accountSave176=()=>{};main176=null;window.location?.reload()}
   choice176=null;main176=null
   if(guard79)leave79()
@@ -11708,7 +12233,7 @@ function online67(){
      owner121:'Керувати може лише засновник.',guest121:'Це дія для гостей.',changed121:'Дані змінилися. Онови карту й перевір результат.',
      nature121:'Зміна природи відкриється за 100 перемог.',unchanged121:'Спершу зміни закон або природу.',
      day121:'Цю дію на сьогодні вже виконано. Онови карту.',limit121:'Усі доступні міста вже засновано.',
-     stock121:'На нове місто потрібно 10 матеріалів.',town121:'Онови список і вибери місто.',
+     stock121:'На ділянку потрібно 5 матеріалів, на нове місто — 10.',town121:'Онови список і вибери місто.',
      caravan121:'Сьогодні караван із цих земель уже вирушив. Онови карту.',
      empire121:'Запрошувати королівства до імперії можна за 35 перемог.',
      union121:'Це королівство вже пов’язане з імперією. Онови карту.',
@@ -11786,7 +12311,7 @@ function online67(){
   const social=op.startsWith('social/')
   const isChat=op.startsWith('chat/')
   const isMarket=op.startsWith('market/')
-  const result=op.startsWith('realms121/')?await request('/rest/v1/rpc/roads_realms121',{op:op.slice(10),arg},session.access_token):op==='metrics114'?await request('/rest/v1/rpc/roads_metrics114',{},session.access_token):op.startsWith('trade114/')?await request('/rest/v1/rpc/roads_trade114',{op:op.slice(9),arg},session.access_token):op.startsWith('port114/')?await request('/rest/v1/rpc/roads_port114',{op:op.slice(8),arg},session.access_token):op.startsWith('art114/')?await request('/rest/v1/rpc/roads_art114',{op:op.slice(7),arg},session.access_token):op.startsWith('exchange113/')?await request('/rest/v1/rpc/roads_exchange113',{op:op.slice(12),arg},session.access_token):op.startsWith('hero/')?await request('/rest/v1/rpc/roads_hero176',{op:op.slice(5),arg},session.access_token):op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
+  const result=op.startsWith('realms121/')?await request('/rest/v1/rpc/roads_realms121',{op:op.slice(10),arg},session.access_token):op.startsWith('paper122/')?await request('/rest/v1/rpc/roads_paper122',{op:op.slice(9),arg},session.access_token):op.startsWith('war122/')?await request('/rest/v1/rpc/roads_war122',{op:op.slice(7),arg},session.access_token):op==='metrics114'?await request('/rest/v1/rpc/roads_metrics114',{},session.access_token):op.startsWith('trade114/')?await request('/rest/v1/rpc/roads_trade114',{op:op.slice(9),arg},session.access_token):op.startsWith('port114/')?await request('/rest/v1/rpc/roads_port114',{op:op.slice(8),arg},session.access_token):op.startsWith('art114/')?await request('/rest/v1/rpc/roads_art114',{op:op.slice(7),arg},session.access_token):op.startsWith('exchange113/')?await request('/rest/v1/rpc/roads_exchange113',{op:op.slice(12),arg},session.access_token):op.startsWith('hero/')?await request('/rest/v1/rpc/roads_hero176',{op:op.slice(5),arg},session.access_token):op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
   if(epoch!==turn)throw Error('Сеанс завершено.')
   return result
  }
@@ -11885,7 +12410,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.21.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.22.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -11931,6 +12456,7 @@ function online67(){
   main176={source:'device',rev:d.rev,key,saved:JSON.stringify(d.state)}
   accountSave176=queue176
   s=pending?cache.state:d.state
+  normalizeLineage121()
   if(cache?.state&&!pending){
    try{storage[key+'.conflict']=JSON.stringify(cache)}catch{main176.blocked=true}
    main176.recovered=cache.state
@@ -11959,7 +12485,7 @@ function online67(){
    add(card,'b',title)
    if(v){
     const look=v.look||look71()
-    if(look){chatFace176(card,look,me.name);add(card,'p',description71(look.race,look.job,look.sex))}
+    if(look){chatFace176(card,look,me.name);add(card,'p',description71(look.race,look.job,look.sex,look.lineage121))}
     add(card,'p',summary(v.l,v.k,v.g))
    }
    add(card,'small',desc)
@@ -11993,14 +12519,14 @@ function online67(){
   const race=n(look?.race,5),sex=n(look?.sex,1)
   const el=add(parent,'i','')
   if(race===null||sex===null){el.className='avatar70 initial176';el.textContent=Array.from(name||'?')[0].toUpperCase();return}
-  face70(el,race,sex,rankFromWins77(Number(look.wins)),n(look.job??look.profession,2)??0,n(look.armor,7)??0,n(look.weapon,7)??0)
+  face70(el,race,sex,rankFromWins77(Number(look.wins)),n(look.job??look.profession,2)??0,n(look.armor,7)??0,n(look.weapon,7)??0,n(look.lineage121,17))
  }
  const social71=(op,arg={})=>rpc('social/'+op,arg)
  let ownLook79=null
  let view71=null,unread71={},draft71={},stamp71='',working71=false,serial71=0
  const inbox71=$('inbox71')
  function look71(){
-  return hasSex70()?{sex:s.sex70,race:s.r,job:s.c,level:s.l,wins:s.k,armor:dressed('a'),weapon:dressed('w'),fires:s.beacons||0,
+  return hasSex70()?{sex:s.sex70,race:s.r,...(s.lineage121?{lineage121:s.lineage121}:{}),job:s.c,level:s.l,wins:s.k,armor:dressed('a'),weapon:dressed('w'),fires:s.beacons||0,
    camp15:profileHome116(),friend15:petView163[activePet163()]??null,tier118:homeTier118()}:undefined
  }
  function badges71(data){
@@ -12034,10 +12560,10 @@ function online67(){
   if(a?.level){
    const rank=rankFromWins77(a.wins)
    const heading=add(holder,'div','');heading.className='person70'
-   if(art)face70(add(heading,'i',''),a.race,a.sex,rank,a.job??0,a.armor,a.weapon)
-   add(heading,'b',titles71(a.sex)[rank]+' · '+t('level')+' '+a.level)
-   add(holder,'div',description71(a.race,a.job,a.sex))
-   if(art)holder.insertAdjacentHTML('beforeend',doll71(a.race,a.sex,a.armor,a.weapon,rank,a.job??0,a.camp15,a.friend15,a.tier118,a.wins))
+   if(art)face70(add(heading,'i',''),a.race,a.sex,rank,a.job??0,a.armor,a.weapon,a.lineage121)
+   add(heading,'b',heroTitle122(a.wins,a.sex)+' · '+t('level')+' '+a.level)
+   add(holder,'div',description71(a.race,a.job,a.sex,a.lineage121))
+   if(art)holder.insertAdjacentHTML('beforeend',doll71(a.race,a.sex,a.armor,a.weapon,rank,a.job??0,a.camp15,a.friend15,a.tier118,a.wins,a.lineage121))
    add(holder,'div',gearName('a',a.armor,a.race,rank,a.job??0)+' · '+gearName('w',a.weapon,a.race,rank,a.job??0))
    add(holder,'small',t('wins')+' · '+a.wins+'   ✦   '+t('saga')+' · '+a.fires+'/5')
    if(Number.isInteger(a.camp15)&&stages15[a.camp15]){
@@ -12048,8 +12574,8 @@ function online67(){
    }
   }else{
    if(post?.sex!=null){
-    if(art)face70(add(holder,'i',''),post.race,post.sex,rankFromWins77(post.wins),post.profession??0,0)
-    add(holder,'b',description71(post.race,post.profession,post.sex))
+    if(art)face70(add(holder,'i',''),post.race,post.sex,rankFromWins77(post.wins),post.profession??0,0,0,post.lineage121)
+    add(holder,'b',description71(post.race,post.profession??0,post.sex,post.lineage121))
    }
    add(holder,'small','Гравець ще не обрав героя.')
   }
@@ -12078,7 +12604,7 @@ function online67(){
   for(const a of data.items){
    const row=add(body,'section',''),head=add(row,'div','')
    head.className='person70'
-   if(art&&Number.isInteger(a.job)&&classes[a.job])face70(add(head,'i',''),a.race,a.sex,29,a.job,a.armor,a.weapon);else add(head,'span',t(races[a.race]))
+   if(art&&Number.isInteger(a.job)&&classes[a.job])face70(add(head,'i',''),a.race,a.sex,29,a.job,a.armor,a.weapon,a.lineage121);else add(head,'span',raceName121(a.race,a.lineage121,a.sex))
    add(head,'b',a.name+' · '+titles71(a.sex)[29])
    add(row,'small',txt78(a.law===1?'storm':'peace')+' · '+a.inscribed)
   }
@@ -12203,8 +12729,8 @@ function online67(){
    for(const v of rows){
     const g=v.guise
     const e=link('',goPerson(v.pid));e.className='citizen90'
-    if(art)face70(add(e,'i',''),g.race,g.sex,rankFromWins77(g.wins),g.job??0,g.armor,g.weapon)
-    const line=add(e,'span','');add(line,'b',v.name+(v.pid===a.me?' · ти':''));hint(titles71(g.sex)[rankFromWins77(g.wins)]+' · '+g.level,line)
+    if(art)face70(add(e,'i',''),g.race,g.sex,rankFromWins77(g.wins),g.job??0,g.armor,g.weapon,g.lineage121)
+    const line=add(e,'span','');add(line,'b',v.name+(v.pid===a.me?' · ти':''));hint(heroTitle122(g.wins,g.sex)+' · '+g.level,line)
    }
   }else if(tab==='more'){
    const fold=(title,entries)=>{
@@ -12235,9 +12761,10 @@ function online67(){
    const g=opts.id===a.me?look71()||x.guise:x.guise
    if(!g)return hint('Гравець ще не обрав героя.')
    const rank=rankFromWins77(g.wins)
-   if(art)wrap.insertAdjacentHTML('beforeend',doll71(g.race,g.sex,g.armor,g.weapon,rank,g.job??0,g.camp15,g.friend15,g.tier118,g.wins))
+   if(art)wrap.insertAdjacentHTML('beforeend',doll71(g.race,g.sex,g.armor,g.weapon,rank,g.job??0,g.camp15,g.friend15,g.tier118,g.wins,g.lineage121))
    if(Number.isInteger(g.camp15)&&stages15[g.camp15])hint(residence118(g.race,rank,g.camp15,g.tier118)+(pals163[g.friend15]?' · '+pals163[g.friend15]:''))
-   hint(titles71(g.sex)[rank]+' · рівень '+g.level+' · дракони '+g.wins)
+   hint(description71(g.race,g.job??0,g.sex,g.lineage121))
+   hint(heroTitle122(g.wins,g.sex)+' · рівень '+g.level+' · дракони '+g.wins)
    if(mine)link('Життєпис ›',jump('life',{who:opts.id}))
    if(mine&&opts.id!==a.me){
     link('Особисте замовлення ›',jump('orders',{to:opts.id}))
@@ -12643,6 +13170,7 @@ function online67(){
    }
   }
   else if(tab==='duels'){
+   if(mine&&a.k)link('Дуель за славу ›',()=>war122('risk',reload))
    hint('До трьох поєдинків за добу. Однакові прийоми дають нічию. Захист перемагає натиск, хитрість — захист, натиск — хитрість.')
    link('Обрати суперника ›',()=>world90('people'))
    for(const v of rows){
@@ -12652,6 +13180,7 @@ function online67(){
    }
    link('Турнір тижня',()=>world90('board',{group:'cup'}))
   }else if(tab==='guild'){
+   if(mine&&a.guild)link('Кланова війна ›',()=>war122('war',reload))
    if(!a.guild){
     if(a.k>=14){
      const row=block('Заснувати клан'),e=field(row,'Назва клану',22)
@@ -13199,7 +13728,7 @@ function online67(){
     if(!rows.length)add(body,'small','Ще ніхто не влаштував свята.')
     for(const x of rows)card114(x.name+(x.verified?'':' · особистий запис'),'Бенкети ×'+x.banquets+' · Свята ×'+x.feasts+' · Пам’ятники ×'+x.monuments)
    })
-   for(const x of d.rich)card114('№'+x.rank+' · '+x.name+(x.pid===d.pid?' · ти':''),'⬡ '+x.total+' · '+titles71(0)[rankFromWins77(x.wins)]+' · партій '+x.xp)
+   for(const x of d.rich)card114('№'+x.rank+' · '+x.name+(x.pid===d.pid?' · ти':''),'⬡ '+x.total+' · '+heroTitle122(x.wins,0)+' · партій '+x.xp)
   }else if(tab==='stock'){
    const c=card114('Біржовий склад',list114(d.stock)||'Зараз порожньо')
    add(c,'small','У героя '+s.g+' ⬡ · '+(list114(stock114())||'особистий склад порожній'))
@@ -13633,6 +14162,211 @@ function online67(){
   finally{clear()}
  }
  const summary=(l,k,g)=>'Рівень '+l+' · Дракони '+k+' · '+g+' ⬡'
+ // One folded headline on the square. Nobody can submit article text to the feed.
+ function reportLine122(x){
+  const verbs={dragon:'Дракон №'+x.n+' знову залишив скаргу на героя.',teacher:'Учитель переміг. Учень обіцяє цього разу відкрити підручник.',
+   lost:'Переправник уже впізнає постійного пасажира за ходою.',wake:'Смерть програла в загадки. Просить реваншу.',
+   returned:'Із потойбіччя повернувся ще один свідок того, що там немає змінної решти.',
+   beast:'Рідкісного звіра переможено. Лісники переписують путівник.',
+   journey:'Міська пригода закінчилася. Сусіди досі сперечаються, чия це була ідея.',
+   vault:'Запалено вогонь №'+x.n+'. Цього разу без допомоги пожежників.',land:'На карті з’явилася ще одна освоєна земля.'}
+  return verbs[x.story]||'Нова сторінка міської історії.'
+ }
+ let editionKey122=0,cache122=null
+ function resetPress122(){
+  ++editionKey122;cache122=null
+  const fold=document.querySelector?.('#hub64 .paper122')
+  if(!fold)return
+  fold.open=false
+  fold.querySelector?.('.pages122')?.replaceChildren()
+  const title=fold.querySelector?.('summary span');if(title)title.textContent=cityTitle121(s.zone)
+ }
+ onlinePaper122=(list,title)=>{
+  if(!me||!main176&&!guard79)return false
+  const key=++editionKey122,identity=epoch,zone=s.zone,owner=me.id
+  const nav=add(list,'div','');nav.className='pressTabs122'
+  const stories=add(list,'div','')
+  let request122=0
+  const valid=()=>identity===epoch&&key===editionKey122&&me?.id===owner&&onSquare()&&s.zone===zone&&list.isConnected!==false&&nav.isConnected!==false
+  const item=(meta,body)=>{
+   const art=add(stories,'article','')
+   add(art,'small',meta);add(art,'p',body)
+  }
+  async function read(tab,force=false){
+   const n=++request122
+   title.textContent=cityTitle121(zone)
+   for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.section===tab))
+   stories.replaceChildren()
+   if(tab==='mine'){localPaper122(stories);return}
+   add(stories,'small','Шукаємо свіжий випуск…')
+   try{
+    const city=tab==='city'?zone:null
+    const cacheKey=identity+'/'+owner+'/'+city
+    let data=cache122?.key===cacheKey&&Date.now()-cache122.at<60000&&!force?cache122.data:null
+    if(!data){
+     const [issue,season]=await Promise.all([rpc('paper122/read',{zone:city}),guard79&&city===null?rpc('war122/war').catch(()=>null):null])
+     if(!valid()||n!==request122)return
+     data={issue,season};cache122={data,key:cacheKey,at:Date.now()}
+    }
+    if(!valid()||n!==request122)return
+    const {issue,season}=data
+    stories.replaceChildren()
+    const recent=issue.rows||[],first=recent[0]
+    title.textContent=first?(first.personal?'Особиста пригода · ':'')+first.name+' · '+reportLine122(first):cityTitle121(zone)
+    if(city===null){
+     const leader=season?.leaders?.[0],past=season?.history?.[0]
+     if(leader)item('Клановий сезон · раунд '+season.round+'/28','Попереду — '+season.leaders.filter(e=>e.score===leader.score&&e.holds===leader.holds).map(e=>'«'+e.title+'»').join(', ')+' · '+leader.score+' оч.')
+     if(past)item('Переможці сезону №'+past.season,season.history.filter(e=>e.season===past.season).map(e=>'«'+e.title+'»').join(', ')+' · '+past.score+' оч.')
+     for(const x of (issue.legends||[]).slice(0,2))item('Головна подія · '+x.issue,x.body)
+    }
+    if(!recent.length)add(stories,'p',city===null?'За тиждень пригод ще не записано. Першим можеш бути ти.':'У цьому місті тихо. Переглянь події всього світу.')
+    for(const x of recent)item(cityTitle121(x.zone)+' · '+x.issue+(x.personal?' · особиста пригода':''),x.name+' — '+reportLine122(x))
+   }catch{
+    if(!valid()||n!==request122)return
+    stories.replaceChildren()
+    add(stories,'p','Немає зв’язку з редакцією. Твої місцеві записи доступні.')
+    const retry=add(stories,'button','Спробувати ще');retry.dataset.city114='yes';retry.onclick=()=>read(tab,true)
+   }
+  }
+  for(const [id,text] of [['world','Світ'],['city','Місто'],['mine','Моя історія']]){
+   const b=add(nav,'button',text);b.type='button';b.dataset.city114='yes';b.dataset.section=id
+   b.onclick=()=>read(id)
+  }
+  read('world')
+  return true
+ }
+
+ // Clan fronts and the voluntary arena share a four-hour server clock.
+ async function war122(mode='war',back=home,extra={}){
+  const risk=mode==='risk',title=risk?'Дуель за славу':'Кланова війна'
+  const again=()=>war122(mode,back)
+  if(!me||!box.open)return
+  if(!guard79||main176?.source==='device'){
+   page(title,back)
+   add(body,'p','Для участі потрібен герой серверної кампанії. Особисті збереження не впливають на спільний рахунок.')
+   return
+  }
+  let a
+  try{a=await rpc('war122/'+mode,extra)}
+  catch(err){
+   if(!me||!box.open)return
+   page(title,back)
+   add(body,'p',extra.do?'Підтвердження немає. Перевір результат перед наступною дією.':'Не вдалося відкрити раунд.')
+   if(err.message)add(body,'small',err.message)
+   button('Перевірити стан',again)
+   return
+  }
+  if(!me||!box.open)return
+  page(title,back)
+  const wrap=add(body,'div','');wrap.className='world90'
+  const text=(where,line)=>add(where,'small',line)
+  const block=(heading,info='',where=wrap)=>{
+   const row=add(where,'section','')
+   add(row,'b',heading)
+   if(info)text(row,info)
+   return row
+  }
+  const fold=(label,where=wrap)=>{
+   const panel=add(where,'details','')
+   add(panel,'summary',label)
+   return panel
+  }
+  const action=(verb,args={})=>war122(mode,back,{do:verb,day:a.day,rev:a.rev,guild:a.guild,...args})
+  const run=(where,label,verb,args)=>button(label,()=>action(verb,args),where)
+  const moves=['Натиск','Захист','Хитрість']
+  const strengths='Захист долає натиск, хитрість долає захист, натиск долає хитрість.'
+  const stances=(where,verb,args,confirmText)=>{
+   const bar=add(where,'div','');bar.className='bar90'
+   moves.forEach((move,pick)=>button(move,()=>{
+    if(window.confirm(confirmText+'\nТвій прийом — '+move+'.'))return action(verb,{...args,pick})
+   },bar))
+  }
+  const until=new Date(a.closes).toLocaleString('uk-UA',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})
+  if(a.note)block(a.note)
+  if(risk){
+   const status=block('Слава · '+a.glory+'  /  Дуелі · '+a.played+' з 3','До '+until+' за твоїм часом. Кожні 4 години всі знову мають 3 очки слави.')
+   text(status,'Переможець отримує 1 очко суперника. За нічиєї обидва зберігають своє. Золото, досвід і спорядження не змінюються.')
+   if(a.pending){
+    const row=block('Твій виклик відкрито','Обрано «'+moves[a.pending.pick]+'». Суперник не бачить прийому. Можна передумати, доки хтось не погодився.')
+    run(row,'Зняти виклик','cancel',{id:a.pending.id})
+   }else if(a.played<3){
+    text(wrap,strengths+' Кожна пара грає один раз за раунд.')
+    for(const v of a.offers){
+     const row=fold('Прийняти виклик · '+v.name)
+     text(row,'Твій вибір одразу завершує дуель.')
+     stances(row,'accept',{id:v.id},'Зіграти з '+v.name+' за 1 очко слави?')
+    }
+    const row=block('Відкрити свій виклик',a.offers.length?'Обери таємний прийом.':'Відкритих викликів поки немає. Можеш першим обрати таємний прийом.')
+    stances(row,'offer',{},'Відкрити виклик за 1 очко слави для першого охочого?')
+   }else text(wrap,'Усі три дуелі зіграно. Наступний раунд почнеться о '+until+'.')
+   if(a.matches.length){
+    const log=block('Твої дуелі цього раунду')
+    for(const v of a.matches)text(log,v.name+' · '+(v.delta===0?'нічия':v.delta>0?'перемога +1':'поразка −1')+' · '+moves[v.mine]+' проти «'+moves[v.theirs]+'»')
+   }
+   button('Оновити арену',again,wrap)
+   return
+  }
+  const sites=['Кам’яний міст','Північний перевал','Вежа маяка']
+  const info=block('Сезон '+a.season+' · раунд '+a.round+'/28','Раунд триває до '+until+' за твоїм часом. Результати відкриються разом для всіх.')
+  if(a.guild)text(info,a.title+' · добровольців у загоні '+a.volunteers)
+  const guide=fold('Як перемогти')
+  text(guide,'Кожен раунд триває 4 години. Голова записує клан на сезон, а кожен учасник сам вирішує, чи приєднатися. Міняти сторону до кінця сезону не можна.')
+  text(guide,'Один наказ за раунд дає 1 сили на рубежі. '+strengths+' Якщо твій прийом долає більше суперників, ніж програє їм, він дає ще 1 сили.')
+  text(guide,'Голова або призначений офіцер раз за раунд ставить прапор на одному рубежі. Якщо туди прийде хоча б один доброволець клану, отримаєте ще 1 сили на всіх.')
+  text(guide,'За найвищу силу клан отримує 3 очки. Якщо лідерів кілька, кожен отримує 1. У сезоні перемагає клан з найбільшою сумою. За рівних очок перевага в того, хто частіше посідав перше місце одноосібно.')
+  if(!a.guild)block('Потрібен клан','Вступи до клану в попередньому меню, щоб приєднатися до загону.')
+  else if(!a.enlisted){
+   const row=block('Клан ще не в сезоні',a.chief?'Запис відкриє набір добровольців. Твою участь підтвердиш окремо.':'Голова клану може записати його на цей сезон.')
+   if(a.chief)button('Записати клан на сезон',()=>{
+    if(window.confirm('Відкрити набір добровольців для «'+a.title+'» до кінця сезону?'))return action('enlist')
+   },row)
+  }else{
+   if(a.flag!=null)block('Прапор клану · '+sites[a.flag],'Цей рубіж отримає +1 сили за участі хоча б одного добровольця.')
+   else if(a.chief||a.officer){
+    const row=fold('Встановити прапор клану')
+    text(row,'Один рубіж отримає +1 сили, якщо туди прийдуть ваші добровольці. Прапор не можна перенести до наступного раунду.')
+    sites.forEach((label,spot)=>button(label,()=>{
+     if(window.confirm('Поставити прапор на рубежі «'+label+'»?'))return action('flag',{spot})
+    },row))
+   }
+   if(a.locked)block('Вже обрано інший клан','З наступного сезону можна вступити в новий загін.')
+   else if(!a.active){
+    const row=block('Добровільний загін','Війна не витрачає золота й ходів. Після вступу у цьому сезоні можна представляти лише цей клан.')
+    run(row,'Долучитися до загону','join')
+   }else{
+    if(a.spot!=null)block('Твій наказ · '+sites[a.spot],moves[a.pick]+' · уже прийнято. Наступний наказ можна віддати у новому раунді.')
+    else{
+     text(wrap,'Обери рубіж і один таємний прийом. '+strengths)
+     sites.forEach((label,spot)=>{
+      const row=fold(label+(a.flag===spot?' · прапор +1':''))
+      stances(row,'order',{spot},'Віддати єдиний наказ на цей раунд?\nРубіж — '+label+'.')
+     })
+    }
+    const panel=fold('Участь у загоні')
+    text(panel,'Вихід із загону залишає тебе в клані. Вже віддані накази зберігаються.')
+    run(panel,'Вийти із загону','leave')
+   }
+   if(a.chief){
+    const officer=a.members.find(m=>m.officer)
+    const row=fold('Офіцер · '+(officer?.name||'не призначено'))
+    text(row,'Один офіцер може ставити прапор замість тебе. Це право діє на цей сезон. Участь у самому загоні залишається добровільною.')
+    if(officer)run(row,'Зняти офіцера','officer',{id:0})
+    for(const v of a.members)if(!v.officer)run(row,'Призначити · '+v.name,'officer',{id:v.id})
+    if(!a.members.length)text(row,'Немає інших доступних учасників.')
+   }
+  }
+  const last=fold('Попередній раунд')
+  if(!a.last.length)text(last,'Рубежі залишилися вільними.')
+  for(const r of a.last)text(last,sites[r.spot]+' · '+r.title+' · сила '+r.power+' · +'+r.points+' оч.')
+  const table=block('Кращі клани сезону')
+  for(const v of a.leaders)text(table,v.title+' · '+v.score+' оч. · одноосібних перемог '+v.holds)
+  if(!a.leaders.length)text(table,'Перші очки з’являться після завершення раунду з учасниками.')
+  const archive=fold('Переможці минулих сезонів')
+  if(!a.history.length)text(archive,'Завершених сезонів із переможцями ще немає.')
+  for(const r of a.history)text(archive,'Сезон '+r.season+' · '+r.title+' · '+r.score+' оч.')
+  button('Оновити результати',again,wrap)
+ }
+
  const onSquare=()=>s.place==='square'&&!s.dead&&!s.e&&!moving
  const count=n=>'Інші гравці на площі · '+n
  async function beat(){
@@ -13938,6 +14672,23 @@ function online67(){
      add(summary,'small',(town.slot===1?'Столиця · ':'')+nations[town.race]+' · '+town.pop+' жит.'+(here?' · тут живеш':''))
      const area=room(card,'townBody121')
      info(area,'Гравців у місті · '+town.subjects)
+     if(d.plots){
+      const plots=room(area,'plots122','details')
+      const names=world?['Сади місяця','Кришталева печера','Зоряний причал']:['Заплавні луки','Кам’яний кряж','Стара пристань']
+      const gains=['+4 жителі','+2 матеріали','+2 жителі, +1 матеріал']
+      const total=names.filter((_,i)=>d.plots.includes(town.slot*10+i)).length
+      add(plots,'summary','Землі міста · '+total+'/3')
+      info(plots,r.mine?'Освоєння коштує 5 матеріалів і додає 5 жителів. Гості зможуть вирушити сюди у подорож.':d.path?'Подорож у цих володіннях уже завершено. Новий маршрут завтра.':'Один похід на добу в кожному володінні. Знахідки залишаються місту.')
+      for(const [plot,name] of names.entries()){
+       const value=town.slot*10+plot,owned=d.plots.includes(value)
+       const line=room(plots,'parcel122')
+       add(line,'b',(owned?'◆ ':'◇ ')+name)
+       info(line,(owned?'':'Не освоєно · ')+'Похід дає '+gains[plot]+'.')
+       if(r.mine&&!owned&&r.stock>=5)btn(line,'Освоїти · 5 матеріалів','claim122',()=>window.confirm('Освоїти «'+name+'» за 5 матеріалів?')&&act('claim122',{slot:town.slot,plot},name+' · тепер тут можна мандрувати. Жителі +5.','town',town.slot))
+       if(!r.mine&&owned&&!d.path)btn(line,'Вирушити в похід','explore122',()=>act('explore122',{slot:town.slot,plot},(world?['На гілках прокинулися чотири зоряні птахи. Вони залишилися в місті.','Печера заспівала у відповідь і подарувала два кристали.','Пором із сузір’я Вітрил привіз родину та сувій шовку.']:['Переселенці знайшли за твоїми слідами шлях до міста.','Каменярі вже везуть до міста два блоки граніту.','Капітан зійшов на берег із донькою та скринею інструментів.'])[plot]+' Місту '+gains[plot]+'.','town',town.slot))
+       if(d.path===value)info(line,'✓ Твій шлях сьогодні')
+      }
+     }
      if(r.mine){
       if(r.collected)info(area,'Сьогодні одне з міст уже отримало підтримку. Наступний розвиток завтра.')
       else{
@@ -14147,7 +14898,7 @@ function online67(){
     }
    })
    button('Поскаржитися на повідомлення',async()=>{await speech('report',{...audience,id:n.id});await back();say('Скаргу зареєстровано.')})
-   button('Приховати в публічних каналах',async()=>{await speech('mute',{id:n.author});await back()})
+   button('Приховати в публічних каналах',async()=>{await speech('mute',{id:n.author});resetPress122();await back()})
   }
   const send=button('Надіслати',async()=>{
    const raw=field.value,bodyText=raw.trim()
@@ -14166,7 +14917,7 @@ function online67(){
    const hidden=await speech('muted',{})
    page('Приховані гравці',back)
    if(!hidden.length)add(body,'p','Нікого не приховано.')
-   for(const p of hidden)button(who(p)+' · Показати',async()=>{await speech('unmute',{id:p.id});await back()})
+   for(const p of hidden)button(who(p)+' · Показати',async()=>{await speech('unmute',{id:p.id});resetPress122();await back()})
   })
   timer70=setInterval(()=>refresh(),10000)
   return refresh(true)

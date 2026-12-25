@@ -10,7 +10,7 @@ enc=lambda b:base64.b64encode(b).decode()
 public=enc(private.public_key().public_bytes(serialization.Encoding.DER,serialization.PublicFormat.SubjectPublicKeyInfo))
 assert public==P('public.key').read_text().strip()
 game=P('game.html').read_bytes()
-assert ('Draconia Reborn · '+v+' ·').encode() in game
+assert ('<title>Draconia Reborn · '+v+'</title>').encode() in game
 sha=lambda b:hashlib.sha256(b).hexdigest()
 digest=sha(game)
 p={'app':'draconia','version':v,'minShell':1,'sha256':digest,'notes':notes}

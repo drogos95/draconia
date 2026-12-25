@@ -115,5 +115,18 @@ async function run(cmd,args){
  assert.equal(frame.look.tier118,13)
  assert.equal(frame.state.road15.build,7)
  console.log('PASS settlement, veteran, repeated orders and fortress restoration')
+ Object.assign(frame.state,{l:1,k:3,r:0,dead:false,e:null})
+ const asRace=(r,lineage121)=>post('identity',{identity:{sex:0,r,lineage121,c:1,name:''}})
+ assert((await (await asRace(4,17)).json()).stale)
+ assert((await (await asRace(3,17)).json()).stale)
+ assert.equal((await (await asRace(4,6)).json()).state.lineage121,6)
+ assert.equal(frame.look.lineage121,6)
+ frame.state.l=6
+ assert((await (await asRace(1,9)).json()).stale)
+ assert.equal((await (await asRace(4)).json()).state.lineage121,6)
+ frame.state.l=1
+ assert.equal((await (await asRace(4)).json()).state.lineage121,undefined)
+ assert(!('lineage121' in frame.look))
+ console.log('PASS verified lineage, false family, locked race, old editor, base selection')
  console.log('PASS auth, state isolation, actions, race locks, CAS, forge limits, shop, forest, reconnect')
 })()
