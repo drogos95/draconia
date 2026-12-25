@@ -2700,7 +2700,16 @@ test(function lands14Test(){
   for(let sex=0;sex<2;sex++){
    Object.assign(s,{r,k:milestones[k],sex70:sex})
    const frame=doll71(r,sex,0,0)
-   assert(frame.includes(look15(r,k))&&frame.includes(scenes15[r][+(k>=2)])&&frame.includes(titles71(sex)[k]+' · '))
+   assert(frame.includes(look15(r,k))&&frame.includes(titles71(sex)[k]+' · '))
+   if(k===29){
+    const point=['1% 1.5%','50% 1.5%','99% 1.5%','1% 98.5%','50% 98.5%','99% 98.5%'][r]
+    assert(frame.includes('--scale15:309% 206%;--point72:'+point+';--scene72:url('))
+    assert(!frame.includes(scenes15[r][1]))
+    for(let h=0;h<=7;h++){
+     assert.equal(look15(r,k,h),look15(r,k))
+     assert(look15(r,k-1,h).includes(view15(r,h)[0]))
+    }
+   }else assert(frame.includes(scenes15[r][+(k>=2)]))
    scenes.add(look15(r,k))
    for(const p of ['hero','estate']){
     s.place=p;s.room='';personalLand14()
@@ -2868,6 +2877,7 @@ test(function residence167(){
   Object.assign(s,{r,road15:{home},property,room:'',place:'estate'})
   personalLand14()
   assert.equal(home167(),home)
+  assert.equal(profileHome116(),Math.max(home,[0,2,3,6][property]))
   assert.deepEqual([vars['--land14'],vars['--scale15'],vars['--point72']],view15(r,home))
   assert.equal(s.property,property)
  }

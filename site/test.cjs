@@ -6,11 +6,47 @@ const handlers={}
 const origin='https://example.invalid'
 const self={location:{origin},addEventListener:(name,f)=>handlers[name]=f,skipWaiting(){},clients:{claim(){}}}
 let paths=[]
-const cache={addAll(reqs){paths=reqs.map(r=>new URL(r.url).pathname)},match(url){return typeof url==='string'?url:url.url}}
-const caches={open:async()=>cache,keys:async()=>[]}
-vm.runInNewContext(fs.readFileSync('dist/site/sw.js','utf8'),{self,caches,URL,Request:class{constructor(p){this.url=origin+p}}})
+const urlOf=req=>new URL(typeof req==='string'?req:req.url,origin)
+const cache={
+ addAll(reqs){paths.push(...reqs.map(r=>urlOf(r).pathname))},
+ match(url){return typeof url==='string'?url:url.url}
+}
+let missing=0,invalid=false
+const content=new Map()
+const art={
+ keys:async()=>[...content.keys()].map(path=>({url:origin+path})),
+ match:async req=>content.get(urlOf(req).pathname),
+ put:(path,response)=>{content.set(path,response);paths.push(path)},
+ delete:req=>content.delete(urlOf(req).pathname)
+}
+const caches={open:async id=>id==='draconia-art-v1'?art:cache,keys:async()=>[]}
+const fetch=async path=>{
+ missing++
+ return new Response(invalid?'bad asset':fs.readFileSync('dist/site'+path))
+}
+vm.runInNewContext(fs.readFileSync('dist/site/sw.js','utf8'),{self,caches,URL,crypto,fetch,Request:class{constructor(p){this.url=origin+p}}})
 async function test(){
- await new Promise(resolve=>handlers.install({waitUntil:resolve}))
+ const install=()=>new Promise(resolve=>handlers.install({waitUntil:resolve}))
+ await install()
+ const pictures=Object.values(app.assets)
+ assert.equal(missing,pictures.length)
+ assert.equal(content.size,pictures.length)
+ const [sample]=pictures
+ const getArt=()=>new Promise(resolve=>handlers.fetch({request:{url:origin+sample,method:'GET'},respondWith:resolve}))
+ assert.equal(await getArt(),content.get(sample))
+ missing=0
+ await install()
+ assert.equal(missing,0)
+ content.delete(sample)
+ invalid=true
+ await assert.rejects(install(),/Incomplete game artwork/)
+ assert.equal(content.size,pictures.length-1)
+ invalid=false;missing=0
+ await install()
+ assert.equal(missing,1)
+ assert.equal(content.size,pictures.length)
+ console.log('PASS offline art reuse, retry after interrupted install, integrity and recovery')
+ paths=[...new Set(paths)]
  for(const p of paths)assert(fs.statSync('dist/site'+(p==='/'?'/index.html':p)).isFile())
  for(const p of Object.values(app.assets))assert(paths.includes(p))
  assert.equal(await new Promise(resolve=>handlers.fetch({request:{url:origin+'/?start',method:'GET',mode:'navigate'},respondWith:resolve})),origin+'/')

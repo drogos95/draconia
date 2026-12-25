@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.15.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.16.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1495,11 +1495,187 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 #main64 #actions .guide115 summary{color:var(--glint140);cursor:pointer;padding:5px 0}
 #main64 #actions .guide115 small{display:block;font-size:13px;margin:5px 0}
 #main64 #actions .guide115 p{margin:6px auto}
+#main64[data-page74=bag] #innTabs74:not([hidden]):has(button:nth-child(3)){grid-template-columns:1.48fr 1fr 1fr}
+#main64[data-page74=bag] #innTabs74 button:last-child:nth-child(3){grid-column:auto}
+#main64[data-page74=bag] #innTabs74 button{overflow-wrap:anywhere}
+#main64[data-page74=bag] #actions .gear140:focus-visible{outline:2px solid var(--glint140);outline-offset:2px}
+#main64[data-page74=bag] #actions .kit180 .from116{display:inline-block;font:550 13px/1.25 system-ui;color:var(--edge140);margin-inline-start:10px}
+#main64[data-page74=bag] #actions .kit180:not([open]) summary small+small{display:none}
+#main64[data-page74=bag] #actions .kit180 .piece180{align-items:flex-start;padding:13px 0}
+#main64[data-page74=bag] #actions .kit180 .piece180 button{font-size:14px;max-width:30%;padding:7px}
+#main64[data-page74=bag] #actions>.amu{padding:9px 11px;gap:10px}
+#main64[data-page74=bag] #actions>.amu em{font-weight:600}
+#main64[data-page74=bag] #actions>.amu small+small{font-size:12px}
+#main64 #actions .fold116{padding:0 12px;background:var(--surface);border:1px solid var(--line72);border-radius:14px;min-width:0}
+#main64 #actions .fold116 summary{font-weight:650;color:var(--glint140);padding:13px 0;cursor:pointer;line-height:1.35}
+#main64 #actions .fold116 summary small{display:block;font:400 13px/1.4 system-ui;margin-top:4px;color:var(--muted)}
+#main64 #actions .fold116[open]{padding-bottom:10px}
+#main64 #actions .fold116[open] summary{border-bottom:1px solid var(--line72)}
+#main64 #actions .fold116 .line{background:none;border:none;gap:10px;font-size:14px;padding:7px 0}
+#main64 #actions .fold116 .line b{max-width:46%;color:var(--glint140)}
+#main64 #actions .fold116 .rechoose{width:100%;min-height:44px}
+#main64 #actions .experience116{position:relative;isolation:isolate;font-variant-numeric:tabular-nums;border-radius:10px;padding:9px 12px;border:1px solid var(--line72);overflow:hidden}
+#main64 #actions .experience116::before{content:'';position:absolute;inset:0;z-index:-1;width:var(--earned116);background:linear-gradient(100deg,var(--high140),color-mix(in srgb,var(--edge140) 34%,var(--mid140)));border-right:1px solid var(--edge140)}
+#main64 #actions .experience116 b{color:var(--glint140)}
+@media(max-width:359px){
+ #main64[data-page74=bag] #innTabs74 button{font-size:12px;padding-inline:1px}
+}
+#main64 #actions .fold116 > summary + h3{display:none}
+#main64 #actions .fold116 .school{display:flex;align-items:center;gap:11px;padding-top:10px}
+#main64 #actions .fold116 .school b{display:none}
+#main64 #actions .fold116 .school small{display:block;color:var(--muted);font:14px/1.45 system-ui}
+/* Views of the same five places from the gate and the streets. */
+html[data-zone116="0"]{--court116:1% 1.5%}
+html[data-zone116="1"]{--court116:50% 1.5%}
+html[data-zone116="2"]{--court116:99% 1.5%}
+html[data-zone116="3"]{--court116:1% 98.5%}
+html[data-zone116="4"]{--court116:50% 98.5%}
+html[data-trail116=yes]{--court116:99% 98.5%}
+html[data-class116="0"]{--light116:50% 22%}
+html[data-class116="1"]{--light116:38% 30%}
+html[data-class116="2"]{--light116:61% 38%}
+html[data-art72=yes][data-zone116]{--cities116:url(@@f473fe89bf9e6b4f0c868c61d6b0436ba727df83addff1111f2f18574e4a114f.webp@@);--streets116:url(@@dabe9dce0a7bceae2bf936434bab02b3846dddb84c907d73f4d2b4ac1ac20ffb.webp@@)}
+html[data-art72=yes][data-zone116][data-race140] body:before{
+ /* A fixed origin and stable square keep the atlas still as mobile browser chrome slides. */
+ width:var(--wall116,100lvmax);height:var(--wall116,100lvmax);top:0;left:50%;transform:translate3d(-50%,0,0);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--mid140) 81%,transparent),color-mix(in srgb,var(--base140) 64%,transparent) 50%,color-mix(in srgb,var(--base140) 88%,transparent)),var(--streets116) var(--court116)/309% 206% no-repeat;
+}
+[data-panorama116="0"]{--pan116:1% 1%}
+[data-panorama116="1"]{--pan116:99% 1%}
+[data-panorama116="2"]{--pan116:1% 50%}
+[data-panorama116="3"]{--pan116:99% 50%}
+[data-panorama116="4"]{--pan116:1% 99%}
+[data-panorama116="5"]{--pan116:99% 99%}
+html[data-art72=yes] :is(#banner,.echo61).art[data-panorama116]:not([data-panorama116=""]){aspect-ratio:2.25;height:auto;min-height:0;justify-content:flex-end;padding:12px clamp(16px,5vw,26px);border-bottom:1px solid var(--line72)}
+html[data-art72=yes] :is(#banner,.echo61).art[data-panorama116]:not([data-panorama116=""]):before{
+ inset:0;width:100%;height:100%;transform:none;background:var(--cities116) var(--pan116)/205% 308% no-repeat;filter:none;opacity:1}
+html[data-art72=yes] :is(#banner,.echo61).art[data-panorama116]:not([data-panorama116=""]):after{background:linear-gradient(0deg,color-mix(in srgb,var(--base140) 96%,transparent),#08142099 24%,transparent 58%),linear-gradient(45deg,#0a101abe,transparent 53%)}
+#banner[data-panorama116]:not([data-panorama116=""]) #title{font:600 clamp(24px,7vw,32px)/1.13 Georgia,serif;color:#fffaec;text-shadow:0 2px 6px #000;margin:4px 0 0}
+#banner[data-panorama116]:not([data-panorama116=""]) #over{font-size:11px;letter-spacing:1.35px;text-shadow:0 1px 3px #000;color:var(--glint140)}
+#banner[data-panorama116]:not([data-panorama116=""]) #weather{opacity:.38}
+#actions .profile .stage72 .person16.bearer166{filter:drop-shadow(0 2px 4px #03080cd9) drop-shadow(0 0 9px color-mix(in srgb,var(--edge140) 21%,transparent))}
+#main64 #actions .profile .stage72 .camp162{font-size:14px;text-shadow:0 1px 5px #000,0 0 6px black}
+#main64[data-plaza=yes] #path62 .quest62{border-radius:12px;padding:9px 13px;background:color-mix(in srgb,var(--base140) 87%,transparent);min-height:45px}
+html[data-art72=yes] #main64 #path62 .quest62:before{display:none}
+#path62[data-repeat116=yes] .quest62:not(.road75)>span:last-child>span{display:none}
+#path62 .quest62:not(.road75):after{content:'›';margin-left:auto;font:22px/1 Georgia;color:var(--edge140)}
+#path62 .quest62:not(.road75) b{font:600 16px/1.35 Georgia;color:var(--glint140)}
+#path62 .quest62 .fires62{gap:2px}
+#path62 .quest62 .fires62 svg{width:15px}
+#main64 #hub64{margin-top:10px}
+#main64 #hub64 #menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:9px}
+#main64 #hub64 #menu>div:not([hidden]){display:contents}
+#main64 #hub64 #menu>div>h3{display:none}
+#main64 #hub64 #menu button.row{
+ display:flex;position:relative;isolation:isolate;align-items:flex-end;min-height:82px;height:auto;border:1px solid var(--line72);margin:0;gap:8px;min-width:0;
+ background:var(--base140);border-radius:12px;box-shadow:inset 0 1px #fff1,0 2px 6px #0003;padding:10px 12px;overflow:hidden}
+#main64 #hub64 #menu button.row>span{display:flex;flex-direction:column;min-width:0;gap:3px;text-shadow:0 1px 4px #02050a}
+#main64 #hub64 #menu button.row b{color:#fff7e3;font:600 clamp(16px,4.5vw,19px)/1.1 Georgia,serif}
+#main64 #hub64 #menu button.row small{color:#e4e3df;font:13px/1.25 system-ui;margin:0}
+#main64 #hub64 #menu button.row>svg,#main64 #hub64 #menu button.row>i{display:none}
+#main64 #hub64 #menu button.row:is([data-suggest=yes],[data-span116=yes]){grid-column:1/-1;align-items:center;min-height:68px}
+#main64 #hub64 #menu button.row[data-suggest=yes]{order:-1;min-height:77px;box-shadow:inset 0 0 0 2px #0006,0 0 12px color-mix(in srgb,var(--edge140) 16%,transparent);border-color:var(--edge140)}
+#main64 #hub64 #menu button.row[data-suggest=yes] b{font-size:21px;color:var(--glint140)}
+#main64 #hub64 #menu button.row:is([data-suggest=yes],[data-span116=yes])>i{display:grid;place-items:center;width:28px;height:28px;background:color-mix(in srgb,var(--base140) 79%,transparent);border:1px solid var(--line72);color:var(--glint140);border-radius:50%;font:22px/1 Georgia;padding-bottom:3px}
+html[data-art72=yes] #hub64 #menu button.row:before{width:100%;min-height:0;aspect-ratio:1.58;opacity:.91;mask-image:none;transform:translateY(-50%);background-size:408% 428%;background-position:var(--tile72,99% 99%)}
+html[data-art72=yes] #hub64 #menu button.row[data-id=bazaar114]:before{background:var(--cities116) 1% 50%/205% 308% no-repeat;aspect-ratio:2.25;min-height:86px}
+html[data-art72=yes] #hub64 #menu button.row[data-id=wild]:before{background:var(--cities116) 99% 99%/205% 308% no-repeat;aspect-ratio:2.25;min-height:86px}
+html[data-art72=yes] #hub64 #menu button.row:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--base140),color-mix(in srgb,var(--base140) 79%,transparent) 40%,transparent 100%)}
+html[data-art72=yes] #hub64 #menu button.row:is([data-suggest=yes],[data-span116=yes]):after{background:linear-gradient(90deg,var(--base140) 1%,color-mix(in srgb,var(--mid140) 86%,transparent) 26%,transparent 92%)}
+#main64 #local:not(:empty){font-size:13px;color:var(--glint140);line-height:1.4}
+#main64 #hub64 .hand64{border-radius:10px;background:color-mix(in srgb,var(--base140) 85%,transparent)}
+#main64 #time{margin-top:14px}
+html[data-art72=yes] #hub64 #menu button.row:is([data-id=wagon],[data-id=forge],[data-id=banking],[data-id=trade])::before{background-size:206% 310%;background-position:var(--art74);aspect-ratio:1.5}
+html[data-art72=yes] #hub64 #menu button.row:not([data-suggest=yes],[data-span116=yes]):after{background:linear-gradient(0deg,var(--base140),color-mix(in srgb,var(--base140) 79%,transparent) 35%,#070c1342 78%,transparent)}
+html[data-art72=yes] #hub64 #menu button.row>span{text-shadow:0 1px 3px #000,0 0 6px #000}
+#main64 #hub64 #menu button.row:not([data-suggest=yes],[data-span116=yes]){min-height:90px}
+html[data-art72=yes][data-zone116] #main64[data-page74=wild] #actions>button[data-id=forest]:not([hidden]){grid-column:1/-1}
+#main64 #actions>button[data-resume116]{grid-column:1/-1}
+#main64[data-page74=travel] #desc,#main64[data-page74=forge] #desc{display:none}
+#main64 #actions>button[data-id=work]{grid-column:1/-1}
+#main64 #actions .reply115{font:13px/1.3 system-ui}
+#notice.duel .tempo115{font:14px/1.28 system-ui}
+html[data-race140] #create70 .panel70 h2:focus{outline:none}
+html[data-race140] #create70 .intro70{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;padding:11px}
+html[data-art72=yes] #create70 .intro70:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(80deg,transparent,var(--mid140) 68%),var(--cities116) 1% 1%/205% 308% no-repeat;opacity:.65}
+#main64 #hub64 #menu button.row:active{transform:translateY(1px)}
+#main64 #hub64 #menu button.row:focus-visible{outline:2px solid var(--glint140);outline-offset:2px}
+#main64[data-plaza=yes] .quest62 .fires62{width:auto;flex:0 0 auto}
+html[data-zone116] #time small{text-shadow:0 1px 4px #030812}
+#main64 #hub64 #menu button.row:not([data-suggest=yes],[data-span116=yes])>span{font-size:13px}
+@media(max-width:359px){#main64 #hub64 #menu button.row{padding:9px}#main64 #hub64 #menu button.row small{font-size:12.5px}}
+@media(min-width:590px){#main64 #hub64 #menu button.row:not([data-suggest=yes],[data-span116=yes]){min-height:102px}#main64 #hub64 #menu button.row{padding:14px 18px}}
+/* Keep foregrounds opaque and the scenery continuous through plain panels.
+   Illustrations, map pins, active controls and encounters keep their own paint. */
+html[data-art72=yes] #main64 {
+ --glass116:linear-gradient(125deg,color-mix(in srgb,var(--mid140) 60%,transparent),color-mix(in srgb,var(--base140) 72%,transparent));
+ --shade116:color-mix(in srgb,var(--base140) 56%,transparent);
+ --edge116:color-mix(in srgb,var(--edge140) 42%,transparent);
+ --surface:var(--glass116)
+}
+html[data-art72=yes] #main64 #hub64 .hand64,
+html[data-art72=yes] #main64[data-plaza=yes] #path62 .quest62,
+html[data-art72=yes] #main64 :is(#crew,#actions) :is(.activity113,.domain113,.smithy,.plan,.age65,.market170,.fold116,.taproom,.stores>span),
+html[data-art72=yes] #main64 :is(#trailTip,#notice:not(.duel),#folk .social,#folk .favor,#residents details,#market59 details,#festival details,#family56 details,#wagon58 details),
+html[data-art72=yes] #main64 #actions :is(.identity70,.listing:not(.sealed),.stay74,.innChoice),
+html[data-art72=yes] #main64 #innTabs74:not([hidden]){
+ background:var(--glass116);text-shadow:0 1px 3px #0009
+}
+html[data-art72=yes] #main64 #actions .profile{background:linear-gradient(120deg,color-mix(in srgb,var(--mid140) 73%,transparent),color-mix(in srgb,var(--base140) 78%,transparent))}
+html[data-art72=yes] #main64 #actions .profile .equipped,
+html[data-art72=yes] #main64 #innTabs74 button[aria-pressed=false]{background:color-mix(in srgb,var(--base140) 28%,transparent)}
+html[data-art72=yes] #main64 #actions>.line,
+html[data-art72=yes] #main64 #actions>.tip{background:var(--shade116)}
+html[data-art72=yes] #main64:not(:has(#notice.duel)) :is(#actions,#crew)>button:enabled:not(.on,.row,.head61,.slot180,.listing,.familiar,.identity70,.stay74,.innChoice,[aria-pressed=true],[data-suggest=yes],[data-id=work],[data-id=claimAll]),
+html[data-art72=yes] #main64 #crew section button:enabled:not(.on,[aria-pressed=true],[data-suggest=yes]),
+html[data-art72=yes] #main64 #folk .meet button:not(.on),
+html[data-art72=yes] #main64 :is(#residents,#market59,#festival,#family56,#wagon58) button:not(.on,.head61,[aria-pressed=true],[data-suggest=yes]):enabled{
+ background:var(--glass116);text-shadow:0 1px 3px #000a
+}
+html[data-art72=yes] #main64 #path62 button.quest62[data-suggest=yes]{border-color:var(--edge140);box-shadow:inset 3px 0 var(--edge140)}
+html[data-art72=yes] #main64 #hub64 .hand64 {border-color:var(--edge116);box-shadow:inset 0 1px #fff1}
+html[data-art72=yes] #actions .profile .stage72 .spark15{display:none}
+html[data-art72=yes] #main64 #folk .folks{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2.5vw,16px);margin:12px 0 0
+}
+html[data-art72=yes] #main64 #folk .folks button{
+ padding:3px;display:flex;align-items:stretch;justify-content:flex-start;gap:0;overflow:hidden;position:relative;min-width:0;
+ border:1px solid color-mix(in srgb,var(--edge140) 67%,transparent);
+ border-radius:50% 50% 11px 11px / 30% 30% 11px 11px;
+ background:linear-gradient(175deg,color-mix(in srgb,var(--edge140) 37%,transparent),color-mix(in srgb,var(--base140) 69%,transparent) 46%,color-mix(in srgb,var(--mid140) 67%,transparent));
+ box-shadow:0 3px 10px #0005,inset 0 1px 0 #fff3;text-align:center
+}
+#main64 #folk .folks .arch116{
+ position:relative;isolation:isolate;display:block;padding:0;aspect-ratio:1.12;width:100%;overflow:hidden;
+ border:1px solid color-mix(in srgb,var(--base140) 88%,transparent);border-bottom:0;border-radius:50% 50% 0 0 / 54% 54% 0 0;
+ background:radial-gradient(ellipse at 50% 32%,color-mix(in srgb,var(--high140) 64%,transparent),var(--base140) 96%);
+}
+#main64 #folk .arch116>.person{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:100/192;mask-image:linear-gradient(90deg,transparent,#000 19% 81%,transparent)}
+#main64 #folk .arch116:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(0deg,var(--base140),transparent 27%);box-shadow:inset 0 1px 1px #fff3,inset 0 0 10px #0005}
+#main64 #folk .folks .name116{display:block;border:0;position:relative;padding:6px 1px 5px;line-height:1.13}
+#main64 #folk .name116:before{content:'';position:absolute;inset:0 7% auto;height:1px;background:linear-gradient(90deg,transparent,var(--edge140),transparent)}
+#main64 #folk .name116 b{display:block;color:var(--glint140);font:600 clamp(16px,4.5vw,19px)/1.16 Georgia,serif;text-shadow:0 1px 3px #0009}
+#main64 #folk .name116 small{display:block;font:12px/1.23 system-ui;color:#eee;overflow-wrap:anywhere;margin:3px 0 0;text-shadow:0 1px 3px #000}
+#main64 #folk .folks button:focus-visible{outline:2px solid var(--glint140);outline-offset:3px}
+#main64 #folk .folks button:active{border-color:var(--glint140);box-shadow:0 0 12px var(--line72)}
+#main64 #folk .bio .person{border:1px solid var(--edge140);border-radius:50% 50% 8px 8px / 24% 24% 8px 8px;box-shadow:0 3px 9px #0004}
+/* Keep the home in its own atlas cell, including in wide landscape profiles. */
+#actions .profile .doll.stage72[data-home]:before{
+ inset:0;top:50%;bottom:auto;transform:translateY(-50%);width:100%;height:auto;min-height:100%;aspect-ratio:1.84;
+ filter:brightness(.84) saturate(.9)
+}
+#actions .profile .doll.stage72[data-home="2"]:before{aspect-ratio:1.4}
+#actions .profile .doll.stage72[data-hour="3"]:before{filter:brightness(.70) saturate(.86)}
+.doll.stage72[data-rank="29"]:before,
+#actions .profile .doll.stage72[data-rank="29"]:before{
+ inset:0;top:50%;bottom:auto;transform:translateY(-50%);width:100%;height:auto;min-height:100%;aspect-ratio:1.16;
+ filter:brightness(.78) saturate(.96);background-blend-mode:normal
+}
 </style>
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.15.0 · Online + Offline</small></dialog>
+<footer></footer><dialog><button id=close></button><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button><button id="gate67">Гра онлайн</button><div id="service"></div><small>Draconia Reborn · 1.16.0 · Online + Offline</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><button id="leave67">Закрити ×</button><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -1682,6 +1858,42 @@ function kitRow112(box,i,shop){
  if(shop&&i<s.made&&!hasRune(i))put65(copy,'small',t('forge')+' › '+t('starShop')+' · '+runeHint112(i)).className='rune112'
  return {row,copy}
 }
+// Local disclosure choices only. Commands, prices and the save format are unchanged.
+const opened116=new Map()
+function remember116(box,key){
+ if(typeof HTMLDetailsElement==='undefined')return
+ box.open=opened116.get(key)??box.open
+ box.ontoggle=()=>{if(box.isConnected)opened116.set(key,box.open)}
+}
+function fold116(key,index,title,caption=''){
+ if(typeof HTMLDetailsElement==='undefined')return
+ const rows=Array.from(actions.children).slice(index)
+ if(!rows.length)return
+ const box=put65(actions,'details','')
+ box.className='wide fold116'
+ const head=put65(box,'summary',title)
+ if(caption)put65(head,'small',caption)
+ box.append(...rows)
+ remember116(box,key)
+}
+function stores116(){
+ const pack=pack115()
+ if(pack)line(packName115(pack.kind),pack.left+'/6')
+ const goods=units114.map((_,i)=>safeCount(s.stock114?.[i]))
+ if(!goods.some(Boolean))return
+ const start=actions.children.length
+ for(const [i,n] of goods.entries())if(n)line(words(...names114[i]),n)
+ fold116('materials',start,words('Личный склад','Особистий склад','Personal stock','Własny magazyn','Eigenes Lager')+' · '+goods.filter(Boolean).length)
+}
+function kitPreview116(head,box){
+ const eligible=kitIds180.filter(i=>s.k>=kitGates180[kitLevel180(i)]&&kitQuote180(i)>0).map(i=>kitQuote180(i))
+ if(eligible.length){
+  const min=Math.min(...eligible)
+  const label=min<=s.g?words('Улучшить от','Покращити від','Upgrade from','Ulepsz od','Ab'):words('От','Від','From','Od','Ab')
+  put65(head,'span',label+' '+min+' ⬡').className='from116'
+ }
+ remember116(box,'gear')
+}
 function profileGear112(){
  const stage=art&&actions.lastChild?.querySelector?.('.stage72')
  if(stage)for(const i of kitIds180){
@@ -1699,9 +1911,10 @@ function profileGear112(){
  const box=put65(actions,'details','')
  box.className='wide kit180 market170 overview112'
  box.open=!art
+ if(art)remember116(box,'overview')
  const head=put65(box,'summary',kitLabel112()+(amu>=0?' · '+t('amu'+amu):''))
  if(set)put65(head,'small',kitCaption112()+' '+set+' · HP +'+set*4)
- if(s.made)put65(head,'small',t('starName')+' · '+Array.from({length:s.made},(_,i)=>starStat(i)).join(' · '))
+ if(s.made)put65(box,'small',t('starName')+' · '+Array.from({length:s.made},(_,i)=>starStat(i)).join(' · '))
  if(amu>=0){
   const row=put65(box,'div','');row.className='piece180 worn112'
   if(art)put65(row,'span','').innerHTML=amuIcon183(amu)
@@ -1717,11 +1930,11 @@ function kitPanel180(){
  const set=kitSet180(),count=kitIds180.filter(i=>kitLevel180(i)>set).length
  const title=kitCaption112()+' '+(set===7?'MAX':(set+1)+' · '+count+'/6')+' · HP +'+set*4+(set===7?'':' → +'+(set+1)*4)
  const head=put65(box,'summary',kitLabel112())
+ if(s.place==='bag')kitPreview116(head,box)
  put65(head,'small',title)
  if(s.made){
   put65(head,'small',t('starName')+' · '+s.made+'/3 · '+t('work')+' +'+2*s.made+' ⬡')
   put65(box,'small',t('starWear'))
-  if(s.place==='bag')box.open=true
  }
  for(const i of kitIds180){
   const n=kitLevel180(i),name=kitName180(i),price=kitQuote180(i,n)
@@ -1898,6 +2111,7 @@ function talentDamage(magic,tech){
  if(learned(22)&&s.e&&s.e.h*2<=s.e.full)amount+=9
  return amount
 }
+D.learned116=['Талант изучен','Талант вивчено','Talent learned','Talent zdobyty','Talent erlernt']
 function talentTree(){
  const depth=unlockedDepth(),c=s.c
  if(!depth)return
@@ -1920,7 +2134,7 @@ function talentTree(){
  if(next.length<saved.length&&next[0]===saved[0])next.push(...saved.slice(next.length))
  s.talentPaths[c]=next;editingPath=null
  }
- s.msg='hero';s.detail='';render()
+ s.msg=editingPath||pendingTalent()?'hero':'learned116';s.detail='';render()
  }
  actions.append(el)
  }
@@ -2303,7 +2517,7 @@ function tactic113(){
 }
 function prepare113(box){
  if(elite113()){
-  box.open=true
+  box.open=false
   put65(box,'strong',title113()+' · №'+(s.k+1))
   if(chapter113())put65(box,'p',story113())
   put65(box,'p',seal113())
@@ -2436,7 +2650,7 @@ function charmSupply115(box,cost){
 function prepare78(){
  const cost=80+rankIndex()*5
  const box=put65(actions,'details','');box.className='wide age65'
- put65(box,'summary',txt78('buy')+' · '+t('wyrm'+s.k%9)+' · '+bossLife()+' HP')
+ put65(box,'summary',txt78('buy')+' · №'+(s.k+1)+' · '+t('wyrm'+s.k%9)+' · '+bossLife()+' HP')
  put65(box,'p',t('warn'+s.k%9))
  prepare113(box)
  if(s.charm78===s.k)put65(box,'p','✓ '+txt78('prep'))
@@ -3004,10 +3218,35 @@ function bondCard61(){
  el.className='wide bond61';el.textContent=loveTitle()
  actions.append(face61(el,'city',s.romance.id))
 }
+// These selectors apply to the whole page. Avoid reassigning them each turn.
+// The game is also embedded in Android viewers where even lvh can resize
+// as their toolbar rolls away. Never reframe the city on height-only changes.
+function anchorCity116(){
+ if(typeof window==='undefined'||!window.innerWidth||!window.innerHeight||!document.documentElement.style?.setProperty)return
+ const w=window.innerWidth,h=window.innerHeight
+ const mobile=window.matchMedia?.('(pointer:coarse)')?.matches||w<780
+ if(w===anchorCity116.width&&h<=anchorCity116.size&&mobile)return
+ const side=Math.max(w,h+(mobile?112:0))
+ anchorCity116.width=w
+ if(anchorCity116.size!==side){
+  anchorCity116.size=side
+  document.documentElement.style.setProperty('--wall116',side+'px')
+ }
+}
+anchorCity116()
+window.addEventListener?.('resize',anchorCity116,{passive:true})
+function theme116(name,value){
+ const d=document.documentElement.dataset
+ if(d[name]!==String(value))d[name]=String(value)
+}
 function scenic(){
+ theme116('zone116',s.zone)
+ theme116('class116',s.c)
+ theme116('trail116',s.place==='wild'&&!s.e&&!s.dead?'yes':'no')
+ $('banner').dataset.panorama116=art&&!s.e&&!s.dead&&!s.room?(s.place==='square'?String(s.zone):s.place==='wild'?'5':''):''
  $('motion').textContent=(motion?'✓ ':'○ ')+t('motion')
- document.documentElement.dataset.art72=art?'yes':'no'
- document.documentElement.dataset.motion=animate()?'yes':'no'
+ theme116('art72',art?'yes':'no')
+ theme116('motion',animate()?'yes':'no')
  if(s.place!=='travel')target=null
  $('local').textContent=s.place==='square'&&!s.dead&&!s.e?'◆ '+t('perk'+s.zone):''
  if(s.place==='square'&&!s.dead&&!s.e){
@@ -3357,6 +3596,13 @@ function directions(){
   return
  }
  if(p==='banking'&&s.h*3<=max()&&s.g<3&&s.g+s.b>=3&&mark('withdraw'))return
+ if(p==='hero'&&!editingPath){
+  if(s.msg==='learned116'&&!pendingTalent())mark('square')
+  if(typeof requestAnimationFrame==='function'&&(pendingTalent()&&backTo68()==='square'&&trail.length||s.msg==='learned116'))
+   requestAnimationFrame(()=>{
+    if(s.place==='hero'&&!s.e&&!s.dead&&!editingPath)actions.querySelector?.('[data-resume116],button.talent')?.scrollIntoView?.({block:'center'})
+   })
+ }
  if(p==='bag'&&s.h*3<=max()&&mark('potion'))return
  if(p==='trade'&&firstGear169()&&mark('market'))return
  if(p==='market'&&firstGear169()&&(!s.a&&mark('armor')||!s.w&&mark('shop')))return
@@ -3502,7 +3748,7 @@ function townsfolk(){
  const title=text62('guests')
  const who=i=>'<b>'+pname(i)+'</b><small>'+titles71([0,2,4,6,8,12].includes(i)?1:0)[citizenRanks[i]]+'</small>'
  if(visiting===null){
- wrap.innerHTML=jobLink()+'<h3>'+title+'</h3><div class="folks">'+here.map(i=>btn(i,portraitNPC(i)+'<span>'+who(i)+'</span>')).join('')+'</div>'
+ wrap.innerHTML=jobLink()+'<h3>'+title+'</h3><div class="folks">'+here.map(i=>btn(i,(art?'<span class="arch116" aria-hidden="true">'+portraitNPC(i)+'</span>':'')+'<span class="name116">'+who(i)+'</span>')).join('')+'</div>'
  return
  }
  const i=visiting,rel=s.bonds[i]||{xp:0},friend=rel.xp>=2,price=friend?8:11
@@ -6349,6 +6595,8 @@ function hub64(){
  chronicle65(host,true)
  const suggest=!s.tipsOff&&visiting===null&&!(s.msg==='rebirth'&&now65()&&!s.logs65?.at(-1)?.plan)&&!chapterReady()&&!questPay()?tips64():null
  const menu=create(host,'div','')
+ if(suggest&&suggest.label===chapterAction()&&s.beacons<5&&suggest.key!=='tasks')$('path62').dataset.repeat116='yes'
+ else $('path62').dataset.repeat116='no'
  menu.id='menu'
  const townList=create(menu,'div',''),outside=create(menu,'div','')
  create(townList,'h3',t('life'))
@@ -6361,7 +6609,7 @@ function hub64(){
  el.innerHTML=icon(key==='bazaar114'?'trade':key)
  const text=create(el,'span','')
  create(text,'b',label)
- const detail=recommended?suggest.label:hint
+ const detail=recommended?suggest.label:key==='bazaar114'?words('Аукцион · Рейд','Аукціон · Рейд','Auction · Raid','Aukcja · Rajd','Auktion · Raid'):hint
  if(detail&&detail!==label)create(text,'small',detail.startsWith(label+' · ')?detail.slice(label.length+3):detail)
  create(el,'i','›').setAttribute('aria-hidden','true')
  if(recommended){marked=true;el.dataset.suggest='yes'}
@@ -6377,7 +6625,7 @@ function hub64(){
  if(suggest?.key==='pastime'&&townList.lastChild?.dataset.id==='pastime'){townList.lastChild.dataset.suggest='yes';marked=true}
  }
  if(ready()||s.l===15&&s.turns)entry(townList,'yard',ready()?t('ready'):t('level')+' 15')
- const rest=refillHint()||(!s.road15&&s.turns&&s.k===0?'Пригода без ходів':s.tav&&s.cash?t('collect')+' · '+s.cash+' ⬡':s.h<max()||s.m<3?restLabel67():s.tav?houseName():started()?t('pubBoard'):'')
+ const rest=refillHint()||(!s.road15&&s.turns&&s.k===0?'Пригода без ходів':s.tav&&s.cash?t('collect')+' · '+s.cash+' ⬡':s.h<max()||s.m<3?restLabel67():s.tav?houseName():started()?words('Отдых · Слухи','Відпочинок · Чутки','Rest · Rumors','Odpoczynek · Plotki','Rast · Gerüchte'):'')
  entry(townList,'tavern',rest,t('tavern'),!refillHint()&&s.tav&&s.cash?visitTill74:undefined)
  if(window.Roads||city114)entry(townList,'bazaar114','Торги · Аукціон · Робота · Рейд','Біржа п’яти міст',()=>city114?.()).dataset.city114='yes'
  if(!started()){
@@ -6416,6 +6664,9 @@ function hub64(){
  const el=entry(townList,suggest.key,suggest.label,title)
  townList.insertBefore?.(el,townList.children[1])
  }
+ const tiles=[...Array.from(townList.children),...Array.from(outside.children)].filter(el=>el.dataset.id&&!el.hidden)
+ const compact=tiles.filter(el=>el.dataset.suggest!=='yes')
+ if(compact.length%2)compact.at(-1).dataset.span116='yes'
  if(outside.children.length===1){outside.hidden=true;menu.dataset.single='yes'}
  book64(host,create)
 }
@@ -6468,9 +6719,9 @@ const thresholds162=[0,2,5,9,14,21,28]
 function look15(r,rank,home){
  const personal=Number.isInteger(home)&&home>=0&&home<=7
  const stage=personal?home:thresholds162.filter(i=>rank>=i).length-1
- const [image,size,base]=view15(r,stage,personal)
+ const [image,size,base]=rank===29?['url(@@9ea3c6f50e2defe48a61d577d34eed9d31f1e664b5b05807e986e9e06466554e.webp@@)','309% 206%',[1,50,99][r%3]+'% '+(r<3?1.5:98.5)+'%']:view15(r,stage,personal)
  const local=personal?0:rank-thresholds162[stage]
- const pos=personal?base:stage?(parseFloat(base)+(stage%2?1:-1)*(local-3)*.30).toFixed(2)+'% '+base.split(' ')[1]:(44+local*12)+'% center'
+ const pos=personal||rank===29?base:stage?(parseFloat(base)+(stage%2?1:-1)*(local-3)*.30).toFixed(2)+'% '+base.split(' ')[1]:(44+local*12)+'% center'
  return '--tone15:'+(.95+rank%7*.016)+';--light15:'+['#ffc16375','#a0ffcf70','#9ddaff80','#ff984e80','#ff492fa6','#df9eff80'][r]+';--scale15:'+size+';--point72:'+pos+';--scene72:'+image
 }
 function bearer166(r,sex,rank,job,armor,sword){
@@ -7001,16 +7252,20 @@ function dragonFlag115(){
   '<i aria-hidden="true"><svg viewBox="0 0 32 29" fill="currentColor" fill-rule="evenodd"><path d="M16 4L20 8Q26 5 28 0Q29 7 24 11L32 8L26 17L28 18L21 21L20 26L16 29L12 26L11 21L4 18L6 17L0 8L8 11Q3 7 4 0Q6 5 12 8ZM8 13L14 15L14 18L10 17ZM24 13L18 15L18 18L22 17ZM13 22L15 23V25L13 24ZM19 22L17 23V25L19 24Z"/></svg>'+
   '<svg class="score115" viewBox="0 0 '+width+' 24"><text x="50%" y="18" fill="currentColor" text-anchor="middle" font-size="'+size+'"'+fit+'>'+value+'</text></svg></i></div>'
 }
+// A built property can outgrow the travelling camp. Only the view changes.
+function profileHome116(){
+ return Math.max(home167(),[0,2,3,6][s.property]||0)
+}
 function hero(){
  const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]
- const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,home167(),petView163[activePet163()])
+ const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,profileHome116(),petView163[activePet163()])
  const equipment=['w','a'].map((k,j)=>'<div><small>'+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b>'+gearNote113(k)+(extra183(6+j)?'<small class="gem184">'+extra183(6+j).replace(/^◆ /,'')+'</small>':'')+'</div>').join('')
  actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity">'+dragonFlag115()+'<strong><small class="rank172">'+t(classes[s.c])+' · '+t('rank')+'</small>'+titles71()[rank]+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+(next?dragonGoal162(next):l75('top'))+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
  if(art){
   const scene=actions.lastChild?.querySelector?.('.stage72')
   const button=document.createElement('button')
   button.className='camp162';button.dataset.id='camp162'
-  button.textContent=homeName172(home167())+' ›'
+  button.textContent=(rank===29||profileHome116()!==home167()?words('Жильё','Житло','Home','Dom','Zuhause'):homeName172(home167()))+' ›'
   button.onclick=()=>{
    if(s.place!=='hero'||!tableFree()||$('tabletop').open)return
    if(!s.road15)return start15()
@@ -7021,6 +7276,12 @@ function hero(){
  }
  profileGear112()
  xpLine112()
+ if(typeof HTMLDetailsElement!=='undefined'){
+  const xp=actions.lastElementChild
+  xp.classList.add('experience116')
+  xp.style.setProperty('--earned116',(s.l===15?100:Math.max(0,Math.min(100,s.x/need()*100)))+'%')
+  if(xp.previousElementSibling?.classList.contains('overview112'))xp.previousElementSibling.before(xp)
+ }
  identity70()
  if(s.k)legacy78()
  if(name66()>=0){
@@ -7041,14 +7302,28 @@ function hero(){
  journal.append(entry)
  })
  }
- if(s.made)line(t('smithJob'),t('starRank'+(s.made-1)))
  if(s.reprieve)spiritCard(0,t('grimGift'),t('grimHelp'))
+ if(s.msg==='learned116'&&!editingPath&&!pendingTalent()){
+  $('notice').hidden=true
+  row('square',t('learned116')+' · '+t('square'),actions,t('guideContinue'))
+  actions.lastChild.dataset.resume116='yes'
+ }
+ const firstTalent116=actions.children.length
  talentTree()
+ if(unlockedDepth()&&!pendingTalent()&&!editingPath)
+  fold116('talents',firstTalent116,t('talentTree')+' · '+unlockedDepth(),s.talentPaths[s.c].slice(0,unlockedDepth()).map(talentName).join(' · '))
  actions.insertAdjacentHTML('beforeend',rankBook(rank))
+ const records116=actions.children.length
+ if(s.made)line(t('smithJob'),t('starRank'+(s.made-1)))
  if(s.vaultWins.some(Boolean))line(t('denCount'),s.vaultWins.reduce((n,v)=>n+v,0))
  if(s.rareCount)line(t('rareMark'),s.rareCount)
  if(activePet163()>=0)line(pubText('nick'+s.familiar)||t('pet'+s.familiar),petText(s.familiar))
- if(hasSex70()||typeof $('create70').showModal==='function')artProfile();else optionsRace()
+ if(actions.children.length>records116+1)fold116('records',records116,words('Достижения','Досягнення','Achievements','Osiągnięcia','Erfolge'))
+ if(hasSex70()||typeof $('create70').showModal==='function'){
+  const beforeArt116=actions.children.length
+  artProfile()
+  if(s.k&&trainedArt())fold116('class',beforeArt116,t('art'+s.c))
+ }else optionsRace()
  professions()
 }
 let bagPage77='gear'
@@ -7069,12 +7344,16 @@ function bag(){
  })
  section('stock',t('pantry'),()=>{
   line(t('magic'),s.m+' / 3')
-  line(t('potion')+' ×'+s.p,'+'+potionHP()+' HP')
+  if(!s.p||s.h>=max())line(t('potion')+' ×'+s.p,'+'+potionHP()+' HP')
   b('potion',()=>{if(s.e)s.e.usedItem16=true;s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h>=max())
   row('market',t('buyPotion')+' · '+effects65().price+' ⬡')
+  stores116()
   if(s.property||s.herbs||s.grain||s.dishes||s.barnBatches.some(Boolean)||s.batches.some(Boolean)){
    actions.insertAdjacentHTML('beforeend',heading('estate'))
-   pantryStock();fieldStock()
+   pantryStock()
+   const first=actions.children.length
+   fieldStock()
+   fold116('crops',first,words('Урожай и продажа','Урожай і продаж','Harvest and sales','Zbiory i sprzedaż','Ernte und Verkauf'))
    if(s.property)row('estate',t(props[s.property]))
   }
  })
@@ -9474,7 +9753,8 @@ function tick(){
  const countdown=sec=>[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(v=>('0'+v).slice(-2)).join(':')
  const left=countdown(n)
  const turnLabel=add?'+'+add+' ⚡ '+words('через','через','in','za','in')+' '+countdown(until):words('Запас полон','Запас повний','Turns full','Pełny zapas','Vorrat voll')
- $('turnTimer164').textContent=turnLabel
+ const turnNode=$('turnTimer164')
+ if(turnNode.textContent!==turnLabel)turnNode.textContent=turnLabel
  if(key!==timeKey63){$('dayTimer63').textContent=t('day')+' · '+left;timeKey63=key}
  if(forgeTimer63&&forgeTimer63.textContent!==left)forgeTimer63.textContent=left
 }
@@ -9509,7 +9789,8 @@ function updateFooter63(p,busy){
  }
 }
 function render(){
- if(moving)return;render78++;$('fx').replaceChildren();const frameTime=Date.now();clock();settle66();clanDay();progressUI();document.documentElement.lang=['ru','uk','en','pl','de'][+L.value]
+ if(moving)return;render78++;$('fx').replaceChildren();const frameTime=Date.now();clock();settle66();clanDay();progressUI();const lang116=['ru','uk','en','pl','de'][+L.value]
+ if(document.documentElement.lang!==lang116)document.documentElement.lang=lang116
  const games=$('tabletop')
  if(games.open&&games.dataset.screen==='menu'&&(games.dataset.day!==String(s.day)||games.dataset.reserve!==String(s.turns)))tableMenu()
  if(s.place!=='tavern'||s.room||s.cities66[s.zone].due)affairOpen66=-1
@@ -9518,7 +9799,7 @@ function render(){
  const tabs74=$('innTabs74'),main74=$('main64')
  if(s.place!=='bag')bagPage77=s.p&&s.h*3<=max()?'stock':'gear'
  tabs74.replaceChildren();tabs74.hidden=true
- document.documentElement.dataset.race140=s.r;document.documentElement.dataset.era78=age78();main74.dataset.page74=s.place;main74.dataset.pane74=''
+ theme116('race140',s.r);theme116('era78',age78());main74.dataset.page74=s.place;main74.dataset.pane74=''
  if(s.place!=='tavern'||s.dead||s.e||s.zone!==innZone74){
   tavern74=office74='';innZone74=s.zone
  }
@@ -9548,7 +9829,7 @@ function render(){
  $('desc').textContent=busy||s.room||['square','hero','bag','market'].includes(p)?'':['wild','estate','tasks'].includes(p)?'':descriptions[p]?words(...descriptions[p]):''
  $('notice').className=s.e?'duel':''
  $('notice').hidden=!busy&&[p,'welcome','square',...races,...classes].includes(s.msg)
- $('notice').textContent=s.e?'HP '+s.e.h+' / '+(s.e.full||s.e.h)+'    •    MP '+s.m+'/3    •    '+t('shield')+' ×'+s.guard:(t(s.msg)||'')+' '+s.detail
+ $('notice').textContent=s.e?'HP '+s.e.h+' / '+(s.e.full||s.e.h)+'    •    MP '+s.m+'/3'+(s.guard?'    •    '+t('shield')+' ×'+s.guard:''):(t(s.msg)||'')+' '+s.detail
  if(validKind(s.e?.rare)>=0&&!(s.e.rare===1&&learned(12))&&(s.e.rare===2||s.e.strikes<(s.e.rare===0?2:1)))$('notice').textContent+='\n'+t('trick'+s.e.rare)
  $('notice').dataset.pulse=danger()?'yes':''
  if(s.e?.b)$('notice').textContent+='\n'+breathHint()
@@ -9598,13 +9879,16 @@ function render(){
  if(p!=='tavern')ledger60=-1
  if(!s.room&&['wild','forge','tasks'].includes(p))payout()
  if(p==='wild'&&s.l<15&&s.lessons170>0)line(t('forest')+' · +50% XP','× '+s.lessons170)
- if(p==='wild'&&s.zone===4&&s.l===15&&s.turns)line(t('dragon')+' №'+(s.k+1),t('wyrm'+wyrm())+' · '+t('drKind'+wyrm()))
+
  const currentJob=activeJob()
  if(currentJob&&!s.room&&p===(errands[currentJob.id]===1?'forge':'wild'))line(pname(currentJob.id),jobText(currentJob.id,currentJob.n))
  if(p==='wild'){
   if(s.zone===4&&s.l===15)prepare78()
   if(ready())row('yard',yardHint113())
-  if(!s.turns){restLink();pastimeLink()
+  if(!s.turns){
+   restLink()
+   if(s.jobs>0)row('forge',t('work')+' · +'+workPay()+' ⬡ · '+t('noTurn113'))
+   pastimeLink()
    const q=offer170(0)
    if(q.available&&s.g>=q.price)row('market',dealName170(0)+' · '+q.price+' ⬡')
   }
@@ -9715,6 +9999,13 @@ function goldMarket170(){
   const q=offer170(i)
   const limit=[t('turns')+' ≤ '+(turnCap164-5),t('dust')+' · MAX',s.lessons170>0?'XP × '+s.lessons170:t('level')+' < 15'][i]
   buy(shop,'deal',i,dealName170(i),q.discount?cities[s.zone][+L.value]+' · −20%':cities[s.zone][+L.value],q.price,s.dealDay170===s.day?t('nextSun'):q.full?limit:'')
+ }
+ // Keep the quoted offer visible after either local routing or server replay.
+ if(!s.turns&&backTo68()==='wild'&&offer170(0).available&&s.g>=offer170(0).price){
+  shop.open=true
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>{
+   if(shop.isConnected&&shop.open)shop.querySelector('button')?.scrollIntoView({block:'center'})
+  })
  }
  const card=section(words('Мои мастерские','Мої майстерні','My workshops','Moje warsztaty','Meine Werkstätten'),words('Останутся после дракона','Залишаться після дракона','Keep after defeating the dragon','Zostają po pokonaniu smoka','Bleiben nach dem Drachen')+' · '+[0,1,2].map(hall170).reduce((a,b)=>a+b,0)+'/16')
  for(let i=0;i<3;i++){
@@ -10057,7 +10348,7 @@ function queueLabel114(){
 }
 function workshop114(){
  const q=queue114(),now=Date.now(),have=stock114(),busy=pending114()
- const box=block113(actions,queueLabel114(),!!q.length||!s.k&&!busy)
+ const box=block113(actions,queueLabel114(),!!q.length)
  box.className+=' supplies114'
  const add=text=>put65(box,'small',text)
  add(words('Личный запас. Для торговли заготовь товар на бирже.','Особистий запас. Для торгівлі заготуй товар на біржі.','Personal stock. Produce items for sale at the exchange.','Prywatne zapasy. Towar na sprzedaż przygotuj na giełdzie.','Eigener Vorrat. Handelsware an der Börse herstellen.'))
@@ -10130,15 +10421,17 @@ function workshop114(){
   btn.disabled=daily.sold>=2||safeCount(s.ownWood114)<10||have[0]<10
   add(words('Только свои брёвна, дважды в день','Лише власна заготівля, двічі на день','Only self-cut logs, twice daily','Tylko własny wyrąb, dwa razy dziennie','Nur selbst gefällte Stämme, zweimal täglich'))
  }
+ const upgrades=block113(box,words('Расширить очередь','Розширити чергу','Expand the queue','Rozbuduj kolejkę','Warteschlange erweitern'))
  for(const i of [0,5]){
   const flag=i===0?'sawmill114':'quarry114'
   const name=i===0?words('Лесопилка','Лісопильня','Sawmill','Tartak','Sägewerk'):words('Каменоломня','Каменоломня','Quarry','Kamieniołom','Steinbruch')
   const title=name+' · '+words(...names114[i])+' · 4 → 8'
-  if(s[flag]===true){add('✓ '+title);continue}
-  const btn=payLocal114(box,'workshop114_upgrade_'+i,title,materials114([],400),()=>s.place==='forge'&&s[flag]!==true,()=>{
+  if(s[flag]===true){put65(upgrades,'small','✓ '+title);continue}
+  const btn=payLocal114(upgrades,'workshop114_upgrade_'+i,title,materials114([],400),()=>s.place==='forge'&&s[flag]!==true,()=>{
    s[flag]=true;s.msg='forge';s.detail=title
   })
   btn.textContent=title+' · 400 ⬡'
+  btn.style.width='100%'
  }
 }
 const week114=7*86400000
@@ -10710,7 +11003,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.15.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.16.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -12650,8 +12943,9 @@ function online67(){
  document.addEventListener?.('visibilitychange',beat)
  let previous=''
  return ()=>{
-  $('chat70').hidden=!me||!main176&&!guard79||!onSquare()
-  $('chat70').textContent=text70('chat')+' ›'
+  const chat=$('chat70'),hide=!me||!main176&&!guard79||!onSquare(),label=text70('chat')+' ›'
+  if(chat.hidden!==hide)chat.hidden=hide
+  if(chat.textContent!==label)chat.textContent=label
   if(me&&!busy&&JSON.stringify(look71())!==stamp71)sync71()
   const place=onSquare()?String(s.zone):'-'
   if(previous===place)return
