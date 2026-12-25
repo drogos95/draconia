@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.19.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.20.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1839,11 +1839,21 @@ html[lang=uk] header #brand{grid-column:3;justify-content:center}
 #guideBody119 p{white-space:pre-line;text-align:left;color:inherit;margin:4px 4px 10px;font:15px/1.47 system-ui,sans-serif}
 #guideBody119 details p+p{border-top:1px solid var(--line72);padding-top:8px;color:var(--muted)}
 @media(max-height:449px){#handbook119[open]{height:96dvh;max-height:96dvh}#handbook119 .guideHead119{padding-block:0 6px}#handbook119 .guideHead119>div{margin:0}}
+/* The gold seal is reserved for announcements from the world feed. */
+#net67 #body67 .stream70 section.legend120{
+ padding:9px 12px 10px;border:1px solid #c69e536e;border-inline-start:3px solid #e2b963;
+ background:linear-gradient(110deg,#ab711c33,#593d1d14),var(--base140)
+}
+#net67 .legend120>div{display:flex;align-items:center;gap:8px;color:#ffda8e}
+#net67 .legend120 b{font:700 12px/1.35 system-ui;letter-spacing:.08em;text-transform:uppercase}
+#net67 .legend120 b:before{content:"✦";margin-right:6px}
+#net67 .legend120 time{margin-left:auto;color:#e2c89e;font:12px/1.3 system-ui;font-variant-numeric:tabular-nums}
+#net67 .stream70 .legend120 p{margin:4px 0 0;color:#fff1d3;text-align:left}
 </style>
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.19.0</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.20.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -11373,7 +11383,7 @@ function guideTopics119(){
   ['choice','Якого героя вибрати в акаунті?','«Герой із пристрою» зберігає особисту пригоду, дає автозапис і чат. Для спільних справ і рейтингу вибери мережеву пригоду. Її ходи потребують інтернету.','Спершу порівняй рівень, драконів і золото. Після підтвердження іншого героя буде видалено назавжди. Прогрес двох героїв не об’єднується.','вибір кампанія сервер герой акаунт'],
   ['save','Як перенести героя на інший телефон?','Для героя в акаунті спочатку дочекайся повідомлення «Героя збережено». На новому телефоні увійди з тим самим ніком. Якщо гра пропонує вибір копії, звір рівень, драконів і золото.','Для локальної гри відкрий «Налаштування» → «Оновлення й копії» → «Зберегти героя у файл». На іншому пристрої вибери «Завантажити героя з файлу». До перевірки копії збережи оригінал.','збереження герой у хмарі прогрес оновлення втрата'],
   ['clan','Як вступити до клану онлайн?','Налаштування → Гра онлайн → Світ · вісті й мешканці → Справи → Клани й місто → Клани. Вибери клан, де менше 30 учасників, і натисни «Вступити». Свій клан можна заснувати після 14 перемог над драконами.','Щодня додавай камінь. Кожні 10 каменів підвищують замок на один ярус. Учасники спілкуються на клановій дошці.','клан замок гравці гільдія'],
-  ['friends','Де побачити інших героїв?','Увійди до гри онлайн і вийди на площу. У списку поруч видно присутніх у тому самому місті. Натисни ім’я, щоб оглянути профіль.','Імена друзів і листи шукай через «Гра онлайн» → «Друзі й листи». Професійну гільдію для особистих доручень знайдеш у розділі «'+t('seals')+'».','клан друзі чат люди онлайн площа'],
+  ['friends','Де побачити інших героїв та їхні подвиги?','Увійди до гри онлайн і вийди на площу. У списку поруч видно присутніх у тому самому місті. Натисни ім’я, щоб оглянути профіль. У «Чат → Загальний» шукай золоті оголошення з позначкою «Система». Серед них перший дракон, ключові звання, перемога над світовим босом і повалення бога. «Особиста пригода» позначає подвиг героя, синхронізованого з пристрою.','Імена друзів і листи шукай через «Гра онлайн» → «Друзі й листи». Професійну гільдію для особистих доручень знайдеш у розділі «'+t('seals')+'».','клан друзі чат люди онлайн площа система легендарні події подвиги повідомлення'],
   ['savesafe','Чому гра попереджає про новіший запис?','Це може статися, коли один герой відкритий на кількох пристроях. Завершуй дії на одному екрані та дочекайся синхронізації перед переходом на інший.','Якщо з’явилося попередження, спершу завантаж незбережену копію. Тоді відкрий новіший запис і порівняй прогрес.','конфлікт резерв копія синхронізація']
  ]]
  ]
@@ -11390,7 +11400,7 @@ function guideContext119(title){
   if(/геро.*акаунта/.test(label))return 'choice'
   if(/резерв|новіший/.test(label))return 'savesafe'
   if(/клан|замок/.test(label))return 'clan'
-  if(/площ|геро|профіль|друзі/.test(label))return 'friends'
+  if(/площ|геро|профіль|друзі|^чат$/.test(label))return 'friends'
   return 'online'
  }
  if(s.dead)return 'death'
@@ -11715,7 +11725,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.19.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.20.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -13524,7 +13534,7 @@ function online67(){
    if(id==='city'&&!onSquare()){tab.disabled=true;tab.textContent='Місто · на площі'}
   }
   button('Приватні',friends,tabs);summary71()
-  add(body,'small',room==='city'?city()+' · лише на площі':room==='trade'?'Пропозиції й замовлення. Оплата через біржу.':room==='help'?'Запитай поради або допоможи новачку.':'Спільний канал п’яти міст.')
+  add(body,'small',room==='city'?city()+' · лише на площі':room==='trade'?'Пропозиції й замовлення. Оплата через біржу.':room==='help'?'Запитай поради або допоможи новачку.':'Усі п’ять міст. Легендарні події система позначає золотом.')
   add(body,'small','Публічні повідомлення зберігаються до 7 діб · останні 100 у кімнаті.')
   const stream=add(body,'div','');stream.className='stream70';stream.setAttribute('role','log')
   const form=add(body,'div','');form.className='talk70'
@@ -13537,10 +13547,13 @@ function online67(){
   const live=()=>panel70===state&&box.open&&me
   function display(rows,older=false){
    if(!live())return
-   const fresh=n=>new Date(n.posted).getTime()>=Date.now()-7*86400000;rows=rows.filter(fresh);const combined=older?[...rows,...state.items.filter(fresh)]:rows
+   const cutoff=Date.now()-7*86400000
+   const fresh=n=>new Date(n.posted).getTime()>=cutoff&&(room==='world'||n.system!==true)
+   rows=rows.filter(fresh)
+   const combined=older?[...rows,...state.items.filter(fresh)].slice(-100):rows
    const prev=state.items
    const first=!prev.length,atEnd=stream.scrollHeight-stream.scrollTop-stream.clientHeight<55
-   if(!older&&!first&&prev.length===rows.length&&prev.every((item,i)=>['id','sex','race','wins','name','profession','job','weapon','armor'].every(k=>item[k]===rows[i][k])))return
+   if(!older&&!first&&prev.length===rows.length&&prev.every((item,i)=>['id','system','event120','author','body','posted','sex','race','wins','name','profession','job','weapon','armor'].every(k=>item[k]===rows[i][k])))return
    state.items=combined
    const oldHeight=stream.scrollHeight,oldY=stream.scrollTop
    stream.replaceChildren()
@@ -13554,10 +13567,18 @@ function online67(){
    }
    for(const n of combined){
     const line=add(stream,'section','')
-    const author=button('',()=>showAuthor(n),line);author.className='author70'
-    chatFace176(author,n.author===me.id?look71()??n:n,n.name)
-    add(author,'b',n.name+(n.author===me.id?' · я':''))
-    add(author,'time',new Date(n.posted).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}))
+    // Only the typed server flag can create a system row. All content is plain text.
+    let head
+    if(room==='world'&&n.system===true){
+     line.className='legend120'
+     head=add(line,'div','')
+     add(head,'b','Система')
+    }else{
+     head=button('',()=>showAuthor(n),line);head.className='author70'
+     chatFace176(head,n.author===me.id?look71()??n:n,n.name)
+     add(head,'b',n.name+(n.author===me.id?' · я':''))
+    }
+    add(head,'time',new Date(n.posted).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}))
     add(line,'p',n.body)
    }
    stream.scrollTop=older?oldY+stream.scrollHeight-oldHeight:first||atEnd?stream.scrollHeight:oldY

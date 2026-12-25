@@ -9,6 +9,7 @@ async function flow(){
  E.prototype.showModal=function(){this.open=true}
  E.prototype.close=function(){this.open=false;this.onclose?.()}
  window.localStorage=storage
+ let feed120=null
  let list119=null
  let wallet={wins:10,coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
  let main=null
@@ -112,6 +113,7 @@ async function flow(){
    return reply({requests:0,unread:alerts?{8:1}:{},letters})
   }
   if(url.endsWith('roads_chat')){
+   if(feed120&&op==='page')return reply(feed120(arg))
    if(op==='post')notes.push({id:2,author:7,name:'Крук',body:arg.body,sex:1,race:0,profession:0,posted:Date.now()})
    if(op==='mute')hidden=true
    if(op==='unmute')hidden=false
@@ -230,6 +232,29 @@ async function flow(){
  await tap('Чат');assert.equal(look71.sex,1)
  assert(all().some(e=>e.textContent==='<i>Ринок</i>'&&!e.innerHTML))
  assert(all().some(e=>e.dataset.portrait76==='hd15_3'))
+ {
+  const notice={id:31,author:7,name:'Система',body:'<b>Крук</b> здобуває звання «Бог»!',posted:Date.now(),event120:'rank'}
+  const legends=()=>all().filter(e=>e.className==='legend120')
+  feed120=()=>[{...notice}]
+  await tap('Оновити')
+  assert.equal(legends().length,0)
+  assert(all().some(e=>e.className==='author70'&&e.children.some(c=>c.textContent==='Система · я')))
+  notice.system=true
+  await tap('Оновити')
+  assert.equal(legends().length,1)
+  assert(!deep(legends()[0]).some(e=>e.onclick||e.className==='author70'))
+  assert(deep(legends()[0]).some(e=>e.textContent===notice.body&&!e.innerHTML))
+  assert(deep(legends()[0]).some(e=>e.textContent==='Система'))
+  await tap('Оновити');assert.equal(legends().length,1)
+  await tap('Торгівля');assert(!legends().length&&!all().some(e=>e.textContent===notice.body))
+  const history=Array.from({length:29},(_,i)=>({...notice,id:i+2,system:false,name:'Друг'}))
+  feed120=({before})=>before===undefined?[...history,notice]:before===2?[{...notice,id:1,body:'Інший подвиг'}]:[]
+  await tap('Загальний');await tap('Раніші повідомлення')
+  assert.equal(legends().length,2)
+  assert(deep(legends()[0]).some(e=>e.textContent==='Інший подвиг'))
+  feed120=null;await tap('Оновити')
+  console.log('PASS world announcements, plain text, no impersonation, no player actions, refresh and earlier posts')
+ }
  const message=()=>fields().find(e=>e.placeholder==='Повідомлення…')
  const author=async name=>{const a=all().find(e=>e.className==='author70'&&e.children.some(c=>c.textContent===name));assert(a,name);await a.onclick()}
  message().value='Моя чернетка';message().oninput()
