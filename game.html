@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.20.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.21.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
@@ -1849,11 +1849,131 @@ html[lang=uk] header #brand{grid-column:3;justify-content:center}
 #net67 .legend120 b:before{content:"✦";margin-right:6px}
 #net67 .legend120 time{margin-left:auto;color:#e2c89e;font:12px/1.3 system-ui;font-variant-numeric:tabular-nums}
 #net67 .stream70 .legend120 p{margin:4px 0 0;color:#fff1d3;text-align:left}
+/* Player lands: paired pins on mountain roads, or gateways in a star field. */
+#net67 .crest121{display:inline-block;flex:none;width:var(--size121,42px);height:var(--size121,42px);vertical-align:middle;color:#ffda84;filter:drop-shadow(0 2px 3px #020713ad)}
+#net67 .crest121[data-sigil="1"]{color:#ffb482}
+#net67 .crest121[data-sigil="2"]{color:#b8d4ff}
+#net67 .crest121[data-sigil="3"]{color:#e0c0ff}
+#net67 .crest121[data-sigil="4"]{color:#a1ead4}
+#net67 .crest121[data-sigil="5"]{color:#ffc5cb}
+#net67 .crest121>svg{display:block;width:100%;height:100%;margin:0}
+#net67 #body67 .roadMap121{
+ position:relative;isolation:isolate;display:grid;align-content:center;gap:0;
+ min-height:146px;min-width:0;margin:12px 0;padding:10px 4px;border:1px solid var(--edge140);
+ border-radius:15px;overflow:hidden;background:var(--mid140);box-shadow:0 4px 14px #0004
+}
+#net67 .roadMap121:before,#net67 .roadMap121:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#net67 .roadMap121:before{background:radial-gradient(ellipse at 35% 50%,var(--high140),var(--base140))}
+html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
+ background:linear-gradient(#0e1a234d,#050d16a8),url(@@08f78d9a4ad9029814c5ab1c62f214d5c6ef7d743cd88c286da3a04ba425abb6.webp@@) 50% 50%/cover
+}
+#net67 .roadMap121[data-kind=world]:before{
+ background:
+ radial-gradient(circle at 11px 12px,#eaf5ffbb .6px,transparent 1.3px) 0 0/53px 81px,
+ radial-gradient(circle at 19px 24px,#ddf1ff70 .6px,transparent 1px) 0 0/29px 49px,
+ radial-gradient(circle at 12px 42px,#fff9cfdb 1px,transparent 2px) 0 0/131px 113px,
+ radial-gradient(ellipse at 25% 40%,#bb66eb35,transparent 50%),
+ linear-gradient(135deg,#0b1224 15%,var(--high140),#101c3c 68%,#080d1f)
+}
+#net67 .roadMap121:after{inset:4px;border:1px solid #ffe3aa63;border-radius:11px;box-shadow:0 0 0 5px #0003,inset 0 0 30px #0007}
+#net67 .roadMap121 .roadPair121{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;align-items:start;margin:0;padding:6px 0;min-width:0}
+#net67 .roadPair121:not(:last-child):before{content:"";position:absolute;top:31px;left:50%;height:100%;opacity:.8;border-left:2px dotted #ffe0a5;filter:drop-shadow(0 1px 1px #020410)}
+#net67 .roadLine121{position:absolute;inset:6px 0 auto;height:50px;pointer-events:none;margin:0}
+#net67 .roadLine121 svg{display:block;width:100%;height:100%;fill:none;stroke:#080e19a8;stroke-width:4;stroke-linecap:round}
+#net67 .roadLine121 path+path{stroke:#ffe7ad;stroke-width:2;stroke-dasharray:2 5}
+#net67 .roadMap121[data-kind=world] .roadLine121 path+path{stroke:#c9eaff;stroke-dasharray:none;stroke-width:1.2;filter:drop-shadow(0 0 3px #80cfff)}
+#net67 #body67 .roadMap121 button.roadPin121{
+ display:flex;flex-direction:column;align-items:center;position:relative;justify-content:flex-start;
+ width:100%;min-width:0;min-height:64px;gap:1px;padding:0 6px;margin:0;
+ box-shadow:none;background:transparent;border:0;white-space:normal;text-align:center;overflow:visible
+}
+#net67 #body67 .roadPair121 button.roadPin121:nth-of-type(2){margin-top:12px}
+#net67 #body67 .roadPair121 button.roadPin121:only-of-type{grid-column:1/-1;--size121:46px}
+#net67 .roadMap121 .crest121{--size121:38px}
+#net67 .roadMap121 .roadPin121:only-of-type .crest121{--size121:46px}
+#net67 .roadMap121[data-kind=world] .crest121{filter:drop-shadow(0 0 6px currentColor)}
+#net67 #body67 .roadMap121 .roadName121{
+ display:block;max-width:100%;padding:4px 7px 5px;background:color-mix(in srgb,var(--base140) 93%,transparent);
+ border:1px solid var(--line72);border-radius:9px;box-shadow:0 2px 5px #0006;overflow-wrap:anywhere
+}
+#net67 #body67 .roadName121 b{display:block;font:600 15px/1.18 Georgia,serif;color:#fff5db;letter-spacing:0;text-transform:none}
+#net67 #body67 .roadName121 small{display:block;margin:2px 0 0;padding:0;font:12px/1.2 system-ui;color:#e4e3eb}
+#net67 #body67 .roadPin121[data-mine] .roadName121 small{color:var(--glint140)}
+#net67 #body67 .roadMap121 .roadPin121:is([data-mine],:focus-visible,:hover) .roadName121{border-color:var(--edge140);background:var(--high140)}
+#net67 #body67 .roadMap121 .roadPin121:focus-visible{outline:2px solid var(--glint140);outline-offset:-1px}
+@media(max-width:365px){
+ #net67 #body67 .roadMap121 .roadName121{padding-inline:4px}
+ #net67 #body67 .roadName121 b{font-size:14px}
+ #net67 #body67 .roadName121 small{font-size:11.5px}
+}
+
+/* Shared player lands: compact navigation and rank-gated controls. */
+#net67 #body67 .realms121{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+ margin:8px 0 4px;line-height:1.4;text-align:left;overflow-wrap:anywhere;
+ --frame121:color-mix(in srgb,var(--edge140) 36%,transparent);
+ --panel121:linear-gradient(115deg,color-mix(in srgb,var(--high140) 72%,var(--mid140)),var(--mid140))
+}
+#net67 #body67 .realms121 :is(.roadMap121,.action121,.note121,.success121,label,input,select,details){margin:0}
+#net67 #body67 .realms121 :is(.block121,.tabs121,.find121,.townBody121,.stats121,.sigils121){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+#net67 #body67 .realms121 .block121,#net67 .town121,#net67 .empty121{border-radius:13px;border:1px solid var(--frame121);background:var(--panel121);padding:12px}
+#net67 #body67 .realms121 :is(.note121,.success121,.town121 summary small){display:block;font:14px/1.4 system-ui;color:var(--muted)}
+#net67 #body67 .realms121 :is(.block121,.empty121,.town121) b{display:block;font:600 17px/1.3 Georgia,serif;color:var(--glint140)}
+#net67 #body67 .realms121 .success121{padding:9px 12px;border-inline-start:3px solid var(--edge140);background:var(--base140);color:var(--glint140);border-radius:6px}
+#net67 #body67 .realms121 .action121{width:100%;min-width:0;min-height:46px;height:auto;padding:9px;border:1px solid var(--frame121);border-radius:10px;background:var(--panel121);font:600 15px/1.35 system-ui;letter-spacing:0;white-space:normal;color:var(--glint140)}
+#net67 #body67 .realms121 .action121:is(.primary121,[aria-pressed=true]){border-color:var(--edge140);background:linear-gradient(115deg,color-mix(in srgb,var(--edge140) 20%,var(--mid140)),var(--high140));box-shadow:inset 0 1px 0 #ffffff21}
+#net67 #body67 .realms121 .action121:is([data-action121=reset],[data-action121=refresh],[data-action121=end],[data-action121=leave]){min-height:44px;color:var(--muted);font-size:14px;background:none;border:0;box-shadow:none}
+#net67 #body67 .realms121 .action121:enabled:hover{border-color:var(--glint140);color:var(--glint140)}
+#net67 #body67 .realms121 :is(.tabs121,.stats121){grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr);gap:5px}
+#net67 #body67 .realms121 .tabs121 .action121{padding:7px 3px;min-height:44px;font-size:14px}
+#net67 #body67 .realms121 .dot121::after{content:'';display:inline-block;width:7px;height:7px;vertical-align:middle;background:var(--glint140);border-radius:50%;margin-left:4px}
+#net67 #body67 .realms121 .find121{grid-template-columns:minmax(0,1fr) auto}
+#net67 #body67 .realms121 label{display:grid;gap:4px;min-width:0;font:600 14px/1.35 system-ui}
+#net67 #body67 .realms121 :is(input,select){width:100%;min-width:0;min-height:46px;height:auto;border-radius:10px;padding:9px 10px;background:var(--base140);color:var(--text);border:1px solid var(--frame121);font:16px/1.4 system-ui}
+#net67 #body67 .realms121 input::placeholder{color:var(--muted);opacity:.78}
+#net67 #body67 .realms121 .sigils121{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#net67 #body67 .realms121 .sigils121 .action121{display:grid;place-items:center;gap:2px;padding:5px 1px;font-size:13px;--size121:32px}
+#net67 .empty121{text-align:center;padding:20px 10px}
+#net67 #body67 .empty121 b{margin:10px 0 6px}
+#net67 .banner121{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;border:1px solid var(--frame121);background:var(--panel121);display:flex;align-items:flex-end;gap:10px;padding:14px;min-height:108px;--size121:48px}
+#net67 .banner121 .scene121{position:absolute;inset:50% 0 auto 0;transform:translateY(-50%);aspect-ratio:2.1;min-height:100%;z-index:-2;background-repeat:no-repeat}
+#net67 .banner121:has(.scene121):after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0c0815f2,#0c08158a 56%,transparent)}
+#net67 .caption121{min-width:0;text-shadow:0 1px 4px #000}
+#net67 .caption121 b{display:block;font:600 22px/1.18 Georgia,serif;color:#fff1cb}
+#net67 #body67 .caption121 small{display:block;font:14px/1.3 system-ui;margin:3px 0 0;color:#fff8ed}
+#net67 #body67 .realms121 .stats121{gap:0;background:color-mix(in srgb,var(--base140) 65%,transparent);padding:9px 0;border-radius:10px}
+#net67 .stats121>div{text-align:center;min-width:0}
+#net67 .stats121>div+div{border-left:1px solid var(--frame121)}
+#net67 .stats121 b{font:600 18px/1.2 Georgia,serif;color:var(--glint140)}
+#net67 #body67 .stats121 small{font:13px/1.3 system-ui;margin:2px 0 0;color:var(--muted)}
+#net67 .town121{padding:0;min-width:0}
+#net67 .town121[open]{border-color:var(--edge140)}
+#net67 .town121 summary{display:block;position:relative;min-height:52px;padding:10px 34px 10px 12px;cursor:pointer;list-style:none}
+#net67 .town121 summary::-webkit-details-marker{display:none}
+#net67 .town121 summary::after{content:'+';position:absolute;top:50%;right:12px;transform:translateY(-50%);font:21px/1 Georgia,serif;color:var(--glint140)}
+#net67 .town121[open] summary::after{content:'−'}
+#net67 #body67 .town121 summary small{margin:3px 0 0}
+#net67 .townBody121{margin:0 12px 12px;padding-top:8px;border-top:1px solid var(--frame121)}
+@media(max-width:365px){
+ #net67 #body67 .realms121 .tabs121 .action121{font-size:12px;padding:7px 1px}
+ #net67 .banner121{padding:10px;--size121:42px}
+ #net67 .caption121 b{font-size:20px}
+ #net67 #body67 .stats121 small{font-size:12px}
+}
+
+#main64 #actions>button.atlasLink121{
+ display:flex;align-items:center;text-align:left;grid-column:1/-1;padding:11px 14px;gap:12px;min-height:58px;line-height:1.25;
+ background:linear-gradient(108deg,var(--high140),var(--mid140));border:1px solid var(--edge140);color:var(--glint140)
+}
+#main64 #actions>button.atlasLink121 b{font:600 clamp(16px,4.5vw,19px)/1.18 Georgia,serif}
+#main64 #actions>button.atlasLink121 small{display:block;margin-top:4px;font-size:13px;color:#f1ebda}
+#main64 #actions>button.atlasLink121 i{font:22px Georgia,serif;margin-left:auto}
+#net67 #body67 .online119 button.roadOpen121{grid-column:1/-1;border-color:var(--edge140)}
 </style>
 
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.20.0</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.21.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -3471,6 +3591,14 @@ function route(i,j){
 }
 function drawMap(){
  const box=document.createElement('div');box.className='wide atlas'
+ if((window.Roads||typeof portalEntry121==='function')&&!moving){
+  const link=document.createElement('button')
+  link.type='button';link.className='wide atlasLink121';link.dataset.city114='yes';link.dataset.id='realms121'
+  link.innerHTML=icon('travel')+'<span><b>'+en172('Королівства й світи','Kingdoms and worlds')+'</b><small>'+
+    en172('Дороги й портали гравців · без витрат ходів','Player realms · no turn cost')+'</small></span><i aria-hidden="true">›</i>'
+  link.onclick=()=>{if(!moving&&!s.e&&!s.dead&&s.place==='travel'&&typeof portalEntry121==='function'&&Array.from(actions.children).includes(link))return portalEntry121()}
+  actions.append(link)
+ }
  const have=s.turns+s.tickets>0||freeRoad78(),chosen=target!==null&&target!==s.zone
  const cost=s.tickets?t('ticket'):t('turns')
  const routeTarget=target,path=chosen?route(s.zone,target):''
@@ -5681,13 +5809,13 @@ function visibleTier118(rank,stage,tier){
  return Math.max(0,Math.min(rank,index,29))
 }
 const dwellingNames118=[
- 'Намет|Табір|Курінь|Халупа|Хатина|Дерев’яний дім|Дім із подвір’ям|Укріплена садиба|Кам’яний дім|Лицарська вежа|Маєток|Укріплений маєток|Малий замок|Фортеця|Великий замок|Княжий палац|Цитадель|Королівський палац|Імператорський палац|Власна столиця|Зала героїв|Драконяча твердиня|Драконяча цитадель|Обитель легенд|Вічний палац|Священний храм|Небесний палац|Небесне місто|Власний вимір|Власний світ',
- 'Намет у гаю|Лісовий табір|Курінь із гілок|Прихисток друїда|Хатина в корінні|Дім під кроною|Квітуче подвір’я|Садиба з живоплотом|Дім із білого каменю|Вежа плюща|Маєток лотоса|Маєток тернів|Замок у гаю|Лісова фортеця|Замок Вітрів|Палац джерел|Цитадель гаїв|Палац королеви лісу|Палац тисячі крон|Столиця дібров|Зала предків|Твердиня крил|Цитадель лісових драконів|Обитель зірок|Палац вічної весни|Храм першого дерева|Палац світляків|Місто над кронами|Сад між світами|Світ Дерева життя',
- 'Намет біля скелі|Гірський табір|Кам’яний навіс|Житло рудокопа|Хатина коваля|Дім із бруса|Двір із кузнею|Садиба за частоколом|Гранітний дім|Рунна вежа|Маєток майстра|Маєток за валом|Замок клану|Гірська фортеця|Замок залізних брам|Палац під горою|Мідна цитадель|Тронна зала гір|Палац семи кланів|Столиця надр|Чертог майстрів|Твердиня вогню|Цитадель мідного дракона|Обитель рун|Палац вічної кузні|Храм каменю|Палац на вершині|Місто небесних кузень|Кузня світів|Світ першої іскри',
- 'Намет зі шкур|Степовий табір|Курінь мисливця|Хижа кочівника|Хатина зі шкур|Дім із колод|Двір мисливця|Садиба з палісадом|Дім із базальту|Вартова вежа|Двір вождя|Маєток клану|Замок у степу|Фортеця орди|Замок Великого Кола|Палац ватажка|Цитадель іклів|Палац орди|Палац усіх племен|Столиця степів|Зала вождів|Твердиня кігтя|Цитадель червоного дракона|Обитель пращурів|Палац вічного полювання|Храм духів|Палац грому|Місто на вітрах|Вимір предків|Світ вільних племен',
- 'Намет на попелі|Табір біля жерла|Курінь із кісток|Хижа біса|Хатина над лавою|Обпалений дім|Двір із жаровнями|Садиба шипів|Обсидіановий дім|Вежа вугілля|Маєток жару|Маєток за ровом|Замок іскор|Пекельна фортеця|Замок багряних брам|Палац князя вогню|Цитадель попелу|Палац полум’я|Палац дев’яти кіл|Столиця безодні|Зала вогняних душ|Твердиня вогнекрила|Цитадель чорного дракона|Обитель тіней|Палац вічного жару|Храм безодні|Палац затемнення|Місто вогняних зірок|Вимір полум’я|Світ первісного вогню',
- 'Намет біля склепу|Нічний табір|Курінь у тумані|Хижа сторожа|Похмура хатина|Дім під місяцем|Готичний дім із двором|Садиба за частоколом|Дім із чорного каменю|Стара кам’яна вежа|Маєток зі склепом|Маєток за брамою|Вампірський замок|Фортеця ночі|Замок кривавих троянд|Княжий палац тіней|Цитадель сутінків|Палац вічної ночі|Багряний палац|Столиця вічних|Зала безсмертних|Твердиня нічних крил|Цитадель кривавого дракона|Обитель мороку|Палац вічного місяця|Храм нічного сонця|Палац затемнення|Місто над туманом|Вимір сутінків|Царство вічної темряви',
- 'Tent|Camp|Lean-to|Shack|Cottage|Timber house|House with a yard|Fortified homestead|Stone house|Knight’s tower|Manor|Fortified estate|Small castle|Fortress|Great castle|Princely palace|Citadel|Royal palace|Imperial palace|Capital|Hall of heroes|Dragon stronghold|Dragon citadel|Hall of legends|Eternal palace|Sacred temple|Celestial palace|Sky city|Private realm|Your own world'
+ 'Намет|Табір|Курінь|Халупа|Хатина|Дерев’яний дім|Дім із подвір’ям|Укріплена садиба|Кам’яний дім|Лицарська вежа|Маєток|Укріплений маєток|Малий замок|Фортеця|Великий замок|Княжий палац|Цитадель|Королівський палац|Імператорський палац|Власна столиця|Зала героїв|Драконяча твердиня|Драконяча цитадель|Обитель легенд|Вічний палац|Священний храм|Небесний палац|Небесне місто|Власний вимір|Обитель бога',
+ 'Намет у гаю|Лісовий табір|Курінь із гілок|Прихисток друїда|Хатина в корінні|Дім під кроною|Квітуче подвір’я|Садиба з живоплотом|Дім із білого каменю|Вежа плюща|Маєток лотоса|Маєток тернів|Замок у гаю|Лісова фортеця|Замок Вітрів|Палац джерел|Цитадель гаїв|Палац королеви лісу|Палац тисячі крон|Столиця дібров|Зала предків|Твердиня крил|Цитадель лісових драконів|Обитель зірок|Палац вічної весни|Храм першого дерева|Палац світляків|Місто над кронами|Сад між світами|Обитель Дерева життя',
+ 'Намет біля скелі|Гірський табір|Кам’яний навіс|Житло рудокопа|Хатина коваля|Дім із бруса|Двір із кузнею|Садиба за частоколом|Гранітний дім|Рунна вежа|Маєток майстра|Маєток за валом|Замок клану|Гірська фортеця|Замок залізних брам|Палац під горою|Мідна цитадель|Тронна зала гір|Палац семи кланів|Столиця надр|Чертог майстрів|Твердиня вогню|Цитадель мідного дракона|Обитель рун|Палац вічної кузні|Храм каменю|Палац на вершині|Місто небесних кузень|Кузня світів|Обитель першої іскри',
+ 'Намет зі шкур|Степовий табір|Курінь мисливця|Хижа кочівника|Хатина зі шкур|Дім із колод|Двір мисливця|Садиба з палісадом|Дім із базальту|Вартова вежа|Двір вождя|Маєток клану|Замок у степу|Фортеця орди|Замок Великого Кола|Палац ватажка|Цитадель іклів|Палац орди|Палац усіх племен|Столиця степів|Зала вождів|Твердиня кігтя|Цитадель червоного дракона|Обитель пращурів|Палац вічного полювання|Храм духів|Палац грому|Місто на вітрах|Вимір предків|Обитель вільних племен',
+ 'Намет на попелі|Табір біля жерла|Курінь із кісток|Хижа біса|Хатина над лавою|Обпалений дім|Двір із жаровнями|Садиба шипів|Обсидіановий дім|Вежа вугілля|Маєток жару|Маєток за ровом|Замок іскор|Пекельна фортеця|Замок багряних брам|Палац князя вогню|Цитадель попелу|Палац полум’я|Палац дев’яти кіл|Столиця безодні|Зала вогняних душ|Твердиня вогнекрила|Цитадель чорного дракона|Обитель тіней|Палац вічного жару|Храм безодні|Палац затемнення|Місто вогняних зірок|Вимір полум’я|Обитель первісного вогню',
+ 'Намет біля склепу|Нічний табір|Курінь у тумані|Хижа сторожа|Похмура хатина|Дім під місяцем|Готичний дім із двором|Садиба за частоколом|Дім із чорного каменю|Стара кам’яна вежа|Маєток зі склепом|Маєток за брамою|Вампірський замок|Фортеця ночі|Замок кривавих троянд|Княжий палац тіней|Цитадель сутінків|Палац вічної ночі|Багряний палац|Столиця вічних|Зала безсмертних|Твердиня нічних крил|Цитадель кривавого дракона|Обитель мороку|Палац вічного місяця|Храм нічного сонця|Палац затемнення|Місто над туманом|Вимір сутінків|Обитель вічної темряви',
+ 'Tent|Camp|Lean-to|Shack|Cottage|Timber house|House with a yard|Fortified homestead|Stone house|Knight’s tower|Manor|Fortified estate|Small castle|Fortress|Great castle|Princely palace|Citadel|Royal palace|Imperial palace|Capital|Hall of heroes|Dragon stronghold|Dragon citadel|Hall of legends|Eternal palace|Sacred temple|Celestial palace|Sky city|Private realm|Divine abode'
 ].map(row=>row.split('|'))
 function residence118(race,rank,stage,tier){
  return (dwellingNames118[+L.value===2?6:race]||dwellingNames118[0])[visibleTier118(rank,stage,tier)]
@@ -5698,7 +5826,7 @@ function construction118(a,add,act,note){
  const u=en172,built=built118(),tier=homeTier118(),rank=rankIndex(),names=titles71()
  const box=add('div','');box.className='build161 project118'
  const info=(v,tag='small')=>add(tag,v,null,null,box)
- if(tier===29){info(u('Твій світ створено','Your world is complete'),'b');return}
+ if(tier===29){info(u('Резиденція найвищого рівня','Residence complete'),'b');return}
  const target=tier+1,cost=planks118[target],need=target+Math.floor(target/3),progress=groundwork16(a)
  info(dwelling118(target),'b')
  info(names[target]+' · '+t('wins')+' '+Math.min(s.k,milestones[target])+'/'+milestones[target])
@@ -5775,10 +5903,10 @@ function settlement118(parent,add,act,note){
  }
  if(tier===29){
   if(!world){
-   note(u('Сотвори свій світ. Його природа залишиться з тобою.','Create your world. Its nature is permanent.'))
-   order('Dawn',u('Світ світанку · +2 до збору','Dawn world · +2 per harvest'),{world:1})
-   order('Stars',u('Зоряний світ · +1 ⬡ за одиницю товару','Starlit world · +1 ⬡ per unit sold'),{world:2})
-  }else info(world===1?u('Світ світанку · збір +2','Dawn world · harvest +2'):u('Зоряний світ · ціна +1 ⬡','Starlit world · price +1 ⬡'))
+   note(u('Обери постійне благословення для особистого поселення. Власний світ для інших гравців можна створити на карті.','Choose a permanent blessing for this settlement. Open the atlas to create a shared world.'))
+   order('Dawn',u('Світанок · +2 до збору','Dawn · +2 per harvest'),{world:1})
+   order('Stars',u('Зорі · +1 ⬡ за одиницю товару','Stars · +1 ⬡ per unit sold'),{world:2})
+  }else info(world===1?u('Світанок · збір +2','Dawn · harvest +2'):u('Зорі · ціна +1 ⬡','Stars · price +1 ⬡'))
  }
  if(tier>=10&&active){
   const edicts=[u('Комори · збір +2','Granaries · harvest +2'),u('Відкриті брами · вдвічі більше новоселів','Open gates · double settlers'),u('Мито · ціна +1 ⬡','Tolls · price +1 ⬡')]
@@ -5957,6 +6085,12 @@ function journey15(){
   const buddy=activePet163()
   note(dwelling118()+(buddy<0?'':' · '+petName163(buddy)+(a.pet==null?'':' · '+(age<2?en172('знайомство',"getting acquainted"):age<6?en172('слідопит',"tracker"):en172('вірний провідник',"faithful guide"))))).className='campMeta'
   page('village118',settlementLabel118())
+  if(s.k>=30&&typeof portalEntry121==='function'){
+   const door=add('button',s.k>=200?en172('Портал у світи богів','Portal to divine worlds'):en172('Королівства гравців','Player kingdoms'),'atlas121',()=>{
+    $('tabletop').close();portalEntry121(s.k>=200?'world':'kingdom')
+   })
+   door.dataset.city114='yes'
+  }
   construction118(a,add,act,note)
   const route=add('details','');route.className='campStory161'
   add('summary',en172('Житло за званнями','Housing by title')+' · '+t(races[s.r]),null,null,route)
@@ -11232,6 +11366,7 @@ let city114
 let organize119
 let syncSquare67
 // Optional device session is isolated from the hero and cloud backups.
+let portalEntry121
 // This navigation only filters existing controls. No state or command IDs are saved.
 if(typeof HTMLDetailsElement!=='undefined'&&$('sections119')){
  let last='',selected=''
@@ -11384,6 +11519,10 @@ function guideTopics119(){
   ['save','Як перенести героя на інший телефон?','Для героя в акаунті спочатку дочекайся повідомлення «Героя збережено». На новому телефоні увійди з тим самим ніком. Якщо гра пропонує вибір копії, звір рівень, драконів і золото.','Для локальної гри відкрий «Налаштування» → «Оновлення й копії» → «Зберегти героя у файл». На іншому пристрої вибери «Завантажити героя з файлу». До перевірки копії збережи оригінал.','збереження герой у хмарі прогрес оновлення втрата'],
   ['clan','Як вступити до клану онлайн?','Налаштування → Гра онлайн → Світ · вісті й мешканці → Справи → Клани й місто → Клани. Вибери клан, де менше 30 учасників, і натисни «Вступити». Свій клан можна заснувати після 14 перемог над драконами.','Щодня додавай камінь. Кожні 10 каменів підвищують замок на один ярус. Учасники спілкуються на клановій дошці.','клан замок гравці гільдія'],
   ['friends','Де побачити інших героїв та їхні подвиги?','Увійди до гри онлайн і вийди на площу. У списку поруч видно присутніх у тому самому місті. Натисни ім’я, щоб оглянути профіль. У «Чат → Загальний» шукай золоті оголошення з позначкою «Система». Серед них перший дракон, ключові звання, перемога над світовим босом і повалення бога. «Особиста пригода» позначає подвиг героя, синхронізованого з пристрою.','Імена друзів і листи шукай через «Гра онлайн» → «Друзі й листи». Професійну гільдію для особистих доручень знайдеш у розділі «'+t('seals')+'».','клан друзі чат люди онлайн площа система легендарні події подвиги повідомлення'],
+  ['rulers121','Як заснувати королівство?','Після 30 перемог над драконами відкрий «Карта → Королівства й світи → Заснувати королівство». Обери назву, столицю, народ, герб, дорогу й закон. Для кожного акаунта доступне одне королівство. Воно залишається твоїм після зміни звання.','Корона одного з п’яти початкових міст — окрема виборна посада. Від одного міста може вести багато доріг до королівств.','король королева імператор королівства 30 карта трон держава'],
+  ['divine121','Як створити власний світ?','За 200 перемог відкрий «Карта → Королівства й світи → Світи богів → Створити світ». Ти отримаєш свій портал і столицю. В одному світі можна мати до п’яти міст, у королівстві — до трьох, разом зі столицею.','Світ зберігається поряд із королівством і доступний гостям усіх звань. Благословення особистого поселення діє окремо.','бог богиня 200 портал світи боги створення всесвіт'],
+  ['city121','Як розвивати міста й переселятися?','Обери місто у володінні. Власник щодня розвиває одне місто, а кожен гість може раз на добу допомогти одному місту в кожному володінні. За 10 матеріалів власник засновує нове місто й обирає його народ. Закон можна змінити раз на добу, а природу — після 100 перемог.','У чужому місті натисни «Оселитися тут». Нова оселя замінить попередню. Твоє житло героя й маршрут у п’яти містах збережуться. Нова доба для володінь починається опівночі за Києвом.','місто столиця переїзд мешканці гість герб народ напівбог закон природа матеріали'],
+  ['ties121','Як укласти союз або створити імперію?','Відвідай землі іншого правителя й відкрий «Зв’язки». Тут можна відправити караван або запропонувати союз. З 35 перемог імператор може запрошувати інші королівства до імперії. Друга сторона має прийняти запрошення.','Власники зберігають свої землі й можуть вийти з угоди. Кожне володіння відправляє один караван на добу. Обидві сторони отримують матеріали, чинний союз або імперія додає по два матеріали.','караван торгівля імперія створити імперію союзники дипломатія імператор'],
   ['savesafe','Чому гра попереджає про новіший запис?','Це може статися, коли один герой відкритий на кількох пристроях. Завершуй дії на одному екрані та дочекайся синхронізації перед переходом на інший.','Якщо з’явилося попередження, спершу завантаж незбережену копію. Тоді відкрий новіший запис і порівняй прогрес.','конфлікт резерв копія синхронізація']
  ]]
  ]
@@ -11391,6 +11530,8 @@ function guideTopics119(){
 function guideContext119(title){
  if(title!==undefined){
   const label=title.toLocaleLowerCase('uk')
+  if(/світ бога|світи богів|новий світ/.test(label))return 'divine121'
+  if(/королівств|карта володінь/.test(label))return 'rulers121'
   if(/мої володіння/.test(label))return 'owner'
   if(/таверн|міськ.*бірж|заклад|роботи й/.test(label))return 'inn'
   if(/аукціон|печатк/.test(label))return 'auction'
@@ -11427,7 +11568,8 @@ function openGuide119(online=false){
  const box=$('handbook119'),root=$('guideBody119'),search=$('guideSearch119')
  if(box.open||+L.value!==1)return
  const groups=guideTopics119(),all=groups.flatMap(([,list])=>list)
- const current=guideContext119(online?$('body67').querySelector('h3')?.textContent||'':undefined)
+ const realmTab=online&&$('body67').querySelector('.realms121 [data-section121][aria-pressed=true]')?.dataset.section121
+ const current=({ties:'ties121',rule:'city121'})[realmTab]||guideContext119(online?$('body67').querySelector('h3')?.textContent||'':undefined)
  const tab=$('sections119')?.querySelector('button[aria-pressed=true]')?.dataset.show119
  const local=!online&&!s.e&&!s.dead&&({
   'hero/skills':'level','hero/legacy':'unlocks','estate/stock':'farm','crew/team':'crew','crew/main':'pet',
@@ -11558,6 +11700,24 @@ function online67(){
     }
     throw Error('Вхід тимчасово недоступний. Повторю спробу.')
    }
+   if(path.endsWith('roads_realms121')){
+    const reason={
+     profile:'Увійди та вибери основного героя.',rank121:'Потрібно здолати ще драконів. Онови карту після збереження героя.',
+     founded121:'У тебе вже є таке володіння. Онови карту.',name121:'Почни назву з літери. Від 3 до 28 символів.',
+     taken121:'Таку назву вже використано. Обери іншу.',missing121:'Цих земель уже немає. Онови карту.',
+     owner121:'Керувати може лише засновник.',guest121:'Це дія для гостей.',changed121:'Дані змінилися. Онови карту й перевір результат.',
+     nature121:'Зміна природи відкриється за 100 перемог.',unchanged121:'Спершу зміни закон або природу.',
+     day121:'Цю дію на сьогодні вже виконано. Онови карту.',limit121:'Усі доступні міста вже засновано.',
+     stock121:'На нове місто потрібно 10 матеріалів.',town121:'Онови список і вибери місто.',
+     caravan121:'Сьогодні караван із цих земель уже вирушив. Онови карту.',
+     empire121:'Запрошувати королівства до імперії можна за 35 перемог.',
+     union121:'Це королівство вже пов’язане з імперією. Онови карту.',
+     tie121:'Перевір чинну угоду або запрошення. Після відмови нова пропозиція можлива завтра.',
+     invalid121:'Перевір назви та параметри володіння.'
+    }
+    if(Object.hasOwn(reason,code))throw Error(reason[code])
+    if(res.status!==429)throw Error('Карта володінь тимчасово недоступна. Онови карту трохи пізніше.')
+   }
    if(code==='repeat_text')throw Error('Це повідомлення вже надіслано.')
    if(code==='room_unavailable')throw Error('Повернись на площу свого міста.')
    if(code==='no_message')throw Error('Повідомлення вже недоступне.')
@@ -11626,7 +11786,7 @@ function online67(){
   const social=op.startsWith('social/')
   const isChat=op.startsWith('chat/')
   const isMarket=op.startsWith('market/')
-  const result=op==='metrics114'?await request('/rest/v1/rpc/roads_metrics114',{},session.access_token):op.startsWith('trade114/')?await request('/rest/v1/rpc/roads_trade114',{op:op.slice(9),arg},session.access_token):op.startsWith('port114/')?await request('/rest/v1/rpc/roads_port114',{op:op.slice(8),arg},session.access_token):op.startsWith('art114/')?await request('/rest/v1/rpc/roads_art114',{op:op.slice(7),arg},session.access_token):op.startsWith('exchange113/')?await request('/rest/v1/rpc/roads_exchange113',{op:op.slice(12),arg},session.access_token):op.startsWith('hero/')?await request('/rest/v1/rpc/roads_hero176',{op:op.slice(5),arg},session.access_token):op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
+  const result=op.startsWith('realms121/')?await request('/rest/v1/rpc/roads_realms121',{op:op.slice(10),arg},session.access_token):op==='metrics114'?await request('/rest/v1/rpc/roads_metrics114',{},session.access_token):op.startsWith('trade114/')?await request('/rest/v1/rpc/roads_trade114',{op:op.slice(9),arg},session.access_token):op.startsWith('port114/')?await request('/rest/v1/rpc/roads_port114',{op:op.slice(8),arg},session.access_token):op.startsWith('art114/')?await request('/rest/v1/rpc/roads_art114',{op:op.slice(7),arg},session.access_token):op.startsWith('exchange113/')?await request('/rest/v1/rpc/roads_exchange113',{op:op.slice(12),arg},session.access_token):op.startsWith('hero/')?await request('/rest/v1/rpc/roads_hero176',{op:op.slice(5),arg},session.access_token):op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
   if(epoch!==turn)throw Error('Сеанс завершено.')
   return result
  }
@@ -11725,7 +11885,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.20.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.21.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -12751,6 +12911,7 @@ function online67(){
   if(onSquare())button('Хто на площі',()=>town(0),links)
   button('Чат',()=>discuss70(),links)
   button('Друзі й листи',friends,links)
+  button('Королівства й світи',()=>realms121('kingdom',home),links).className='roadOpen121'
   add(body,'h3','Герой і збереження')
   if(guard79)button('Оновити героя',()=>send79())
   else if(main176){
@@ -13509,6 +13670,373 @@ function online67(){
   if(start+8<v.total)button('Наступні ›',()=>town(start+8))
   button('Оновити',()=>town(start));button('Друзі й листи',friends)
  }
+ // Keep the shared atlas separate from campaign movement and personal backups.
+ async function lands121(op,arg){
+  if(!me||(!main176&&!guard79))throw Error('Увійди та вибери свого героя.')
+  if(main176?.source==='device'&&(op==='list'||op==='create'||op==='edit'||op==='offer')){
+   const account=main176
+   await flush176(account)
+   if(main176!==account||account.blocked||account.saved!==account.raw)
+    throw Error('Дочекайся збереження героя й онови карту.')
+  }
+  return rpc('realms121/'+op,arg)
+ }
+ portalEntry121=(kind='kingdom')=>open(async()=>{
+  const back=()=>box.close()
+  if(!me||!main176&&!guard79){
+   page('Карта володінь',back)
+   add(body,'p','Увійди в акаунт, щоб відвідати королівства гравців і пройти крізь портали. Мандрівки тут не витрачають ходів.')
+   add(body,'small','Власне королівство відкривається за 30 перемог над драконами, а світ — за 200.')
+   button('Увійти у гру',home)
+   return
+  }
+  page('Карта володінь',back);say('Відкриваю карту…')
+  await realms121(kind,back)
+ })
+ // Six reusable insignia. Only fixed SVG paths are rendered as markup.
+ function crest121(parent,sigil,kind){
+  const symbols=[
+   'M13 21l6 4 5-9 5 9 6-4-3 10H16z M17 34h14',
+   'M24 13v4m0 16v4M12 25h4m16 0h4M15.5 16.5l3 3m11 11 3 3m0-17-3 3m-11 11-3 3 M29.5 25a5.5 5.5 0 1 1-11 0 5.5 5.5 0 1 1 11 0Z',
+   'M26 15a10 10 0 1 0 8 13A9 9 0 0 1 26 15Z M31 17v6m-3-3h6',
+   'M24 13l3 9 9 3-9 3-3 9-3-9-9-3 9-3z',
+   'M17 34l2-11-2-3v-5h4v4h6v-4h4v5l-2 3 2 11H17Z M20 23h8m-6 11v-4a2 2 0 1 1 4 0v4',
+   'M24 30l-3-9-9-3 3 6 5 2-3 1 3 4 4 3 4-3 3-4-3-1 5-2 3-6-9 3-3 9Z'
+  ]
+  const n=Number.isInteger(sigil)&&sigil>=0&&sigil<symbols.length?sigil:0
+  const crest=add(parent,'span','')
+  crest.className='crest121';crest.dataset.sigil=String(n);crest.setAttribute('aria-hidden','true')
+  const plate=kind==='world'?
+   '<circle cx="24" cy="25" r="21" fill="none" stroke-dasharray="15 4 2 4"/><circle cx="24" cy="25" r="17.5"/><path d="M21 4l3-3 3 3-3 3zM21 46l3-3 3 3-3 3z" fill="currentColor"/>':
+   '<path d="M24 3Q35 9 44 9L41 29Q38 40 24 48Q10 40 7 29L4 9Q13 9 24 3Z"/><path d="M24 7Q34 12 40 12L37 29Q34 38 24 44Q14 38 11 29L8 12Q14 12 24 7Z" fill="currentColor" fill-opacity=".12" stroke-opacity=".45"/>'
+  crest.innerHTML='<svg viewBox="0 0 48 52" focusable="false" fill="var(--base140)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">'+plate+'<path stroke-width="2" fill="none" stroke-linecap="round" d="'+symbols[n]+'"/></svg>'
+  return crest
+ }
+ function atlas121(parent,rows,kind,enter){
+  if(!rows.length)return
+  const world=kind==='world'
+  const map=add(parent,'div','')
+  map.className='roadMap121';map.dataset.kind=kind
+  map.setAttribute('role','group')
+  map.setAttribute('aria-label',world?'Портали світів':'Карта королівств')
+  // Each row draws its own section of the trail. Long names can wrap without
+  // shifting the pin centre away from its road or obscuring the next row.
+  for(let i=0;i<rows.length;i+=2){
+   const pair=add(map,'div','')
+   pair.className='roadPair121'
+   const curve=rows[i+1]?(i===2?'M25 19Q36 0 50 25T75 31':'M25 19Q37 43 50 25T75 31'):'M50 19V25'
+   const track=add(pair,'div','')
+   track.className='roadLine121';track.setAttribute('aria-hidden','true')
+   track.innerHTML='<svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="'+curve+'" vector-effect="non-scaling-stroke"/><path d="'+curve+'" vector-effect="non-scaling-stroke"/></svg>'
+   for(const row of rows.slice(i,i+2)){
+    const pin=button('',()=>enter(row),pair)
+    pin.className='roadPin121'
+    if(row.mine)pin.dataset.mine='yes'
+    const owner=row.mine?(world?'Твій світ':'Твоє королівство'):row.owner
+    pin.setAttribute('aria-label',row.name+' · '+owner+' · Перейти')
+    crest121(pin,row.sigil,kind)
+    const plate=add(pin,'span','')
+    plate.className='roadName121'
+    add(plate,'b',row.name)
+    add(plate,'small',owner)
+   }
+  }
+  return map
+ }
+ // Travel and government are views of shared records. Browser drafts never alter hero state.
+ async function realms121(kind='kingdom',back=home){
+  const crests=['Корона','Сонце','Місяць','Зоря','Вежа','Крила']
+  const climates=['Сонячні долини','Кам’яні гори','Зоряні острови']
+  const laws=['Вільне поселення','Ремісничі цехи','Вільна торгівля']
+  const bonuses=['+4 жителі','+2 матеріали','+2 матеріали за караван']
+  const rules=['+6 жителів','+3 матеріали','+2 матеріали за караван']
+  const nations=races.map(id=>t(id)),regions=cities.map(c=>c[+L.value])
+  const room=(parent,cls,tag='div',label='')=>{
+   const el=add(parent,tag,label);el.className=cls;return el
+  }
+  const info=(p,label)=>room(p,'note121','small',label)
+  const group=p=>room(p,'block121')
+  const panel=(heading,goBack)=>{
+   page(heading,goBack)
+   return room(body,'realms121')
+  }
+  const btn=(parent,label,action,fn,primary=false)=>{
+   const el=button(label,async()=>{
+    try{await fn()}catch(e){box.scrollTop=0;throw e}
+   },parent)
+   el.dataset.action121=action
+   el.className='action121'+(primary?' primary121':'')
+   return el
+  }
+  function field(p,label,key,example){
+   const el=add(add(p,'label',label),'input','')
+   el.type='text';el.maxLength=28;el.placeholder=example;el.autocomplete='off'
+   el.dataset.field121=key
+   return el
+  }
+  function select(p,label,key,items,start){
+   const el=add(add(p,'label',label),'select','')
+   el.dataset.field121=key
+   items.forEach((name,i)=>{add(el,'option',name).value=String(i)})
+   el.value=String(start)
+   return el
+  }
+  function setting(p,heading,key,names,extras,initial){
+   const el=select(p,heading,key,names,initial),note=info(p,'')
+   el.onchange=()=>{note.textContent=extras[+el.value]+(+el.value===2?'.':' під час розвитку міста.')}
+   el.onchange()
+   return el
+  }
+  function checked(el){
+   const value=el.value.trim().replace(/ +/g,' ')
+   if(!/^[a-zA-ZА-Яа-яІіЇїЄєҐґŁłĄąĆćĘęŃńÓóŚśŹźŻżÄäÖöÜüß][a-zA-ZА-Яа-яІіЇїЄєҐґŁłĄąĆćĘęŃńÓóŚśŹźŻżÄäÖöÜüß0-9 ’ʼ'\-]{2,27}$/.test(value)){
+    el.focus?.()
+    throw Error('Почни назву з літери. Дозволено 3–28 символів, цифри, пробіли, дефіс і апостроф.')
+   }
+   return value
+  }
+  function cover(root,row,race){
+   const plate=room(root,'banner121')
+   if(art){
+    const [image,size,point]=homeScene118(race,row.kind==='world'?29:17)
+    const scene=room(plate,'scene121')
+    scene.style.backgroundImage=image;scene.style.backgroundPosition=point;scene.style.backgroundSize=size
+   }
+   crest121(plate,row.sigil,row.kind)
+   const title=room(plate,'caption121')
+   add(title,'b',row.name)
+   add(title,'small',row.owner+(row.mine?' · це ти':'')+(row.personal?' · особиста пригода':''))
+   if(row.empire)add(title,'small','Імперія «'+row.empire+'»')
+  }
+  function stats(p,pairs){
+   const line=room(p,'stats121')
+   for(const [name,value] of pairs){
+    const col=add(line,'div','')
+    add(col,'b',String(value));add(col,'small',name)
+   }
+  }
+  async function browse(type,offset=0,q=''){
+   const world=type==='world',need=world?200:30
+   const reload=()=>browse(type,offset,q)
+   let d
+   try{d=await lands121('list',{kind:type,offset,q})}
+   catch(e){
+    if(!box.open)return
+    const root=panel('Карта володінь',back)
+    info(root,e.message);btn(root,'Спробувати ще раз','retry',reload)
+    return
+   }
+   if(!box.open)return
+   const root=panel('Карта володінь',back),tabs=room(root,'tabs121')
+   for(const [k,name] of [['kingdom','Королівства'],['world','Світи богів']]){
+    const b=btn(tabs,name,'list',()=>browse(k))
+    b.setAttribute('aria-pressed',String(k===type))
+   }
+   const mine=d.mine.find(x=>x.kind===type)
+   const visit=async(row,op='enter')=>detail(await lands121(op,{id:row.id}),reload)
+   if(mine)btn(root,(world?'Мій світ · ':'Моє королівство · ')+mine.name,'view',()=>visit(mine,'view'),true)
+   else if(d.wins>=need)btn(root,world?'Створити світ':'Заснувати королівство','create',()=>charter(d,type,reload),true)
+   else info(root,(world?'Створення світу · Бог':'Власне королівство · Король')+' · '+d.wins+'/'+need+' перемог над драконами. Відвідувати землі інших можна вже зараз.')
+   if(d.residence)btn(root,'Моя оселя · '+d.residence.city+' · '+d.residence.name,'residence',()=>visit(d.residence))
+   if(d.rows.length||q||offset){
+    const bar=room(root,'find121')
+    const search=add(bar,'input','')
+    search.type='search';search.autocomplete='off';search.placeholder='Назва або власник';search.maxLength=28
+    search.dataset.field121='q';search.setAttribute('aria-label','Пошук за назвою або власником');search.value=q
+    const run=btn(bar,'Знайти','find',()=>browse(type,0,search.value.trim()))
+    search.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();run.click()}}
+    if(q)btn(root,'Скинути пошук','reset',()=>browse(type))
+   }
+   if(d.rows.length){
+    info(root,world?'Обери портал на карті. Візит не витрачає ходів.':'Обери герб, щоб відвідати країну без витрат ходів.')
+    atlas121(root,d.rows,type,visit)
+   }else{
+    const empty=room(root,'empty121')
+    crest121(empty,world?3:0,type)
+    add(empty,'b',q?'Нічого не знайдено':offset?'Карта змінилася':world?'Перший портал ще не відкрився':'На карті ще немає королівств')
+    if(!q&&!offset)info(empty,world?'Тут з’являться світи, які створять гравці.':'Тут з’являться королівства, які заснують гравці.')
+   }
+   if(offset||d.more){
+    const nav=room(root,'tabs121')
+    if(offset)btn(nav,'‹ Попередні','prev',()=>browse(type,Math.max(0,offset-6),q))
+    if(d.more)btn(nav,'Далі ›','next',()=>browse(type,offset+6,q))
+   }
+   btn(root,'Оновити карту','refresh',reload)
+  }
+  function charter(d,type,goBack){
+   const world=type==='world',title=world?'Створити світ':'Заснувати королівство'
+   const root=panel(world?'Новий світ':'Нове королівство',goBack)
+   info(root,'Назву та столицю буде видно всім. '+(world?'Можна створити один світ.':'Можна заснувати одне королівство.'))
+   const basic=group(root)
+   const name=field(basic,world?'Назва світу':'Назва королівства','name',world?'Зоряне море':'Долина воронів')
+   const capital=field(basic,'Столиця','capital',world?'Срібна Брама':'Темний Край')
+   info(basic,'3–28 символів. Почни з літери.')
+   const race=select(basic,'Народ столиці','race',nations,d.race)
+   const heraldry=group(root)
+   add(heraldry,'b',world?'Знак світу':'Герб')
+   const picker=room(heraldry,'sigils121')
+   let sigil=world?3:0
+   const pick=i=>{
+    sigil=i
+    Array.from(picker.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+   }
+   crests.forEach((label,i)=>{
+    const b=btn(picker,'','sigil',()=>pick(i))
+    b.dataset.sigil=String(i);b.setAttribute('aria-label',label)
+    crest121(b,i,type);add(b,'span',label)
+   })
+   pick(sigil)
+   const rulesBox=group(root)
+   const origin=select(rulesBox,world?'Портал з міста':'Дорога з міста','home',regions,s.zone)
+   let nature
+   if(world||d.wins>=100)nature=setting(rulesBox,'Природа','nature',climates,bonuses,+origin.value%3)
+   else{
+    const climate=info(rulesBox,'')
+    origin.onchange=()=>{const n=+origin.value%3;climate.textContent=climates[n]+' · '+bonuses[n]+'. Після 100 перемог зможеш змінити природу.'}
+    origin.onchange()
+   }
+   const law=setting(rulesBox,'Перший закон','law',laws,rules,0)
+   btn(root,title,'found',async()=>{
+    const data={kind:type,name:checked(name),capital:checked(capital),home:+origin.value,sigil,nature:nature?+nature.value:+origin.value%3,law:+law.value,race:+race.value}
+    if(!window.confirm(title+' «'+data.name+'»?\nСтолиця · '+data.capital+'\n'+nations[data.race]+' · '+crests[sigil]+'\n'+regions[data.home]+' · '+climates[data.nature]+'\n'+laws[data.law]))return
+    const result=await lands121('create',data)
+    detail(result,()=>browse(type),'town',1,'На карті відкрито '+(world?'новий світ!':'нове королівство!'))
+   },true)
+  }
+  function detail(d,goBack,section='town',slot=0,notice=''){
+   if(!box.open)return
+   const r=d.realm,world=r.kind==='world'
+   const root=panel(world?'Світ бога':'Королівство',goBack)
+   cover(root,r,r.towns[0].race)
+   if(notice)room(root,'success121','small',notice)
+   stats(root,[['Жителі',r.residents],['Матеріали',r.stock],['Гравці',r.subjects]])
+   const pending=r.mine&&r.ties.some(t=>!t.accepted&&!t.outgoing)
+   const tabs=room(root,'tabs121')
+   for(const [id,title] of [['town','Міста'],['rule',r.mine?'Керування':'Візит'],['ties','Зв’язки']]){
+    const b=btn(tabs,title,'section',()=>detail(d,goBack,id,slot))
+    b.dataset.section121=id;b.setAttribute('aria-pressed',String(id===section))
+    if(id==='ties'&&pending)b.className+=' dot121'
+   }
+   const visit=async id=>detail(await lands121('enter',{id}),refresh)
+   const refresh=async()=>detail(await lands121('view',{id:r.id}),goBack,section,slot)
+   async function act(op,data,message,next=section,target=slot){
+    const updated=await lands121(op,{id:r.id,rev:r.rev,day:d.day,...data})
+    detail(updated,goBack,next,target,message)
+   }
+   if(section==='town'){
+    const dest=slot||(r.reserved?d.residence?.slot:1)||1
+    const resident=d.residence
+    const population=10+(r.nature===0?4:0)+(r.law===0?6:0)
+    const stock=r.cities*5+(r.nature===1?2:0)+(r.law===1?3:0)
+    info(root,(r.mine?'Раз на добу обери одне місто для розвитку.':'Відкрий місто, щоб допомогти або оселитися.')+' '+(world?'Портал':'Дорога')+' · '+regions[r.home]+'.')
+    for(const town of r.towns){
+     const here=resident?.id===r.id&&resident.slot===town.slot
+     const card=room(root,'town121','details')
+     card.setAttribute('name','visiting121');card.open=town.slot===dest
+     const summary=add(card,'summary','')
+     add(summary,'b',town.name)
+     add(summary,'small',(town.slot===1?'Столиця · ':'')+nations[town.race]+' · '+town.pop+' жит.'+(here?' · тут живеш':''))
+     const area=room(card,'townBody121')
+     info(area,'Гравців у місті · '+town.subjects)
+     if(r.mine){
+      if(r.collected)info(area,'Сьогодні одне з міст уже отримало підтримку. Наступний розвиток завтра.')
+      else{
+       info(area,'Приріст міста +'+population+' · матеріали +'+stock)
+       btn(area,'Розвинути місто','develop',()=>act('develop',{slot:town.slot},'«'+town.name+'» · жителі +'+population+', матеріали +'+stock+'.','town',town.slot),true)
+      }
+     }else{
+      if(!r.worked)btn(area,'Допомогти місту · +2 жителі','help',()=>act('help',{slot:town.slot},'«'+town.name+'» · жителі +2, матеріали +2.','town',town.slot),true)
+      else info(area,'Дякуємо за допомогу. Повертайся завтра.')
+      if(here)btn(area,'Покинути місто','leave',()=>window.confirm('Залишити оселю в місті «'+town.name+'»?')&&act('leave',{residence:resident.id},'Ти більше не мешкаєш у місті «'+town.name+'».','town',town.slot))
+      else btn(area,'Оселитися тут','settle',()=>{
+       const move=resident?'\nТи залишиш попередню оселю · '+resident.city+' («'+resident.name+'»).':'\nМожна мешкати тільки в одному місті гравців.'
+       if(window.confirm('Оселитися в місті «'+town.name+'»?'+move))return act('settle',{slot:town.slot,residence:resident?.id||0},'Твоя нова оселя · '+town.name+'.','town',town.slot)
+      })
+     }
+    }
+    if(r.mine&&r.cities<(world?5:3))btn(root,'Нове місто · 10 матеріалів','build',()=>detail(d,goBack,'rule',slot))
+   }else if(section==='rule'){
+    info(root,(world?'Портал':'Дорога')+' · '+regions[r.home]+' · гостей за весь час '+r.visitors)
+    if(r.mine){
+     const card=group(root)
+     const limit=world?5:3
+     add(card,'b','Міста · '+r.cities+' з '+limit)
+     if(r.cities>=limit)info(card,'Усі міста засновано.')
+     else if(r.stock<10)info(card,'Для наступного міста потрібно ще '+(10-r.stock)+' матеріалів. Розвивай міста або відправляй каравани.')
+     else{
+      const name=field(card,'Назва міста','town','Тихий Берег')
+      const race=select(card,'Народ міста','race',nations,d.race)
+      btn(card,'Заснувати місто · 10 матеріалів','town',()=>{
+       const title=checked(name)
+       if(window.confirm('Заснувати «'+title+'» за 10 матеріалів?\nПерші жителі · 10. Народ · '+nations[+race.value]+'.'))return act('town',{name:title,race:+race.value},'Засновано місто «'+title+'».','town',r.cities+1)
+      },true)
+     }
+    }
+    const settings=group(root)
+    if(r.mine&&!r.changed){
+     const law=setting(settings,'Закон','law',laws,rules,r.law)
+     const nature=d.wins>=100?setting(settings,'Природа','nature',climates,bonuses,r.nature):null
+     if(!nature)info(settings,climates[r.nature]+' · '+bonuses[r.nature]+'. Зміна природи після 100 перемог.')
+     btn(settings,'Затвердити зміни','edit',()=>{
+      const a=+law.value,b=nature?+nature.value:r.nature
+      if(r.law===a&&r.nature===b)throw Error('Спершу зміни вибір.')
+      if(window.confirm('Затвердити зміни?\n'+laws[a]+' · '+climates[b]+'\nНаступна зміна буде можлива завтра.'))return act('edit',{law:a,nature:b},'Зміни набули чинності.')
+     })
+    }else{
+     add(settings,'b',laws[r.law]);info(settings,rules[r.law])
+     add(settings,'b',climates[r.nature]);info(settings,bonuses[r.nature])
+     if(r.mine)info(settings,'Наступні зміни будуть доступні завтра.')
+     else info(settings,'Візит не змінює твого поточного міста в Драконії. Для поселення обери місто на вкладці «Міста».')
+    }
+    btn(root,'Зв’язки з іншими землями','network',()=>detail(d,goBack,'ties',slot))
+   }else{
+    const relation=k=>k==='empire'?'Імперія':'Союз'
+    const plan=(p,label,actionId,prompt,op,args,message)=>btn(p,label,actionId,()=>window.confirm(prompt)&&act(op,args,message))
+    if(r.mine){
+     if(!r.ties.length)info(root,'Ще немає домовленостей. Відвідай інші землі на карті, щоб запропонувати союз або відправити караван.')
+     for(const tie of r.ties){
+      const card=group(root)
+      const mode=tie.accepted?'угоду укладено':tie.outgoing?'запрошення надіслано':'нове запрошення'
+      add(card,'b',tie.name)
+      info(card,relation(tie.kind)+' · '+mode)
+      if(!tie.accepted&&!tie.outgoing){
+       const detail=tie.kind==='empire'?'Увійти до імперії «'+tie.name+'»? Ти збережеш своє королівство.':'Укласти союз з «'+tie.name+'»?'
+       plan(card,'Прийняти запрошення','accept',detail,'accept',{tie:tie.id},'Угоду укладено.')
+      }
+      const cancel=tie.accepted?(tie.kind==='empire'?'Вийти з імперії':'Розірвати союз'):tie.outgoing?'Відкликати запрошення':'Відхилити запрошення'
+      btn(card,'Відвідати','visit',()=>visit(tie.other))
+      plan(card,cancel,'end',cancel+' · '+tie.name+'?','end',{tie:tie.id},'Зв’язок завершено.')
+     }
+     if(!world&&d.wins<35)info(root,'Після 35 перемог імператор може запрошувати королівства до імперії.')
+     btn(root,'Знайти землі на карті','map',()=>browse(r.kind))
+    }else if(!d.mine.length){
+     info(root,'Каравани та союзи відкриються, коли матимеш власну державу. Зараз можна допомогти місцевим або оселитися в місті.')
+     btn(root,'Перейти до міст','towns',()=>detail(d,goBack,'town',slot))
+    }else{
+     info(root,'Кожне твоє володіння може відправити один караван за добу. Обидві сторони одержують матеріали.')
+     for(const own of d.mine){
+      const card=group(root),tie=r.ties.find(t=>t.other===own.id)
+      add(card,'b','Звідки · '+own.name)
+      const amount=x=>3+(x.law===2?2:0)+(x.nature===2?2:0)+(tie?.accepted?2:0)
+      if(own.caravan)info(card,'Сьогодні караван уже вирушив.')
+      else plan(card,'Відправити караван · +'+amount(own),'trade','Караван із «'+own.name+'» до «'+r.name+'»?\nМатеріали · тобі +'+amount(own)+', їм +'+amount(r)+'.','trade',{from:own.id},'Караван прибув. Матеріали +'+amount(own)+'.')
+      if(tie){
+       info(card,relation(tie.kind)+(tie.accepted?' · +2 до обміну':tie.outgoing?' · тобі надійшло запрошення':' · запрошення надіслано'))
+       btn(card,'Перейти до угоди','agreement',async()=>detail(await lands121('view',{id:own.id}),refresh,'ties'))
+      }else{
+       plan(card,'Запропонувати союз','alliance','Запропонувати союз між «'+own.name+'» та «'+r.name+'»? Обмін принесе обом на 2 матеріали більше.','offer',{from:own.id,kind:'alliance'},'Пропозицію союзу надіслано.')
+       if(!world&&own.kind==='kingdom'&&d.wins>=35&&!r.empire&&(!own.empire||own.empire===own.name)){
+        plan(card,'Запросити до імперії','empire','Запросити «'+r.name+'» до імперії «'+own.name+'»? Обидва правителі збережуть свої землі.','offer',{from:own.id,kind:'empire'},'Запрошення до імперії надіслано.')
+       }
+      }
+     }
+    }
+   }
+   btn(root,'Оновити','refresh',refresh)
+  }
+  return browse(kind)
+ }
+
  const rooms70={world:'Загальний',city:'Місто',trade:'Торгівля',help:'Допомога'}
  const speech=(op,arg)=>rpc('chat/'+op,arg)
  let panel70=null,timer70=null,drafts70={},selected70='world'

@@ -4,6 +4,7 @@ const src=fs.readFileSync(__dirname+'/../game.html','utf8').split('<script>')[1]
 const stub=JSON.parse(fs.readFileSync(__dirname+'/../test.cjs','utf8').match(/^const stub=(.*)$/m)[1])
 async function flow(){
  E.prototype.querySelector=function(){return fields()[0]}
+ E.prototype.setAttribute=function(n,v){this[n]=v}
  E.prototype.checkValidity=()=>true
  E.prototype.isConnected=true
  E.prototype.showModal=function(){this.open=true}
@@ -27,6 +28,13 @@ async function flow(){
   count++
   const {op,arg}=JSON.parse(o.body)
   const reply=(v,ok=true)=>({ok,json:async()=>v})
+  if(url.endsWith('/rpc/roads_realms121')){
+   assert.equal(o.headers.Authorization,'Bearer only-memory')
+   assert.equal(op,'list')
+   assert(['kingdom','world'].includes(arg.kind))
+   assert.deepEqual(arg,{kind:arg.kind,offset:0,q:''})
+   return reply({me:7,wins:0,personal:true,race:0,mine:[],rows:[],day:'2026-12-25',more:false,residence:null})
+  }
   if(url.endsWith('/rpc/roads_trade114')){
    assert.equal(o.headers.Authorization,'Bearer only-memory')
    const d=merchant
@@ -160,6 +168,19 @@ async function flow(){
   await el.onclick()
  }
  syncSquare67=online67()
+ const lastPlace121=s.place,turns121=s.turns
+ s.place='travel'
+ render()
+ const entry121=Array.from(actions.children).find(el=>el.dataset.id==='realms121')
+ assert(entry121)
+ assert(![...commands79().values()].includes(entry121))
+ await entry121.onclick()
+ assert(all().some(el=>el.textContent==='Увійти у гру'))
+ assert.equal(count,0)
+ assert.equal(s.turns,turns121)
+ $('net67').close()
+ s.place=lastPlace121
+ render()
  await innDirectory119()
  assert(all().some(el=>el.textContent==='Увійти у гру'))
  assert.equal(count,0)
@@ -170,6 +191,13 @@ async function flow(){
  fields()[0].value='test@example.invalid';fields()[1].value='dummy1234'
  await tap('Увійти');fields()[0].value='Крук';await tap('Вийти на площу онлайн')
  L.value=1;s.sex70=1;render();await tap('Обрати · Герой із пристрою');assert(main,$('status67').textContent);await new Promise(resolve=>require('timers').setImmediate(resolve));syncSquare67()
+ await tap('Королівства й світи')
+ assert(all().some(el=>el.textContent==='На карті ще немає королівств'),$('status67').textContent)
+ assert(!all().some(el=>el.dataset.action121==='create'))
+ await tap('Світи богів')
+ assert(all().some(el=>el.textContent==='Перший портал ще не відкрився'))
+ assert(!all().some(el=>el.dataset.action121==='create'))
+ await tap('‹ Назад')
  await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
  await tap('‹ Назад')
  await tap("‹ Назад")

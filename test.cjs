@@ -3177,6 +3177,7 @@ test(function handbook119(){
   assert.equal(before,JSON.stringify(s))
   const matches=(q,id)=>assert(guideFind119(all,q).some(([key])=>key===id),q+' → '+id)
   matches('здоров\'я','rest');matches('ГІЛЬДІЇ','guild');matches('біржа','exchange')
+  matches('королівство','rulers121');matches('власний світ','divine121')
   matches('заснувати таверну','owner');matches('ходи','turns');matches('фортеця','homeold')
   assert.equal(guideFind119(all,'абвяґпф').length,0)
  }
@@ -3185,6 +3186,6 @@ test(function handbook119(){
  s.place='leisure';s.room='seals';assert.equal(guideContext119(),'guild')
  s.e={};assert.equal(guideContext119(),'fight')
  s.dead=true;assert.equal(guideContext119(),'death')
- for(const [page,expected] of [['Таверни гравців','inn'],['Біржа п’яти міст','exchange'],['Що купити?','lots'],['Склад','transfer'],['Аукціон печаток','auction'],['Один герой для акаунта','choice']])assert.equal(guideContext119(page),expected)
+ for(const [page,expected] of [['Карта володінь','rulers121'],['Світи богів','divine121'],['Таверни гравців','inn'],['Біржа п’яти міст','exchange'],['Що купити?','lots'],['Склад','transfer'],['Аукціон печаток','auction'],['Один герой для акаунта','choice']])assert.equal(guideContext119(page),expected)
  console.log('PASS handbook topics, context, search, read-only hero state')
 })
