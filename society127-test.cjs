@@ -11,6 +11,7 @@ function part(a,b){
 const section=part(' function add(parent,tag,value){',' function clear(){')+
  part(' async function open(fn){',' let pending79=')+part(' const realm100=',' function home(){')
 const run=async function(){
+ const flight129=null,links129=[]
  E.prototype.isConnected=true
  E.prototype.showModal=function(){this.open=true}
  E.prototype.close=function(){this.open=false}

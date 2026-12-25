@@ -4,7 +4,23 @@ else if(input.approved127)normalizeGoods127()
 else{ s.sex70=0;render() }
 const cmd79=input.cmd
 function invalid79(){throw Error('invalid action')}
-if(cmd79){
+// Replay short routes through real, enabled controls from the locked save.
+// No action, confirmation, arbitrary destination or client-supplied state
+// is legal inside a route. At most one final gameplay command is accepted.
+if(input.via){
+ if(!previous||!Array.isArray(input.via)||!input.via.length||input.via.length>6)invalid79()
+ for(const key of input.via){
+  if(typeof key!=='string'||key.length>64||editor79||$('fields').open||$('tabletop').open||$('personal').open||$('create70').open)invalid79()
+  const root=key.split('/')[0]
+  if(!roots79.includes(root))invalid79()
+  const link=commands79(root).get(key)
+  if(!link129(key,link))invalid79()
+  link.onclick()
+ }
+}
+if(cmd79==='navigate129'){
+ if(!input.via)invalid79()
+}else if(cmd79){
  if(cmd79==='identity'){
   const {sex,r,c,name}=input.identity||{}
   // Editors before 1.23 see an Elir as human. Only a current editor can
@@ -34,7 +50,7 @@ if(cmd79){
     el.value=v;el.oninput?.();el.onchange?.()
    })
   }
-  const el=commands79().get(cmd79)
+  const el=commands79(root).get(cmd79)
   if(!el)invalid79()
   if(!['fields','tabletop','personal'].includes(root)){
    for(const id of ['fields','tabletop','personal'])$(id).close()

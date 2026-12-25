@@ -19,8 +19,10 @@ const art={
  put:(path,response)=>{content.set(path,response);paths.push(path)},
  delete:req=>content.delete(urlOf(req).pathname)
 }
-const caches={open:async id=>id==='draconia-art-v1'?art:cache,keys:async()=>[]}
-const fetch=async path=>{
+let opens=0
+const caches={open:async id=>{opens++;return id==='draconia-art-v1'?art:cache},keys:async()=>[]}
+const fetch=async (path,init)=>{
+ assert.equal(init.priority,'low')
  missing++
  return new Response(invalid?'bad asset':fs.readFileSync('dist/site'+path))
 }
@@ -34,6 +36,8 @@ async function test(){
  const [sample]=pictures
  const getArt=()=>new Promise(resolve=>handlers.fetch({request:{url:origin+sample,method:'GET'},respondWith:resolve}))
  assert.equal(await getArt(),content.get(sample))
+ assert.equal(await getArt(),content.get(sample))
+ assert.equal(opens,2)
  missing=0
  await install()
  assert.equal(missing,0)

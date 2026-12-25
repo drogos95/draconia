@@ -12,6 +12,7 @@ const helpers=part(' function add(parent,tag,value){',' function clear(){')+
  part(' async function open(fn){',' let pending79=')+
  part(' let resting126=',' // One folded headline')
 const test=async function(){
+ const flight129=null,links129=[]
  E.prototype.isConnected=true
  const body=new E(),out=new E(),$=document.getElementById,box={open:false,showModal(){this.open=true},close(){this.open=false}}
  const me={id:7},guard79={rev:20},main176={source:'campaign'}

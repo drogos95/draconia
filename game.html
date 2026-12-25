@@ -1,7 +1,7 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.26.1</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.27.0</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5;backdrop-filter:blur(12px)}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
+header,footer{background:color-mix(in srgb,var(--base140) 96.9%,transparent);z-index:5}header{position:sticky;top:0;border-bottom:1px solid color-mix(in srgb,var(--edge140) 25.9%,transparent);padding-top:env(safe-area-inset-top)}
 .brand,#hud,.line,footer,.row{display:flex;align-items:center;justify-content:space-between}
 .brand{padding:1px 12px;color:var(--edge140);font:bold 19px Georgia;letter-spacing:3px}.brand span{display:flex;align-items:center;gap:9px}.brand svg{width:26px;height:26px}svg{vertical-align:middle}button,select{border:1px solid var(--high140);background:linear-gradient(120deg,var(--mid140),var(--mid140));border-radius:10px;color:inherit;font:inherit;cursor:pointer;min-height:46px;padding:10px;overflow-wrap:anywhere;touch-action:manipulation}button:hover:not(:disabled),.on{background:var(--high140);border-color:var(--edge140)}button:active:not(:disabled){transform:scale(.98)}button:disabled{opacity:.55;cursor:default}.plain,footer button{background:none;border:0;color:#bdc9bf;padding:4px;min-width:44px}
 #hud{padding:0 17px 10px;font:bold 14px system-ui;font-variant-numeric:tabular-nums}#hud span{display:flex;gap:5px;align-items:center}#hud svg{width:17px;height:17px;color:var(--edge140)}#hud span:first-child svg{color:#ef8a79}#hud span:nth-child(3) svg{color:#94c6b3}
@@ -1353,13 +1353,6 @@ html[data-race140] #actions .chart .pin.current span{border-color:var(--edge140)
 html[data-race140] #actions .chart .pin.selected span{background:var(--high140);color:#fff9ee}
 #net67 .initial176{display:grid;place-items:center;font:bold 16px Georgia;color:var(--glint140)}
 #pin79:not([hidden]){color:var(--glint140)}
-#actions [data-view176]{cursor:zoom-in}
-#view176{width:min(94vw,410px);padding:16px;text-align:center;border-radius:18px}
-#view176 h3{color:var(--glint140);margin:6px 0 12px}
-#view176 .compare176{display:flex;align-items:center;justify-content:space-evenly;background:radial-gradient(var(--high140),var(--base140));border-radius:12px;overflow:hidden}
-#view176 .compare176 .icon173{height:clamp(125px,40vw,185px);max-width:none}
-#view176 .compare176 .person16{height:min(49vw,216px);max-width:none;transform:none}
-#view176 button{margin-top:12px;width:100%}
 #main64 #actions .market170{padding:0 12px;background:var(--surface);border:1px solid var(--line72);border-radius:14px;min-width:0}
 #actions .market170 summary{color:var(--glint140);padding:13px 0;cursor:pointer;font-weight:650}
 #actions .market170 small{display:block;font:400 13px/1.45 system-ui;color:var(--muted);margin-top:3px}
@@ -1439,8 +1432,6 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 .doll.stage72 .bearer166{left:50%;max-height:calc(94cqw * var(--fit110))}
 #actions .profile .stage72:has(.slot180) .bearer166{max-height:calc((100cqw - 2 * clamp(44px,14cqw,56px) - 22px) * var(--fit110))}
 #actions .thumb .person16{height:min(56px,calc(46px / var(--ratio71)))}
-#view176 .compare176 .person16{height:min(52vw,222px,calc(min(46vw,232px) / var(--ratio71)))}
-#view176 .compare176 .icon173{height:min(32vw,162px)}
 .icon173[data-item^="2-"]>.detail182{filter:none;mask-image:linear-gradient(transparent,#000 16%)}
 .icon173[data-item^="0-"]>.detail182{filter:none;mask-image:linear-gradient(transparent,#000 11%)}
 .icon173[data-item^="1-"]>.detail182{filter:none;mask-image:linear-gradient(#000 65%,transparent 84%)}
@@ -1503,7 +1494,6 @@ html[data-race140] #actions .chart .pin.selected span{background:var(--high140);
 #main64[data-page74=bag] #innTabs74:not([hidden]):has(button:nth-child(3)){grid-template-columns:1.48fr 1fr 1fr}
 #main64[data-page74=bag] #innTabs74 button:last-child:nth-child(3){grid-column:auto}
 #main64[data-page74=bag] #innTabs74 button{overflow-wrap:anywhere}
-#main64[data-page74=bag] #actions .gear140:focus-visible{outline:2px solid var(--glint140);outline-offset:2px}
 #main64[data-page74=bag] #actions .kit180 .from116{display:inline-block;font:550 13px/1.25 system-ui;color:var(--edge140);margin-inline-start:10px}
 #main64[data-page74=bag] #actions .kit180:not([open]) summary small+small{display:none}
 #main64[data-page74=bag] #actions .kit180 .piece180{align-items:flex-start;padding:13px 0}
@@ -2069,6 +2059,15 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 #main64 #actions .enter127{font-size:15px;line-height:1.3;min-width:0;min-height:46px}
 #main64 #actions .village127 progress{width:100%}
 #tabletop .tales127 button{display:block;width:100%;white-space:normal;text-align:left;padding:10px 12px}
+
+/* Shared transparent healing vial, no extra request per item. */
+.vial129{display:inline-block;width:36px;height:36px;flex:none;background:url(@@dc8d06843f2b3242556edddffafef7c4104a0e52a8a3c6ef380469585042adf3.webp@@) center/contain no-repeat;vertical-align:middle;pointer-events:none}
+#actions .thumb .vial129{width:43px;height:49px}
+#actions .line .vial129{margin-inline-end:8px}
+#actions [data-id=potion]>.vial129,#actions [data-id=distill]>.vial129{margin-inline-end:8px}
+#main64[data-page74=bag] #actions .line:has(.vial129){align-items:center}
+#main64[data-page74=bag] #actions .line>span:has(.vial129){display:flex;align-items:center}
+#main64[data-page74=bag] #actions .line:has(.vial129)>b{white-space:nowrap}
 </style>
 
 <svg id="silhouettes125" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -2080,7 +2079,7 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.26.1</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.27.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2108,9 +2107,20 @@ function nodes79(root){
  walk(root==='footer'?document.querySelector('footer'):$(root))
  return list
 }
-function commands79(){
+// Only navigation that has a server equivalent may be previewed. A button
+// with the same name in a different screen (e.g. a shop purchase) is not a link.
+function link129(key,el){
+ if(!el||el.disabled||el.dataset.city114||s.e||s.dead||moving)return false
+ if(/^(footer\/(hero|square|bag|crew|travel)|back\/-|path62\/saga)\/0$/.test(key))return true
+ if(s.place==='travel'&&/^actions\/-\/[0-4]$/.test(key)&&el.dataset.pin129===key.at(-1))return true
+ if(/^innTabs74\/-\/[012]$/.test(key))return !!(el.dataset.bag77||el.dataset.tab74)
+ if(/^hub64\/(hero|bag|crew|tavern|yard|banking|trade|market|forge|wild|estate|tasks|project|wagon|leisure|fair|route128)\/0$/.test(key))return el.className==='row'
+ if(/^actions\/(estateGather127|estateStock127)\/0$/.test(key))return true
+ return el.className==='row'&&/^actions\/(travel|tavern|yard|wild|square|market|saga|ring|seals|starShop|estate|domain113|land|guideContinue|innOffice|cargo74|forge|banking|fair|toAccessories127)\/[0-9]$/.test(key)
+}
+function commands79(only){
  const map=new Map()
- for(const root of roots79){
+ for(const root of only?[only]:roots79){
   if(['fields','tabletop','personal'].includes(root)&&!$(root).open)continue
   const counts=new Map()
   for(const el of nodes79(root)){
@@ -2134,7 +2144,6 @@ function unpack79(data){
  for(const key of ['fields','personal','tabletop','create70'])if($(key).open)$(key).close()
  trail.splice(0,trail.length,...v.trail)
  ;({navGroup,editingPath,open78,log60,expanded60,target,visiting,reply,playing,rumorIndex,gateOpen,clanOpen,affairOpen66,projectOpen64,bookOpen64,tavern74,office74,innZone74,bagPage77,openBed,richSeed,barnOpen,priceOrigin,pricesOpen,priceHere,wagonOpen,wagonTarget,wagonQty,wagonGuard,wagonOrigin,pubExpanded,ledger60,festOpen,confirm55,familyOpen,naming,draft56,residentPage,residentIndex,wrong54,journal,table79,editor79}=v)
- footerKey63=hudKey63=timeKey63=''
  render()
  if(v.fields&&s.property&&access64('farm'))fieldDialog(v.openBed)
  if(v.table){
@@ -3731,7 +3740,15 @@ scene34|Настало время испытания у наставника.|Ч
 scene35|Восточная стража указывает путь к пещере дракона.|Східна варта показує шлях до печери дракона.|The eastern guards point out the dragon’s cave.|Strażnicy wskazują drogę do smoczej jaskini.|Die Wachen weisen dir den Weg zur Drachenhöhle.
 scene36|В таверне тебя ждёт выручка.|У таверні на тебе чекає виторг.|Your tavern takings await.|W karczmie czeka utarg.|Im Gasthaus warten deine Einnahmen.`.split('\n')){const [k,...v]=str.split('|');D[k]=v}
 let target=null, moving=false, motion=storage.roadsMotion!=='off',lastScene=''
-const animate=()=>motion&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+let motionQuery129,matchMedia129
+function animate(){
+ if(!motion)return false
+ if(matchMedia129!==window.matchMedia){
+  matchMedia129=window.matchMedia
+  motionQuery129=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+ }
+ return !motionQuery129?.matches
+}
 $('motion').onclick=()=>{motion=!motion;storage.roadsMotion=motion?'on':'off';render()}
 const foes=['wolf','goblin','skeleton','ogre','rook','reed','ember','boss']
 function portrait(foe){
@@ -3820,9 +3837,9 @@ function blend61(){
  const next=bar.cloneNode(false)
  next.removeAttribute('id');next.classList.add('echo61');next.setAttribute('aria-hidden','true')
  snapshot61=next
- if(!previous)return
+ if(!previous||bar.classList?.contains?.('art')===false)return
  bar.prepend(previous)
- const anim=previous.animate([{opacity:1},{opacity:0}],{duration:340,easing:'cubic-bezier(.25,.55,.35,1)',fill:'forwards'})
+ const anim=previous.animate([{opacity:1},{opacity:0}],{duration:130,easing:'cubic-bezier(.25,.55,.35,1)',fill:'forwards'})
  fade61=anim
  anim.onfinish=anim.oncancel=()=>{previous.remove();if(fade61===anim)fade61=null}
 }
@@ -3873,7 +3890,7 @@ function scenic(){
  theme116('class116',s.c)
  theme116('trail116',s.place==='wild'&&!s.e&&!s.dead?'yes':'no')
  $('banner').dataset.panorama116=art&&!s.e&&!s.dead&&!s.room?(s.place==='square'?String(s.zone):s.place==='wild'?'5':''):''
- $('motion').textContent=(motion?'✓ ':'○ ')+t('motion')
+ label129('motion',(motion?'✓ ':'○ ')+t('motion'))
  theme116('art72',art?'yes':'no')
  theme116('motion',animate()?'yes':'no')
  if(s.place!=='travel')target=null
@@ -3923,6 +3940,7 @@ function drawMap(){
  if(art)pad.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${chosen?'<path stroke="#34261a" stroke-opacity=".85" stroke-width="1.4" fill="none" d="'+path+'"/><path class="trail" stroke="#ffdc87" stroke-width=".8" stroke-dasharray="1.8 1" fill="none" d="'+path+'"/>':''}</svg>`
  for(let i=0;i<5;i++){
  const a=document.createElement('button');a.className='pin'+(i===s.zone?' current':'')+(i===target?' selected':'')
+ a.dataset.pin129=String(i)
  a.style.setProperty('left',points[i][0]+'%');a.style.setProperty('top',points[i][1]+'%')
  a.innerHTML='<i></i><span>'+(!art&&i===s.zone?'● ':'')+t('n'+i)+'</span>'
  if(now65()?.z===i)a.dataset.age65='yes'
@@ -4178,7 +4196,7 @@ function directions(){
  const p=s.place,goal=s.beacons,local=goal===s.zone
  const box=$('trailTip')
  box.hidden=true;box.textContent='';box.onclick=null
- $('tips').textContent=(s.tipsOff?'○ ':'✓ ')+t('tips')
+ label129('tips',(s.tipsOff?'○ ':'✓ ')+t('tips'))
  $('tips').onclick=()=>{s.tipsOff=!s.tipsOff;render()}
  if(s.tipsOff||s.dead||visiting!==null)return
  const groups=p==='square'&&!s.e&&!s.dead?[$('path62'),actions]:[actions]
@@ -7216,7 +7234,7 @@ function trade62(){
 let audio62=null,sound62=storage.music62==='on',fault62=false
 function soundLabel62(){
  const el=$('sound62')
- el.textContent=(sound62?'✓ ':'○ ')+text62('sound')+(fault62?' · '+text62('unavailable'):'')
+ label129('sound62',(sound62?'✓ ':'○ ')+text62('sound')+(fault62?' · '+text62('unavailable'):''))
  el.setAttribute('aria-pressed',String(sound62))
 }
 function mix62(){
@@ -8081,7 +8099,6 @@ w2x|Иней|Іній|Rime|Szron|Raureif
 w3x|Клятва солнца|Клятва сонця|Sun oath|Przysięga słońca|Sonnenschwur
 w4x|Клык лавы|Чорний шип|Lava fang|Kieł lawy|Lavazahn
 w5x|Звезда рассвета|Зоря світанку|Dawnstar|Gwiazda świtu|Morgenstern
-tryon|Примерка|Примірка|Preview|Przymiarka|Anprobe
 wear|Надето|Одягнено|Equipped|Założone|Angelegt
 style|Сменить облик|Змінити вигляд|Use appearance|Zmień wygląd|Aussehen ändern
 resetLook|Вернуть свой вид|Повернути свій вигляд|End preview|Cofnij podgląd|Vorschau beenden
@@ -8641,7 +8658,7 @@ function bag(){
   tabs.push([key,label])
  }
  section('gear',words('Экипировка','Спорядження','Gear','Ekwipunek','Ausrüstung'),()=>{
-  const wornIcon=k=>art?'<i role="button" tabindex="0" aria-label="'+t('tryon')+' · '+gearName(k,dressed(k))+'" class="gear140" data-view176="'+k+'">'+sprite(k,dressed(k),s.r,s.sex70,rankIndex(),s.c,s.lineage121)+'</i>':''
+  const wornIcon=k=>art?'<i class="gear140" aria-hidden="true">'+sprite(k,dressed(k),s.r,s.sex70,rankIndex(),s.c,s.lineage121)+'</i>':''
   line(wornIcon('w')+'<span>'+gearName('w',dressed('w'))+gearNote113('w')+(extra183(6)?'<small class="gem184">'+extra183(6)+'</small>':'')+'</span>',t('weapon')+' +'+s.w*4)
   line(wornIcon('a')+'<span>'+gearName('a',dressed('a'))+gearNote113('a')+(extra183(7)?'<small class="gem184">'+extra183(7)+'</small>':'')+'</span>',t('defence')+' +'+s.a*2)
   kitPanel180()
@@ -8649,7 +8666,7 @@ function bag(){
  })
  section('stock',t('pantry'),()=>{
   line(t('magic'),s.m+' / 3')
-  if(!s.p||s.h>=max())line(t('potion')+' ×'+s.p,'+'+potionHP()+' HP')
+  if(!s.p||s.h>=max())line(vial129()+t('potion')+' ×'+s.p,'+'+potionHP()+' HP')
   b('potion',()=>{if(s.e)s.e.usedItem16=true;s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h>=max())
   row('market',t('buyPotion')+' · '+effects65().price+' ⬡')
   stores116()
@@ -11243,6 +11260,7 @@ function b(k,fn,disabled=false,extra=''){
  if(k.startsWith('lineage121_'))hint=skillOf(Number(k.split('_')[1]))
  if([classes[s.c],s.lineage121?'lineage121_'+s.lineage121:races[s.r],'attack'].includes(k)&&!(k==='attack'&&live115()))el.className='on'
  el.textContent=t(k)+extra;if(art&&k==='attack'){const g=k==='armor'?'a':'w',num=k==='attack'?dressed('w'):visual(s[g]+1);el.insertAdjacentHTML('afterbegin',sprite(g,num));}if(k==='shop'||k==='armor'){const key=k==='armor'?'a':'w',n=s[key]+1;hint=gearTitle(key,n)+' · +'+n*(key==='a'?2:4);if(locked(n)){disabled=true;hint+=' · '+tierLabel(n)}}if(hint)el.insertAdjacentHTML('beforeend','<small>'+hint+'</small>');el.disabled=disabled;el.hidden=!!disabled&&k!=='work'
+ if(art&&!disabled&&(k==='potion'||k==='distill'))el.insertAdjacentHTML('afterbegin',vial129())
  if(!disabled&&(k==='attack'||k==='fire'))response115(el,k==='fire')
  const owner=s.e,originPage=s.place,originCity=s.zone
  const originRoom=s.room,originDay=s.day
@@ -11310,6 +11328,10 @@ function tick(){
  if(forgeTimer63&&forgeTimer63.textContent!==left)forgeTimer63.textContent=left
 }
 document.addEventListener?.('visibilitychange',()=>{if(!document.hidden)tick()})
+function label129(id,text){
+ const el=$(id)
+ if(el.textContent!==text)el.textContent=text
+}
 function updateHud63(){
  const hp=s.h+'/'+max(),values=[hp,s.g,s.turns+'/'+turnCap164,s.l]
  const key=L.value+'|'+values.join('|')
@@ -11320,13 +11342,23 @@ function updateHud63(){
 }
 function updateFooter63(p,busy){
  const foot=document.querySelector('footer')
- foot.hidden=!!busy
+ if(foot.hidden!==!!busy)foot.hidden=!!busy
  if(busy)return
  const tabs=['hero','bag','crew','travel']
  const active=tabs.includes(p)?p:trail.slice().reverse().find(step=>tabs.includes(step.place))?.place||'square'
  const bag=!!(started()||s.p||s.grain||s.herbs),team=!!canTeam(),travel=!!canMap(),talent=!!pendingTalent()
- const key=[L.value,active,bag,team,travel,talent].join('/')
- if(footerKey63===key)return
+ // A page change only moves the highlight. Button handlers read current state.
+ const key=[L.value,bag,team,travel,talent].join('/')
+ if(footerKey63===key){
+  for(const a of foot.children){
+   const on=a.dataset.id===active
+   if(on===(a.className==='on'))continue
+   a.className=on?'on':''
+   if(on)a.setAttribute('aria-current','page')
+   else a.removeAttribute?.('aria-current')
+  }
+  return
+ }
  footerKey63=key
  foot.replaceChildren()
  for(const k of ['hero','square','bag','crew','travel']){
@@ -11359,11 +11391,11 @@ function render(){
  $('back').disabled=busy||p==='square';$('back').style.visibility=$('back').disabled?'hidden':'visible';$('back').onclick=previousPage
  for(let k of ['back','gear'])$(k).setAttribute('aria-label',t(k==='gear'?'settings':k))
  if(typeof HTMLDetailsElement!=='undefined'){
-  $('preTitle119').textContent=t('settings')
-  $('filesTitle119').textContent=words('Обновления и копии','Оновлення й копії','Updates and backups','Aktualizacje i kopie','Updates und Sicherungen')
+  label129('preTitle119',t('settings'))
+  label129('filesTitle119',words('Обновления и копии','Оновлення й копії','Updates and backups','Aktualizacje i kopie','Updates und Sicherungen'))
   $('lang').setAttribute('aria-label',words('Язык','Мова','Language','Język','Sprache'))
  }
- $('close').textContent=t('close')+' ×';$('toggle').textContent=(art?'✓ ':'○ ')+t('graphics')
+ label129('close',t('close')+' ×');label129('toggle',(art?'✓ ':'○ ')+t('graphics'))
  updateHud63()
  const scenes={square:['capital','west','south','north','east'][s.zone],wild:'wild',yard:'yard',estate:'estate',tavern:'tavern',market:'market',forge:'forge',fair:'fair',leisure:'board',tasks:'guild',trade:'trade',banking:'bank',crew:'camp',bag:'bag',hero:'hero',travel:'map'}
  const stage=s.dead?(s.sp>=3?3:2):s.room==='ring'?0:s.room==='seals'?1:-1
@@ -11477,8 +11509,10 @@ function render(){
 
 function productIcon(k,n){
  if(!art)return ''
- const vial='<svg aria-hidden="true" viewBox="0 0 48 64" width="40" height="53"><defs><radialGradient id="ruby" cx=".3" cy=".3" r=".74"><stop stop-color="#ff9076"/><stop offset=".55" stop-color="#cc273f"/><stop offset="1" stop-color="#550e21"/></radialGradient></defs><path fill="#aacdd533" stroke="#e7dec8" stroke-width="1.4" d="M17 13h14v10C53 36 45 59 24 59S-5 36 17 23Z"/><path fill="url(#ruby)" d="M9 35q7-5 15-1t15-1C51 64-2 64 9 35"/><path fill="#a46b3d" stroke="#eed0a0" d="M16 4h16l-2 10H18Z"/><rect x="13" y="11" width="22" height="6" rx="2" fill="#d9ac67"/><path d="M16 29Q7 38 13 46" fill="none" stroke="white" stroke-width="3" opacity=".7" stroke-linecap="round"/><path d="M17 20h14l-7 8Z" fill="#efc379"/></svg>'
- return '<span class="thumb">'+(k==='p'?vial:sprite(k,visual(n),s.r,s.sex70,rankIndex(),s.c,s.lineage121))+'</span>'
+ return '<span class="thumb">'+(k==='p'?vial129():sprite(k,visual(n),s.r,s.sex70,rankIndex(),s.c,s.lineage121))+'</span>'
+}
+function vial129(){
+ return art?'<i class="vial129" aria-hidden="true"></i>':''
 }
 function hall170(id){
  const n=s.guilds170?.[id]
@@ -12991,7 +13025,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.26.1',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.27.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -15896,12 +15930,78 @@ function online67(){
  async function open(fn){
   if(busy)return
   box.showModal();busy=true
-  try{await fn()}catch(e){say(e.message)}finally{busy=false}
+  try{
+   if(guard79&&(flight129||links129.length)){
+    page('Завантаження…')
+    const turn=epoch
+    while(flight129||links129.length){
+     if(!await flush129()||epoch!==turn||!box.open)return say('Онови стан героя й спробуй ще раз.')
+    }
+   }
+   await fn()
+  }catch(e){say(e.message)}finally{busy=false}
  }
  let pending79=false,local79=null
  const pin79=$('pin79')
+ // Draw links immediately. Keep one small ordered trail, never client state.
+ // Batch links into the next action, or persist on idle. A late reply cannot
+ // replace the page that the player has just opened.
+ const links129=[]
+ let idle129,flight129=null
+ function schedule129(){
+  clearTimeout(idle129)
+  if(!links129.length||pending79||flight129||!guard79||guard79.retry)return
+  if(links129.length>=6||document.hidden)flush129()
+  else idle129=setTimeout(flush129,850)
+ }
+ function flush129(){
+  clearTimeout(idle129)
+  if(flight129)return flight129
+  if(!links129.length)return Promise.resolve(true)
+  const turn=epoch,via=links129.splice(0,6),rev=guard79.rev
+  flight129=(async()=>{
+   try{
+    const data=await rpc('guard',{rev,cmd:'navigate129',via})
+    if(turn!==epoch||!me||!guard79)return false
+    if(data.stale||data.slow||!data.rev||!data.state||!data.view||data.state.night126){
+     links129.length=0
+     const current=await rpc('guard',{cmd:'',rev:0})
+     if(turn!==epoch||!guard79)return false
+     if(!current.rev||!current.state||!current.view||current.state.night126)throw Error('refresh')
+     links129.length=0
+     guard79={rev:current.rev};unpack79(current)
+     pin79.textContent='Стан оновлено · перевір дію'
+     return false
+    }
+    guard79.rev=data.rev
+    if(!links129.length){
+     // Preserve scroll, focus and expanded sections on an unchanged reply.
+     // Timed production or a server-side correction must still be shown.
+     if(!same129(data.state,s)||data.view.bagPage77!==bagPage77||data.view.tavern74!==tavern74||data.view.office74!==office74)unpack79(data)
+     if(!pending79)pin79.textContent='✓ Героя збережено'
+    }
+    return true
+   }catch{
+    if(turn===epoch&&guard79){
+     links129.length=0;guard79.retry=true
+     pin79.textContent='Зв’язок втрачено · оновити'
+    }
+    return false
+   }
+  })().finally(()=>{flight129=null;schedule129()})
+  return flight129
+ }
+ function same129(a,b){
+  if(a===b)return true
+  if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false
+  for(const k in a)if(Object.hasOwn(a,k)&&(!Object.hasOwn(b,k)||!same129(a[k],b[k])))return false
+  for(const k in b)if(Object.hasOwn(b,k)&&b[k]!==undefined&&!Object.hasOwn(a,k))return false
+  return true
+ }
+ document.addEventListener?.('visibilitychange',()=>{if(document.hidden)schedule129()})
  function leave79(){
   if(!guard79)return
+  clearTimeout(idle129);links129.length=0
   guard79=null
   pin79.hidden=false;pin79.textContent='Виходжу з акаунта…'
   s=local79
@@ -15914,13 +16014,20 @@ function online67(){
   pending79=true
   if(was)pin79.textContent='Сервер · зберігаю…'
   try{
-   const op={rev:was?.rev||0,cmd,...extra}
+   clearTimeout(idle129)
+   while(flight129||links129.length>6){
+    if(!await flush129()||turn!==epoch||!me)return
+   }
+   const via=links129.slice()
+   const op={rev:guard79?.rev||0,cmd:cmd||(via.length?'navigate129':''),...extra}
+   if(via.length)op.via=via
    let data=await rpc('guard',op)
    if(turn!==epoch||!me)return
    if(data.question){
     if(!(/^(actions|crew)\/(kit180|deal170|hall170|engrave113|supply113|domain113|project114|workshop114|feast114|banquet114|supply115)_/.test(cmd)&&typeof HTMLDialogElement!=='undefined'?await prompt182(cmd,data.question):window.confirm(data.question))){pin79.textContent='✓ Героя збережено';return}
     data=await rpc('guard',{...op,confirmed:true})
    }
+   links129.length=0
    const changed=data.stale||data.slow
    if(changed)data=await rpc('guard',{cmd:'',rev:0})
    if(turn!==epoch||!me||!data?.state||!data.view||!data.rev)throw Error('Онови стан героя.')
@@ -15953,11 +16060,13 @@ function online67(){
     pin79.textContent=e.message
     return
    }
+   links129.length=0
    pin79.textContent='Зв’язок втрачено · оновити'
    guard79.retry=true
-  }finally{pending79=false}
+  }finally{pending79=false;schedule129()}
  }
  pin79.onclick=()=>guard79&&resting126?rise126(false):guard79&&guard79.retry?send79():guard79&&morning126?open(()=>night126('report',()=>box.close())):guard79?send79():open(home)
+ const rootSelector129=roots79.map(id=>id==='footer'?'footer':'#'+id).join(',')
  // Server command capture.
  document.addEventListener?.('click',event=>{
   if(!guard79)return
@@ -15966,7 +16075,9 @@ function online67(){
   const social=target.closest('#folk button[data-social]')
   let pair=social?['folk/'+social.dataset.social,social]:null
   if(!pair){
-   const list=commands79()
+   const scope=target.closest(rootSelector129)
+   if(!scope)return
+   const list=commands79(scope.tagName==='FOOTER'?'footer':scope.id)
    for(let el=target;el&&!pair;el=el.parentElement){
     for(const entry of list)if(entry[1]===el){pair=entry;break}
    }
@@ -15975,13 +16086,21 @@ function online67(){
   event.preventDefault();event.stopImmediatePropagation()
   if(pending79)return
   if(guard79.retry)return send79()
-  const [key]=pair,root=key.split('/')[0]
+  const [key,button129]=pair,root=key.split('/')[0]
+  if(!resting126&&!busy&&!editor79&&!$('tabletop').open&&!$('fields').open&&!$('personal').open&&!$('create70').open&&link129(key,button129)){
+   // Limit outstanding work on a stalled connection, without replaying a tap.
+   if(links129.length>=24){pin79.textContent='Чекаю на з’єднання…';return}
+   links129.push(key)
+   button129.onclick()
+   schedule129()
+   return
+  }
   const values=['personal','family56'].includes(root)?nodes79(root).filter(el=>['INPUT','SELECT','TEXTAREA'].includes(el.tagName)).map(el=>el.value):[]
   send79(key,{values})
  },true)
  // The site may reload only after the current hero has a durable save.
  if(window.Roads)window.Roads.canRefresh=()=>{
-  if(resting126||waking126)return false
+  if(resting126||waking126||flight129||links129.length)return false
   if(refreshing||resuming||session&&(!device||stored()?.id!==device)||moving||s.e||s.dead||s.room||pending79||busy||guard79?.retry)return false
   if(guard79)return !!me&&!!main176
   if(accountSave176){
@@ -16045,7 +16164,7 @@ function online67(){
  document.addEventListener?.('visibilitychange',()=>{if(!busy)sync71()})
  setInterval(beat,40000)
  document.addEventListener?.('visibilitychange',beat)
- let previous=''
+ let previous='',presence129
  return ()=>{
   const chat=$('chat70'),hide=!me||!main176&&!guard79||!onSquare(),label=text70('chat')+' ›'
   if(chat.hidden!==hide)chat.hidden=hide
@@ -16054,25 +16173,13 @@ function online67(){
   const place=onSquare()?String(s.zone):'-'
   if(previous===place)return
   previous=place;near.hidden=true
-  if(me)beat()
+  clearTimeout(presence129)
+  if(me)presence129=setTimeout(beat,260)
  }
 }
 
 loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();loadWagon();normalizeClan();ranks110();render();setInterval(tick,1000);if(window.Roads){
  Roads.ready(()=>s,()=>L.value)
- const inspect176=document.createElement('dialog')
- inspect176.id='view176';document.body.append(inspect176)
- function enlarge176(e){
-  const target=e.target.closest?.('[data-view176]')
-  if(!target||e.type==='keydown'&&!['Enter',' '].includes(e.key))return
-  e.preventDefault()
-  const k=target.dataset.view176
-  inspect176.innerHTML='<h3>'+gearName(k,dressed(k))+'</h3><div class="compare176">'+sprite('w',dressed('w'))+sprite('a',dressed('a'),s.r,s.sex70,rankIndex(),s.c,s.lineage121)+'</div><button>'+t('close')+'</button>'
-  inspect176.lastElementChild.onclick=()=>inspect176.close()
-  inspect176.showModal()
- }
- actions.addEventListener?.('click',enlarge176)
- actions.addEventListener?.('keydown',enlarge176)
  syncSquare67=online67()
  if(firstVisit70&&!hasSex70()&&!storage.roadsSession69)character70(true)
  const checkpoint=document.createElement('small')

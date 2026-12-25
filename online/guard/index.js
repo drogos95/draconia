@@ -2,7 +2,7 @@ import {step79} from './rules.js'
 
 const base=Deno.env.get('SUPABASE_URL')
 const key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
-const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'OPTIONS,POST','Cache-Control':'no-store'}
+const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'OPTIONS,POST','Access-Control-Max-Age':'600','Cache-Control':'no-store'}
 const reply=(data,status=200)=>Response.json(data,{headers,status})
 async function rpc(args,endpoint='roads_frame'){
  const response=await fetch(base+'/rest/v1/rpc/'+endpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify(args)})
@@ -20,7 +20,11 @@ Deno.serve(async req=>{
   if(raw.length>4096)return reply({},413)
   const body=JSON.parse(raw)
   if(!body||typeof body.cmd!=='string'||body.cmd.length>120||!Number.isSafeInteger(body.rev)||
-   Object.keys(body).some(k=>!['cmd','rev','identity','confirmed','values'].includes(k)))return reply({},400)
+   Object.keys(body).some(k=>!['cmd','rev','identity','confirmed','values','via'].includes(k)))return reply({},400)
+  if(body.cmd==='navigate129'&&!body.via)return reply({},400)
+  if('via' in body&&(!body.cmd||body.cmd==='rebirth110'||body.cmd.startsWith('heir13:')||
+   !Array.isArray(body.via)||!body.via.length||body.via.length>6||
+   body.via.some(k=>typeof k!=='string'||k.length>64)))return reply({},400)
   // The Auth server verifies the access token. No caller-supplied account ID.
   const user=await fetch(base+'/auth/v1/user',{headers:{apikey:Deno.env.get('SUPABASE_ANON_KEY'),Authorization:auth}})
   if(!user.ok)return reply({},401)
@@ -67,7 +71,7 @@ Deno.serve(async req=>{
   if(migrated||body.cmd||!saved.frame||prior!==null&&prior!==economy(next.state)){
    const write=()=>rpc({owner_id:id,expected:saved.rev,next_frame:next})
    try{rev=await write()}catch(err){
-    if(prior===null||err.message!=='slow')throw err
+    if((prior===null&&!body.via)||err.message!=='slow')throw err
     await new Promise(done=>setTimeout(done,110))
     rev=await write()
    }

@@ -3214,3 +3214,33 @@ test(function twoTavernsOneMap128(){
  }
  console.log('PASS two taverns, one map in footer across all five languages')
 })
+test(function vialAndGear129(){
+ L.value='1'
+ art=true
+ Object.assign(s,{r:1,c:1,sex70:0,l:6,peak:6,a:2,w:2,p:3,g:250,k:8,beacons:2,e:null,dead:false,room:'',h:max()})
+ s.h=max()
+ const vial=el=>(el?.parts||[]).some(markup=>markup.includes('class="vial129"'))
+ openPage('bag')
+ const equipment=actions.parts.filter(h=>h.includes('gear140'))
+ assert.equal(equipment.length,2)
+ for(const item of equipment){
+  assert(!/view176|role="button"|tabindex/.test(item))
+  assert(item.includes('sprite'))
+ }
+ assert(vial(actions))
+ openPage('market')
+ assert(actions.children.find(el=>el.dataset.id==='buyPotion').innerHTML.includes('vial129'))
+ openPage('travel')
+ const map=commands79()
+ assert([...map].filter(([key,el])=>link129(key,el)&&el.dataset.pin129!=null).length===5)
+ const pin=[...map].find(([,el])=>el.dataset.pin129==='1')
+ pin[1].onclick()
+ assert.equal(target,1);assert.notEqual(s.zone,1)
+ assert(!link129('actions/depart/0',commands79().get('actions/depart/0')))
+ s.h=max()-10;s.e={type:'wolf',h:99,full:99,round115:0};render()
+ assert(vial(actions.children.find(el=>el.dataset.id==='potion')))
+ art=false;render()
+ assert(!vial(actions.children.find(el=>el.dataset.id==='potion')))
+ assert.equal(productIcon('p',0),'')
+ console.log('PASS static gear, potion texture in inventory, market and battle, graphics off, map preview without travel')
+})

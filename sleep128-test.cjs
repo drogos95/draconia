@@ -12,6 +12,7 @@ const handlers=extract(' function add(parent,tag,value){',' function clear(){')+
  extract(' async function open(fn){',' let pending79=')+
  extract(' let resting126=',' // One folded headline')
 async function test(){
+ const flight129=null,links129=[]
  E.prototype.isConnected=true
  E.prototype.showModal=function(){this.open=true}
  E.prototype.close=function(){this.open=false}

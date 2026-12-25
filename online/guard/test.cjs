@@ -26,6 +26,37 @@ async function run(cmd,args){
  assert.equal((await post('',{},'invalid')).status,401)
  assert.equal((await post('',{state:{k:200}})).status,400)
  const first=await run('')
+ {
+  // A route may contain menu clicks only. The optional action is committed once.
+  const origin=frame,start=rev,market='hub64/market/0',buy='actions/buyPotion/0',back='back/-/0'
+  const route=['footer/hero/0','footer/square/0',market,back,'hub64/tavern/0','innTabs74/-/1']
+  for(const via of [undefined,[],market,[market,42],[...route,back]]){
+   assert.equal((await post('navigate129',{via})).status,400)
+  }
+  for(const via of [[market,buy],['hub64/forge/0','actions/work/0'],[market,'hub64/tavern/0'],['footer/travel/0']]){
+   assert.equal((await (await post('navigate129',{via})).json()).stale,true)
+  }
+  assert.equal((await (await post(buy,{via:['hub64/forge/0']})).json()).stale,true)
+  assert.equal(rev,start)
+  assert.equal(frame,origin)
+  const menu=await run('navigate129',{via:route})
+  assert.equal(rev,start+1)
+  assert.deepEqual([menu.place,frame.view.tavern74,frame.view.trail.map(x=>x.place)],['tavern','stories',['square']])
+  assert.deepEqual([menu.g,menu.p,menu.turns,menu.jobs],[first.g,first.p,first.turns,first.jobs])
+  const order={rev,via:[back,market]}
+  const paid=await run(buy,order)
+  assert.equal(rev,start+2)
+  assert.deepEqual([paid.place,paid.p,paid.turns],['market',first.p+1,first.turns])
+  assert(paid.g<first.g)
+  assert.equal((await (await post(buy,order)).json()).stale,true)
+  assert.deepEqual([rev,frame.state.p,frame.state.g],[start+2,paid.p,paid.g])
+  frame=origin;rev=start
+  await run(market)
+  const direct=await run(buy)
+  assert.deepEqual([paid.g,paid.p],[direct.g,direct.p])
+  frame=origin;rev=start
+  console.log('PASS menu replay, atomic potion purchase, invalid routes, locked tabs and stale retries')
+ }
  assert.deepEqual([first.g,first.l,first.turns,first.k],[300,1,15,0])
  assert((await (await post('actions/dragon/0')).json()).stale)
  assert((await (await post('identity',{identity:{sex:1,r:5,c:0,name:''}})).json()).stale)
