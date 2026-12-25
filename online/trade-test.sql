@@ -1,0 +1,161 @@
+-- Disposable empty test database only. Never seed a deployed game.
+begin;
+create function pg_temp.go114(action text,params jsonb default '{}') returns jsonb language plpgsql as $$
+declare data jsonb:=public.roads_trade114('board');
+begin
+ return public.roads_trade114(action,jsonb_build_object('rev',data->'rev','day',data->'day')||params);
+end $$;
+create function pg_temp.fail114(action text,params jsonb,expected text) returns void language plpgsql as $$
+begin
+ begin perform pg_temp.go114(action,params);
+ exception when others then
+  if sqlerrm=expected then return;end if;
+  raise;
+ end;
+ raise exception 'accepted invalid action %', action;
+end $$;
+do $$
+declare
+ a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); c uuid:=gen_random_uuid(); pid1 int; pid2 int; pid3 int;
+ rec jsonb; prior jsonb; lot int; amt bigint; order114 int; orders int; count114 int;
+begin
+ if exists(select from roads.player) then raise exception 'Use a disposable empty test database';end if;
+ insert into auth.users(id) values (a),(b),(c);
+ insert into roads.player(uid,name) values(a,'Peasant') returning pid into pid1;
+ insert into roads.player(uid,name) values(b,'King') returning pid into pid2;
+ insert into roads.player(uid,name) values(c,'Smith') returning pid into pid3;
+ insert into roads.account_hero(pid,source,state,portrait) values
+ (pid1,'device','{"g":99999999,"k":0}','{"wins":0}'),
+ (pid2,'campaign',null,null),(pid3,'device','{"g":5,"k":10}','{"wins":10}');
+ insert into roads.campaign(pid,rev,frame) values(pid2,1,'{"state":{"k":30,"zone":0,"g":171734}}');
+ insert into roads.purse(pid,coins) values(pid1,0),(pid2,200),(pid3,0);
+ insert into roads.stores113(pid,stock) values(pid1,'{0,1,0,0,0}'),(pid2,'{0,0,0,0,0}'),(pid3,'{0,0,0,0,0}');
+ insert into roads.auction113(seller,good,price,bidder) values(pid1,0,4,pid2);
+ -- Run before or after the collectibles migration (023).
+ lot:=0;
+ if to_regclass('roads.seals114') is not null then
+  insert into roads.seals114(maker,milestone,kind,holder) values(pid1,12,0,pid1) returning id into lot;
+ end if;
+ insert into roads.art_lots114(seller,good,price,bidder,ends) values(pid1,lot,50,pid2,clock_timestamp()+interval '1 hour');
+ assert not has_function_privilege('anon','public.roads_trade114(text,jsonb)','EXECUTE');
+ assert not has_function_privilege('authenticated','roads.pay114(integer,bigint)','EXECUTE');
+ assert not has_function_privilege('authenticated','roads.move114(integer,integer,integer)','EXECUTE');
+ assert not exists(select from pg_class x where x.relnamespace='roads'::regnamespace and x.relkind='r' and x.relname like '%114'
+  and (not x.relrowsecurity or has_table_privilege('authenticated',x.oid,'SELECT,INSERT,UPDATE,DELETE')));
+ set local role authenticated;
+ perform set_config('request.jwt.claim.sub',b::text,true);
+ rec:=public.roads_trade114('board');
+ assert rec->>'total'='1070' and rec->>'gold'='1000' and rec->>'locked'='70';
+ assert rec#>>'{rich,0,wins}'='30' and rec#>>'{rich,0,verified}'='true';
+ perform set_config('request.jwt.claim.sub',a::text,true);
+ rec:=public.roads_trade114('board');
+ assert rec->>'total'='0' and rec->>'rank'='2';
+ assert rec->'stock'='[0,1,0,0,0,0,0]'::jsonb and rec->>'cap'='4';
+ perform pg_temp.fail114('queue','{"good":0,"lots":5}','requirements');
+ perform pg_temp.fail114('queue','{"good":-1,"lots":1}','requirements');
+ perform pg_temp.fail114('queue','{"good":2,"lots":1}','requirements');
+ perform pg_temp.fail114('queue','{"good":1,"lots":1,"day":"2000-01-01"}','changed');
+ perform pg_temp.fail114('claim','{}','requirements');
+ perform pg_temp.fail114('buy','{"good":0,"price":4,"lots":1,"gold":1000000}','requirements');
+ perform pg_temp.fail114('contract','{"id":2,"xp":600}','requirements');
+ rec:=pg_temp.go114('queue','{"good":0,"lots":4}');
+ assert jsonb_array_length(rec->'queue')=4 and (rec#>>'{queue,3,left}')::int between 7195 and 7200;
+ perform pg_temp.fail114('claim','{}','requirements');
+ reset role;
+ update roads.queue114 set ends=ends-interval '2 hours 1 minute' where pid=pid1;
+ set local role authenticated;
+ rec:=pg_temp.go114('claim');
+ assert rec#>>'{stock,0}'='40' and rec->>'xp'='4' and rec->>'wood'='40';
+ perform pg_temp.fail114('claim','{}','requirements');
+ prior:=rec;
+ rec:=pg_temp.go114('guild');
+ assert rec->>'gold'='20' and rec->>'wood'='30' and rec->>'woodLeft'='1';
+ perform pg_temp.fail114('guild',jsonb_build_object('rev',prior->'rev'),'changed');
+ rec:=pg_temp.go114('guild');
+ assert rec->>'gold'='40' and rec->>'wood'='20' and rec->>'woodLeft'='0';
+ perform pg_temp.fail114('guild','{}','requirements');
+ perform pg_temp.fail114('sell','{"good":0,"lots":1,"price":6}','requirements');
+ perform pg_temp.fail114('sell','{"good":0,"lots":1,"price":2}','requirements');
+ perform pg_temp.fail114('sell','{"good":0,"lots":101,"price":4}','requirements');
+ rec:=pg_temp.go114('sell','{"good":0,"lots":2,"price":4}');
+ assert rec#>>'{stock,0}'='0' and rec#>>'{mine,0,lots}'='2' and rec->>'wood'='0';
+ lot:=(rec#>>'{mine,0,id}')::int;
+ perform pg_temp.fail114('buy','{"good":0,"lots":1,"price":4}','changed');
+ perform set_config('request.jwt.claim.sub',b::text,true);
+ perform pg_temp.fail114('cancel',jsonb_build_object('id',lot),'changed');
+ rec:=pg_temp.go114('buy','{"good":0,"lots":1,"price":5}');
+ assert rec->>'gold'='960' and rec#>>'{stock,0}'='10' and rec#>>'{recent,0,fee}'='2';
+ assert rec#>>'{orders,0,lots}'='1' and rec->>'wood'='0';
+ perform pg_temp.fail114('guild','{}','requirements');
+ perform set_config('request.jwt.claim.sub',a::text,true);
+ rec:=pg_temp.go114('cancel',jsonb_build_object('id',lot));
+ assert rec->>'gold'='78' and rec->>'wood'='10' and rec#>>'{stock,0}'='10' and rec->'mine'='[]'::jsonb;
+ perform pg_temp.fail114('cancel',jsonb_build_object('id',lot),'changed');
+ rec:=pg_temp.go114('queue','{"good":2,"lots":1}');
+ assert rec#>>'{stock,0}'='9' and rec#>>'{stock,1}'='0' and rec->>'wood'='9';
+ assert (rec#>>'{queue,0,left}')::int between 595 and 600;
+ perform pg_temp.fail114('queue','{"good":4,"lots":1}','requirements');
+ assert public.roads_trade114('board')#>>'{stock,0}'='9';
+ reset role;
+ update roads.queue114 set ends=ends-interval '11 minutes' where pid=pid1;
+ set local role authenticated;
+ rec:=pg_temp.go114('claim');
+ assert rec#>>'{stock,2}'='1' and rec->>'xp'='5';
+ perform set_config('request.jwt.claim.sub',b::text,true);
+ rec:=pg_temp.go114('buy','{"good":2,"price":33,"lots":3}');
+ assert rec->>'gold'='861' and rec->>'locked'='169' and rec->>'total'='1030';
+ perform set_config('request.jwt.claim.sub',a::text,true);
+ rec:=pg_temp.go114('sell','{"good":2,"lots":1,"price":29}');
+ assert rec->>'gold'='109' and rec#>>'{recent,0,price}'='33' and rec#>>'{recent,0,fee}'='2';
+ assert rec#>>'{orders,0,lots}'='2';
+ reset role;
+ update roads.orders114 set ends=clock_timestamp()-interval '1 second';
+ set local role authenticated;
+ rec:=public.roads_trade114('board');
+ assert rec->'orders'='[]'::jsonb;
+ perform set_config('request.jwt.claim.sub',b::text,true);
+ rec:=public.roads_trade114('board');
+ assert rec->>'gold'='927' and rec->>'total'='997' and rec#>>'{stock,2}'='1';
+ reset role;
+ select sum(coins*5+change114) into amt from roads.purse;
+ assert amt=1000+40-2-2;
+ assert (select change114 from roads.purse where pid=pid1)=4;
+ assert (select change114 from roads.purse where pid=pid2)=2;
+ -- Equal-price makers each supply one before either can supply a second lot.
+ insert into roads.guild114(pid) values(pid3);
+ update roads.guild114 set stone=18 where pid in (pid1,pid3);
+ set local role authenticated;
+ perform set_config('request.jwt.claim.sub',a::text,true);
+ rec:=pg_temp.go114('sell','{"good":5,"lots":3,"price":7}');
+ perform set_config('request.jwt.claim.sub',c::text,true);
+ rec:=pg_temp.go114('sell','{"good":5,"lots":3,"price":7}');
+ perform set_config('request.jwt.claim.sub',b::text,true);
+ rec:=pg_temp.go114('buy','{"good":5,"lots":2,"price":7}');
+ assert rec#>>'{stock,5}'='12' and jsonb_array_length(rec->'orders')=2 and rec#>>'{orders,0,lots}'='2' and rec#>>'{orders,1,lots}'='2';
+ reset role;
+ update roads.orders114 set ends=clock_timestamp()-interval '1 second';
+ set local role authenticated;
+ perform set_config('request.jwt.claim.sub',a::text,true);
+ rec:=public.roads_trade114('board');
+ assert rec#>>'{stock,5}'='12';
+ reset role;
+ update roads.guild114 set xp=60,stone=42,grain=25,stamp=roads.today()-1 where pid=pid1;
+ update roads.stores113 set stock='{130,0,8,21,12}' where pid=pid1;
+ set local role authenticated;
+ rec:=public.roads_trade114('board');
+ assert rec->>'cap'='8' and rec->>'woodLeft'='2';
+ rec:=pg_temp.go114('contract','{"id":0}');
+ assert rec#>>'{contracts,0,done}'='true';
+ perform pg_temp.fail114('contract','{"id":0}','requirements');
+ rec:=pg_temp.go114('contract','{"id":1}');
+ rec:=pg_temp.go114('contract','{"id":2}');
+ assert rec->>'gold'='6858' and rec->>'rank'='1' and rec#>>'{rich,0,wins}'='0' and rec#>>'{rich,0,xp}'='60';
+ assert rec->'stock'='[0,0,0,0,0,0,0]'::jsonb;
+ assert rec#>>'{rich,0,verified}'='false';
+ perform pg_temp.fail114('contract','{"id":2}','requirements');
+ perform pg_temp.fail114('contract','{"id":3}','requirements');
+ reset role;
+ assert (select frame#>>'{state,g}' from roads.campaign where pid=pid2)='171734';
+ assert (select state->>'g' from roads.account_hero where pid=pid1)='99999999';
+end $$;
+rollback;

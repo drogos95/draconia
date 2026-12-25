@@ -24,7 +24,7 @@ function local(){
  const buy=act('build_0_0_10000')
  buy.onclick();buy.onclick();stale.onclick()
  assert.deepEqual([s.g,s.domain113.owned,s.domain113.job,s.turns],[0,1,null,0])
- assert(!act('start_1_0'))
+ assert(!act('start_1_0_100'))
  const send=act('start_0_0');send.onclick();send.onclick()
  assert(!act('start_0_0'))
  const deadline=domainDeadline113()
@@ -34,17 +34,17 @@ function local(){
  s.k=35;render()
  const collect=act('collect_'+s.domain113.job.start)
  collect.onclick();collect.onclick()
- assert.equal(s.g,180);assert.equal(s.turns,0);assert(!domainDeadline113())
- s.grain=3;render()
- const staleGrain=act('start_1_0')
+ assert.equal(s.g,80);assert.equal(s.turns,0);assert(!domainDeadline113())
+ s.g=100;s.grain=3;render()
+ const staleGrain=act('start_1_0_100')
  s.grain=2;staleGrain.onclick()
  assert(!s.domain113.job);assert.equal(s.grain,2)
- s.grain=3;s.firstGrain=3;render();act('start_1_0').onclick()
+ s.grain=3;s.firstGrain=3;render();act('start_1_0_100').onclick()
  assert.equal(s.grain,0);assert.equal(s.firstGrain,0)
- assert(!act('start_1_0'))
+ assert(!act('start_1_0_100'))
  advance(60);render()
  act('collect_'+s.domain113.job.start).onclick()
- assert.equal(s.g,1330)
+ assert.equal(s.g,430)
  const before=s.g
  s.domain113.job={kind:999,k:35,z:0,start:Date.now()-9000000,coins:9999999}
  render();assert(!domainReady113());assert.equal(s.g,before)
@@ -59,7 +59,7 @@ function local(){
 }
 new Function('require','advance',stub+'\n'+source+'\n;('+local.toString()+')()')(require,advance)
 let f=step(null,{cmd:''})
-Object.assign(f.state,{place:'estate',room:'domain113',k:10,g:1000000,zone:0,mineLv:0,property:0,turns:0,shards:25,grain:200,firstGrain:200})
+Object.assign(f.state,{place:'estate',room:'domain113',k:10,g:1000000,zone:0,mineLv:0,property:0,turns:0,shards:25,grain:0,firstGrain:0})
 const command=key=>'actions/domain113_'+(f.state.domain113?.serial??0)+'_'+key+'/0'
 const run=(cmd,confirmed=true)=>step(structuredClone(f),{cmd,confirmed})
 const tap=key=>{f=run(command(key))}
@@ -78,7 +78,7 @@ reject(build(0,1));reject(build(1,25000))
 tap(build(0,10000));reject(build(0,10000))
 f.state.property=2;f.state.mineLv=1
 tap(build(1,25000));assert.equal(f.state.mineLv,1)
-tap('start_2_0')
+tap('start_2_0_208')
 const old=f.state.shards
 f.state=JSON.parse(JSON.stringify(f.state))
 claim();assert.equal(f.state.shards,old+5)
@@ -87,14 +87,14 @@ f.state.k=30;tap(build(2,50000));reject(build(3,100000))
 f.state.k=50;tap(build(3,100000));reject(build(4,250000))
 f.state.k=70;tap(build(4,250000))
 assert.equal(f.state.domain113.owned,31)
-assert.equal(f.state.g,1000000-435000+1750)
-reject('start_6_0')
+assert.equal(f.state.g,1000000-435000-208+1120)
+reject('start_6_0_274')
 f.state.k=100
 for(let z=0;z<5;z++){
- tap('start_6_'+z);claim();reject('start_7_'+z)
+ tap('start_6_'+z+'_274');claim();reject('start_7_'+z)
 }
 assert.equal(f.state.domain113.maps,31)
-f.state.k=150
+f.state.k=150;f.state.grain=200;f.state.firstGrain=200
 for(let z=0;z<5;z++){
  tap('start_8_'+z);claim()
  assert.equal(f.state.domain113.influence[z],2)

@@ -17,6 +17,7 @@ async function flow(){
  let count=0,profile={},save,restored,stale=false,online=true
  const calls=[]
  // Scripted exchange responses are separate from the local hero's gold.
+ const goldInputs=[]
  const exchangeRequests=[]
  let exchangeResult,exchangeFailure
  const fetchMock=async(url,o)=>{
@@ -24,6 +25,33 @@ async function flow(){
   count++
   const {op,arg}=JSON.parse(o.body)
   const reply=(v,ok=true)=>({ok,json:async()=>v})
+  if(url.endsWith('/rpc/roads_trade114')){
+   assert.equal(o.headers.Authorization,'Bearer only-memory')
+   const d=merchant
+   if(op!=='board'){assert.equal(arg.rev,d.rev);assert.equal(arg.day,d.day);d.rev++}
+   if(op==='queue'){
+    assert.equal(arg.good,0);assert.equal(arg.lots,1)
+    d.queue=[{good:0,left:0,qty:10}]
+   }else if(op==='claim'){d.stock[0]+=10;d.queue=[];d.wood=10;d.xp++}
+   else if(op==='sell'){
+    assert.equal(arg.price,4);assert.equal(arg.lots,1);assert.equal(arg.good,0)
+    d.stock[0]-=10;d.mine.push({id:3,pid:7,name:'Крук',good:0,price:4,lots:1,left:300})
+   }else if(op==='cancel'){assert.equal(arg.id,3);d.mine=[];d.stock[0]+=10}
+   else assert.equal(op,'board')
+   return reply(structuredClone(d))
+  }
+  if(url.endsWith('/rpc/roads_port114')){
+   if(op==='chronicle')return reply([])
+   assert.equal(op,'deliver');assert.equal(arg.rev,merchant.rev);assert.equal(arg.heroRev,main.rev)
+   assert.equal(arg.good,0);assert.equal(arg.qty,10)
+   merchant.stock[0]-=10;merchant.rev++
+   main=structuredClone(main);main.state.stock114=[10,0,0,0,0,0,0];main.rev++
+   return reply({heroRev:main.rev,good:0,qty:10,pid:7})
+  }
+  if(url.endsWith('/rpc/roads_art114')){
+   artCalls.push({op,arg,token:o.headers.Authorization})
+   return reply(structuredClone(artResult))
+  }
   if(url.endsWith('/rpc/roads_exchange113')){
    exchangeRequests.push({op,arg,token:o.headers.Authorization})
    if(exchangeFailure)return reply({message:exchangeFailure},false)
@@ -54,10 +82,19 @@ async function flow(){
    return reply({me:7,rev:1,k:200,city:0,rows:[],done:[],stock:[1,1,1,0,0],extra,date:'2026-12-24'})
   }
   if(url.endsWith('roads_realm')){
+   if(op==='smith'){
+    if(arg.do==='offer')goldInputs.push({type:'smith',price:arg.pick,id:arg.id})
+    const ring={title:'Перстень',part:0,id:1,holder:7,history:['Крук'],rarity:1}
+    return reply({me:7,rev:1,k:14,city:0,rows:[ring,{...ring,id:2,holder:8,price:19}],coins:19,change114:2,done:[],stock:[1,0,0,0,0],extra:{parts:1},date:'2026-12-24'})
+   }
    const extra={event:2,parts:0,chief:true,ready:true,treaties:[],tokens:1,elder:true}
    return reply({me:7,rev:1,k:200,city:0,rows:[],done:[],stock:[1,1,1,0,0],need:0,extra:op==='honor'?{escort:1}:extra,date:'2026-12-24'})
   }
   if(url.endsWith('roads_world')){
+   if(op==='market'){
+    if(arg.do==='sell')goldInputs.push({type:'market',price:arg.price,pick:arg.pick})
+    return reply({me:7,rev:1,k:14,city:0,rows:[{name:'Рута',id:9,seller:8,price:8,good:0}],coins:8,change114:4,done:[],stock:[1,0,0,0,0],need:0,extra:{bakery:true},date:'2026-12-24'})
+   }
    const extra={bakery:true,members:[],need:3,damage:0,puzzle:0,zone:0}
    return reply({me:7,rev:1,k:14,guild:1,city:0,rows:[],done:[],stock:[0,0,0,0,0],need:0,extra,date:'2026-12-24'})
   }
@@ -135,6 +172,20 @@ async function flow(){
   const entry=all().find(e=>e.onclick&&e.children.some(child=>child.textContent===label+' ›'))
   assert(entry,label);await entry.onclick()
   assert(all().some(e=>e.textContent===label),label+' '+$('status67').textContent)
+  if(label==='Торгові ряди'){
+   assert(all().some(e=>e.textContent.startsWith('Біржове золото · 44 ⬡')))
+   assert(all().some(e=>e.textContent==='Купити за 40 ⬡'))
+   fields()[0].value='22';await tap('Продати · Зерно');assert.equal(goldInputs.length,0)
+   fields()[0].value='35';await tap('Продати · Зерно')
+   assert.deepEqual(goldInputs.splice(0),[{type:'market',price:7,pick:0}])
+  }
+  if(label==='Майстерня'){
+   assert(all().some(e=>e.textContent.startsWith('Біржове золото · 97 ⬡')))
+   assert(all().some(e=>e.textContent==='Купити за 95 ⬡'))
+   fields()[0].value='151';await tap('Виставити');assert.equal(goldInputs.length,0)
+   fields()[0].value='150';await tap('Виставити')
+   assert.deepEqual(goldInputs.splice(0),[{type:'smith',price:30,id:1}])
+  }
   const more={'Клани':'Замки','Міська рада':'Корона міста','Таємниці':'Драконяче гніздо','Торгові ряди':'Професії','Репутація':'Гільдія злодіїв','Пантеон':'Битва за трон'}[label]
   if(more){
    await tap(more+' ›')
@@ -187,15 +238,38 @@ async function flow(){
  await author('Рута');await tap('Приховати в публічних каналах');assert(hidden)
  await tap('Приховані');await tap('Рута #8 · Показати');assert(!hidden)
  await tap('Приватні');await tap('‹ Назад')
- await tap('Міська біржа · таверни й замки');await tap('Таверни · пообідати')
- await tap('Нові');await tap('Пообідати · −4 ◇, потім +5 ◇')
- await tap('Доставити зерно · +15 ◇');assert.equal(wallet.coins,21)
+ const merchant={pid:7,day:'2026-12-25',rev:16,gold:300,locked:0,xp:0,cap:4,queue:[],stock:[0,0,0,0,0,0,0],
+  mine:[],orders:[],recent:[],wood:0,woodLeft:2,contracts:[],rich:[{rank:1,name:'Крук',pid:7,xp:0,wins:0,total:300}],rank:1,total:300}
+ const visible114=label=>all().some(e=>e.textContent===label)
+ assert(!visible114('Міська біржа · таверни й замки')&&!visible114('Склад і спільний рейд'))
+ s.place='square';s.e=null;s.dead=false;render()
+ const cityButton=deep($('hub64')).find(e=>e.dataset.city114)
+ assert(cityButton&&!Array.from(commands79().values()).includes(cityButton))
+ await city114()
+ await tap('Заготовити деревину');await tap('Забрати готові партії')
+ assert.equal(merchant.stock[0],10)
+ await tap('Торги');await tap('Створити заявку');await tap('Деревина ×10 · 3–5 ⬡/шт.')
+ await tap('Продати');await tap('Перевірити заявку')
+ assert(all().some(e=>e.textContent.includes('від 38 ⬡')))
+ await tap('Підтвердити');assert.equal(merchant.stock[0],0)
+ await tap('Зняти заявку');await tap('Підтвердити');assert.equal(merchant.stock[0],10)
+ await tap('Передати герою')
+ const transfer=all().filter(e=>e.textContent==='Передати').at(-1)
+ await transfer.onclick();await tap('Підтвердити')
+ assert.equal(merchant.stock[0],0,$('status67').textContent);assert.equal(s.stock114[0],10)
+ await tap('Багатії');assert(visible114('№1 · Крук · ти'))
+ await tap('Літопис п’яти міст');await tap('‹ Назад')
+ console.log('PASS city exchange, gather, sell, fee preview, return, transfer, chronicle and ranking')
+ await tap('Робота')
+ await tap('Міські роботи й заклади');await tap('Таверни · пообідати')
+ await tap('Нові');await tap('Пообідати · −20 ⬡, потім +25 ⬡')
+ await tap('Доставити зерно · +75 ⬡');assert.equal(wallet.coins,21)
  await tap('Мої володіння · 0/2');await tap('‹ Назад');await tap('‹ Назад')
  // Device hero. Play the actual exchange UI against scripted server transitions.
  const heroGold=s.g
- const boardLabel='Аукціон і спільний рейд'
+ const boardLabel='Добові запаси та рейд'
  const shown=label=>all().some(e=>e.textContent===label)
- const board={pid:7,day:'2026-12-25',rev:wallet.rev,coins:wallet.coins,stock:[0,0,0,0,0],
+ const board={pid:7,change114:3,day:'2026-12-25',rev:wallet.rev,coins:wallet.coins,stock:[0,0,0,0,0],
   worked:true,harvested:false,allJobs:false,ironTaken:false,delivered:false,god:false,given:false,blessedBy:null,participants:[],lots:[],recent:[],more:false,
   raid:{role:null,counts:[0,0,0],won:false,claimed:false}}
  const exchangeTap=async(label,changes={},op='board',params={},offset=0)=>{
@@ -206,81 +280,89 @@ async function flow(){
   await tap(label)
   assert.deepEqual(exchangeRequests.splice(0),[{op,arg,token:'Bearer only-memory'}],label)
   assert.equal(s.g,heroGold)
-  if(!exchangeFailure)assert(shown('Срібло · '+board.coins+' ◇'),$('status67').textContent)
+  if(!exchangeFailure)assert(shown('Біржове золото · '+(board.coins*5+3)+' ⬡'),$('status67').textContent)
  }
  const confirmExchange=async(label,changes,op,params)=>{
   await tap(label)
   assert(!exchangeRequests.length&&shown('Підтвердити'))
   await exchangeTap('Підтвердити',changes,op,params)
  }
+ await city114();await tap('Робота')
  await exchangeTap(boardLabel)
- await exchangeTap('Відкрити склад')
  await exchangeTap('Забрати деревину й смолу',{harvested:true,stock:[1,1,0,0,0]},'harvest')
- assert(!shown('Забрати деревину й смолу'))
- await exchangeTap('Виготовити смолоскип',{stock:[0,0,1,0,0]},'craft')
- assert(!shown('Виготовити смолоскип')&&!shown('Забрати залізо')&&!shown('Викувати підкову'))
+ assert(!shown('Забрати деревину й смолу')&&!shown('Виготовити смолоскип')&&!shown('Виставити на годину'))
+ assert(shown('Біржа п’яти міст')&&!shown('Старі торги'))
  const lot={id:35,seller:7,name:'Крук',good:2,price:7,next:7,bidder:null,left:3600}
- const offer='Смолоскип · від 7 ◇'
- await confirmExchange(offer,{lots:[lot],stock:[0,0,0,0,0]},'sell',{good:2})
- await exchangeTap('Аукціон')
- assert(!shown('Ставка · 7 ◇'))
- await exchangeTap('Зняти з торгів',{lots:[],stock:[0,0,1,0,0]},'cancel',{id:35})
- await exchangeTap('Склад')
- lot.id=36
- await confirmExchange(offer,{lots:[lot],stock:[0,0,0,0,0]},'sell',{good:2})
- await exchangeTap('Аукціон',{lots:[{...lot,bidder:8,next:8}]})
- assert(!shown('Зняти з торгів'))
+ await exchangeTap('Оновити',{lots:[lot]})
+ await exchangeTap('Старі торги')
+ assert(shown('Смолоскип · 35 ⬡')&&!shown('Ставка · 35 ⬡'))
+ exchangeFailure='changed'
+ await exchangeTap('Зняти з торгів',{},'cancel',{id:35})
+ assert($('status67').textContent.includes('Онови сторінку торгів'))
+ exchangeFailure=null
+ await exchangeTap('Зняти з торгів',{lots:[],stock:[1,1,1,0,0]},'cancel',{id:35})
  const peer={id:51,seller:8,name:'Рута',good:0,price:3,next:3,bidder:null,left:235}
  await exchangeTap('Оновити',{rev:board.rev+1,coins:29,lots:[peer],recent:[{good:2,price:8,name:'Рута',bought:false}]})
- assert(shown('Завершені угоди'))
- await tap('Ставка · 3 ◇')
- assert(!exchangeRequests.length)
- await exchangeTap('Скасувати')
- exchangeFailure='changed'
- await confirmExchange('Ставка · 3 ◇',{},'bid',{id:51,price:3})
- assert($('status67').textContent.includes('Онови аукціон'))
- exchangeFailure=null
- await exchangeTap('‹ Назад',{lots:[{...peer,bidder:9,next:4}]})
- await confirmExchange('Ставка · 4 ◇',{coins:25,lots:[{...peer,bidder:7,price:4,next:5}]},'bid',{id:51,price:4})
- assert(shown('Твоя ставка найвища')&&!shown('Ставка · 5 ◇'))
+ assert(shown('Завершені угоди')&&shown('Смолоскип · +40 ⬡ · Рута')&&!shown('Ставка · 15 ⬡'))
  const lots=Array.from({length:12},(_,i)=>({...peer,id:51+i,price:5,bidder:9,next:6}))
  await exchangeTap('Оновити',{rev:board.rev+1,lots,more:true,coins:29})
  await exchangeTap('Наступні лоти ›',{lots:[{...peer,id:63,bidder:9,price:99,next:null}],more:false},'board',{},12)
- assert(!shown('Ставка · 99 ◇'))
+ assert(shown('Деревина · 495 ⬡'))
  await exchangeTap('‹ Попередні лоти',{lots,more:true})
  await exchangeTap('Рейд')
  await exchangeTap('Розвідка',{raid:{role:0,counts:[1,0,0],won:false,claimed:false}},'raid',{role:0})
- assert(shown('Твоя роль · Розвідка')&&!shown('Чари')&&!shown('Забрати 10 ◇'))
+ assert(shown('Твоя роль · Розвідка')&&!shown('Чари')&&!shown('Забрати 50 ⬡'))
  const other={pid:8,name:'Рута',role:2,blessed:false}
  const won={role:0,counts:[1,0,1],won:true,claimed:false}
  await exchangeTap('Оновити',{rev:board.rev+1,raid:won,participants:[other],blessedBy:'Калина',stock:[0,0,1,0,0]})
- assert(!shown('Благословити')&&shown('Забрати 10 ◇'))
- await exchangeTap('Використати смолоскип · +20 ◇',{coins:49,stock:[0,0,0,0,0],raid:{...won,claimed:true}},'claim',{torch:true})
- assert(shown('✓ Нагороду отримано')&&!shown('Забрати 10 ◇'))
- // Third job pays 10 silver. A second batch of wood comes from the market.
+ assert(!shown('Благословити')&&shown('Забрати 50 ⬡'))
+ await exchangeTap('Використати смолоскип · +100 ⬡',{coins:49,stock:[0,0,0,0,0],raid:{...won,claimed:true}},'claim',{torch:true})
+ assert(shown('✓ Нагороду отримано')&&!shown('Забрати 50 ⬡'))
+ // The third job pays 50 gold. A queued horseshoe arrives on refresh.
  await exchangeTap('Склад',{allJobs:true,coins:59,rev:board.rev+1})
  await exchangeTap('Забрати залізо',{stock:[0,0,0,1,0],ironTaken:true},'iron')
- assert(!shown('Забрати залізо')&&!shown('Викувати підкову')&&shown('Залізо · від 4 ◇'))
- await exchangeTap('Оновити',{stock:[1,0,0,1,0],coins:55,rev:board.rev+1})
- await exchangeTap('Викувати підкову',{stock:[0,0,0,0,1]},'forge')
- const shoe={...lot,id:72,price:8,next:8,good:4}
- await confirmExchange('Підкова · від 8 ◇',{stock:[0,0,0,0,0],lots:[shoe]},'sell',{good:4})
- assert(!shown('Передати стайні · +12 ◇'))
- await exchangeTap('Аукціон')
- await exchangeTap('Зняти з торгів',{stock:[0,0,0,0,1],lots:[]},'cancel',{id:72})
- await exchangeTap('Склад')
- await confirmExchange('Передати стайні · +12 ◇',{stock:[0,0,0,0,0],coins:67,delivered:true},'deliver',{})
- assert(!shown('Передати стайні · +12 ◇'))
+ assert(!shown('Забрати залізо')&&!shown('Викувати підкову')&&!shown('Передати стайні · +60 ⬡'))
+ await exchangeTap('Оновити',{stock:[0,0,0,0,1],coins:55,rev:board.rev+1})
+ await confirmExchange('Передати стайні · +60 ⬡',{stock:[0,0,0,0,0],coins:67,delivered:true},'deliver',{})
+ assert(!shown('Передати стайні · +60 ⬡'))
  await tap('‹ Назад')
  // The right to bless comes from the server response, never the local portrait.
  guard79={rev:1}
+ await city114();await tap('Робота')
  await exchangeTap(boardLabel,{god:true})
  await exchangeTap('Рейд')
  await confirmExchange('Благословити',{given:true,participants:[{...other,blessed:true}]},'bless',{pid:8})
  assert(!shown('Благословити'))
  guard79=null;await tap('‹ Назад')
- console.log('PASS online auction, reservation and refund, expired sale, stale confirmation, stock, raid, blessing, forging and stable delivery')
- await tap('Синхронізувати героя')
+ console.log('PASS gold, legacy settlements, stale cancellation, stock, raid, blessing and stable delivery')
+ const artCalls=[]
+ const artResult={pid:7,gold:98,rev:107,locked:0,xp:12,kind:1,mine:[{kind:1,good:13,copies:1,listed:false}],lots:[],more:false,recent:[]}
+ const artTap=async(label,patch={},op='board',params={})=>{
+  const arg=op==='board'?{offset:0}:{...params,rev:artResult.rev,offset:0}
+  if(op!=='board')artResult.rev++
+  Object.assign(artResult,patch)
+  await tap(label)
+  assert.deepEqual(artCalls.splice(0),[{op,arg,token:'Bearer only-memory'}],label)
+  assert.equal(s.g,heroGold)
+ }
+ await city114();await artTap('Аукціон')
+ assert(shown('Місяць караванів × 1')&&shown('Доступно · 98 ⬡'))
+ fields()[0].value='52';await tap('Виставити на годину');assert($('status67').textContent.includes('кроком 5'))
+ fields()[0].value='55';await tap('Виставити на годину');assert(shown('Підтвердити'))
+ const artOwn={id:23,good:13,kind:1,seller:7,bidder:null,left:3600,next:55,price:55}
+ await artTap('Підтвердити',{lots:[artOwn],mine:[{...artResult.mine[0],listed:true}]},'sell',{price:55,good:13})
+ assert(!shown('Виставити на годину'))
+ const artPeer={id:26,good:21,kind:2,name:'Рута',seller:8,bidder:9,left:201,next:60,price:55}
+ await artTap('Зняти з торгів',{lots:[artPeer],mine:[{...artResult.mine[0],listed:false}]},'cancel',{id:23})
+ await tap('Ставка · 60 ⬡');await artTap('Скасувати')
+ await tap('Ставка · 60 ⬡')
+ await artTap('Підтвердити',{gold:38,locked:60,lots:[{...artPeer,bidder:7,next:65,price:60}]},'bid',{id:26,price:60})
+ assert(shown('Твоя ставка найвища')&&shown('У ставках на печатки · 60 ⬡'))
+ await artTap('Оновити торги',{rev:110,locked:0,lots:[],recent:[{good:21,kind:2,name:'Рута',bought:true,price:60,fee:3}]})
+ assert(shown('Зоря мореплавців · №21 · −60 ⬡ · Рута'))
+ await tap('‹ Назад')
+ console.log('PASS numbered auction client, bid, cancel, price, receipts')
+ $('net67').close();await $('gate67').onclick();await tap('Синхронізувати героя')
  assert.equal(main.state.sex70,1)
  assert(!JSON.stringify(main).includes('only-memory'))
  await tap('Хто на площі');await tap('Наступні ›')
