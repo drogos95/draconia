@@ -26,20 +26,14 @@ Deno.serve(async req=>{
   if(!user.ok)return reply({},401)
   const {id}=await user.json()
   if(!id)return reply({},401)
-  // Only an immutable server snapshot may be adopted. A supplied state,
-  // identity or posted balances cannot reach this code.
+  // Accounts are server-only. No upload or client-provided import is accepted.
+  if(body.cmd==='unite127')return reply({message:'changed'},409)
   const open=()=>rpc({owner_id:id},'roads_unite127')
-  if(body.cmd==='unite127'){
-   if(body.confirmed!==true||body.rev<0)return reply({message:'confirmation'},400)
-   const before=await rpc({owner_id:id,expected:body.rev},'roads_unite127')
-   if(before?.frame?.state?.united127)return reply({joined:true})
-   if(!before?.legacy127)return reply({message:'changed'},409)
-   const draft=step79(null,{cmd:'',approved127:before.legacy127})
-   const accepted=await rpc({owner_id:id,expected:body.rev,draft},'roads_unite127')
-   return reply({joined:!!(accepted.joined||accepted.frame?.state?.united127)})
-  }
   const saved=await open()
-  if(body.cmd&&(!saved.frame||body.rev!==saved.rev||saved.frame.state?.night126))return reply({stale:true})
+  // First access hydrates transient UI fields from the locked server copy.
+  // Actions from an old open tab must refresh before continuing.
+  const migrated=saved.frame?.migrating128===true
+  if(body.cmd&&(migrated||!saved.frame||body.rev!==saved.rev||saved.frame.state?.night126))return reply({stale:true})
   const heir=/^heir13:([1-9][0-9]{0,8})$/.exec(body.cmd)
   const reborn=body.cmd==='rebirth110'||!!heir
   if(reborn&&(body.confirmed!==true||!(saved.frame.state.k>=200)))return reply({stale:true})
@@ -47,6 +41,16 @@ Deno.serve(async req=>{
   // with the same optimistic lock as an action, before exposing the balance.
   const economy=h=>JSON.stringify([h.g,h.b,h.grain,h.herbs,h.stock114,h.cash,h.branches?.map(x=>x?.cash),h.day])
   const prior=!body.cmd&&saved.frame?.state?.united127&&!saved.frame.state.night126?economy(saved.frame.state):null
+  if(migrated){
+   const current=saved.frame.state
+   if(current?.united127!==true||current.night126)throw Error('changed')
+   const seed=step79(null,{cmd:'',approved127:current})
+   for(const key of ['g','k','l','sex70','r','c']){
+    if(seed.state[key]!==current[key])throw Error('changed')
+   }
+   if((seed.state.b||seed.state.held110?.b||0)!==(current.b||current.held110?.b||0))throw Error('changed')
+   saved.frame=seed
+  }
   const next=reborn?step79(null,{cmd:''}):step79(saved.frame,body)
   if(reborn){
    // Keep the purse and deposit once, using the verified prior state only.
@@ -60,7 +64,7 @@ Deno.serve(async req=>{
    for(const k of Object.keys(saved.frame.state))if(/^label[0-9]+$/.test(k))next.state[k]=saved.frame.state[k]
    next.reborn=true;next.create=!heir;if(heir)next.heir13=Number(heir[1])}
   let rev=saved.rev
-  if(body.cmd||!saved.frame||prior!==null&&prior!==economy(next.state)){
+  if(migrated||body.cmd||!saved.frame||prior!==null&&prior!==economy(next.state)){
    const write=()=>rpc({owner_id:id,expected:saved.rev,next_frame:next})
    try{rev=await write()}catch(err){
     if(prior===null||err.message!=='slow')throw err

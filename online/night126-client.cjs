@@ -182,7 +182,7 @@ const login=async function(){
  assert.deepEqual(trace.slice(count).map(([op])=>op),['night126/panel','night126/panel'])
 }
 const loginSource=helpers+part(' const status176=',' function archive176(')+
- part(' let pending79='," window.addEventListener?.('online',()=>flush176()")
+ part(' let pending79='," // Server command capture.")
 const initialLogin=new Function('require','saved','lost',stub+'\n'+game.split('<script>')[1].split('</script>')[0]+
  '\n;return ('+login.toString().replace('/*LOGIN*/',()=>loginSource)+')()')
 new Function('require',stub+';return ('+test.toString().replace('/*NIGHT*/',()=>helpers)+')()')(require)

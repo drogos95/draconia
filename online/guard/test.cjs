@@ -7,14 +7,6 @@ const Deno={env:{get:()=>''},serve:f=>handle=f}
 async function fetch(url,opts){
  if(url==='/auth/v1/user')return opts.headers.Authorization==='Bearer test'?Response.json({id:'test-player'}):new Response('',{status:401})
  assert(['/rest/v1/rpc/roads_frame','/rest/v1/rpc/roads_unite127'].includes(url))
- if(url.endsWith('unite127')&&JSON.parse(opts.body).expected!=null){
-  const {draft,expected}=JSON.parse(opts.body)
-  if(expected!==82)return Response.json({message:'changed'},{status:409})
-  if(!draft)return Response.json({legacy127:{...frame.state,held110:{},day:123,farmHand:true,property:2,g:165,b:72,e:null,k:8,l:7,r:0,sex70:1,c:0,stock114:[2,0,0,0,0,0,0],queue114:[{good:0,end:Date.now()+4000}],road15:{chapter:2,build:3,marks:0,forms:1,home:0,log:[],trials:0}}})
-  assert.equal(draft.state.sex70,1);assert.equal(draft.state.day,123);assert.equal(draft.state.g,165);assert.equal(draft.state.b,72)
-  assert.equal(draft.state.k,8);assert.equal(draft.state.stock114[0],32);assert.equal(draft.state.queue114.length,1)
-  return Response.json({joined:true})
- }
  const {owner_id,expected,next_frame}=JSON.parse(opts.body)
  assert.equal(owner_id,'test-player')
  if(!next_frame)return Response.json({frame,rev})
@@ -211,11 +203,22 @@ async function run(cmd,args){
  assert.equal(rev,prev+1);frame=resume
  console.log('PASS daily production saved before exchange access and awarded only once')
  // Account loading may see the sleep token but mutations must wait for wake.
- assert.equal((await post('unite127',{rev:82})).status,400)
  assert.equal((await post('unite127',{rev:82,confirmed:true,approved127:{g:200}})).status,400)
- assert.equal((await post('unite127',{rev:81,confirmed:true})).status,409)
- assert((await (await post('unite127',{rev:82,confirmed:true})).json()).joined)
- console.log('PASS pinned migration uses the stored snapshot and preserves equipment, bank, queued work and lumber')
+ assert.equal((await post('unite127',{rev:82,confirmed:true})).status,409)
+ const before128=structuredClone(frame)
+ const at=Date.now(),base128={...frame.state,place:'tavern',zone:0,inCity:0,held110:{},g:165,b:72,e:null,k:8,l:7,r:0,sex70:1,c:0,stock114:[32,0,0,0,0,0,0],queue114:[],united127:true,
+  tav:3,house:"М'ята",cash:74,tavAt:at,branches:[null,{tav:4,house:'Берег',cash:38,tavAt:at,renown:87},null,null,null],innPublic127:{0:"М'ята",1:"Берег"}}
+ frame={state:base128,migrating128:true,view:{},look:{}}
+ const old128=rev
+ assert((await (await post('actions/attack/0')).json()).stale)
+ assert.equal(rev,old128)
+ const arrived=await run('')
+ assert(!frame.migrating128);assert.equal(rev,old128+1)
+ assert.deepEqual([arrived.g,arrived.b,arrived.k,arrived.sex70,arrived.stock114[0]],[165,72,8,1,32])
+ assert.deepEqual([arrived.tav,arrived.cash,arrived.house,arrived.branches[1].tav,arrived.branches[1].house,arrived.branches[1].renown,arrived.branches[1].cash],[3,74,"М'ята",4,'Берег',87,38])
+ await run('');assert.equal(rev,old128+1)
+ console.log('PASS one-time server hydration, old action blocked and both inns, upgrades, gold and deposit preserved')
+ frame=before128
  frame.state.night126=56
  const sleeping=rev
  assert.equal((await run('')).night126,56)

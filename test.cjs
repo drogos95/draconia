@@ -3201,3 +3201,16 @@ test(function handbook119(){
  for(const [page,expected] of [['Карта володінь','rulers121'],['Світи богів','divine121'],['Таверни гравців','inn'],['Біржа п’яти міст','exchange'],['Що купити?','lots'],['Склад','transfer'],['Аукціон печаток','auction'],['Один герой для акаунта','choice']])assert.equal(guideContext119(page),expected)
  console.log('PASS handbook topics, context, search, read-only hero state')
 })
+
+test(function twoTavernsOneMap128(){
+ const inn=innSnapshot({tav:2,house:'Друга'})
+ Object.assign(s,{place:'square',zone:0,inCity:0,beacons:3,k:8,l:8,peak:15,tav:2,house:'Перша',branches:[null,inn,null,null,null],cash:4})
+ for(let lang=0;lang<5;lang++){
+  L.value=lang;openPage('square')
+  assert.equal(innCount(),2)
+  assert.equal(nodes79('hub64').filter(e=>e.dataset.id==='travel').length,0)
+  const map=nodes79('footer').filter(e=>e.dataset.id==='travel')
+  assert.equal(map.length,1);map[0].onclick();assert.equal(s.place,'travel')
+ }
+ console.log('PASS two taverns, one map in footer across all five languages')
+})

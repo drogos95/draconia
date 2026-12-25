@@ -13,13 +13,22 @@ async function flow(){
  let feed120=null
  let list119=null
  let wallet={wins:10,coins:10,jobs:1,mask:1,rev:1,bonus:0,mine:[]}
- let main=null
+ let main=null,readCount=0,joined=0
+ const step=new Function(require('./guard/build.cjs').replace('export function','function')+';return step79')()
+ const frame=step(null,{cmd:''})
+ const hero=frame.state
+ Object.assign(hero,{sex70:1,united127:true,stock114:[0,0,0,0,0,0,0],grain:0,g:300})
+ const server=(gold,stock)=>{
+  hero.g=gold
+  if(stock)hero.stock114.splice(0,Math.min(stock.length,6),...stock.slice(0,6))
+  if(stock?.length===7)hero.grain=stock[6]
+ }
  let notes=[],hidden=false,look71={sex:1,armor:1,weapon:1,wins:0,fires:1},alerts=1,letters=[{mine:false,at:Date.now(),text:'Тест'}]
  let inscribed=false
  let creates=0,failLogin=false
- let count=0,profile={},save,restored,stale=false,online=true
+ let count=0,profile={},rpcFailure,online=true
  const calls=[]
- // Scripted exchange responses are separate from the local hero's gold.
+ // Simulate each settlement in the same account read by Guard.
  const goldInputs=[]
  const exchangeRequests=[]
  let exchangeResult,exchangeFailure
@@ -28,12 +37,19 @@ async function flow(){
   count++
   const {op,arg}=JSON.parse(o.body)
   const reply=(v,ok=true)=>({ok,json:async()=>v})
+  if(url.endsWith('/roads-guard')){
+   assert.equal(o.headers.Authorization,'Bearer only-memory')
+   const body=JSON.parse(o.body)
+   assert.equal(body.cmd,'');assert(!('state' in body))
+   return reply({state:structuredClone(hero),view:structuredClone(frame.view),rev:++readCount})
+  }
+  if(url.endsWith('/rpc/roads_society127'))return reply({rev:readCount,gained:2})
   if(url.endsWith('/rpc/roads_realms121')){
    assert.equal(o.headers.Authorization,'Bearer only-memory')
    assert.equal(op,'list')
    assert(['kingdom','world'].includes(arg.kind))
    assert.deepEqual(arg,{kind:arg.kind,offset:0,q:''})
-   return reply({me:7,wins:0,personal:true,race:0,mine:[],rows:[],day:'2026-12-25',more:false,residence:null})
+   return reply({me:7,wins:0,personal:false,race:0,mine:[],rows:[],day:'2026-12-25',more:false,residence:null})
   }
   if(url.endsWith('/rpc/roads_trade114')){
    assert.equal(o.headers.Authorization,'Bearer only-memory')
@@ -48,30 +64,34 @@ async function flow(){
     d.stock[0]-=10;d.mine.push({id:3,pid:7,name:'Крук',good:0,price:4,lots:1,left:300})
    }else if(op==='cancel'){assert.equal(arg.id,3);d.mine=[];d.stock[0]+=10}
    else assert.equal(op,'board')
+   server(d.gold,d.stock)
    return reply(structuredClone(d))
   }
   if(url.endsWith('/rpc/roads_port114')){
    if(op==='chronicle')return reply([])
-   assert.equal(op,'deliver');assert.equal(arg.rev,merchant.rev);assert.equal(arg.heroRev,main.rev)
-   assert.equal(arg.good,0);assert.equal(arg.qty,10)
-   merchant.stock[0]-=10;merchant.rev++
-   main=structuredClone(main);main.state.stock114=[10,0,0,0,0,0,0];main.rev++
-   return reply({heroRev:main.rev,good:0,qty:10,pid:7})
+   assert.fail('Unexpected delivery into a shared warehouse')
   }
   if(url.endsWith('/rpc/roads_art114')){
    artCalls.push({op,arg,token:o.headers.Authorization})
+   server(artResult.gold)
    return reply(structuredClone(artResult))
   }
   if(url.endsWith('/rpc/roads_exchange113')){
    exchangeRequests.push({op,arg,token:o.headers.Authorization})
    if(exchangeFailure)return reply({message:exchangeFailure},false)
+   server(exchangeResult.coins*5+exchangeResult.change114,exchangeResult.stock)
    return reply(structuredClone(exchangeResult))
   }
-  if(url.endsWith('roads_hall127')&&op==='terms')return reply({eligible:false})
+  if(url.endsWith('roads_hall127')){
+   assert.equal(op,'till')
+   return reply({rev:readCount,amount:0,meals:0,family:0,rooms:0})
+  }
   if(url.endsWith('roads_hero176')){
    if(op==='open')return reply(main||{source:null,campaignRev:0})
-   if(op==='choose'){assert.equal(arg.confirm,'keep-device-7');return reply(main={rev:1,state:arg.state,source:'device'})}
-   if(op==='sync'){assert.equal(arg.rev,main.rev);return reply(main={rev:main.rev+1,state:arg.state,source:'device'})}
+   assert.equal(op,'choose')
+   assert.deepEqual(arg,{source:'campaign',campaignRev:0,confirm:'keep-campaign-7'})
+   joined++
+   return reply(main={rev:1,source:'campaign'})
   }
   if(url.endsWith('roads-enroll')){creates++;return reply({id:'12345678abcdef00'})}
   if(failLogin&&url.includes('grant_type=password'))throw Error('interrupted')
@@ -106,7 +126,7 @@ async function flow(){
     if(arg.do==='sell')goldInputs.push({type:'market',price:arg.price,pick:arg.pick})
     return reply({me:7,rev:1,k:14,city:0,rows:[{name:'Рута',id:9,seller:8,price:8,good:0}],coins:8,change114:4,done:[],stock:[1,0,0,0,0],need:0,extra:{bakery:true},date:'2026-12-24'})
    }
-   const extra={bakery:true,members:[],need:3,damage:0,puzzle:0,zone:0}
+   const extra={bakery:true,members:[],need:3,damage:0,puzzle:0,story:0,zone:0}
    return reply({me:7,rev:1,k:14,guild:1,city:0,rows:[],done:[],stock:[0,0,0,0,0],need:0,extra,date:'2026-12-24'})
   }
   if(url.endsWith('roads_legends')){
@@ -132,10 +152,10 @@ async function flow(){
    return reply(arg.room==='world'?[...hidden?[]:[peer],...notes]:[])
   }
   if(url.endsWith('roads_market')){
-   if(op==='wallet')return reply(wallet)
+   if(op==='wallet'){server(wallet.coins*5);return reply(wallet)}
    if(op==='list')return reply(list119?list119(arg):[{title:'Сова',id:8,pid:9,name:'Крук',visits:0}])
-   if(op==='meal'){assert.equal(arg.rev,1);assert.equal(arg.id,8);wallet={...wallet,rev:2,bonus:5,coins:6};return reply(wallet)}
-   if(op==='work'){assert.equal(arg.job,1);assert.equal(arg.rev,2);wallet={...wallet,rev:3,bonus:0,coins:21,mask:3};return reply(wallet)}
+   if(op==='meal'){assert.equal(arg.rev,1);assert.equal(arg.id,8);wallet={...wallet,rev:2,bonus:5,coins:6};server(30);return reply(wallet)}
+   if(op==='work'){assert.equal(arg.job,1);assert.equal(arg.rev,2);wallet={...wallet,rev:3,bonus:0,coins:21,mask:3};server(105);return reply(wallet)}
    throw Error(op)
   }
   if(url.endsWith('/roads-nickname'))calls.push('nickname')
@@ -147,20 +167,17 @@ async function flow(){
   if(op==='info')return reply(profile)
   if(op==='join')return reply(profile={id:7,name:arg.name,rev:0})
   if(op==='town')return reply({total:9,people:[{name:'Рута',id:arg.offset?9:8}]})
-  if(op==='save'){
-   if(stale)return reply({message:'stale_save'},false)
-   assert.equal(arg.rev,profile.rev);save=arg.data
-   Object.assign(profile,{level:save.state.l,gold:save.state.g,wins:save.state.k});profile.rev++
-   return reply({rev:profile.rev})
-  }
-  if(op==='read')return reply({rev:profile.rev,data:save})
+  assert(!['save','read'].includes(op),'Unexpected legacy snapshot request')
   if(op==='friends')return reply([{id:8,name:'Рута',accepted:true}])
   if(op==='chat')return reply([])
   if(op==='send')return reply([{mine:true,text:arg.text,at:Date.now()}])
   return reply({})
  }
- fetch=fetchMock
- $('rsPaste').onclick=()=>{restored=JSON.parse($('rsCode').value)}
+ // The UI catches network errors. Preserve assertion failures for the test runner.
+ fetch=async(...args)=>{
+  try{return await fetchMock(...args)}
+  catch(error){if(error.code==='ERR_ASSERTION')rpcFailure??=error;throw error}
+ }
  const deep=n=>n.children.flatMap(e=>[e,...deep(e)])
  const all=()=>deep($('body67'))
  const fields=()=>all().filter(e=>e.maxLength)
@@ -190,8 +207,17 @@ async function flow(){
  assert.equal(count,0)
  await tap('Уже є акаунт? Увійти')
  fields()[0].value='test@example.invalid';fields()[1].value='dummy1234'
+ L.value=1
+ saveRoads()
+ const guest=storage.road13
+ assert(guest)
  await tap('Увійти');fields()[0].value='Крук';await tap('Вийти на площу онлайн')
- L.value=1;s.sex70=1;render();await tap('Обрати · Герой із пристрою');assert(main,$('status67').textContent);await new Promise(resolve=>require('timers').setImmediate(resolve));syncSquare67()
+ assert.equal(main?.source,'campaign',$('status67').textContent)
+ assert.equal(joined,1);assert(guard79&&s.united127&&readCount===1)
+ assert.equal(storage.road13,guest)
+ assert(!all().some(e=>e.textContent?.includes('Обрати · Герой із пристрою')))
+ await new Promise(resolve=>require('timers').setImmediate(resolve));syncSquare67()
+ if(!$('net67').open)await $('gate67').onclick()
  await tap('Королівства й світи')
  assert(all().some(el=>el.textContent==='На карті ще немає королівств'),$('status67').textContent)
  assert(!all().some(el=>el.dataset.action121==='create'))
@@ -202,21 +228,21 @@ async function flow(){
  await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
  await tap('‹ Назад')
  await tap("‹ Назад")
- guard79={rev:1}
+ assert(guard79&&s.united127)
  await tap('Світ · вісті й мешканці');await tap('Сповіщення ›');await tap('Позначити прочитаними');await tap('‹ Назад');await tap('Люди');await tap('Справи')
  for(const label of ['Торгові ряди','Оборона','Дуелі','Клани','Родина','Міська рада','Таємниці','Пантеон','Дипломатія','Репутація','Майстерня','Подія міста','Каравани']){
   const entry=all().find(e=>e.onclick&&e.children.some(child=>child.textContent===label+' ›'))
   assert(entry,label);await entry.onclick()
   assert(all().some(e=>e.textContent===label),label+' '+$('status67').textContent)
   if(label==='Торгові ряди'){
-   assert(all().some(e=>e.textContent.startsWith('Біржове золото · 44 ⬡')))
+   assert(all().some(e=>e.textContent.startsWith('Золото · 44 ⬡')))
    assert(all().some(e=>e.textContent==='Купити за 40 ⬡'))
    fields()[0].value='22';await tap('Продати · Зерно');assert.equal(goldInputs.length,0)
    fields()[0].value='35';await tap('Продати · Зерно')
    assert.deepEqual(goldInputs.splice(0),[{type:'market',price:7,pick:0}])
   }
   if(label==='Майстерня'){
-   assert(all().some(e=>e.textContent.startsWith('Біржове золото · 97 ⬡')))
+   assert(all().some(e=>e.textContent.startsWith('Золото · 97 ⬡')))
    assert(all().some(e=>e.textContent==='Купити за 95 ⬡'))
    fields()[0].value='151';await tap('Виставити');assert.equal(goldInputs.length,0)
    fields()[0].value='150';await tap('Виставити')
@@ -232,7 +258,7 @@ async function flow(){
   }
   const page={'Торгові ряди':'Особисті замовлення','Оборона':'Спільне підземелля','Родина':'Весілля й спадщина','Міська рада':'Кордони й лиха','Пантеон':'Володіння богів'}[label]
   if(label==='Торгові ряди'){await tap('Пекарня ›');await tap('‹ Назад')}
-  if(label==='Таємниці'){await tap('Далекі землі ›');await tap('Покликати шахтарів');await tap('‹ Назад')}
+  if(label==='Таємниці'){assert(all().some(e=>e.textContent==='Пригода дня'));await tap('Далекі землі ›');await tap('Покликати шахтарів');await tap('‹ Назад')}
   if(label==='Репутація'){
    await tap('Життєпис');await tap('Зберегти герб');await tap('‹ Назад')
    await tap('Знайомі');await tap('Розділимо між сусідами');await tap('‹ Назад')
@@ -257,7 +283,7 @@ async function flow(){
  look71.wins=200;s.k=200;await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!inscribed)
  await tap('Додати мою легенду');assert(inscribed&&all().some(e=>e.textContent==='Крук · Богиня'))
  await tap('Прибрати мій запис із зали');assert(!inscribed)
- await tap('‹ Назад');await tap('‹ Назад');guard79=null;s.k=0;look71.wins=0
+ await tap('‹ Назад');await tap('‹ Назад');s.k=0;look71.wins=0
  await tap('Чат');assert.equal(look71.sex,1)
  assert(all().some(e=>e.textContent==='<i>Ринок</i>'&&!e.innerHTML))
  assert(all().some(e=>e.dataset.portrait76==='hd15_3'))
@@ -316,13 +342,13 @@ async function flow(){
   assert(includes('серверній кампанії'))
   online=false;await tap('Оновити');online=true
   assert(includes('Не вдалося завантажити заклади'))
-  wallet={...wallet,wins:5,jobs:6,coins:60}
+  hero.k=5;wallet={...wallet,wins:5,jobs:6,coins:60}
   const venue={kind:'inn',id:11,pid:7,zone,title:'Моя пристань',visits:2,earned:4}
   list119=()=>[null,{...venue,pid:0,name:'Хтось'},{...venue,pid:8,kind:'keep',name:'Замок'},{...venue,pid:8,name:'Не тут',zone:(zone+1)%5},{...venue,name:'Я'}]
   await tap('Спробувати ще раз')
   assert(!includes('Моя пристань')&&!includes('Пообідати ·'))
-  await tap('Заснувати таверну');await tap('Заснувати · 300 ⬡')
-  assert(includes('Публічна назва')&&includes('Заснувати · −300 ⬡'))
+  await tap('Заснувати таверну')
+  assert(includes('Публічна назва')&&includes('Заснувати таверну · 300 ⬡'))
   $('net67').close()
   wallet={...wallet,mine:[venue]}
   await innDirectory119()
@@ -337,7 +363,7 @@ async function flow(){
   await tap('Наступні ›');assert(includes('Приморська 8')&&!includes('Приморська 0'))
   await tap('‹ Попередні');assert(includes('Приморська 0'))
   await tap('‹ Назад');assert(!$('net67').open)
-  wallet=walletBefore;list119=null
+  hero.k=0;wallet=walletBefore;list119=null
   console.log('PASS player inn directory, sign-in, empty, retry, opening, no self-meals, city switching and paging')
  }
  const cityButton=deep($('hub64')).find(e=>e.dataset.city114)
@@ -359,26 +385,23 @@ async function flow(){
  await tap('‹ Назад')
  await tap('Заготовити деревину');await tap('Забрати готові партії')
  assert.equal(merchant.stock[0],10)
- assert(visible114('Передати 10 колод'))
+ assert(visible114('До замовлень · 10 колод за 20 ⬡ ›'));assert.equal(s.stock114[0],10)
  await tap('‹ Назад');await tap('Торги');await tap('Створити заявку');await tap('Деревина ×10 · 3–5 ⬡/шт.')
  await tap('Продати');await tap('Перевірити заявку')
  assert(all().some(e=>e.textContent.includes('від 38 ⬡')))
  await tap('Підтвердити');assert.equal(merchant.stock[0],0)
  await tap('Зняти заявку');await tap('Підтвердити');assert.equal(merchant.stock[0],10)
- await tap('Передати герою')
- const transfer=all().filter(e=>e.textContent==='Передати').at(-1)
- await transfer.onclick();await tap('Підтвердити')
- assert.equal(merchant.stock[0],0,$('status67').textContent);assert.equal(s.stock114[0],10)
+ assert(visible114('Спільний склад')&&!visible114('Передати герою'))
+ assert.equal(s.stock114[0],10);assert.equal(s.g,merchant.gold)
  await tap('Багатії');assert(visible114('№1 · Крук · ти'))
  await tap('Літопис п’яти міст');await tap('‹ Назад')
- console.log('PASS direct purchase, shortage, cancellation, city exchange, gather, sell, fee preview, return, transfer, chronicle and ranking')
+ console.log('PASS direct purchase, shortage, cancellation, city exchange, gather, sell, fee preview, return, shared stock, chronicle and ranking')
  await tap('Робота')
  await tap('Міські роботи й заклади');await tap('Таверни · пообідати')
  await tap('Нові');await tap('Пообідати · −20 ⬡, потім +25 ⬡')
  await tap('Доставити зерно · +75 ⬡');assert.equal(wallet.coins,21)
  await tap('Мої заклади · 0');await tap('‹ Назад');await tap('‹ Назад')
- // Device hero. Play the actual exchange UI against scripted server transitions.
- const heroGold=s.g
+ // The hero sees each exchange settlement without a separate delivery.
  const boardLabel='Добові запаси та рейд'
  const shown=label=>all().some(e=>e.textContent===label)
  const board={pid:7,change114:3,day:'2026-12-25',rev:wallet.rev,coins:wallet.coins,stock:[0,0,0,0,0],
@@ -391,8 +414,8 @@ async function flow(){
   exchangeResult=board
   await tap(label)
   assert.deepEqual(exchangeRequests.splice(0),[{op,arg,token:'Bearer only-memory'}],label)
-  assert.equal(s.g,heroGold)
-  if(!exchangeFailure)assert(shown('Біржове золото · '+(board.coins*5+3)+' ⬡'),$('status67').textContent)
+  assert.equal(s.g,hero.g)
+  if(!exchangeFailure)assert(shown('Золото · '+(board.coins*5+3)+' ⬡'),$('status67').textContent)
  }
  const confirmExchange=async(label,changes,op,params)=>{
   await tap(label)
@@ -457,13 +480,13 @@ async function flow(){
  assert(!shown('Передати стайні · +60 ⬡'))
  await tap('‹ Назад')
  // The right to bless comes from the server response, never the local portrait.
- guard79={rev:1}
+ assert(guard79&&s.united127)
  await city114();await tap('Робота')
  await exchangeTap(boardLabel,{god:true})
  await exchangeTap('Рейд')
  await confirmExchange('Благословити',{given:true,participants:[{...other,blessed:true}]},'bless',{pid:8})
  assert(!shown('Благословити'))
- guard79=null;await tap('‹ Назад')
+ await tap('‹ Назад')
  console.log('PASS gold, legacy settlements, stale cancellation, stock, raid, blessing and stable delivery')
  const artCalls=[]
  const artResult={pid:7,gold:98,rev:107,locked:0,xp:12,kind:1,mine:[{kind:1,good:13,copies:1,listed:false}],lots:[],more:false,recent:[]}
@@ -473,7 +496,7 @@ async function flow(){
   Object.assign(artResult,patch)
   await tap(label)
   assert.deepEqual(artCalls.splice(0),[{op,arg,token:'Bearer only-memory'}],label)
-  assert.equal(s.g,heroGold)
+  assert.equal(s.g,artResult.gold)
  }
  await city114();await artTap('Аукціон')
  assert(shown('Місяць караванів × 1')&&shown('Доступно · 98 ⬡'))
@@ -492,8 +515,8 @@ async function flow(){
  assert(shown('Зоря мореплавців · №21 · −60 ⬡ · Рута'))
  await tap('‹ Назад')
  console.log('PASS numbered auction client, bid, cancel, price, receipts')
- $('net67').close();await $('gate67').onclick();await tap('Синхронізувати героя')
- assert.equal(main.state.sex70,1)
+ $('net67').close();await $('gate67').onclick();await tap('Оновити героя')
+ assert.equal(s.sex70,1)
  assert(!JSON.stringify(main).includes('only-memory'))
  await tap('Хто на площі');await tap('Наступні ›')
  await tap('Рута #9 ›');assert(all().some(e=>e.textContent.includes('13')&&e.textContent.includes('Селянка')))
@@ -512,8 +535,10 @@ async function flow(){
  fields()[0].value='<b>Привіт</b>';await tap('Надіслати')
  assert(all().some(el=>el.textContent==='<b>Привіт</b>'&&!el.innerHTML))
  await tap('‹ Назад');await tap('‹ Назад')
- online=false;await tap('Синхронізувати героя')
- online=true;await tap('Вийти з акаунта');assert($('near67').hidden)
+ online=false;await tap('Оновити героя')
+ assert(guard79.retry);online=true;await tap('Оновити героя');assert(!guard79.retry)
+ if(!$('net67').open)await $('gate67').onclick()
+ await tap('Вийти з акаунта');assert($('near67').hidden)
  await tap('Створити нового героя')
  assert.equal(fields().length,2)
  fields()[0].value='Зоря';fields()[1].value='abc'
@@ -526,6 +551,7 @@ async function flow(){
  assert.equal(creates,1);assert($('gate67').textContent.includes('Зоря'))
  assert.equal(storage.roadsNick69,'Зоря');assert(!storage.roadsNumber&&!storage.roadsSession69)
  assert(!JSON.stringify(storage).includes('Example-Only-123'));assert(!JSON.stringify(s).includes('1234-5678'))
+ if(!$('net67').open)await $('gate67').onclick()
  await tap('Вийти з акаунта')
  assert.equal(fields()[0].value,'Зоря')
  all().filter(e=>e.type==='checkbox').at(-1).checked=true
@@ -533,22 +559,28 @@ async function flow(){
  assert.equal(creates,1);assert($('gate67').textContent.includes('Зоря'))
  assert(calls.includes('nickname'));assert.equal(JSON.parse(storage.roadsSession69).token,'test-session')
  assert(!JSON.stringify(s).includes('test-session'))
- syncSquare67=online67();await $('gate67').onclick()
+ guard79=null;syncSquare67=online67();await $('gate67').onclick()
  assert(calls.includes('rotate'));assert.equal(JSON.parse(storage.roadsSession69).token,'test-renewed')
  await tap('Забути мене на цьому пристрої');assert(!storage.roadsSession69)
+ if(!$('net67').open)await $('gate67').onclick()
  await tap('Вийти з акаунта');await tap('Створити нового героя')
  fields()[0].value='Рута';fields()[1].value='Example-Only-456';failLogin=true
  await tap('Створити й увійти')
  assert.equal(creates,2);assert.equal(fields()[0].value,'1234-5678-abcd-ef00')
  failLogin=false;fields()[1].value='Example-Only-456';await tap('Увійти')
  assert.equal(creates,2);assert($('gate67').textContent.includes('Рута'))
+ if(!$('net67').open)await $('gate67').onclick()
  await tap('Вийти з акаунта')
  fields()[0].value='1234-5678-abcd-ef00';fields()[1].value='Example-Only-456'
  all().filter(e=>e.type==='checkbox').at(-1).checked=true
  await tap('Увійти');assert(storage.roadsSession69)
+ if(!$('net67').open)await $('gate67').onclick()
  online=false;await tap('Вийти з акаунта');assert(!storage.roadsSession69)
  online=true;await tap('Забути дані входу')
  assert(!storage.roadsNumber);assert.equal(fields()[0].value,'')
- assert(calls.includes('leave'));console.log('PASS online client',calls.join(','))
+ if(rpcFailure)throw rpcFailure
+ assert.equal(joined,1);assert(readCount>1);assert(calls.includes('leave'))
+ console.log('PASS automatic campaign selection, guest save retained, Guard reconnect without device writes')
+ console.log('PASS online client',calls.join(','))
 }
-new Function('require','fetch',stub+'\n'+src+'\nreturn ('+flow.toString()+')()')(require,null).catch(e=>{console.error(e);process.exitCode=1})
+new Function('require','fetch',stub+'\nconst location={reload(){}};window.location=location;\n'+src+'\nreturn ('+flow.toString()+')()')(require,null).catch(e=>{console.error(e);process.exitCode=1})
