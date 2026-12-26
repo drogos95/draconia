@@ -85,9 +85,53 @@ def exercise(page, art):
     def travel_state():
         return page.evaluate('[s.place,s.zone,s.tickets,s.turns,s.g,s.visited,s.fleet138??null]')
 
+    def check_province(zone, index):
+        selected = actions.locator('[data-province138][aria-pressed=true]')
+        expect(selected).to_have_count(1)
+        expect(selected).to_have_attribute('data-province138', str(index))
+        expect(actions.locator('.region138story')).to_contain_text(provinces[zone][index])
+
     verify_layer('continent139')
     before = travel_state()
     assert len(set(sum(provinces, []))) == 15
+    if art:
+        chart = actions.locator('#continent139')
+        expect(chart.locator('[data-land139]')).to_have_count(5)
+        # Start partially scrolled. Selecting a route must neither reset the scroll
+        # position nor pull the departure button into view on the next frame.
+        page.evaluate('scrollTo(0, 48)')
+        bounds = chart.bounding_box()
+        assert page.evaluate('scrollY') > 0
+        # Fixed points on the painted land, deliberately outside the capital buttons.
+        for zone, (u, v) in enumerate(((.50, .64), (.14, .68), (.24, .88), (.28, .11), (.88, .60))):
+            x = round(bounds['x'] + u * bounds['width'])
+            y = round(bounds['y'] + v * bounds['height'])
+            hit = page.evaluate('([x,y])=>document.elementFromPoint(x,y)?.dataset.land139', [x, y])
+            assert hit == str(zone), (zone, x, y, hit)
+            page.touchscreen.tap(x, y)
+            expect(chart.locator('[aria-pressed=true]')).to_have_attribute('data-pin129', str(zone))
+            page.evaluate('new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))')
+            assert chart.bounding_box() == bounds, (zone, bounds, chart.bounding_box())
+            assert travel_state() == before
+            # Include projecting labels, since these are part of the tap target too.
+            collisions = chart.evaluate("""chart=>{
+              const pins=[...chart.querySelectorAll('[data-pin129]')]
+              const boxes=pins.map(pin=>[pin,pin.querySelector('span')].map(el=>el.getBoundingClientRect()))
+              const overlaps=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom
+              const issues=[]
+              boxes.forEach(([button,label],i)=>{
+                if(button.height<44||button.width<44)issues.push([i,'small target'])
+                for(const b of [button,label]){
+                  if(!pins[i].contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)))
+                    issues.push([i,'obscured'])
+                  for(let j=0;j<i;j++)if(boxes[j].some(a=>overlaps(a,b)))issues.push([i,j])
+                }
+              })
+              return issues
+            }""")
+            assert not collisions, (zone, collisions)
+        page.evaluate('scrollTo(0, 0)')
+
     for zone, names in enumerate(provinces):
         pin = actions.locator(f'[data-pin129="{zone}"]')
         expect(pin).to_have_accessible_name(re.compile(re.escape(lands[zone])))
@@ -99,12 +143,11 @@ def exercise(page, art):
         else:
             expect(button('depart')).to_be_hidden()
         switch('region138', keyboard=zone == 0)
+        check_province(zone, 0)
         for index, name in enumerate(names):
             province = actions.locator(f'[data-province138="{index}"]')
             province.tap()
-            expect(province).to_have_attribute('aria-pressed', 'true')
-            expect(actions.locator('[data-province138][aria-pressed=true]')).to_have_count(1)
-            expect(actions.locator('.region138story')).to_contain_text(name)
+            check_province(zone, index)
             expect(actions.locator('.region138story')).to_contain_text('Ресурс')
             assert travel_state() == before, (zone, name, travel_state())
             check_fit()
@@ -127,9 +170,25 @@ def exercise(page, art):
     # Selecting the same land twice zooms in. Back restores its route.
     actions.locator('[data-pin129="4"]').tap()
     verify_layer('region138')
+    check_province(4, 2)
+    page.evaluate('render()')
+    verify_layer('region138')
+    check_province(4, 2)
+    page.evaluate("followPage('wild')")
+    assert page.evaluate('s.place') == 'wild'
+    page.locator('#back').tap()
+    verify_layer('region138')
+    check_province(4, 2)
     page.locator('#back').tap()
     verify_layer('continent139')
+    expect(actions.locator('[data-pin129="4"]')).to_have_attribute('aria-pressed', 'true')
     expect(button('depart')).to_be_visible()
+    # Changing land clears the previous preview even without opening the new one.
+    actions.locator('[data-pin129="0"]').tap()
+    actions.locator('[data-pin129="4"]').tap()
+    switch('region138')
+    check_province(4, 0)
+    switch('continent139')
     assert travel_state() == before
 
     switch('ocean138', keyboard=True)

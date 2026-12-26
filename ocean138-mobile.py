@@ -37,10 +37,28 @@ def run(browser, width):
         if os.getenv('ATLAS_SHOTS'):
             page.screenshot(path=os.environ['ATLAS_SHOTS']+'/'+name+str(width)+'.png')
     def fit():
-        assert page.evaluate("""()=>[...document.querySelectorAll('dialog[open], .sea138, .seaMap138, .region138')].every(el=>el.scrollWidth<=el.clientWidth+1)&&document.documentElement.scrollWidth<=innerWidth""")
-    def launch(route=None):
+        assert page.evaluate("""()=>[...document.querySelectorAll('dialog[open], .sea138, .worldChart139, .coast139, .region138')].every(el=>el.scrollWidth<=el.clientWidth+1)&&document.documentElement.scrollWidth<=innerWidth""")
+    def world():
         if not page.locator('[data-id=voyage139]').is_visible():
             click('[data-id=ocean138]')
+        page.locator('.worldChart139').wait_for()
+    def check_course(selected=None, ship=None):
+        # Read both the selected button and the actual SVG. A caption alone
+        # cannot tell us whether another course was drawn over the preview.
+        chart = page.locator('.worldChart139')
+        state = chart.evaluate("""map=>({
+          pressed:[...map.querySelectorAll('[data-overseas139][aria-pressed=true]')].map(b=>+b.dataset.overseas139),
+          courses:[...map.querySelectorAll('[data-course139]')].map(g=>+g.dataset.course139),
+          paths:[...new Set([...map.querySelectorAll('svg path')].map(p=>seaway139.indexOf(p.getAttribute('d'))).filter(i=>i>=0))],
+          ships:[...map.querySelectorAll('[data-ship-port139]')].map(g=>+g.dataset.shipPort139),
+          berth:s.fleet138?.dest??-1
+        })""")
+        routes = [] if selected is None else [selected]
+        assert state['pressed']==state['courses']==state['paths']==routes, (selected, state)
+        assert state['ships']==([] if ship is None else [ship]), (ship, state)
+        assert state['berth']==(-1 if ship is None else ship), (ship, state)
+    def launch(route=None):
+        world()
         if route is not None:
             click(f'[data-overseas139="{route}"]')
         click('[data-id=voyage139]')
@@ -52,6 +70,8 @@ def run(browser, width):
     assert page.locator('[data-province138]').count()==3
     snap('provinces')
     click('[data-id=continent139]')
+    world()
+    check_course()
     launch()
     assert not page.locator('[data-sea138=sail]').count()
     sea('route4')
@@ -86,11 +106,37 @@ def run(browser, width):
     sea('return')
     click('.seaClose138')
     assert page.evaluate('[s.zone,s.g,s.turns,s.tickets]')==[2,82,20,2]
+    # Preview a different coast while away, then tap the actual ship to
+    # resume. Exercise every berth, including those beside the map edges.
+    page.evaluate("s.k=200;render()")
+    world()
+    for port in range(5):
+        page.locator(f'[data-overseas139="{port}"]').tap()
+        check_course(port)
+        launch()
+        sea('sail')
+        page.locator('[data-sea138=site0]').wait_for()
+        click('.seaClose138')
+        check_course(port, port)
+        marker = page.locator('[data-ship-port139]')
+        berth = marker.get_attribute('transform')
+        preview = (port+1)%5
+        page.locator(f'[data-overseas139="{preview}"]').tap()
+        check_course(preview, port)
+        assert marker.get_attribute('transform')==berth, port
+        marker.tap()
+        check_course(port, port)
+        launch()
+        page.locator(f'[data-coast139="{port}"] [data-sea138=site0]').wait_for()
+        sea('return')
+        page.locator('[data-sea138=sail]').wait_for()
+        click('.seaClose138')
+        assert not marker.count() and page.evaluate('s.fleet138.dest')==-1
     # Validate every destination and all replies including the text-only layout.
     result = page.evaluate("""async()=>{
       art=false;s.k=200;openPage('travel')
       const press=id=>{
-        const b=document.querySelector('[data-sea138="'+id+'"]')
+        const b=document.querySelector('dialog[open] [data-sea138="'+id+'"]')
         if(!b||b.disabled)throw Error(id)
         b.click()
       }
@@ -99,7 +145,7 @@ def run(browser, width):
       for(let i=0;i<5;i++)for(let j=0;j<3;j++){
        press('route'+i);press('sail');await Promise.resolve()
        press('site'+j);press('answer'+answers138[i*3+j]);await Promise.resolve()
-       if(!document.querySelector('.sea138 section').innerText.includes(offshore138()[i][3+j][4]))throw Error('missing item')
+       if(!document.querySelector('dialog[open] .sea138 section').innerText.includes(offshore138()[i][3+j][4]))throw Error('missing item')
        press('return');await Promise.resolve()
       }
       return [s.fleet138.ports,s.fleet138.finds,s.fleet138.dest,s.zone,s.g,s.turns,s.tickets]
@@ -108,7 +154,7 @@ def run(browser, width):
     fit()
     assert not errors, errors
     page.close()
-    print('PASS',width,'guest logbook, thresholds, 15 encounters, trade cap, reload, shipyard and unchanged travel costs')
+    print('PASS',width,'no default route, 5 course previews and ship returns, logbook, thresholds, 15 encounters, trade cap, reload, shipyard and unchanged travel costs')
 
 with sync_playwright() as w:
     browser = w.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN'))

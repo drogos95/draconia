@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.39.1</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.39.2</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -1907,6 +1907,8 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 #net67 #body67 .roadPin121[data-mine] .roadName121 small{color:var(--glint140)}
 #net67 #body67 .roadMap121 .roadPin121:is([data-mine],:focus-visible,:hover) .roadName121{border-color:var(--edge140);background:var(--high140)}
 #net67 #body67 .roadMap121 .roadPin121:focus-visible{outline:2px solid var(--glint140);outline-offset:-1px}
+#net67 #body67 .roadMap121 .roadPin121[aria-current=location] .roadName121{outline:2px solid #ffde90;outline-offset:1px}
+#net67 .roadMap121 .roadPin121[aria-current=location] .crest121{filter:drop-shadow(0 0 5px #ffdb72)}
 @media(max-width:365px){
  #net67 #body67 .roadMap121 .roadName121{padding-inline:4px}
  #net67 #body67 .roadName121 b{font-size:14px}
@@ -2432,16 +2434,22 @@ html[data-art72=yes] body:has(#main64[data-page74=bag]){
 #net67 .atlas138 .arms138 svg{flex:none}
 #net67 .atlas138 .arms138 b{min-width:0;font-size:19px}
 #net67 .atlas138 .badges138{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
-#net67 .atlas138 .badges138 button{padding:4px 0}
+#net67 .atlas138 .badges138 button{padding:4px 0;position:relative}
+#net67 .atlas138 .badges138 button[aria-pressed=true]:after{content:"✓";position:absolute;right:1px;bottom:1px;width:17px;line-height:17px;color:#172321;background:#ffdc8c;font-size:13px;border-radius:50%}
 #net67 .atlas138 .badges138 svg{width:34px;height:39px}
 #net67 .atlas138 select{width:100%;min-width:0;max-width:100%;padding:7px;border:1px solid var(--line72);background:var(--mid140);color:var(--glint140);min-height:44px;border-radius:11px;font-size:16px}
 #net67 .atlas138 small{margin:4px 0;line-height:1.4}
 #net67 .atlas138 .winner138{background:linear-gradient(125deg,var(--high140),var(--base140));border-color:var(--edge140)}
-#net67 .atlas138 .link138{text-align:left;color:var(--glint140);background:none;border:0;padding:5px 0}
+#net67 .atlas138 .link138{text-align:left;color:var(--glint140);background:none;border:0;padding:6px 9px}
+#net67 .atlas138 .link138+button{margin-top:5px}
+#net67 .atlas138 select{margin:0}
 #net67 .atlas138 .holdings139{position:relative;isolation:isolate;aspect-ratio:1;overflow:hidden;border-radius:13px;border:1px solid var(--edge140);background-color:#a18a60;background-size:cover;background-position:center;box-shadow:inset 0 0 14px #381f0e80}
 #net67 .holdings139:before{content:"";position:absolute;inset:4px;border:1px solid #ffe8ae78;border-radius:9px;pointer-events:none}
 #net67 .holdings139 button.mapPin{position:absolute;display:grid;place-items:center;width:min(20%,44px);height:min(20%,44px);min-height:0;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;background:transparent!important;box-shadow:none;filter:drop-shadow(0 2px 1px #201714cf) drop-shadow(0 0 1px #34221b)}
 #net67 .holdings139 .mapPin:is(:focus-visible,[aria-expanded=true]){outline:2px solid #fff4bf;outline-offset:-1px}
+#net67 .holdings139 .mapPin[aria-current=location]{outline:2px solid #ffea94;outline-offset:0;box-shadow:0 0 0 3px #2f200b,inset 0 0 9px #ffd875}
+#net67 .holdings139 .mapPin,#net67 .atlas138 .badges138 button{-webkit-tap-highlight-color:transparent}
+#net67 .atlas138 .holdings139 .empty139{position:absolute;inset:auto 10px 10px;padding:8px 10px;background:#071920e8;color:#fff2d3;border-radius:9px;text-align:center;text-wrap:balance}
 #net67 .holdings139 .mapPin>svg{width:30px;height:34px}
 #net67 .holdings139 .mapPin>.gate139{width:38px;height:38px}
 #net67 .holdings139 .mapPin>.gate139+svg{position:absolute;bottom:4px;width:17px;height:19px}
@@ -2450,25 +2458,29 @@ html[data-art72=yes] body:has(#main64[data-page74=bag]){
 #net67 .atlas138 .nearby139:not([hidden]){padding-left:10px;border-left:2px solid var(--edge140)}
 #net67 .atlas138 .nearby139 .link138{min-height:44px}
 #net67 .atlas138 .chosen139{outline:2px solid var(--edge140);outline-offset:1px;scroll-margin-block-start:14px}
+#net67 .atlas138 .chosen139 .return139{margin-top:8px;color:var(--glint140)}
 .mapFacts139:not(:empty){display:block;grid-column:1/-1;min-width:0;padding:6px 0;border-top:1px solid var(--line72);font:14px/1.4 system-ui;color:var(--text);overflow-wrap:anywhere;white-space:pre-line;text-align:left}
 .mapFacts139:empty{display:none}
 #actions .region138{display:grid;gap:9px;min-width:0}
-#actions .region138map{position:relative;aspect-ratio:420/372;overflow:hidden;isolation:isolate;border:1px solid var(--edge140);border-radius:12px;background-color:#425b48;background-position:center;background-size:cover;box-shadow:inset 0 0 22px #291a11a3}
+#actions .region138map{position:relative;aspect-ratio:1;overflow:hidden;isolation:isolate;border:1px solid var(--edge140);border-radius:12px;background-color:#425b48;background-position:center;background-size:cover;box-shadow:inset 0 0 22px #291a11a3;-webkit-tap-highlight-color:transparent}
 #actions .region138map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #actions .region138map [data-parcel139]{pointer-events:fill;cursor:pointer;fill:#091d23;fill-opacity:.065;touch-action:manipulation}
 #actions .region138map[data-selected139="0"] [data-parcel139="0"],
 #actions .region138map[data-selected139="1"] [data-parcel139="1"],
 #actions .region138map[data-selected139="2"] [data-parcel139="2"]{fill:#ffe18a;fill-opacity:.15;stroke:#ffc448;stroke-width:5;stroke-opacity:.58}
-#actions .region138map .region138capital,#actions .region138map button{position:absolute;transform:translateX(-50%);font:600 clamp(12px,3.8vw,17px)/1.15 Georgia,serif;text-align:center;overflow-wrap:anywhere}
-#actions .region138map button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;min-width:0;max-width:42%;width:max-content;min-height:46px;margin:-8px 0 0;padding:0 3px 3px;border:0;box-shadow:none!important;background:none!important}
-#actions .region138map button:before{content:"";width:10px;height:10px;border:1px solid #ffefbc;transform:rotate(45deg);background:#303226;box-shadow:0 0 0 2px #322313da,0 1px 6px #000}
+#actions .region138map .region138capital,#actions .region138map button{position:absolute;transform:translateX(-50%);font:600 clamp(13px,4.1cqi,17px)/1.15 Georgia,serif;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+#actions .region138map button{display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:6px;min-width:0;max-width:39%;width:max-content;min-height:46px;margin:-9px 0 0;padding:4px 0;border:0;box-shadow:none!important;background:none!important;touch-action:manipulation}
+#actions .region138map button[data-province138="2"]{flex-direction:column-reverse;transform:translate(-50%,-100%);margin-top:9px}
+#actions .region138map button:before{content:"";position:relative;left:clamp(9px - 50%,var(--pin-offset139),50% - 9px);width:10px;height:10px;border:1px solid #ffefbc;transform:rotate(45deg);background:#303226;box-shadow:0 0 0 2px #322313da,0 1px 6px #000}
 #actions .region138map button span,#actions .region138map .region138capital{display:block;max-width:100%;padding:4px 7px;border-radius:5px;box-shadow:0 2px 5px #0008;text-shadow:none}
 #actions .region138map button span{border:1px solid #d6b575;background:#142b2bee;color:#ffefc9}
 #actions .region138map button[aria-pressed=true] span{background:#833722;border-color:#ffe39c;color:#fff6d8;outline:2px solid #512d20}
 #actions .region138map button[aria-pressed=true]:before{background:#ffe6a0;border-color:#fff7ce;box-shadow:0 0 0 3px #693320,0 0 10px 4px #ffda73}
 #actions .region138map button:focus-visible span{outline:3px solid white}
-#actions .region138map .region138capital{left:50%;top:45%;max-width:40%;background:#ffedbe;color:#452810;border:1px solid #714821;outline:1px solid #ecc477;pointer-events:none}
+#actions .region138map .region138capital{left:50%;top:50%;max-width:40%;background:#ffedbe;color:#452810;border:1px solid #714821;outline:1px solid #ecc477;cursor:default}
+#actions .region138map[data-zone139="4"] .region138capital{top:min(50%,74% - 5.25em)}
 #actions .region138list,#actions .region138links{display:grid;gap:6px}
+#actions .region138list button[aria-pressed=true]{border-color:var(--glint140);color:var(--glint140);box-shadow:inset 0 0 0 1px var(--glint140)!important}
 #actions .region138list button,#actions .region138links button{font-size:15px;padding:7px;min-height:44px;width:100%;overflow-wrap:anywhere}
 #actions .region138story{display:grid;gap:5px;min-width:0;padding:10px 12px;border:1px solid var(--line72);border-radius:12px;background:var(--menu133,var(--mid140));font:15px/1.38 system-ui;color:var(--text);text-align:left;overflow-wrap:anywhere}
 #actions .region138story>b{font:600 18px/1.2 Georgia,serif;color:var(--glint140)}
@@ -2507,19 +2519,38 @@ dialog .sea138 details b{display:block;margin:12px 0 5px}
 #main64 #actions .atlas .chart{background:#294131 url(@@7f754e8de0205d78737091501a01429d246d56f6450d0cc77c311f2591581311.webp@@) center/cover;overflow:hidden;container-type:inline-size}
 #main64 #actions .atlas .chart:before{display:none}
 #actions .chart [data-land139]{pointer-events:fill;cursor:pointer}
-#main64 #actions .atlas .chart button.pin{width:31%;height:22%;margin:0;outline:none;overflow:visible;box-shadow:none!important;touch-action:manipulation}
+#main64 #actions .atlas .chart button.pin{width:28%;height:19%;margin:0;outline:none;overflow:visible;box-shadow:none!important;touch-action:manipulation}
 #main64 #actions .atlas .chart button.pin i{display:none}
 #main64 #actions .atlas .chart {border:0;box-shadow:none;border-radius:0}
 #main64 #actions .atlas .chart:after{border-color:#f9db99ab;border-radius:0;inset:4px}
 #main64 #actions .atlas .chart button.pin:before{width:11.6cqi;height:9.2cqi;bottom:calc(50% - 3.4cqi);filter:drop-shadow(0 1px 1px #30130088)}
 #main64 #actions .atlas .chart button.pin span em{display:none}
-#main64 #actions .atlas .chart button.pin:is(.current,.selected) span,#main64 #actions .atlas .chart button.pin span{width:max-content;max-width:100%;white-space:nowrap;overflow-wrap:normal;color:#fff6d7;line-height:1.2;top:calc(50% + 2.7cqi);border:0;border-radius:0;font-weight:600;font-size:clamp(12px,3.24cqi,18px);font-family:Georgia,serif;text-shadow:0 1px 2px #0e160d,0 -1px 2px #0e160d,1px 0 2px #0e160d,-1px 0 2px #0e160d,0 1px 3px #160d04,0 1px 4px #160d04;box-shadow:none;background:radial-gradient(ellipse at center,#100b0299,transparent 72%);letter-spacing:.018em;padding:0 7px 3px}
-#main64 #actions .atlas .chart button.pin.selected span{color:#ffdf8b;text-decoration:underline;text-underline-offset:3px}
+#main64 #actions .atlas .chart button.pin:is(.current,.selected) span,#main64 #actions .atlas .chart button.pin span{width:max-content;max-width:100%;white-space:nowrap;overflow-wrap:normal;color:#fff6d7;line-height:1.2;top:calc(50% + 2.7cqi);border:0;border-radius:0;font-weight:600;font-size:clamp(12px,3.24cqi,18px);font-family:Georgia,serif;text-shadow:0 1px 2px #0e160d,0 -1px 2px #0e160d,1px 0 2px #0e160d,-1px 0 2px #0e160d,0 1px 3px #160d04,0 1px 4px #160d04;box-shadow:none;background:radial-gradient(ellipse at center,#100b0299,transparent 72%);letter-spacing:.012em;padding:1px 4px 2px}
+#main64 #actions .atlas .chart button.pin.current span{background:#09392ee6;color:#d6fff4;border-radius:4px;box-shadow:0 0 0 1px #a1f8ddcc,0 2px 4px #001b17bf}
+#main64 #actions .atlas .chart button.pin.selected:not(.current) span{background:#673810eb;color:#fff0c2;box-shadow:0 0 0 1px #ffdd98,0 2px 4px #250f00b8;border-radius:4px}
+#main64 #actions .atlas .chart button.pin:is(.current,.selected) i{display:block;left:50%;top:auto;bottom:calc(50% + 5.5cqi);transform:translateX(-50%) rotate(45deg);width:9px;height:9px;background:#ffdd82;border:1px solid #fff5c5;box-shadow:0 0 0 2px #603117,0 0 7px #301107}
+#main64 #actions .atlas .chart button.pin.current i{background:#77f4c3;border-color:#effff0;box-shadow:0 0 0 2px #063826,0 0 7px #0c4635}
+#main64 #actions .atlas .chart button.pin:focus-visible{outline:none}
+#main64 #actions .atlas .chart button.pin:focus-visible span{outline:2px solid #fff;outline-offset:2px}
+#main64 #actions .atlas .chart .watchStar130{left:calc(50% + 4.5cqi);top:calc(50% - 7cqi)}
+#banner[data-map139=yes]{padding-block:6px}
+#banner[data-map139=yes] h1{margin:2px 0 0;font-size:22px}
+#main64 #actions .atlas{width:100%;max-width:clamp(294px,100svh - 310px,510px);margin-top:3px}
+#main64 #actions .atlas .plan{padding:8px 10px;margin-top:7px}
+#main64 #actions .atlas .plan>.line{padding:5px 7px}
+#main64 #actions .atlas .plan>.on{margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;line-height:1.2;padding:8px 10px;font-size:clamp(14px,3.8vw,17px)}
+#main64 #actions .atlas .plan>.on small{flex:none;color:var(--glint140)!important;font-size:14px}
+#main64 #actions .atlas .plan .notice139{margin:2px 0 8px;padding:0;color:var(--glint140);font-size:14px}
+@media(max-height:700px){
+ #banner[data-map139=yes]{padding-block:4px}
+ #banner[data-map139=yes] h1{font-size:19px}
+ #main64 #actions .atlas .scales139{margin-bottom:5px}
+}
+
 #actions .worldChart139 button[aria-pressed=true] span{background:linear-gradient(#8c4729,#52240f);border:1px solid #ffe7a9;color:#fff3cf;box-shadow:0 0 0 1px #5a301b,0 1px 9px #fde2a4}
 #main64 #actions .atlas .chart button.pin[data-age65=yes] span:after{content:'✦';position:absolute;right:-5px;top:-8px;font-size:15px;color:#ffd576;text-shadow:0 1px 2px black}
 #actions .region138map{container-type:inline-size;background-image:url(@@541b4cf58a845f36ff15eb79e0d64836eef78f5a2ce001834a67699a9bfdbdd1.webp@@);background-size:302% 203%}
 #net67 .atlas138 .holdings139{background-image:url(@@5c7683da1268283b4d633018387536f404bd04717276acc819ffb86bd5dc1fa7.webp@@);background-size:302% 202%}
-#actions .region138map .region138capital{top:50%;font-size:clamp(12px,3.8cqi,17px)}
 #actions .chart button.pin:before,#actions .region138map .region138capital:before,#actions .worldChart139 [data-id=home139]:before{content:"";position:absolute;display:block;left:50%;bottom:calc(50% - 6cqi);transform:translateX(-50%);width:19cqi;height:15cqi;background-image:url(@@526de4503ec105a7d42ea3406eaecd585f289784258615f7f11d2c24a6e1eaca.webp@@);background-size:403% 340%;background-position:var(--capital139);-webkit-mask-image:radial-gradient(ellipse 50% 50% at center,black 51%,#000d 69%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at center,black 51%,#000d 69%,transparent 100%);pointer-events:none}
 #actions .region138map .region138capital:before{width:22cqi;height:17cqi;bottom:80%;z-index:-1}
 #actions .worldChart139 [data-id=home139]:before{bottom:49%;width:15cqi;height:12cqi;--capital139:5% 17%}
@@ -2527,23 +2558,58 @@ dialog .sea138 details b{display:block;margin:12px 0 5px}
 #actions .worldChart139>svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
 #actions .worldChart139 button.mapPin,#net67 #body67 .sea138 .coast139 .mapPin,dialog .sea138 .coast139 .mapPin{position:absolute;transform:translate(-50%,-50%);margin:0;min-height:44px;min-width:0;width:31%;display:flex;justify-content:center;align-items:center;flex-direction:column;box-shadow:none!important;border:none!important;background:none!important;color:#ffefca;text-align:center;padding:0;font:600 clamp(12px,3.9cqi,17px)/1.07 Georgia,serif}
 #actions .worldChart139 button.mapPin span,dialog .coast139 .mapPin span{max-width:100%;padding:4px 5px;background:#081f28ed;border:1px solid #fbdb99cc;border-radius:6px;box-shadow:0 1px 5px #0008;color:#fff2cf;text-shadow:0 1px 2px #0009;overflow-wrap:anywhere;text-wrap:balance}
-#actions .worldChart139 [data-id=home139] span{position:relative;top:3cqi;background:#103b36;border-color:#b5fad8}
+#actions .worldChart139 [data-id=home139] span{position:relative;top:1.5cqi;background:#103b36;border-color:#b5fad8}
 #actions .worldChart139 button.mapPin[aria-pressed=true] span,dialog .coast139 .mapPin:is([aria-pressed=true],[data-here139]) span{color:#fff4d6;background:#76371be8;border-color:#fff0b5;outline:1px solid #612a15}
 #actions .worldChart139 button.mapPin small{display:block;padding:0;color:#ffe3a4;font:600 clamp(10px,3.4cqi,14px)/1.2 system-ui}
-#actions .worldChart139 [data-ship139] span{transform:translateY(11cqi)}
-#actions .worldChart139 [data-ship139][data-overseas139="3"] span{transform:translateY(-11cqi)}
-#actions .worldChart139 [data-ship139][data-overseas139="1"] span{transform:translateY(-11cqi)}
+#actions .worldChart139 button.mapPin[data-ship139] span{border-color:#fff2aa}
+#actions .worldChart139 svg [data-ship-port139]{pointer-events:all;cursor:pointer}
+#actions :is(.worldChart139,.worldList139) [data-lock139] span{position:relative}
+#actions :is(.worldChart139,.worldList139) [data-lock139] span:before,
+#actions :is(.worldChart139,.worldList139) [data-lock139] span:after{
+ content:"";position:absolute;pointer-events:none;box-sizing:border-box;box-shadow:0 1px 2px #0008}
+#actions :is(.worldChart139,.worldList139) [data-lock139] span:before{
+ width:8px;height:9px;border:2px solid #ffe3a4;border-radius:5px 5px 0 0;right:3px;top:-8px;background:#152735}
+#actions :is(.worldChart139,.worldList139) [data-lock139] span:after{
+ width:12px;height:8px;background:#ffe3a4;border:1px solid #594322;border-radius:3px;right:1px;top:-3px}
+#actions .worldList139 [data-lock139] span{display:block;padding-right:16px}
+#actions .worldList139 [data-lock139] span:before{top:calc(50% - 7px)}
+#actions .worldList139 [data-lock139] span:after{top:calc(50% - 2px)}
 #actions .worldChart139 [data-lock139] span{background:linear-gradient(#172730e6,#19242ed9);border-color:#c7b58c;color:#fff6df}
 #actions .worldChart139 button.mapPin:focus-visible span{outline:2px solid ivory}
-#actions .worldChart139 button.mapPin[data-id=home139]:before{bottom:62%;width:18cqi;height:13cqi;--capital139:5.7% 8.2%}
-#actions .worldChart139 button.mapPin:is([data-overseas139="0"],[data-overseas139="3"]):before{content:"";position:absolute;bottom:80%;width:16cqi;height:13cqi;background-image:url(@@5547a3291bbdd95ca29aaf52a71930cd36b0be682dd9fc4dd73b234ba4ff44ce.webp@@);background-size:435% 325%;background-position:0 0;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 72%);pointer-events:none}
-#actions .worldChart139 button.mapPin[data-overseas139="3"]:before{background-position:1% 73%}
-#actions .worldChart139 button.mapPin[data-overseas139="4"]:before{content:"✧";position:absolute;right:88%;font:28px Georgia;color:#fff2b8;text-shadow:0 0 6px #ffd488,0 1px 4px #16375b}
-#actions .worldChart139 button.mapPin[data-overseas139="2"]:before{content:"";position:absolute;bottom:76%;width:14cqi;height:7cqi;transform:rotate(12deg);border-radius:100%;background:repeating-radial-gradient(ellipse at center,#1a103b 0,#5c44a1 17%,#ccb6ff 22%,#2a2457 32%);mask-image:radial-gradient(ellipse at center,#000 33%,transparent 74%);pointer-events:none}
+#actions .worldChart139 button.mapPin[data-id=home139]:before{bottom:calc(50% + 1cqi);width:19cqi;height:14cqi;--capital139:5.7% 8.2%}
+#actions .worldChart139 button.mapPin:where([data-overseas139]):not([data-overseas139="1"]):before{content:"";position:absolute;width:16cqi;height:13cqi;background-image:url(@@5547a3291bbdd95ca29aaf52a71930cd36b0be682dd9fc4dd73b234ba4ff44ce.webp@@);background-size:435% 325%;background-position:0 0;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 72%)}
+#actions .worldChart139 button.mapPin[data-overseas139="3"]:before{
+ background-size:615% 500%;background-position:0 62%;
+ filter:sepia(1) saturate(1.85) hue-rotate(-14deg) brightness(.91);
+ mask-image:radial-gradient(ellipse 50% 48% at 45% 43%,#000 46%,transparent 100%)
+}
+/* Keep each landmark and its caption in the same touch target. */
+#actions .worldChart139 button.mapPin{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#actions .worldChart139 button.mapPin:before{pointer-events:auto}
+#actions .worldChart139 button.mapPin[data-overseas139]:before{bottom:calc(50% + 4.5cqi)}
+#actions .worldChart139 button.mapPin[data-overseas139="1"]:before{content:"";position:absolute;top:50%;left:0;width:100%;height:15cqi}
+#actions .worldChart139 button.mapPin[data-overseas139="4"]:before{
+ width:20cqi;height:16cqi;background-size:606.7% 461.54%;background-position:60.1% 63.83%;
+ mask-image:radial-gradient(ellipse 50% 51% at 53% 47%,#000 51%,transparent 100%);filter:drop-shadow(0 1px 2px #31506b80)
+}
+#actions .worldChart139 button.mapPin[data-overseas139="2"]:before{
+ left:4%;width:15cqi;height:14cqi;bottom:calc(50% + 5.6cqi);
+ background-size:675% 518%;background-position:78.7% 0;
+ filter:sepia(.64) saturate(.87) brightness(.96);
+ mask-image:radial-gradient(ellipse 48% 48% at 47% 45%,#000 54%,transparent 100%)
+}
 #actions .worldList139,dialog .sea138 .seaList138{display:flex;gap:6px;flex-wrap:wrap}
+dialog .sea138 .seaList138[hidden]{display:none}
+dialog .sea138 .seaList138:not([hidden]){display:grid;grid-template-columns:1fr}
 #actions .worldList139 button,#net67 #body67 .sea138 .seaList138 button,dialog.seaLocal138 .sea138 .seaList138 button{flex:1 0 29%;font-size:14px;min-height:44px;padding:6px;margin:0;overflow-wrap:anywhere}
-#actions .worldList139 [aria-pressed=true],dialog .sea138 .seaList138 button[aria-pressed=true]{border:1px solid var(--glint140);color:var(--glint140)}
+#actions .worldList139 button[aria-pressed=true],dialog .sea138 .seaList138 button[aria-pressed=true]{
+ border:1px solid var(--glint140);color:var(--glint140);box-shadow:inset 0 0 0 2px var(--edge140)}
+#actions .worldList139 [data-ship139] small{display:block;color:var(--glint140)}
 #actions .atlas .route139{display:grid;gap:6px;margin-top:11px;padding:12px;border-radius:13px;font-size:15px;background:var(--menu133,var(--mid140));border:1px solid var(--line72)}
+#actions .atlas .route139:has(>b:first-child){grid-template-columns:1fr auto;align-items:center;padding:7px;gap:4px;margin-top:7px}
+#actions .atlas .route139:has(>b:first-child)>b{font-size:16px;line-height:1.14;text-align:center;text-wrap:balance}
+#actions .atlas .route139:has(>b:first-child)>small{grid-column:1/-1;grid-row:2}
+#actions .atlas .route139:has(>b:first-child)>button{font-size:14px;padding-inline:6px;margin:0;max-width:44vw}
 #actions .route139>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
 #actions .route139 b{font:600 20px/1.2 Georgia,serif;color:var(--glint140)}
 #actions .route139 small{padding:0;font-size:14px}
@@ -2551,7 +2617,20 @@ dialog .sea138 details b{display:block;margin:12px 0 5px}
 #actions .route139 button,#actions [data-id=road139]{font-size:16px;min-height:45px;width:100%;margin:4px 0;padding:7px}
 dialog .sea138 .coast139{background-image:url(@@5547a3291bbdd95ca29aaf52a71930cd36b0be682dd9fc4dd73b234ba4ff44ce.webp@@);background-size:302% 203%}
 #net67 #body67 .sea138 .coast139 .mapPin,dialog .sea138 .coast139 .mapPin{width:46%;font-size:clamp(11px,4.6cqi,16px)}
-dialog .sea138 .coast139 button:focus-visible span{outline:2px solid white}
+/* Each site is selectable across the illustration as well as its caption.
+   Separate upper and lower hit regions prevent taps reaching the wrong site. */
+#net67 #body67 .sea138 .coast139 .mapPin,dialog .sea138 .coast139 .mapPin{
+ height:47%;width:48%;line-height:1.2;justify-content:flex-start;padding-top:25cqi}
+#net67 #body67 .sea138 .coast139 .mapPin[data-site139="2"],dialog .sea138 .coast139 .mapPin[data-site139="2"]{
+ width:68%;height:46%;padding-top:24cqi}
+dialog .coast139 .mapPin:not(button):not([data-here139]) span{background:#0c222ad9;border-color:#eed4a67a}
+dialog .coast139 button.mapPin span{background:#092630f5;border-color:#ffe5aa}
+dialog .coast139 .mapPin:is([aria-pressed=true],[data-here139]) span{
+ background:#713218;box-shadow:0 0 0 2px #ffe0a1,0 0 12px #251101}
+dialog .sea138 .coast139 button:focus-visible span,#actions .worldChart139 button.mapPin:focus-visible span{outline:2px solid white;outline-offset:2px}
+@media(max-width:460px){
+ #actions .worldList139 button,#net67 #body67 .sea138 .seaList138 button,dialog.seaLocal138 .sea138 .seaList138 button{flex-basis:46%;text-wrap:balance}
+}
 :is(#actions .region138map,#net67 .atlas138 .holdings139)[data-zone139="0"],dialog .sea138 .coast139[data-coast139="0"]{background-position:.25% .6%}
 #actions .chart [data-pin129="0"],#actions .region138map[data-zone139="0"]{--capital139:5.7% 8.2%}
 :is(#actions .region138map,#net67 .atlas138 .holdings139)[data-zone139="1"],dialog .sea138 .coast139[data-coast139="1"]{background-position:50% .6%}
@@ -2574,7 +2653,7 @@ dialog .sea138 .coast139 button:focus-visible span{outline:2px solid white}
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.39.1</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.39.2</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -4593,7 +4672,7 @@ function scenic(){
  label129('motion',(motion?'✓ ':'○ ')+t('motion'))
  theme116('art72',art?'yes':'no')
  theme116('motion',animate()?'yes':'no')
- if(s.place!=='travel'){target=null;layer139=1;course139=-1}
+ if(s.place!=='travel'){target=null;layer139=1;course139=-1;regionChoice138=null}
  $('local').textContent=s.place==='square'&&!s.dead&&!s.e?'◆ '+t('perk'+s.zone):''
  if(s.place==='square'&&!s.dead&&!s.e){
  $('desc').textContent=started()?describeTown():''
@@ -4731,82 +4810,116 @@ function offshore138(){
 // the online log. Its results never get written into the local hero.
 let layer139=1,course139=-1,readFleet139=null
 const worldName139=()=>words('Мир','Світ','World','Świat','Welt')
-const homeName139=()=>words('Дракония','Драконія','Draconia','Drakonia','Draconia')
+const homeName139=()=>words('Валория','Валорія','Valoria','Waloria','Valoria')
 const provinceName139=()=>words('Провинции','Провінції','Provinces','Prowincje','Provinzen')
-const oceanCoords139=[[17,25],[81,76],[39,55],[19,82],[48,12],[70,36]]
-const seaway139=['M44 55 C24 60 39 31 19 27','M73 68 Q74 77 81 79','M47 62 Q41 62 39 55','M47 62 Q38 80 24 81','M38 36 Q23 28 48 12']
+// The ship stays offshore. Captions use separate positions so their touch
+// targets stay put on a sailing, landing, discovery or return.
+const oceanCoords139=[[17.5,21],[82,78],[17,53.5],[18,85],[60,21],[76,40]]
+const ports139=[[25,32.5],[60,84],[21,41],[34,73],[48,7.5]]
+const seaway139=[
+ 'M38 29 Q31 27 25 32.5',
+ 'M58.5 68 Q55 77 60 84',
+ 'M33.5 41 Q27 47 21 41',
+ 'M49 62 Q48 73 34 73',
+ 'M37.5 24 Q39 12 48 7.5'
+]
 function ink139(path,lit=true){
  return '<path d="'+path+'" fill="none" stroke="#201908" stroke-opacity=".7" stroke-width="1.18"/><path d="'+path+'" class="'+(lit?'trail':'')+'" fill="none" stroke="'+(lit?'#ffe49a':'#cdc8b9')+'" stroke-width=".72" stroke-linecap="round" stroke-dasharray="1.45 1.33"/>'
 }
 function worldChart139(host,action,goHome){
- let log=guard79?null:fleet138(),failed=false,opened=false
+ let log=guard79?null:fleet138(),failed=false,opened=false,picked=course139>=0
  const roads=offshore138(),u=en172
  const live=()=>host.isConnected!==false&&s.place==='travel'&&!s.dead&&!s.e&&!moving
  function show(f,pick,focus=false){
   if(!live())return
   log=f
   const away=f&&f.dest>=0,wins=f?.wins??s.k
-  const z=Number.isInteger(pick)&&pick>=0&&pick<5?pick:away?f.dest:Math.max(0,oceanGates138.filter(g=>g<=wins).length-1)
+  const z=Number.isInteger(pick)&&pick>=0&&pick<5?pick:away?f.dest:-1
+  if(focus)picked=true
   course139=z
   host.replaceChildren()
   const map=put65(host,'div','')
   map.className=art?'worldChart139':'worldList139'
   map.setAttribute('role','group');map.setAttribute('aria-label',worldName139())
-  const sailing=away?f.dest:z,locked=wins<oceanGates138[z]
-  if(art){
-   const [cx,cy]=oceanCoords139[sailing]
-   const way=seaway139[sailing]
-   map.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true">'+ink139(way,away||!locked)+
-    (away?'<g transform="translate('+cx+' '+cy+')"><circle r="5.3" stroke="#fff1b8" stroke-width=".54" fill="#0b2a34"/><path d="M-3 1h6l-1.5 1.7h-3zM-.4-3V.45H-3zM.25-2.3V.45H2.6Z" fill="#ffe492"/></g>':'')+'</svg>'
+  const blocked=i=>wins<oceanGates138[i]&&!(away&&i===f.dest)
+  const locked=z>=0&&blocked(z)
+  if(art&&(z>=0||away)){
+   // The preview follows the selected coast. The ship always stays at the
+   // actual berth until a successful return, even when another port is selected.
+   let marks=''
+   if(z>=0){
+    const [x,y]=ports139[z]
+    marks='<g data-course139="'+z+'">'+ink139(seaway139[z],!locked)
+    if(!away||z!==f.dest)marks+='<circle cx="'+x+'" cy="'+y+'" r="1.4" fill="#fff3ae" stroke="#473216" stroke-width=".5"/>'
+    marks+='</g>'
+   }
+   if(away){
+    const [cx,cy]=ports139[f.dest]
+    marks+='<g data-ship-port139="'+f.dest+'" transform="translate('+cx+' '+cy+')">'+
+     '<circle r="5.2" stroke="#fff1b8" stroke-width=".54" fill="#0b2a34"/><path d="M-3 1h6l-1.5 1.7h-3zM-.4-3V.45H-3zM.25-2.3V.45H2.6Z" fill="#ffe492"/></g>'
+   }
+   map.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true">'+marks+'</svg>'
+   const ship=map.querySelector?.('[data-ship-port139]')
+   if(ship)ship.onclick=()=>{if(live()&&ship.isConnected)pins[f.dest].click()}
   }
   const pins=[]
   for(let i=0;i<6;i++){
-   const home=i===5,gate=oceanGates138[i],shut=!home&&wins<gate,known=!home&&!!(f?.ports&(1<<i))
+   const home=i===5,gate=oceanGates138[i],shut=!home&&blocked(i),known=!home&&!!(f?.ports&(1<<i))
    const name=home?homeName139():roads[i][0]
    const b=action(map,home?'home139':'course139_'+i,'',home?goHome:()=>show(log,i,true))
    b.className='mapPin'
    if(!home){b.dataset.overseas139=String(i);b.setAttribute('aria-pressed',String(i===z))}
    const [x,y]=oceanCoords139[i]
    if(art){b.style.setProperty('left',x+'%');b.style.setProperty('top',y+'%')}
-   const label=put65(b,'span',(known?'✓ ':'')+name)
-   if(shut)put65(label,'small','◆ '+gate)
+   const label=put65(b,'span',name)
    if(home)label.textContent+=' ›'
    const ship=away&&i===f.dest
-   if(ship)b.dataset.ship139='yes'
+   if(ship){
+    b.dataset.ship139='yes'
+    if(!art)put65(label,'small',u('Корабель тут','Ship here'))
+   }
    if(shut)b.dataset.lock139='yes'
-   b.setAttribute('aria-label',name+(shut?' · '+u('Перемог над драконом','Dragon victories')+' · '+gate:'')+(ship?' · '+u('Корабель тут','Ship here'):''))
+   b.setAttribute('aria-label',name+(known?' · '+u('Відвідано','Visited'):'')+(shut?' · '+u('Перемог над драконом','Dragon victories')+' · '+gate:'')+(ship?' · '+u('Корабель тут','Ship here'):''))
    pins.push(b)
   }
   const book=put65(host,'div','')
   book.className='route139';book.setAttribute('aria-live','polite')
-  const status=put65(book,'div','')
-  put65(status,'b',roads[z][0])
-  if(f)put65(status,'small',((f.finds>>z*3)&7).toString(2).split('1').length-1+'/3')
-  if(away)put65(book,'small',u('Корабель','Ship')+' · '+roads[f.dest][0]+(f.site>=0?' · '+roads[f.dest][3+f.site][0]:''))
-  if(away&&z!==f.dest)put65(book,'small',u('Для нового рейсу спочатку поверни корабель.','Recall your ship before starting another voyage.'))
-  else if(!away&&locked)put65(book,'small',u('Перемог над драконом','Dragon victories')+' · '+wins+'/'+oceanGates138[z])
-  else if(f&&!away)put65(book,'small',u('Порт відправлення','Departure port')+' · '+capital138(f.zone))
+  const other=away&&z!==f.dest
+  if(z<0)put65(book,'b',u('Обери напрямок','Choose a destination'))
+  else{
+   const status=put65(book,'div','')
+   put65(status,'b',roads[z][0])
+   const found=f&&((f.finds>>z*3)&7).toString(2).split('1').length-1
+   if(found)put65(status,'small',found+'/3')
+   if(locked)put65(book,'small',u('Перемог над драконами','Dragon victories')+' · '+wins+'/'+oceanGates138[z])
+   if(other)put65(book,'small',u('Спершу поверни корабель з рейсу.','Recall the ship first.'))
+   else if(away&&f.site>=0)put65(book,'small',roads[z][3+f.site][0])
+  }
   if(!f)put65(book,'small',failed?u('Не вдалося прочитати журнал','Could not load the log'):u('Читаю судновий журнал…','Reading the log…'))
-  const open=action(book,'voyage139',(!f?u('Судновий журнал','Ship’s log'):away?u('Продовжити рейс','Resume voyage'):locked?u('Оглянути узбережжя','Preview the coast'):u('Спорядити корабель','Prepare voyage'))+' ›',()=>{
-   const sync=(next,route)=>{if(live()){opened=true;show(next,route)}}
+  const label=z<0||!f?u('Судновий журнал','Ship’s log'):
+   other?u('До корабля','Go to ship')+' · '+roads[f.dest][0]:away?u('Продовжити рейс','Resume voyage'):
+   locked?u('Оглянути узбережжя','Preview the coast'):u('Спорядити корабель','Prepare voyage')
+  const open=action(book,'voyage139',label+' ›',()=>{
+   const sync=(next,route)=>{
+    if(!live())return
+    opened=true
+    show(next,next.dest>=0?next.dest:route)
+   }
    if(guard79)return seaEntry138?.(z,sync)
    openSeaLocal138(z,sync)
   })
   open.className='on'
-  put65(book,'p',roads[z][2])
-  if(wins<200)put65(book,'small','◆ '+u('Для відкриття шляху здолай вказану кількість драконів.','Defeat the indicated number of dragons to open a route.'))
   if(focus)pins[z].focus?.({preventScroll:true})
  }
- show(log,log?.dest>=0?log.dest:course139)
+ show(log,course139)
  if(!log&&readFleet139){
-  const initial=course139
   readFleet139().then(f=>{
    if(!live()||opened)return
    failed=!f
    const active=document.activeElement
    const preserve=active?.dataset?.id
    const restore=host.contains?.(active)
-   show(f,f?.dest>=0&&course139===initial?f.dest:course139)
+   show(f,f?.dest>=0&&!picked?f.dest:course139)
    if(restore&&preserve)Array.from(host.querySelectorAll('button')).find(b=>b.dataset.id===preserve)?.focus({preventScroll:true})
   })
  }
@@ -4823,7 +4936,8 @@ function coast139(parent,f,route,quest,btn,pick){
   const pin=active?btn(map,'','site'+j,()=>pick(j)):put65(map,'div','')
   pin.className='mapPin'
   pin.style.setProperty('left',[25,75,50][j]+'%')
-  pin.style.setProperty('top',[32,32,78][j]+'%')
+  pin.dataset.site139=String(j)
+  pin.style.setProperty('top',[24,24,72][j]+'%')
   if(active)pin.setAttribute('aria-pressed',String(quest===j))
   if(f.site===j&&f.dest===route)pin.dataset.here139='yes'
   put65(pin,'span',(found?'✓ ':'')+title)
@@ -4844,7 +4958,7 @@ function seaBook138(box,host,first,apply,alive=()=>!guard79,initial,sync){
  const u=en172,roads=offshore138()
  const cargo=[u('Зерно','Grain'),u('Деревина','Timber'),u('Сіль','Salt'),u('Хутро','Furs'),u('Вулканічне скло','Volcanic glass')]
  const vessels=[u('Човен','Boat'),u('Ког','Cog'),u('Каравела','Caravel'),u('Галеон','Galleon')]
- let f=first,route=f.dest>=0?f.dest:oceanGates138[initial]?initial:Math.max(0,oceanGates138.filter(n=>n<=f.wins).length-1),quest=-1,wait=false
+ let f=first,route=f.dest>=0?f.dest:oceanGates138[initial]?initial:-1,quest=-1,wait=false
  const active=()=>box.open&&alive()&&s.place==='travel'&&!moving&&!s.e&&!s.dead
  const count=v=>v.toString(2).split('1').length-1
  const marks=n=>n+' '+u(n>=2&&n<=4?'марки':'марок','marks')
@@ -4884,56 +4998,63 @@ function seaBook138(box,host,first,apply,alive=()=>!guard79,initial,sync){
   add(log,'b',vessels[f.ship]);add(log,'span',u('Марки','Marks')+' · '+f.marks)
   add(log,'span',u('Порти','Ports')+' · '+count(f.ports)+'/5')
   if(note)add(root,'b',note).setAttribute('role','status')
-  const card=add(root,'section','')
-  add(card,'b',r[0]+' · '+count((f.finds>>(route*3))&7)+'/3')
-  if(art)coast139(card,f,route,quest,btn,i=>{quest=i;draw()})
-  if(quest<0&&(!away||f.site<0))add(card,'p',r[2])
-  const offer=freight138(f,route),traded=!!(f.markets&(1<<route))
-  if(!away){
-   if(locked)text(u('Перемог над драконом','Dragon victories')+' · '+f.wins+'/'+gate,card)
-   else{
-    text(capital138(port)+' · '+cargo[port]+' → '+(traded?u('Ринок відкриється завтра','Market reopens tomorrow'):'+'+marks(offer)),card)
-    const want=oceanDemand138[route]
-    if(!traded)text(u('Попит','Wanted')+' · '+cargo[want]+' ('+capital138(want)+') · +2',card)
-    btn(card,u('Відправити корабель','Send ship')+' ›','sail',()=>act('sail',route)).className='on'
-   }
-   const cost=shipFees138[f.ship]
-   if(cost)btn(root,u('Верф','Shipyard')+' · '+vessels[f.ship+1]+' · '+marks(cost),'upgrade',()=>act('upgrade'),f.marks<cost)
-   text(u('Кожне поліпшення дає +1 марку за продаж. Герой залишається у столиці. Ходи не витрачаються.','Each upgrade earns +1 mark per trade. Your hero stays in the capital. No turns spent.'))
-  }else{
-   if(f.site<0){
-    if(quest<0){
-     text(u('Одна висадка за рейс. Обери місце.','Choose one landing per voyage.'),card)
-     if(!art)for(let i=0;i<3;i++)btn(card,((f.finds&(1<<(route*3+i)))?'✓ ':'')+r[3+i][0]+' ›','site'+i,()=>{quest=i;draw()})
-    }else{
-     const story=r[3+quest]
-     text(story[0],card);add(card,'p',story[1])
-     const status=text('',card);status.setAttribute('role','status')
-     for(let i=0;i<2;i++)btn(card,story[i+2],'answer'+i,b=>{
-      if(i===answers138[3*route+quest])return act('land',quest,i)
-      b.disabled=true;status.textContent=u('Стежка закрита. Спробуй інший шлях.','The path is blocked. Try another way.')
-     })
-     btn(card,u('‹ Обрати інше місце','‹ Change landing'),'choose',()=>{quest=-1;draw()})
+  if(r){
+   const card=add(root,'section','')
+   add(card,'b',r[0]+' · '+count((f.finds>>(route*3))&7)+'/3')
+   if(art)coast139(card,f,route,quest,btn,i=>{quest=i;draw()})
+   if(quest<0&&(away?f.site<0:locked))add(card,'p',r[2])
+   const offer=freight138(f,route),traded=!!(f.markets&(1<<route))
+   if(!away){
+    if(locked)text(u('Перемог над драконами','Dragon victories')+' · '+f.wins+'/'+gate,card)
+    else{
+     text(capital138(port)+' · '+cargo[port]+' → '+(traded?u('Ринок відкриється завтра','Market reopens tomorrow'):'+'+marks(offer)),card)
+     const want=oceanDemand138[route]
+     if(!traded&&want!==port)text(u('Попит','Wanted')+' · '+cargo[want]+' ('+capital138(want)+') · +2',card)
+     if(!traded&&want===port)text(u('Бонус за попит уже враховано.','The demand bonus is included.'),card)
+     btn(card,u('Відправити корабель','Send ship')+' ›','sail',()=>act('sail',route)).className='on'
     }
    }else{
-    const story=r[3+f.site]
-    text(story[0],card);add(card,'p',u('Знахідка','Discovery')+' · '+story[4])
-    if(!traded&&!f.sold){
-     text(capital138(port)+' · '+cargo[port],card)
-     if(f.canSupply)text(u('Доставка у твоє королівство · +1 припас','Supply your kingdom · +1'),card)
-     btn(card,u('Продати вантаж','Sell cargo')+' · +'+marks(offer),'trade',()=>act('trade')).className='on'
-    }else text(f.sold?u('Вантаж продано.','Cargo sold.'):u('Порт уже прийняв вантаж. Нові замовлення завтра.','This port has received a shipment. Return tomorrow.'),card)
+    if(f.site<0){
+     if(quest<0){
+      text(u('Одна висадка за рейс. Обери місце.','Choose one landing per voyage.'),card)
+      if(!art)for(let i=0;i<3;i++)btn(card,((f.finds&(1<<(route*3+i)))?'✓ ':'')+r[3+i][0]+' ›','site'+i,()=>{quest=i;draw()})
+     }else{
+      const story=r[3+quest]
+      text(story[0],card);add(card,'p',story[1])
+      const status=text('',card);status.setAttribute('role','status')
+      for(let i=0;i<2;i++)btn(card,story[i+2],'answer'+i,b=>{
+       if(i===answers138[3*route+quest])return act('land',quest,i)
+       b.disabled=true;status.textContent=u('Стежка закрита. Спробуй інший шлях.','The path is blocked. Try another way.')
+      })
+      btn(card,u('‹ Обрати інше місце','‹ Change landing'),'choose',()=>{quest=-1;draw()})
+     }
+    }else{
+     const story=r[3+f.site]
+     text(story[0],card);add(card,'p',u('Знахідка','Discovery')+' · '+story[4])
+     if(!traded&&!f.sold){
+      text(capital138(port)+' · '+cargo[port],card)
+      if(f.canSupply)text(u('Доставка у твоє королівство · +1 припас','Supply your kingdom · +1'),card)
+      btn(card,u('Продати вантаж','Sell cargo')+' · +'+marks(offer),'trade',()=>act('trade')).className='on'
+     }else text(f.sold?u('Вантаж продано.','Cargo sold.'):u('Порт уже прийняв вантаж. Нові замовлення завтра.','This port has received a shipment. Return tomorrow.'),card)
+    }
+    btn(root,u('Повернути корабель','Recall ship'),'return',()=>act('return'))
    }
-   btn(root,u('Повернути корабель','Recall ship'),'return',()=>act('return'))
   }
   if(!away){
+   if(r)btn(root,u('‹ Змінити напрямок','‹ Change destination'),'routes',()=>{route=-1;draw()})
+   else add(root,'b',u('Обери напрямок','Choose a destination'))
    const nav=add(root,'div','')
    nav.className='seaList138'
+   nav.hidden=!!r
    nav.setAttribute('role','group');nav.setAttribute('aria-label',u('Морські шляхи','Sea routes'))
-   roads.forEach(([title,short],i)=>{
-    const b=btn(nav,(f.ports&(1<<i)?'✓ ':'')+(art?short:title)+(f.wins<oceanGates138[i]?' ◆ '+oceanGates138[i]:''),'route'+i,()=>{route=i;draw()})
+   roads.forEach(([title],i)=>{
+    const b=btn(nav,(f.ports&(1<<i)?'✓ ':'')+title+(f.wins<oceanGates138[i]?' · '+oceanGates138[i]+' ◆':''),'route'+i,()=>{route=i;draw()})
     b.setAttribute('aria-pressed',String(route===i));b.setAttribute('aria-label',title+' · '+oceanGates138[i])
    })
+   if(!r&&f.wins<200)text(u('◆ Скільки драконів треба здолати, щоб відкрити шлях','◆ Dragon victories needed to open the route'))
+   const cost=shipFees138[f.ship]
+   if(cost)btn(root,u('Верф','Shipyard')+' · '+vessels[f.ship+1]+' · '+marks(cost),'upgrade',()=>act('upgrade'),f.marks<cost)
+   if(!r)text(u('Рейс не витрачає ходів. Герой залишається у столиці. Кожне поліпшення корабля дає +1 марку за продаж.','No turns spent. Your hero stays in the capital. Each ship upgrade earns +1 mark per trade.'))
   }
   const journal=add(root,'details','')
   add(journal,'summary',u('Журнал відкриттів','Discoveries')+' · '+count(f.finds)+'/15')
@@ -4943,6 +5064,11 @@ function seaBook138(box,host,first,apply,alive=()=>!guard79,initial,sync){
   })
   if(f.finds===32767)text(u('✦ Підкорювач п’яти обріїв','✦ Master of Five Horizons'))
   box.scrollTop=0
+  if(quest>=0){
+   const first=root.querySelector?.('[data-sea138=answer0]')
+   first?.focus?.({preventScroll:true})
+   root.querySelector?.('[data-sea138=answer1]')?.scrollIntoView?.({block:'nearest',behavior:'instant'})
+  }
  }
  box.addEventListener?.('close',()=>{
   if(layer139===0&&s.place==='travel')document.querySelector?.('[data-id=voyage139]')?.focus({preventScroll:true})
@@ -4973,7 +5099,7 @@ function continent139(area,path){
   areas.map((d,i)=>'<path data-land139="'+i+'" d="'+d+'" fill="transparent"/>').join('')+
   '<path d="'+border+'" stroke="#271f16" fill="none" stroke-opacity=".56" stroke-width=".48"/>'+
   '<path d="'+border+'" stroke="#fbebc5" fill="none" stroke-width=".23" stroke-dasharray="1.05 .48" opacity=".72"/>'+
-  (path?'<path d="'+areas[area]+'" stroke="#ffd583" fill="none" stroke-width=".33"/>':'')+
+  (path?'<path d="'+areas[area]+'" stroke="#ffdc91" fill="#f4be54" fill-opacity=".075" stroke-width=".38"/>':'')+
   (path?ink139(path):'')+'</svg>'
 }
 function drawMap(){
@@ -5014,24 +5140,26 @@ function drawMap(){
  a.setAttribute('aria-label',land138(i)+' · '+capital138(i)+' · '+text62(i<s.beacons?'lit':'dim')+(i===s.zone?' · '+t('here'):''))
  a.setAttribute('aria-pressed',String(i===target))
  a.onclick=()=>{
-  if(moving||pad.hidden||a.isConnected===false)return
+  if(!valid()||pad.hidden||a.isConnected===false)return
   if(i===target){switchMap(2,true);return}
+  if(regionChoice138?.z!==i)regionChoice138=null
   target=i;render()
   if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>{
    if(s.place!=='travel'||layer139!==1||target!==i)return
    document.querySelector?.('[data-pin129="'+i+'"]')?.focus?.({preventScroll:true})
-   const next=document.querySelector?.('[data-id=depart]')
-   if(next){
-    const gap=(next.getBoundingClientRect?.().bottom??0)-window.innerHeight+74
-    if(gap>0)window.scrollBy?.(0,gap)
-   }
   })
  }
  pad.append(a)
  }
  box.append(pad)
  const info=document.createElement('div');info.className='plan'
- info.innerHTML='<div class="line"><span>'+t('ticket')+' <b>'+s.tickets+'/'+ticketCap()+'</b></span><span>'+t('visited')+' <b>'+s.visited.length+'/5</b></span></div><p>'+(chosen?city()+' → '+cities[target][+L.value]:t('here')+' · '+city())+'</p><small>'+(!have?t('noRoute'):chosen?mapReason(target)+' · '+(freeRoad78()?txt78('roads'):t('guideTrip')+' · 1 '+cost):t('choose'))+'</small>'
+ const fare=freeRoad78()?words('Бесплатно','Безкоштовно','Free','Za darmo','Gratis'):'1 '+cost
+ const hint=words('Ещё одно касание откроет провинции.','Торкнися ще раз, щоб відкрити провінції.','Tap again to see the provinces.','Dotknij ponownie, aby zobaczyć prowincje.','Erneut antippen, um die Provinzen zu öffnen.')
+ info.setAttribute('aria-live','polite')
+ info.innerHTML=(!have&&chosen?'<small class="notice139">'+t('noRoute')+'</small>':'')+
+  '<div class="line"><span>'+t('ticket')+' <b>'+s.tickets+'/'+ticketCap()+'</b></span><span>'+t('visited')+' <b>'+s.visited.length+'/5</b></span></div>'+
+  '<p>'+(chosen?capital138(s.zone)+' → '+capital138(area):t('here')+' · '+capital138(s.zone))+'</p>'+
+  '<small>'+(chosen?mapReason(area)+' · ':'')+(target===null?t('choose'):hint)+'</small>'
  info.innerHTML+='<p>'+text62((chosen?target:s.zone)<s.beacons?'lit':'dim')+' · '+skyText(chosen?target:s.zone)+' · '+t('perk'+(chosen?target:s.zone))+'</p>'+(!chosen&&s.beacons<5?'<small>'+chapterAction()+'</small>':'')
  if((access64('events')||todayEvent())&&liveKind()===2&&!todayEvent()?.done&&s.dishes>=2)info.innerHTML+='<small>◆ '+t('live2')+' · '+marketName(fairCity())+' · −2 '+t('dishes')+'</small>'
  const region=chosen?target:s.zone
@@ -5090,7 +5218,7 @@ function drawMap(){
   }
   if(focus){
    controls[n].focus?.({preventScroll:true})
-   if((tabs.getBoundingClientRect?.().top??100)<80)scrollTo(0,0)
+   if((tabs.getBoundingClientRect?.().top??100)<(document.querySelector?.('header')?.getBoundingClientRect?.().bottom??80))scrollTo(0,0)
   }
  }
  switchMap(layer139)
@@ -5108,6 +5236,7 @@ function drawMap(){
  start.className='on';start.dataset.id='depart'
  if(!s.tipsOff)start.dataset.suggest='yes'
  start.textContent=t('leave')+' → '+capital138(target)
+ put65(start,'small',fare)
  start.onclick=()=>{
  if(moving||info.hidden||start.isConnected===false||s.place!=='travel'||s.e||s.dead||start.disabled||target!==routeTarget)return
  clock();if(!s.tickets&&!s.turns&&!freeRoad78())return render()
@@ -5119,7 +5248,7 @@ function drawMap(){
  pad.querySelector('animateMotion')?.beginElement?.()
  setTimeout(arrive,900)
  }
- if(info.children[2]?.after)info.children[2].after(start);else info.append(start)
+ if(info.prepend)info.prepend(start);else info.append(start)
 }
 const descriptions={square:['На площади шумят торговцы. Из таверны доносится смех, а глашатай объявляет новый конкурс.','На площі гомонять торговці. З таверни чути сміх, а глашатай оголошує конкурс.','Merchants crowd the square. Laughter spills from the tavern.','Na placu gwar kupców.','Händler beleben den Platz.'],tavern:['Восстанови здоровье и ману. В разделе «Разговоры» тебя ждут горожане.','Віднови здоров’я й ману. У «Розмовах» на тебе чекають містяни.','Restore health and mana. Meet the locals in Stories.','Odzyskaj zdrowie i manę. Mieszkańcy czekają w zakładce Rozmowy.','Erhole dich und triff die Stadtbewohner unter Gespräche.'],wild:['За воротами начинаются лесные тропы и опасные приключения.','За воротами починаються лісові стежки та пригоди.','Forest trails and adventures await beyond the gates.','Za bramą czekają przygody.','Hinter dem Tor warten Abenteuer.'],market:['Торговцы предлагают оружие, броню и зелья.','Торговці пропонують зброю, броню та зілля.','Merchants offer weapons, armor and potions.','Kupcy oferują broń i mikstury.','Händler bieten Waffen und Tränke.'],forge:['У горна звенит молот. Здесь можно освоить ремесло.','Біля горна дзвенить молот. Тут можна освоїти ремесло.','A hammer rings at the forge. Learn the trade here.','W kuźni dźwięczy młot.','In der Schmiede klingt der Hammer.'],estate:['Здесь находятся ваши владения и хозяйство.','Тут розташовані ваші володіння та господарство.','Manage your property and farm here.','Zarządzaj posiadłością.','Verwalte deinen Besitz.'],travel:['Выберите направление путешествия.','Оберіть напрямок подорожі.','Choose your destination.','Wybierz cel podróży.','Wähle dein Reiseziel.']};
 for(let line of `hero|Герой|Герой|Hero|Bohater|Held
@@ -5232,12 +5361,16 @@ function followPage(page,destination=null){
  if(page!=='square'&&page!==s.place){
  trail.push({place:s.place,room:s.room,pane74:tavern74,roomY:roomY68,target,y:window.scrollY||0})
  const step=trail.at(-1)
+ if(s.place==='travel')Object.assign(step,{layer139,course139,regionChoice138})
  if(s.place==='bag')step.bag77=bagPage77
  const tab=$('sections119')?.querySelector?.('button[aria-pressed=true]')?.dataset.show119
  if(tab)step.section133=tab
  if(trail.length>12)trail.shift()
  }
- if(page==='travel')target=destination
+ if(page==='travel'){
+  target=destination;layer139=1
+  if(regionChoice138?.z!==(target??s.zone))regionChoice138=null
+ }
  openPage(page)
 }
 function previousPage(){
@@ -5247,7 +5380,9 @@ function previousPage(){
  const dest=backTo68(),prev=trail.pop()
  if(!prev)return openPage(dest)
  go(prev.place);s.room=prev.room;if(prev.place==='tavern')tavern74=prev.pane74||'';roomY68=prev.roomY||0
- if(prev.place==='travel')target=prev.target??null
+ if(prev.place==='travel'){
+  target=prev.target??null;layer139=prev.layer139??1;course139=prev.course139??-1;regionChoice138=prev.regionChoice138??null
+ }
  if(prev.place==='bag'&&prev.bag77)bagPage77=prev.bag77
  render();selectTab133(prev.section133);scrollTo(0,prev.y)
 }
@@ -5276,19 +5411,19 @@ const provinces138=[
  ]
 ]
 function province138(z,i){return words(...provinces138[z][i][0].split('|'))}
-const regionChoice138=[0,0,0,0,0]
+let regionChoice138=null
 function provinceChart138(z){
  // The three frontier lines meet the free city's perimeter at shared vertices.
  // Reverse each edge for the neighbouring polygon so the territories fit exactly.
  const [north,west,east]=[
-  ['202,98 215,85 215,71 227,68 215,51 210,52 199,37 201,27 193,15 197,-5','136,198 113,213 97,211 86,197 63,201 54,194 46,201 34,184 14,189 -5,180','282,190 306,196 318,184 342,183 351,196 346,204 367,210 389,195 401,200 425,191'],
-  ['219,102 236,97 238,76 252,65 239,48 251,34 241,19 244,-5','138,200 128,186 110,188 99,178 80,175 62,161 35,158 -5,147','276,215 291,204 312,217 328,210 338,214 356,206 372,210 384,198 402,192 425,193'],
-  ['201,94 188,88 187,71 176,66 187,38 171,25 175,14 167,-5','144,214 121,202 105,213 89,210 75,222 45,219 29,212 15,216 -5,211','274,208 288,192 303,197 322,175 338,172 357,152 369,156 383,148 396,159 425,144'],
-  ['223,99 211,79 215,71 234,70 246,49 267,45 256,31 263,18 255,-5','138,196 126,207 110,190 97,193 70,169 59,173 40,151 30,161 16,136 -5,138','271,189 284,194 297,171 314,165 316,146 337,151 356,132 366,139 399,120 425,133'],
-  ['218,98 205,76 214,60 202,56 188,44 197,26 182,13 185,-5','140,211 127,193 112,201 89,178 85,186 72,180 56,185 36,160 21,167 -5,154','285,205 300,193 314,197 324,181 321,168 351,175 365,159 376,167 397,153 425,149']
+  ['202,98 215,85 215,71 227,68 215,51 210,52 199,37 201,27 193,15 197,-5','126,204 113,213 97,211 86,197 63,201 54,194 46,201 34,184 14,189 -5,180','294,198 306,196 318,184 342,183 351,196 346,204 367,210 389,195 401,200 425,191'],
+  ['219,102 236,97 238,76 252,65 239,48 251,34 241,19 244,-5','122,199 119,186 110,188 99,178 80,175 62,161 35,158 -5,147','291,204 312,217 328,210 338,214 356,206 372,210 384,198 402,192 425,193'],
+  ['201,94 188,88 187,71 176,66 187,38 171,25 175,14 167,-5','131,218 121,202 105,213 89,210 75,222 45,219 29,212 15,216 -5,211','292,202 288,192 303,197 322,175 338,172 357,152 369,156 383,148 396,159 425,144'],
+  ['223,99 211,79 215,71 234,70 246,49 267,45 256,31 263,18 255,-5','126,207 110,190 97,193 70,169 59,173 40,151 30,161 16,136 -5,138','295,197 289,188 297,171 314,165 316,146 337,151 356,132 366,139 399,120 425,133'],
+  ['218,98 205,76 214,60 202,56 188,44 197,26 182,13 185,-5','124,204 127,193 112,201 89,178 85,186 72,180 56,185 36,160 21,167 -5,154','285,205 300,193 314,197 324,181 321,168 351,175 365,159 376,167 397,153 425,149']
  ][z]
- const n='210,112',w='159,202',e='261,202'
- const left='168,183 155,168 161,143 179,139 184,124',right='231,121 238,136 257,142 265,165 252,184',bottom='232,207 222,222 199,218 188,208'
+ const n='210,112',w='140,213',e='280,213'
+ const left='152,186 151,169 161,143 179,139 184,124',right='231,121 238,136 261,142 269,166 266,184',bottom='253,225 224,222 205,232 173,225 156,226'
  const reverse=edge=>edge.split(' ').reverse().join(' ')
  const areas=[
   [n,north,'-5,-5',reverse(west),w,left],
@@ -5301,13 +5436,13 @@ function provinceChart138(z){
  const points=(length,width,offset)=>[0,90,180,270].map(a=>
   '<g transform="rotate('+(a+offset)+')"><path fill="#f9e8b9" d="M0 0L-'+width+' -'+width+'L0 -'+length+'Z"/>'+
   '<path fill="#88462e" d="M0 0L'+width+' -'+width+'L0 -'+length+'Z"/></g>').join('')
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 372" aria-hidden="true" fill="none" stroke-linejoin="round">'+
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 372" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-linejoin="round">'+
   '<path d="'+capital+'" fill="#ffcc76" fill-opacity=".09"/>'+
   '<path d="'+contours+'" stroke="#281a13" stroke-opacity=".62" stroke-width="4"/>'+
   areas.map((d,i)=>'<path data-parcel139="'+i+'" d="'+d+'"/>').join('')+
   '<path d="'+frontiers+'" stroke="#fff4d1" stroke-width="1.7" stroke-dasharray="6 2.5" stroke-linecap="round"/>'+
   '<path d="'+capital+'" stroke="#ffedbc" stroke-width="1.8"/>'+
-  '<g transform="translate(376 326)" stroke="#392619" stroke-width="1.1">'+
+  '<g transform="translate(376 332) scale(1 .886)" stroke="#392619" stroke-width="1.1">'+
   '<circle r="23" fill="#36281e" fill-opacity=".62" stroke="#f6db95"/><circle r="19" stroke="#efcf88" stroke-dasharray="1 3"/>'+
   points(20,3,45)+points(30,5,0)+
   '<circle r="5" fill="#eecb81"/><circle r="2" fill="#703a25"/></g>'+
@@ -5317,7 +5452,14 @@ function provinceChart138(z){
 function regionPanel138(host,z){
  const root=put65(host,'div',''),epoch=render78
  root.className='region138'
- const sites=[[97,74],[323,74],[210,264]]
+ // Coordinates just beside the landmarks in each square of the painted atlas.
+ const sites=[
+  [[11,15],[87,17],[50,89]],
+  [[14,14],[88,24],[51,89]],
+  [[12,15],[91,14],[52,90]],
+  [[18,13],[92,13],[50,80]],
+  [[15,18],[89,13],[50,74]]
+ ][z]
  const map=put65(root,'div','')
  map.className=art?'region138map':'region138list'
  map.dataset.zone139=z
@@ -5329,7 +5471,7 @@ function regionPanel138(host,z){
  const detail=put65(root,'div','')
  detail.className='region138story'
  detail.setAttribute('aria-live','polite')
- const active=()=>epoch===render78&&root.isConnected!==false&&s.place==='travel'&&!moving&&!s.e&&!s.dead
+ const active=()=>epoch===render78&&!host.hidden&&root.isConnected!==false&&s.place==='travel'&&!moving&&!s.e&&!s.dead
  function button(parent,title,fn){
   const btn=put65(parent,'button',title)
   btn.type='button';btn.dataset.city114='yes'
@@ -5340,9 +5482,11 @@ function regionPanel138(host,z){
   const btn=button(map,'',()=>choose(i))
   btn.dataset.province138=i
   if(art){
+   const center=[23,77,50][i]
    btn.className='mapPin'
-   btn.style.setProperty('left',x/4.2+'%')
-   btn.style.setProperty('top',y/3.72+'%')
+   btn.style.setProperty('left',center+'%')
+   btn.style.setProperty('top',y+'%')
+   btn.style.setProperty('--pin-offset139',(x-center)+'cqi')
   }
   put65(btn,'span',province138(z,i))
   return btn
@@ -5352,7 +5496,9 @@ function regionPanel138(host,z){
   if(pin)pin.onclick()
  })
  function choose(i){
-  regionChoice138[z]=i
+  if(map.dataset.selected139===String(i))return
+  const choice={z,i}
+  regionChoice138=choice
   map.dataset.selected139=i
   pins.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)))
   detail.replaceChildren()
@@ -5375,7 +5521,7 @@ function regionPanel138(host,z){
    if(i===2&&!lair)put65(nav,'small',words('В лесу святилище встречается случайно.','У лісі святилище трапляється випадково.','Shrines appear by chance in the forest.','Kapliczki pojawiają się w lesie losowo.','Im Wald erscheinen Schreine zufällig.'))
    if(gate())put65(nav,'small',t(action)+' · '+gate())
    else button(nav,t('wild')+' › '+t(action),()=>{
-    if(z!==s.zone||gate()||hunting&&!started()||regionChoice138[z]!==i)return
+    if(z!==s.zone||gate()||hunting&&!started()||regionChoice138!==choice)return
     // Use the two real links so the online guard can replay navigation.
     if(guard79){
      commands79('footer').get('footer/square/0')?.click()
@@ -5385,10 +5531,10 @@ function regionPanel138(host,z){
    })
   }
   if(guard79&&atlasEntry138)button(nav,words('Владения и кланы','Володіння й клани','Estates and clans','Włości i klany','Anwesen und Clans')+' ›',()=>{
-   if(guard79&&atlasEntry138&&regionChoice138[z]===i)return atlasEntry138(z,i,'places')
+   if(guard79&&atlasEntry138&&regionChoice138===choice)return atlasEntry138(z,i,'places')
   })
  }
- choose(regionChoice138[z])
+ choose(regionChoice138?.z===z?regionChoice138.i:0)
 }
 function routeRow(index){
  if(!s.tickets&&!s.turns&&!freeRoad78()){restLink();return}
@@ -13346,12 +13492,13 @@ function render(){
  $('banner').style.setProperty('--sceneX',stage%2?'100%':'0%')
  $('banner').style.setProperty('--sceneY',stage>=2?'84.375%':'15.625%')
  const picture=s.dead?'underworld':s.room==='innOffice'?'tavern':scenes[p]
+ $('banner').dataset.map139=p==='travel'&&!busy?'yes':''
  $('banner').dataset.scene=picture
  $('banner').className=art&&(busy||!['hero','travel'].includes(p))?'art':''
  $('title').textContent=s.dead?t('after'):foe==='boss'?t('wyrm'+wyrm()):foe?t(foe):p==='square'?city():t(s.room||p)
  $('over').textContent=s.dead?'Draconia Reborn':foe?t('combat'):p==='square'?words('Городская площадь','Міська площа','Town square','Plac miejski','Marktplatz'):city()
  if(!busy&&p==='travel'){
-  $('title').textContent=words('Дракония','Драконія','Draconia','Drakonia','Draconia')
+  $('title').textContent=homeName139()
   $('over').textContent=land138(s.zone)+' · '+capital138(s.zone)
  }
  if(!busy){
@@ -14727,7 +14874,7 @@ function guideTopics119(){
  ['Бій, вогні й мапа',[
   ['fight','Як обрати дію в бою?','Серце показує здоров’я (HP), магія витрачає MP. Звичайна атака береже магію. Якщо ворог може добити тебе у відповідь, захистись або випий зілля.','Коли бачиш намір ворога, обирай вказаний прийом. Дві влучні відповіді поспіль зривають одну контратаку за бій. Зілля саме по собі серію не продовжує.','битва вогонь щит удар зірвати'],
   ['death','Як повернутися після поразки?','Вибери часткове повернення втраченого золота, якщо воно доступне, або джерело із зіллям та магією. Потім переправся через річку й відродись.','Випробування духа добровільне. Дві правильні відповіді дають шанс уникнути наступної загибелі.','помер смерть воскреснути втрата'],
-  ['map','Як переїхати в інше місто?','Карта відкриється після першого вогню або на 2-му рівні. На материку Драконія п’ять великих земель. Вибери землю. Натисни «Провінції» або торкнися обраної землі ще раз, щоб наблизити карту. Для переїзду підтвердь подорож до вільної столиці. Звичайна поїздка спершу витрачає квиток, а за його відсутності — хід.','Зараз ти тут — «'+city()+'». Мінімальний рівень для лісу — '+(1+3*s.zone)+'. Рідне місто — '+cities[s.home][+L.value]+'.','карта подорож переїзд дорога захід схід'],
+  ['map','Як переїхати в інше місто?','Карта відкриється після першого вогню або на 2-му рівні. На материку Валорія п’ять великих земель. Зелений ромб позначає твою столицю, золотий — обраний шлях. Вибери землю. Натисни «Провінції» або торкнися обраної землі ще раз, щоб наблизити карту. Для переїзду підтвердь подорож до вільної столиці. Звичайна поїздка спершу витрачає квиток, а за його відсутності — хід.','Зараз ти тут — «'+city()+'». Мінімальний рівень для лісу — '+(1+3*s.zone)+'. Рідне місто — '+cities[s.home][+L.value]+'.','карта подорож переїзд дорога захід схід'],
   ['politics138','Хто править великими землями?','Карта → Провінції → Володіння й клани. На карті провінції торкнися герба, щоб знайти замок у списку. Кожна земля має три провінції та вільну столицю. У «Державах» видно королівства, їхні столиці й імперії. Замки та кланові резиденції мають постійні місця. У «Моєму краї» можна змінити герб.','Карта → Влада краю. Правителя землі визначають щотижня. За кожен голос нараховують 5 балів. Додаткову вагу мають розвиток, господарство, дипломатія і контроль провінцій. У «Впливі» раз на добу підтримай свій клан на спірній території. Житло, скарбниця й замок захищені. Міська корона керує справами столиці.','правитель влада атлас провінції герб вибори спірні території вплив'],
   ['ocean138','Як вирушити за океан?','Карта → Світ. Обери берег і натисни «Спорядити корабель». Після 1, 10, 30, 80 і 200 перемог над драконами відкриваються нові шляхи. Корабель везе товар із твоєї поточної столиці. Ходи героя зберігаються.','Обери місце висадки. Кожен порт купує вантаж раз на добу. За товар, на який є попит, отримаєш додаткові марки для верфі. Повернися додому і споряди новий рейс, щоб оглянути інше місце.','корабель вітрила океан флот материки морські експедиції торгівля відкриття'],
   ['journal133','Де шукати пригоди та доручення?','Відкрий «Журнал пригод» на площі. У «Меті» видно наступний крок. У «Пригодах» шукай сюжет, новини й спогади.','У «Дорученнях» показано завдання жителів. Натисни на завдання, щоб перейти до місця виконання.','історія журнал новини сюжет доручення жителів'],
@@ -15472,7 +15619,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.39.1',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.39.2',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -17646,11 +17793,11 @@ function online67(){
     try{await go(Number(field.value))}finally{busy=false;field.disabled=false}
    }
   }
-  async function load(q,op='map',params={}){
+  async function load(q,op='map',params={},selected=null){
    if(!active())return
    const kind=q.kind,tab=mode(kind),mine=tab==='mine'
    const back=()=>history.length?load(history.pop()):close()
-   const reload=()=>load(q)
+   const reload=()=>load(q,'map',{},selected)
    const move=(next,remember=false)=>{
     if(remember){history.push(q);if(history.length>10)history.shift()}
     return load({...q,offset:0,...next})
@@ -17672,7 +17819,7 @@ function online67(){
    const region=d.zones.find(v=>v.zone===zone)
    const place=(area,index)=>land138(area)+' · '+province138(area,index)
    const profile=pid=>world90('person',{id:pid},null,reload)
-   const visit=id=>realms121('kingdom',reload,false,id)
+   const visit=(id,section='ties')=>realms121('kingdom',reload,false,id,section)
    const castle=()=>world90('fort',{},null,reload)
    const pact=()=>world90('pact',{},null,reload)
    const clan=()=>world90('guild',{},null,reload)
@@ -17708,12 +17855,15 @@ function online67(){
       index=>move({province:index}))
     }
    }
-   function holdings139(host,cards){
+   function holdings139(host,cards,emptyLabel){
     const root=group(host,'holdings139')
     root.dataset.zone139=zone
     root.setAttribute('role','group')
     root.setAttribute('aria-label','Мапа · '+province138(zone,p))
-    if(!cards.length)return
+    if(!cards.length){
+     info(root,emptyLabel).className='empty139'
+     return
+    }
     const players=kind==='players',kingdoms=kind==='kingdoms'
     // Each real record has a fixed location independent of page order. Merge
     // overlapping hit areas instead of displacing pins when the list changes.
@@ -17722,6 +17872,7 @@ function online67(){
      const name=players?row.title+' · '+row.name:kingdoms?row.name+' · '+row.owner:row.title+(row.fort?' · '+row.fort:'')
      const card=cards[i]
      card.id='holding139-'+kind+'-'+id
+     card.addEventListener('click',e=>{if(e.target.closest('button'))selected=id},true)
      return {row,card,id,name}
     }).sort((a,b)=>a.id-b.id)
     const pins=[]
@@ -17734,18 +17885,32 @@ function online67(){
      else pins.push({x,y,items:[site]})
     }
     const multiple=d.offset||d.more
-    info(host,(multiple?'Сторінка '+(1+Math.floor(d.offset/8))+' · ':'')+'Мітки ведуть до карток нижче.'+
+    const prefix=multiple?'Сторінка '+(1+Math.floor(d.offset/8))+' · ':''
+    const caption=info(host,prefix+'Мітки ведуть до карток нижче.'+
      (pins.length<sites.length?' Число відкриває список сусідів.':''))
     const nearby=group(host,'nearby139')
     nearby.hidden=true;nearby.id='nearby139'
-    let expanded=null
+    let expanded=null,marked=null,returnLink=null
     function collapse(){
      expanded?.setAttribute('aria-expanded','false')
      expanded=null;nearby.hidden=true;nearby.replaceChildren()
     }
     function select(site){
      collapse()
+     selected=site.id
+     if(marked)marked.removeAttribute('aria-current')
+     marked=site.pin
+     marked.setAttribute('aria-current','location')
+     caption.textContent=prefix+site.name
      for(const card of cards)card.classList.toggle('chosen139',card===site.card)
+     if(returnLink)returnLink.remove()
+     returnLink=link(site.card,'↑ До мапи провінції',()=>{
+      say('')
+      marked.focus({preventScroll:true})
+      box.scrollTop=0
+      if(host.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom)host.scrollIntoView({block:'center'})
+     })
+     returnLink.className='return139'
      site.card.tabIndex=-1
      site.card.focus({preventScroll:true})
      site.card.scrollIntoView({block:'start'})
@@ -17753,17 +17918,20 @@ function online67(){
     for(const {x,y,items} of pins){
      const one=items.length===1?items[0]:null
      const pin=link(root,'',()=>{
+      // Local jumps must measure their targets without the transient RPC status above the dialog.
+      say('')
       if(one)return select(one)
       if(expanded===pin)return collapse()
       collapse();expanded=pin
       pin.setAttribute('aria-expanded','true')
       nearby.hidden=false
       add(nearby,'b',players?'Сусідні замки':kingdoms?'Сусідні держави':'Сусідні резиденції')
-      for(const item of items)textButton(nearby,item.name+' ›',()=>select(item))
+      for(const item of items)textButton(nearby,item.name+' ›',()=>{say('');select(item)})
       nearby.querySelector('button').focus({preventScroll:true})
       nearby.scrollIntoView({block:'nearest'})
      })
      pin.className='mapPin plain'
+     for(const site of items)site.pin=pin
      pin.style.left=x+'%';pin.style.top=y+'%'
      pin.title=one?one.name:'Показати сусідів · '+items.length
      pin.setAttribute('aria-label',pin.title)
@@ -17775,6 +17943,8 @@ function online67(){
      }else add(pin,'span',items.length).className='cluster139'
      if(players||!one)pin.insertAdjacentHTML('afterbegin','<svg class="gate139" aria-hidden="true" viewBox="0 0 44 44" fill="#e7c287" stroke="#402416" stroke-width="1.5" stroke-linejoin="round"><path d="M22 12V1l10 3-10 3" fill="#ac3028"/><path d="M15 32V15h14v17z"/><path d="m12 16 10-9 10 9z" fill="#924335"/><path d="M5 37l2-13-3-3v-6h4v3h3v-3h4v3h3v-3h3v6l-2 3h6l-2-3v-6h3v3h3v-3h4v3h3v-3h4v6l-3 3 2 13Z"/><path d="M7 24h30M12 27v5m20-5v5" stroke="#693e25" stroke-width="2"/></svg>')
     }
+    const prior=sites.find(site=>site.id===selected)
+    if(prior)select(prior)
    }
    function owner(row,own=false){
     const card=block(row.title,row.emblem)
@@ -17820,6 +17990,7 @@ function online67(){
     link(wrap,'Королівства й союзи ›',()=>realms121('kingdom',reload))
     link(wrap,d.guild?'Дипломатія клану ›':'Знайти клан ›',d.guild?pact:clan)
    }else{
+    const emptyLabel=({kingdoms:'Тут ще не засновано жодного королівства.',players:'У цій місцевості ще немає зареєстрованих замків.',clans:'Кланових резиденцій поки немає.',contest:'За цей тиждень ще немає внесків.',history:'Історія правителів поки порожня.',election:'Першого голосу ще немає.'})[kind]
     if(tab==='places'){
      const map=art&&p>=0?group(wrap,'holdingsPanel139'):null,cards=[]
      const intro=block(p===-1?capital138(zone):province138(zone,p))
@@ -17830,13 +18001,14 @@ function online67(){
       for(const row of d.rows)cards.push(owner(row))
      }else if(kind==='kingdoms'){
       for(const row of d.rows){
-       const card=block(row.name)
+       const card=block(),top=group(card,'arms138')
        cards.push(card)
-       crest121(card,row.sigil,'kingdom')
+       crest121(top,row.sigil,'kingdom')
+       add(top,'b',row.name)
        info(card,province138(zone,row.province)+' · '+row.owner+(row.mine?' · це ти':''))
        info(card,'Столиця «'+row.capital+'» · Міст '+row.cities+' · Жителів '+row.residents)
        if(row.empire)info(card,'Імперія «'+row.empire+'»')
-       textButton(card,'Відвідати державу ›',()=>visit(row.id))
+       textButton(card,'Відвідати державу ›',()=>visit(row.id,'town'))
       }
      }else for(const row of d.rows){
       const card=block(row.title,row.emblem)
@@ -17848,7 +18020,7 @@ function online67(){
       else if(!d.guild)textButton(card,'Переглянути клан ›',()=>world90('guild',{text:row.title},null,reload))
       else textButton(card,'Дипломатія ›',pact)
      }
-     if(map)holdings139(map,cards)
+     if(map)holdings139(map,cards,emptyLabel)
     }else if(kind==='contest'){
      const regionCard=block('Спірні землі · від '+date(d.week))
      for(const i of p===-1?[0,1,2]:[p])info(regionCard,province138(zone,i)+' · '+(region.control[i]?'Клан «'+region.control[i]+'»':'Немає переможця'))
@@ -17888,7 +18060,7 @@ function online67(){
       scores(card,row)
      }
     }
-    if(!d.rows.length)info(wrap,({kingdoms:'Тут ще не засновано жодного королівства.',players:'У цій місцевості ще немає зареєстрованих замків.',clans:'Кланових резиденцій поки немає.',contest:'За цей тиждень ще немає внесків.',history:'Історія правителів поки порожня.',election:'Першого голосу ще немає.'})[kind])
+    if(!d.rows.length&&!(tab==='places'&&art&&p>=0))info(wrap,emptyLabel)
     if(d.offset||d.more){
      const nav=group(wrap,'switch138')
      if(d.offset)link(nav,'‹ Попередні',()=>move({offset:Math.max(0,d.offset-8)}))
@@ -18733,7 +18905,7 @@ function online67(){
   crest.innerHTML='<svg viewBox="0 0 48 52" focusable="false" fill="var(--base140)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">'+plate+'<path stroke-width="2" fill="none" stroke-linecap="round" d="'+symbols[n]+'"/></svg>'
   return crest
  }
- function atlas121(parent,rows,kind,enter){
+ function atlas121(parent,rows,kind,enter,selected=null){
   if(!rows.length)return
   const world=kind==='world'
   const map=add(parent,'div','')
@@ -18752,6 +18924,7 @@ function online67(){
    for(const row of rows.slice(i,i+2)){
     const pin=button('',()=>enter(row),pair)
     pin.className='roadPin121'
+    if(row.id===selected)pin.setAttribute('aria-current','location')
     if(row.mine)pin.dataset.mine='yes'
     const owner=row.mine?(world?'Твій світ':'Твоє королівство'):row.owner
     pin.setAttribute('aria-label',row.name+' · '+owner+' · Перейти')
@@ -18765,7 +18938,7 @@ function online67(){
   return map
  }
  // Travel and government are views of shared records. Browser drafts never alter hero state.
- async function realms121(kind='kingdom',back=home,govern=false,kingdomId=null){
+ async function realms121(kind='kingdom',back=home,govern=false,kingdomId=null,startSection='ties'){
   const crests=['Корона','Сонце','Місяць','Зоря','Вежа','Крила']
   const climates=['Сонячні долини','Кам’яні гори','Зоряні острови']
   const laws=['Вільне поселення','Ремісничі цехи','Вільна торгівля']
@@ -18836,7 +19009,7 @@ function online67(){
     add(col,'b',String(value));add(col,'small',name)
    }
   }
-  async function browse(type,offset=0,q=''){
+  async function browse(type,offset=0,q='',selected=null){
    const world=type==='world',need=world?200:30
    const reload=()=>browse(type,offset,q)
    let d
@@ -18854,7 +19027,7 @@ function online67(){
     b.setAttribute('aria-pressed',String(k===type))
    }
    const mine=d.mine.find(x=>x.kind===type)
-   const visit=async(row,op='enter')=>detail(await lands121(op,{id:row.id}),reload)
+   const visit=async(row,op='enter')=>detail(await lands121(op,{id:row.id}),()=>browse(type,offset,q,row.id))
    if(govern){
     govern=false
     if(mine)return detail(await lands121('view',{id:mine.id}),back,'rule')
@@ -18875,7 +19048,9 @@ function online67(){
    }
    if(d.rows.length){
     info(root,world?'Обери портал на карті. Візит не витрачає ходів.':'Обери герб, щоб відвідати країну без витрат ходів.')
-    atlas121(root,d.rows,type,visit)
+    const map=atlas121(root,d.rows,type,visit,selected)
+    const pin=map.querySelector?.('[aria-current="location"]')
+    if(pin){pin.focus({preventScroll:true});pin.scrollIntoView({block:'center'})}
    }else{
     const empty=room(root,'empty121')
     crest121(empty,world?3:0,type)
@@ -19030,7 +19205,7 @@ function online67(){
      add(settings,'b',laws[r.law]);info(settings,rules[r.law])
      add(settings,'b',climates[r.nature]);info(settings,bonuses[r.nature])
      if(r.mine)info(settings,'Наступні зміни будуть доступні завтра.')
-     else info(settings,'Візит не змінює твого поточного міста в Драконії. Для поселення обери місто на вкладці «Міста».')
+     else info(settings,'Візит не змінює твого поточного міста у Валорії. Для поселення обери місто на вкладці «Міста».')
     }
    }else{
     const relation=k=>k==='empire'?'Імперія':'Союз'
@@ -19076,7 +19251,7 @@ function online67(){
    }
    btn(root,'Оновити','refresh',refresh)
   }
-  if(kingdomId)return detail(await lands121('view',{id:kingdomId}),back,'ties')
+  if(kingdomId)return detail(await lands121('view',{id:kingdomId}),back,startSection)
   return browse(kind)
  }
 
