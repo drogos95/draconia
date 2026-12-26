@@ -22,6 +22,9 @@ function check(){
  assert.equal(s.g,2037);assert.equal(max(),hp+3);assert.equal(s.h,50)
  assert(!button(0),'rank lock')
  openPage('market')
+ assert(!button(1),'market links to gear instead of duplicating purchases')
+ commands79().get('actions/toAccessories127/0').onclick()
+ assert.equal(s.place,'bag');assert.equal(bagPage77,'gear')
  for(let i of [1,2,3])button(i).onclick()
  openPage('bag')
  button(4).onclick();button(5).onclick()
@@ -46,25 +49,35 @@ const assert=require('node:assert/strict')
 const step=Function(require('./online/guard/build.cjs').replace('export function','function')+';return step79')()
 const run=(f,cmd,confirmed=true)=>step(structuredClone(f),{cmd,confirmed})
 Math.random=()=>.5
-const frame=step(null,{cmd:''})
+const frame=step(step(null,{cmd:''}),{cmd:'identity',identity:{r:0,c:0,sex:0,name:'Астер'}})
 Object.assign(frame.state,{place:'hero',l:12,k:3,g:2217})
 for(const page of ['hero','bag','market']){
  frame.state.place=page
- const cmd='actions/kit180_'+page+'_4_0_270/0'
- if(page==='hero'){
-  assert.throws(()=>run(frame,cmd),/invalid action/)
-  continue
+ if(page!=='bag'){
+  assert.throws(()=>run(frame,'actions/kit180_'+page+'_4_0_270/0'),/invalid action/)
+  if(page==='hero')continue
  }
- assert.throws(()=>run(frame,cmd,false),e=>!!e.question)
- const next=run(frame,cmd)
+ const inventory=page==='market'?run(frame,'actions/toAccessories127/0'):frame
+ assert.equal(inventory.state.place,'bag')
+ const cmd='actions/kit180_bag_4_0_270/0'
+ assert.throws(()=>run(inventory,cmd,false),e=>!!e.question)
+ const next=run(inventory,cmd)
  assert.equal(next.state.g,1947)
  assert.equal(next.state.kit180[4],1)
  assert.throws(()=>run(next,cmd),/invalid action/)
- assert.throws(()=>run(frame,cmd.replace('_270','_1')),/invalid action/)
+ assert.throws(()=>run(inventory,cmd.replace('_270','_1')),/invalid action/)
 }
-Object.assign(frame.state,{place:'wild',e:{h:1,type:'wolf',full:10},x:0})
-const base=run(frame,'actions/attack/0').state
-frame.state.kit180=[0,0,0,7,7,0]
-const plus=run(frame,'actions/attack/0').state
+Object.assign(frame.state,{place:'wild',e:{h:1,type:'wolf',full:10,struck:true},x:0})
+function forest(usedMagic16,level){
+ frame.state.e.usedMagic16=usedMagic16
+ frame.state.kit180=[0,0,0,level,level,0]
+ return run(frame,'actions/attack/0').state
+}
+// The human bonus applies to the full reward after the accessory's flat gain.
+const base=forest(true,0),plus=forest(true,7)
 assert.equal(plus.g-base.g,7);assert.equal(plus.x,base.x+Math.round(.14*base.x))
+for(const [level,withoutBonus] of [[0,base],[7,plus]]){
+ const earned=withoutBonus.g-frame.state.g
+ assert.equal(forest(false,level).g,withoutBonus.g+Math.round(.10*earned))
+}
 console.log('PASS 42 upgrades, set, rank limits, exact funds, persistence, forest, server prices, replay and models')

@@ -2379,7 +2379,7 @@ test(function scenery72(){
   const title=titles71(1)[rank]
   Object.assign(s,{sex70:1,k:milestones[rank],l:1})
   const frame=doll71(1,1,0,0)
-  assert(frame.includes('data-rank="'+rank+'"')&&frame.includes(title+' · ')&&frame.includes('>'+roman115(milestones[rank])+'</i>'))
+  assert(frame.includes('data-rank="'+rank+'"')&&frame.includes(title+' · ')&&!frame.includes('seal72')&&dragonFlag115(milestones[rank],1).includes('>'+roman115(milestones[rank])+'</text>'))
   cells.add(frame.match(/data-race="1"/)[0]+frame.match(/--point72:[^;]+/)[0])
   s.l=15
   assert.equal(doll71(1,1,0,0),frame)
@@ -3046,7 +3046,10 @@ test(function ownDragonFlag115(){
    openPage('hero')
    const head=actions.parts.find(a=>a.includes('class="dragonTotal183"'))
    assert(head.includes('Здолано драконів · '+k+'</b>'))
-   assert(head.includes('>'+label+'</text>'))
+   const numeral=k===4000?'I\u0305V\u0305':label
+   assert(head.includes('>'+numeral+'</text>'))
+   assert(head.includes('Без клану')&&head.includes('class="level133"'))
+   assert(!head.includes('seal72'))
    assert.equal((head.match(/class="flag115"/g)||[]).length,1)
   }
  }
@@ -3167,7 +3170,7 @@ test(function homes118(){
    assert.equal(homeTier118(),i);assert(!buildButton())
    const shot=homeScene118(r,i)
    const portrait=doll71(r,0,1,1,i,1,profileHome116(),3,i,s.k)
-   assert(portrait.includes(shot[0])&&portrait.includes('>'+roman115(s.k)+'</i>'))
+   assert(portrait.includes(shot[0])&&!portrait.includes('seal72')&&dragonFlag115(s.k,r).includes('>'+roman115(s.k)+'</text>'))
    assert(!/NaN|undefined/.test(portrait))
   }
  }
@@ -3277,10 +3280,12 @@ test(function vialAndGear129(){
  assert(actions.children.find(el=>el.dataset.id==='buyPotion').innerHTML.includes('vial129'))
  openPage('travel')
  const map=commands79()
+ assert(!map.has('actions/depart/0'),'no second square button before choosing a route')
  assert([...map].filter(([key,el])=>link129(key,el)&&el.dataset.pin129!=null).length===5)
  const pin=[...map].find(([,el])=>el.dataset.pin129==='1')
  pin[1].onclick()
  assert.equal(target,1);assert.notEqual(s.zone,1)
+ assert(commands79().has('actions/depart/0'))
  assert(!link129('actions/depart/0',commands79().get('actions/depart/0')))
  s.h=max()-10;s.e={type:'wolf',h:99,full:99,round115:0};render()
  assert(vial(actions.children.find(el=>el.dataset.id==='potion')))

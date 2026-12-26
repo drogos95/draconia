@@ -3,7 +3,11 @@ const fs=require('node:fs')
 const src=fs.readFileSync(__dirname+'/../game.html','utf8').split('<script>')[1].split('</script>')[0]
 const stub=JSON.parse(fs.readFileSync(__dirname+'/../test.cjs','utf8').match(/^const stub=(.*)$/m)[1])
 async function flow(){
- E.prototype.querySelector=function(){return fields()[0]}
+ E.prototype.querySelector=function(selector){
+  if(selector==='.clan133 span')return this.clanText??={}
+  return fields()[0]
+ }
+ let releaseClan133,delayClan133
  E.prototype.setAttribute=function(n,v){this[n]=v}
  E.prototype.checkValidity=()=>true
  E.prototype.isConnected=true
@@ -126,6 +130,10 @@ async function flow(){
    return reply({me:7,rev:1,k:14,guild:1,city:0,rows:[],done:[],extra:{title:'Гора',members:[],stones:0},clan:{role:'member',fort:'Авалон',tier:1},date:'2026-12-24'})
   }
   if(url.endsWith('roads_world')){
+   if(op==='person'){
+    if(delayClan133)await delayClan133
+    return reply({me:7,rev:3,k:14,rows:[],done:[],extra:{name:'Рута',title:arg.id===7?'Камелот':'Дуб & Рута'}})
+   }
    if(op==='market'){
     if(arg.do==='sell')goldInputs.push({type:'market',price:arg.price,pick:arg.pick})
     return reply({me:7,rev:1,k:14,city:0,rows:[{name:'Рута',id:9,seller:8,price:8,good:0}],coins:8,change114:4,done:[],stock:[1,0,0,0,0],need:0,extra:{bakery:true},date:'2026-12-24'})
@@ -533,7 +541,16 @@ async function flow(){
  assert.equal(s.sex70,1)
  assert(!JSON.stringify(main).includes('only-memory'))
  await tap('Хто на площі');await tap('Наступні ›')
- await tap('Рута #9 ›');assert(all().some(e=>e.textContent.includes('13')&&e.textContent.includes('Селянка')))
+ delayClan133=new Promise(resolve=>{releaseClan133=resolve})
+ const inspect133=tap('Рута #9 ›')
+ await new Promise(resolve=>setImmediate(resolve))
+ const sheet133=all().find(e=>e.className==='sheet71'),card133=sheet133.parts.join('')
+ assert(card133.includes('Селянка')&&card133.includes('Рівень 13')&&card133.includes('Клан · —'))
+ assert(all().some(e=>e.textContent==='Запросити до друзів'))
+ releaseClan133();delayClan133=null;await inspect133
+ await new Promise(resolve=>setImmediate(resolve))
+ assert.equal(sheet133.clanText.textContent,'Клан · Дуб & Рута')
+ assert.equal((card133.match(/class="flag115"/g)||[]).length,1)
  await tap('Запросити до друзів')
  assert(!$('inbox71').hidden);await tap('Листування');assert($('inbox71').hidden)
  assert(all().some(e=>e.className==='peer71 private77'&&e.children.some(n=>n.dataset.portrait76==='hd30_0')))
@@ -544,6 +561,9 @@ async function flow(){
  assert(all().some(e=>e.textContent==='Завітати в гості · '+residence118(1,6,3,6)))
  assert(all().some(e=>e.textContent==='Зустрічає '+pals163[3]))
  const portrait=all().find(e=>e.className==='sheet71').parts.join('')
+ assert(portrait.includes('>VI</text>')&&!portrait.includes('seal72'))
+ await new Promise(resolve=>setImmediate(resolve))
+ assert.equal(all().find(e=>e.className==='sheet71').clanText.textContent,'Клан · Дуб & Рута')
  assert(portrait.includes('data-home="3"')&&portrait.includes('data-pal="3"'))
  await tap('‹ Назад');assert.equal(fields()[0].value,'чернетка')
  fields()[0].value='<b>Привіт</b>';await tap('Надіслати')

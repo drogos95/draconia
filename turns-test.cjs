@@ -8,13 +8,16 @@ let f=step(null,{cmd:''})
 const tick=(ms=0)=>{now+=ms;f=step(structuredClone(f),{cmd:''});return f.state}
 assert.equal(f.state.turns,15)
 Object.assign(f.state,{k:12,l:12,turns:0,jobs:0,tickets:0,b:1000})
+// Anchor the migrated deposit when it is first read, not at the first refill.
+const opened=tick().deposit130.at
+assert.equal(opened,now)
 assert.equal(tick(Q-1).turns,0)
 assert.equal(tick(1).turns,15)
 assert.equal(tick().turns,15)
 assert.equal(tick(Q).turns,30)
 assert.deepEqual([f.state.jobs,f.state.tickets,f.state.b],[0,0,1000])
 assert.equal(tick(D-2*Q).turns,30)
-assert.deepEqual([f.state.jobs,f.state.tickets,f.state.b],[5,3,1020])
+assert.deepEqual([f.state.jobs,f.state.tickets,f.state.b],[5,3,1000+Math.floor(1000*D/(20*7*86400000))])
 assert.equal(tick(3*Q-D).turns,45)
 assert.equal(tick(Q).turns,60)
 assert.equal(tick(16*Q).turns,60)

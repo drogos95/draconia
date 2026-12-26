@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.32.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.33.0</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -206,11 +206,7 @@ footer button.on svg{filter:drop-shadow(0 0 6px #f3b64052)}
 #actions>button[data-id=work]:disabled{opacity:1;background:var(--mid140);border:1px dashed #678181;color:#cbd5d4;cursor:default;filter:none}
 #actions>button[data-id=work]:disabled small{color:var(--edge140)}
 #actions>button[data-id=work]:enabled:active{background:var(--glint140)}
-.profile .identity .heroLevel{display:inline-block;padding:5px 10px;font:700 15px/1.4 system-ui;color:var(--glint140);background:var(--mid140);border:1px solid color-mix(in srgb,var(--edge140) 60.0%,transparent);border-radius:10px;white-space:nowrap}
-.profile .identity{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
 .profile .identity strong{overflow-wrap:anywhere}
-.profile .identity .heroLevel{grid-column:2;grid-row:1/3}
-.profile .identity .wins{grid-column:1}
 @media(max-width:365px){.brand span:before,.brand span:after{display:none}#hud{padding-inline:10px}.chart .pin span{font-size:11px;padding:3px 4px}}
 @media(max-height:550px){:is(#banner,.echo61).art:not(.opponent):before{display:block}:is(#banner,.echo61).art:not(.opponent){height:auto;max-width:430px;margin:auto}}
 .chart button.pin i{position:absolute;top:calc(50% - 5px);left:calc(50% - 5px)}
@@ -838,7 +834,6 @@ details summary::marker{color:var(--edge140);font-size:.82em}
 #actions .identity70{gap:15px;padding:12px 15px}
 #actions .identity70 i:last-child{font:23px Georgia;color:var(--edge140)}
 #actions .profile{overflow:hidden;border-color:color-mix(in srgb,var(--edge140) 45.9%,transparent)}
-#actions .profile .identity{background:linear-gradient(100deg,var(--high140),var(--mid140));padding:12px 15px}
 #actions .profile strong{font:600 20px/1.2 Georgia,serif;color:var(--glint140)}
 #actions .profile .heroLevel{border:1px solid color-mix(in srgb,var(--edge140) 43.9%,transparent);border-radius:8px;background:var(--mid140);color:var(--glint140)}
 #actions .equipped{padding:10px;background:var(--mid140)}
@@ -885,8 +880,6 @@ dialog button#close,#net67 button#leave67{margin:0 0 6px auto;width:auto;display
 .stage72:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--scene72);background-position:var(--point72);background-size:204% 530%}
 .stage72:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0714197a,transparent 21%,transparent 86%,#0b142149),linear-gradient(90deg,#0a151d47,transparent 35%,transparent 65%,#09151c52)}
 .stage72 .figure72{position:relative;top:4%;height:89%;mask-image:none;filter:none}
-.stage72 .seal72{position:absolute;top:0;left:5%;width:clamp(36px,11%,50px);height:clamp(60px,25%,78px);display:grid;place-items:center;padding-bottom:10px;background:linear-gradient(90deg,#0c151c9c,transparent 35%,#0711196e),var(--silk72);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);color:#ffe3a5;font:600 15px Georgia;text-shadow:0 1px 2px #141411}
-.seal72:before{content:"";position:absolute;inset:0 4px;border-inline:1px solid color-mix(in srgb,var(--edge140) 54.9%,transparent)}
 @container (max-width:420px){.stage72:before{inset-inline:-25%}.stage72 .figure72{max-width:64%}}
 
 @media(max-width:360px){.profile .doll.stage72,.sheet71 .doll.stage72,.world90 .doll.stage72{height:min(73vw,32svh)}}
@@ -1016,6 +1009,7 @@ html[data-art72=yes] :is(#menu .row,#actions button.row):is([data-id=wagon],[dat
 #main64[data-page74=tavern] #actions>button.stay74[data-suggest=yes]{border-color:var(--edge140);box-shadow:inset 3px 0 var(--edge140)}
 #actions .row small:empty,#innTabs74[hidden]{display:none}
 
+#path62 .quest62>span>em{display:block;color:var(--edge140);font:600 12px/1.25 system-ui;letter-spacing:.03em}
 #path62 .road75>span{flex:1}
 #path62 .road75>i{color:var(--glint140);font:24px Georgia}
 #path62 .road75 svg{color:var(--edge140);flex:none}
@@ -1205,18 +1199,9 @@ html[data-race140] #main64 #crew :is(.active57,.ready60,.reports60,button.on),ht
 html[data-race140] #main64 #crew :is(.head61,b,strong),html[data-race140] #main64[data-page74=crew] #actions :is(b,em),html[data-race140] .landScene b{color:var(--glint140)}
 html[data-race140] #main64 #crew :is(.partyGuide,.head61 i),html[data-race140] #actions .petArt{border-color:var(--edge140)}
 html[data-race140] #main64 #crew p:not(.head61),html[data-race140] #main64[data-page74=crew] #actions small{color:color-mix(in srgb,var(--glint140) 28%,#e8ecec)}
-.profile .identity .wins{grid-column:1/-1;font:14px/1.4 system-ui;overflow-wrap:anywhere}
-.profile .identity .heroLevel{grid-row:1}
 .doll.stage72[data-hour="0"]:before{filter:brightness(.95) sepia(.1)}
 .doll.stage72[data-hour="2"]:before{filter:sepia(.32) brightness(.8) saturate(1.25)}
 .doll.stage72[data-hour="3"]:before{filter:brightness(.56) saturate(.78);background-color:#365986;background-blend-mode:soft-light}
-.stage72 .seal72{display:flex;flex-direction:column;gap:3px;justify-content:center;z-index:1}
-.stage72 .seal72 svg{width:17px;height:17px}
-.stage72:not([data-order="0"]) .seal72{border-inline:2px solid #f7ce84}
-.stage72:is([data-order="2"],[data-order="3"]) .seal72{box-shadow:inset 0 0 0 3px var(--silk72),inset 0 0 0 4px #ebbd6c}
-.stage72[data-order="3"] .seal72{background:linear-gradient(45deg,#ae762a,transparent 52%,#ffdc80),var(--silk72)}
-.stage72[data-home="7"] .seal72:after{content:"✦ ✦ ✦";font:9px Georgia}
-.stage72 .seal72 svg{order:1}
 #main64[data-page74=estate] #actions button:not([data-suggest=yes],.row,:disabled){background:var(--surface);color:var(--glint140);border-color:var(--line72)}
 /* Both figures stand on the same ground plane and share the ambient light. */
 .stage72{--ambient163:brightness(.97) saturate(.93) sepia(.06);--ink163:#100e09;}
@@ -1304,8 +1289,6 @@ body:has(dialog[open]) :is(#weather,.air165,.chart):before,body:has(dialog[open]
 
 
 :is(.profile,.sheet71,.world90) .doll.stage72[data-home=""]{width:100%;height:auto;aspect-ratio:1.55}
-.stage72 .seal72{font-size:clamp(10px,3.8cqw,15px)}
-.stage72:is([data-rank="17"],[data-rank="22"],[data-rank="26"],[data-rank="27"],[data-rank="28"]) .seal72{font-size:clamp(9px,3.1cqw,12px)}
 .world90 .camp15{width:100%;aspect-ratio:1.55;background-size:var(--scale15);background-position:var(--point72)}
 .stage72 .pal163,.petArt.pal163{background-image:url(@@be02d2909e5cae1247a94ea302a15c4ac15a3f3dc9cd453099daef96e28f1264.webp@@);background-size:400% 200%;background-position:0 0}
 .pal163[data-pal="0"]{--span163:18%}
@@ -1319,7 +1302,6 @@ body:has(dialog[open]) :is(#weather,.air165,.chart):before,body:has(dialog[open]
 .doll.stage72 .pal163:before{inset:88% -6% -4% -15%;background:radial-gradient(ellipse,#0d100ced 9%,#0b0b0990 40%,transparent 70%)}
 .doll.stage72:has(.pal163) .pal163:after{left:6%;bottom:1%;width:92%;height:9%;background:radial-gradient(ellipse,#120e0ba6,transparent 70%)}
 html[data-race140] body dialog button[data-id=savePersonal]{color:#fff9e7!important;background:var(--high140)!important;border-color:var(--edge140)!important}
-.profile .identity strong .rank172{display:block;font:500 12px/1.35 system-ui;color:var(--glint140);margin-bottom:3px}
 
 .avatar70{width:52px}.intro70 .avatar70{width:56px}
 
@@ -1384,7 +1366,6 @@ button[data-wait130]{outline:2px solid var(--glint140);outline-offset:-3px;curso
 #main64 #actions .market170 button{display:block;flex:none;min-height:44px;padding:7px 9px;width:auto;color:var(--glint140);background:var(--base140);border:1px solid var(--line72)}
 #main64 #actions .market170 button:disabled,#main64 #actions .listing:disabled{display:flex;opacity:.78}
 #actions .profile .stage72{min-height:238px}
-#actions .profile .stage72 .seal72{display:none}
 #actions .profile .stage72 .pal163{left:24%}
 #main64 #actions .profile .stage72 .slot180{position:absolute;inset:auto;top:calc(9px + var(--pos180) * (var(--sz180) + 8px));--sz180:clamp(44px,14cqw,56px);width:var(--sz180);height:var(--sz180);min-height:0;padding:5px;display:grid;place-items:center;z-index:4;background:linear-gradient(#100d0b55,#100d0b99),var(--surface);border:1px solid var(--line72);border-radius:10px;box-shadow:inset 0 0 0 2px #110e0e88,0 2px 6px #0008;color:var(--glint140)}
 #main64 #actions .stage72 .slot180[data-side=left]{left:8px}
@@ -1422,31 +1403,22 @@ button[data-wait130]{outline:2px solid var(--glint140);outline-offset:-3px;curso
 #actions div.enhanced184{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border:1px solid var(--line72);border-left:3px solid var(--rare);border-radius:12px;text-align:left;overflow-wrap:anywhere}
 #actions .relic .art182{display:block;flex:none;width:56px}
 #actions .piece180 small.link183,#actions .relic small.link183{color:var(--glint140)}
-#actions .profile .identity{grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px}
-#actions .profile .identity strong{grid-column:2;grid-row:1}
-#actions .profile .identity .heroLevel{grid-column:3}
-#actions .profile .identity .wins{grid-row:2;margin-top:2px}
-.profile .identity .dragonTotal183{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.profile .identity .flag115{
- position:relative;grid-row:1;grid-column:1;align-self:start;margin-top:-12px;
+.herald133 .dragonTotal183{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.herald133 .flag115{
+ position:relative;grid-area:flag;align-self:start;margin-top:-10px;
  width:var(--width115);filter:drop-shadow(0 2px 2px #09060973);color:var(--glint140)
 }
-.profile .flag115 i{
+.herald133 .flag115 i{
  display:flex;align-items:center;flex-direction:column;padding:9px 0 14px;
  clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%);
  background:linear-gradient(90deg,#0007,transparent 19%,#fff1 35%,transparent 58%,#0002 77%,#0006),
  linear-gradient(180deg,#15090585,transparent 14%,#14090b42 75%,#08060970),var(--cloth115);
  box-shadow:inset 1px 0 var(--edge140),inset -1px 0 var(--edge140)
 }
-.profile .flag115 i:before{content:"";position:absolute;inset:0 4px 3px;border-inline:1px solid color-mix(in srgb,var(--edge140) 56%,transparent)}
-.profile .flag115 i:after{content:"";position:absolute;inset:0 0 1px;background:var(--edge140);clip-path:polygon(0 98%,50% 85%,100% 98%,100% 100%,50% 87%,0 100%)}
-.profile .flag115 svg{display:block;width:24px;height:22px}
-.profile .flag115 svg.score115{width:100%;height:24px;font-family:Georgia,serif;font-style:normal;font-weight:700;filter:drop-shadow(0 1px 1px #0009)}
-@media(max-width:370px){
- #actions .profile .identity{padding-inline:10px;column-gap:7px}
- #actions .profile .identity strong{font-size:18px}
- #actions .profile .identity .heroLevel{font-size:13px;padding-inline:6px}
-}
+.herald133 .flag115 i:before{content:"";position:absolute;inset:0 4px 3px;border-inline:1px solid color-mix(in srgb,var(--edge140) 56%,transparent)}
+.herald133 .flag115 i:after{content:"";position:absolute;inset:0 0 1px;background:var(--edge140);clip-path:polygon(0 98%,50% 85%,100% 98%,100% 100%,50% 87%,0 100%)}
+.herald133 .flag115 svg{display:block;width:24px;height:22px}
+.herald133 .flag115 svg.score115{width:100%;height:24px;font-family:Georgia,serif;font-style:normal;font-weight:700;filter:drop-shadow(0 1px 1px #0009)}
 .person16>.body190{position:absolute;display:block;inset:0;min-width:0;margin:0;padding:0;background-size:var(--width72) var(--height71);background-repeat:no-repeat}
 /* The painted silhouette includes equipment and wings. Leave both accessory rails clear. */
 .doll.stage72[data-hour="3"] .bearer166{filter:brightness(.85) saturate(.94)}
@@ -1532,12 +1504,6 @@ button[data-wait130]{outline:2px solid var(--glint140);outline-offset:-3px;curso
 #main64 #actions .fold116 .rechoose{width:100%;min-height:44px}
 /* The hero's level remains visible in the HUD. A single disclosure keeps
    item tiers, trophies, XP and the accessory list together. */
-#actions .profile .identity .flag115{width:44px;align-self:center;margin-top:-9px}
-#actions .profile .flag115 i{padding:10px 0 13px}
-#actions .profile .flag115 .score115{display:none}
-#actions .profile .identity strong{grid-column:2/-1}
-#main64 #actions .profile .identity{grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:9px 12px 10px}
-#main64 #actions .profile .identity .wins{margin:0;color:var(--glint140);font-size:13px}
 #main64 #actions .profile .equipped{padding:11px 6px 13px}
 #main64 #actions .profile .equipped small{display:block;font:500 12px/1.35 system-ui;letter-spacing:.03em;margin-bottom:4px;color:var(--muted)}
 #main64 #actions .profile .equipped b{display:block;font:600 clamp(14px,4vw,17px)/1.28 Georgia,serif;text-wrap:balance}
@@ -1612,16 +1578,20 @@ html[data-art72=yes] #main64 #path62 .quest62:before{display:none}
 #main64 #hub64 #menu button.row[data-suggest=yes]{order:-1;min-height:77px;box-shadow:inset 0 0 0 2px #0006,0 0 12px color-mix(in srgb,var(--edge140) 16%,transparent);border-color:var(--edge140)}
 #main64 #hub64 #menu button.row[data-suggest=yes] b{font-size:21px;color:var(--glint140)}
 #main64 #hub64 #menu button.row:is([data-suggest=yes],[data-span116=yes])>i{display:grid;place-items:center;width:28px;height:28px;background:color-mix(in srgb,var(--base140) 79%,transparent);border:1px solid var(--line72);color:var(--glint140);border-radius:50%;font:22px/1 Georgia;padding-bottom:3px}
-html[data-art72=yes] #hub64 #menu button.row:before{width:100%;min-height:0;aspect-ratio:1.58;opacity:.91;mask-image:none;transform:translateY(-50%);background-size:408% 428%;background-position:var(--tile72,99% 99%)}
+html[data-art72=yes] #hub64 #menu button.row:before{width:100%;min-height:0;aspect-ratio:1.58;opacity:var(--menu-alpha133);mask-image:none;transform:translateY(-50%);background-size:408% 428%;background-position:var(--tile72,99% 99%)}
 html[data-art72=yes] #hub64 #menu button.row[data-id=bazaar114]:before{background:var(--cities116) 1% 50%/205% 308% no-repeat;aspect-ratio:2.25;min-height:86px}
+html[data-art72=yes] #hub64 #menu button.row:is([data-id=clans132],[data-id=legacy132])::before{
+ background:url(@@0564849e4154e5db774dfd72b070b2810e984f1f6a885048dd0e36c2c2f9410d.webp@@) 98.5% 66%/206% 466% no-repeat;
+ aspect-ratio:1.96;min-height:100%
+}
 html[data-art72=yes] #hub64 #menu button.row[data-id=wild]:before{background:var(--cities116) 99% 99%/205% 308% no-repeat;aspect-ratio:2.25;min-height:86px}
 html[data-art72=yes] #hub64 #menu button.row:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--base140),color-mix(in srgb,var(--base140) 79%,transparent) 40%,transparent 100%)}
-html[data-art72=yes] #hub64 #menu button.row:is([data-suggest=yes],[data-span116=yes]):after{background:linear-gradient(90deg,var(--base140) 1%,color-mix(in srgb,var(--mid140) 86%,transparent) 26%,transparent 92%)}
+html[data-art72=yes] #hub64 #menu button.row:is([data-suggest=yes],[data-span116=yes]):after{background:linear-gradient(90deg,var(--menu-low133) 1%,var(--menu-mid133) 26%,transparent 92%)}
 #main64 #local:not(:empty){font-size:13px;color:var(--glint140);line-height:1.4}
 #main64 #hub64 .hand64{border-radius:10px;background:color-mix(in srgb,var(--base140) 85%,transparent)}
 #main64 #time{margin-top:14px}
 html[data-art72=yes] #hub64 #menu button.row:is([data-id=wagon],[data-id=forge],[data-id=banking],[data-id=trade])::before{background-size:206% 310%;background-position:var(--art74);aspect-ratio:1.5}
-html[data-art72=yes] #hub64 #menu button.row:not([data-suggest=yes],[data-span116=yes]):after{background:linear-gradient(0deg,var(--base140),color-mix(in srgb,var(--base140) 79%,transparent) 35%,#070c1342 78%,transparent)}
+html[data-art72=yes] #hub64 #menu button.row:not([data-suggest=yes],[data-span116=yes]):after{background:linear-gradient(0deg,var(--menu-low133),var(--menu-low133) 35%,#070c1342 78%,transparent)}
 html[data-art72=yes] #hub64 #menu button.row>span{text-shadow:0 1px 3px #000,0 0 6px #000}
 #main64 #hub64 #menu button.row:not([data-suggest=yes],[data-span116=yes]){min-height:90px}
 html[data-art72=yes][data-zone116] #main64[data-page74=wild] #actions>button[data-id=forest]:not([hidden]){grid-column:1/-1}
@@ -1640,35 +1610,8 @@ html[data-zone116] #time small{text-shadow:0 1px 4px #030812}
 #main64 #hub64 #menu button.row:not([data-suggest=yes],[data-span116=yes])>span{font-size:13px}
 @media(max-width:359px){#main64 #hub64 #menu button.row{padding:9px}#main64 #hub64 #menu button.row small{font-size:12.5px}}
 @media(min-width:590px){#main64 #hub64 #menu button.row:not([data-suggest=yes],[data-span116=yes]){min-height:102px}#main64 #hub64 #menu button.row{padding:14px 18px}}
-/* Keep foregrounds opaque and the scenery continuous through plain panels.
-   Illustrations, map pins, active controls and encounters keep their own paint. */
-html[data-art72=yes] #main64 {
- --glass116:linear-gradient(125deg,color-mix(in srgb,var(--mid140) 60%,transparent),color-mix(in srgb,var(--base140) 72%,transparent));
- --shade116:color-mix(in srgb,var(--base140) 56%,transparent);
- --edge116:color-mix(in srgb,var(--edge140) 42%,transparent);
- --surface:var(--glass116)
-}
-html[data-art72=yes] #main64 #hub64 .hand64,
-html[data-art72=yes] #main64[data-plaza=yes] #path62 .quest62,
-html[data-art72=yes] #main64 :is(#crew,#actions) :is(.activity113,.domain113,.smithy,.plan,.age65,.market170,.fold116,.taproom,.stores>span),
-html[data-art72=yes] #main64 :is(#trailTip,#notice:not(.duel),#folk .social,#folk .favor,#residents details,#market59 details,#festival details,#family56 details,#wagon58 details),
-html[data-art72=yes] #main64 #actions :is(.identity70,.listing:not(.sealed),.stay74,.innChoice),
-html[data-art72=yes] #main64 #innTabs74:not([hidden]){
- background:var(--glass116);text-shadow:0 1px 3px #0009
-}
-html[data-art72=yes] #main64 #actions .profile{background:linear-gradient(120deg,color-mix(in srgb,var(--mid140) 73%,transparent),color-mix(in srgb,var(--base140) 78%,transparent))}
-html[data-art72=yes] #main64 #actions .profile .equipped,
-html[data-art72=yes] #main64 #innTabs74 button[aria-pressed=false]{background:color-mix(in srgb,var(--base140) 28%,transparent)}
-html[data-art72=yes] #main64 #actions>.line,
-html[data-art72=yes] #main64 #actions>.tip{background:var(--shade116)}
-html[data-art72=yes] #main64:not(:has(#notice.duel)) :is(#actions,#crew)>button:enabled:not(.on,.row,.head61,.slot180,.listing,.familiar,.identity70,.stay74,.innChoice,[aria-pressed=true],[data-suggest=yes],[data-id=work],[data-id=claimAll]),
-html[data-art72=yes] #main64 #crew section button:enabled:not(.on,[aria-pressed=true],[data-suggest=yes]),
-html[data-art72=yes] #main64 #folk .meet button:not(.on),
-html[data-art72=yes] #main64 :is(#residents,#market59,#festival,#family56,#wagon58) button:not(.on,.head61,[aria-pressed=true],[data-suggest=yes]):enabled{
- background:var(--glass116);text-shadow:0 1px 3px #000a
-}
 html[data-art72=yes] #main64 #path62 button.quest62[data-suggest=yes]{border-color:var(--edge140);box-shadow:inset 3px 0 var(--edge140)}
-html[data-art72=yes] #main64 #hub64 .hand64 {border-color:var(--edge116);box-shadow:inset 0 1px #fff1}
+html[data-art72=yes] #main64 #hub64 .hand64 {border-color:var(--line72);box-shadow:inset 0 1px #fff1}
 html[data-art72=yes] #actions .profile .stage72 .spark15{display:none}
 html[data-art72=yes] #main64 #folk .folks{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2.5vw,16px);margin:12px 0 0
@@ -1722,7 +1665,6 @@ html[data-art72=yes] #main64 #folk .folks button{
 #actions .profile .doll.stage72[data-home]:before{
  inset:0;transform:none;aspect-ratio:auto;height:100%;width:100%;background-position:var(--point72);background-size:var(--scale15)
 }
-.stage72 .seal72[style]{width:clamp(36px,calc(14px + var(--digits118) * 8px),100px);font-size:clamp(9px,calc(18px - var(--digits118) * 1px),15px)}
 #tabletop[data-screen=road15] .project118{padding:12px;border:1px solid var(--edge140);border-radius:12px;background:#0002}
 #tabletop[data-screen=road15] .project118 b{color:var(--glint140)}
 #tabletop .campStory161 :is(small,b){display:block;padding:6px 3px;text-align:left;line-height:1.35}
@@ -2269,6 +2211,87 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
  #main64 #actions .districtNav132 button{padding:7px;gap:6px;font-size:14px}
  #main64 #actions .districtNav132 svg{width:18px;height:18px}
 }
+
+/* A single header is shared by Hero, the account sheet and the world profile. */
+#main64 #actions .profile .herald133,#net67 .herald133{
+ display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"flag name" "flag clan" "flag meta";
+ align-items:center;justify-content:start;gap:4px 12px;padding:10px 13px 11px;text-align:left;min-width:0;
+ font:500 14px/1.28 system-ui;letter-spacing:normal;overflow-wrap:anywhere}
+#net67 .herald133{border:1px solid var(--line72);border-radius:12px;margin:8px 0 10px}
+#net67 .personName133{display:block;font:600 20px/1.2 Georgia;color:var(--glint140);overflow-wrap:anywhere;text-align:center}
+.herald133 .name133{grid-area:name;display:flex;align-items:baseline;gap:2px 8px;flex-wrap:wrap;min-width:0}
+.herald133 .name133 strong{font:600 clamp(18px,4.9vw,22px)/1.15 Georgia,serif;color:var(--glint140);text-wrap:balance}
+.herald133 .name133 .level133{font:500 13px/1.25 system-ui;white-space:nowrap;color:var(--muted);margin-left:auto}
+.herald133 .clan133{grid-area:clan;display:flex;align-items:center;gap:5px;min-width:0;color:var(--edge140)}
+.herald133 .clan133 svg{width:16px;height:17px;flex:none}
+.herald133 .clan133 span{font:600 14px/1.3 system-ui;color:var(--glint140);min-width:0}
+#main64 .profile .herald133 .goal133,#net67 .herald133 .goal133{grid-area:meta;display:block;margin:0;padding:0;color:var(--muted);font:500 13px/1.35 system-ui}
+.herald133 .flag115 i{position:relative;color:#ffedc0}
+.herald133 .flag115 i svg{flex:none;margin:0;padding:0;border:0;background:none}
+#net67 .herald133 .flag115{margin-bottom:0}
+@media(max-width:350px){
+ #main64 #actions .profile .herald133,#net67 .herald133{column-gap:8px;padding-inline:9px}
+ .herald133 .name133 .level133{margin-left:0}
+}
+/* One alpha for every palette. Only painted surfaces are translucent.
+   Recompute these colors inside the character selector, which previews another race. */
+:root,html[data-race140],#create70[data-race140]{
+ --menu-alpha133:76%;
+ --menu-low133:color-mix(in srgb,var(--base140) var(--menu-alpha133),transparent);
+ --menu-mid133:color-mix(in srgb,var(--mid140) var(--menu-alpha133),transparent);
+ --menu-high133:color-mix(in srgb,var(--high140) var(--menu-alpha133),transparent);
+ --menu133:linear-gradient(125deg,var(--menu-mid133),var(--menu-low133));
+ --selected133:linear-gradient(125deg,var(--menu-high133),var(--menu-mid133));
+ --surface:var(--menu133)
+}
+/* Older race, room and rank rules use ID-specific and important backgrounds.
+   Own just the menu paint here, without changing their layout or illustration layers. */
+@layer menus133{
+ header,footer,dialog{background:var(--menu133)!important}
+ header,footer{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ dialog::backdrop{background:rgba(4,10,15,.54)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+ #main64 :is(#sections119,#innTabs74),header :is(#ask119,#gear){background:transparent!important}
+ :where(#main64 :is(#actions,#crew,#hub64,#folk,#festival,#market59,#wagon58,#family56,#residents) :is(
+  .profile,.age65,.activity113,.domain113,.landScene,.nextHome127,.inventory127,.village127,
+  .market170,.smithy,.plan,.hand64,.fold116,.taproom,.barnPanel,.bond61,.starCard,
+  .cups13,.enhanced184,.social,.favor,.line,.tip,.pubCard,.stores>span,details),
+ #main64 :is(#crew section,#notice:not(.duel),#secretCard:not(:empty),#roadCard:not(:empty),#trailTip),
+ #main64 :is(#actions,#crew,#hub64,#path62,#sections119,#innTabs74,#festival,#market59,#wagon58,#family56,#residents,#folk) button:not(
+  .plain,.pin,.mapPin,.slot180,.author70,.name90,.roadPin121,.link,#actions .chart button,
+  #main64:has(#notice.duel) #actions>button),
+ #main64 :is(#chat70,#near67),
+ dialog button:not(.plain,.back74,.minor70,.muted119,.name90,.author70,.roadPin121,.pin,
+  #askOnline119,#leave67,#guideClose119,[data-id=tableClose],.pairGrid *,.hobbyGrid *,.runeGrid *,#guideBody119 *),
+ dialog :is(input:not([type=checkbox],[type=radio],[type=range]),textarea),
+ #net67 :is(.herald133,.stream70 section,.world90 section,.world90 details,.exchange113,.town121,.block121,.empty121,.banner121,.stats121,.moon126,.notify71),
+ #main64 .quest62,#inbox71,#create70 .intro70,#tabletop details,#guideBody119 details,#handbook119 .guideHead119){
+  background:var(--menu133)!important
+ }
+ /* Keep unpainted wrappers clear and don't darken a header twice. */
+ #main64 .profile :is(.identity,.equipped),#main64 .district132 .village127,
+ #main64 .profile .equipped>div,#main64 .overview112 .facts131,#main64 .overview112 .facts131 .line,
+ #main64 #actions .market170 details,#main64 #actions .fold116 details,
+ #net67 .world90 .roadMap121 section{background:transparent!important}
+ #main64 :is(#sections119,#innTabs74) button,
+ #main64 :is(#sections119,#innTabs74){border-color:var(--line72)}
+ #main64 :is(#sections119,#innTabs74):not([data-homes127]:not([data-homes127=""])){
+  border:0!important;padding:0!important;gap:6px!important;box-shadow:none!important
+ }
+ :is(#main64,dialog) button:not(.pin,.mapPin,.roadPin121,.chart button,.slot180,.pairGrid *,.hobbyGrid *,.runeGrid *,
+  #main64:has(#notice.duel) #actions>button):is(.on,.primary121,[aria-pressed=true],[aria-selected=true],[aria-current=page],[data-suggest=yes],[data-id=savePersonal]),
+ #net67 #body67 .tabs114 button[aria-current],#net67 .talk70 button,
+ #main64 #actions>button:is([data-id=work],[data-id=claimAll]):enabled,
+ #personal button:first-of-type,#main64 #crew :is(.active57,.ready60,.reports60){
+  background:var(--selected133)!important;color:var(--glint140)!important;border-color:var(--edge140)!important;
+  box-shadow:inset 0 0 0 1px var(--line72)
+ }
+ #main64 #actions>button:is([data-id=work],[data-id=claimAll]):enabled small{color:var(--glint140)}
+ #main64 #actions>button.on:not([data-id=attack]),#net67 .talk70 button,dialog button.on{color:var(--glint140)!important}
+ #main64 :is(.row,.taproom,.listing,.identity70,.domain113,.market170,#sections119 button),dialog{ text-shadow:0 1px 3px #0006 }
+ /* Native popups must remain readable in browsers rendering options on white. */
+ dialog select{background-color:var(--menu-low133)!important}
+ dialog option{background:var(--base140);color:var(--text)}
+}
 </style>
 
 <svg id="silhouettes125" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -2280,7 +2303,7 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.32.0</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.33.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2334,7 +2357,7 @@ function commands79(only){
  }
  return map
 }
-function unpack79(data){
+function unpack79(data,keepTabs=true){
  const v=data.view
  if(s.place==='market'&&data.state.place==='bag'&&v.trail.at(-1)?.accessories127)opened116.set('gear',true)
  s=data.state
@@ -2343,6 +2366,14 @@ function unpack79(data){
  restorePets162()
  ranks110()
  for(const key of ['fields','personal','tabletop','create70'])if($(key).open)$(key).close()
+ // Tabs and scroll offsets belong to the local view. Match only the shared
+ // route prefix after a server refresh, never transfer game state or commands.
+ if(keepTabs)for(let i=0;i<v.trail.length;i++){
+  const prev=trail[i],next=v.trail[i]
+  if(!prev||prev.place!==next.place||prev.room!==next.room)break
+  if(prev.section133)next.section133=prev.section133
+  next.y=prev.y;next.roomY=prev.roomY
+ }
  trail.splice(0,trail.length,...v.trail)
  ;({navGroup,editingPath,open78,log60,expanded60,target,visiting,reply,playing,rumorIndex,gateOpen,clanOpen,affairOpen66,projectOpen64,bookOpen64,tavern74,office74,innZone74,bagPage77,openBed,richSeed,barnOpen,priceOrigin,pricesOpen,priceHere,wagonOpen,wagonTarget,wagonQty,wagonGuard,wagonOrigin,pubExpanded,ledger60,festOpen,confirm55,familyOpen,naming,draft56,residentPage,residentIndex,wrong54,journal,table79,editor79}=v)
  render()
@@ -4369,10 +4400,14 @@ function drawMap(){
  if(s.clanName&&s.fort)info.innerHTML+='<small>◆ '+territory(chosen?target:s.zone)+'</small>'
  if(hasPen(4))info.innerHTML+='<small>♞ '+mountName(0)+' · +1 '+t('ticket')+(hasPen(5)?' · '+mountName(1)+' +7 ⬡':s.rides<5?' · '+s.rides+'/5':'')+'</small>'
  if(s.load&&chosen&&target!==s.load.from)info.innerHTML+='<p>'+ui74('cargo')+' · '+t('crate'+s.load.from)+' · '+quote(s.load,target)+'</p>'
- let start=document.createElement('button');start.className='on';start.dataset.id='depart';if(chosen&&have&&!s.tipsOff)start.dataset.suggest='yes';start.textContent=chosen?t('leave')+' → '+t('n'+target):t('square');start.hidden=start.disabled=chosen&&!have
+ box.append(info);actions.append(box)
+ if(!chosen||!have)return
+ const start=document.createElement('button')
+ start.className='on';start.dataset.id='depart'
+ if(!s.tipsOff)start.dataset.suggest='yes'
+ start.textContent=t('leave')+' → '+t('n'+target)
  start.onclick=()=>{
  if(moving||s.place!=='travel'||s.e||s.dead||start.disabled||target!==routeTarget)return
- if(!chosen)return openPage('square')
  clock();if(!s.tickets&&!s.turns&&!freeRoad78())return render()
  const to=target;moving=true;start.disabled=true;start.textContent=t('enroute')
  const arrive=()=>{if(!moving)return;moving=false;document.documentElement.dataset.sailing='';if(freeRoad78())s.freeRoad78=s.k;else if(s.tickets)s.tickets--;else s.turns--;if(hasPen(4))s.rides=Math.min(5,s.rides+1);s.zone=to;rollRoad();if(!s.visited.includes(to))s.visited.push(to);openPage('square')}
@@ -4382,7 +4417,7 @@ function drawMap(){
  pad.querySelector('animateMotion')?.beginElement?.()
  setTimeout(arrive,900)
  }
- if(chosen&&info.children[2]?.after)info.children[2].after(start);else info.append(start);box.append(info);actions.append(box)
+ if(info.children[2]?.after)info.children[2].after(start);else info.append(start)
 }
 const descriptions={square:['На площади шумят торговцы. Из таверны доносится смех, а глашатай объявляет новый конкурс.','На площі гомонять торговці. З таверни чути сміх, а глашатай оголошує конкурс.','Merchants crowd the square. Laughter spills from the tavern.','Na placu gwar kupców.','Händler beleben den Platz.'],tavern:['Восстанови здоровье и ману. В разделе «Разговоры» тебя ждут горожане.','Віднови здоров’я й ману. У «Розмовах» на тебе чекають містяни.','Restore health and mana. Meet the locals in Stories.','Odzyskaj zdrowie i manę. Mieszkańcy czekają w zakładce Rozmowy.','Erhole dich und triff die Stadtbewohner unter Gespräche.'],wild:['За воротами начинаются лесные тропы и опасные приключения.','За воротами починаються лісові стежки та пригоди.','Forest trails and adventures await beyond the gates.','Za bramą czekają przygody.','Hinter dem Tor warten Abenteuer.'],market:['Торговцы предлагают оружие, броню и зелья.','Торговці пропонують зброю, броню та зілля.','Merchants offer weapons, armor and potions.','Kupcy oferują broń i mikstury.','Händler bieten Waffen und Tränke.'],forge:['У горна звенит молот. Здесь можно освоить ремесло.','Біля горна дзвенить молот. Тут можна освоїти ремесло.','A hammer rings at the forge. Learn the trade here.','W kuźni dźwięczy młot.','In der Schmiede klingt der Hammer.'],estate:['Здесь находятся ваши владения и хозяйство.','Тут розташовані ваші володіння та господарство.','Manage your property and farm here.','Zarządzaj posiadłością.','Verwalte deinen Besitz.'],travel:['Выберите направление путешествия.','Оберіть напрямок подорожі.','Choose your destination.','Wybierz cel podróży.','Wähle dein Reiseziel.']};
 for(let line of `hero|Герой|Герой|Hero|Bohater|Held
@@ -4472,10 +4507,26 @@ function enterRoom68(room){
 function backTo68(){
  return s.room==='legacy132'?'square':s.room?s.place:trail.at(-1)?.place||(!started()&&['market','forge','tasks'].includes(s.place)?'square':parents[s.place]||'square')
 }
+function selectTab133(id){
+ if(id&&id!=='lands')Array.from($('sections119').children).find(el=>el.dataset.show119===id)?.onclick()
+}
+function marketRow133(label,section='main'){
+ row('market',label)
+ const link=actions.lastChild,follow=link.onclick
+ link.onclick=()=>{
+  if(s.place==='market'||moving||s.e||s.dead||!Array.from(actions.children).includes(link))return
+  follow()
+  if(s.place==='market')selectTab133(section)
+ }
+}
 function followPage(page,destination=null){
  if(moving||s.e||s.dead)return
  if(page!=='square'&&page!==s.place){
  trail.push({place:s.place,room:s.room,pane74:tavern74,roomY:roomY68,target,y:window.scrollY||0})
+ const step=trail.at(-1)
+ if(s.place==='bag')step.bag77=bagPage77
+ const tab=$('sections119')?.querySelector?.('button[aria-pressed=true]')?.dataset.show119
+ if(tab)step.section133=tab
  if(trail.length>12)trail.shift()
  }
  if(page==='travel')target=destination
@@ -4489,7 +4540,8 @@ function previousPage(){
  if(!prev)return openPage(dest)
  go(prev.place);s.room=prev.room;if(prev.place==='tavern')tavern74=prev.pane74||'';roomY68=prev.roomY||0
  if(prev.place==='travel')target=prev.target??null
- render();scrollTo(0,prev.y)
+ if(prev.place==='bag'&&prev.bag77)bagPage77=prev.bag77
+ render();selectTab133(prev.section133);scrollTo(0,prev.y)
 }
 function routeRow(index){
  if(!s.tickets&&!s.turns&&!freeRoad78()){restLink();return}
@@ -4523,10 +4575,13 @@ function refillHint(){
  return o?o.label+' · +'+drinkPower(5,o.lv)+' '+t('turns')+' · '+o.price+' ⬡':''
 }
 const restLabel67=()=>{
+ if(['wild','yard'].includes(s.place)&&Array.from(actions.children).some(el=>el.dataset.id==='royal')){
+  return (s.h<max()?ui74('heal')+' · '+basicPrice169()+' ⬡':t('pastime'))+' · '+ui74('stories')
+ }
  const cheap=s.h<max()&&s.g<5
  const cost=cheap?basicPrice169():5
  const effect=cheap?'+'+Math.min(max()-s.h,s.zone?25:35)+' HP':'HP + MP'
- return words('Отдохнуть','Відпочити','Rest','Odpocznij','Ausruhen')+' · '+effect+' · '+cost+' ⬡'
+ return effect+' · '+cost+' ⬡'
 }
 function restLink(){
  const hint=refillHint()
@@ -5599,7 +5654,7 @@ function petText(i){
 const petIcon=i=>art?'<i class="petArt pal163" data-pal="'+petView163[i]+'"></i>':''
 function pets(){
  if(!s.beacons&&storyPet163()==null)return
- actions.insertAdjacentHTML('beforeend',heading('petList'))
+ if(typeof HTMLDetailsElement==='undefined'||panel.hidden||!panel.children.length)actions.insertAdjacentHTML('beforeend',heading('petList'))
  const grade=petGrade118(),nextGrade=rarityWins118[grade+1]
  const rare=extraPets118.find(([k,id])=>k>s.k&&!petOpen163(id))
  const info=document.createElement('small')
@@ -6083,9 +6138,10 @@ function crest(mark,hue){
 }
 const rival=z=>(s.day+z)%3
 const siegeGoal=z=>8+rival(z)-s.fort
-const held=z=>!!s.clanName&&s.fort>0&&s.holds[z]>=s.day
+// The map may open before a legacy fort with missing arrays has been restored.
+const held=z=>!!s.clanName&&s.fort>0&&s.holds?.[z]>=s.day
 function territory(z){
- return held(z)?t('clanOwned')+' · '+pubText('clanName',24)+' · +'+clanPay()+' ⬡ · '+t(s.holds[z]===s.day?'holdToday':'holdTomorrow'):t('clanWar')+' · '+t('clanRivals').split(',')[rival(z)]+' · '+s.sieges[z]+'/'+siegeGoal(z)
+ return held(z)?t('clanOwned')+' · '+pubText('clanName',24)+' · +'+clanPay()+' ⬡ · '+t(s.holds[z]===s.day?'holdToday':'holdTomorrow'):t('clanWar')+' · '+t('clanRivals').split(',')[rival(z)]+' · '+(s.sieges?.[z]??0)+'/'+siegeGoal(z)
 }
 function clanCredit(amount,battle=false){
  if(!s.clanName)return
@@ -6168,6 +6224,11 @@ function guildJob117(i){
  }else step((i===3?u('Продати фібулу','Sell brooch'):title)+' +'+(pay+(i===3?3:5))+' ⬡',()=>finish(pay+(i===3?3:5)))
 }
 // Identical shortcuts use a single server view. They are never campaign moves.
+// A personal fort's saved name is unrelated to online clan membership.
+let heroClanChanged133=null,lookupHeroClan133=null
+function heroClan133(){
+ return guard79?lookupHeroClan133?.():null
+}
 let societyEntry127=null,partner127=false
 const verifiedSociety127=()=>typeof server127==='function'?server127():!!guard79||typeof get79==='function'
 function societyLink127(root,tab,label){
@@ -6835,6 +6896,12 @@ function construction118(a,add,act,note){
   if(s.road15===a&&raiseHome127(p))a.reply=s.detail
  })
 }
+function blessingHint133(){
+ const world=settlementView118().world
+ return world===1?en172('Світанок · збір +2','Dawn · harvest +2'):
+  world===2?en172('Зорі · ціна +1 ⬡','Stars · price +1 ⬡'):
+  en172('Обери благословення в «Землі й піддані → Управління».','Choose a blessing in Lands and subjects → Council.')
+}
 function estateCard127(){
  const p=homePlan127(),u=en172
  const root=put65(actions,'section','')
@@ -6846,7 +6913,7 @@ function estateCard127(){
  }
  if(!p){
   put65(root,'b',homeStep127(p))
-  put65(root,'small',u('Обери благословення в «Землі й піддані».','Choose a blessing in your settlement.'))
+  put65(root,'small',blessingHint133())
   return
  }
  put65(root,'b',u('Далі · ','Next · ')+p.name)
@@ -6933,7 +7000,7 @@ function settlement118(parent,add,act,note,slot=()=>{}){
  if(tier===29||tier>=10&&active)slot('council')
  if(tier===29){
   if(!world){
-   note(u('Обери постійне благословення для особистого поселення. Власний світ для інших гравців можна створити на карті.','Choose a permanent blessing for this settlement. Open the atlas to create a shared world.'))
+   note(u('Обери постійне благословення для цього поселення. Спільний світ можна створити в розділі «Держава».','Choose a permanent blessing for this settlement. Create a shared world under Realm.'))
    order('Dawn',u('Світанок · +2 до збору','Dawn · +2 per harvest'),{world:1})
    order('Stars',u('Зорі · +1 ⬡ за одиницю товару','Stars · +1 ⬡ per unit sold'),{world:2})
   }else note(world===1?u('Світанок · збір +2','Dawn · harvest +2'):u('Зорі · ціна +1 ⬡','Stars · price +1 ⬡'))
@@ -6966,7 +7033,7 @@ function settlement118(parent,add,act,note,slot=()=>{}){
   const [limit,ua,en]=districts118[tier+1]
   note(u('Далі · ','Next · ')+u(ua,en)+u(' · місць ',' · capacity ')+limit)
  }
- act('VillageBack',u('‹ До житла','‹ Back to residence'),()=>{a.page='camp';a.reply=''})
+ act('VillageBack',u('‹ До пригод і новин','‹ Back to quests and news'),()=>{a.page='camp';a.reply=''})
 }
 
 function home167(){
@@ -7151,7 +7218,7 @@ function journey15(){
    if(a.decision)add('small',a.decision,null,null,d)
   }
  }
- act('exit',en172('‹ До журналу','‹ Back to journal'),()=>{a.page='';a.reply=''})
+ act('exit',s.place==='estate'?en172('‹ До володінь','‹ Back to estate'):en172('‹ До журналу','‹ Back to journal'),()=>{a.page='';a.reply=''})
  saveRoads()
 }
 
@@ -7618,8 +7685,8 @@ function path62(){
  if(s.beacons>=5){
   const goal=rankGoal75()
   a.className+=' road75'
-  a.innerHTML=(art?icon('level'):'')+'<span><b>'+goal.title+'</b><span>'+goal.progress+' · '+goal.step+'</span></span><i>›</i>'
- }else a.innerHTML=flames62()+'<span><small>'+text62('log')+' ›</small><b>'+t('saga')+' · '+s.beacons+'/5</b><span>'+chapterAction()+'</span></span>'
+  a.innerHTML=(art?icon('level'):'')+'<span><em>'+text62('log')+'</em><b>'+goal.title+'</b><span>'+goal.progress+' · '+goal.step+'</span></span><i>›</i>'
+ }else a.innerHTML=flames62()+'<span><em>'+text62('log')+'</em><b>'+t('saga')+' · '+s.beacons+'/5</b><span>'+chapterAction()+'</span></span>'
  a.onclick=()=>{if(root.firstChild===a&&s.place==='square')followPage('tasks')}
  root.append(a)
  payout(root)
@@ -7791,7 +7858,7 @@ function innStory62(){
  box.append(story)
  }
  actions.append(box)
- if(awake62()&&!already62())row('market',text62('trade'))
+ if(awake62()&&!already62())marketRow133(text62('trade'),'trade')
  else if(!awake62())row('saga',chapterAction())
 }
 function trade62(){
@@ -8469,7 +8536,7 @@ function hub64(){
    // Only the clan screen exposes the legacy route. It is still replayed by the server.
    const route=create(host,'button','')
    route.dataset.id='legacy132';route.style.display='none';route.onclick=enterLegacy132
-  }else entry(townList,'legacy132',shortText(s.clanName,24)||t('clanStart'),t('clans132'),enterLegacy132)
+  }else entry(townList,'legacy132',shortText(s.clanName,24)||t('clanStart'),t('legacy132'),enterLegacy132)
  }
  if(access64('wagon')&&$('wagon58').hidden)entry(townList,'wagon',s.wagonTrip?ui74('route'):ui74('wagon'),cv('title'),openWagon68)
  if(!verifiedSociety127()&&access64('locals')&&(isMarried()||s.children.length)&&suggest?.key!=='hero')entry(outside,'hero',t('hero'),ft('family'),openFamily68)
@@ -8623,12 +8690,11 @@ function bearer166(r,sex,rank,job,armor,sword,lineage){
 }
 function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet,tier,wins=milestones[rank],lineage){
  if(!art)return ''
- const style=look15(r,rank,home,tier,lineage)+';--silk72:'+silk123(r,lineage)
+ const style=look15(r,rank,home,tier,lineage)
  const race=lineageFor121(r,lineage)
  const label=(race?raceName121(r,race.id,sex)+' · ':'')+heroTitle122(wins,sex)+' · '+gearName('a',armor,r,rank,job,lineage)+' · '+gearName('w',sword,r,rank,job,lineage)
  const friend=Number.isInteger(pet)&&pals163[pet]?'<i class="companion162 pal163" data-pal="'+pet+'" aria-hidden="true"></i>':''
- const score=roman115(safeCount(wins)),crest=icon(['level','turn','evaded'][job])
- return '<div class="doll stage72"'+(race?' data-lineage121="'+race.id+'"':'')+' data-sky="'+climate()+'" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-order="'+Math.min(3,Math.floor(rank/7))+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i><i class="seal72" style="--digits118:'+score.length+'" aria-hidden="true">'+crest+score+'</i>'+astral130(wins,r,lineage)+friend+bearer166(r,sex,rank,job,armor,sword,lineage)+'<i class="light165" aria-hidden="true"></i></div>'
+ return '<div class="doll stage72"'+(race?' data-lineage121="'+race.id+'"':'')+' data-sky="'+climate()+'" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i>'+astral130(wins,r,lineage)+friend+bearer166(r,sex,rank,job,armor,sword,lineage)+'<i class="light165" aria-hidden="true"></i></div>'
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -9330,16 +9396,51 @@ function roman115(n){
   ['','X','XX','XXX','XL','L','LX','LXX','LXXX','XC'][Math.floor(n/10)%10]+
   ['','I','II','III','IV','V','VI','VII','VIII','IX'][n%10]
 }
-function dragonFlag115(){
- const count=safeCount(s.k),value=roman115(count)
+function pennantNumber133(count){
+ if(count<4000)return roman115(count)
+ // A bar multiplies a group by 1,000. Never add zeros between groups.
+ let text='',bars=''
+ while(count){
+  const part=count%1000
+  if(part)text=roman115(part).split('').map(ch=>ch+bars).join('')+text
+  count=Math.floor(count/1000)
+  bars+='\u0305'
+ }
+ return text
+}
+function dragonFlag115(wins=s.k,race=s.r,lineage){
+ const count=safeCount(wins),value=pennantNumber133(count)
+ const digits=value.replace(/\u0305/g,'').length
  const label=words('Повержено драконов','Здолано драконів','Dragons defeated','Pokonane smoki','Besiegte Drachen')+' · '+count
- const size=value.length<=3?19:value.length<=5?16:value.length<=7?14:12
- const width=value.length<=3?54:value.length<=5?64:value.length<=7?72:80
- const fit=value.length>3?' textLength="'+Math.min(width-16,Math.round(size*(value.length*.72-(value.match(/I/g)||[]).length*.32)))+'" lengthAdjust="spacingAndGlyphs"':''
- return '<div class="flag115" title="'+label+'" style="--cloth115:'+silks14[s.r]+';--width115:'+width+'px">'+
+ const size=digits<=3?19:digits<=5?16:digits<=7?14:12
+ const width=digits<=3?54:digits<=5?64:digits<=7?74:Math.min(102,18+digits*8)
+ const fit=digits>3?' textLength="'+Math.min(width-14,Math.round(size*(digits*.76-(value.match(/I/g)||[]).length*.37)))+'" lengthAdjust="spacingAndGlyphs"':''
+ return '<div class="flag115" title="'+label+'" style="--cloth115:'+(silk123(race,lineage)||silks14[0])+';--width115:'+width+'px">'+
   '<b class="dragonTotal183">'+label+'</b>'+
   '<i aria-hidden="true"><svg viewBox="0 0 32 29" fill="currentColor" fill-rule="evenodd"><path d="M16 4L20 8Q26 5 28 0Q29 7 24 11L32 8L26 17L28 18L21 21L20 26L16 29L12 26L11 21L4 18L6 17L0 8L8 11Q3 7 4 0Q6 5 12 8ZM8 13L14 15L14 18L10 17ZM24 13L18 15L18 18L22 17ZM13 22L15 23V25L13 24ZM19 22L17 23V25L19 24Z"/></svg>'+
   '<svg class="score115" viewBox="0 0 '+width+' 24"><text x="50%" y="18" fill="currentColor" text-anchor="middle" font-size="'+size+'"'+fit+'>'+value+'</text></svg></i></div>'
+}
+function dragonWord133(n){
+ if(n%100>=11&&n%100<=14)return 'драконів'
+ return n%10===1?'дракон':n%10>=2&&n%10<=4?'дракони':'драконів'
+}
+function clanText133(clan){
+ if(clan===null)return words('Без клана','Без клану','No clan','Bez klanu','Kein Clan')
+ return words('Клан','Клан','Clan','Klan','Clan')+' · '+(shortText(clan,22)||'—')
+}
+function herald133(a,clan,caption){
+ const wins=safeCount(a.wins),level=safeCount(a.level),title=heroTitle122(wins,a.sex)
+ const badge=dragonFlag115(wins,a.race,a.lineage121)
+ const label=clanText133(clan).replaceAll('&','&amp;')
+ return '<div class="identity herald133">'+badge+
+  '<div class="name133"><strong>'+(wins>=1000?'<span class="crown122">♛ </span>':'')+title+'</strong>'+
+  '<span class="level133">'+t('level')+' '+level+'</span></div>'+
+  '<div class="clan133">'+icon('clans132')+'<span>'+label+'</span></div>'+
+  '<small class="goal133">'+caption+'</small></div>'
+}
+heroClanChanged133=clan=>{
+ const current=actions.querySelector?.('.profile .clan133 span')
+ if(current&&s.place==='hero')current.textContent=clanText133(clan)
 }
 // Visual sections leave the original action order intact for online replay.
 function group119(start,name){
@@ -9350,9 +9451,9 @@ function hero(){
  const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]||sky122.find(row=>row[0]>s.k)?.[0]
  const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,profileHome116(),petView163[activePet163()],homeTier118(),s.k,s.lineage121)
  const equipment=['w','a'].map(k=>'<div><small>'+t(k==='w'?'weapon':'suit')+'</small><b>'+gearName(k,dressed(k))+'</b></div>').join('')
- const job=+L.value===1&&s.sex70===1?['Воїнка','Магиня','Розбійниця'][s.c]:t(classes[s.c])
- const goal=next?(+L.value===1&&next-s.k===1?'До нового звання залишився один дракон':dragonGoal162(next)):l75('top')
- actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity">'+dragonFlag115()+'<strong><small class="rank172">'+job+'</small>'+(s.k>=1000?'<span class="crown122">♛ </span>':'')+heroTitle122()+'</strong><span class="wins">'+goal+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
+ const look={wins:s.k,level:s.l,race:s.r,sex:s.sex70,lineage121:s.lineage121}
+ const goal=next?(+L.value===1?'До нового звання · '+(next-s.k)+' '+dragonWord133(next-s.k):dragonGoal162(next)):l75('top')
+ actions.insertAdjacentHTML('beforeend','<div class="wide profile">'+herald133(look,heroClan133(),goal)+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
  profileGear112()
  identity70()
  const past119=actions.children.length
@@ -9424,12 +9525,11 @@ function bag(){
   line(t('magic'),s.m+' / 3')
   if(!s.p||s.h>=max())line(vial129()+t('potion')+' ×'+s.p,'+'+potionHP()+' HP')
   b('potion',()=>{if(s.e)s.e.usedItem16=true;s.p--;s.h=Math.min(max(),s.h+potionHP());s.msg='heal';s.detail=''},s.p<1||s.h>=max())
-  row('market',t('buyPotion')+' · '+effects65().price+' ⬡')
+  marketRow133(t('buyPotion')+' · '+effects65().price+' ⬡')
   stores116()
-  if(s.property||s.herbs||s.grain||s.dishes||s.larder.some(Boolean)||s.barnBatches.some(Boolean)||s.batches.some(Boolean)){
-   pantryStock()
-   row('estate',words('Склад','Склад','Storage','Magazyn','Lager'))
-  }
+  const food=s.property||s.herbs||s.grain||s.dishes||s.larder.some(Boolean)||s.barnBatches.some(Boolean)||s.batches.some(Boolean)
+  if(food)pantryStock()
+  if(food||s.shards||s.scales||stock114().some(Boolean))row('estate',words('Склад','Склад','Storage','Magazyn','Lager'))
  })
  if(s.gifts||s.passages.includes(2))section('gifts',words('Бонусы','Бонуси','Bonuses','Premie','Boni'),()=>{
   giftBag();legacyBag()
@@ -12025,7 +12125,7 @@ function owner74(){
 function yard(){
  line(t('home'),cities[s.home][+L.value]);xpLine112()
  const gear=!s.k&&!s.tipsOff&&s.msg==='trained'&&!ready()&&firstGear169()
- if(gear)row('market',gear)
+ if(gear)marketRow133(gear)
  if(!ready()&&goalCity()!==null&&goalCity()!==s.zone&&s.turns&&(s.tickets||s.turns>1)){routeRow(goalCity());return}
  if(s.l===15){if(s.zone!==4)routeRow(4);else if(s.turns)row('wild',t('dragon'));else restLink();return}
  actions.insertAdjacentHTML('beforeend','<p>'+t('practice')+'</p>')
@@ -12267,7 +12367,8 @@ function render(){
   btn.dataset.cargo74='yes'
   btn.onclick=()=>{if(s.place==='trade'&&s.load&&Array.from(actions.children).includes(btn))openCargo74()}
  }
- row('market',(!s.tipsOff&&firstGear169())||(awake62()&&!already62()?text62('trade'):[t('potion'),t('weapon'),t('suit')].join(' · ')))
+ const gear=!s.tipsOff&&firstGear169(),buyer=!gear&&awake62()&&!already62()
+ marketRow133(gear||(buyer?text62('trade'):[t('potion'),t('weapon'),t('suit')].join(' · ')),buyer?'trade':'main')
  row('forge',job113()||!s.jobs&&s.k<10?jobLabel113(job113()):s.jobs?t('work')+' × '+s.jobs+' · +'+workPay()+' ⬡':t('nextSun'))
  if(access64('banking'))row('banking',coins130(s.b)+' ⬡ · '+t('interest')+' +'+coins130(depositYield())+' ⬡')
  hall121()
@@ -12305,7 +12406,7 @@ function render(){
    if(s.jobs>0)row('forge',t('work')+' · +'+workPay()+' ⬡ · '+t('noTurn113'))
    pastimeLink()
    const q=offer170(0)
-   if(q.available&&s.g>=q.price)row('market',dealName170(0)+' · '+q.price+' ⬡')
+   if(q.available&&s.g>=q.price)marketRow133(dealName170(0)+' · '+q.price+' ⬡')
   }
   if((needsRest()||prepareBoss())&&!Array.from(actions.children).some(el=>el.dataset.id==='tavern'))row('tavern',restLabel67())
  }
@@ -12829,7 +12930,7 @@ function workshop114(){
  box.className+=' supplies114'
  const add=text=>put65(box,'small',text)
  add(words('Личный запас. Для торговли заготовь товар на бирже.','Особистий запас. Для торгівлі заготуй товар на біржі.','Personal stock. Produce items for sale at the exchange.','Prywatne zapasy. Towar na sprzedaż przygotuj na giełdzie.','Eigener Vorrat. Handelsware an der Börse herstellen.'))
- if(!s.property&&!s.k)add(en172('Після першого дракона відкрий «Володіння». Для першої оселі відклади 10 колод і 5 ⬡.','After your first dragon, open Estate. Set aside 10 logs and 5 gold for your first home.'))
+ if(!s.property&&!s.k)add(en172('Відклади 10 колод і 5 ⬡. Після першого дракона поліпши оселю у «Володіннях».','Set aside 10 logs and 5 gold. Upgrade your home in Estate after your first dragon.'))
  if(list114(have))add(list114(have))
  if(q.length){
   const elapsed=q.filter(x=>x.end<=now)
@@ -13332,7 +13433,7 @@ function realm113(){
   const q=materials114(projects114[i+3],prices113[i]),price=q.price,capital=i===3?active(i)?d.seat:here:null
   const name=work(i)+(capital===null?'':' · '+marketName(capital))
   if(active(i)){add(projects,'small','✓ '+name);continue}
-  const missing=i===1&&!s.mineLv?t('estate')+' › '+t('land')+' › '+t('pit'):
+  const missing=i===1&&!s.mineLv?t('estate')+' › '+words('Производство','Виробництво','Production','Produkcja','Handwerk')+' › '+t('mine132'):
    i===2&&s.property!==3?t('familyKeep'):
    i===3&&!active(2)?work(2):i===4&&!active(3)?work(3):i===5&&power<5?territory+' '+power+'/5':''
   const effect=i===5?t('bonusHit')+' +8':order(i+1)+' · '+minutesText(shifts113[i+1])+costText(i+1,here)+' → '+output({kind:i+1,k:s.k,z:here,schedule114:1,paid114:true})
@@ -13540,7 +13641,7 @@ function guideTopics119(){
  const farm=t('estate')+' → Господарство',leisure=t('leisure'),guild=leisure+' → '+t('seals')
  const hours=period/3600000,minutes=turnPeriod164/60000
  const start=rankFromWins77(unlocks[s.r]),tier=homeTier118()
- const target=tier<29?'Далі — «'+dwelling118(tier+1)+'». Потрібне звання «'+titles71()[tier+1]+'» (перемог над драконами — '+milestones[tier+1]+').':'Можна вибрати природу свого світу в поселенні.'
+ const target=tier<29?'Далі — «'+dwelling118(tier+1)+'». Потрібне звання «'+titles71()[tier+1]+'» (перемог над драконами — '+milestones[tier+1]+').':blessingHint133()
  const progress=s.l===15?'На 15-му рівні вирушай у Східне місто до дракона.':ready()?'Досвіду вже достатньо. У рідному місті шукай наставника.':'До наступного випробування бракує '+Math.max(0,need()-s.x)+' XP.'
  const gate=Object.entries(gate64).sort((a,b)=>a[1]-b[1]).map(([k,n])=>(access64(k)?'✓ ':'')+unlockLabel64(k)+' — '+titles71()[milestones.indexOf(n)]+' ('+n+')')
  return [
@@ -13556,13 +13657,14 @@ function guideTopics119(){
   ['fight','Як обрати дію в бою?','Серце показує здоров’я (HP), магія витрачає MP. Звичайна атака береже магію. Якщо ворог може добити тебе у відповідь, захистись або випий зілля.','Коли бачиш намір ворога, обирай вказаний прийом. Дві влучні відповіді поспіль зривають одну контратаку за бій. Зілля саме по собі серію не продовжує.','битва вогонь щит удар зірвати'],
   ['death','Як повернутися після поразки?','Вибери часткове повернення втраченого золота, якщо воно доступне, або джерело із зіллям та магією. Потім переправся через річку й відродись.','Випробування духа добровільне. Дві правильні відповіді дають шанс уникнути наступної загибелі.','помер смерть воскреснути втрата'],
   ['map','Як переїхати в інше місто?','Карта відкриється після першого вогню або на 2-му рівні. На ній обери місто, перевір вартість і підтвердь поїздку. Звичайна поїздка спершу витрачає квиток, а за його відсутності — хід.','Зараз ти тут — «'+city()+'». Мінімальний рівень для лісу — '+(1+3*s.zone)+'. Рідне місто — '+cities[s.home][+L.value]+'.','карта подорож переїзд дорога захід схід'],
+  ['journal133','Де шукати пригоди та доручення?','Відкрий «Журнал пригод» на площі. У «Меті» видно наступний крок. У «Пригодах» шукай сюжет, новини й спогади.','У «Дорученнях» показано завдання жителів. Натисни на завдання, щоб перейти до місця виконання.','історія журнал новини сюжет доручення жителів'],
   ['fires','Для чого потрібні п’ять вогнів?','Натисни на вогні на площі, щоб побачити свою ціль. Виконай доручення й запали вогонь у відповідному місті. Перший відкриває карту й вихованця.','Запалено '+s.beacons+' із 5. Для підвищення звання потрібні перемоги над драконами. Відбудова міст — окрема пригода.','вогні місія завдання сюжет маяк'],
   ['region','Що потрібно для відбудови міста?',u64('sites')+' Знайди відбудову в дорученнях п’яти вогнів.',cities.map((a,i)=>(i<s.beacons?'✓ ':'')+a[+L.value]+' — '+rank64(districtRanks64[i])).join('\n'),'вогні відбудова регіони'],
   ['arena','Як потрапити на турнір?','Відкрий «'+leisure+'» → «Арена» після двох перемог над драконами. '+t('ringHelp'),'Після трьох перемог на арені відкриється турнір. '+t('cupHelp'),'арена турнір дуель'],
   ['dungeon','Чому не видно підземелля?','Потрібні щонайменше 2 перемоги над драконами та відповідний рівень у поточному місті. Шукай вхід у «Лісових стежках».','У цьому місті потрібен рівень '+vaultGate(s.zone)+'. '+u64('north'),'підземелля печера ліс']
  ]],
  ['Герой, речі й загін',[
-  ['hero','Що показує прапорець героя?','Римська цифра — кількість перемог над драконами. Наприклад, VI означає шість перемог. Рівень видно праворуч від звання.',status,'ранг звання ветеран дракони'],
+  ['hero','Що показує прапорець героя?','На прапорці видно, скільки драконів здолав герой. VI означає шість перемог, XL — сорок, CC — двісті. Риска над числом множить його на тисячу. Поряд зі званням видно рівень і клан гравців. Точну кількість перемог також можна знайти в «Характеристиках».',status,'ранг звання ветеран дракони'],
   ['race','Як змінити расу або клас?','Герой → Образ → кнопка з ім’ям або «Образ персонажа». Раса та клас обираються один раз при створенні героя та після кожної перемоги над драконом. Після підтвердження їх не можна змінити до наступного переродження.','Людина, ельф і гном доступні від початку. За першу перемогу над драконом відкривається орк, за 3 — асур та елір, за 5 — вампір, за 7 — темний ельф. Бонус вибраної раси замінює попередній. Зведені споруди збережуться.','маг воїн розбійник вампір переродження'],
   ['origins123','Яку расу обрати для свого стилю гри?',
    [
@@ -13581,7 +13683,7 @@ function guideTopics119(){
    }).join('\n\n'),
    'Підказка під ударом показує бонус раси. Його вже враховано в числах. Звичайний удар, «Натиск» і «Крок у тінь» є фізичними атаками. Вогняний прийом мага теж вважається вогнем. Відповідь ворога забирає щонайменше 1 HP, якщо її не уникнути.',
    'раси темний ельф розбійник крок у тінь крит влучність перки пасивні ефекти тактика підказка падший янгол ангел світло вогонь еліра ельфійка орчиня вампірка гномка асурка'],
-  ['gear','Як поліпшити зброю й броню?','На ринку порівняй ціни та бонуси. Аксесуари купуй та покращуй у «Речі → Спорядження». Перевір також поліпшення в кузні. Частина речей потребує вищого звання.','Вигляд одягу залежить від раси, класу й звання. Окремо дивись числові бонуси під портретом.','амулет аксесуари зброя обладунок комплект'],
+  ['gear','Як поліпшити зброю й броню?','На ринку порівняй ціни та бонуси. Аксесуари купуй та покращуй у «Речі → Спорядження». Перевір також поліпшення в кузні. Частина речей потребує вищого звання.','Вигляд одягу залежить від раси, класу й звання. Числові бонуси дивись у «Герой → Характеристики».','амулет аксесуари зброя обладунок комплект'],
   ['pet','Як обрати вихованця?','Загін → Вихованці. Натисни на доступну тварину. Бери з собою одного вихованця за раз. Повторне натискання прибирає його з походу.','Деякі тварини відкриваються за вогні або сюжет. Із п’ятьма вогнями додаткові вихованці доступні за 6, 12 і 20 перемог. Рідкість зростає зі званням.','кіт вовк дракончик улюбленець вихованець'],
   ['crew','Чому не виходить найняти ще когось?','Загін → Супутники. Перший найманець коштує 30 ⬡ і доступний після 4 драконів. Місця відкриваються після 4, 6, 8, 12, 20 та 30 перемог.','Супровід у бою й експедиція — різні завдання. Щоб відправити бійця в експедицію, звільни його від супроводу. Після повернення забери звіт.','партія загін найм помічник'],
   ['unlocks','Що відкриває моє звання?','Позначка ✓ показує доступ за званням. Для деяких дій потрібні також ресурси, місце або вільний час.',gate.join('\n'),'розблокування вимоги доступ таблиця']
@@ -13589,7 +13691,10 @@ function guideTopics119(){
  ['Житло й господарство',[
   ['home','Як поліпшити дім?','Площа → Володіння → Оселя. Під зображенням дому видно наступну споруду та її користь. Здобудь потрібне звання, збери колоди й золото. Кнопка підкаже один наступний крок. Якщо все є, натисни «Збудувати».','Виробництво → Заготівля й ремесло. За 30 хвилин отримаєш 10 колод. Їх також дають за пригоди й новини. Відкрий «Журнал пригод → Пригоди → Пригоди й новини» і почни з «Розбитого колеса». '+target,'будинок дім оселя намет будівництво дерево дошки колоди розбите колесо пригода'],
   ['homeold','Куди поділася моя фортеця?','Для твоєї раси «'+dwelling118(12)+'» потребує 16 перемог, «'+dwelling118(13)+'» — 18, «'+dwelling118(14)+'» — 20. Раніше збудована оселя вищого рангу повернеться після підвищення без нової оплати.','Початкова оселя твоєї раси — «'+dwelling118(start)+'». У розділі «Житло за званнями» видно шлях цієї раси.','житло збережено будівля замок'],
-  ['village','Як поселення приносить золото?','Площа → Володіння → Землі й піддані → Поселення. Спершу збери припаси. Наступного ігрового дня прийми жителів. Коли з’являться транспорт і запас товарів, продай частину припасів.','Доступне одне доручення на ігровий день. Торгівля починається з оселі Найманця. У маєтку Барона з жителями можна обирати ухвали ради на три дні.','дохід поселення мешканці село'],
+  ['village','Як поселення приносить золото?','Площа → Володіння → Землі й піддані → Поселення. Спершу збери припаси. Наступного ігрового дня прийми жителів у розділі «Населення». Коли з’являться транспорт і припаси, відкрий «Торгівлю».','Доступне одне доручення на ігровий день. Торгівля починається з оселі Найманця. У маєтку Барона з жителями можна обирати ухвали ради на три дні.','дохід поселення мешканці село'],
+  ['production133','Де заготовляти матеріали й добувати уламки?','Володіння → Виробництво → Заготівля й ремесло. Замов партію й забери її після завершення таймера. Перевір кількість матеріалів у «Володіння → Склад».','З фермою у «Виробництві» можна збудувати шахту. Раз на ігровий день натисни «Видобути уламки». Після найму шахтаря він видобуватиме їх сам.','шахта шахтар уламки виробництво колоди матеріали заготівля'],
+  ['orders133','Як розвивати території?','Після 10 перемог відкрий «Володіння → Землі й піддані». У «Територіях» видно проєкти, вартість і вимоги. Нові споруди відкривають додаткові замовлення.','У «Дорученнях» візьми замовлення без витрат ходів. Якщо черга зайнята, заверши поточну роботу й забери винагороду.','замовлення землі доручення території будівництво'],
+  ['council133','Як перевірити дохід поселення?','У «Землі й піддані → Економіка» видно продажі, винагороди та витрати золота за ігровий день.','Коли в маєтку Барона є жителі, в «Управлінні» можна обрати ухвалу ради на три ігрові дні. «Мито» додає 1 ⬡ за кожну продану одиницю.','податки мито торгівля дохід ухвала рада економіка благословення'],
   ['management132','Де керувати землями та закладами?','У «Володіннях» з першою поліпшеною оселею з’являться «Землі й піддані». Після десяти перемог над драконом відкриються довгі доручення.','У «Моїх закладах» видно таверни в усіх містах. Після десятого дракона там же з’явиться «Замок замовлень» для роботи інших гравців. «Виробництво» містить заготівлю й шахту. «Склад» показує запаси.','володіння виробництво шахта таверни землі піддані держава населення'],
   ['costs','Скільки золота потрібно на будівництво?','У вкладці «Господарство» можна купити землю окремо від оселі. Базова ціна без матеріалів. '+[80,250,1000].map((v,i)=>t(props[i+1])+' — '+v+' ⬡').join(', ')+'.',server127()?'Нова таверна коштує 300 ⬡. Потрібно виконати 6 міських робіт. Заклади відкриваються після 5, 8, 12, 16 і 20 перемог над драконом. Відкрити вже придбану таверну для гравців можна без доплати.':'Особисті таверни відкривай по черзі.'+openingPrices.map((price,i)=>'\n'+titles71()[milestones.indexOf(inns64[i])]+' — '+price+' ⬡').join(''),'будівництво ціна вартість особиста таверна'],
   ['farm','Навіщо потрібні володіння?','«'+farm+'» на площі — твоє господарство. Ділянка дає трави, ферма — зерно. На грядці обери насіння, посади й повернись після завершення таймера.','Ферма дає 30 ⬡ за збір, замок — 45 ⬡. З фермером за добу можна отримати 180 або 270 ⬡ і сировину. Під час відсутності накопичується не більше 6 зборів. Урожай можна використовувати для страв. Додаткові грядки відкриває родовий замок. Дім облаштовуй в «Оселі», а доручення поселення шукай у «Землях і підданих».','город грядки зерно поле ферма будівлі']
@@ -13597,12 +13702,12 @@ function guideTopics119(){
  ['Місто та гільдії',[
   ['rest','Де відновити здоров’я?','Площа → Відпочинок. «Відновити здоров’я» за '+basicPrice169()+' ⬡ повертає до '+(s.zone?25:35)+' HP. «Повне відновлення» за 5 ⬡ одразу повертає всі HP і MP. У бою в пригоді стане зілля.','Якщо маєш власну ділянку, перевір безкоштовний відпочинок у володіннях раз на ігровий день.','поїсти лікування здоров’я таверна'],
   ['guild','Яку гільдію обрати?',guild+'. Вартові посилюють удар. Купці дають додаткове золото за перемоги, Літописці — додатковий досвід. Ремісники продають фібули, Злодії обирають між доставкою та ризиком.','Гільдію можна змінити наступного ігрового дня. Перемоги в лісі й підземеллі дають репутацію. Кожні 10 очок підвищують рівень до п’ятого.','професія гільдії професійні спільноти'],
-  ['localClan','Де мій форт і клан?','Площа → Клани → Твердиня. Спільну твердиню зводить весь клан. Голова може перенести стару назву, герб і гасло за підтвердженням.','Давні особисті запаси та знамена доступні через «Спадщина форту». Гільдії дають професійні доручення й бонуси окремо.','гільдія клан слава замок форт спадщина'],
+  ['localClan','Де мій форт і клан?','Площа → Клани → Твердиня. Спільну твердиню зводить весь клан. Голова може перенести стару назву, герб і гасло за підтвердженням.','Особисті запаси та знамена шукай у «Спадщині форту». В офлайн-грі вона відкривається з площі. Професійні гільдії мають власні доручення й бонуси.','гільдія клан слава замок форт спадщина'],
   ['family127','Як завести родину?','У серверній кампанії відкрий «Герой → Образ → Родина». Обери друга-гравця або мешканця міста. З мешканцями можна знайомитися після 4 драконів. Для близької дружби потрібні міське доручення та п’ять очок довіри.','Щоб укласти шлюб, обоє мають бути вільними. Раніше створені родини, діти й нащадки збережені.','одруження шлюб родина діти нащадки'],
   ['jobs127','Як підняти рівень професії?','Герой → Розвиток → Професії. Працюй за фахом або зроби виріб для міста в серверній кампанії. Міські вироби додають досвід тієї ж професії.','У кожного фаху свій досвід. Для спеціалізації потрібні три міські вироби за фахом і партнер, який працював цього тижня.','робота досвід професії xp ремесло'],
   ['orders','Як завершити доручення гільдії?','Вартовому треба здолати двох чудовиськ у лісі і повернутися по нагороду. Купцю — знайти місто з попитом. Літописцю — повторити знак. Реміснику — викувати й продати фібулу.','Одне доручення на день. Успіх дає 2 очки репутації. У Злодіїв пограбування має 40% ризику втратити нагороду. Це обмежує лише доручення.','контракт замовлення караван гільдії'],
   ['inn','Де побачити таверни гравців?','Площа → Відпочинок → Таверни гравців. Увійди в акаунт і вибери місто. У списку тільки заклади гравців. Якщо він порожній, зміни місто або фільтр.','Раз на день за 20 ⬡ можна пообідати. За наступну міську роботу отримаєш додатково 25 ⬡.','таверна таверни обід відкрити'],
-  ['owner','Як відкрити таверну для інших гравців?','Здолай 5 драконів, виконай 6 міських робіт і накопич 300 ⬡. Відкрий «Відпочинок → Відкрити таверну» в потрібному місті.','У серверній грі можна мати по таверні в кожному місті. У «Каса й таверни» забери виторг або відкрий свій заклад для гравців без доплати. Наступні таверни доступні після 8, 12, 16 і 20 перемог.','таверна створити відкрити дохід власник заснувати таверну каса виторг'],
+  ['owner','Як відкрити таверну для інших гравців?','Здолай 5 драконів, виконай 6 міських робіт і накопич 300 ⬡. У потрібному місті відкрий «Володіння → Мої заклади → Каса й таверни».','У серверній грі можна мати по таверні в кожному місті. У «Каса й таверни» забери виторг або відкрий свій заклад для гравців без доплати. Наступні таверни доступні після 8, 12, 16 і 20 перемог.','таверна створити відкрити дохід власник заснувати таверну каса виторг'],
   ['forge','Як заробити в кузні?','На початку шукай кузню на площі, згодом — у торгівлі. За зміну отримаєш '+workPay()+' ⬡. На цей ігровий день залишилося змін — '+s.jobs+' із 5.','У серверній грі оплата за кузню й міські роботи надходить у гаманець героя.','заробіток золото кузня робота кувати'],
   ['bank','Де зберігати золото?','Банк відкривається після першої перемоги над драконом. Банк нараховує 5% за 7 реальних діб пропорційно часу на рахунку. Дробова частина зберігається, цілі монети можна зняти одразу. Раз на тиждень відсотки починають приносити дохід. Сума вкладу необмежена. Введи суму або натисни «Макс.», щоб переказати стільки, скільки вміститься. Поразка не зменшує вклад.','У серверній кампанії банк може оплатити наступну зброю чи броню без відсотків у межах 20 ⬡ за рівень. Борг лишається після дракона й переродження. Погаси його повністю, щоб взяти нову позику чи надіслати золото другу. Обом потрібна перша перемога над драконом. Кожному другу можна надіслати один переказ на добу. Ліміти на всі вихідні та всі вхідні перекази — по 100 ⬡ за київську добу. Отримувач забирає гроші в банку.','депозит банк гроші позика борг кредит спорядження перекази друзям']
  ]],
@@ -13611,6 +13716,7 @@ function guideTopics119(){
   ['exchange','Як заробити перші 20 ⬡ на біржі?','Вибери «Заготовити деревину». Через 30 хв натисни «Забрати готові партії». Далі відкрий «Замовлення» → «Передати 10 колод».','Потрібні колоди власної заготівлі. Можна здати до двох партій на добу. Заготівля не витрачає ходи.','біржа робота деревина ліс колоди гроші'],
   ['lots','Як купити або продати товар?','Натисни «Купити» або «Продати», обери товар, ціну за штуку й кількість лотів. Натисни «Перевірити заявку», звір суму й комісію та вибери «Підтвердити».','Продавець сплачує 5% з округленням угору за лот. Невиконана частина заявки лишається в резерві до 24 годин. Щоб зняти її, відкрий «Склад».','біржа товар лот заявка комісія резерв ціна'],
   ['example','Як перевірити суму заявки?','Помнож ціну однієї штуки на розмір лота й кількість лотів. Якщо в лоті 10 штук по 3 ⬡, два лоти коштують 60 ⬡.','При продажу комісія з одного такого лота — 2 ⬡. Коли продаси обидва, отримаєш 56 ⬡.','біржа лоти розрахунок комісія податок ціни заявка'],
+  ['stock133','Що зберігається на складі?','Володіння → Склад. Тут видно матеріали, харчі й рідкісні знахідки.','У «Речі → Запаси» перевір зілля та магію. Звідти можна перейти до ринку, щоб поповнити запас зілля.','склад запаси сумка речі зілля'],
   ['transfer','Де знайти куплений товар?','Відкрий «Володіння → Склад». Куплений товар одразу доступний герою.','Залишок у заявках можна повернути через «Біржа → Склад».','біржа перенести передача доставка'],
   ['auction','Що продають на аукціоні?','На аукціоні змагаються за колекційні печатки. Бойових бонусів вони не дають. Торги тривають годину, крок ставки — 5 ⬡.','Шукай «Аукціон» на біржі в меню «Аукціон, рейд і рейтинг». Після завершення торгів онови аукціон.','аукціон торги печатки']
  ]],
@@ -13621,8 +13727,8 @@ function guideTopics119(){
   ['save','Як перенести героя на інший телефон?','Для героя в акаунті спочатку дочекайся повідомлення «Героя збережено». На новому телефоні увійди з тим самим ніком. Герой відкриється автоматично.','Для локальної гри відкрий «Налаштування» → «Оновлення й копії» → «Зберегти героя у файл». На іншому пристрої вибери «Завантажити героя з файлу». До перевірки копії збережи оригінал.','збереження герой у хмарі прогрес оновлення втрата'],
   ['clan','Як вступити до клану онлайн?','Площа → Клани. Вибери відкритий клан або надішли заявку. Власний клан можна заснувати після 14 перемог над драконами.','Додавай камені, виконуй спільні завдання. Наступні ступені твердині потребують 5, 12, 25, 45, 75, 120 і 180 каменів.','клан замок гравці гільдія заявка'],
   ['friends','Де побачити інших героїв та їхні подвиги?','Увійди до гри онлайн і вийди на площу. У списку поруч видно присутніх у тому самому місті. Натисни ім’я, щоб оглянути профіль. У «Чат → Загальний» шукай золоті оголошення з позначкою «Система». Серед них перший дракон, ключові звання, перемога над світовим босом і повалення бога. «Особиста пригода» позначає подвиг героя, синхронізованого з пристрою.','Імена друзів і листи шукай через «Гра онлайн» → «Друзі й листи». Професійну гільдію для особистих доручень знайдеш у розділі «'+t('seals')+'».','клан друзі чат люди онлайн площа система легендарні події подвиги повідомлення'],
-  ['rulers121','Як заснувати королівство?','Після 30 перемог над драконами відкрий «Карта → Королівства й світи → Заснувати королівство». Обери назву, столицю, народ, герб, дорогу й закон. Для кожного акаунта доступне одне королівство. Воно залишається твоїм після зміни звання.','Корона одного з п’яти початкових міст — окрема виборна посада. Від одного міста може вести багато доріг до королівств.','король королева імператор королівства 30 карта трон держава'],
-  ['divine121','Як створити власний світ?','За 200 перемог відкрий «Карта → Королівства й світи → Світи богів → Створити світ». Ти отримаєш свій портал і столицю. В одному світі можна мати до п’яти міст, у королівстві — до трьох, разом зі столицею.','Світ зберігається поряд із королівством і доступний гостям усіх звань. Благословення особистого поселення діє окремо.','бог богиня 200 портал світи боги створення всесвіт'],
+  ['rulers121','Як заснувати королівство?','Після 30 перемог над драконами відкрий «Володіння → Землі й піддані → Держава → Моє королівство». Обери назву, столицю, народ, герб, дорогу й закон. Для кожного акаунта доступне одне королівство. Воно залишається твоїм після зміни звання.','Корона одного з п’яти початкових міст — окрема виборна посада. Від одного міста може вести багато доріг до королівств.','король королева імператор королівства 30 карта трон держава'],
+  ['divine121','Як створити власний світ?','Після 200 перемог відкрий «Володіння → Землі й піддані → Держава → Мій світ». Ти отримаєш свій портал і столицю. В одному світі можна мати до п’яти міст, у королівстві — до трьох, разом зі столицею.','Гості всіх звань можуть відвідати світи через «Карта → Королівства й світи». Благословення особистого поселення діє окремо.','бог богиня 200 портал світи боги створення всесвіт'],
   ['city121','Як розвивати міста й переселятися?','Обери місто у володінні. Власник щодня розвиває одне місто, а кожен гість може раз на добу допомогти одному місту в кожному володінні. За 10 матеріалів власник засновує нове місто й обирає його народ. Закон можна змінити раз на добу, а природу — після 100 перемог.','У чужому місті натисни «Оселитися тут». Нова оселя замінить попередню. Твоє житло героя й маршрут у п’яти містах збережуться. Нова доба для володінь починається опівночі за Києвом.','місто столиця переїзд мешканці гість герб народ напівбог закон природа матеріали'],
   ['ties121','Як укласти союз або створити імперію?','Відвідай землі іншого правителя й відкрий «Зв’язки». Тут можна відправити караван або запропонувати союз. З 35 перемог імператор може запрошувати інші королівства до імперії. Друга сторона має прийняти запрошення.','Власники зберігають свої землі й можуть вийти з угоди. Кожне володіння відправляє один караван на добу. Обидві сторони отримують матеріали, чинний союз або імперія додає по два матеріали.','караван торгівля імперія створити імперію союзники дипломатія імператор'],
   ['paper122','Де читати газету?','Розгорни «Вісник» на площі. Після входу є події світу та міста за сім днів, по одній свіжій історії про кожного з 12 героїв. Із власних записів у газету не надсилається вільний текст. «Моя історія» показує до восьми твоїх останніх звісток, доступних і без мережі.'],
@@ -13651,7 +13757,7 @@ function guideContext119(title){
   if(/спорядження в кредит|перекази золота/.test(label))return 'bank'
   if(/світ бога|світи богів|новий світ/.test(label))return 'divine121'
   if(/королівств|карта володінь/.test(label))return 'rulers121'
-  if(/мої володіння/.test(label))return 'owner'
+  if(/мої володіння|мої заклади|каса й таверни/.test(label))return 'owner'
   if(/таверн|міськ.*бірж|заклад|роботи й/.test(label))return 'inn'
   if(/замок замовлень/.test(label))return 'management132'
   if(/аукціон|печатк/.test(label))return 'auction'
@@ -13669,9 +13775,15 @@ function guideContext119(title){
  }
  if(s.dead)return 'death'
  if(s.e)return 'fight'
- if(s.room==='domain113')return 'village'
+ if(s.room==='domain113'){
+  const district=actions.querySelector?.('[data-district132][aria-pressed=true]')?.dataset.district132
+  return ({orders:'orders133',land:'orders133',accounts:'council133',council:'council133',state:'rulers121'})[district]||'village'
+ }
  if(s.room==='legacy132')return 'localClan'
- if(s.room==='mine132')return 'management132'
+ if(s.room==='mine132')return 'production133'
+ if(s.room==='land')return 'farm'
+ if(s.place==='bag'&&bagPage77==='stock')return 'stock133'
+ if(s.place==='tavern'&&(tavern74==='owner'||s.room==='innOffice'))return server127()?'owner':'costs'
  if(s.room==='ring')return 'arena'
  if(s.place==='square'||s.place==='wild'){
   if(!s.turns)return 'turns'
@@ -13698,8 +13810,8 @@ function openGuide119(online=false){
  const current=({ties:'ties121',rule:'city121'})[realmTab]||guideContext119(online?$('body67').querySelector('h3')?.textContent||'':undefined)
  const tab=$('sections119')?.querySelector('button[aria-pressed=true]')?.dataset.show119
  const local=!online&&!s.e&&!s.dead&&({
-  'hero/skills':'level','hero/legacy':'unlocks','estate/main':'home','estate/farm':'farm','estate/stock':'transfer','estate/work':'management132','estate/venues':'management132','estate/lands':'village','crew/team':'crew','crew/main':'pet',
-  'leisure/change':'guild','leisure/city':'guild','market/trade':'market','tasks/local':'fires'
+  'hero/skills':'level','hero/legacy':'unlocks','estate/main':'home','estate/farm':'farm','estate/stock':'stock133','estate/work':'production133','estate/venues':server127()?'owner':'costs','estate/lands':'village','crew/team':'crew','crew/main':'pet',
+  'leisure/change':'guild','leisure/city':'guild','market/trade':'market','tasks/story':'journal133','tasks/local':'journal133'
  })[s.place+'/'+tab]
  const suggested=all.find(([id])=>id===(local||current))||all[0]
  function answer([key,q,a,b],open=false){
@@ -13790,6 +13902,7 @@ function online67(){
  function clear(){
   partner127=false
   resetPress122();resting126=morning126=null
+  clanCache133=null
   main176=null
   if(guard79)leave79()
   ++serial71;ownLook79=null;stamp71='';draft71={};badges71({});leaveRoom70();drafts70={};selected70='world';$('chat70').hidden=true
@@ -13973,6 +14086,17 @@ function online67(){
   const isMarket=op.startsWith('market/')
   const result=op==='world/guild'?await request('/rest/v1/rpc/roads_clan132',{arg},session.access_token):op.startsWith('hall127/')?await request('/rest/v1/rpc/roads_hall127',{op:op.slice(8),arg},session.access_token):op.startsWith('night126/')?await request('/rest/v1/rpc/roads_night126',{op:op.slice(9),arg},session.access_token):op.startsWith('realms121/')?await request('/rest/v1/rpc/roads_realms121',{op:op.slice(10),arg},session.access_token):op.startsWith('paper122/')?await request('/rest/v1/rpc/roads_paper122',{op:op.slice(9),arg},session.access_token):op.startsWith('bank126/')?await request('/rest/v1/rpc/roads_bank126',{op:op.slice(8),arg},session.access_token):op.startsWith('war122/')?await request('/rest/v1/rpc/roads_war122',{op:op.slice(7),arg},session.access_token):op==='metrics114'?await request('/rest/v1/rpc/roads_metrics114',{},session.access_token):op.startsWith('trade114/')?await request('/rest/v1/rpc/roads_trade114',{op:op.slice(9),arg},session.access_token):op.startsWith('port114/')?await request('/rest/v1/rpc/roads_port114',{op:op.slice(8),arg},session.access_token):op.startsWith('art114/')?await request('/rest/v1/rpc/roads_art114',{op:op.slice(7),arg},session.access_token):op.startsWith('exchange113/')?await request('/rest/v1/rpc/roads_exchange113',{op:op.slice(12),arg},session.access_token):op.startsWith('hero/')?await request('/rest/v1/rpc/roads_hero176',{op:op.slice(5),arg},session.access_token):op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
   if(epoch!==turn)throw Error('Сеанс завершено.')
+  // Clan and person snapshots share the citizen revision. Only an own
+  // profile can update the active hero. Another person's guild is private to
+  // their current sheet, even if their response arrives during a clan change.
+  if(op==='world/guild'||(op==='world/person'&&arg.id===me?.id)){
+   const state=clanSession133()
+   if(state&&result?.me===me.id&&Number.isSafeInteger(result.rev)&&result.rev>=state.rev){
+    const title=op==='world/guild'&&result.guild===null?null:clanLabel133(result.extra)
+    state.rev=result.rev
+    publishClan133(state,title)
+   }
+  }
   if(guard79&&s.united127&&me&&main176?.source==='campaign'&&!pending79&&!resting126){
    const money=/^(hall127\/(open|collect)|market\/(work|build|meal|fund|collect))$/.test(op)
    const trading=/^(trade114|exchange113|art114|realms121)\//.test(op)
@@ -13986,6 +14110,50 @@ function online67(){
    }
   }
   return result
+ }
+ // In-memory account data only. No clan names in saves or campaign state.
+ let clanCache133=null
+ function clanLabel133(extra){
+  if(extra?.title===null)return null
+  if(typeof extra?.title==='string'&&extra.title.trim())return extra.title.trim()
+ }
+ function clanSession133(){
+  if(!session||!me||!guard79||main176?.source==='device')return null
+  if(clanCache133?.owner!==me||clanCache133.turn!==epoch){
+   clanCache133={owner:me,turn:epoch,rev:-1,until:0,serial:0,pending:null}
+  }
+  return clanCache133
+ }
+ function publishClan133(state,title){
+  state.serial++
+  state.until=Date.now()+(title===undefined?10000:45000)
+  if(state.title===title)return
+  state.title=title
+  // A paint failure must never turn a successful clan write into an error.
+  if(typeof heroClanChanged133==='function'){
+   try{heroClanChanged133(title)}catch{}
+  }
+ }
+ function readClan133(){
+  const state=clanSession133()
+  if(!state||state.pending||Date.now()<state.until)return state
+  const serial=state.serial
+  state.pending=rpc('world/person',{id:me.id}).catch(()=>{
+   if(state===clanSession133()&&state.serial===serial)publishClan133(state,undefined)
+  }).finally(()=>{state.pending=null})
+  return state
+ }
+ if(typeof lookupHeroClan133!=='undefined')lookupHeroClan133=()=>readClan133()?.title
+ async function profileClan133(id){
+  if(!guard79||!me||!Number.isSafeInteger(id))return
+  if(me.id===id){
+   const state=readClan133()
+   if(state?.pending)await state.pending
+   if(state===clanSession133())return state?.title
+   return
+  }
+  // Read only after the visibility-checked social portrait is available.
+  try{return clanLabel133((await rpc('world/person',{id})).extra)}catch{}
  }
  try{number=storage.roadsNumber||'';lastNick=storage.roadsNick69||''}catch{}
  function rememberNick(){
@@ -14088,7 +14256,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.32.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.33.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -14145,6 +14313,7 @@ function online67(){
  async function sync71(){
   if(resting126)return
   if(!me||!main176&&!guard79||working71||document.hidden)return
+  if(s.place==='hero')heroClan133()
   const own=me,seq=++serial71,look=look71(),key=JSON.stringify(look)
   working71=true
   try{
@@ -14160,19 +14329,24 @@ function online67(){
  }
  async function showLook71(p,back,post){
   const holder=add(body,'div','');holder.className='sheet71'
+  const viewer133=me,turn133=epoch
   let a=null
   if(p.id===me?.id)a=look71()
   if(!a)try{a=await social71('view',{id:p.id})}catch{}
-  if(!holder.isConnected)return
+  if(!holder.isConnected||viewer133!==me||turn133!==epoch||!box.open)return
   if(a?.level){
    const rank=rankFromWins77(a.wins)
-   const heading=add(holder,'div','');heading.className='person70'
-   if(art)face70(add(heading,'i',''),a.race,a.sex,rank,a.job??0,a.armor,a.weapon,a.lineage121)
-   add(heading,'b',heroTitle122(a.wins,a.sex)+' · '+t('level')+' '+a.level)
-   add(holder,'div',description71(a.race,a.job,a.sex,a.lineage121))
+   const cached=p.id===me.id?heroClan133():undefined
+   holder.insertAdjacentHTML('beforeend',herald133(a,cached,description71(a.race,a.job??0,a.sex,a.lineage121)))
+   // The portrait, actions and back link must not wait for a second request.
+   profileClan133(p.id).then(title=>{
+    if(!holder.isConnected||viewer133!==me||turn133!==epoch||!box.open)return
+    const label=holder.querySelector('.clan133 span')
+    if(label)label.textContent=clanText133(title)
+   })
    if(art)holder.insertAdjacentHTML('beforeend',doll71(a.race,a.sex,a.armor,a.weapon,rank,a.job??0,a.camp15,a.friend15,a.tier118,a.wins,a.lineage121))
    add(holder,'div',gearName('a',a.armor,a.race,rank,a.job??0,a.lineage121)+' · '+gearName('w',a.weapon,a.race,rank,a.job??0,a.lineage121))
-   add(holder,'small',t('wins')+' · '+a.wins+'   ✦   '+t('saga')+' · '+a.fires+'/5')
+   add(holder,'small',t('saga')+' · '+safeCount(a.fires)+'/5')
    if(Number.isInteger(a.camp15)&&stages15[a.camp15]){
     const visit=add(holder,'details','')
     add(visit,'summary','Завітати в гості · '+residence118(a.race,rank,a.camp15,a.tier118,a.lineage121))
@@ -14478,9 +14652,9 @@ function online67(){
   draw(opts.view132)
   if(a.note||action)say(a.note||'Готово ✓')
  }
- async function world90(tab='news',opts={},action=null,origin=null){
+ async function world90(tab='news',opts={},action=null,origin=null,toLots=null){
   const main=['news','board','people','more']
-  const reload=()=>world90(tab,opts,null,origin)
+  const reload=()=>world90(tab,opts,null,origin,toLots)
   const jump=(where,params={})=>()=>world90(where,params,null,reload)
   const key=tab==='more'?'news':tab
   const group=opts.group||(tab==='board'?'new':'all'),skip=opts.skip||0
@@ -14539,14 +14713,14 @@ function online67(){
    for(let n=0;n<7;n++)add(band,'i','').className=n<count?'broken14':''
    hint(fallen?'Усі сім печаток розбито':'Розбито печаток '+count+'/7 · Прийоми '+types+'/3',row)
   }
-  const run=(what,params={})=>world90(tab,opts,{do:what,rev:a.rev,date:a.date,...params},origin)
+  const run=(what,params={})=>world90(tab,opts,{do:what,rev:a.rev,date:a.date,...params},origin,toLots)
   const act=(label,what,params={},parent=wrap)=>link(label,()=>run(what,params),parent)
   const choices=(items,what,params={},parent=wrap)=>choose(items,'',i=>run(what,{...params,pick:+i}),parent)
   const fold120=title=>{const e=add(wrap,'details','');e.setAttribute('name','age120');add(e,'summary',title);return e}
   const goPerson=who=>jump('person',{id:who})
-  const sub=items=>choose(items,group,i=>world90(tab,{group:i},null,origin))
+  const sub=items=>choose(items,group,i=>world90(tab,{...opts,group:i,skip:0},null,origin,toLots))
   const purse=()=>hint(balance(a)+'  /  '+goods90.map((n,i)=>n+' '+a.stock[i]).join(' · '))
-  if(main.includes(tab))choose(Object.fromEntries(main.map(k=>[k,worldLabels[k]])),tab,k=>world90(k))
+  if(main.includes(tab))choose(Object.fromEntries(main.map(k=>[k,worldLabels[k]])),tab,k=>world90(k,{},null,origin))
   if(a.note)block(a.note)
   const path13={council:'court',kin:'heirs',secret:'drakes',honor:a.k?'shadow':null,market:'jobs',gods:'altar',news:'inbox'}[tab]
   if(mine&&path13)link(crown13[path13]+' ›',jump(path13)).className='minor70'
@@ -14582,7 +14756,9 @@ function online67(){
    sub({all:'Усі',city:'Земляки',active:'На площі'})
    const find=bar(),query=field(find,'Частина ніку',18)
    query.value=opts.text||''
-   link('Знайти',()=>world90('people',{group,text:query.value.trim()}),find)
+   const search=link('Знайти',()=>world90('people',{group,text:query.value.trim()},null,origin),find)
+   query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();search.click()}}
+   if(opts.text)link('Скинути пошук',()=>world90('people',{group},null,origin),find)
    if(!rows.length)hint('Нікого не знайдено. Переглянь усіх мешканців.')
    for(const v of rows){
     const g=v.guise
@@ -14597,7 +14773,7 @@ function online67(){
     add(section,'summary',title)
     for(const row of entries)if(row){
      const [k,info]=row
-     const e=link('',()=>world90(k,{},null,()=>world90('more',{open:k})),section)
+     const e=link('',()=>world90(k,{},null,()=>world90('more',{open:k},null,origin)),section)
      add(e,'b',worldLabels[k]+' ›');hint(info,e)
     }
    }
@@ -14614,15 +14790,15 @@ function online67(){
     ['council',name(a.city)+' · вибори']])
    hint('Доба змінюється опівночі за Києвом. Справи світу не витрачають ходів героя.')
   }else if(tab==='person'){
+   const clanTitle133=clanLabel133(x)
    if(!x.name)return hint('Герой недоступний.')
-   block(x.name,x.title?'Клан «'+x.title+'»':'')
+   add(wrap,'b',x.name).className='personName133'
    const g=opts.id===a.me?look71()||x.guise:x.guise
    if(!g)return hint('Гравець ще не обрав героя.')
    const rank=rankFromWins77(g.wins)
+   wrap.insertAdjacentHTML('beforeend',herald133(g,clanTitle133,description71(g.race,g.job??0,g.sex,g.lineage121)))
    if(art)wrap.insertAdjacentHTML('beforeend',doll71(g.race,g.sex,g.armor,g.weapon,rank,g.job??0,g.camp15,g.friend15,g.tier118,g.wins,g.lineage121))
    if(Number.isInteger(g.camp15)&&stages15[g.camp15])hint(residence118(g.race,rank,g.camp15,g.tier118,g.lineage121)+(pals163[g.friend15]?' · '+pals163[g.friend15]:''))
-   hint(description71(g.race,g.job??0,g.sex,g.lineage121))
-   hint(heroTitle122(g.wins,g.sex)+' · рівень '+g.level+' · дракони '+g.wins)
    if(mine)link('Життєпис ›',jump('life',{who:opts.id}))
    if(mine&&opts.id!==a.me){
     link('Особисте замовлення ›',jump('orders',{to:opts.id}))
@@ -14763,8 +14939,10 @@ function online67(){
     const recipe=i<0?null:craftPlan(i)
     if(i>=0){
      const [,,place,how]=careers[i]
-     hint(t(place)+' → '+t(how)+(i<4?' · +1 XP':''),row)
-    }else hint('Володіння → Виробництво → Шахта → Ручний видобуток · +1 XP',row)
+     const tab=i===1||i===2?'Виробництво → ':i===4?'Торгівля в містах → ':i===5?'Господарство → ':''
+     hint(t(place)+' → '+tab+t(how)+(i<4?' · +1 XP':''),row)
+    }else if(s.pitHand)hint('За автоматичний видобуток досвід не нараховується. Міські вироби дають досвід шахтаря.',row)
+    else hint('Володіння → Виробництво → '+(s.mineLv?t('pitDig')+' · +1 XP':t('mine132')+' · спершу збудуй шахту на фермі'),row)
     if(recipe)hint(t('skill'+i)+' · '+recipe.full+' · '+t(recipe.used?'jobUsed':'onceDay'),row)
     if(j===6)return
     const product=['Підкова','Еліксир','Посівний мішок','Пайок','Маскувальний настій','Кріплення'][j]
@@ -15074,8 +15252,8 @@ function online67(){
   }else if(tab==='market'){
    purse()
    const listing=bar(wrap)
-   link('Лотами',()=>openBazaar114('board'),listing)
-   const single=link('Поштучно',jump('market'),listing)
+   link('Лотами',toLots||(()=>openBazaar114('board',-1,0,reload)),listing)
+   const single=link('Поштучно',reload,listing);single.disabled=true
    single.setAttribute('aria-current','page');single.className='on'
    hint('Поштучні оголошення для зерна, трав і руди.')
    if(x.bakery)link('Пекарня ›',jump('pantry'))
@@ -15092,11 +15270,12 @@ function online67(){
      if(a.stock[2])act('Викувати підкови','aid',{pick:2,commission:'smith'},row)
     }
    }
-   if(a.stock.some(Boolean)){
+   const canSell=(n,i)=>n&&!rows.some(v=>v.seller===a.me&&v.good===i)
+   if(a.stock.some(canSell)){
     const sale=add(wrap,'details','');add(sale,'summary','Виставити на продаж')
     hint('Ціна однієї одиниці · від 10 до 40 ⬡, крок 5 ⬡. Одне оголошення на кожен товар.',sale)
     const price=field(sale,'Ціна в золоті',2);price.value='20';price.inputMode='numeric'
-    a.stock.forEach((n,i)=>{if(n)link('Продати · '+goods90[i],()=>submitGold114(price,10,40,n=>run('sell',{price:n,pick:i})),sale)})
+    a.stock.forEach((n,i)=>{if(canSell(n,i))link('Продати · '+goods90[i],()=>submitGold114(price,10,40,n=>run('sell',{price:n,pick:i})),sale)})
    }
    sub({all:'Усі',0:'Зерно',1:'Трави',2:'Руда'})
    if(!rows.length)hint('Пропозицій поки немає. Товари також можна використати в обороні.')
@@ -15104,8 +15283,9 @@ function online67(){
     const row=block(goods90[v.good]+' · '+v.price*5+' ⬡',v.name)
     if(v.seller===a.me)act('Зняти з продажу','cancel',{id:v.id},row)
     else if(a.coins>=v.price)act('Купити за '+v.price*5+' ⬡','buy',{id:v.id},row)
+    else hint('Бракує '+(v.price*5-exchangeGold114(a))+' ⬡',row)
    }
-   link('Міські роботи ›',exchange)
+   link('Міські роботи ›',()=>exchange(reload))
   }else if(tab==='family'){
    const visit127=async(place)=>{
     if(pending79||s.e||s.dead||resting126||!guard79)return say('Заверши поточну дію.')
@@ -15129,7 +15309,8 @@ function online67(){
    }
    if(!a.mate&&!npc127){
     const line=block('З ким створити родину?')
-    link('З другом-гравцем ›',()=>world90('people',{},null,reload),line)
+    link('З другом-гравцем ›',jump('people'),line)
+    hint('Відкрий профіль друга у списку людей, щоб запропонувати шлюб.',line)
     if(access64('locals'))link('З мешканцем міста ›',()=>visit127('square'),line)
     hint(access64('locals')?'Для шлюбу з мешканцем стань близьким другом і ходи на побачення.':'Знайомства з мешканцями відкриються після 4 драконів.',line)
    }
@@ -15206,8 +15387,13 @@ function online67(){
      act('Прийняти','agree',{id:v.id},row);act('Відмовити','refuse',{id:v.id},row)
     }else hint('Очікуємо рішення очільника',row)
    }
-   if(!active&&!list.length&&!rows.length)hint('Ще немає інших доступних кланів.')
-   if(!active&&a.k>=14&&x.chief&&!done('treaty')&&!list.some(v=>!v.incoming)){
+   if(active||!x.chief||a.k<14||done('treaty')||list.some(v=>!v.incoming)){
+    if(!list.length)hint(!x.chief?'Договори пропонує голова клану.':a.k<14?'Для переговорів потрібно 14 перемог над драконами.':'Сьогодні ти вже пропонував договір.')
+    if(action&&!a.note)say('Готово ✓')
+    return
+   }
+   if(!list.length&&!rows.length)hint('Ще немає інших доступних кланів.')
+   if(rows.length){
     for(const v of rows){
      const row=block(v.title,'Запропонувати договір')
      choices(['Союз','Облога'],'treaty',{id:v.id},row)
@@ -15318,8 +15504,8 @@ function online67(){
   if(mine&&related)link(sagas110[related]+' ›',jump(related))
   if(tab!=='more'&&(skip||a.rows.length>8)){
    const line=bar()
-   if(skip)link('‹ Попередні',()=>world90(tab,{...opts,skip:skip-8},null,origin),line)
-   if(a.rows.length>8)link('Наступні ›',()=>world90(tab,{...opts,skip:skip+8},null,origin),line)
+   if(skip)link('‹ Попередні',()=>world90(tab,{...opts,skip:Math.max(0,skip-8)},null,origin,toLots),line)
+   if(a.rows.length>8)link('Наступні ›',()=>world90(tab,{...opts,skip:skip+8},null,origin,toLots),line)
   }
   if(action&&!a.note)say('Готово ✓')
  }
@@ -15464,7 +15650,7 @@ function online67(){
   const row=add(body,'div','');row.className='tabs114'
   for(const [label,fn] of links){
    const el=button(label,fn,row)
-   if(label===selected)el.setAttribute('aria-current','page')
+   if(label===selected){el.setAttribute('aria-current','page');el.disabled=true}
   }
  }
  function routes119(rows,parent=body,variant=''){
@@ -15511,7 +15697,7 @@ function online67(){
   if(guard79?.retry)return send79()
   return open(()=>openBazaar114(tab))
  }
- async function openBazaar114(tab='start',filter=-1,offset=0){
+ async function openBazaar114(tab='start',filter=-1,offset=0,singles=null){
   const enter=()=>{box.close();followPage('forge')}
   if(!me||!main176&&!guard79){
    page(hub114)
@@ -15522,24 +15708,24 @@ function online67(){
   }
   page(hub114)
   add(body,'small','Перевіряю ціни й залишки…')
-  try{view114(await rpc('trade114/board',{filter,offset}),tab,filter,offset)}
+  try{view114(await rpc('trade114/board',{filter,offset}),tab,filter,offset,singles)}
   catch(e){
-   page(hub114);add(body,'small','Торги тимчасово недоступні. Особисте золото й матеріали залишаються з героєм.')
-   button('Спробувати ще',()=>openBazaar114(tab,filter,offset))
+   page(hub114,singles);add(body,'small','Торги тимчасово недоступні. Особисте золото й матеріали залишаються з героєм.')
+   button('Спробувати ще',()=>openBazaar114(tab,filter,offset,singles))
    if(!guard79)button('Заготівля для себе · кузня',enter)
    throw e
   }
  }
- function view114(d,tab,filter,offset){
-  const go=(key,f=-1,i=0)=>openBazaar114(key,f,i),refresh=()=>go(tab,filter,offset)
-  const back=()=>view114(d,tab,filter,offset)
+ function view114(d,tab,filter,offset,singles=null){
+  const go=(key,f=-1,i=0)=>openBazaar114(key,f,i,singles),refresh=()=>go(tab,filter,offset)
+  const back=()=>view114(d,tab,filter,offset,singles)
   const time=n=>n>0?Math.ceil(n/60)+' хв':'готово'
   const msg={queue:'Додано до черги',claim:'Готові партії на складі',guild:'Гільдія сплатила 20 ⬡',cancel:'Резерв повернено',contract:'Замовлення оплачено'}
   async function send(op,arg={},dest=tab){
    const f=dest===tab?filter:-1
    try{
     const v=await rpc('trade114/'+op,{day:d.day,rev:d.rev,...arg,filter:f,offset:0})
-    view114(v,dest,f,0)
+    view114(v,dest,f,0,singles)
     const rest=v.mine.find(x=>x.good===arg.good)
     say(msg[op]||(rest?'У заявці залишилося лотів · '+rest.lots:'Угоду виконано · дивись «Склад»'))
    }catch(e){
@@ -15592,7 +15778,7 @@ function online67(){
   }
   const names={start:hub114,board:'Торги між гравцями',work:'Робота',orders:'Замовлення',stock:'Склад',rich:'Багатії'}
   const start=()=>go('start')
-  page(names[tab]||hub114,tab==='start'?null:filter>=0?()=>go('board'):start)
+  page(names[tab]||hub114,tab==='start'?singles:filter>=0?()=>go('board'):tab==='board'&&singles?singles:start)
   budget119(d)
   const ready=d.queue.filter(x=>!x.left),next=d.queue.find(x=>x.left>0)
   const nav=[
@@ -15630,7 +15816,7 @@ function online67(){
   }else if(tab==='board'){
    if(guard79)tabs114([
     ['Лотами',()=>go('board',filter,offset)],
-    ['Поштучно',()=>world90('market',{},null,()=>go('board',filter,offset))]
+    ['Поштучно',singles||(()=>world90('market',{},null,refresh,refresh))]
    ],'Лотами')
    button('Створити заявку',()=>pick(null)).className='on'
    const select=add(body,'select','')
@@ -15641,9 +15827,9 @@ function online67(){
    if(filter>=0){
     const g=filter
     card114(goods114[g]+' · '+lot114[g]+' шт.','На складі '+d.stock[g]+' · ціна за 1 шт. від '+lo114[g]+' до '+hi114[g]+' ⬡')
-    if(d.mine.some(x=>x.good===g))button('Моя заявка · склад',()=>go('stock'))
-    else tabs114([['Купити',()=>offer(g,true)],['Продати',()=>offer(g,false)]])
+    if(!d.mine.some(x=>x.good===g))tabs114([['Купити',()=>offer(g,true)],['Продати',()=>offer(g,false)]])
    }
+   if(d.mine.some(x=>filter<0||x.good===filter))button('Моя заявка · склад',()=>go('stock'))
    if(!d.orders.length){
     const empty=card114('Відкритих заявок немає','Можна запропонувати власну ціну або продати запаси місту.')
     button('Переглянути замовлення',()=>go('orders'),empty)
@@ -15651,14 +15837,15 @@ function online67(){
    for(const x of d.orders){
     const size=lot114[x.good],gross=x.price*size
     const c=card114(goods114[x.good]+' ×'+size+' · '+gross+' ⬡ за лот',x.name+(x.buy?' купує':' продає')+' · '+x.price+' ⬡/шт. · лотів '+x.lots+' · ще '+time(x.left))
-    if(x.pid===d.pid||d.mine.some(m=>m.good===x.good))button('Моя заявка · склад',()=>go('stock'),c)
+    if(x.pid===d.pid)add(c,'small','Твоя заявка')
+    else if(d.mine.some(m=>m.good===x.good))add(c,'small','Спершу зніми свою заявку на цей товар зі складу.')
     else button(x.buy?'Продати за цією ціною':'Купити за цією ціною',()=>offer(x.good,!x.buy,x.price),c)
    }
    if(offset)button('‹ Попередні',()=>go(tab,filter,offset-12))
    if(d.more)button('Наступні ›',()=>go(tab,filter,offset+12))
   }else if(tab==='work'){
    const q=card114('Черга · '+d.queue.length+'/'+d.cap,d.cap<8?'Партії · '+d.xp+'/12 до розширення черги.':'Отримано партій · '+d.xp)
-   for(const x of d.queue)add(q,'small',goods114[x.good]+' ×'+x.qty+' · '+time(x.left))
+   for(const x of d.queue)if(x.left)add(q,'small',goods114[x.good]+' ×'+x.qty+' · '+time(x.left))
    routes119([['Міські роботи й заклади','Щоденні зміни за золото',exchange],['Добові запаси та рейд','Винагороди за участь',()=>openExchange113('stock')]])
    if(d.wood>=10&&d.woodLeft)button(guard79?'До замовлень · 10 колод за 20 ⬡ ›':'Передати 10 колод',()=>go('orders'))
    if(d.queue.length<d.cap)add(body,'b','Заготівля матеріалів').className='summary119'
@@ -15856,7 +16043,7 @@ function online67(){
    if(!d.harvested&&d.worked)action(work,'Забрати деревину й смолу','harvest',{},'Деревина +1 · Смола +1')
    if(!d.allJobs)add(work,'small','Виконай усі три роботи за день, щоб забрати залізо та відкрити замовлення стайні.')
    else if(!d.ironTaken)action(work,'Забрати залізо','iron',{},'Залізо +1')
-   button('Міські роботи ›',exchange,work)
+   button('Міські роботи ›',()=>exchange(refresh),work)
    const smith=item('Замовлення стайні','Після трьох робіт можна віддати одну підкову стайні за 60 ⬡. Підкови й смолоскипи виготовляють або купують на біржі п’яти міст.')
    if(d.delivered)add(smith,'small','✓ Стайня прийняла підкову. Наступне замовлення після опівночі за Києвом.')
    else if(d.allJobs&&stock[4])action(smith,'Передати стайні · +60 ⬡','deliver',{},'Підкова −1 · Золото +60 ⬡','Стайня забере одну підкову. Замовлення можна виконати раз на добу.')
@@ -15925,7 +16112,7 @@ function online67(){
   if(!/^\d+$/.test(raw)||value<min||value>max||value%5)return say('Вкажи від '+min+' до '+max+' ⬡ з кроком 5 ⬡.')
   return send(value/5)
  }
- function crest(n){return n>=50?'Цитадель':n>=15?'Фортеця':n>=5?'Форт':'Вежа'}
+ function keepRank133(n){return n>=50?'Цитадель':n>=15?'Фортеця':n>=5?'Форт':'Вежа'}
  innDirectory119=()=>open(async()=>{
   const back=()=>box.close()
   page(ui74('directory'),back)
@@ -15936,28 +16123,29 @@ function online67(){
   }
   await directory('inn',s.zone,'all',0,back)
  })
- async function exchange(){
-  const w=await market('wallet')
-  page('Міські роботи',()=>openBazaar114('work'))
+ async function exchange(back=()=>openBazaar114('work')){
+  const w=await market('wallet'),reload=()=>exchange(back)
+  const venues=(kind,filter)=>directory(kind,s.zone,filter,0,reload,true)
+  page('Міські роботи',back)
   button('Біржа п’яти міст',()=>openBazaar114())
   add(body,'b',balance(w))
   button(hall113,()=>openExchange113())
   const left=jobs68.filter((_,i)=>!(w.mask&(1<<i)))
   add(body,'p',left.length?'Роботи на сьогодні · '+left.length+'/3':'Роботи завершено · нові о 00:00 за Києвом')
   if(left.length){
-   add(body,'small',w.bonus?'Обід додасть 25 ⬡ до наступної роботи.':w.coins<4?'Почни з роботи. Потім завітай у таверну перед наступною зміною.':'Обід за 20 ⬡ додасть 25 ⬡ до наступної роботи. Замкове замовлення дає ще 35 ⬡.')
-   if(!w.contract)button('Знайти роботу в замку · +35 ⬡',()=>directory('keep',s.zone,'jobs'))
+   add(body,'small',w.bonus?'Обід додасть 25 ⬡ до наступної роботи.':w.meal?'Сьогодні ти вже скористався бонусом за обід.':w.coins<4?'Почни з роботи. Потім завітай у таверну перед наступною зміною.':'Обід за 20 ⬡ додасть 25 ⬡ до наступної роботи.')
+   if(!w.contract)button('Знайти роботу в замку · +35 ⬡',()=>venues('keep','jobs'))
    jobs68.forEach((name,i)=>{
-    if(!(w.mask&(1<<i)))button(name+' · +'+(10+w.bonus)*5+' ⬡',()=>perform(w,'work',{job:i}))
+    if(!(w.mask&(1<<i)))button(name+' · +'+(10+w.bonus)*5+' ⬡',()=>perform(w,'work',{job:i},reload))
    })
   }
   add(body,'h3','Заклади гравців')
-  button('Таверни · пообідати',()=>directory('inn',s.zone,'all'))
-  button('Замки · замовлення',()=>directory('keep',s.zone,'all'))
+  button(w.meal||!left.length?'Таверни гравців':'Таверни · пообідати',()=>venues('inn','all'))
+  if(w.contract||!left.length)button('Замки · замовлення',()=>venues('keep','all'))
   if(s.united127){
-   if(w.wins>=10)button('Замок замовлень',()=>properties())
-  }else if(w.wins>=5)button('Мої заклади · '+w.mine.length,()=>properties())
-  button('Оновити',exchange)
+   if(w.wins>=10)button('Замок замовлень',()=>properties(reload))
+  }else if(w.wins>=5)button('Мої заклади · '+w.mine.length,()=>properties(reload))
+  button('Оновити',reload)
  }
  async function perform(w,op,args,refresh=exchange){
   const next=await market(op,{...args,rev:w.rev})
@@ -15999,13 +16187,13 @@ function online67(){
     add(body,'small','Наступна таверна · здолай '+need+' драконів загалом.')
    }else if(cost&&(w.jobs<6||s.g<cost)){
     add(body,'small','Міські роботи '+Math.min(6,w.jobs)+'/6 · золото '+Math.min(s.g,cost)+'/300 ⬡')
-    if(w.jobs<6)button('Міські роботи',exchange)
+    if(w.jobs<6)button('Міські роботи',()=>exchange(reload))
    }else{
     const title=input('Публічна назва','text',24)
     if(!cost)add(body,'small','Усі поліпшення залишаться. Гравці побачать лише нову назву закладу й твій нік.')
     button(cost?'Заснувати таверну · 300 ⬡':'Відкрити без доплати',async()=>{
      const name=title.value.trim()
-     if(!/^[a-zA-Z0-9А-Яа-яІіЇїЄєҐґŁłĄąĆćĘęŃńÓóŚśŹźŻżÄäÖöÜüß _’'-]{2,24}$/.test(name))throw Error('Вкажи 2–24 літери, цифри, пробіли або дефіси.')
+     if(!/^[a-zA-Z0-9А-Яа-яІіЇїЄєҐґŁłĄąĆćĘęŃńÓóŚśŹźŻżÄäÖöÜüß _’'-]{2,24}$/.test(name))throw Error('Назва має містити 2–24 символи. Дозволено літери, цифри, пробіли, дефіс, апостроф і підкреслення.')
      if(window.confirm('Відкрити «'+name+'» для гравців у місті '+city+(cost?' за 300 ⬡':' без доплати')+'?'))await act('open',{title:name,zone,price:cost})
     })
    }
@@ -16027,9 +16215,9 @@ function online67(){
     add(host,'p','Золото '+Math.min(cost*5,exchangeGold114(w))+'/'+cost*5+' ⬡ · Роботи '+Math.min(w.jobs,need)+'/'+need)
     if(w.coins>=cost&&w.jobs>=need)button('Заснувати · '+cost*5+' ⬡',()=>build(w,k,cost,reload),host)
    }else{
-    add(host,'p',cities[v.zone][+L.value]+' · '+(inn?'Обідів ':crest(v.visits)+' · Виконано ')+v.visits)
+    add(host,'p',cities[v.zone][+L.value]+' · '+(inn?'Обідів ':keepRank133(v.visits)+' · Виконано ')+v.visits)
     if(inn){
-     if(v.earned)button('Забрати виторг · '+v.earned*5+' ⬡',()=>perform(w,'collect',{}),host)
+     if(v.earned)button('Забрати виторг · '+v.earned*5+' ⬡',()=>perform(w,'collect',{},reload),host)
      else add(host,'small','Поки немає виторгу.')
     }else{
      add(host,'small','Вільні замовлення · '+v.fund+'/10')
@@ -16057,9 +16245,9 @@ function online67(){
    if(window.confirm(value+' · '+cities[zone][+L.value]+' · −'+cost*5+' ⬡. Місто не можна змінити. Заснувати?'))await perform(w,'build',{kind:k,title:value,zone},reload)
   })
  }
- async function directory(k,z,filter,start=0,back=exchange){
+ async function directory(k,z,filter,start=0,back=exchange,fromJobs=false){
   const inn=k==='inn',title=inn?ui74('directory'):'Замки'
-  const show=(zone=z,tab=filter,offset=0)=>directory(k,zone,tab,offset,back)
+  const show=(zone=z,tab=filter,offset=0)=>directory(k,zone,tab,offset,back,fromJobs)
   let w,items
   try{[w,items]=await Promise.all([market('wallet'),market('list',{kind:k,zone:z,filter,offset:start})])}
   catch(e){
@@ -16068,15 +16256,17 @@ function online67(){
    button('Спробувати ще раз',()=>show(z,filter,start))
    return
   }
-  const manage=()=>s.united127?manage127(()=>show(z,filter,start)):properties()
+  const reload=()=>show(z,filter,start)
+  const jobs=fromJobs?back:()=>exchange(reload)
+  const manage=()=>s.united127?manage127(reload):properties(reload)
   const owned=inn&&w.mine.find(v=>v.kind==='inn'&&(!s.united127||v.zone===z))
   const rows=inn?items.filter(v=>v&&v.id>0&&v.pid>0&&v.pid!==me.id&&v.name&&v.title&&(!v.kind||v.kind==='inn')&&(v.zone==null||v.zone===z)):items
   page(title,back)
   add(body,'b',balance(w))
-  add(body,'small',inn?'Один обід на день дає +25 ⬡ за наступну міську роботу. Обід коштує 20 ⬡.':'Першими бачиш заклади з менш ніж 5 відвідинами. Добірка змінюється щодня.')
+  add(body,'small',inn?'Один обід на день дає +25 ⬡ за наступну міську роботу. Обід коштує 20 ⬡.':'Першими показано замки з вільними замовленнями. Добірка змінюється щодня.')
   region68(z,async zone=>{
    busy=true
-   try{await show(zone)}catch(e){say(e.message);await exchange().catch(()=>home())}finally{busy=false}
+   try{await show(zone)}catch(e){await back();say(e.message)}finally{busy=false}
   })
   const tabs=add(body,'div','');tabs.className='filters68'
   for(const [id,label] of [['all','Усі'],['fresh','Нові'],['friends','Друзі'],...inn?[]:[['jobs','Є робота']]]){
@@ -16096,11 +16286,11 @@ function online67(){
    const block=add(body,'section','')
    add(block,'b',(v.fresh?'✦ ':'')+v.title)
    button(who({...v,id:v.pid})+' ›',()=>inspect71({...v,id:v.pid},()=>show(z,filter,start)),block).className='peer71'
-   add(block,'small',(inn?'Обідів '+v.visits:crest(v.visits)+' · Замовлень '+v.fund))
+   add(block,'small',(inn?'Обідів '+v.visits:keepRank133(v.visits)+' · Замовлень '+v.fund))
    const why=job<0?'Сьогодні роботи завершено':inn?w.meal?'Обід уже був':w.coins<4?'Потрібно 20 ⬡':'':w.contract?'Замкову роботу вже виконано':!v.fund?'Немає замовлень':''
    if(why)add(block,'small',why)
    else button(inn?'Пообідати · −20 ⬡, потім +25 ⬡':jobs68[job]+' · +'+(17+w.bonus)*5+' ⬡',async()=>{
-    if(window.confirm(v.title+' · '+(inn?'Витратити 20 ⬡ на обід?':'Використати одну з денних робіт?')))await perform(w,inn?'meal':'work',inn?{id:v.id}:{id:v.id,job})
+    if(window.confirm(v.title+' · '+(inn?'Витратити 20 ⬡ на обід?':'Використати одну з денних робіт?')))await perform(w,inn?'meal':'work',inn?{id:v.id}:{id:v.id,job},jobs)
    },block)
   }
   if(start)button('‹ Попередні',()=>show(z,filter,Math.max(0,start-8)))
@@ -16111,9 +16301,9 @@ function online67(){
     if(w.wins>=5)button(s.united127&&(s.tav||s.zone!==z)?'Мої таверни':'Заснувати таверну',manage)
     else add(body,'small','Щоб заснувати таверну для гравців, здолай 5 драконів у серверній кампанії, виконай 6 міських робіт і накопич 300 ⬡.')
    }
-   button('Міські роботи',exchange)
+   if(!fromJobs)button('Міські роботи',jobs)
   }
-  button('Оновити',()=>show(z,filter,start))
+  button('Оновити',reload)
  }
  async function logout(){
   forgetSession()
@@ -16977,7 +17167,6 @@ function online67(){
      if(r.mine)info(settings,'Наступні зміни будуть доступні завтра.')
      else info(settings,'Візит не змінює твого поточного міста в Драконії. Для поселення обери місто на вкладці «Міста».')
     }
-    btn(root,'Зв’язки з іншими землями','network',()=>detail(d,goBack,'ties',slot))
    }else{
     const relation=k=>k==='empire'?'Імперія':'Союз'
     const plan=(p,label,actionId,prompt,op,args,message)=>btn(p,label,actionId,()=>window.confirm(prompt)&&act(op,args,message))
@@ -17000,7 +17189,6 @@ function online67(){
      btn(root,'Знайти землі на карті','map',()=>browse(r.kind))
     }else if(!d.mine.length){
      info(root,'Каравани та союзи відкриються, коли матимеш власну державу. Зараз можна допомогти місцевим або оселитися в місті.')
-     btn(root,'Перейти до міст','towns',()=>detail(d,goBack,'town',slot))
     }else{
      info(root,'Кожне твоє володіння може відправити один караван за добу. Обидві сторони одержують матеріали.')
      for(const own of d.mine){
@@ -17350,7 +17538,8 @@ function online67(){
    pin79.hidden=false
    pin79.textContent=changed?'Стан оновлено · перевір дію':'✓ Героя збережено'
    if(morning126)status176('☾ Ранковий звіт · '+(morning126.night?.hits||0)+' боїв ›')
-   unpack79(data)
+   if(was&&!cmd&&!via.length&&clanCache133)clanCache133.until=0
+   unpack79(data,!!was)
    if(!was||prev!==s.place)scrollTo(0,0)
    if(data.create)character70(!was,!!was)
   }catch(e){
