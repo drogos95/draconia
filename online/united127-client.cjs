@@ -10,7 +10,7 @@ function part(a,b){
 }
 const code=part(' function add(parent,tag,value){',' function clear(){')+
  part(' async function rpc(op',' try{number=storage.')+
- part(' function pendingCopies128',' function chatFace176')+
+ part(' function pendingCopies128',' const social71=')+
  part(' const hub114=',' // The server assigns each numbered seal')+
  part(' const market=(op',' function submitGold114')+
  part(' async function manage127',' async function properties')

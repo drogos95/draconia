@@ -81,10 +81,11 @@ async function test(){
  async function boot(initial={},mockFetch){
   const stub=JSON.parse(fs.readFileSync('test.cjs','utf8').match(/^const stub=(.*)$/m)[1])
   const storage={...initial,getItem(k){return this[k]??null},setItem(k,v){this[k]=v}}
+  // Multiple subscribers share the online event (session and presence).
   const events={}
   const context=vm.createContext({events,fetch:mockFetch,require,crypto,TextEncoder,TextDecoder,atob,btoa,AbortController,setTimeout:()=>{},clearTimeout,matchMedia:()=>({matches:false}),navigator:{},storageMock:storage})
   const run=x=>vm.runInContext(x,context)
-  run(stub.replace('localStorage={setItem(){}}','localStorage=storageMock').split('const window=')[0]+'globalThis.window=globalThis;window.localStorage=storageMock;window.addEventListener=(name,fn)=>events[name]=fn;E.prototype.prepend=function(x){this.children.unshift(x)};document.open=()=>{};document.close=()=>{};document.body=new E;document.readyState="complete"')
+  run(stub.replace('localStorage={setItem(){}}','localStorage=storageMock').split('const window=')[0]+'globalThis.window=globalThis;window.localStorage=storageMock;window.addEventListener=(name,fn)=>{const previous=events[name];events[name]=(...args)=>{previous?.(...args);fn(...args)}};E.prototype.prepend=function(x){this.children.unshift(x)};document.open=()=>{};document.close=()=>{};document.body=new E;document.readyState="complete"')
   const get=id=>run("document.getElementById('"+id+"')")
   run('E.prototype.showModal=function(){this.open=true};E.prototype.close=function(){this.open=false}')
   get('builtin').textContent=raw

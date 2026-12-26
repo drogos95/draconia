@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.35.1</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.36.0</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2331,6 +2331,24 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 }
 #net67 .clans132 label.right134{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-size:15px;cursor:pointer}
 #net67 .clans132 .right134 input{order:-1;flex:none;width:21px;height:21px;margin:0;padding:0;accent-color:var(--edge140)}
+/* Keep the dot outside the tinted portrait and clear of lineage marks. */
+#net67 .presence136{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;order:-1;vertical-align:middle}
+#net67 .presence136 .avatar70{margin:0;width:36px}
+#net67 .world90 .citizen90 .presence136 .avatar70{width:44px}
+#net67 .person70 .presence136 .avatar70{width:48px}
+#net67 .author70 .presence136 .avatar70{width:30px}
+#net67 .private77 .presence136 .avatar70{width:32px}
+#net67 .presence136 .dot136{position:absolute;display:block;width:10px;height:10px;right:-2px;bottom:-1px;border-radius:50%;background:#42ef86;box-shadow:0 0 0 2px #092020,0 0 4px #082128;pointer-events:none;z-index:1}
+#net67 .presence136 .avatar70[data-lineage121]+.dot136{top:-1px;bottom:auto}
+#net67 .presence136 .dot136[hidden],#net67 .presence136:not(:has(.avatar70)):has(.dot136[hidden]){display:none}
+#net67 .presence136:not(:has(.avatar70)) .dot136{position:static}
+#net67 .row136,#net67 .world90 .row136{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-width:0;text-align:left;overflow-wrap:anywhere}
+#net67 button.row136,#net67 .world90 button.row136{padding:9px 10px}
+#net67 .world90 .clans132 button.row136,#net67 .world90 button.name90.row136{padding:6px}
+#net67 .world90 .citizen90>span:last-child,#net67 .author70 b{min-width:0;overflow-wrap:anywhere}
+#net67 .author70 time{flex:none}
+#net67 .row136 .presence136{margin-left:3px}
+#net67 h3.row136,#net67 .personName133.row136{margin-block:6px 10px;justify-content:center}
 </style>
 
 <svg id="silhouettes125" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -2342,7 +2360,7 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.35.1</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.36.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -14132,7 +14150,75 @@ function online67(){
   if(back)button(en172('‹ Назад','‹ Back'),back).className='back74'
   add(body,'h3',title);box.scrollTop=0
  }
+ // One presence read per group of new faces. Existing social sync refreshes
+ // visible dots in place, without replacing chat messages, focus or scroll.
+ const statuses136=new Map()
+ let timer136=0,serial136=0
+ function watch136(){
+  if(!box.open||!me||document.hidden)return []
+  return [...new Set(Array.from(body.querySelectorAll?.('.presence136[data-pid]')||[],el=>Number(el.dataset.pid)))].slice(0,100)
+ }
+ function paint136(){
+  const offline=typeof navigator!=='undefined'&&navigator.onLine===false
+  for(const el of body.querySelectorAll?.('.presence136[data-pid]')||[]){
+   const status=statuses136.get(Number(el.dataset.pid))
+   el.lastChild.hidden=offline||!status?.online||Date.now()-status.at>100000
+  }
+ }
+ function resetPresence136(){
+  clearTimeout(timer136);timer136=0;serial136++
+  statuses136.clear();paint136()
+ }
+ function applyPresence136(ids,data,serial,account){
+  if(account!==me||serial!==serial136||document.hidden)return
+  const present=new Set(Array.isArray(data?.online136)?data.online136:[])
+  const now=Date.now()
+  for(const [pid,record] of statuses136)if(now-record.at>60000)statuses136.delete(pid)
+  for(const id of ids)statuses136.set(id,{at:now,online:present.has(id)})
+  paint136()
+ }
+ async function loadPresence136(){
+  timer136=0
+  const ids=watch136(),account=me
+  if(!ids.length)return
+  const serial=++serial136
+  try{
+   const data=await social71('presence136',{watch136:ids})
+   applyPresence136(ids,data,serial,account)
+  }catch{applyPresence136(ids,null,serial,account)}
+ }
+ function chatFace176(parent,look,name,pid,online){
+  const valid=Number.isSafeInteger(pid)&&pid>0
+  if(!valid&&!art)return
+  const holder=add(parent,'span','')
+  holder.className='presence136'
+  if(art){
+   const n=(v,max)=>v!=null&&/^\d+$/.test(String(v))&&Number(v)<=max?Number(v):null
+   const race=n(look?.race,5),sex=n(look?.sex,1)
+   const el=add(holder,'i','')
+   if(race===null||sex===null){
+    el.className='avatar70 initial176';el.setAttribute('aria-hidden','true')
+    el.textContent=Array.from(name||'?')[0].toUpperCase()
+   }else face70(el,race,sex,rankFromWins77(Number(look.wins)),n(look.job??look.profession,2)??0,n(look.armor,7)??0,n(look.weapon,7)??0,n(look.lineage121,5+lineages121.length))
+  }
+  if(!valid)return
+  holder.dataset.pid=String(pid)
+  const dot=add(holder,'i','')
+  dot.className='dot136';dot.setAttribute('role','img')
+  dot.title=typeof words==='function'?words('В сети','Онлайн','Online','Online','Online'):'Онлайн'
+  dot.setAttribute('aria-label',dot.title)
+  if(typeof online==='boolean')statuses136.set(pid,{online,at:Date.now()})
+  const status=statuses136.get(pid),fresh=status&&Date.now()-status.at<15000
+  dot.hidden=!fresh||!status.online||(typeof navigator!=='undefined'&&navigator.onLine===false)
+  if(!fresh&&!timer136&&box.open&&!document.hidden&&body.querySelectorAll)timer136=setTimeout(loadPresence136,90)
+ }
+ function playerRow136(el,p,look=p.guise){
+  el.className=(el.className?el.className+' ':'')+'row136'
+  chatFace176(el,look,p.name,p.pid??p.id,p.online136)
+  return el
+ }
  function clear(){
+  resetPresence136()
   partner127=false
   resetPress122();resting126=morning126=null
   clanCache133=null;resetAlerts135()
@@ -14507,7 +14593,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.35.1',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.36.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -14537,14 +14623,6 @@ function online67(){
   if(!guard79)throw Error('Не вдалося завантажити героя із сервера.')
   main176={source:'campaign'}
   home();drawBell135();beat();sync71();refreshAlerts135()
- }
- function chatFace176(parent,look,name){
-  if(!art)return
-  const n=(v,max)=>v!=null&&/^\d+$/.test(String(v))&&Number(v)<=max?Number(v):null
-  const race=n(look?.race,5),sex=n(look?.sex,1)
-  const el=add(parent,'i','')
-  if(race===null||sex===null){el.className='avatar70 initial176';el.textContent=Array.from(name||'?')[0].toUpperCase();return}
-  face70(el,race,sex,rankFromWins77(Number(look.wins)),n(look.job??look.profession,2)??0,n(look.armor,7)??0,n(look.weapon,7)??0,n(look.lineage121,5+lineages121.length))
  }
  const social71=(op,arg={})=>rpc('social/'+op,arg)
  let ownLook79=null
@@ -14629,13 +14707,15 @@ function online67(){
   const own=me,seq=++serial71,look=look71(),key=JSON.stringify(look)
   working71=true
   try{
-   const data=await social71('sync')
+   const ids=watch136(),serial=ids.length?++serial136:0
+   const data=await social71('sync',ids.length?{watch136:ids}:{})
+   if(ids.length)applyPresence136(ids,data,serial,own)
    if(seq!==serial71||own!==me)return
    ownLook79=data.appearance;stamp71=key;badges71(data)
    if(guard79&&!busy)refreshAlerts135()
    const thread=view71
    if(thread&&unread71[thread.id]&&!busy&&box.open)await thread.refresh()
-  }catch{}finally{working71=false}
+  }catch{paint136()}finally{working71=false}
  }
  function summary71(){
   const tag=add(body,'div',[alerts135.friends?'Запити в друзі · '+alerts135.friends:'',alerts135.mail?'Нові листи · '+alerts135.mail:''].filter(Boolean).join('   •   '));tag.className='notify71'
@@ -14648,6 +14728,8 @@ function online67(){
   if(!a)try{a=await social71('view',{id:p.id})}catch{}
   if(!holder.isConnected||viewer133!==me||turn133!==epoch||!box.open)return
   if(a?.level){
+   const heading=body.querySelector?.('h3')
+   if(heading)playerRow136(heading,p,a)
    const rank=rankFromWins77(a.wins)
    const cached=p.id===me.id?heroClan133():undefined
    const card={}
@@ -14671,7 +14753,7 @@ function online67(){
    }
   }else{
    if(post?.sex!=null){
-    if(art)face70(add(holder,'i',''),post.race,post.sex,rankFromWins77(post.wins),post.profession??0,0,0,post.lineage121)
+    chatFace176(holder,post,post.name,post.author)
     add(holder,'b',description71(post.race,post.profession??0,post.sex,post.lineage121))
    }
    add(holder,'small','Гравець ще не обрав героя.')
@@ -14702,7 +14784,8 @@ function online67(){
   for(const a of data.items){
    const row=add(body,'section',''),head=add(row,'div','')
    head.className='person70'
-   if(art&&Number.isInteger(a.job)&&classes[a.job])face70(add(head,'i',''),a.race,a.sex,29,a.job,a.armor,a.weapon,a.lineage121);else add(head,'span',raceName121(a.race,a.lineage121,a.sex))
+   chatFace176(head,{...a,wins:200},a.name,a.pid)
+   if(!art)add(head,'span',raceName121(a.race,a.lineage121,a.sex))
    add(head,'b',a.name+' · '+titles71(a.sex)[29])
    add(row,'small',txt78(a.law===1?'storm':'peace')+' · '+a.inscribed)
   }
@@ -15064,7 +15147,8 @@ function online67(){
     for(const v of members){
      const id=v.pid,role=roleOf(id)
      const panel=row('')
-     jump(v.name+(id===a.me?' · ти':''),'person',{id},panel).className='name90'
+     const member=jump(v.name+(id===a.me?' · ти':''),'person',{id},panel)
+     member.className='name90';playerRow136(member,v)
      hint(offices[role]+' · '+(c.contributions?.[id]||0),panel)
      if(id===a.me)continue
      const rank=ranks.find(r=>r.id===role)
@@ -15125,7 +15209,10 @@ function online67(){
     link(chat?'Оновити чат':'Оновити дошку',reload).className='minor70'
     const notes=chat?c.chat:a.rows.slice(0,8)
     if(!notes.length)hint(chat?'Почни розмову з кланом.':'Оголошень поки немає.')
-    for(const v of notes)row(v.name+(v.at?' · '+stamp(v.at):''),v.body)
+    for(const v of notes){
+     const note=row(v.name+(v.at?' · '+stamp(v.at):''),v.body)
+     if(v.pid)playerRow136(note.firstChild,v,members.find(m=>m.pid===v.pid)?.guise)
+    }
     if(!chat)paginate(n=>world90('guild',{view132:'board',skip:n},null,origin))
    }
    box.scrollTop=position
@@ -15237,7 +15324,7 @@ function online67(){
    for(const v of rows)link(v.pos+'. '+v.name+(v.pid===a.me?' · ти':'')+'   ·   '+v.score,goPerson(v.pid))
    link('Зала легенд',()=>hall78('page',null,reload))
   }else if(tab==='people'){
-   if(group==='active')hint('Активні на площах усіх міст за останні 100 секунд.')
+   if(group==='active')hint('Гравці, які були в грі впродовж останніх 100 секунд.')
    if(group==='city')hint('Гравці, які оселилися в тому ж місті, що й ти.')
    const find=bar(),query=field(find,'Частина ніку',18)
    query.value=opts.text||''
@@ -15247,9 +15334,9 @@ function online67(){
    if(!rows.length)hint('Нікого не знайдено. Переглянь усіх мешканців.')
    for(const v of rows){
     const g=v.guise
-    if(!g){link(v.name,goPerson(v.pid));continue}
+    if(!g){playerRow136(link(v.name,goPerson(v.pid)),v);continue}
     const e=link('',goPerson(v.pid));e.className='citizen90'
-    if(art)face70(add(e,'i',''),g.race,g.sex,rankFromWins77(g.wins),g.job??0,g.armor,g.weapon,g.lineage121)
+    chatFace176(e,g,v.name,v.pid,v.online136)
     const line=add(e,'span','');add(line,'b',v.name+(v.pid===a.me?' · ти':''));hint(heroTitle122(g.wins,g.sex)+' · '+g.level,line)
    }
   }else if(tab==='more'){
@@ -15274,8 +15361,9 @@ function online67(){
   }else if(tab==='person'){
    const clanTitle133=clanLabel133(x)
    if(!x.name)return hint('Герой недоступний.')
-   add(wrap,'b',x.name+' #'+opts.id).className='personName133'
+   const person=add(wrap,'b',x.name+' #'+opts.id);person.className='personName133'
    const g=opts.id===a.me?look71()||x.guise:x.guise
+   playerRow136(person,{name:x.name,id:opts.id},g)
    if(!g)return hint('Гравець ще не обрав героя.')
    const rank=rankFromWins77(g.wins)
    wrap.insertAdjacentHTML('beforeend',herald133(g,clanTitle133,description71(g.race,g.job??0,g.sex,g.lineage121),x.rank134))
@@ -16780,7 +16868,7 @@ function online67(){
  }
  async function logout(){
   forgetSession()
-  try{if(me)await rpc('leave');await request('/auth/v1/logout?scope=local',{},session.access_token)}
+  try{if(me)await rpc('leave',{logout136:true});await request('/auth/v1/logout?scope=local',{},session.access_token)}
   finally{clear()}
  }
  const summary=(l,k,g)=>'Рівень '+l+' · Дракони '+k+' · '+g+' ⬡'
@@ -17336,7 +17424,7 @@ function online67(){
   page('Гравці',back);playerTabs135('near',back)
   add(body,'b',city()+' · '+count(v.total))
   add(body,'small',v.total?'Щоб додати друга, відкрий його профіль. Ви обоє маєте бути на цій площі.':'Зараз тут лише ти. Домовтеся зустрітися на площі одного міста.')
-  for(const p of v.people)button(who(p)+' ›',async()=>{
+  for(const p of v.people)playerRow136(button(who(p)+' ›',async()=>{
    const peer=(await rpc('friends')).find(x=>x.id===p.id)
    await inspect71(peer||p,reload)
    if(peer){if(!peer.accepted)button('Переглянути запрошення',()=>friends(back));return}
@@ -17344,7 +17432,7 @@ function online67(){
    if(!window.confirm('Запросити '+who(p)+' до друзів?'))return
    await rpc('invite',{id:p.id});await friends(back)
    })
-  })
+  }),p)
   if(offset)button('‹ Попередні',()=>town(Math.max(0,start-8),back))
   if(start+8<v.total)button('Наступні ›',()=>town(start+8,back))
   button('Оновити',reload)
@@ -17796,7 +17884,7 @@ function online67(){
      add(head,'b','Система')
     }else{
      head=button('',()=>showAuthor(n),line);head.className='author70'
-     chatFace176(head,n.author===me.id?look71()??n:n,n.name)
+     chatFace176(head,n.author===me.id?look71()??n:n,n.name,n.author)
      add(head,'b',n.name+(n.author===me.id?' · я':''))
     }
     add(head,'time',new Date(n.posted).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}))
@@ -17818,7 +17906,7 @@ function online67(){
   async function showAuthor(n){
    const own=n.author===me.id
    page(who({id:n.author,name:n.name}),back)
-   await showLook71({id:n.author},back,n)
+   await showLook71({id:n.author,name:n.name},back,n)
    add(body,'p',n.body)
    if(own){
     button('Видалити моє повідомлення',async()=>{
@@ -17875,7 +17963,8 @@ function online67(){
   if(!rows.length)add(body,'small','Запросити друга можна на вкладці «Поруч», коли ви обоє на площі одного міста.')
   for(const p of rows){
    const group=add(body,'section',''),id=p.id
-   button(who(p)+' ›',()=>inspect71(p,reload),group).className='peer71'
+   const friend=button(who(p)+' ›',()=>inspect71(p,reload),group)
+   friend.className='peer71';playerRow136(friend,p)
    if(p.zone!=null)add(group,'small',cities[p.zone][+L.value])
    if(unread71[id])add(group,'b','Нові листи · '+unread71[id])
    if(p.accepted)button('Листування',()=>chat(p,reload),group)
@@ -17894,6 +17983,8 @@ function online67(){
   const [data,peerLook]=await Promise.all([social71('chat',{id}),art?social71('view',{id}).catch(()=>null):null])
   badges71(data)
   page(who(p),back)
+  const heading=body.querySelector?.('h3')
+  if(heading)playerRow136(heading,p,peerLook)
   button('Профіль · '+p.name,()=>inspect71({...p,accepted:true},()=>chat(p,back))).className='peer71'
   add(body,'small','Останні 50 листів · до 240 символів. Не публікуй особисті дані.')
   const field=input('Новий лист','text',240)
@@ -17913,7 +18004,7 @@ function online67(){
     const label=(n.mine?'Я':p.name)+' · '+new Date(n.at).toLocaleString('uk-UA')
     const who=n.mine?add(row,'small',label):button(label,()=>inspect71({...p,accepted:true},()=>chat(p,back)),row)
     who.className=n.mine?'private77':'peer71 private77'
-    chatFace176(who,n.mine?look71()??ownLook79:peerLook,n.mine?me.name:p.name)
+    chatFace176(who,n.mine?look71()??ownLook79:peerLook,n.mine?me.name:p.name,n.mine?me.id:id)
     add(row,'p',n.text)
    }
   }
@@ -18171,7 +18262,7 @@ function online67(){
  box.oncancel=e=>{if(resting126){e.preventDefault();rise126(true)}}
  document.addEventListener?.('visibilitychange',()=>{if(resting126&&!document.hidden)rise126(true)})
 
- box.onclose=()=>{leaveRoom70();if(resting126)rise126(false);if(!session)body.replaceChildren();if(!guard79&&freeRace()&&!box.open)character70(!s.k,!!s.k)}
+ box.onclose=()=>{resetPresence136();leaveRoom70();if(resting126)rise126(false);if(!session)body.replaceChildren();if(!guard79&&freeRace()&&!box.open)character70(!s.k,!!s.k)}
  inbox71.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 1 1 12 0c0 6 3 6 3 8H3c0-2 3-2 3-8M10 21q2 2 4 0M12 2v2"/></svg>'
  inbox71.onclick=()=>{if(me&&guard79&&!resting126)return open(()=>notifications135(),true)}
  inbox71.hidden=true
@@ -18182,10 +18273,16 @@ function online67(){
  setInterval(()=>{
   const now=Date.now()
   if(busy||document.hidden||now<syncDue130)return
-  syncDue130=now+(now-active130>90000&&!view71?57000:14500)
+  syncDue130=now+(now-active130>90000&&!view71&&(!box.open||!body.querySelector?.('.presence136[data-pid]'))?57000:14500)
   sync71()
  },15000+Date.now()%1201)
- document.addEventListener?.('visibilitychange',()=>{if(!busy)sync71()})
+ document.addEventListener?.('visibilitychange',()=>{
+  if(document.hidden)resetPresence136()
+  else if(!busy)sync71()
+  else if(box.open)loadPresence136()
+ })
+ window.addEventListener?.('offline',resetPresence136)
+ window.addEventListener?.('online',()=>{if(box.open)loadPresence136()})
  setInterval(beat,38500+Date.now()%1501)
  document.addEventListener?.('visibilitychange',beat)
  let previous='',presence129

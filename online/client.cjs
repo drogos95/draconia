@@ -579,7 +579,7 @@ async function flow(){
  assert.equal((card133.match(/class="flag115"/g)||[]).length,1)
  await tap('Запросити до друзів')
  const previousBadge135=Number($('inbox71').dataset.count135);assert(previousBadge135>0);await tap('Листування');assert.equal(Number($('inbox71').dataset.count135||0),previousBadge135-1)
- assert(all().some(e=>e.className==='peer71 private77'&&e.children.some(n=>n.dataset.portrait76==='hd30_0')))
+ assert(all().some(e=>e.className==='peer71 private77'&&deep(e).some(n=>n.dataset.portrait76==='hd30_0')))
  fields()[0].value='чернетка';fields()[0].oninput()
  await tap('Оновити листи');assert.equal(fields()[0].value,'чернетка')
  Object.assign(look71,{wins:6,camp15:3,tier118:6,friend15:3})
