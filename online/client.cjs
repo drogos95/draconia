@@ -441,11 +441,9 @@ async function flow(){
  await tap('Міські роботи й заклади');await tap('Таверни · пообідати')
  await tap('Нові');await tap('Пообідати · −20 ⬡, потім +25 ⬡')
  await tap('Доставити зерно · +75 ⬡');assert.equal(wallet.coins,21)
- await tap('Бюро замовлень')
- assert(all().some(e=>String(e.textContent).includes('Бюро працює у твоєму особистому замку')))
- assert(all().some(e=>String(e.textContent).includes('Один замок на акаунт')))
+ assert(!all().some(e=>e.textContent==='Бюро замовлень'||e.textContent==='Бюро замовлень ›'))
  assert(!all().some(e=>e.textContent==='Таверни й виторг'))
- await tap('‹ Назад');await tap('‹ Назад')
+ await tap('‹ Назад')
  // The hero sees each exchange settlement without a separate delivery.
  const boardLabel='Добові запаси'
  const shown=label=>all().some(e=>e.textContent===label)

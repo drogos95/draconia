@@ -26,6 +26,9 @@ async function flow(){
   levels:Array(8).fill(0),benefits:Array(8).fill('Бонус'),costs:Array(8).fill(4),
   requests:[{pid:9,name:'Рута'}],tasks:[{title:'Камені',n:3,need:5,reward:5,done:false}],log:[],chat:[],
   leaders:[{id:2,title:'Камелот',stones:32,tier:4}]}
+ // Existing server responses and historical contribution logs retain the old wording.
+ c.benefits[3]='+1 матеріал за камінь для твердині'
+ c.log.push({name:'Лис',kind:'build',detail:'Камінь для твердині',points:1,at:'2026-12-26T09:14:00Z'})
  const a={me:7,guild:2,k:17,coins:30,rev:31,date:'2026-12-26',done:[],rows:[],
   extra:{title:'Камелот',members:[{pid:7,name:'Лицар'},{pid:8,name:'Лис'}],chief:7,fund:3,stones:32},clan:c}
  const request=async(path,{arg},token)=>{
@@ -70,7 +73,9 @@ async function flow(){
  await openPanel()
  assert(has('Камелот')&&has('Форт · 4/8')&&has('Заявки на вступ · 1'))
  assert(elements().some(e=>e.textContent==='<i>Лицарі</i>'&&!e.innerHTML))
- await tap('Твердиня');assert(has('Торговельний двір')&&has('Кланова столиця'))
+ await tap('Кланова резиденція');assert(has('Торговельний двір')&&has('Кланова столиця'))
+ assert(has('Резиденція клану «Камелот»')&&has('Назва резиденції')&&has('Розвиток резиденції'))
+ assert(has('+1 матеріал за камінь для резиденції')&&!has('твердин'))
  await tap('Скопіювати з форту «Авалон»');await tap('Зберегти');await tap('Покращити · 4')
  assert.equal(calls.length,1)
  consent=true;await tap('Скопіювати з форту «Авалон»');assert.equal(calls.length,1)
@@ -80,19 +85,20 @@ async function flow(){
  await tap('Учасники');await tap('Прийняти');await tap('Призначити офіцером')
  assert(has('Зняти офіцера')&&has('Рута')&&has('Учасники 3/30'))
  await back();await tap('Скарбниця')
+ assert(has('Камінь для резиденції · +1 мат.')&&!has('твердин'))
  consent=false;await tap('Внести 15 ⬡');assert.equal(a.extra.fund,3)
  const prior=sync;consent=true;await tap('Внести 15 ⬡')
  assert.equal(sync,prior+1);assert.equal(a.extra.fund,6);assert(!has('Внести 15 ⬡'))
  await back();await tap('Завдання');assert(has('3/5'))
- await back();await tap('Рейтинг твердинь');assert(has('Камелот · твій клан'))
+ await back();await tap('Рейтинг резиденцій');assert(has('Камелот · твій клан'))
  for(const [page,send] of [['Чат клану','Надіслати'],['Оголошення','Опублікувати']]){
   await back();await tap(page)
   elements().find(e=>e.textContent?.includes(page==='Чат клану'?'Повідомлення клану':'Нове оголошення')).firstChild.value='Вітаю!'
   await tap(send);assert(has('Вітаю!'))
  }
- c.role='officer';await openPanel();await tap('Твердиня')
+ c.role='officer';await openPanel();await tap('Кланова резиденція')
  assert(!has('Скопіювати')&&has('Покращити · 4'));await back()
- c.role='member';await openPanel();await tap('Твердиня')
+ c.role='member';await openPanel();await tap('Кланова резиденція')
  assert(!has('Скопіювати')&&!has('Покращити · 4'));await back();await tap('Учасники')
  assert(!has('Виключити')&&!has('Призначити офіцером'))
  a.guild=null;a.clan=null;a.rows=[{id:2,title:'Камелот',tier:4,policy:'apply',members:3}]

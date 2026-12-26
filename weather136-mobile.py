@@ -25,8 +25,8 @@ exercise = r"""async () => {
   Object.assign(s,{k:18,l:13,sex70:0,identityPending129:false,r:0,h:12,g:100000,
     zone:0,property:3,tav:1,cash:80,inCity:0,mineLv:2,united127:true,
     road15:{...newHome127(),tier118:12,village118:{people:15,stock:3}}})
-  // Only server heroes see the bureau. No login or backend calls in this fixture.
-  guard79={rev:1}; hallEntry127=()=>{}
+  // Only server heroes see castle management. No login or backend calls in this fixture.
+  guard79={rev:1}; hallEntry127=()=>{}; societyEntry127=()=>{}
   const bar=$('banner'), layer=$('weather'), pictures=new Set()
   const check=(ok,reason)=>{
     if(!ok) throw Error([innerWidth,s.place,s.room,estateTab132,$('title').innerText,
@@ -74,8 +74,9 @@ exercise = r"""async () => {
     const homeCaption=$('over').innerText
     tab('venues',false)
     check($('title').innerText==='Мої заклади','wrong venue title')
-    const keep=document.querySelector('#actions [data-id=venueKeep132]')
-    check(keep?.offsetWidth&&keep.innerText.includes('Бюро замовлень'),'wrong bureau label')
+    check(!document.querySelector('#actions [data-id=venueKeep132]'),'duplicate bureau in inns')
+    const castle=document.querySelector('#sections119 [data-show119=castle]')
+    check(castle?.offsetWidth&&castle.innerText.includes('Управління замком'),'castle menu')
     room('innOffice',false)
     tab('farm',true)
     room('land',true)
@@ -136,5 +137,5 @@ with sync_playwright() as engine:
             assert not errors, errors
         finally:
             page.close()
-        print('PASS', width, 'rain, snow, fog, indoor rooms, outdoor scenes, estate tabs and bureau label')
+        print('PASS', width, 'rain, snow, fog, indoor rooms, outdoor scenes, estate tabs and castle menu')
     browser.close()

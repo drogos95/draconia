@@ -9,7 +9,7 @@ function local(){
  Object.assign(s,{place:'estate',room:'domain113',zone:0,k:200,r:0,property:0,sex70:0,identityPending129:false,road15:{...newHome127(),tier118:29,village118:{people:750,stock:10}}})
  const tree=()=>nodes79('actions')
  const button=id=>tree().find(el=>el.dataset.district132===id)
- assert.deepEqual([0,3,8,40,220,750].map(active=>stage132({active}).name),['Хутір','Село','Селище','Містечко','Місто','Столиця'])
+ assert.deepEqual([0,1,3,6,10,12,15,17,29].map(tier=>stage132({tier}).name),['Табір','Хутір','Село','Містечко','Місто','Фортеця','Князівство','Королівство','Божественне володіння'])
  for(let tier=1;tier<=29;tier++){
   s.k=milestones[tier];s.road15.tier118=tier;render()
   assert(button('settlement')&&button('people'))
@@ -30,7 +30,7 @@ function local(){
  }
  for(const id of ['kingdom','world'])tree().find(el=>el.dataset.id==='govern132_'+id).onclick()
  assert.deepEqual(portal,[['kingdom',true],['world',true]])
- console.log('PASS 6 settlement stages, all housing ranks, 8 branches, shared kingdom/world management and no save writes while switching')
+ console.log('PASS 9 settlement stages, all housing ranks, 8 branches, shared kingdom/world management and no save writes while switching')
 }
 new Function('require',stub+'\n'+script+'\n;('+local.toString()+')()')(require)
 const step=Function(require('./online/guard/build.cjs').replace('export function','function')+';return step79')()
