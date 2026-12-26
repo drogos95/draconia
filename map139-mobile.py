@@ -103,7 +103,7 @@ def exercise(page, art):
         bounds = chart.bounding_box()
         assert page.evaluate('scrollY') > 0
         # Fixed points on the painted land, deliberately outside the capital buttons.
-        for zone, (u, v) in enumerate(((.50, .64), (.14, .68), (.24, .88), (.28, .11), (.88, .60))):
+        for zone, (u, v) in enumerate(((.50, .64), (.14, .68), (.72, .83), (.28, .11), (.88, .60))):
             x = round(bounds['x'] + u * bounds['width'])
             y = round(bounds['y'] + v * bounds['height'])
             hit = page.evaluate('([x,y])=>document.elementFromPoint(x,y)?.dataset.land139', [x, y])

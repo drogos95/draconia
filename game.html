@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.39.2</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.39.3</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2516,19 +2516,19 @@ dialog .sea138 details b{display:block;margin:12px 0 5px}
 #main64 #actions .atlas .other139{order:3;margin-top:10px}
 #main64 #actions .atlas .other139 button{padding-inline:2px;overflow-wrap:anywhere}
 #main64 #actions .atlas :is(button:focus-visible,.pin:focus-visible span){outline:2px solid #fff1bf;outline-offset:-2px}
-#main64 #actions .atlas .chart{background:#294131 url(@@7f754e8de0205d78737091501a01429d246d56f6450d0cc77c311f2591581311.webp@@) center/cover;overflow:hidden;container-type:inline-size}
+#main64 #actions .atlas .chart{background:#0c3742;overflow:hidden;container-type:inline-size;isolation:isolate}
 #main64 #actions .atlas .chart:before{display:none}
 #actions .chart [data-land139]{pointer-events:fill;cursor:pointer}
 #main64 #actions .atlas .chart button.pin{width:28%;height:19%;margin:0;outline:none;overflow:visible;box-shadow:none!important;touch-action:manipulation}
 #main64 #actions .atlas .chart button.pin i{display:none}
-#main64 #actions .atlas .chart {border:0;box-shadow:none;border-radius:0}
-#main64 #actions .atlas .chart:after{border-color:#f9db99ab;border-radius:0;inset:4px}
-#main64 #actions .atlas .chart button.pin:before{width:11.6cqi;height:9.2cqi;bottom:calc(50% - 3.4cqi);filter:drop-shadow(0 1px 1px #30130088)}
+#main64 #actions .atlas .chart{border:1px solid var(--edge140);border-radius:13px;box-shadow:inset 0 0 15px #08151288,0 3px 14px #0004}
+#main64 #actions .atlas .chart:after{display:none}
+#main64 #actions .atlas .worldChart139 [data-capital1394]:before,#main64 #actions .atlas .chart button.pin:before{width:12.3cqi;height:10.2cqi;bottom:calc(50% - 3.5cqi);background-size:463% 372%;mask-image:radial-gradient(ellipse 50% 50% at center,#000 61%,transparent 99%)}
 #main64 #actions .atlas .chart button.pin span em{display:none}
 #main64 #actions .atlas .chart button.pin:is(.current,.selected) span,#main64 #actions .atlas .chart button.pin span{width:max-content;max-width:100%;white-space:nowrap;overflow-wrap:normal;color:#fff6d7;line-height:1.2;top:calc(50% + 2.7cqi);border:0;border-radius:0;font-weight:600;font-size:clamp(12px,3.24cqi,18px);font-family:Georgia,serif;text-shadow:0 1px 2px #0e160d,0 -1px 2px #0e160d,1px 0 2px #0e160d,-1px 0 2px #0e160d,0 1px 3px #160d04,0 1px 4px #160d04;box-shadow:none;background:radial-gradient(ellipse at center,#100b0299,transparent 72%);letter-spacing:.012em;padding:1px 4px 2px}
 #main64 #actions .atlas .chart button.pin.current span{background:#09392ee6;color:#d6fff4;border-radius:4px;box-shadow:0 0 0 1px #a1f8ddcc,0 2px 4px #001b17bf}
 #main64 #actions .atlas .chart button.pin.selected:not(.current) span{background:#673810eb;color:#fff0c2;box-shadow:0 0 0 1px #ffdd98,0 2px 4px #250f00b8;border-radius:4px}
-#main64 #actions .atlas .chart button.pin:is(.current,.selected) i{display:block;left:50%;top:auto;bottom:calc(50% + 5.5cqi);transform:translateX(-50%) rotate(45deg);width:9px;height:9px;background:#ffdd82;border:1px solid #fff5c5;box-shadow:0 0 0 2px #603117,0 0 7px #301107}
+#main64 #actions .atlas .chart button.pin:is(.current,.selected) i{display:block;left:50%;top:auto;bottom:calc(50% + 6.4cqi);outline:none;animation:none;transform:translateX(-50%) rotate(45deg);width:7px;height:7px;background:#ffdd82;border:1px solid #fff5c5;box-shadow:0 0 0 2px #603117,0 0 7px #301107}
 #main64 #actions .atlas .chart button.pin.current i{background:#77f4c3;border-color:#effff0;box-shadow:0 0 0 2px #063826,0 0 7px #0c4635}
 #main64 #actions .atlas .chart button.pin:focus-visible{outline:none}
 #main64 #actions .atlas .chart button.pin:focus-visible span{outline:2px solid #fff;outline-offset:2px}
@@ -2540,6 +2540,9 @@ dialog .sea138 details b{display:block;margin:12px 0 5px}
 #main64 #actions .atlas .plan>.line{padding:5px 7px}
 #main64 #actions .atlas .plan>.on{margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;line-height:1.2;padding:8px 10px;font-size:clamp(14px,3.8vw,17px)}
 #main64 #actions .atlas .plan>.on small{flex:none;color:var(--glint140)!important;font-size:14px}
+#main64 #actions .atlas .plan .hint139{display:block;font-size:14px;line-height:1.3;margin-top:7px}
+#main64 #actions .atlas .plan .reason139{font-size:17px;line-height:1.15;text-wrap:balance}
+#main64 #actions .atlas .plan .weather139{margin-top:6px}
 #main64 #actions .atlas .plan .notice139{margin:2px 0 8px;padding:0;color:var(--glint140);font-size:14px}
 @media(max-height:700px){
  #banner[data-map139=yes]{padding-block:4px}
@@ -2547,19 +2550,43 @@ dialog .sea138 details b{display:block;margin:12px 0 5px}
  #main64 #actions .atlas .scales139{margin-bottom:5px}
 }
 
-#actions .worldChart139 button[aria-pressed=true] span{background:linear-gradient(#8c4729,#52240f);border:1px solid #ffe7a9;color:#fff3cf;box-shadow:0 0 0 1px #5a301b,0 1px 9px #fde2a4}
 #main64 #actions .atlas .chart button.pin[data-age65=yes] span:after{content:'✦';position:absolute;right:-5px;top:-8px;font-size:15px;color:#ffd576;text-shadow:0 1px 2px black}
 #actions .region138map{container-type:inline-size;background-image:url(@@541b4cf58a845f36ff15eb79e0d64836eef78f5a2ce001834a67699a9bfdbdd1.webp@@);background-size:302% 203%}
 #net67 .atlas138 .holdings139{background-image:url(@@5c7683da1268283b4d633018387536f404bd04717276acc819ffb86bd5dc1fa7.webp@@);background-size:302% 202%}
-#actions .chart button.pin:before,#actions .region138map .region138capital:before,#actions .worldChart139 [data-id=home139]:before{content:"";position:absolute;display:block;left:50%;bottom:calc(50% - 6cqi);transform:translateX(-50%);width:19cqi;height:15cqi;background-image:url(@@526de4503ec105a7d42ea3406eaecd585f289784258615f7f11d2c24a6e1eaca.webp@@);background-size:403% 340%;background-position:var(--capital139);-webkit-mask-image:radial-gradient(ellipse 50% 50% at center,black 51%,#000d 69%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at center,black 51%,#000d 69%,transparent 100%);pointer-events:none}
+#actions .chart button.pin:before,#actions .region138map .region138capital:before,#actions .worldChart139 [data-capital1394]:before{content:"";position:absolute;display:block;left:50%;bottom:calc(50% - 6cqi);transform:translateX(-50%);width:19cqi;height:15cqi;background-image:url(@@526de4503ec105a7d42ea3406eaecd585f289784258615f7f11d2c24a6e1eaca.webp@@);background-size:403% 340%;background-position:var(--capital139);-webkit-mask-image:radial-gradient(ellipse 50% 50% at center,black 51%,#000d 69%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at center,black 51%,#000d 69%,transparent 100%);pointer-events:none}
 #actions .region138map .region138capital:before{width:22cqi;height:17cqi;bottom:80%;z-index:-1}
-#actions .worldChart139 [data-id=home139]:before{bottom:49%;width:15cqi;height:12cqi;--capital139:5% 17%}
-#actions .worldChart139,dialog .sea138 .coast139{position:relative;aspect-ratio:1;width:100%;isolation:isolate;overflow:hidden;border-radius:13px;border:1px solid var(--edge140);background:#123d4c url(@@ae73e68b121d7e38bf246b33271b82e1d845da4a213f63c68de0bf28dbbb2907.webp@@) center/cover;container-type:inline-size;box-shadow:inset 0 0 15px #08151288,0 3px 14px #0004}
+#actions .worldChart139,dialog .sea138 .coast139{position:relative;aspect-ratio:1;width:100%;isolation:isolate;overflow:hidden;border-radius:13px;border:1px solid var(--edge140);background:#123d4c;container-type:inline-size;box-shadow:inset 0 0 15px #08151288,0 3px 14px #0004}
+/* One atlas, two viewports. The regional camera frames the Valoria tile. */
+#actions .atlas .terrain1394{
+ position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:url(@@ae73e68b121d7e38bf246b33271b82e1d845da4a213f63c68de0bf28dbbb2907.webp@@) center/100% 100% no-repeat
+}
+#actions .terrain1394 .valoria1394{position:absolute;container-type:inline-size}
+#actions .valoria1394:before{
+ content:"";position:absolute;inset:0;background:url(@@7f754e8de0205d78737091501a01429d246d56f6450d0cc77c311f2591581311.webp@@) center/100% 100% no-repeat;
+ mask-image:
+  linear-gradient(to right,transparent 1%,#000 8%),
+  linear-gradient(to bottom,transparent,#000 8%),
+  linear-gradient(140deg,transparent 10%,#000 18%),
+  linear-gradient(42deg,transparent 16%,#000 23%),
+  radial-gradient(ellipse 18.6% 30% at 25% 102%,transparent 85%,#000 100%),
+  linear-gradient(-45deg,transparent 12%,#000 19%),
+  linear-gradient(to top,transparent 0%,#000 .85%);
+ mask-composite:intersect
+}
+#actions .worldChart139 [data-capital1394]{position:absolute;width:12.3%;height:10.2%;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer}
 #actions .worldChart139>svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
 #actions .worldChart139 button.mapPin,#net67 #body67 .sea138 .coast139 .mapPin,dialog .sea138 .coast139 .mapPin{position:absolute;transform:translate(-50%,-50%);margin:0;min-height:44px;min-width:0;width:31%;display:flex;justify-content:center;align-items:center;flex-direction:column;box-shadow:none!important;border:none!important;background:none!important;color:#ffefca;text-align:center;padding:0;font:600 clamp(12px,3.9cqi,17px)/1.07 Georgia,serif}
-#actions .worldChart139 button.mapPin span,dialog .coast139 .mapPin span{max-width:100%;padding:4px 5px;background:#081f28ed;border:1px solid #fbdb99cc;border-radius:6px;box-shadow:0 1px 5px #0008;color:#fff2cf;text-shadow:0 1px 2px #0009;overflow-wrap:anywhere;text-wrap:balance}
-#actions .worldChart139 [data-id=home139] span{position:relative;top:1.5cqi;background:#103b36;border-color:#b5fad8}
-#actions .worldChart139 button.mapPin[aria-pressed=true] span,dialog .coast139 .mapPin:is([aria-pressed=true],[data-here139]) span{color:#fff4d6;background:#76371be8;border-color:#fff0b5;outline:1px solid #612a15}
+dialog .coast139 .mapPin span{max-width:100%;padding:4px 5px;background:#081f28ed;border:1px solid #fbdb99cc;border-radius:6px;box-shadow:0 1px 5px #0008;color:#fff2cf;text-shadow:0 1px 2px #0009;overflow-wrap:anywhere;text-wrap:balance}
+#actions .worldChart139 button.mapPin{font-size:clamp(12px,3.55cqi,17px);line-height:1.11}
+#actions .worldChart139 button.mapPin span{
+ position:relative;max-width:100%;padding:1px 4px 2px;border-radius:4px;text-wrap:balance;
+ color:#fff8dc;text-shadow:0 1px 2px #100e08,0 -1px 2px #100e08,1px 0 2px #100e08,-1px 0 2px #100e08,0 2px 4px #091006,0 2px 5px #040d0c;
+ background:radial-gradient(ellipse at center,#0b0c07a8 11%,transparent 77%)
+}
+#actions .worldChart139 button.mapPin[data-id=home139] span{color:#e0ffed;letter-spacing:.02em;font-size:1.12em}
+#actions .worldChart139 button.mapPin[aria-pressed=true] span{background:#603618e8;color:#fff1ba;box-shadow:0 0 0 1px #ffe2a5,0 2px 4px #250f00b8}
+dialog .coast139 .mapPin:is([aria-pressed=true],[data-here139]) span{color:#fff4d6;background:#76371be8;border-color:#fff0b5;outline:1px solid #612a15}
 #actions .worldChart139 button.mapPin small{display:block;padding:0;color:#ffe3a4;font:600 clamp(10px,3.4cqi,14px)/1.2 system-ui}
 #actions .worldChart139 button.mapPin[data-ship139] span{border-color:#fff2aa}
 #actions .worldChart139 svg [data-ship-port139]{pointer-events:all;cursor:pointer}
@@ -2574,9 +2601,11 @@ dialog .sea138 details b{display:block;margin:12px 0 5px}
 #actions .worldList139 [data-lock139] span{display:block;padding-right:16px}
 #actions .worldList139 [data-lock139] span:before{top:calc(50% - 7px)}
 #actions .worldList139 [data-lock139] span:after{top:calc(50% - 2px)}
-#actions .worldChart139 [data-lock139] span{background:linear-gradient(#172730e6,#19242ed9);border-color:#c7b58c;color:#fff6df}
+#actions .worldChart139 button.mapPin[data-lock139] span{width:min-content;word-break:normal;overflow-wrap:break-word;padding-inline:4px 15px;color:#fcf1cd}
+#actions .worldChart139 button.mapPin:is([data-overseas139="2"],[data-overseas139="3"]) span{width:auto}
+#actions .worldChart139 button.mapPin[data-lock139] span:before{top:calc(50% - 6px);right:4px;width:7px;height:8px;border-width:1.5px}
+#actions .worldChart139 button.mapPin[data-lock139] span:after{top:calc(50% - 2px);right:2px;width:11px;height:8px}
 #actions .worldChart139 button.mapPin:focus-visible span{outline:2px solid ivory}
-#actions .worldChart139 button.mapPin[data-id=home139]:before{bottom:calc(50% + 1cqi);width:19cqi;height:14cqi;--capital139:5.7% 8.2%}
 #actions .worldChart139 button.mapPin:where([data-overseas139]):not([data-overseas139="1"]):before{content:"";position:absolute;width:16cqi;height:13cqi;background-image:url(@@5547a3291bbdd95ca29aaf52a71930cd36b0be682dd9fc4dd73b234ba4ff44ce.webp@@);background-size:435% 325%;background-position:0 0;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 72%)}
 #actions .worldChart139 button.mapPin[data-overseas139="3"]:before{
  background-size:615% 500%;background-position:0 62%;
@@ -2586,14 +2615,14 @@ dialog .sea138 details b{display:block;margin:12px 0 5px}
 /* Keep each landmark and its caption in the same touch target. */
 #actions .worldChart139 button.mapPin{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #actions .worldChart139 button.mapPin:before{pointer-events:auto}
-#actions .worldChart139 button.mapPin[data-overseas139]:before{bottom:calc(50% + 4.5cqi)}
-#actions .worldChart139 button.mapPin[data-overseas139="1"]:before{content:"";position:absolute;top:50%;left:0;width:100%;height:15cqi}
+#actions .worldChart139 button.mapPin[data-overseas139]:before{bottom:calc(50% + 3.9cqi)}
+#actions .worldChart139 button.mapPin[data-overseas139="1"]:before{content:"";position:absolute;top:50%;left:0;width:100%;height:16cqi}
 #actions .worldChart139 button.mapPin[data-overseas139="4"]:before{
- width:20cqi;height:16cqi;background-size:606.7% 461.54%;background-position:60.1% 63.83%;
+ width:18cqi;height:14cqi;background-size:606.7% 461.54%;background-position:60.1% 63.83%;
  mask-image:radial-gradient(ellipse 50% 51% at 53% 47%,#000 51%,transparent 100%);filter:drop-shadow(0 1px 2px #31506b80)
 }
 #actions .worldChart139 button.mapPin[data-overseas139="2"]:before{
- left:4%;width:15cqi;height:14cqi;bottom:calc(50% + 5.6cqi);
+ left:6%;width:13cqi;height:12cqi;bottom:calc(50% + 5.7cqi);
  background-size:675% 518%;background-position:78.7% 0;
  filter:sepia(.64) saturate(.87) brightness(.96);
  mask-image:radial-gradient(ellipse 48% 48% at 47% 45%,#000 54%,transparent 100%)
@@ -2615,7 +2644,7 @@ dialog .sea138 .seaList138:not([hidden]){display:grid;grid-template-columns:1fr}
 #actions .route139 small{padding:0;font-size:14px}
 #actions .route139 p{font-size:15px;line-height:1.35;margin:0}
 #actions .route139 button,#actions [data-id=road139]{font-size:16px;min-height:45px;width:100%;margin:4px 0;padding:7px}
-dialog .sea138 .coast139{background-image:url(@@5547a3291bbdd95ca29aaf52a71930cd36b0be682dd9fc4dd73b234ba4ff44ce.webp@@);background-size:302% 203%}
+dialog .sea138 .coast139{background-position:center;background-image:url(@@5547a3291bbdd95ca29aaf52a71930cd36b0be682dd9fc4dd73b234ba4ff44ce.webp@@);background-size:302% 203%}
 #net67 #body67 .sea138 .coast139 .mapPin,dialog .sea138 .coast139 .mapPin{width:46%;font-size:clamp(11px,4.6cqi,16px)}
 /* Each site is selectable across the illustration as well as its caption.
    Separate upper and lower hit regions prevent taps reaching the wrong site. */
@@ -2632,15 +2661,20 @@ dialog .sea138 .coast139 button:focus-visible span,#actions .worldChart139 butto
  #actions .worldList139 button,#net67 #body67 .sea138 .seaList138 button,dialog.seaLocal138 .sea138 .seaList138 button{flex-basis:46%;text-wrap:balance}
 }
 :is(#actions .region138map,#net67 .atlas138 .holdings139)[data-zone139="0"],dialog .sea138 .coast139[data-coast139="0"]{background-position:.25% .6%}
-#actions .chart [data-pin129="0"],#actions .region138map[data-zone139="0"]{--capital139:5.7% 8.2%}
+#actions .worldChart139 [data-capital1394="0"],#actions .chart [data-pin129="0"]{--capital139:7.4% 9.4%}
+#actions .region138map[data-zone139="0"]{--capital139:5.7% 8.2%}
 :is(#actions .region138map,#net67 .atlas138 .holdings139)[data-zone139="1"],dialog .sea138 .coast139[data-coast139="1"]{background-position:50% .6%}
-#actions .chart [data-pin129="1"],#actions .region138map[data-zone139="1"]{--capital139:50% 9%}
+#actions .worldChart139 [data-capital1394="1"],#actions .chart [data-pin129="1"]{--capital139:50.7% 9.8%}
+#actions .region138map[data-zone139="1"]{--capital139:50% 9%}
 :is(#actions .region138map,#net67 .atlas138 .holdings139)[data-zone139="2"],dialog .sea138 .coast139[data-coast139="2"]{background-position:99.75% .6%}
-#actions .chart [data-pin129="2"],#actions .region138map[data-zone139="2"]{--capital139:94.5% 10%}
+#actions .worldChart139 [data-capital1394="2"],#actions .chart [data-pin129="2"]{--capital139:93.2% 9.8%}
+#actions .region138map[data-zone139="2"]{--capital139:94.5% 10%}
 :is(#actions .region138map,#net67 .atlas138 .holdings139)[data-zone139="3"],dialog .sea138 .coast139[data-coast139="3"]{background-position:.25% 99.4%}
-#actions .chart [data-pin129="3"],#actions .region138map[data-zone139="3"]{--capital139:5.7% 79%}
+#actions .worldChart139 [data-capital1394="3"],#actions .chart [data-pin129="3"]{--capital139:7.4% 76%}
+#actions .region138map[data-zone139="3"]{--capital139:5.7% 79%}
 :is(#actions .region138map,#net67 .atlas138 .holdings139)[data-zone139="4"],dialog .sea138 .coast139[data-coast139="4"]{background-position:50% 99.4%}
-#actions .chart [data-pin129="4"],#actions .region138map[data-zone139="4"]{--capital139:50% 79%}
+#actions .worldChart139 [data-capital1394="4"],#actions .chart [data-pin129="4"]{--capital139:50.6% 76%}
+#actions .region138map[data-zone139="4"]{--capital139:50% 79%}
 
 </style>
 
@@ -2653,7 +2687,7 @@ dialog .sea138 .coast139 button:focus-visible span,#actions .worldChart139 butto
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.39.2</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.39.3</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -4699,7 +4733,7 @@ function fx(k,harm,delta,coins){
 const points=[[48,47],[18,46],[52,85],[52,14],[83,43]]
 function route(i,j){
  // Each outer road is traversed in both directions via the capital at index 0.
- const curves=[null,['37 50','26 47'],['63 59','46 73'],['40 36','55 23'],['60 48','73 55']]
+ const curves=[null,['37 50','26 47'],['75 54','55 73'],['25 35','39 23'],['60 48','73 55']]
  const back=i?' C '+curves[i][1]+' '+curves[i][0]+' '+points[0]:''
  const out=j?' C '+curves[j].join(' ')+' '+points[j]:''
  return 'M '+points[i]+back+out
@@ -4814,17 +4848,34 @@ const homeName139=()=>words('Валория','Валорія','Valoria','Waloria
 const provinceName139=()=>words('Провинции','Провінції','Provinces','Prowincje','Provinzen')
 // The ship stays offshore. Captions use separate positions so their touch
 // targets stay put on a sailing, landing, discovery or return.
-const oceanCoords139=[[17.5,21],[82,78],[17,53.5],[18,85],[60,21],[76,40]]
-const ports139=[[25,32.5],[60,84],[21,41],[34,73],[48,7.5]]
+const valoriaFrame1394={x:40.75,y:11,side:59.25}
+function project1394([x,y]){
+ const frame=valoriaFrame1394
+ return [frame.x+frame.side*x/100,frame.y+frame.side*y/100]
+}
+function terrain1394(zoom){
+ const {x,y,side}=valoriaFrame1394
+ const style=(x,y,size)=>'left:'+x+'%;top:'+y+'%;width:'+size+'%;height:'+size+'%'
+ const scale=100/side
+ const view=zoom?style(-x*scale,-y*scale,100*scale):''
+ const pins=zoom?'':points.map(([a,b],i)=>'<i data-capital1394="'+i+'" style="left:'+a+'%;top:'+b+'%"></i>').join('')
+ return '<div class="terrain1394" aria-hidden="true" style="'+view+'"><div class="valoria1394" style="'+style(x,y,side)+'">'+pins+'</div></div>'
+}
+const oceanCoords139=[[16.6,19.5],[79,76.5],[16.5,53],[18,84],[50,19],project1394([points[0][0],points[0][1]+12])]
+// Routes leave the same harbour on Valoria's west coast and stop at the destination shore.
+// Moorings sit in open water so the ship doesn't cover the landmark.
+const harbour139=[43.7,52.7]
+const ports139=[[24.3,31],[59.5,84.5],[19.5,41.5],[31.5,72.5],[38.8,8.6]]
+const landings139=[[19,27.5],[65.3,88],[14.5,40.5],[27.1,73.2],[42.9,7.6]]
 const seaway139=[
- 'M38 29 Q31 27 25 32.5',
- 'M58.5 68 Q55 77 60 84',
- 'M33.5 41 Q27 47 21 41',
- 'M49 62 Q48 73 34 73',
- 'M37.5 24 Q39 12 48 7.5'
-]
+ 'C35 51 24 48 24 40 S27 35 24.3 31',
+ 'C32 67 43 73 59.5 84.5',
+ 'C33 51 30 44 19.5 41.5',
+ 'C35 55 42 69 31.5 72.5',
+ 'C28 49 24 42 30 29 S34.5 10 38.8 8.6'
+].map((d,i)=>'M'+harbour139+' '+d+' L'+landings139[i])
 function ink139(path,lit=true){
- return '<path d="'+path+'" fill="none" stroke="#201908" stroke-opacity=".7" stroke-width="1.18"/><path d="'+path+'" class="'+(lit?'trail':'')+'" fill="none" stroke="'+(lit?'#ffe49a':'#cdc8b9')+'" stroke-width=".72" stroke-linecap="round" stroke-dasharray="1.45 1.33"/>'
+ return '<path d="'+path+'" fill="none" stroke="#140e08" stroke-opacity=".73" stroke-width=".95"/><path d="'+path+'" class="'+(lit?'trail':'')+'" fill="none" stroke="'+(lit?'#ffdf8e':'#dbd6c6')+'" stroke-width=".51" stroke-linecap="round" stroke-dasharray="1.12 1.03"/>'
 }
 function worldChart139(host,action,goHome){
  let log=guard79?null:fleet138(),failed=false,opened=false,picked=course139>=0
@@ -4843,22 +4894,25 @@ function worldChart139(host,action,goHome){
   map.setAttribute('role','group');map.setAttribute('aria-label',worldName139())
   const blocked=i=>wins<oceanGates138[i]&&!(away&&i===f.dest)
   const locked=z>=0&&blocked(z)
-  if(art&&(z>=0||away)){
+  if(art){
    // The preview follows the selected coast. The ship always stays at the
    // actual berth until a successful return, even when another port is selected.
    let marks=''
    if(z>=0){
-    const [x,y]=ports139[z]
+    const [x,y]=landings139[z]
     marks='<g data-course139="'+z+'">'+ink139(seaway139[z],!locked)
-    if(!away||z!==f.dest)marks+='<circle cx="'+x+'" cy="'+y+'" r="1.4" fill="#fff3ae" stroke="#473216" stroke-width=".5"/>'
-    marks+='</g>'
+    marks+='<g transform="translate('+harbour139+')" stroke="#b7fae6" stroke-width=".42" stroke-linecap="round" fill="#09272a"><circle r="2.48" stroke-width=".25"/><circle cy="-1.18" r=".47"/><path d="M0 -.7V1.5M-1 -.25H1M-1.45 .38Q0 2.58 1.45 .38" fill="none"/></g>'+
+     '<circle cx="'+x+'" cy="'+y+'" r="1.13" fill="#ffdc80" stroke="#311f0c" stroke-width=".45"/></g>'
    }
    if(away){
     const [cx,cy]=ports139[f.dest]
-    marks+='<g data-ship-port139="'+f.dest+'" transform="translate('+cx+' '+cy+')">'+
-     '<circle r="5.2" stroke="#fff1b8" stroke-width=".54" fill="#0b2a34"/><path d="M-3 1h6l-1.5 1.7h-3zM-.4-3V.45H-3zM.25-2.3V.45H2.6Z" fill="#ffe492"/></g>'
+    marks+='<g data-ship-port139="'+f.dest+'" transform="translate('+cx+' '+cy+')"><circle r="5.8" fill="transparent"/><g transform="scale(.7)">'+
+     '<circle r="5.2" stroke="#fff1b8" stroke-width=".54" fill="#0b2a34"/><path d="M-3 1h6l-1.5 1.7h-3zM-.4-3V.45H-3zM.25-2.3V.45H2.6Z" fill="#ffe492"/></g></g>'
    }
-   map.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true">'+marks+'</svg>'
+   map.innerHTML=terrain1394(false)+(marks?'<svg viewBox="0 0 100 100" aria-hidden="true">'+marks+'</svg>':'')
+   map.addEventListener?.('click',e=>{
+    if(e.target.dataset?.capital1394!==undefined&&live()&&!host.hidden)pins[5].click()
+   })
    const ship=map.querySelector?.('[data-ship-port139]')
    if(ship)ship.onclick=()=>{if(live()&&ship.isConnected)pins[f.dest].click()}
   }
@@ -5078,9 +5132,9 @@ function seaBook138(box,host,first,apply,alive=()=>!guard79,initial,sync){
 
 // Shared border segments. Both sides of each frontier use the same vertices.
 function continent139(area,path){
- const nw='32,32 30,29 28,28 26,24 23,25 22,23 16,22 10,18 6,20 -1,16'
+ const nw='32,32 30,29 28,28 26,24 23,25 22,23 16,22 10,18 6,20 4.5,19'
  const ne='69,29 70,27 75,27 77,24 79,25 82,20 87,21 90,17 95,18 102,14'
- const sw='32,69 28,70 24,76 19,75 17,79 16,78 11,81 7,81 4,84 -1,85'
+ const sw='32,69 28,70 24,76 19,75 17,79 15,79 13.8,82 15,83.5 15.5,87'
  const se='68,65 72,68 75,67 80,70 82,70 86,74 92,72 94,74 101,75'
  const n='34,32 41,27 46,29 50,26 56,27 61,24 65,28'
  const w='31,38 29,41 34,44 32,49 35,53 32,59 32,63 35,66'
@@ -5089,17 +5143,17 @@ function continent139(area,path){
  const flip=l=>l.split(' ').reverse().join(' ')
  const areas=[
   ['32,32',n,'69,29',e,'68,65',flip(south),'32,69',flip(w)],
-  [nw,flip(sw),flip(w)],
-  [sw,'-1,101 101,101',flip(se),flip(south)],
-  [nw,'-1,-1 102,-1',flip(ne),flip(n)],
+  [nw,'-1,21 -1,33 4,34 1,37 -1,42 -1,54 3,59 3,67 6,71 3,76 6,78 10,77 13,76 11,80 -1,82 4,83 10,81 14,85',flip(sw),flip(w)],
+  [sw,'21,87 26,82 22,84 21,80 24,77 27,76 31,77 37,81 36,85 39,87 32,94 32,98 40,91 42,97 55,99 65,96 76,95 85,99 92,85 101,84',flip(se),flip(south)],
+  [nw,'7,15 13,12 17,11 20,5 26,5 32,-1 102,-1',flip(ne),flip(n)],
   [ne,flip(se),flip(e)]
  ].map(a=>'M'+a.join(' ')+'Z')
  const border=areas[0]+'M'+nw+'M'+ne+'M'+sw+'M'+se
  return '<svg viewBox="0 0 100 100" stroke-linejoin="round" aria-hidden="true">'+
   areas.map((d,i)=>'<path data-land139="'+i+'" d="'+d+'" fill="transparent"/>').join('')+
-  '<path d="'+border+'" stroke="#271f16" fill="none" stroke-opacity=".56" stroke-width=".48"/>'+
-  '<path d="'+border+'" stroke="#fbebc5" fill="none" stroke-width=".23" stroke-dasharray="1.05 .48" opacity=".72"/>'+
-  (path?'<path d="'+areas[area]+'" stroke="#ffdc91" fill="#f4be54" fill-opacity=".075" stroke-width=".38"/>':'')+
+  '<path d="'+border+'" stroke="#271f16" fill="none" stroke-opacity=".47" stroke-width=".4"/>'+
+  '<path d="'+border+'" stroke="#fbebc5" fill="none" stroke-width=".2" stroke-dasharray=".65 .5" opacity=".61"/>'+
+  (path?'<path d="'+areas[area]+'" stroke="none" fill="#f4be54" fill-opacity=".065"/>':'')+
   (path?ink139(path):'')+'</svg>'
 }
 function drawMap(){
@@ -5122,7 +5176,7 @@ function drawMap(){
  const pad=document.createElement('div');pad.className=art?'chart':'compact'
  const pins=[]
  if(art){
-  pad.innerHTML=continent139(area,path)
+  pad.innerHTML=continent139(area,path)+terrain1394(true)
   pad.addEventListener?.('click',e=>{
    const pin=pins[e.target.dataset?.land139]
    if(pin&&valid()&&!pad.hidden)pin.click()
@@ -5158,9 +5212,11 @@ function drawMap(){
  info.setAttribute('aria-live','polite')
  info.innerHTML=(!have&&chosen?'<small class="notice139">'+t('noRoute')+'</small>':'')+
   '<div class="line"><span>'+t('ticket')+' <b>'+s.tickets+'/'+ticketCap()+'</b></span><span>'+t('visited')+' <b>'+s.visited.length+'/5</b></span></div>'+
-  '<p>'+(chosen?capital138(s.zone)+' → '+capital138(area):t('here')+' · '+capital138(s.zone))+'</p>'+
-  '<small>'+(chosen?mapReason(area)+' · ':'')+(target===null?t('choose'):hint)+'</small>'
- info.innerHTML+='<p>'+text62((chosen?target:s.zone)<s.beacons?'lit':'dim')+' · '+skyText(chosen?target:s.zone)+' · '+t('perk'+(chosen?target:s.zone))+'</p>'+(!chosen&&s.beacons<5?'<small>'+chapterAction()+'</small>':'')
+  (chosen?'':'<p>'+t('here')+' · '+capital138(s.zone)+'</p>')+
+  '<small class="hint139">'+(target===null?t('choose'):hint)+'</small>'
+ if(chosen)info.innerHTML+='<p class="reason139">'+mapReason(area)+'</p>'
+ info.innerHTML+='<small class="weather139">'+text62(area<s.beacons?'lit':'dim')+' · '+skyText(area)+'</small>'+
+  '<small>'+t('perk'+area)+'</small>'+(!chosen&&s.beacons<5?'<small>'+chapterAction()+'</small>':'')
  if((access64('events')||todayEvent())&&liveKind()===2&&!todayEvent()?.done&&s.dishes>=2)info.innerHTML+='<small>◆ '+t('live2')+' · '+marketName(fairCity())+' · −2 '+t('dishes')+'</small>'
  const region=chosen?target:s.zone
  info.innerHTML+='<small>'+t("trade")+" · "+hallName121(region)+" · "+service121(region)[1]+'</small>'
@@ -15619,7 +15675,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.39.2',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.39.3',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
