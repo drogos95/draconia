@@ -16,6 +16,11 @@ class E {
  get lastChild(){return this.children.at(-1)}
  insertAdjacentHTML(pos,h){(this.parts??=[]).push(h);assert(!h.includes('undefined'),h)}
 }
+function chatPortrait(row){
+ const face=row.children.flatMap(el=>el.className==='presence136'?el.children:[el]).find(el=>el.className==='avatar70')
+ assert(face,'missing chat portrait')
+ return face
+}
 const store={},localStorage={setItem(){},road13:JSON.stringify(initial)}
 const document={getElementById:id=>store[id]??=new E,createElement:tag=>Object.assign(new E,{tag}),documentElement:{dataset:{}},querySelector:k=>store[k]??=new E}
 const scrollTo=()=>{},setInterval=()=>{}
@@ -122,7 +127,7 @@ run(function picker(){
   assert.equal(JSON.parse(storage.road13).lineage121,id)
   assert.equal(look71().lineage121,id);assert.equal(look71().race,base)
   const chat=new E()
-  chatFace176(chat,look71(),'Рута');assert.equal(chat.firstChild.dataset.lineage121,String(id))
+  chatFace176(chat,look71(),'Рута');assert.equal(chatPortrait(chat).dataset.lineage121,String(id))
   assert(find(skillOf(id),actions))
   for(let lang=0;lang<5;lang++){
    L.value=lang
@@ -281,8 +286,8 @@ for(const [id,r,k] of [[6,4,3],[7,3,4],[8,0,6],[10,2,8],[11,0,10],[12,1,12],[13,
   assert.equal(activeRace121(),18);assert(!('pausedLineage124' in s))
   const chat=new E()
   chatFace176(chat,{...own,lineage121:id},'Рута')
-  assert.equal(chat.firstChild.dataset.lineage121,undefined)
-  assert.equal(chat.firstChild.style.backgroundImage,base.image)
+  assert.equal(chatPortrait(chat).dataset.lineage121,undefined)
+  assert.equal(chatPortrait(chat).style.backgroundImage,base.image)
   assert.equal(description71(r,job,sex,id),plain)
   const portrait=lineage=>doll71(r,sex,0,0,rank,job,1,0,1,k,lineage)
   assert.equal(portrait(id),portrait(undefined))
@@ -330,6 +335,9 @@ run(function portraits123(){
    const camp=new E(),vars={}
    camp.style.setProperty=(name,value)=>vars[name]=value
    campPic15(camp,r,home,29,tier,id)
+   const sky=tier===29?'':String(climate())
+   assert.equal(String(camp.dataset.sky),sky,where+' visit weather')
+   assert(view.includes('data-sky="'+sky+'"'),where+' portrait weather')
    assert.deepEqual([camp.style.backgroundImage,vars['--scale15'],vars['--point72']],shot,where)
   }
   for(let job=0;job<3;job++)for(let sex=0;sex<2;sex++){
@@ -350,7 +358,7 @@ run(function portraits123(){
     checkFace(face,m,where+' visitor')
     const chat=new E()
     chatFace176(chat,{race:r,sex,wins:milestones[rank],job,lineage121:id},'Рута')
-    checkFace(chat.firstChild,m,where+' chat')
+    checkFace(chatPortrait(chat),m,where+' chat')
     const outfit=sprite('a',0,r,sex,rank,job,id),item=sprite('w',0,r,sex,rank,job,id)
     assert(outfit.includes(m.image)&&outfit.includes('data-set="'+key(m)+'"'),where+' visitor outfit')
     assert(item.includes(m.image)&&!/(NaN|undefined|Infinity)/.test(item),where+' visitor item')
