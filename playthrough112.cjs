@@ -1,7 +1,7 @@
 // Run with node playthrough112.cjs. Offline, in memory, no player saves.
 // Add --exams to save XP for the largest available combined mentor trial.
 // Drive the shipped action handlers with the test.cjs DOM stub. Page navigation
-// is direct, dialogs and animations are skipped, and actions take no clock time.
+// is direct, identity is confirmed at each birth and animations are skipped, and actions take no clock time.
 // When out of turns, advance to the next refill and let the game credit it.
 const fs = require('node:fs')
 const read = file => fs.readFileSync(__dirname + '/' + file, 'utf8')
@@ -16,13 +16,23 @@ class Clock extends Date {
 let seed = 1783
 const rolls = Object.create(Math)
 rolls.random = () => (seed = seed * 16807 % 2147483647) / 2147483647
-const run = new Function('require', 'Math', 'Date', 'advance', 'useExams', stub + '\n' + source + '\n;(' + playthrough.toString() + ')()')
+const run = new Function('require', 'Math', 'Date', 'advance', 'useExams', stub + '\nE.prototype.showModal=function(){this.open=true};E.prototype.close=function(){this.open=false};\n' + source + '\n;(' + playthrough.toString() + ')()')
 run(require, rolls, Clock, deadline => { now = deadline }, process.argv.includes('--exams'))
 
 function playthrough() {
   motion = false
   L.value = 1
   render()
+  function acceptIdentity(){
+    const box=$('create70')
+    assert(box.open && freeRace())
+    const walk=n=>n.children.flatMap(elem=>[elem,...walk(elem)])
+    const keep=[s.k,s.l,s.g,s.b,s.r,s.c,s.turns,s.property]
+    walk(box).find(b=>b.className==='on'&&b.onclick).onclick()
+    assert(!box.open&&!freeRace())
+    assert.deepEqual([s.k,s.l,s.g,s.b,s.r,s.c,s.turns,s.property],keep)
+  }
+  acceptIdentity()
   const start = Date.now()
   const count = { turns: 0, refills: 0, forest: 0, duels: 0, rests: 0, purchases: 0, strikes: 0 }
   const report = label => console.log(label, JSON.stringify({
@@ -54,7 +64,7 @@ function playthrough() {
   function travel(to) {
     if (!s.tickets && !freeRoad78()) ensureTurn()
     openPage('travel')
-    actions.children[0].children[0].children[to].onclick()
+    nodes79('actions').find(el=>el.dataset.pin129===String(to)).onclick()
     tap('depart')
     assert.equal(s.zone, to)
   }
@@ -181,6 +191,7 @@ function playthrough() {
     assert(s.e?.b)
     const dragonHP = s.e.h
     const strikes = fight()
+    acceptIdentity()
     assert.deepEqual([s.l, s.k, s.beacons], [1, wins + 1, 5])
     if ([1, 50, 100, 150, 200].includes(s.k)) report('Dragon ' + s.k + ' (' + dragonHP + ' HP, ' + strikes + ' strikes)')
     if (s.k === 200) {
