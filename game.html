@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.36.1</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.36.2</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2362,7 +2362,7 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.36.1</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.36.2</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -5150,16 +5150,21 @@ function skyText(zone=s.zone){
  const hour=hour79()
  return t(['dawnSky','noonSky','duskSky','nightSky'][phaseAt(hour)])+' · '+t('sky'+climate(zone))
 }
+// Only outdoor views get the local sky. Estate tabs change the view without changing place.
+function outside136(banner){
+ if(s.e||s.dead||banner.dataset.opponent)return false
+ if(s.place!=='estate')return !s.room&&['square','wild','yard'].includes(s.place)
+ if(s.room)return s.room==='land'||s.room==='domain113'
+ const view=banner.dataset.view
+ return view==='farm'||view==='estate'&&homeOutside136(homeTier118())
+}
 function landscape(){
- const banner=$('banner'),layer=$('weather')
- const outside=!s.e&&!s.dead&&['square','wild','estate','yard'].includes(s.place)&&!banner.dataset.opponent
+ const banner=$('banner'),layer=$('weather'),outside=outside136(banner)
  banner.dataset.city66=outside&&s.place==='square'?String(stage66(s.zone)):'0'
- const sky=climate()
  banner.dataset.light=outside?String(phaseAt(hour79())):''
  layer.hidden=!outside||!art
- layer.dataset.sky=outside?String(sky):''
-
- if(outside)$('over').textContent=s.place==='estate'&&!s.room?t('estate')+' · '+titles71()[rankIndex()]:(s.place==='square'?(age78()?eraName78():text62(awake62()?'lit':'dim')):city())+' · '+skyText()
+ layer.dataset.sky=outside?String(climate()):''
+ if(outside&&(s.place!=='estate'||s.room))$('over').textContent=(s.place==='square'?(age78()?eraName78():text62(awake62()?'lit':'dim')):city())+' · '+skyText()
 }
 function rollRare(){
  if(s.l<2||s.e.b)return
@@ -6806,6 +6811,8 @@ const built118=()=>{
  return Math.max(rankFromWins77(unlocks[s.r]),exact,oldHomes118[home167()],oldProperty118[s.property]||0,oldProperty118[s.held110?.property]||0)
 }
 function homeTier118(){return Math.min(rankIndex(),built118())}
+// The final residence uses the throne hall instead of an exterior.
+function homeOutside136(tier){return tier!==29}
 function stage118(tier){return oldHomes118.filter(n=>n<=tier).length-1}
 function profileHome116(){return stage118(homeTier118())}
 function visibleTier118(rank,stage,tier){
@@ -7115,8 +7122,9 @@ function home167(){
  return Number.isInteger(level)&&stages15[level]?level:0
 }
 function campPic15(el,r,level,rank=rankIndex(),tier,lineage){
- const [image,size,pos]=homeScene118(r,visibleTier118(rank,level,tier),lineage)
- el.className='camp15';el.dataset.hour=phaseAt(hour79());el.dataset.sky=climate();el.style.backgroundImage=image;el.style.setProperty('--scale15',size);el.style.setProperty('--point72',pos)
+ const shown=visibleTier118(rank,level,tier)
+ const [image,size,pos]=homeScene118(r,shown,lineage)
+ el.className='camp15';el.dataset.hour=phaseAt(hour79());el.dataset.sky=homeOutside136(shown)?climate():'';el.style.backgroundImage=image;el.style.setProperty('--scale15',size);el.style.setProperty('--point72',pos)
 }
 const en172=(ua,en)=>+L.value===2?en:ua
 const text172=k=>+L.value===2?(english172[k]||k):k
@@ -8893,10 +8901,12 @@ function bearer166(r,sex,rank,job,armor,sword,lineage){
 function doll71(r,sex,armor,sword,rank=rankIndex(),job=s.c,home,pet,tier,wins=milestones[rank],lineage){
  if(!art)return ''
  const style=look15(r,rank,home,tier,lineage)
+ const shown=Number.isInteger(home)&&home>=0&&home<=7?visibleTier118(rank,home,tier):rank
+ const sky=homeOutside136(shown)?climate():''
  const race=lineageFor121(r,lineage)
  const label=(race?raceName121(r,race.id,sex)+' · ':'')+heroTitle122(wins,sex)+' · '+gearName('a',armor,r,rank,job,lineage)+' · '+gearName('w',sword,r,rank,job,lineage)
  const friend=Number.isInteger(pet)&&pals163[pet]?'<i class="companion162 pal163" data-pal="'+pet+'" aria-hidden="true"></i>':''
- return '<div class="doll stage72"'+(race?' data-lineage121="'+race.id+'"':'')+' data-sky="'+climate()+'" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i>'+astral130(wins,r,lineage)+friend+bearer166(r,sex,rank,job,armor,sword,lineage)+'<i class="light165" aria-hidden="true"></i></div>'
+ return '<div class="doll stage72"'+(race?' data-lineage121="'+race.id+'"':'')+' data-sky="'+sky+'" data-hour="'+phaseAt(hour79())+'" data-home="'+(Number.isInteger(home)?home:'')+'" data-race="'+r+'" data-rank="'+rank+'" style="'+style+'" role="img" aria-label="'+label+(friend?' · '+pals163[pet]:'')+'"><i class="spark15" aria-hidden="true"></i>'+astral130(wins,r,lineage)+friend+bearer166(r,sex,rank,job,armor,sword,lineage)+'<i class="light165" aria-hidden="true"></i></div>'
 }
 const milestones=[0,1,2,3,4,5,6,7,8,10,12,14,16,18,20,23,26,30,35,40,45,50,60,70,80,90,100,120,150,200]
 const gearRanks=[0,5,8,14,21,26,29]
@@ -10375,7 +10385,7 @@ function estateVenues132(){
   b.className='wide';b.dataset.id='venueOffice132';b.dataset.city114='yes'
   b.onclick=()=>{if(b.isConnected&&s.place==='estate'&&tableFree())return hallEntry127()}
   if(s.k>=10){
-   const keep=put65(actions,'button',u('Замок замовлень','Contract castle')+' ›')
+   const keep=put65(actions,'button',words('Бюро заказов','Бюро замовлень','Job office','Biuro zleceń','Auftragsbüro')+' ›')
    keep.className='wide';keep.dataset.id='venueKeep132';keep.dataset.city114='yes'
    keep.onclick=()=>{if(keep.isConnected&&s.place==='estate'&&tableFree())return hallEntry127('keep')}
   }
@@ -12255,6 +12265,7 @@ function showHoldings(){
   bar.dataset.land14='';bar.dataset.scene=['capital','west','south','north','east'][s.zone];bar.dataset.view=''
   $('over').textContent=t('estate')+' · '+city()
  }
+ if(!s.room)$('over').textContent=t('estate')+' · '+titles71()[rankIndex()]
  if(farm)$('title').textContent=t('gardenPlot')+' · '+s.garden+'/3'
  else $('title').textContent=region?t('domain113'):mine?t('mine132'):dwelling118()
  }else if(s.place==='forge'){
@@ -12540,7 +12551,7 @@ function render(){
  $('banner').dataset.stage=stage<0?'':'hall'
  $('banner').style.setProperty('--sceneX',stage%2?'100%':'0%')
  $('banner').style.setProperty('--sceneY',stage>=2?'84.375%':'15.625%')
- const picture=s.dead?'underworld':scenes[p]
+ const picture=s.dead?'underworld':s.room==='innOffice'?'tavern':scenes[p]
  $('banner').dataset.scene=picture
  $('banner').className=art&&(busy||!['hero','travel'].includes(p))?'art':''
  $('title').textContent=s.dead?t('after'):foe==='boss'?t('wyrm'+wyrm()):foe?t(foe):p==='square'?city():t(s.room||p)
@@ -12661,9 +12672,9 @@ function render(){
  }
  updateFooter63(p,busy)
  if($('fields').open&&openBed===-1)fieldDialog()
- if(p==='square')trail.length=0;scenic();landscape();atmosphere62();blend61();path62();directions();mailHint();festival();residentsUI()
+ if(p==='square')trail.length=0;scenic();atmosphere62();path62();directions();mailHint();festival();residentsUI()
 
- familyUI();pricesUI();wagonUI();hub64();organize119?.(p,busy);schedule68(frameTime);saveRoads();syncSquare67?.()
+ familyUI();pricesUI();wagonUI();hub64();organize119?.(p,busy);landscape();blend61();schedule68(frameTime);saveRoads();syncSquare67?.()
  if(freeRace()&&!busy&&(!window.Roads||!$('net67').open)){
   pendingBirth75=false
   character70(s.k===0,s.k>0)
@@ -13725,7 +13736,7 @@ const estateIcons132={main:'home132',stock:'cargo74',work:'forge',farm:'farm132'
 const castleTitle135=()=>words('Личный замок','Особистий замок','Personal castle','Zamek osobisty','Eigene Burg')
 function estateTitle132(selected,names){
  const bar=$('banner')
- bar.dataset.scene='estate';bar.dataset.view='';bar.dataset.land14=''
+ bar.dataset.scene='estate';bar.dataset.view='';bar.dataset.tier='';bar.dataset.land14=''
  if(selected==='main'){
   showHoldings();personalLand14()
  }else{
@@ -13850,6 +13861,7 @@ if(typeof HTMLDetailsElement!=='undefined'&&$('sections119')){
      if(estate&&id==='lands')return items.find(el=>el.dataset.id==='domain113')?.click()
      if(estate&&id==='castle')return items.find(el=>el.dataset.id==='society127_fort')?.click()
      selected=id;select()
+     if(estate){landscape();blend61()}
     }
     nav.append(button)
    }
@@ -13939,7 +13951,8 @@ function guideTopics119(){
   ['production133','Де заготовляти матеріали й добувати уламки?','Володіння → Виробництво → Заготівля й ремесло. Замов партію й забери її після завершення таймера. Перевір кількість матеріалів у «Володіння → Склад».','Коли матимеш ферму, відкрий «Виробництво → Шахта». Збудуй шахту й раз на ігровий день натискай «Видобути уламки». Після найму шахтаря він видобуватиме їх сам.','шахта шахтар уламки виробництво колоди матеріали заготівля'],
   ['orders133','Як розвивати території?','Після 10 перемог відкрий «Володіння → Землі й піддані». У «Територіях» видно проєкти, вартість і вимоги. Нові споруди відкривають додаткові замовлення.','У «Тривалих замовленнях» розпочни роботу без витрат ходів. Якщо черга зайнята, заверши поточну роботу й забери винагороду.','замовлення землі доручення території будівництво'],
   ['council133','Як перевірити дохід поселення?','У «Землі й піддані → Баланс земель» видно продажі, винагороди та витрати золота за ігровий день.','Коли в маєтку Барона є жителі, в «Управлінні» можна обрати ухвалу ради на три ігрові дні. «Мито» додає 1 ⬡ за кожну продану одиницю.','податки мито торгівля дохід ухвала рада економіка благословення'],
-  ['management132','Де керувати землями та закладами?','У «Володіннях» з першою поліпшеною оселею з’являться «Землі й піддані». Після десяти перемог над драконом відкриються «Тривалі замовлення».','У «Моїх закладах» керуй тавернами, покращуй аптеку, академію та стайню. Після десятого дракона там же з’явиться «Замок замовлень» для роботи інших гравців. «Виробництво» містить заготівлю й шахту. «Склад» показує запаси.','володіння виробництво шахта таверни землі піддані держава населення'],
+  ['management132','Де керувати землями та закладами?','У «Володіннях» з першою поліпшеною оселею з’являться «Землі й піддані». Після десяти перемог над драконом відкриються «Тривалі замовлення».','У «Моїх закладах» керуй тавернами, покращуй аптеку, академію та стайню. Після 10 перемог над драконом там відкриється «Бюро замовлень», де можна дати роботу іншим гравцям. «Виробництво» містить заготівлю й шахту. «Склад» показує запаси.','володіння виробництво шахта таверни землі піддані держава населення'],
+  ['bureau136','Як працює Бюро замовлень?','Володіння → Мої заклади → Бюро замовлень. Тут ти засновуєш особистий замок. Для цього здолай 10 драконів, виконай 24 міські роботи й накопич 1 200 ⬡. Місто обираєш назавжди.','За 40 ⬡ можна розмістити одне замовлення для інших гравців. Виконавець отримує ще 35 ⬡ за міську роботу. За 5, 15 і 50 виконаних замовлень замок здобуває новий титул. Щоб самому взяти замовлення, відкрий «Міські роботи → Замовлення з бюро». Ліміт — одне на день.','бюро замовлення робота заснувати замок титул'],
   ['costs','Скільки золота потрібно на будівництво?','У вкладці «Господарство» можна купити землю окремо від оселі. Базова ціна без матеріалів. '+[80,250,1000].map((v,i)=>t(props[i+1])+' — '+v+' ⬡').join(', ')+'.',server127()?'Нова таверна коштує 300 ⬡. Потрібно виконати 6 міських робіт. Заклади відкриваються після 5, 8, 12, 16 і 20 перемог над драконом. Відкрити вже придбану таверну для гравців можна без доплати.':'Особисті таверни відкривай по черзі.'+openingPrices.map((price,i)=>'\n'+titles71()[milestones.indexOf(inns64[i])]+' — '+price+' ⬡').join(''),'будівництво ціна вартість особиста таверна'],
   ['farm','Навіщо потрібні володіння?','«'+farm+'» на площі — твоє господарство. Ділянка дає трави, ферма — зерно. На грядці обери насіння, посади й повернись після завершення таймера.','Ферма дає 30 ⬡ за збір, замок — 45 ⬡. З фермером за добу можна отримати 180 або 270 ⬡ і сировину. Під час відсутності накопичується не більше 6 зборів. Урожай можна використовувати для страв. Додаткові грядки відкриває родовий замок. Дім облаштовуй в «Оселі», а доручення поселення шукай у «Землях і підданих».','город грядки зерно поле ферма будівлі']
  ]],
@@ -13973,7 +13986,7 @@ function guideTopics119(){
   ['save','Як перенести героя на інший телефон?','Для героя в акаунті спочатку дочекайся повідомлення «Героя збережено». На новому телефоні увійди з тим самим ніком. Герой відкриється автоматично.','Для локальної гри відкрий «Налаштування» → «Оновлення й копії» → «Зберегти героя у файл». На іншому пристрої вибери «Завантажити героя з файлу». До перевірки копії збережи оригінал.','збереження герой у хмарі прогрес оновлення втрата'],
   ['clan','Як вступити до клану онлайн?','Площа → Клани. Прийми запрошення, вибери відкритий клан або надішли заявку. Власний клан можна заснувати після 14 перемог над драконами.','Додавай камені, виконуй спільні завдання. Наступні ступені твердині потребують 5, 12, 25, 45, 75, 120 і 180 каменів.','клан замок гравці гільдія заявка'],
   ['adventures135','Де зібратися для спільного бою?','Площа → Спільні пригоди. Захищай місто від Попелястого велетня, долучайся до рейду на Дракона п’яти міст або збери 2–5 героїв у підземелля.','У Лізі звань є одна спроба на добу. Після першого дракона тут доступні дуелі з гравцями та нічні вилазки. Для арени з міськими суперниками відкрий «Міські справи».','рейд підземелля оборона бос турнір ліга спільні пригоди'],
-  ['castle135','Де мій замок і присяги?','Володіння → Особистий замок. Тут відбуваються добровільні облоги, приймання присяг та розбудова особистих укріплень.','Твердиню й війни всього клану відкривай через «Площа → Клани». У замку замовлень в «Моїх закладах» можна наймати гравців для робіт.','присяга облога васал особистий замок'],
+  ['castle135','Де мій замок і присяги?','Володіння → Особистий замок. Тут відбуваються добровільні облоги, приймання присяг та розбудова особистих укріплень.','Заснувати цей замок і дати роботу іншим гравцям можна у «Володіння → Мої заклади → Бюро замовлень». Спільна твердиня клану розташована в розділі «Площа → Клани».','присяга облога васал особистий замок'],
   ['friends','Де побачити інших героїв та їхні подвиги?','Увійди в акаунт і відкрий «Площа → Спілкування → Гравці». У «Поруч» видно гравців на твоїй площі. Обери «Усі» для пошуку за ніком, «Онлайн» для активних гравців усіх міст або «Земляки» для мешканців рідного міста. Натисни ім’я, щоб відкрити профіль. У «Чат → Загальний» шукай золоті оголошення з позначкою «Система». Серед них перший дракон, ключові звання, перемога над світовим босом і повалення бога. «Особиста пригода» позначає подвиг героя, синхронізованого з пристрою.','Щоб додати друга, зустріньтеся на одній площі. Листуйся у вкладці «Друзі». Дзвіночок відкриває запити, листи, запрошення, заявки клану та події світу. Рейтинг і Залу легенд відкрий через «Світ Драконії». Міські гільдії шукай у «Міських справах».','клан друзі чат люди онлайн площа система легендарні події подвиги повідомлення'],
   ['rulers121','Як заснувати королівство?','Після 30 перемог над драконами відкрий «Володіння → Землі й піддані → Держава → Моє королівство». Обери назву, столицю, народ, герб, дорогу й закон. Для кожного акаунта доступне одне королівство. Воно залишається твоїм після зміни звання.','Корона одного з п’яти початкових міст — окрема виборна посада. Від одного міста може вести багато доріг до королівств.','король королева імператор королівства 30 карта трон держава'],
   ['divine121','Як створити власний світ?','Після 200 перемог відкрий «Володіння → Землі й піддані → Держава → Мій світ». Ти отримаєш свій портал і столицю. В одному світі можна мати до п’яти міст, у королівстві — до трьох, разом зі столицею.','Гості всіх звань можуть відвідати світи через «Карта → Королівства й світи». Благословення особистого поселення діє окремо.','бог богиня 200 портал світи боги створення всесвіт'],
@@ -14007,7 +14020,7 @@ function guideContext119(title){
   if(/королівств|карта володінь/.test(label))return 'rulers121'
   if(/мої володіння|мої заклади|каса й таверни/.test(label))return 'owner'
   if(/таверн|міськ.*бірж|заклад|роботи й/.test(label))return 'inn'
-  if(/замок замовлень/.test(label))return 'management132'
+  if(/бюро замовлень/.test(label))return 'bureau136'
   if(/аукціон|печатк/.test(label))return 'auction'
   if(/торги|торгові ряди|купити|продати|товар|заявк/.test(label))return 'lots'
   if(/^склад$|передати герою/.test(label))return 'transfer'
@@ -14631,7 +14644,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.36.1',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.36.2',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -15425,6 +15438,7 @@ function online67(){
   }else if(!mine){link('До акаунта',home);return}
   else if(tab==='fort'){
    const parts=['Мури','Вежі','Казарми','Скарбниця','Землі','Гарнізон']
+   if(!x.keep)hint('Щоб заснувати особистий замок, здолай 10 драконів, виконай 24 міські роботи й накопич 1 200 ⬡. Потім відкрий «Володіння → Мої заклади → Бюро замовлень».')
    if(x.keep){
     const row=block('Особисті укріплення для облог','Діють лише у добровільних облогах. Одне поліпшення на добу. Кожні три рівні дають +1 до захисту, максимум +2. Для найманців потрібні казарми.')
     x.parts.forEach((n,pick)=>{
@@ -16702,7 +16716,7 @@ function online67(){
  }
  const market=(op,arg={})=>rpc('market/'+op,arg)
  const jobs68=['Розвантажити віз','Доставити зерно','Віднести пошту']
- const kind68=k=>k==='inn'?'Таверна':'Замок'
+ const kind68=k=>k==='inn'?'Таверна':'Бюро замовлень'
  const exchangeGold114=w=>5*(w.coins||0)+(w.change114||0)
  const balance=w=>'Золото · '+exchangeGold114(w)+' ⬡'
  function submitGold114(field,min,max,send){
@@ -16732,16 +16746,16 @@ function online67(){
   add(body,'p',left.length?'Роботи на сьогодні · '+left.length+'/3':'Роботи завершено · нові о 00:00 за Києвом')
   if(left.length){
    add(body,'small',w.bonus?'Обід додасть 25 ⬡ до наступної роботи.':w.meal?'Сьогодні ти вже скористався бонусом за обід.':w.coins<4?'Почни з роботи. Потім завітай у таверну перед наступною зміною.':'Обід за 20 ⬡ додасть 25 ⬡ до наступної роботи.')
-   if(!w.contract)button('Знайти роботу в замку · +35 ⬡',()=>venues('keep','jobs'))
+   if(!w.contract)button('Замовлення з бюро · +35 ⬡',()=>venues('keep','jobs'))
    jobs68.forEach((name,i)=>{
     if(!(w.mask&(1<<i)))button(name+' · +'+(10+w.bonus)*5+' ⬡',()=>perform(w,'work',{job:i},reload))
    })
   }
   add(body,'h3','Заклади гравців')
   button(w.meal||!left.length?'Таверни гравців':'Таверни · пообідати',()=>venues('inn','all'))
-  if(w.contract||!left.length)button('Замки · замовлення',()=>venues('keep','all'))
+  if(w.contract||!left.length)button('Бюро замовлень гравців',()=>venues('keep','all'))
   if(s.united127){
-   if(w.wins>=10)button('Замок замовлень',()=>properties(reload))
+   if(w.wins>=10)button('Бюро замовлень',()=>properties(reload))
   }else if(w.wins>=5)button('Мої заклади · '+w.mine.length,()=>properties(reload))
   button('Оновити',reload)
  }
@@ -16800,27 +16814,27 @@ function online67(){
  hallEntry127=kind=>open(()=>kind==='keep'?properties(()=>box.close()):manage127())
  async function properties(back=exchange){
   const w=await market('wallet'),reload=()=>properties(back)
-  page(s.united127?'Замок замовлень':'Мої заклади',back)
+  page(s.united127?'Бюро замовлень':'Мої заклади',back)
   add(body,'b',balance(w))
-  add(body,'small',s.united127?'Один замок на акаунт. Місто обираєш під час заснування. Замовлення тут отримують інші гравці.':'По одному закладу кожного виду на акаунт. Місто під час заснування обираєш назавжди.')
+  add(body,'small',s.united127?'Бюро працює у твоєму особистому замку. Один замок на акаунт. Місто обираєш назавжди.':'По одному закладу кожного виду на акаунт. Місто під час заснування обираєш назавжди.')
   for(const k of s.united127?['keep']:['inn','keep']){
    if(!(w.wins>=(k==='inn'?5:10)))continue
    const v=w.mine.find(x=>x.kind===k),host=add(body,'section',''),inn=k==='inn'
-   add(host,'b',kind68(k)+(v?' · '+v.title:''))
-   add(host,'small',inn?'З кожного обіду власник отримує 10 ⬡. Решта йде на продукти.':'Вклади 40 ⬡ у замовлення. Виконавець отримає 35 ⬡ додатково, 5 ⬡ піде місту. За 5, 15 і 50 виконаних замовлень замок отримує новий титул.')
+   add(host,'b',(inn||!s.united127?kind68(k):'Особистий замок')+(v?' · '+v.title:''))
+   add(host,'small',inn?'З кожного обіду власник отримує 10 ⬡. Решта йде на продукти.':'За 40 ⬡ розмісти замовлення для іншого гравця. Він отримає додатково 35 ⬡, міський збір становить 5 ⬡. За виконані замовлення зростає титул замку. Вежа → Форт (5) → Фортеця (15) → Цитадель (50).')
    if(!v){
     const cost=inn?60:240,need=inn?6:24
-    add(host,'p','Золото '+Math.min(cost*5,exchangeGold114(w))+'/'+cost*5+' ⬡ · Роботи '+Math.min(w.jobs,need)+'/'+need)
-    if(w.coins>=cost&&w.jobs>=need)button('Заснувати · '+cost*5+' ⬡',()=>build(w,k,cost,reload),host)
+    add(host,'p','Золото '+Math.min(cost*5,exchangeGold114(w))+'/'+cost*5+' ⬡ · Міські роботи '+Math.min(w.jobs,need)+'/'+need)
+    if(w.coins>=cost&&w.jobs>=need)button((inn?'Заснувати':'Заснувати замок')+' · '+cost*5+' ⬡',()=>build(w,k,cost,reload),host)
    }else{
-    add(host,'p',cities[v.zone][+L.value]+' · '+(inn?'Обідів ':keepRank133(v.visits)+' · Виконано ')+v.visits)
+    add(host,'p',cities[v.zone][+L.value]+' · '+(inn?'Обідів ':keepRank133(v.visits)+' · Виконано замовлень ')+v.visits)
     if(inn){
      if(v.earned)button('Забрати виторг · '+v.earned*5+' ⬡',()=>perform(w,'collect',{},reload),host)
      else add(host,'small','Поки немає виторгу.')
     }else{
      add(host,'small','Вільні замовлення · '+v.fund+'/10')
-     if(w.coins>=8&&v.fund<10)button('Дати роботу · −40 ⬡',async()=>{
-      if(window.confirm('Виділити 40 ⬡ на одне замовлення? Повернення коштів немає.'))await perform(w,'fund',{},reload)
+     if(w.coins>=8&&v.fund<10)button('Розмістити замовлення · −40 ⬡',async()=>{
+      if(window.confirm('Розмістити замовлення в бюро за 40 ⬡? Кошти не повертаються.'))await perform(w,'fund',{},reload)
      },host)
     }
    }
@@ -16835,16 +16849,16 @@ function online67(){
  }
  function build(w,k,cost,reload){
   page(kind68(k),reload)
-  const title=input('Публічна назва','text',24)
+  const title=input(k==='inn'?'Публічна назва':'Публічна назва замку','text',24)
   const town=region68(s.zone,()=>{})
-  button('Заснувати · −'+cost*5+' ⬡',async()=>{
+  button((k==='inn'?'Заснувати':'Заснувати замок')+' · −'+cost*5+' ⬡',async()=>{
    const value=title.value.trim(),zone=Number(town.value)
    if(!/^[a-zA-Z0-9А-Яа-яІіЇїЄєҐґŁłĄąĆćĘęŃńÓóŚśŹźŻżÄäÖöÜüß _-]{2,24}$/.test(value))throw Error('Вкажи 2–24 літери, цифри, пробіли або дефіси.')
    if(window.confirm(value+' · '+cities[zone][+L.value]+' · −'+cost*5+' ⬡. Місто не можна змінити. Заснувати?'))await perform(w,'build',{kind:k,title:value,zone},reload)
   })
  }
  async function directory(k,z,filter,start=0,back=exchange,fromJobs=false){
-  const inn=k==='inn',title=inn?ui74('directory'):'Замки'
+  const inn=k==='inn',title=inn?ui74('directory'):'Бюро замовлень гравців'
   const show=(zone=z,tab=filter,offset=0)=>directory(k,zone,tab,offset,back,fromJobs)
   let w,items
   try{[w,items]=await Promise.all([market('wallet'),market('list',{kind:k,zone:z,filter,offset:start})])}
@@ -16861,13 +16875,13 @@ function online67(){
   const rows=inn?items.filter(v=>v&&v.id>0&&v.pid>0&&v.pid!==me.id&&v.name&&v.title&&(!v.kind||v.kind==='inn')&&(v.zone==null||v.zone===z)):items
   page(title,back)
   add(body,'b',balance(w))
-  add(body,'small',inn?'Один обід на день дає +25 ⬡ за наступну міську роботу. Обід коштує 20 ⬡.':'Першими показано замки з вільними замовленнями. Добірка змінюється щодня.')
+  add(body,'small',inn?'Один обід на день дає +25 ⬡ за наступну міську роботу. Обід коштує 20 ⬡.':'Бюро інших гравців пропонують +35 ⬡ до оплати міської роботи. Можна виконати одне таке замовлення на день. Першими показано бюро з вільними замовленнями.')
   region68(z,async zone=>{
    busy=true
    try{await show(zone)}catch(e){await back();say(e.message)}finally{busy=false}
   })
   const tabs=add(body,'div','');tabs.className='filters68'
-  for(const [id,label] of [['all','Усі'],['fresh','Нові'],['friends','Друзі'],...inn?[]:[['jobs','Є робота']]]){
+  for(const [id,label] of [['all','Усі'],['fresh','Нові'],['friends','Друзі'],...inn?[]:[['jobs','Є замовлення']]]){
    const t=button(label,()=>show(z,id),tabs)
    if(filter===id)t.className='on'
   }
@@ -16885,10 +16899,10 @@ function online67(){
    add(block,'b',(v.fresh?'✦ ':'')+v.title)
    button(who({...v,id:v.pid})+' ›',()=>inspect71({...v,id:v.pid},()=>show(z,filter,start)),block).className='peer71'
    add(block,'small',(inn?'Обідів '+v.visits:keepRank133(v.visits)+' · Замовлень '+v.fund))
-   const why=job<0?'Сьогодні роботи завершено':inn?w.meal?'Обід уже був':w.coins<4?'Потрібно 20 ⬡':'':w.contract?'Замкову роботу вже виконано':!v.fund?'Немає замовлень':''
+   const why=job<0?'Сьогодні роботи завершено':inn?w.meal?'Обід уже був':w.coins<4?'Потрібно 20 ⬡':'':w.contract?'На сьогодні ліміт замовлень із бюро вичерпано':!v.fund?'Немає замовлень':''
    if(why)add(block,'small',why)
    else button(inn?'Пообідати · −20 ⬡, потім +25 ⬡':jobs68[job]+' · +'+(17+w.bonus)*5+' ⬡',async()=>{
-    if(window.confirm(v.title+' · '+(inn?'Витратити 20 ⬡ на обід?':'Використати одну з денних робіт?')))await perform(w,inn?'meal':'work',inn?{id:v.id}:{id:v.id,job},jobs)
+    if(window.confirm(v.title+' · '+(inn?'Витратити 20 ⬡ на обід?':'Взяти замовлення з бюро? Воно використає одну з трьох міських робіт на сьогодні.')))await perform(w,inn?'meal':'work',inn?{id:v.id}:{id:v.id,job},jobs)
    },block)
   }
   if(start)button('‹ Попередні',()=>show(z,filter,Math.max(0,start-8)))

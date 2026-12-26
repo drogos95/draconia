@@ -3249,6 +3249,9 @@ test(function handbook119(){
   const matches=(q,id)=>assert(guideFind119(all,q).some(([key])=>key===id),q+' → '+id)
   matches('здоров\'я','rest');matches('ГІЛЬДІЇ','guild');matches('біржа','exchange')
   matches('королівство','rulers121');matches('власний світ','divine121')
+  matches('бюро замовлень','bureau136')
+  assert.equal(guideContext119('Бюро замовлень'),'bureau136')
+  assert.equal(guideContext119('Бюро замовлень гравців'),'bureau136')
   matches('колоди','home');matches('заснувати таверну','owner');matches('ходи','turns');matches('фортеця','homeold')
   assert.equal(guideFind119(all,'абвяґпф').length,0)
  }
