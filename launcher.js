@@ -63,7 +63,7 @@ function valid(s){
  }
  for(const key of 'cash q p m guard tickets turns tav tavAt guests jobs day visits smith sp renown rate'.split(' '))if(key in s&&(!Number.isSafeInteger(s[key])||s[key]<0))return false
  if(s.crew?.some?.(h=>!Number.isSafeInteger(h?.xp)||h.xp<0||h.xp>=30||!Number.isSafeInteger(h.lv)||h.lv<1))return false
- if(s.place&&!'hero square yard trade market forge banking leisure tasks fair wild estate travel tavern bag crew'.split(' ').includes(s.place))return false
+ if(s.place&&!'hero square yard trade market forge banking leisure tasks fair wild estate travel tavern bag crew caravans135 adventures135'.split(' ').includes(s.place))return false
  if(s.e&&(!Number.isFinite(s.e.h)||!['wolf','goblin','skeleton','ogre','rook','reed','ember','boss'].includes(s.e.type)))return false
  if(s.crew&&(!Array.isArray(s.crew)||s.crew.length>6||s.crew.some(h=>!h||![0,1,2].includes(h.role)||typeof h.name!=='string')))return false
  if(s.exReports&&(!Array.isArray(s.exReports)||s.exReports.some(r=>!r||typeof r!=='object')))return false

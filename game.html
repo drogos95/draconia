@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.35.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.35.1</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2342,7 +2342,7 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.35.0</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.35.1</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2866,6 +2866,9 @@ function hall121(){
  el.disabled=!ready||s.g<price
 }
 const cities=towns121.map((names,i)=>names.map((name,lang)=>name+' · '+[['Центр','Центр','Capital','Stolica','Zentrum'],['Запад','Захід','West','Zachód','Westen'],['Юг','Південь','South','Południe','Süden'],['Север','Північ','North','Północ','Norden'],['Восток','Схід','East','Wschód','Osten']][i][lang]))
+// Old launchers accept the parent location. Restore the submenu before checking access.
+if(s.place==='trade'&&s.caravanOpen135===true&&!s.e&&!s.room)s.place='caravans135'
+delete s.caravanOpen135
 s.place=s.place||'square';s.property=s.property||0;s.smith=s.smith||0;s.sp=s.sp||0;s.dead=s.dead||false;s.jobs=s.jobs??5;s.harvest=s.harvest??-1;s.contest=s.contest??-1;
 function go(k){s.room='';if(k==='square'&&s.place!=='square'){s.visits=(s.visits||0)+1;if(s.squareNews?.seen)delete s.squareNews;if(s.squareNews?.zone===s.zone)s.squareNews.seen=true} s.place=k;s.msg=k;s.detail=''}
 // Balances use exact decimal strings above the safe JSON integer range.
@@ -6534,7 +6537,13 @@ function shades(){
  trialButton('ferry',()=>{s.sp=3;s.trial=null;s.verdict=''})
 }
 let accountSave176=null
-function saveRoads(){if(guard79)return;if(accountSave176)return accountSave176();try{if(window.Roads)Roads.save(s,L.value);else{const raw=JSON.stringify(s);if(storage.road13!==raw)storage.road13=raw;if(storage.road13Lang!==L.value)storage.road13Lang=L.value}}catch{$('warn').hidden=false;$('warn').textContent='⚠ Local storage unavailable'}}
+// Local autosaves and exports must also load in launchers installed before 1.35.
+function localHero135(){
+ if(s.place==='caravans135')return {...s,place:'trade',caravanOpen135:true}
+ if(s.place==='adventures135')return {...s,place:'square'}
+ return s
+}
+function saveRoads(){if(guard79)return;if(accountSave176)return accountSave176();try{if(window.Roads)Roads.save(localHero135(),L.value);else{const raw=JSON.stringify(localHero135());if(storage.road13!==raw)storage.road13=raw;if(storage.road13Lang!==L.value)storage.road13Lang=L.value}}catch{$('warn').hidden=false;$('warn').textContent='⚠ Local storage unavailable'}}
 for(const rec of `pastime|Досуг|Дозвілля|Pastimes|Rozrywka|Zeitvertreib
 freePlay|Без золота и походов · играй сколько хочешь|Грай безкоштовно, навіть коли ходи закінчилися.|No gold or energy needed · unlimited play|Bez złota i energii · graj bez limitu|Ohne Gold und Energie · unbegrenzt spielen
 cardPairs|Парные знаки|Парні знаки|Matching sigils|Pary znaków|Zeichenpaare
@@ -14498,7 +14507,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.35.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.35.1',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -18115,7 +18124,7 @@ function online67(){
   }
   if(session||stored())return false
   saveRoads()
-  return storage.road13===JSON.stringify(s)
+  return storage.road13===JSON.stringify(localHero135())
  }
  let resuming,retryTimer117,delay117=4000
  function resume(){
@@ -18194,7 +18203,7 @@ function online67(){
 
 if(firstVisit70&&s.l===1&&s.k===0&&!hasSex70()&&typeof $('create70').showModal==='function')s.identityPending129=true
 loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();loadWagon();normalizeClan();ranks110();render();setInterval(tick,1000);if(window.Roads){
- Roads.ready(()=>s,()=>L.value)
+ Roads.ready(localHero135,()=>L.value)
  syncSquare67=online67()
  if(freeRace()&&!guard79&&!storage.roadsSession69)character70(s.k===0,s.k>0)
  const checkpoint=document.createElement('small')
@@ -18208,7 +18217,7 @@ loadResidents();init66();loadLove();loadFamily();loadParty();loadMarket59();load
   if(guard79){checkpoint.textContent='Збережено на сервері';return}
   try{
    const stored=JSON.parse(storage.road13||'null')
-   const match=stored&&JSON.stringify(stored)===JSON.stringify(s)&&storage===window.localStorage
+   const match=stored&&JSON.stringify(stored)===JSON.stringify(localHero135())&&storage===window.localStorage
    checkpoint.textContent=match?words('Сохранено на устройстве','Збережено на пристрої','Saved on this device','Zapisano na urządzeniu','Auf diesem Gerät gespeichert')+' · '+t('level')+' '+s.l+' · '+t('wins')+' '+s.k+' · '+s.g+' ⬡':words('Сохраните героя в файл','Збережи героя у файл','Export your hero now','Zapisz bohatera do pliku','Held als Datei sichern')
   }catch{checkpoint.textContent='⚠ '+$('rsExport').textContent}
  }

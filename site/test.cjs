@@ -136,6 +136,27 @@ async function test(){
  assert.equal(again.run('s.club'),4)
  assert.match(again.get('gate67').textContent,/Tester/)
  console.log('PASS reconnect, 401 retry, token rotation, guild and account reload')
+ // Both early 1.35 autosaves and new parent-based records survive a reload.
+ const traveller={...state,k:18,beacons:5,g:15237,l:10,place:'caravans135',room:'',wagonLevel:2}
+ const first=await boot({road13:JSON.stringify(traveller)})
+ assert.equal(first.run('s.place'),'caravans135')
+ assert.equal(first.run('Roads.canRefresh()'),true)
+ assert.equal(JSON.parse(first.storage.road13).place,'trade')
+ assert.equal(JSON.parse(first.storage.road13).caravanOpen135,true)
+ const resumed=await boot({road13:first.storage.road13})
+ assert.equal(resumed.run('s.place'),'caravans135')
+ assert.equal(resumed.run('s.g'),15237)
+ assert.equal(resumed.run('s.k'),18)
+ assert.equal(resumed.run('s.wagonLevel'),2)
+ resumed.run("openPage('trade');saveRoads()")
+ assert.equal(JSON.parse(resumed.storage.road13).caravanOpen135,undefined)
+ assert.equal((await boot({road13:resumed.storage.road13})).run('s.place'),'trade')
+ for(const place of ['adventures135','caravans135']){
+  const novice=await boot({road13:JSON.stringify({...state,k:0,place,room:'',g:412})})
+  assert.equal(novice.run('s.place'),'square')
+  assert.equal(novice.run('s.g'),412)
+ }
+ console.log('PASS guest caravan, legacy and current saves, exit, gated and online-only locations')
  // A saved hero must survive a fresh boot with every attainable appearance.
  for(let tier=0;tier<=7;tier++){
   run("Object.assign(s,{k:200,l:15,g:5000,w:0,a:0,place:'hero',lookw:0,looka:0})")
