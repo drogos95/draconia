@@ -647,16 +647,17 @@ test(function simpleEstate(){
   s.q=5;openPage('square');tap('quest');assert.equal(s.place,'square');assert.equal(s.g,gold+150)
   s.k=16;openPage('estate');s.g=4000;render();tap('build');tap('land');assert(!btn('pitBuild')&&!btn('farmer'))
   $('back').onclick();tap('build');tap('harvest')
-  const stock=s.grain;tap('land');assert(!btn('miner'))
+  const stock=s.grain;tap('mine132');assert(!btn('miner')&&!btn('farmer'))
   const build=btn('pitBuild');build.onclick();build.onclick();assert.equal(s.mineLv,1);assert(!btn('pitUp'))
-  $('back').onclick();const initial=s.shards;tap('pitDig');tap('land');tap('farmer');tap('miner')
+  $('back').onclick();const initial=s.shards;tap('pitDig');tap('land');tap('farmer');assert(!btn('miner'));$('back').onclick();tap('mine132');tap('miner')
   assert.equal(s.grain,stock);assert.equal(s.shards,initial+1)
-  $('back').onclick();tap('build');tap('land');tap('pitUp');assert.equal(s.mineLv,2)
+  $('back').onclick();tap('build');tap('mine132');tap('pitUp');assert.equal(s.mineLv,2)
   const purse=s.g;now+=10*period;render();render()
   assert.equal(s.grain,stock+36);assert.equal(s.g,purse+270);assert.equal(s.shards,initial+13)
   for(let lang=0;lang<5;lang++){
    L.value=lang;art=!!(lang%2);openPage('estate');assert(!btn('harvest')&&!btn('pitDig'));tap('land')
-   assert(!btn('pitUp')&&!btn('miner')&&!btn('farmer'));$('back').onclick();assert.equal(s.place,'estate')
+   assert(!btn('pitUp')&&!btn('miner')&&!btn('farmer'));$('back').onclick();tap('mine132')
+   assert(!btn('pitUp')&&!btn('miner'));$('back').onclick();assert.equal(s.place,'estate')
   }
   s.e={b:true,type:'ogre',h:1};hit();assert(s.farmHand&&s.pitHand&&s.mineLv===2&&s.property===3)
   console.log('PASS focused hint, combined direct payout, unlocks, mine and farmer, 6-day cap and rebirth')
@@ -1112,9 +1113,10 @@ test(function clans(){
  const all=node=>node.children.flatMap(el=>[el,...all(el)])
  const get=k=>all(box.open?box:actions).find(e=>e.dataset.id===k)
  const tap=k=>{const a=get(k);assert(a&&!a.disabled,k);a.onclick();return a}
- const hall=()=>{openPage('leisure');tap('seals')}
+ const guilds=()=>{openPage('leisure');tap('seals');assert(!get('clanHall')&&!get('editClan'))}
+ const hall=()=>{openPage('square');commands79('hub64').get('hub64/legacy132/0').onclick();assert.equal(s.room,'legacy132')}
  const win=()=>{s.e={type:'wolf',full:20,h:1};hit();render()}
- hall();assert(!get('editClan'));tap('club0');tap('editClan')
+ guilds();tap('club0');assert(!get('editClan'));hall();tap('editClan')
  assert(get('savePersonal').disabled)
  const name=get('clanName');name.value='Рись & <Дуб>';name.oninput()
  get('sigil').value='3';get('sigil').onchange();get('tint').value='2';get('clanMotto').value='До зірок'
@@ -1131,7 +1133,7 @@ test(function clans(){
  assert(held(0)&&!held(1))
  for(let i=0;i<5;i++){L.value=i;openPage('travel');hall();tap('editClan');tap('savePersonal');assert.equal(s.vault,0)}
  now+=period;render();assert(held(0));assert.equal(s.clanPoints,0)
- tap('club1');assert.equal(s.clanMotto,'До зірок')
+ guilds();tap('club1');assert.equal(s.clanMotto,'До зірок')
  for(let i=2;i<=6;i++){
  if(i>2){now+=period;render();assert(!held(0))}
  for(let k=0;k<6;k++)clanCredit(1)
@@ -1151,7 +1153,7 @@ test(function councilOrders(){
  Date.now=()=>now;motion=false;Math.random=()=>.1
  Object.assign(s,{day:1250,k:14,peak:15,l:15,club:1,zone:0,clanName:'Вітер',fort:1,vault:39,holds:[0,1249,0,0,0]})
  normalizeClan();assert(hasBanner(1));assert(!held(1))
- const hall=()=>{openPage('leisure');s.room='seals';render()}
+ const hall=()=>{openPage('leisure');s.room='legacy132';render()}
  const find=id=>actions.children.find(x=>x.dataset.id==='clanHall').children.find(x=>x.dataset.id===id)
  hall();assert(!find('scoutOrder'))
  s.vault=200;render();assert(!find('guardOrder'));assert(!find('marchOrder'))
@@ -1308,19 +1310,19 @@ test(function separatePastime131(){
  }
  L.value=1
  Object.assign(s,{k:0,peak:1,property:0,road15:null,turns:0})
- openPage('estate');tap('camp162')
+ openPage('estate');assert(!get('camp162'));openPage('tasks');tap('camp162')
  assert.equal(modal.dataset.screen,'road15')
  assert(!get('pastime')&&!get('tableMenu')&&!get('cardPairs'))
  tap('journeyplot');tap('journeywheel')
  assert.equal(s.road15.chapter,1)
- tap('journeyexit');assert.equal(s.place,'estate');assert(!modal.open)
+ tap('journeyexit');assert.equal(s.place,'tasks');assert(!modal.open)
  openPage('square');tap('pastime');tap('cardPairs');tap('tile0')
  const deck=JSON.stringify(s.pairsGame)
  tap('tableClose')
- openPage('estate');tap('camp162');tap('journeyplot')
+ openPage('estate');assert(!get('camp162'));openPage('tasks');tap('camp162');tap('journeyplot')
  assert.equal(s.road15.chapter,1)
  assert.equal(JSON.stringify(s.pairsGame),deck)
- console.log('PASS estate-only story, no pastime duplicates in 5 languages and 3 venues, separate story and game progress')
+ console.log('PASS journal-only story, no pastime duplicates in 5 languages and 3 venues, separate story and game progress')
 })
 
 test(function pastime(){
@@ -1496,7 +1498,7 @@ test(function holdingViews(){
  for(let i=0;i<3;i++){tap('make'+i);check('forge',i+1)}
  $('back').onclick();check('forge',3)
  s.club=0;openPage('leisure');tap('seals');assert.equal(banner.dataset.view,'')
- s.clanName='Грім';normalizeClan();s.clanOrders=6;s.vault=555;render();check('fort',0)
+ s.clanName='Грім';normalizeClan();s.clanOrders=6;s.vault=555;render();assert(!find('clanHall'));s.room='legacy132';render();check('fort',0)
  for(let i=1;i<=3;i++){tap('clanBuild',find('clanHall'));check('fort',i)}
  assert.equal(s.vault,0)
  for(let lang=0;lang<5;lang++){
@@ -2068,7 +2070,7 @@ test(function titlesAndHub64(){
  for(const level of [1,12,15]){
  Object.assign(s,{k:0,l:level,peak:15})
  for(const id of Object.keys(gate64))assert.equal(access64(id),id==='seals',id)
- openPage('estate');assert(get(actions,'camp162'));assert(!get(actions,'build'))
+ openPage('estate');assert(!get(actions,'camp162')&&!get(actions,'build'));openPage('tasks');assert(get(actions,'camp162'))
  openPage('leisure');assert(!get(actions,'ring')&&get(actions,'seals'))
  openPage('crew');assert(!get(panel,'hire570'))
  openPage('market');assert($('wagon58').hidden&&$('market59').hidden&&!get(actions,'crateBuy'))
@@ -3145,9 +3147,9 @@ test(function districtProgress118(){
 test(function homes118(){
  L.value=1;motion=false;art=true
  const fresh=()=>({page:'camp',chapter:6,origin:s.r,forms:1<<s.r,marks:0,trials:31,home:0,build:500,log:[],treks:80})
- const box=$('tabletop'),find=k=>box.children.find(e=>e.dataset.id==='journey'+k)
- box.open=true
- Object.assign(s,{place:'square',room:'',dead:false,e:null,property:0,k:0,held110:{},sex70:0,l:1})
+ const buildButton=()=>nodes79('actions').find(e=>e.dataset.id?.startsWith('homeBuild127_'))
+ window.confirm=()=>true
+ Object.assign(s,{place:'estate',room:'',dead:false,e:null,property:0,k:0,held110:{},sex70:0,l:1})
  const shots=new Set()
  for(let r=0;r<6;r++){
   s.r=r;s.road15=fresh();s.g=5000;s.stock114=[0]
@@ -3155,14 +3157,14 @@ test(function homes118(){
   for(let i=0;i<30;i++){
    shots.add(homeScene118(r,i).join('|'))
    if(i<unlocks[r])continue
-   s.k=milestones[i];journey15()
+   s.k=milestones[i];normalizeGoods127();render()
    if(i===unlocks[r]){assert.equal(homeTier118(),i);assert.equal(stock114()[0],5000);assert.equal(s.road15.build,0)}
    else{
-    const prev=stock114()[0],gold=s.g,btn=find('build')
+    const prev=stock114()[0],gold=s.g,btn=buildButton()
     assert(btn,[r,i]);btn.onclick();btn.onclick()
     assert.equal(stock114()[0],prev-10*planks118[i]);assert.equal(s.g,gold-5*planks118[i]);assert.equal(s.road15.build,0)
    }
-   assert.equal(homeTier118(),i);assert(!find('build'))
+   assert.equal(homeTier118(),i);assert(!buildButton())
    const shot=homeScene118(r,i)
    const portrait=doll71(r,0,1,1,i,1,profileHome116(),3,i,s.k)
    assert(portrait.includes(shot[0])&&portrait.includes('>'+roman115(s.k)+'</i>'))
@@ -3174,7 +3176,7 @@ test(function homes118(){
  const stock=stock114()[0],gold=s.g
  assert.equal(homeTier118(),6);assert.equal(dwelling118(),'Готичний дім із двором')
  assert.equal(profileHome116(),3);assert.equal(activePet163(),2)
- journey15();assert(!find('build'))
+ normalizeGoods127();render();assert(!buildButton())
  s.l=1;s.identityPending129=true;switchRace(0);assert.equal(homeTier118(),6);assert.equal(dwelling118(),'Дім із подвір’ям')
  s.k=17;assert.equal(homeTier118(),12)
  s.k=18;assert.equal(homeTier118(),13);assert.equal(stock114()[0],stock);assert.equal(s.g,gold);assert.equal(s.road15.build,0)

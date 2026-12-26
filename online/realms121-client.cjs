@@ -44,6 +44,9 @@ const run=async function(){
   return {...d,mine,residence,realm,plots:realm.mine?[]:[10,11,12]}
  }
  /*HELPERS*/
+ await realms121('kingdom',home,true)
+ assert(node().some(e=>e.dataset.action121==='found'))
+ assert(!node().some(e=>e.dataset.action121==='list'))
  await realms121()
  await tap('create');field('name','Темна кров');const draftInput=field('capital','Вогонь');field('law','1');field('home','3');field('race','5');await tap('sigil',4)
  fail=true;await node().find(e=>e.dataset.action121==='found').onclick();assert.equal(out.textContent,'Вже використано');assert.strictEqual(draftInput.value,'Вогонь')
@@ -62,6 +65,12 @@ const run=async function(){
  await tap('empire');await tap('agreement');assert.equal(latest.id,cards.id)
  await tap('end');await tap('back74');await tap('alliance');await tap('agreement');cards.ties[0].outgoing=false;await tap('refresh');await tap('accept');assert.equal(latest.op,'accept')
  await tap('map');await tap('list',1);await tap('create');field('name','Вежі дня');field('capital','Місячна площа');field('nature','1');await tap('found');assert.equal(latest.nature,1);assert.equal(cards.kind,'world')
+ await realms121('world',home,true)
+ assert.equal(latest.op,'view');assert.equal(latest.id,cards.id)
+ assert(node().some(e=>e.dataset.section121==='rule'&&e['aria-pressed']==='true'))
+ assert(!node().some(e=>e.dataset.action121==='create'))
+ await tap('back74');assert(bk);bk=false
+ console.log('PASS direct realm charter and government, own world, back to lands')
  mine=[];wins=1;remote=false
  await realms121()
  assert(!node().some(x=>x.dataset.action121==='create'))

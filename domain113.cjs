@@ -59,6 +59,7 @@ function local(){
 }
 new Function('require','advance',stub+'\n'+source+'\n;('+local.toString()+')()')(require,advance)
 let f=step(null,{cmd:''})
+if(f.state.identityPending129)f=step(f,{cmd:'identity',identity:{sex:0,r:0,c:0,name:'Lands'}})
 Object.assign(f.state,{place:'estate',room:'domain113',k:10,g:1000000,zone:0,mineLv:0,property:0,turns:0,shards:25,grain:0,firstGrain:0})
 const command=key=>'actions/domain113_'+(f.state.domain113?.serial??0)+'_'+key+'/0'
 const run=(cmd,confirmed=true)=>step(structuredClone(f),{cmd,confirmed})

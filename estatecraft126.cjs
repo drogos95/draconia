@@ -14,13 +14,13 @@ function local(){
   motion=false;art=false
   Object.assign(s,{place:'estate',room:'',r:0,k:0,l:1,g:400,property:0,held110:{},stock114:[10,0,0,3],ownWood114:8,shards:15,scales:4,h:1,m:0})
   const a=s.road15={page:'camp',chapter:0,origin:0,forms:1,marks:0,trials:0,home:0,build:0,log:[],tier118:5}
-  const find=id=>commands79().get('tabletop/'+id+'/0')
+  const find=id=>commands79().get('actions/'+id+'/0')
   const pay=(key,cost)=>find('fit126_'+key+'126_'+cost)
   const chair=()=>pay('chair',20),desk=()=>pay('desk',40),ward=()=>pay('ward',65),heart=()=>pay('heart',115)
   const rest=()=>find('hearth126_'+s.day)
-  const preview=k=>{s.k=k;journey15()}
+  const preview=k=>{s.k=k;render()}
   const tap=el=>{assert(el);el.onclick();const after=JSON.stringify(s);el.onclick();assert.equal(JSON.stringify(s),after)}
-  box.open=true;preview(0)
+  box.open=false;preview(0)
   assert(!chair()&&!desk())
   preview(1);assert(chair()&&!desk()&&!rest())
   window.confirm=()=>false;chair().onclick();assert.equal(s.g,400);assert.equal(s.stock114[0],10);assert(!s.chair126)
@@ -43,7 +43,7 @@ function local(){
   now+=period;clock();preview(5);assert(!rest())
   for(let i=0;i<5;i++){
    L.value=i;preview(5)
-   const items=nodes79('tabletop')
+   const items=nodes79('actions')
    assert(items.some(el=>el.textContent?.endsWith('4/4')))
    assert(!items.some(el=>/undefined|NaN/.test(el.textContent??"")))
   }
@@ -56,17 +56,17 @@ const source=process.argv[2]?
  game.slice(game.lastIndexOf('loadResidents();init66();'),game.lastIndexOf('render();setInterval(tick'))+'\n'+
  read('online/guard/tail.js.txt'):require('./online/guard/build.cjs')
 const step=new Function(source.replace('export function','function')+';return step79')()
-let frame=step(null,{cmd:''})
+let frame=step(step(null,{cmd:''}),{cmd:'identity',identity:{sex:0,c:0,r:0,name:'Тест'}})
 const act=(cmd='',confirmed=false)=>step(structuredClone(frame),{cmd,confirmed})
 Object.assign(frame.state,{place:'hero',room:'',r:0,k:5,l:1,property:2,g:250,stock114:[10,0,0,2],shards:12,scales:3,road15:null,h:1,m:0})
 assert.throws(()=>act('actions/camp162/0'),/invalid action/)
 frame.state.place='square'
 frame=act('hub64/estate/0')
 assert.equal(frame.state.place,'estate')
-frame=act('actions/camp162/0')
-assert(frame.view.table)
+assert.throws(()=>act('actions/camp162/0'),/invalid action/)
+assert(!frame.view.table)
 for(const item of ['desk126_40','ward126_65','chair126_20','heart126_115']){
- const cmd='tabletop/fit126_'+item+'/0'
+ const cmd='actions/fit126_'+item+'/0'
  assert.throws(()=>act(cmd),err=>!!err.question)
  frame=act(cmd,true)
  assert.throws(()=>act(cmd,true),/invalid action/)
@@ -74,7 +74,7 @@ for(const item of ['desk126_40','ward126_65','chair126_20','heart126_115']){
 }
 assert.equal(frame.state.ward126,1)
 assert.deepEqual([frame.state.g,frame.state.shards,frame.state.scales,frame.state.stock114[0]],[10,0,0,2])
-const rest='tabletop/hearth126_'+frame.state.day+'/0'
+const rest='actions/hearth126_'+frame.state.day+'/0'
 frame=act(rest);assert.deepEqual([frame.state.h,frame.state.m],[17,2])
 frame=act();assert.throws(()=>act(rest),/invalid action/)
 console.log('PASS server-side confirmation, reconnect, exact payment, replay rejection and daily rest')

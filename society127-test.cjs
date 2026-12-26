@@ -37,7 +37,10 @@ const run=async function(){
    if(married){result.mate=4;result.extra.partner='Чайка';result.home=3}
    else result.rows=[{sender:3,name:'Явір'}]
   }else if(op==='world/guild'){
-   if(hasClan){result.guild=3;result.extra={title:'Крила',stones:10,notes:[],members:[],fund:2}}
+   if(hasClan){
+    result.guild=3;result.extra={title:'Крила',stones:10,notes:[],members:[{pid:1,name:'Тест'}],chief:1,fund:2}
+    result.clan={role:'chief',tier:2,fort:'Брама',emblem:1,requests:[]}
+   }
   }else if(op!=='world/duels')throw Error('Unexpected '+op)
   return result
  }
@@ -77,9 +80,17 @@ const run=async function(){
  box.close()
  normalizeClan();openPage('leisure');s.room='seals';render()
  assert(t('clanStart').includes('форт'))
- assert(flatten(actions).some(n=>n.dataset.id==='clanHall'))
- await click(entry('guild'));assert(has('Заснувати клан'))
- hasClan=true;await world90('guild');assert(has('Клановий замок')&&has('Кланова війна')&&!has('Заснувати клан'))
+ assert(!flatten(actions).some(n=>n.dataset.id==='clanHall')&&!entry('guild'))
+ openPage('square')
+ const clans=flatten($('hub64')).find(n=>n.dataset.id==='clans132')
+ assert(clans&&clans.dataset.city114==='yes')
+ await click(clans);assert(has('Заснувати клан'))
+ hasClan=true;await world90('guild');assert(has('Крила')&&has('Брама')&&!has('Заснувати клан'))
+ await click(label(body,'Війни й союзи'));assert(has('Кланова війна')&&has('Дипломатія'))
+ box.close();openPage('square')
+ commands79('hub64').get('hub64/legacy132/0').onclick()
+ assert.equal(s.room,'legacy132');assert(flatten(actions).some(n=>n.dataset.id==='clanHall'))
+ box.showModal()
  assert.equal(s.vault,100);assert.equal(s.fort,2);assert.equal(s.clanName,'Грім')
  await world90('duels');assert(has('Турнір тижня')&&has('Дуель за славу')&&has('Нічні вилазки'))
  box.close()

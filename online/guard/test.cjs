@@ -121,6 +121,30 @@ async function run(cmd,args){
  assert.equal(frame.look.friend15,5)
  await run('actions/pet3/0')
  assert.deepEqual(frame.state.famXP,[2,6,11,0,0,0,0])
+ {
+  const saved=structuredClone(frame),baseRev=rev
+  try{
+   frame.state.road15={chapter:3,pet:0,trials:0,care:0}
+   const care='actions/petCare132_3_'+frame.state.day+'/0'
+   assert.equal((await run(care)).road15.care,1)
+   await run('')
+   assert((await (await post(care)).json()).stale)
+   assert.equal(frame.state.road15.care,1)
+   await run('footer/square/0')
+   Object.assign(frame.state,{k:14,fort:1,vault:100,clanName:'Авалон',club:0,holds:[0,0,0,0,0],sieges:[0,0,0,0,0],sigil:0,tint:0,clanOrders:1})
+   // Early solo forts did not store per-city arrays.
+   delete frame.state.holds; delete frame.state.sieges
+   await run('hub64/leisure/0');await run('actions/seals/0')
+   assert((await (await post('actions/clanGift/0')).json()).stale)
+   await run('footer/square/0')
+   assert.equal((await run('hub64/legacy132/0')).room,'legacy132')
+   assert.equal((await run('')).vault,100)
+   assert.deepEqual(frame.state.holds,[0,0,0,0,0])
+   assert.deepEqual(frame.state.sieges,[0,0,0,0,0])
+   assert.equal((await run('back/-/0')).place,'square')
+   console.log('PASS pet care in the crew, legacy fort reconnect and separation from guilds')
+  }finally{frame=saved;rev=baseRev}
+ }
  await run('footer/hero/0')
  assert((await (await post('actions/camp162/0')).json()).stale)
  await run('footer/square/0')
@@ -137,15 +161,18 @@ async function run(cmd,args){
    }
    assert.equal((await run('tabletop/cardPairs/0')).pairsGame.deck.length,12)
    await run('tabletop/tableClose/0')
-   await run('hub64/estate/0')
+   await run('path62/saga/0')
    await run('actions/camp162/0')
    await run('')
    assert.equal((await run('tabletop/journeyrecognize/0')).road15.before,undefined)
-   assert.equal((await run('tabletop/journeyexit/0')).place,'estate')
-   console.log('PASS Guard restores games separately from home, rejects removed links and keeps rebirth for the estate')
+   assert.equal((await run('tabletop/journeyexit/0')).place,'tasks')
+   console.log('PASS Guard restores games separately from home, rejects removed links and keeps rebirth in the journal')
   }finally{frame=saved;rev=baseRev}
  }
  await run('hub64/estate/0')
+ assert((await (await post('actions/camp162/0')).json()).stale)
+ await run('footer/square/0')
+ await run('path62/saga/0')
  await run('actions/camp162/0')
  assert(frame.view.table)
  assert.equal(frame.look.camp15,0)
@@ -154,26 +181,30 @@ async function run(cmd,args){
  assert.equal((await run('tabletop/journeywheel/0')).road15.chapter,1)
  await run('tabletop/journeyexit/0')
  assert.equal(frame.view.table,false)
- assert.equal(frame.state.place,'estate')
+ assert.equal(frame.state.place,'tasks')
  Object.assign(frame.state,{k:6,l:9,r:5,c:1,beacons:5,familiar:2,property:2})
  const beforeLogs127=frame.state.stock114?.[0]||0
  Object.assign(frame.state.road15,{home:5,build:7})
  await run('actions/camp162/0')
  assert.deepEqual([frame.look.camp15,frame.look.tier118,frame.look.friend15],[3,6,3])
  assert((await (await post('tabletop/journeybuild/0')).json()).stale)
- await run('tabletop/journeyvillage118/0')
- const loaded=await run('tabletop/journeyvillageGather/0')
+ assert((await (await post('tabletop/journeyvillage118/0')).json()).stale)
+ await run('tabletop/journeyexit/0')
+ await run('footer/square/0');await run('hub64/estate/0')
+ const order=k=>'actions/estate127_village'+k+'_'+frame.state.day+'/0'
+ assert((await (await post(order('Gather'))).json()).stale)
+ await run('actions/domain113/0')
+ const loaded=await run(order('Gather'))
  assert.equal(loaded.road15.village118.stock,2)
- assert((await (await post('tabletop/journeyvillageGather/0')).json()).stale)
+ assert((await (await post(order('Gather'))).json()).stale)
  frame.state.road15.village118.day--
- await run('tabletop/journeyvillageInvite/0')
+ await run(order('Invite'))
  frame.state.road15.village118.day--
  const cash=frame.state.g
- assert.equal((await run('tabletop/journeyvillageTrade/0')).g,cash+2)
- assert((await (await post('tabletop/journeyvillageTrade/0')).json()).stale)
- await run('tabletop/journeyVillageBack/0')
+ assert.equal((await run(order('Trade'))).g,cash+2)
+ assert((await (await post(order('Trade'))).json()).stale)
  frame.state.k=18
- await run('tabletop/journeyexit/0')
+ await run('back/-/0')
  assert.equal(frame.look.tier118,13)
  assert.equal(frame.state.road15.build,0)
  assert.equal(frame.state.stock114[0],beforeLogs127+70)
