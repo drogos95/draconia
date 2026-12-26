@@ -12,6 +12,8 @@ async function run(assert){
  let now=1000,epoch=1,session=null,me=null,guard79=null,main176=null
  const Date={now:()=>now},s={clanName:'Авалон',fort:3,vault:300},saved=JSON.stringify(s)
  const pending79=false,resting126=false
+ const safeCount=n=>Number.isSafeInteger(n)&&n>0?n:0
+ const $=()=>null
  const calls=[],changes=[]
  const request=(path,data,token)=>new Promise((resolve,reject)=>{
   calls.push({path,data,token,resolve,reject})
@@ -31,8 +33,10 @@ async function run(assert){
  const own=profileClan133(7)
  assert.equal(calls.length,1)
  assert.deepEqual(calls[0].data,{op:'person',arg:{id:7}})
- calls[0].resolve(person(7,1,'Камелот'))
- assert.equal(await own,'Камелот')
+ const captain=person(7,1,'Камелот')
+ captain.extra.rank134='Король'
+ calls[0].resolve(captain)
+ assert.equal(await own,'Камелот');assert.equal(lookupRank134(),'Король')
  assert.equal(heroClan133(),'Камелот')
  assert.deepEqual(changes,['Камелот'])
  const friend=profileClan133(8)
@@ -49,7 +53,7 @@ async function run(assert){
  const leaving=rpc('world/guild',{do:'leave',guild:5,rev:1})
  assert.equal(calls[4].path,'/rest/v1/rpc/roads_clan132')
  calls[4].resolve({me:7,rev:2,guild:null,extra:{}})
- await leaving;assert.equal(heroClan133(),null)
+ await leaving;assert.equal(heroClan133(),null);assert.equal(lookupRank134(),undefined)
  calls[3].resolve(person(7,1,'Камелот'))
  await settle();assert.equal(heroClan133(),null)
  const joining=rpc('world/guild',{do:'join',guild:null,id:6,rev:2})

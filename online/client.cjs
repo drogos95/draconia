@@ -230,21 +230,32 @@ async function flow(){
  assert(!all().some(e=>e.textContent?.includes('Обрати · Герой із пристрою')))
  await new Promise(resolve=>require('timers').setImmediate(resolve));syncSquare67()
  if(!$('net67').open)await $('gate67').onclick()
- await tap('Королівства й світи')
+ assert(!all().some(e=>['Друзі й листи','Чат','Хто на площі','Мій профіль','Світ · вісті й мешканці','Таверни гравців','Королівства й світи'].includes(e.textContent)))
+ $('net67').close()
+ const plaza=async id=>{
+  assert(!$('net67').open&&!$('social134').hidden,id)
+  await $(id).onclick()
+  assert($('net67').open,id)
+ }
+ await portalEntry121('kingdom')
  assert(all().some(el=>el.textContent==='На карті ще немає королівств'),$('status67').textContent)
  assert(!all().some(el=>el.dataset.action121==='create'))
  await tap('Світи богів')
  assert(all().some(el=>el.textContent==='Перший портал ще не відкрився'))
  assert(!all().some(el=>el.dataset.action121==='create'))
  await tap('‹ Назад')
- await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
+ await plaza('world134');await tap('Рейтинг');await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
  await tap('‹ Назад')
  await tap("‹ Назад")
  assert(guard79&&s.united127)
- await tap('Світ · вісті й мешканці');await tap('Сповіщення ›');await tap('Позначити прочитаними');await tap('‹ Назад');await tap('Люди');await tap('Справи')
+ await plaza('world134');await tap('Сповіщення ›');await tap('Позначити прочитаними');await tap('‹ Назад');await tap('Люди');await tap('Справи')
  for(const label of ['Торгові ряди','Оборона','Дуелі','Клани','Родина','Міська рада','Таємниці','Пантеон','Репутація','Майстерня','Подія міста','Каравани']){
   const entry=all().find(e=>e.onclick&&e.children.some(child=>child.textContent===label+' ›'))
-  assert(entry,label);await entry.onclick()
+  if(label==='Клани'){
+   assert(!entry,'Duplicate clan link');await tap('‹ Назад')
+   const tile=deep($('hub64')).find(e=>e.dataset.id==='clans132')
+   assert(tile&&tile.dataset.city114);await societyEntry127('guild')
+  }else{assert(entry,label);await entry.onclick()}
   assert(all().some(e=>e.textContent===label),label+' '+$('status67').textContent)
   if(label==='Торгові ряди'){
    assert(all().some(e=>e.textContent.startsWith('Золото · 44 ⬡')))
@@ -289,6 +300,7 @@ async function flow(){
    await tap('‹ Назад')
   }
   await tap('‹ Назад')
+  if(label==='Клани'){await plaza('world134');await tap('Справи')}
  }
  for(const [page,label] of [['Вісті','Літопис світу'],['Люди','Наставництво'],['Рейтинг','Турнір звань']]){
   await tap(page);await tap(label+' ›')
@@ -299,11 +311,11 @@ async function flow(){
  assert.equal(new Set(calls.filter(k=>k.startsWith('age/'))).size,5)
  assert.equal(new Set(calls.filter(k=>k.startsWith('saga/'))).size,9)
  await tap('‹ Назад')
- look71.wins=200;s.k=200;await tap('Світ · вісті й мешканці');await tap('Рейтинг');await tap('Зала легенд');assert(!inscribed)
+ look71.wins=200;s.k=200;await plaza('world134');await tap('Рейтинг');await tap('Зала легенд');assert(!inscribed)
  await tap('Додати мою легенду');assert(inscribed&&all().some(e=>e.textContent==='Крук · Богиня'))
  await tap('Прибрати мій запис із зали');assert(!inscribed)
  await tap('‹ Назад');await tap('‹ Назад');s.k=0;look71.wins=0
- await tap('Чат');assert.equal(look71.sex,1)
+ await plaza('chat70');assert.equal(look71.sex,1)
  assert(all().some(e=>e.textContent==='<i>Ринок</i>'&&!e.innerHTML))
  assert(all().some(e=>e.dataset.portrait76==='hd15_3'))
  {
@@ -540,7 +552,7 @@ async function flow(){
  $('net67').close();await $('gate67').onclick();await tap('Оновити героя')
  assert.equal(s.sex70,1)
  assert(!JSON.stringify(main).includes('only-memory'))
- await tap('Хто на площі');await tap('Наступні ›')
+ $('net67').close();await plaza('near67');await tap('Наступні ›')
  delayClan133=new Promise(resolve=>{releaseClan133=resolve})
  const inspect133=tap('Рута #9 ›')
  await new Promise(resolve=>setImmediate(resolve))
@@ -569,6 +581,7 @@ async function flow(){
  fields()[0].value='<b>Привіт</b>';await tap('Надіслати')
  assert(all().some(el=>el.textContent==='<b>Привіт</b>'&&!el.innerHTML))
  await tap('‹ Назад');await tap('‹ Назад')
+ assert(!$('net67').open);await $('gate67').onclick()
  online=false;await tap('Оновити героя')
  assert(guard79.retry);online=true;await tap('Оновити героя');assert(!guard79.retry)
  if(!$('net67').open)await $('gate67').onclick()
