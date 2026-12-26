@@ -38,15 +38,20 @@ def run(browser, width):
             page.screenshot(path=os.environ['ATLAS_SHOTS']+'/'+name+str(width)+'.png')
     def fit():
         assert page.evaluate("""()=>[...document.querySelectorAll('dialog[open], .sea138, .seaMap138, .region138')].every(el=>el.scrollWidth<=el.clientWidth+1)&&document.documentElement.scrollWidth<=innerWidth""")
-    def launch():
-        click('[data-id=ocean138]')
+    def launch(route=None):
+        if not page.locator('[data-id=voyage139]').is_visible():
+            click('[data-id=ocean138]')
+        if route is not None:
+            click(f'[data-overseas139="{route}"]')
+        click('[data-id=voyage139]')
+        page.locator('dialog[open] .sea138').wait_for()
         fit()
     snap('map')
     click('[data-pin129="0"]')
     click('[data-id=region138]')
     assert page.locator('[data-province138]').count()==3
     snap('provinces')
-    click('[data-id=region138]')
+    click('[data-id=continent139]')
     launch()
     assert not page.locator('[data-sea138=sail]').count()
     sea('route4')
@@ -54,7 +59,7 @@ def run(browser, width):
     snap('locked')
     click('.seaClose138')
     page.evaluate("s.k=1;render()")
-    launch()
+    launch(0)
     snap('routes')
     sea('sail')
     snap('away')
@@ -67,7 +72,9 @@ def run(browser, width):
     assert page.evaluate('s.fleet138.marks')==4
     page.reload()
     page.evaluate("()=>{for(const d of document.querySelectorAll('dialog'))d.close();openPage('travel')}")
-    launch()
+    # A different preview must not replace the actual voyage after reloading.
+    launch(3)
+    assert 'Перламутровий ключ' in page.locator('.sea138 section').inner_text()
     assert not page.locator('[data-sea138=trade]').count()
     sea('return')
     sea('upgrade')
@@ -87,7 +94,8 @@ def run(browser, width):
         if(!b||b.disabled)throw Error(id)
         b.click()
       }
-      document.querySelector('[data-id=ocean138]').click()
+      if(!document.querySelector('[data-id=voyage139]')?.offsetWidth)document.querySelector('[data-id=ocean138]').click()
+      document.querySelector('[data-id=voyage139]').click()
       for(let i=0;i<5;i++)for(let j=0;j<3;j++){
        press('route'+i);press('sail');await Promise.resolve()
        press('site'+j);press('answer'+answers138[i*3+j]);await Promise.resolve()

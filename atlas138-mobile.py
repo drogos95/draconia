@@ -110,8 +110,16 @@ def exercise(page):
         back.click()
         layout()
 
+    # The map should show the same region and registered castle as the atlas.
+    summary = page.locator('.plan .mapFacts139')
+    expect(summary).to_contain_text('Правитель · Вітер')
+    expect(summary).to_contain_text('Замки 9 · Резиденції кланів 2')
     page.locator('[data-id=region138]').click()
+    facts = page.locator('.region138story .mapFacts139')
+    expect(facts).to_contain_text('Замки 0 · Вільна провінція')
     page.locator('[data-province138="1"]').click()
+    expect(facts).to_contain_text('Замки 9 · Контроль клану «Камелот»')
+    expect(facts).to_contain_text('Твій замок «Авалон»')
     page.get_by_role('button', name='Володіння й клани ›').click()
     layout()
     expect(panel).to_contain_text('<img src=x>Далекий дім')
