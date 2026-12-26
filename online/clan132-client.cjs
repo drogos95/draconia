@@ -84,10 +84,10 @@ async function flow(){
  const prior=sync;consent=true;await tap('Внести 15 ⬡')
  assert.equal(sync,prior+1);assert.equal(a.extra.fund,6);assert(!has('Внести 15 ⬡'))
  await back();await tap('Завдання');assert(has('3/5'))
- await back();await tap('Рейтинг');assert(has('Камелот · твій клан'))
- for(const [page,send] of [['Чат','Надіслати'],['Оголошення','Опублікувати']]){
+ await back();await tap('Рейтинг твердинь');assert(has('Камелот · твій клан'))
+ for(const [page,send] of [['Чат клану','Надіслати'],['Оголошення','Опублікувати']]){
   await back();await tap(page)
-  elements().find(e=>e.textContent?.includes(page==='Чат'?'Повідомлення клану':'Нове оголошення')).firstChild.value='Вітаю!'
+  elements().find(e=>e.textContent?.includes(page==='Чат клану'?'Повідомлення клану':'Нове оголошення')).firstChild.value='Вітаю!'
   await tap(send);assert(has('Вітаю!'))
  }
  c.role='officer';await openPanel();await tap('Твердиня')

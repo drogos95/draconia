@@ -52,15 +52,15 @@ function local(){
   assert.equal(gear().dataset.fold74,'no')
   assert.equal(bagPage77,'gear');assert(gear().open)
   assert.equal(list().length,6)
-  const pantry=actions.parts.find(text=>text.includes('class="wide stores"'))
-  assert(pantry.includes(t('grain')+'<b>6</b>')&&pantry.includes(t('herbs')+'<b>3</b>'))
+  assert(!actions.parts.some(text=>text.includes('class="wide stores"')))
+  assert.equal(child('estate').dataset.bag77,'stock')
   assert(!actions.parts.join('').includes('✦ 2'))
   child('estate').onclick();assert.equal(s.place,'estate')
   assert(actions.parts.join('').includes('✦ 2'))
   previousPage();assert.equal(s.place,'bag');previousPage();assert.equal(s.place,'market')
   link.onclick();assert.equal(s.place,'market')
  }
- console.log('PASS recovery, accessories shortcut, condensed pantry and return path across 5 languages')
+ console.log('PASS recovery, accessories shortcut, storage link and return path across 5 languages')
  L.value=1
  opened116.clear()
  unpack79(serverMenu)

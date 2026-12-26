@@ -92,7 +92,7 @@ const run=async function(){
  assert.equal(s.room,'legacy132');assert(flatten(actions).some(n=>n.dataset.id==='clanHall'))
  box.showModal()
  assert.equal(s.vault,100);assert.equal(s.fort,2);assert.equal(s.clanName,'Грім')
- await world90('duels');assert(has('Турнір тижня')&&has('Дуель за славу')&&has('Нічні вилазки'))
+ await world90('duels');assert(has('Турнір тижня')&&has('Дуель за славу')&&has('Рейтинг дуелей тижня')&&!has('Нічні вилазки'))
  box.close()
  openPage('hero')
  const family=$('family56')

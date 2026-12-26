@@ -44,7 +44,7 @@ async function test(){
   const candidates=nodes79(root).filter(el=>el.dataset.id==='night126')
   assert.equal(candidates.length,1,'exactly one sleep entry in '+root)
   const el=candidates[0]
-  assert.match(el.textContent,/Лягти спати/)
+  assert.match(el.textContent,/Нічліг і вилазки/)
   assert(!el.disabled&&el.dataset.fold74!=='yes','sleep must be visible on this tab')
   assert(![...commands79().values()].includes(el),'custom entry must bypass Guard replay')
   const before=calls.length
@@ -73,12 +73,13 @@ async function test(){
  assert.deepEqual(sync,['tabletop/tableClose/0'])
  console.log('PASS single estate sleep entry, no story duplicate, legacy camp closes before the night form')
  openPage('tavern')
- for(const tab of ['rest','stories','owner']){
+ assert(!$('innTabs74').children.some(b=>b.dataset.tab74==='owner'))
+ for(const tab of ['stories','rest']){
   const choice=$('innTabs74').children.find(b=>b.dataset.tab74===tab)
   assert(choice,'missing tavern tab '+tab)
   choice.onclick()
+  if(tab==='stories'){assert.equal(nodes79('actions').find(el=>el.dataset.id==='night126').dataset.fold74,'yes');continue}
   const select=await entry()
-  if(tab!=='owner'){box.close();continue}
   select.value=select.children.find(x=>x.textContent.includes('Клен')).value
   select.onchange()
   const go=find('Заснути до повернення')
@@ -91,7 +92,7 @@ async function test(){
   assert(find('Прокинутися зараз')&&status.includes('спить'))
   assert.deepEqual([s.g,innAt(0).house,innAt(1).house],[630,'Клен','Гай'])
  }
- console.log('PASS rest, stories and owner tabs, one visible sleep entry, cancellation, own inn at zero fee and both branches intact')
+ console.log('PASS separated rest and stories tabs, one visible sleep entry, cancellation, own inn at zero fee and both branches intact')
 }
 new Function('require',stub+'\n'+game+'\n;return ('+test.toString().replace('/*HANDLERS*/',()=>handlers)+')()')(require)
  .catch(e=>{console.error(e);process.exitCode=1})

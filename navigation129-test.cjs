@@ -215,7 +215,7 @@ async function bench(){
  await wait(1)
  const overlap=db.events.slice(startEvents)
  assert(overlap.some(x=>x.cmd==='navigate129'))
- for(const op of ['friends','sync'])assert(overlap.some(x=>x.op===op),op+' serialized behind navigation')
+ for(const op of ['inbox','sync'])assert(overlap.some(x=>x.op===op),op+' serialized behind navigation')
  await inbox
  await idle('square')
  assert($('net67').open)

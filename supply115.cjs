@@ -29,7 +29,7 @@ function local(){
  window.confirm=()=>true
  s.stock114=recipes115[1].slice();render()
  const stale=command('supply115_pack_1_0')
- s.stock114[6]=1
+ s.grain=1 // Grain is consolidated into the household pantry at render.
  stale.onclick()
  assert(!pack115());assert.equal(s.g,300)
  assert(command('supply115_pack_1_20'))
@@ -89,6 +89,7 @@ function local(){
 }
 new Function('require',stub+'\n'+source+'\n;('+local.toString()+')()')(require)
 let f=step(null,{cmd:''})
+f=step(f,{cmd:'identity',identity:{sex:0,r:0,c:0,name:'Іван'}})
 const set=v=>Object.assign(f.state,v)
 const run=(id,confirmed=true)=>step(structuredClone(f),{cmd:'actions/'+id+'/0',confirmed})
 const tap=id=>{f=run(id)}

@@ -51,7 +51,7 @@ function nextDay(){if(s.turns===0){now+=period;days++;render()}}
 openPage('tavern');assert(!actions.children.some(el=>el.dataset.id==='own'))
 for(let k=0;k<200;k++){
  assert(s.k===k)
- if(k===gate64.own){s.g+=openingCost();openPage('tavern');tap('own')}
+ if(k===gate64.own){s.g+=openingCost();openPage('estate');tap('own')}
  openPage('market');tap('armor'); if(s.g>=25)tap('shop')
  while(s.l<15){
  if(CHOSEN>=0&&pendingTalent()){
@@ -60,7 +60,7 @@ for(let k=0;k<200;k++){
  }
  nextDay()
  if(s.q>=5){openPage('tasks');tap(chapterReady()?'claimLight':'quest')}
- if(s.g<20){openPage('forge');if(s.jobs>0)tap('work');if(s.cash>=10){openPage('tavern');tap('collect')}}
+ if(s.g<20){openPage('forge');if(s.jobs>0)tap('work');if(s.cash>=10){openPage('estate');tap('collect')}}
  if(s.g>=65&&!s.w){openPage('market');tap('shop')}
  rest()
  if(ready()){openPage('yard');tap('duel');duels++}
@@ -148,7 +148,7 @@ test(function household(){
  now+=period;render();tap('harvest');assert.equal(s.grain,7)
  tap('tradeCart');assert(get('tradeCart').disabled);tap('kitchen');assert.equal(s.dishes,4)
  assert.equal(s.grain,0);assert(get('kitchen').disabled)
- openPage('tavern');tap('own');s.rate=6;now+=6*600000;render()
+ openPage('estate');tap('own');s.rate=6;now+=6*600000;render()
  assert.equal(s.guests,6);assert.equal(s.cash,40);assert.equal(s.dishes,0);assert.equal(s.served,4)
  render();assert.equal(s.cash,40);const purse=s.g;tap('collect');assert.equal(s.g,purse+40)
  assert.equal(s.served+s.stays+s.cash,0);assert(get('collect').disabled)
@@ -185,7 +185,7 @@ test(function progression(){
  openPage('square')
  assert.deepEqual(ids(footer),['hero','square'])
  assert.deepEqual(ids($('path62')),['saga']);const groups=()=>$('hub64').children.find(e=>e.id==='menu').children
- assert.deepEqual(ids(groups()[0]),['tavern','market','forge','leisure'])
+ assert.deepEqual(ids(groups()[0]),['tavern','trade','leisure'])
  assert.deepEqual(ids(groups()[1]),['wild','estate'])
  openPage('wild');assert.deepEqual(ids(actions),['forest']);tap('forest');assert(footer.hidden);fight()
  assert(ids(footer).includes('bag'));assert(ids(actions).includes('claimLight'))
@@ -506,7 +506,7 @@ test(function tavernBusiness(){
  const find=id=>actions.children.find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
  function tap(id){assert(find(id),id);find(id).onclick()}
  Object.assign(s,{tav:0,g:1500,rate:6,guests:0,renown:0})
- openPage('tavern');assert(!find('innOffice'));tap('own');tap('innOffice')
+ openPage('tavern');assert(!find('own')&&!find('innOffice'));openPage('estate');tap('own');tap('innOffice')
  assert(!find('hire0')&&!find('hire1')&&!find('hallUp')&&!find('dish2'))
  s.g=3000;s.dishes=8;s.property=2;render()
  assert(!find('hire1'));assert.equal(welcomeGuests(1),8)
@@ -523,7 +523,7 @@ test(function tavernBusiness(){
  assert.equal(s.cash-old,28)
  for(let i=0;i<5;i++){L.value=i;art=!!(i%2);render();assert(!find('hire0')&&!find('dish0')&&!find('hallUp'))}
  s.rate=10;assert.notEqual(visitChance(0),visitChance(3))
- $('back').onclick();assert(!s.room&&s.place==='tavern')
+ $('back').onclick();assert(!s.room&&s.place==='estate')
  const g=s.g,c=s.cash;tap('collect');assert.equal(s.g,g+c);assert.equal(s.cash+s.inCosts+s.inTips+s.inMeals+s.stays+s.served,0)
  assert.equal(s.inStaff,7);assert.equal(s.inHall,2);assert.equal(s.inMenu,2)
  console.log('PASS staged tavern, unique hires, menu stock, variable costs, tips, customer demand, navigation, payout')
@@ -649,7 +649,7 @@ test(function simpleEstate(){
   $('back').onclick();tap('build');tap('harvest')
   const stock=s.grain;tap('mine132');assert(!btn('miner')&&!btn('farmer'))
   const build=btn('pitBuild');build.onclick();build.onclick();assert.equal(s.mineLv,1);assert(!btn('pitUp'))
-  $('back').onclick();const initial=s.shards;tap('pitDig');tap('land');tap('farmer');assert(!btn('miner'));$('back').onclick();tap('mine132');tap('miner')
+  const initial=s.shards;tap('pitDig');assert(!btn('pitDig'));$('back').onclick();assert(!btn('pitDig'));tap('land');tap('farmer');assert(!btn('miner'));$('back').onclick();tap('mine132');tap('miner')
   assert.equal(s.grain,stock);assert.equal(s.shards,initial+1)
   $('back').onclick();tap('build');tap('mine132');tap('pitUp');assert.equal(s.mineLv,2)
   const purse=s.g;now+=10*period;render();render()
@@ -798,7 +798,7 @@ test(function commerce(){
  const stale=find('crateSell');now+=period;stale.onclick();assert.equal(s.load,shipment)
  const sale=offerAt(shipment.from,s.zone)-loadCost(shipment)
  find('crateSell').onclick();assert(s.detail.includes('+'+sale+' ⬡'))
- s.k=5;s.g=1500;s.tav=0;openPage('tavern');find('own').onclick();assert.equal(s.inCity,s.zone)
+ s.k=5;s.g=1500;s.tav=0;openPage('estate');find('own').onclick();assert.equal(s.inCity,s.zone)
  s.rate=7;s.inCity=fairCity();const fair=visitChance()
  s.inCity=(s.inCity+1)%5;assert(visitChance()<fair)
  const home=s.inCity;s.zone=(home+1)%5;assert.equal(home,s.inCity)
@@ -867,24 +867,24 @@ test(function pubBalance(){
  const get=(id,parent=actions)=>all(parent).find(el=>el.dataset.id===id&&!el.disabled)
  function tap(id){const el=get(id,box.open?box:actions);assert(el,id);el.onclick()}
  const set=(k,v)=>{const f=get(k,box);f.value=String(v);f.onchange?.()}
- openPage('tavern');tap('innOffice');tap('pubStyle');set('house','  Місяць & <кіт> ');set('host','Мирон');set('bio','А'.repeat(210));set('logo',3);render();tap('savePersonal')
+ openPage('estate');tap('innOffice');tap('pubStyle');set('house','  Місяць & <кіт> ');set('host','Мирон');set('bio','А'.repeat(210));set('logo',3);render();tap('savePersonal')
  assert.equal(s.house,'Місяць & кіт');assert.equal(s.bio.length,180);assert(houseName().includes('&amp;'))
  tap('pubMenu');assert.equal(get('recipe',box).children.length,2);set('label0','Жар');set('markup',3);tap('savePersonal')
  assert.equal(s.recipe,0);assert.equal(s.label0,'Жар')
  let cash=s.cash;const expected=welcomeGuests(100)
  assert.equal(expected,493);assert.equal(s.cash-cash,493);assert.equal(s.cupSold,31)
  assert.equal(s.cupGross,217);assert.equal(s.inCosts,324)
- openPage('tavern');const before=s.g;tap('collect');assert.equal(s.g-before,493);assert.equal(s.cupGross+s.cupSold+s.inCosts+s.cash,0)
- const drink=get('drink2');const coins=s.g;drink.onclick();drink.onclick();assert.equal(s.g,coins-4);assert.equal(s.cash,0)
+ openPage('estate');const before=s.g;tap('collect');assert.equal(s.g-before,493);assert.equal(s.cupGross+s.cupSold+s.inCosts+s.cash,0)
+ openPage('tavern');const drink=get('drink2');const coins=s.g;drink.onclick();drink.onclick();assert.equal(s.g,coins-4);assert.equal(s.cash,0)
  assert.equal(s.sips,4);assert.equal(s.brewLevel,1);assert(!get('drink0'))
- tap('upgrade');assert.equal(s.tav,2);assert.equal(s.brewLevel,1)
+ openPage('estate');tap('upgrade');assert.equal(s.tav,2);assert.equal(s.brewLevel,1);openPage('tavern')
  s.m=1;render();tap('drink1');assert.equal(s.m,3);assert.equal(s.sips,4)
  assert.equal(drinksToday().length,2);assert(!get('drink2'))
  openPage('wild');s.e={mentor:true,type:'rook',h:1};render();tap('flee');assert.equal(s.sips,4)
  for(let n=4;n>0;n--){s.h=max();s.e={type:'wolf',h:500,full:500};render();tap('attack');assert.equal(s.sips,n);tap('flee');assert.equal(s.sips,n-1)}
  assert.equal(s.tonic,-1)
  now+=period;s.tav=20;s.turns=0;openPage('tavern');assert.equal(drinksToday().length,0)
- tap('innOffice');tap('pubMenu');set('recipe',5);set('label0','Фенікс');set('markup',2);tap('savePersonal')
+ openPage('estate');tap('innOffice');tap('pubMenu');set('recipe',5);set('label0','Фенікс');set('markup',2);tap('savePersonal')
  assert.equal(s.label5,'Фенікс');assert.equal(s.label0,'Жар');assert.equal(s.recipe,5)
  openPage('tavern');s.turns=10;render();tap('drink2');assert.equal(s.turns,12);s.zone=2;s.turns=5;render();assert(!get('drink1'));assert(!get('drink2'))
  for(let lv=1;lv<=20;lv++){
@@ -965,7 +965,7 @@ test(function farming(){
  const profit=welcomeGuests(100)
  assert.equal(s.qualityPay-quality,6*2+8*3+11*4)
  assert.equal(s.cash-cash,profit);assert(s.batches.every(n=>!n))
- openPage('tavern');tap('collect');assert.equal(s.qualityPay,0)
+ openPage('estate');tap('collect');assert.equal(s.qualityPay,0)
  openPage('estate');tap('plots');tap('bed0');tap('sow0');tap('fieldsClose')
  now+=hour*48;render();tap('land')
  const stock=s.grain
@@ -1239,7 +1239,7 @@ test(function sixProfessions(){
  const get=k=>actions.children.find(e=>e.dataset.id===k&&!e.hidden&&!e.disabled)
  const tap=k=>{const el=get(k);assert(el,k);el.onclick();return el}
  Object.assign(s,{day:420,peak:6,l:6,property:2,g:1000,herbs:40,grain:40,turns:13,m:3,tickets:3})
- openPage('hero');assert(!get('professions'))
+ openPage('hero');assert.equal(get('professions').parts.length,6)
  openPage('forge')
  for(let i=0;i<5;i++){assert(!get('skill0'));tap('work').onclick()}
  assert.equal(s.smith,5);assert(get('skill0'))
@@ -1378,11 +1378,11 @@ test(function cityInns(){
  const find=id=>actions.children.find(e=>e.dataset.id===id&&!e.disabled&&!e.hidden)
  const tap=k=>{const el=find(k);assert(el,k);el.onclick();return el}
  Object.assign(s,{day:700,tav:0,zone:0,peak:15,g:1499,jobs:0,dishes:1})
- openPage('tavern');assert(!find('own'));s.g=60000;render()
+ openPage('estate');assert(!find('own'));s.g=60000;render()
  window.confirm=()=>false;tap('own');assert.equal(s.g,60000);assert(!s.tav)
  window.confirm=()=>true
  for(let z=0;z<5;z++){
- s.zone=z;openPage('tavern');assert(!s.tav&&!find('collect')&&!find('innOffice'))
+ s.zone=z;openPage('estate');assert(!s.tav&&!find('collect')&&!find('innOffice'))
  const g=s.g;tap('own').onclick()
  assert.equal(s.g,g-openingPrices[z]);assert.equal(innCount(),z+1);assert(!find('own'))
  assert(!s.inStaff&&!s.house&&!s.cash&&s.recipe===-1)
@@ -1398,9 +1398,9 @@ test(function cityInns(){
  cash+=inn.cash
  }
  function capacityFor(z){return z===4?2:1}
- openPage('tavern');const old=find('collect');s.zone=1;openPage('tavern');const g=s.g;old.onclick();assert.equal(g,s.g)
+ openPage('estate');const old=find('collect');s.zone=1;openPage('estate');const g=s.g;old.onclick();assert.equal(g,s.g)
  for(let z=0;z<5;z++){
- s.zone=z;openPage('tavern');assert.equal(pubOffer(2).label,'Напій '+z)
+ s.zone=z;openPage('estate');assert.equal(pubOffer(2).label,'Напій '+z)
  tap('collect').onclick();assert.equal(s.cash,0);assert(!find('own'))
  }
  assert.equal(s.g,g+cash);assert.equal(innCount(),5)
@@ -1449,7 +1449,7 @@ test(function venuePictures(){
  const get=id=>actions.children.find(x=>x.dataset.id===id&&!x.disabled)
  Object.assign(s,{g:50000,peak:6,zone:0})
  openPage('tavern');assert.equal(banner.dataset.inn,'')
- get('own').onclick();s.renown=100;s.house='Три дуби';render()
+ openPage('estate');get('own').onclick();s.renown=100;s.house='Три дуби';openPage('tavern')
  const before=s.g
  for(let n=1;n<=20;n++){
  const idx=[5,10,15,20].filter(m=>m<=n).length
@@ -1460,13 +1460,13 @@ test(function venuePictures(){
  L.value=lang;render();assert.equal($('title').textContent,t('innLook'+idx));assert($('over').textContent.includes(String(n)))
  assert($('over').textContent.includes(s.house))
  }
- if(n<20)get('upgrade').onclick()
+ openPage('estate');if(n<20){get('upgrade').onclick();openPage('tavern')}
  }
  assert(!get('upgrade'));assert.equal(before-s.g,28500)
  get('innOffice').onclick();assert.equal(banner.dataset.inn,'owned');assert.equal($('title').textContent,t('innOffice'))
  openPage('forge');assert.equal(banner.dataset.inn,'')
  s.zone=2;openPage('tavern');assert.equal(banner.dataset.inn,'')
- get('own').onclick();assert.equal($('title').textContent,t('innLook0'))
+ openPage('estate');get('own').onclick();openPage('tavern');assert.equal($('title').textContent,t('innLook0'))
  art=false;s.zone=0;render();assert.equal($('title').textContent,t('innLook4'));assert.equal(banner.className,'')
  assert.equal(s.house,'Три дуби');assert.equal(innAt(2).tav,1)
  console.log('PASS all 20 tavern levels, 5 image bands, 5 languages, city isolation, office, original cost and text mode')
@@ -1767,7 +1767,7 @@ test(function caravans(){
  Object.assign(s,{day:450000,peak:5,l:5,zone:0,g:34,crew:[hire(1),hire(2)],escort57:1,children:[{name:'Ліна',born:449900,skills:[4,4,4]}],kin57:[hire(3),null]})
  s.kin57[0].name='Ліна';loadFamily();loadParty();loadWagon()
  for(const a of Object.values(wagonText))assert(a.length===5&&a.every(Boolean))
- openPage('market');assert(find('Buy').disabled);s.g=1000;render()
+ openPage('caravans135');assert(find('Buy').disabled);s.g=1000;render()
  const buy=tap('Buy');buy.onclick();assert.equal(s.wagonLevel,1);assert.equal(s.g,965)
  tap('Buy');tap('Buy');assert.equal(s.g,735);assert.equal(s.wagonLevel,3)
  s.load={from:0,day:s.day};s.cartDay=s.day
@@ -1775,7 +1775,7 @@ test(function caravans(){
  let count=0,net=0;const events=new Set()
  for(let lang=0;lang<5;lang++)for(let from=0;from<5;from++)for(let to=0;to<5;to++){
  if(from===to)continue
- L.value=lang;now=(450001+count)*period+period-60000;s.zone=from;openPage('market')
+ L.value=lang;now=(450001+count)*period+period-60000;s.zone=from;openPage('caravans135')
  const choice=count%3;Math.random=()=>[.05,.45,.99][choice]
  while(wagonQty!==1+choice)tap('Qty')
  tap('To'+to)
@@ -1793,7 +1793,7 @@ test(function caravans(){
  }
  const before=guard<0?0:wagonMember(guard).xp
  s.wagonTrip=JSON.parse(JSON.stringify(q));loadWagon();assert(s.wagonTrip)
- now=q.end;s.zone=to;openPage('square');tap('Market');assert.equal(s.place,'market')
+ now=q.end;s.zone=to;openPage('square');tap('Market');assert.equal(s.place,'caravans135')
  const late=find('Safe'),delta=[0,8,-5][choice]
  const settled=tap(choice===0?'Safe':'Risk');settled.onclick();late.onclick()
  assert.equal(s.g,start+pay+delta-cost);assert(!s.wagonTrip);assert.equal(s.load.from,0);assert.equal(s.cartDay,450000)
@@ -1861,20 +1861,21 @@ test(function review60(){
  const find=id=>actions.children.find(e=>e.dataset.id===id)
  const group=id=>panel.children.flatMap(e=>[e,...e.children]).find(e=>e.dataset.id===id)
  for(let j=0;j<5;j++){
- L.value=j;openPage('tavern');assert(find('nextInn60'));assert(!find('ledger60').open)
+ L.value=j;openPage('estate');assert(find('nextInn60'));assert(!find('ledger60').open)
  const card=find('ledger60');card.isConnected=true;card.open=true;card.ontoggle();render()
  assert(find('ledger60').open)
  openPage('market')
- const m=$('market59').firstChild,w=$('wagon58').firstChild
- w.open=true;w.ontoggle();assert(!m.open)
- m.open=true;m.ontoggle();assert(!w.open)
+ const m=$('market59').firstChild
+ m.open=true;m.ontoggle();assert($('wagon58').hidden)
+ openPage('caravans135')
+ assert($('wagon58').firstChild.open);assert($('market59').hidden)
  }
  const inns=()=>Array.from({length:5},(_,i)=>innAt(i))
  s.tav=20;s.inHall=2;assert.equal(network60().factor,1)
  for(let i=1;i<5;i++)s.branches[i]=innSnapshot({tav:20,inHall:2,tavAt:now,guests:30,cash:i*10})
  assert.equal(network60().seats,35);assert.equal(network60().factor,40/68)
  const tills=inns().map(h=>h.cash)
- openPage('tavern');const old=find('collect');render();old.onclick()
+ openPage('estate');const old=find('collect');render();old.onclick()
  assert.deepEqual(inns().map(h=>h.cash),tills)
  const purse=s.g;find('collect').onclick();assert.equal(s.g,purse+80);assert.equal(innAt(3).cash,30)
  openPage('banking');const stale=find('bank');render();const before=s.g;stale.onclick();assert.equal(s.g,before)
@@ -2228,7 +2229,8 @@ test(function classicSquare67(){
  assert.equal(rows().filter(el=>el.dataset.suggest==='yes').length,1)
  assert.equal(rows().filter(el=>el.dataset.id==='tavern').length,1)
  assert(!label(item('tavern')).includes(t('heal')))
- assert(label(item('tavern')).includes(cash?'112':'HP'))
+ assert(label(item('tavern')).includes('HP'))
+ if(cash)assert(label(item('estate')).includes('112'))
  for(const el of rows()){
  assert(el.className.includes('row')&&el.innerHTML.includes('<svg'))
  assert(el.lastChild?.textContent==='›'||el.innerHTML.endsWith('<i>›</i>'))
@@ -2257,21 +2259,21 @@ test(function routes68(){
  s.talentPaths[s.c]=[0,2,4];s.h=max()
  openPage('square')
  tap(hub,'hero');assert($('family56').firstChild.open);back('square')
- tap(hub,'wagon');assert($('wagon58').firstChild.open);back('square')
+ assert(!get(hub,'wagon'));tap(hub,'trade');tap(actions,'caravans135');assert($('wagon58').firstChild.open);back('trade');back('square')
  tap(hub,'trade')
  const stale=get(actions,'market')
  tap(actions,'forge');stale.onclick();assert.equal(s.place,'forge')
  tap(actions,'starShop');assert.equal(s.room,'starShop')
  back('forge');back('trade')
  tap(actions,'market');back('trade');tap(actions,'banking');back('trade');back('square')
- for(const [p,r] of [['leisure','ring'],['leisure','seals'],['estate','land'],['tavern','innOffice']]){
+ for(const [p,r] of [['leisure','ring'],['leisure','seals'],['estate','land'],['estate','innOffice']]){
  tap(hub,p);tap(actions,r);assert.equal(s.room,r)
  back(p);back('square')
  }
  Object.assign(s,{h:1,g:1,b:2,p:0,restDay:s.day,cash:0,sips:0})
- openPage('square');tap(hub,'banking')
+ openPage('square');tap(hub,'trade');tap(actions,'banking')
  assert.equal(get(actions,'withdraw').dataset.suggest,'yes')
- tap(actions,'withdraw');assert.equal(s.g,3);back('square')
+ tap(actions,'withdraw');assert.equal(s.g,3);back('trade');back('square')
  Object.assign(s,{turns:0,jobs:0,lunchDay:s.day,tav:0,g:0,k:0,property:0,wedding:null})
  s.h=max();openPage('square')
  assert(!get(hub,'project'))
@@ -2493,8 +2495,9 @@ test(function menus74(){
   openPage('square')
   assert(!hub('market'))
   assert(hub('trade').children[0].lastChild.textContent.includes(t('crate0')))
-  assert(hub('wagon'))
+  assert(!hub('wagon'))
   hub('trade').onclick()
+  assert(action('caravans135'))
   assert(action('cargo74').innerHTML.includes(t('cratePort')))
   action('cargo74').onclick()
   assert.equal(s.place,'market')
@@ -2503,20 +2506,21 @@ test(function menus74(){
   assert(action('cargo74').innerHTML.includes(t('crateSell')))
   action('cargo74').onclick()
   assert(action('crateSell'))
-  s.zone=0;openPage('square');visitTill74()
-  assert.equal(pane(),'owner')
-  assert.equal(action('collect').dataset.fold74,'no')
-  assert.equal(action('cheap').dataset.fold74,'yes')
+  s.zone=0;openPage('tavern')
+  assert.equal(pane(),'rest')
+  assert(!action('innOffice')&&!action('collect')&&!tab('owner'))
+  assert.equal(action('cheap').dataset.fold74,'no')
   tab('stories').onclick()
-  assert.equal(action('innOffice').dataset.fold74,'yes')
   assert.equal(actions.children.find(e=>e.className==='wide news62').dataset.fold74,'no')
-  tab('owner').onclick();action('innOffice').onclick()
+  openPage('square');visitTill74()
+  assert.equal(s.place,'estate');assert(action('collect')&&!action('cheap'))
+  action('innOffice').onclick()
   assert.equal(pane(),'setup')
   tab('hall').onclick();assert.equal(action('less').dataset.fold74,'yes')
   tab('prices').onclick();assert.equal(action('less').dataset.fold74,'no')
-  $('back').onclick();assert.equal(pane(),'owner')
-  tab('rest').onclick()
-  const stale=tab('owner')
+  $('back').onclick();assert.equal(s.place,'estate');assert(action('collect'))
+  openPage('tavern')
+  const stale=tab('stories')
   action('cheap').onclick();assert.equal(s.g,20);assert.equal(s.h,36)
   stale.onclick();assert.equal(pane(),'rest')
   openPage('hero');assert($('innTabs74').hidden)
@@ -2996,12 +3000,15 @@ test(function unifiedGear112(){
   openPage('hero')
   assert(![...commands79().keys()].some(k=>/^actions\/(kit180_|amu\d|amulet190|rune\d|refine\d)/.test(k)))
   const view=actions.children.find(el=>el.className?.includes('overview112'))
-  const current=inspect(view)
+  const current=view.parts.join('')
   assert(!current.includes('→')&&!current.includes('180 ⬡'))
-  assert(current.includes(t('star0'))&&current.includes('A & B')&&current.includes(t('star2')))
-  assert(current.includes('HP +22')&&current.includes(t('starFx0'))&&!current.includes(t('starFx1')))
-  assert(current.includes(t('bonusHit')+' +3')&&current.includes(t('defence')+' +2'))
-  assert(current.includes(amuStat183(0)))
+  assert(current.includes(t('amu0')+' · II'))
+  assert(current.includes(t('bonusHit')+' +'+(s.w*4+4))&&current.includes(t('defence')+' +'+(s.a*2+2)))
+  assert(!current.includes('A & B')&&!current.includes(amuStat183(0)))
+  commands79().get('actions/toAccessories127/0').onclick()
+  assert.equal(s.place,'bag');assert.equal(backTo68(),'hero')
+  assert(actions.children.find(el=>el.dataset.id==='amu0').innerHTML.includes(amuStat183(0)))
+  previousPage();assert.equal(s.place,'hero')
   openPage('market')
   const marketKit=commands79().get('actions/toAccessories127/0')
   assert(marketKit)
@@ -3011,6 +3018,11 @@ test(function unifiedGear112(){
   const gear=actions.children.find(el=>el.className==='wide kit180 market170')
   assert.equal(gear.dataset.bag77,'gear')
   const listed=inspect(gear)
+  assert(listed.includes(t('star0'))&&listed.includes('A & B')&&listed.includes(t('star2')))
+  const effects=gear.children.flatMap(item=>item.children).flatMap(copy=>copy.children)
+    .filter(el=>el.className==='forged112').map(el=>el.textContent).join(' ')
+  assert(effects.includes(t('starFx0'))&&!effects.includes(t('starFx1')))
+  assert(listed.includes(t('bonusHit')+' +3')&&listed.includes(t('defence')+' +2'))
   assert(listed.includes(t('starWear'))&&listed.includes('HP +22 → +25'))
   assert(listed.includes(runeHint112(1))&&listed.includes(runeHint112(2))&&!listed.includes(runeHint112(0)))
   assert.deepEqual(stats(),before)
@@ -3210,12 +3222,12 @@ test(function playerTaverns119(){
   render();list.onclick()
  }
  assert.equal(calls,25)
- L.value=1;s.zone=0;openPage('tavern');item('own').onclick()
+ L.value=1;s.zone=0;openPage('estate');item('own').onclick()
  Object.assign(s,{house:'Пристань & Копито',host:'Лада',recipe:0,logo:0,poolDay:s.day,pool:[3,2,1]})
- render()
+ openPage('tavern')
  assert($('over').textContent.includes(s.house))
  assert(item('pubBoard').children.some(el=>el.innerHTML.includes('Пристань &amp; Копито')&&el.innerHTML.includes('Лада')))
- item('innOffice').onclick()
+ openPage('estate');item('innOffice').onclick()
  const chart=actions.parts.find(x=>x.includes('class="wide innRace"'))
  assert(chart.includes('Пристань &amp; Копито')&&chart.includes('3/6'))
  assert.equal(chart.match(/class="raceLine"/g).length,1)
@@ -3349,8 +3361,11 @@ test(function profile131(){
   assert(card.includes(gearName('w',3))&&card.includes(gearName('a',3)))
   assert(info.includes('<span>XP</span><b>803</b>')&&info.includes('264 XP'))
   assert(!info.includes('803 / 264'))
-  assert(info.includes(t('bonusHit')+' +12')&&info.includes(t('defence')+' +6'))
-  if(lang===1)assert(info.includes('Трофей IV · Шкода +8')&&info.includes('Трофей IV · Захист +4'))
+  assert(info.includes(t('bonusHit')+' +20')&&info.includes(t('defence')+' +10'))
+  assert(!info.includes('Трофей IV'))
+  commands79().get('actions/toAccessories127/0').onclick()
+  const inventory=actions.parts.join('')
+  if(lang===1)assert(inventory.includes('Трофей IV · Шкода +8')&&inventory.includes('Трофей IV · Захист +4'))
   assert.deepEqual(stats(),initial)
  }
  console.log('PASS Baron profile in five languages, compact equipment, mentor cost and separate trophy effects, unchanged stats')

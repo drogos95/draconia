@@ -52,11 +52,14 @@ function inspect(){
   openPage(place)
   assert(!Array.from($('innTabs74').children).some(el=>el.dataset.bag77==='relics'))
   if(place==='hero'){
-   const worn=actions.children.find(el=>el.className?.includes('overview112')).children.find(el=>el.className==='piece180 worn112')
-   assert.equal(worn.lastChild.lastChild.textContent,amuStat183(0))
-   assert(!worn.onclick&&!commands79().has('actions/amulet190/0'))
+   const summary=actions.children.find(el=>el.className?.includes('overview112')).parts.join('')
+   assert(summary.includes(t('amu0'))&&!summary.includes(amuStat183(0)))
+   assert(!commands79().has('actions/amulet190/0'))
   }
-  else assert(actions.children.find(el=>el.dataset.id==='amu0').dataset.bag77==='gear')
+  else {
+   const amulet=actions.children.find(el=>el.dataset.id==='amu0')
+   assert(amulet.dataset.bag77==='gear'&&amulet.innerHTML.includes(amuStat183(0)))
+  }
  }
  openPage('bag')
  assert(!commands79().has('actions/relic5/0'))

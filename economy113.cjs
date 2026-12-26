@@ -101,7 +101,8 @@ function combat(){
 for(const test of [local,combat])
  new Function('require','advance',stub+'\n'+source+'\n;('+test.toString()+')()')(require,advance)
 
-let frame=step(null,{cmd:''})
+const newHero=()=>step(step(null,{cmd:''}),{cmd:'identity',identity:{name:'Орел',sex:0,r:0,c:0}})
+let frame=newHero()
 const cmd=id=>(frame.state.place==='crew'?'crew':'actions')+'/'+id+'/0'
 const run=(id,confirmed=true)=>step(structuredClone(frame),{cmd:cmd(id),confirmed})
 const tap=id=>{frame=run(id)}
@@ -145,7 +146,7 @@ frame.state.g=100000
 reject('engrave113_w_6_15000');reject('engrave113_a_6_15000')
 console.log('PASS server rank gates for all 12 runes, confirmations and forged prices')
 
-frame=step(null,{cmd:''})
+frame=newHero()
 Object.assign(frame.state,{place:'crew',k:4,g:1500,turns:0,crew:[],escort57:-1,shards:0})
 reject('supply113_0_5_100')
 tap('hire570')

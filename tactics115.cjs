@@ -35,7 +35,7 @@ function tactics(){
  for(const zone of [1,2,3,4]){
   field(1,0,zone);s.e.h=1;hit()
  }
- assert.deepEqual(s.stock114,[2,1,0,1,0,2,1])
+ assert.deepEqual(stock114(),[2,1,0,1,0,2,1]);assert.equal(s.grain,1)
  assert.equal(s.salvage115.mask,31)
  Date.now=()=>Date.UTC(2026,11,24,22,0)
  field();s.e.h=1;hit();assert.equal(s.stock114[0],4)

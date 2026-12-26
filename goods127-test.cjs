@@ -11,7 +11,7 @@ function local(){
  try{
   Date.now=()=>now
   L.value=1;motion=art=false
-  Object.assign(s,{place:'forge',room:'',k:2,l:1,g:150,property:0,held110:{},e:null,dead:false,stock114:[8,3,0,2,0,2,5],grain:7,firstGrain:6,ownWood114:4})
+  Object.assign(s,{place:'estate',room:'',k:2,l:1,g:150,property:0,held110:{},e:null,dead:false,stock114:[8,3,0,2,0,2,5],grain:7,firstGrain:6,ownWood114:4})
   const a=s.road15={chapter:0,home:0,page:'plot',forms:1,origin:0,build:2,log:[],trials:0}
   const count=()=>stock114()
   ranks110()
@@ -41,7 +41,7 @@ function local(){
   assert(consume114([15]))
   assert.equal(count()[0],1e9-5);assert.equal(a.build,0)
   console.log('PASS legacy planks and grain merge once, building and recipe quantities, overflow, story reward and self-cut eligibility')
-  Object.assign(s,{place:'forge',room:'',k:2,l:1,stock114:[2,3,0,2,0,2,0],grain:1,ownWood114:0,queue114:[],job113:null})
+  Object.assign(s,{place:'estate',room:'',k:2,l:1,stock114:[2,3,0,2,0,2,0],grain:1,ownWood114:0,queue114:[],job113:null})
   const child=id=>nodes79('actions').find(el=>el.dataset.id===id)
   const find=prefix=>nodes79('actions').find(el=>el.dataset.id?.startsWith(prefix))
   const tap=el=>{assert(el&&!el.disabled);el.onclick();const after=JSON.stringify(s);el.onclick();assert.equal(JSON.stringify(s),after)}
@@ -79,15 +79,15 @@ function local(){
   for(const b of [work,stock]){assert(b.dataset.city114);assert(!Array.from(commands79().values()).includes(b));b.onclick()}
   s.place='square';work.onclick();stock.onclick()
   assert.deepEqual(route,['work','stock'])
-  console.log('PASS server forge opens the single production queue and inventory, local command exclusion and stale navigation')
+  console.log('PASS server estate opens the single production queue and inventory, local command exclusion and stale navigation')
  }finally{Date.now=original}
 }
 const source=read('online/guard/head.js.txt')+game.slice(0,game.indexOf('// Optional device session'))+
  game.slice(game.lastIndexOf('loadResidents();init66();'),game.lastIndexOf('render();setInterval(tick'))+'\n'+read('online/guard/tail.js.txt')
 const step=new Function(source.replace('export function','function')+';return step79')()
-let frame=step(null,{cmd:''})
+let frame=step(step(null,{cmd:''}),{cmd:'identity',identity:{r:0,c:0,sex:0,name:'Тест'}})
 const action=cmd=>step(structuredClone(frame),{cmd,confirmed:true})
-Object.assign(frame.state,{place:'forge',room:'',r:0,k:1,l:1,e:null,dead:false,stock114:[17,0,0,0,0,0,2],grain:3,ownWood114:10,road15:{build:2,chapter:0,home:0,log:[],trials:0}})
+Object.assign(frame.state,{place:'estate',room:'',r:0,k:1,l:1,e:null,dead:false,stock114:[17,0,0,0,0,0,2],grain:3,ownWood114:10,road15:{build:2,chapter:0,home:0,log:[],trials:0}})
 frame=action('');frame=action('')
 assert.deepEqual(frame.state.stock114,[37,0,0,0,0,0,0])
 assert.equal(frame.state.grain,5);assert.equal(frame.state.road15.build,0)

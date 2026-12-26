@@ -14,6 +14,8 @@ function check(){
   assert(el,prefix);return el
  }
  render()
+ assert(!deep(actions).some(e=>e.dataset.id?.startsWith('hall170_')))
+ openPage('estate');assert(!deep(actions).some(e=>e.dataset.id?.startsWith('deal170_')))
  window.confirm=()=>false
  button('hall170_0').onclick()
  assert.equal(s.g,2217)
@@ -25,7 +27,7 @@ function check(){
  }
  assert.deepEqual(s.guilds170,[1,1,1]);assert.equal(s.g,467)
  assert.equal(potionHP(),hp+4);assert.equal(ticketCap(),cap+1)
- assert(button('deal170_0').disabled)
+ openPage('market');assert(button('deal170_0').disabled)
  s.g=2217;render()
  const buy=button('deal170_0')
  buy.onclick();buy.onclick()
@@ -54,9 +56,11 @@ function check(){
 new Function('require',stub+'\n'+code+'\n;('+check.toString()+')()')(require)
 const strict=require('node:assert/strict')
 const step=Function(require('./online/guard/build.cjs').replace('export function','function')+';return step79')()
-const f=step(null,{cmd:''})
+const f=step(step(null,{cmd:''}),{cmd:'identity',identity:{r:0,c:0,sex:0,name:'Тест'}})
 Object.assign(f.state,{place:'market',k:3,l:12,g:2217})
 const cmd='actions/hall170_0_0_350/0'
+strict.throws(()=>step(structuredClone(f),{cmd,confirmed:true}),/invalid action/)
+f.state.place='estate'
 strict.throws(()=>step(structuredClone(f),{cmd}),e=>!!e.question)
 const next=step(structuredClone(f),{cmd,confirmed:true})
 strict.equal(next.state.g,1867)

@@ -13,7 +13,7 @@ const handlers=part(' function add(parent,tag,value){',' function clear(){')+
 async function run(){
  E.prototype.isConnected=true
  const body=$('body67'),out=$('status67'),box=$('net67'),me={id:1},main176={source:'campaign'}
- const who=v=>v.name,home=()=>assert.fail('Lost route'),leaveRoom70=()=>{},trace=[]
+ const onSquare=()=>true,who=v=>v.name,home=()=>assert.fail('Lost route'),leaveRoom70=()=>{},trace=[]
  let busy=false,epoch=1,pending79=false,resting126=null,closed=false,emblem=0
  const wallet={wins:12,coins:8,mask:0,bonus:0,jobs:8,mine:[],rev:4}
  const lot={pid:1,good:0,buy:true,lots:1,price:4,name:'Лис',left:1000}
@@ -56,7 +56,7 @@ async function run(){
  all().find(e=>e.placeholder==='Частина ніку').value='Сова'
  await tap('Знайти');await tap('Земляки')
  assert.equal(trace.at(-1)[1].text,'Сова');assert.equal(trace.at(-1)[1].group,'city')
- await tap('Скинути пошук');await tap('Вісті');await back()
+ await tap('Скинути пошук');await tap('Онлайн');assert.equal(trace.at(-1)[1].group,'active');assert(!shown('Вісті'));await back()
  assert(shown('Родина'));await back();assert(closed)
  await openBazaar114('board',0,12)
  assert(controls('Лотами')[0].disabled)

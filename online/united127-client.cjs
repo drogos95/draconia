@@ -17,7 +17,7 @@ const code=part(' function add(parent,tag,value){',' function clear(){')+
 const run=async function(){
  E.prototype.isConnected=true
  const storage={},body=new E(),out=new E(),$=document.getElementById,box={open:true,close(){this.open=false}}
- const me={name:'Остап',id:7},t=k=>k,en172=k=>k,leaveRoom70=()=>{},home=()=>{},beat=()=>{},sync71=()=>{},logout=()=>{}
+ const me={name:'Остап',id:7},t=k=>k,en172=k=>k,leaveRoom70=()=>{},home=()=>{},beat=()=>{},sync71=()=>{},drawBell135=()=>{},refreshAlerts135=()=>{},logout=()=>{}
  const L={value:0},cities=[['Місто']],inns64=[5,8,12,16,20],innCount=()=>1,list114=x=>x.join(',')
  let hallEntry127,main176,choice176,guard79,busy=false,epoch=0,pending79=false,resting126=null
  const session={access_token:'session',expires_at:Date.now()/1000+600}

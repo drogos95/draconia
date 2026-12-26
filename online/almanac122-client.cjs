@@ -14,7 +14,8 @@ async function check(){
  const view=()=>host.children.find(node=>node.className==='paper122')
  s.zone=0;s.l=1;s.k=0;openPage('square')
  const main=()=>nav('hub64').find(e=>e.id==='menu').children.map(group=>group.children.map(e=>e.dataset.id).filter(Boolean))
- const menu=main()
+ const guestMenu=main()
+ assert(!guestMenu.flat().includes('adventures135'))
  const local=view()
  assert(!local.open&&!all(local).some(e=>e.onclick))
  for(let n=0;n<10;n++)paperLocal121('<сказання>'+n)
@@ -36,7 +37,8 @@ async function check(){
  }
  /*CODE*/
  const settle=()=>new Promise(resolve=>setImmediate(resolve))
- hub64();const paper=view()
+ hub64();const paper=view(),menu=main()
+ assert.deepEqual(menu,[guestMenu[0],[...guestMenu[1],'adventures135']])
  assert.equal(calls,0)
  paper.open=true;paper.ontoggle();await settle()
  assert.equal(calls,2)

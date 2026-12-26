@@ -32,22 +32,22 @@ async function run(cmd,args){
  assert.equal(frame.state.identityPending129,false)
  {
   // A route may contain menu clicks only. The optional action is committed once.
-  const origin=frame,start=rev,market='hub64/market/0',buy='actions/buyPotion/0',back='back/-/0'
-  const route=['footer/hero/0','footer/square/0',market,back,'hub64/tavern/0','innTabs74/-/1']
+  const origin=frame,start=rev,trade='hub64/trade/0',market='actions/market/0',forge='actions/forge/0',buy='actions/buyPotion/0',back='back/-/0'
+  const route=[trade,market,back,back,'hub64/tavern/0','innTabs74/-/1']
   for(const via of [undefined,[],market,[market,42],[...route,back]]){
    assert.equal((await post('navigate129',{via})).status,400)
   }
-  for(const via of [[market,buy],['hub64/forge/0','actions/work/0'],[market,'hub64/tavern/0'],['footer/travel/0']]){
+  for(const via of [[trade,market,buy],[trade,forge,'actions/work/0'],[trade,market,'hub64/tavern/0'],['footer/travel/0']]){
    assert.equal((await (await post('navigate129',{via})).json()).stale,true)
   }
-  assert.equal((await (await post(buy,{via:['hub64/forge/0']})).json()).stale,true)
+  assert.equal((await (await post(buy,{via:[trade,forge]})).json()).stale,true)
   assert.equal(rev,start)
   assert.equal(frame,origin)
   const menu=await run('navigate129',{via:route})
   assert.equal(rev,start+1)
   assert.deepEqual([menu.place,frame.view.tavern74,frame.view.trail.map(x=>x.place)],['tavern','stories',['square']])
   assert.deepEqual([menu.g,menu.p,menu.turns,menu.jobs],[first.g,first.p,first.turns,first.jobs])
-  const order={rev,via:[back,market]}
+  const order={rev,via:[back,trade,market]}
   const paid=await run(buy,order)
   assert.equal(rev,start+2)
   assert.deepEqual([paid.place,paid.p,paid.turns],['market',first.p+1,first.turns])
@@ -55,6 +55,7 @@ async function run(cmd,args){
   assert.equal((await (await post(buy,order)).json()).stale,true)
   assert.deepEqual([rev,frame.state.p,frame.state.g],[start+2,paid.p,paid.g])
   frame=origin;rev=start
+  await run(trade)
   await run(market)
   const direct=await run(buy)
   assert.deepEqual([paid.g,paid.p],[direct.g,direct.p])
@@ -65,7 +66,8 @@ async function run(cmd,args){
  assert((await (await post('actions/dragon/0')).json()).stale)
  assert((await (await post('identity',{identity:{sex:1,r:5,c:0,name:''}})).json()).stale)
  assert.equal((await run('identity',{identity:{sex:1,r:1,c:1,name:''}})).r,1)
- await run('hub64/forge/0')
+ await run('hub64/trade/0')
+ await run('actions/forge/0')
  const old=rev
  await Promise.all([post('actions/work/0'),post('actions/work/0')])
  assert.equal(rev,old+1)
@@ -73,9 +75,10 @@ async function run(cmd,args){
  for(let i=0;i<4;i++)await run('actions/work/0')
  assert((await (await post('actions/work/0')).json()).stale)
  await run('back/-/0')
- await run('hub64/market/0')
+ await run('actions/market/0')
  const gold=frame.state.g
  assert((await run('actions/buyPotion/0')).g<gold)
+ await run('back/-/0')
  await run('back/-/0')
  await run('hub64/wild/0')
  const hero=await run('actions/forest/0')

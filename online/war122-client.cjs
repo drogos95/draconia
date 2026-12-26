@@ -49,7 +49,7 @@ const demo=async function(){
  await war122('war',back)
  confirm=false;await tap('Записати клан на сезон');assert.equal(calls.length,1)
  confirm=true;await tap('Записати клан на сезон');await tap('Призначити · Лис')
- await tap('Зняти офіцера');await tap('Кам’яний міст')
+ assert(has('Прапороносець'));await tap('Зняти прапороносця');await tap('Кам’яний міст')
  await tap('Долучитися до загону');await tap('Хитрість',2)
  assert.equal(states.war.flag,0);assert.equal(states.war.spot,2);assert.equal(states.war.pick,2)
  assert(!has('Встановити прапор'));await tap('Вийти із загону')

@@ -240,21 +240,26 @@ async function flow(){
  await portalEntry121('kingdom')
  assert(all().some(el=>el.textContent==='На карті ще немає королівств'),$('status67').textContent)
  assert(!all().some(el=>el.dataset.action121==='create'))
- await tap('Світи богів')
+ await tap('Світи гравців')
  assert(all().some(el=>el.textContent==='Перший портал ще не відкрився'))
  assert(!all().some(el=>el.dataset.action121==='create'))
  await tap('‹ Назад')
- await plaza('world134');await tap('Рейтинг');await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
+ await societyEntry127('news');await tap('Рейтинг');await tap('Зала легенд');assert(!all().some(e=>e.textContent==='Додати мою легенду'))
  await tap('‹ Назад')
  await tap("‹ Назад")
  assert(guard79&&s.united127)
- await plaza('world134');await tap('Сповіщення ›');await tap('Позначити прочитаними');await tap('‹ Назад');await tap('Люди');await tap('Справи')
- for(const label of ['Торгові ряди','Оборона','Дуелі','Клани','Родина','Міська рада','Таємниці','Пантеон','Репутація','Майстерня','Подія міста','Каравани']){
+ await $('inbox71').onclick();await tap('Події світу · 1 ›');await tap('Позначити всі прочитаними');await tap('‹ Назад');await tap('‹ Назад')
+ await societyEntry127('news');await tap('Справи')
+ const direct={'Оборона міста':'boss','Дуелі':'duels','Клани':'guild','Міська рада':'council','Доставка ресурсів':'routes'}
+ for(const label of ['Торгові ряди','Оборона міста','Дуелі','Клани','Родина','Міська рада','Таємниці','Пантеон','Репутація','Колекційні прикраси','Подія міста','Доставка ресурсів']){
   const entry=all().find(e=>e.onclick&&e.children.some(child=>child.textContent===label+' ›'))
-  if(label==='Клани'){
-   assert(!entry,'Duplicate clan link');await tap('‹ Назад')
-   const tile=deep($('hub64')).find(e=>e.dataset.id==='clans132')
-   assert(tile&&tile.dataset.city114);await societyEntry127('guild')
+  if(direct[label]){
+   assert(!entry,'Duplicate '+label);await tap('‹ Назад')
+   if(label==='Клани'){
+    const tile=deep($('hub64')).find(e=>e.dataset.id==='clans132')
+    assert(tile&&tile.dataset.city114)
+   }
+   await societyEntry127(direct[label])
   }else{assert(entry,label);await entry.onclick()}
   assert(all().some(e=>e.textContent===label),label+' '+$('status67').textContent)
   if(label==='Торгові ряди'){
@@ -264,7 +269,7 @@ async function flow(){
    fields()[0].value='35';await tap('Продати · Зерно')
    assert.deepEqual(goldInputs.splice(0),[{type:'market',price:7,pick:0}])
   }
-  if(label==='Майстерня'){
+  if(label==='Колекційні прикраси'){
    assert(all().some(e=>e.textContent.startsWith('Золото · 97 ⬡')))
    assert(all().some(e=>e.textContent==='Купити за 95 ⬡'))
    fields()[0].value='151';await tap('Виставити');assert.equal(goldInputs.length,0)
@@ -276,17 +281,17 @@ async function flow(){
    await tap('Дипломатія ›')
    assert(all().some(e=>e.textContent==='Дипломатія'))
    await tap('‹ Назад')
+   assert(!all().some(e=>['Міська рада ›','Спільне підземелля ›','Облоги та присяги ›'].includes(e.textContent)))
+   await tap('‹ Назад')
   }
-  const more={'Клани':'Облоги та присяги','Міська рада':'Корона міста','Таємниці':'Драконяче гніздо','Торгові ряди':'Професії','Репутація':'Гільдія злодіїв','Пантеон':'Битва за трон'}[label]
+  const more={'Міська рада':'Корона міста','Таємниці':'Драконяче гніздо','Репутація':'Братство розбійників','Пантеон':'Битва за трон'}[label]
   if(more){
    await tap(more+' ›')
    assert(all().some(e=>e.textContent===more),more)
-   if(label==='Клани')await tap('Мури · 0/3')
    if(label==='Таємниці')await tap('Зігріти')
    await tap('‹ Назад')
-   if(label==='Клани')await tap('‹ Назад')
   }
-  const page={'Торгові ряди':'Особисті замовлення','Оборона':'Спільне підземелля','Родина':'Весілля й спадщина','Міська рада':'Кордони й лиха','Пантеон':'Володіння богів'}[label]
+  const page={'Торгові ряди':'Особисті замовлення','Родина':'Весілля й спадщина','Міська рада':'Кордони й лиха','Пантеон':'Храми й обряди'}[label]
   if(label==='Торгові ряди'){await tap('Пекарня ›');await tap('‹ Назад')}
   if(label==='Таємниці'){assert(all().some(e=>e.textContent==='Пригода дня'));await tap('Далекі землі ›');await tap('Покликати шахтарів');await tap('‹ Назад')}
   if(label==='Репутація'){
@@ -296,22 +301,27 @@ async function flow(){
   if(page){
    await tap(page+' ›')
    if(label==='Родина'){await tap('Нащадки ›');await tap('Обрати спадкоємця');await tap('‹ Назад')}
-   if(label==='Оборона'){await tap('Моя історія та реліквії ›');await tap('‹ Назад')}
    await tap('‹ Назад')
   }
   await tap('‹ Назад')
-  if(label==='Клани'){await plaza('world134');await tap('Справи')}
+  if(direct[label]){await societyEntry127('news');await tap('Справи')}
  }
- for(const [page,label] of [['Вісті','Літопис світу'],['Люди','Наставництво'],['Рейтинг','Турнір звань']]){
-  await tap(page);await tap(label+' ›')
-  if(page==='Вісті'){await tap('Епохи ›');await tap('Сталь · 0');await tap('‹ Назад')}
-  await tap('‹ Назад')
+ await tap('Вісті');await tap('Літопис світу ›');await tap('Епохи ›');await tap('Сталь · 0')
+ await tap('‹ Назад');await tap('‹ Назад');await tap('‹ Назад')
+ for(const [tab,name] of [['fort','Облоги та присяги'],['jobs','Професії'],['league','Ліга звань'],['raid','Спільне підземелля'],['people','Гравці']]){
+  let returned=false
+  await societyEntry127(tab,{back:()=>returned=true})
+  assert(all().some(e=>e.textContent===name),name)
+  if(tab==='fort')await tap('Мури · 0/3')
+  if(tab==='raid'){await tap('Моя історія та реліквії ›');await tap('‹ Назад')}
+  if(tab==='people'){await tap('Наставництво ›');await tap('‹ Назад')}
+  await tap('‹ Назад');assert(returned&&!$('net67').open,tab)
  }
  assert.equal(new Set(calls.filter(k=>k.startsWith('crown/'))).size,8)
  assert.equal(new Set(calls.filter(k=>k.startsWith('age/'))).size,5)
  assert.equal(new Set(calls.filter(k=>k.startsWith('saga/'))).size,9)
- await tap('‹ Назад')
- look71.wins=200;s.k=200;await plaza('world134');await tap('Рейтинг');await tap('Зала легенд');assert(!inscribed)
+ assert(!$('net67').open)
+ look71.wins=200;s.k=200;await societyEntry127('news');await tap('Рейтинг');await tap('Зала легенд');assert(!inscribed)
  await tap('Додати мою легенду');assert(inscribed&&all().some(e=>e.textContent==='Крук · Богиня'))
  await tap('Прибрати мій запис із зали');assert(!inscribed)
  await tap('‹ Назад');await tap('‹ Назад');s.k=0;look71.wins=0
@@ -400,7 +410,7 @@ async function flow(){
  const cityButton=deep($('hub64')).find(e=>e.dataset.city114)
  assert(cityButton&&!Array.from(commands79().values()).includes(cityButton))
  await city114()
- assert(visible114('Купити')&&visible114('Продати')&&visible114('Аукціон, рейд і рейтинг'))
+ assert(visible114('Купити')&&visible114('Продати')&&visible114('Аукціон і рейтинг'))
  await tap('Купити');await tap('Деревина ×10 · 3–5 ⬡/шт.')
  const amounts119=all().filter(e=>e.type==='number')
  assert.equal(amounts119.length,2)
@@ -436,7 +446,7 @@ async function flow(){
  assert(!all().some(e=>e.textContent==='Таверни й виторг'))
  await tap('‹ Назад');await tap('‹ Назад')
  // The hero sees each exchange settlement without a separate delivery.
- const boardLabel='Добові запаси та рейд'
+ const boardLabel='Добові запаси'
  const shown=label=>all().some(e=>e.textContent===label)
  const board={pid:7,change114:3,day:'2026-12-25',rev:wallet.rev,coins:wallet.coins,stock:[0,0,0,0,0],
   worked:true,harvested:false,allJobs:false,ironTaken:false,delivered:false,god:false,given:false,blessedBy:null,participants:[],lots:[],recent:[],more:false,
@@ -446,7 +456,10 @@ async function flow(){
   if(op!=='board'&&!exchangeFailure)board.rev++
   Object.assign(board,changes)
   exchangeResult=board
-  await tap(label)
+  if(label==='dragon135'){
+   assert(!shown('Рейд')&&!shown('Спільний рейд'))
+   $('net67').close();await societyEntry127('dragon135');assert(shown('Дракон п’яти міст'))
+  }else await tap(label)
   assert.deepEqual(exchangeRequests.splice(0),[{op,arg,token:'Bearer only-memory'}],label)
   assert.equal(s.g,hero.g)
   if(!exchangeFailure)assert(shown('Золото · '+(board.coins*5+3)+' ⬡'),$('status67').textContent)
@@ -481,7 +494,7 @@ async function flow(){
  // Simulate a different Kyiv day with no other human at the gate.
  const today115=structuredClone(board)
  const team115={role:null,counts:[0,0,0],won:false,claimed:false,helper:null,weak:1,bonus:false,iron:false,grain:0}
- await exchangeTap('Рейд',{raid:team115})
+ await exchangeTap('dragon135',{raid:team115})
  assert(all().some(el=>el.textContent.includes('пікірує на браму')))
  const scout115={...team115,role:0,counts:[1,0,0]}
  await exchangeTap('Розвідка',{raid:scout115,stock:[0,0,0,0,0]},'raid',{role:0})
@@ -496,7 +509,7 @@ async function flow(){
  assert(shown('✓ Нагороду отримано · Залізо +1')&&!shown('Забрати 50 ⬡'))
  console.log('PASS paid support, missing goods, confirmation, daily role, single raid bonus')
  await exchangeTap('Оновити',today115)
- await exchangeTap('Рейд')
+ await exchangeTap('dragon135')
  await exchangeTap('Розвідка',{raid:{role:0,counts:[1,0,0],won:false,claimed:false}},'raid',{role:0})
  assert(shown('Твоя роль · Розвідка')&&!shown('Чари')&&!shown('Забрати 50 ⬡'))
  const other={pid:8,name:'Рута',role:2,blessed:false}
@@ -506,7 +519,8 @@ async function flow(){
  await exchangeTap('Використати смолоскип · +100 ⬡',{coins:49,stock:[0,0,0,0,0],raid:{...won,claimed:true}},'claim',{torch:true})
  assert(shown('✓ Нагороду отримано')&&!shown('Забрати 50 ⬡'))
  // The third job pays 50 gold. A queued horseshoe arrives on refresh.
- await exchangeTap('Склад',{allJobs:true,coins:59,rev:board.rev+1})
+ assert(!shown('Склад'));await tap('‹ Назад');assert(!$('net67').open)
+ await city114();await tap('Робота');await exchangeTap(boardLabel,{allJobs:true,coins:59,rev:board.rev+1})
  await exchangeTap('Забрати залізо',{stock:[0,0,0,1,0],ironTaken:true},'iron')
  assert(!shown('Забрати залізо')&&!shown('Викувати підкову')&&!shown('Передати стайні · +60 ⬡'))
  await exchangeTap('Оновити',{stock:[0,0,0,0,1],coins:55,rev:board.rev+1})
@@ -517,7 +531,7 @@ async function flow(){
  assert(guard79&&s.united127)
  await city114();await tap('Робота')
  await exchangeTap(boardLabel,{god:true})
- await exchangeTap('Рейд')
+ await exchangeTap('dragon135')
  await confirmExchange('Благословити',{given:true,participants:[{...other,blessed:true}]},'bless',{pid:8})
  assert(!shown('Благословити'))
  await tap('‹ Назад')
@@ -552,7 +566,7 @@ async function flow(){
  $('net67').close();await $('gate67').onclick();await tap('Оновити героя')
  assert.equal(s.sex70,1)
  assert(!JSON.stringify(main).includes('only-memory'))
- $('net67').close();await plaza('near67');await tap('Наступні ›')
+ $('net67').close();await plaza('players134');await tap('Наступні ›')
  delayClan133=new Promise(resolve=>{releaseClan133=resolve})
  const inspect133=tap('Рута #9 ›')
  await new Promise(resolve=>setImmediate(resolve))
@@ -564,7 +578,7 @@ async function flow(){
  assert.equal(sheet133.clanText.textContent,'Клан · Дуб & Рута')
  assert.equal((card133.match(/class="flag115"/g)||[]).length,1)
  await tap('Запросити до друзів')
- assert(!$('inbox71').hidden);await tap('Листування');assert($('inbox71').hidden)
+ const previousBadge135=Number($('inbox71').dataset.count135);assert(previousBadge135>0);await tap('Листування');assert.equal(Number($('inbox71').dataset.count135||0),previousBadge135-1)
  assert(all().some(e=>e.className==='peer71 private77'&&e.children.some(n=>n.dataset.portrait76==='hd30_0')))
  fields()[0].value='чернетка';fields()[0].oninput()
  await tap('Оновити листи');assert.equal(fields()[0].value,'чернетка')
@@ -585,7 +599,7 @@ async function flow(){
  online=false;await tap('Оновити героя')
  assert(guard79.retry);online=true;await tap('Оновити героя');assert(!guard79.retry)
  if(!$('net67').open)await $('gate67').onclick()
- await tap('Вийти з акаунта');assert($('near67').hidden)
+ await tap('Вийти з акаунта');assert($('social134').hidden&&$('inbox71').hidden)
  await tap('Створити нового героя')
  assert.equal(fields().length,2)
  fields()[0].value='Зоря';fields()[1].value='abc'

@@ -6,7 +6,7 @@ function check(){
  const now=Date.UTC(2026,11,24,21,59)
  Date.now=()=>now
  motion=false;L.value=1
- Object.assign(s,{g:466,cash:871,renown:123,zone:0,inCity:0,tav:1,k:5,place:'tavern',room:'',dead:false,e:null,grain:0,tavAt:now})
+ Object.assign(s,{g:466,cash:871,renown:123,zone:0,inCity:0,tav:1,k:5,place:'estate',room:'',dead:false,e:null,grain:0,tavAt:now})
  assert.equal(tavernPay114(2999,now),2999)
  assert.equal(tavernPay114(4,now),1)
  assert.equal(tavernPay114(1,now),1)

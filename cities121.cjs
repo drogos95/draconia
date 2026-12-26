@@ -19,7 +19,7 @@ function checks(){
   const nextDay=()=>{now+=period;render()}
   const snap=()=>[s.g,s.herbs,s.p,s.tickets,s.shards,s.lessons170,s.turns,...s.cityScore]
   const secondTap=b=>{const state=JSON.stringify(s);b.onclick();assert.equal(JSON.stringify(s),state)}
-  openPage('trade');assert(!command('hall121_0'))
+  openPage('leisure');assert(!command('hall121_0'))
   for(let i=0;i<5;i++){
    L.value=i
    assert.equal(new Set([0,1,2,3,4].map(cityTitle121)).size,5)
@@ -29,7 +29,7 @@ function checks(){
   Object.assign(s,{k:0,l:4,peak:4,beacons:1,g:30,tickets:0,herbs:0,shards:0,lessons170:0,turns:3})
   const start=s.turns
   for(let z=0;z<5;z++){
-   s.zone=z;openPage('trade')
+   s.zone=z;openPage('leisure')
    const old=command('hall121_'+z);assert(old)
    saveLoad();secondTap(old)
    secondTap(tap('hall121_'+z));saveLoad()
@@ -128,7 +128,7 @@ if(fs.existsSync(__dirname+'/online/guard/build.cjs')){
  const step=new Function(require('./online/guard/build.cjs').replace('export function','function')+';return step79')()
  let f=step(null,{})
  const go=cmd=>{f=step(JSON.parse(JSON.stringify(f)),{cmd});return f.state}
- Object.assign(f.state,{place:'trade',l:4,peak:4,zone:2,g:0,beacons:1,room:''})
+ Object.assign(f.state,{place:'leisure',l:4,peak:4,zone:2,g:0,beacons:1,room:''})
  assert.equal(go('actions/hall121_2/0').g,12)
  assert.throws(()=>go('actions/hall121_2/0'),/invalid action/)
  Object.assign(f.state,{place:'square',story121:{day:f.state.day,id:7,choice:-1,left:0}})
