@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.30.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.30.1</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -1372,7 +1372,6 @@ button[data-wait130]{outline:2px solid var(--glint140);outline-offset:-3px;curso
 #main64 #actions .profile .stage72 .slot180{position:absolute;inset:auto;top:calc(9px + var(--pos180) * (var(--sz180) + 8px));--sz180:clamp(44px,14cqw,56px);width:var(--sz180);height:var(--sz180);min-height:0;padding:5px;display:grid;place-items:center;z-index:4;background:linear-gradient(#100d0b55,#100d0b99),var(--surface);border:1px solid var(--line72);border-radius:10px;box-shadow:inset 0 0 0 2px #110e0e88,0 2px 6px #0008;color:var(--glint140)}
 #main64 #actions .stage72 .slot180[data-side=left]{left:8px}
 #main64 #actions .stage72 .slot180[data-side=right]{right:8px}
-#actions .slot180 span:not(.art182){text-align:center;position:absolute;bottom:-3px;right:-3px;font:600 12px/16px system-ui;min-width:17px;background:var(--base140);border:1px solid var(--edge140);border-radius:6px}
 #main64 #actions .kit180 .piece180{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:left}
 #main64 #actions .kit180 .piece180>div{flex:1;min-width:0;overflow-wrap:anywhere}
 #actions .piece180 small{display:block;color:var(--muted);font:400 13px/1.4 system-ui;margin-top:3px}
@@ -1385,7 +1384,6 @@ button[data-wait130]{outline:2px solid var(--glint140);outline-offset:-3px;curso
 .art182{display:block;aspect-ratio:1;width:100%;border-radius:16%;background:url(@@d01134038b4af90d939082512cdf834761929e9ad32e6ecb7e49c654faf83268.webp@@) no-repeat;background-size:300% 200%;box-shadow:inset 0 0 5px #0008}
 #main64 #actions .profile .stage72 .slot180{padding:0;background:var(--base140);border:1px solid var(--line72);box-shadow:none}
 #actions .profile .slot180 .art182{box-shadow:none;border-radius:9px}
-#actions .profile .slot180 span:not(.art182){display:grid;place-items:center;min-width:17px;height:17px;font:700 12px/1 Georgia,serif;bottom:-2px;right:-2px}
 #actions .slot180[data-inactive] .art182{filter:grayscale(.7) brightness(.66)}
 #actions .slot180 .starIcon,#actions .piece180 .starIcon{width:100%;border-radius:16%}
 #actions .kit180 .piece180 .forged112{color:var(--glint140)}
@@ -1515,9 +1513,29 @@ button[data-wait130]{outline:2px solid var(--glint140);outline-offset:-3px;curso
 #main64 #actions .fold116 .line{background:none;border:none;gap:10px;font-size:14px;padding:7px 0}
 #main64 #actions .fold116 .line b{max-width:46%;color:var(--glint140)}
 #main64 #actions .fold116 .rechoose{width:100%;min-height:44px}
-#main64 #actions .experience116{position:relative;isolation:isolate;font-variant-numeric:tabular-nums;border-radius:10px;padding:9px 12px;border:1px solid var(--line72);overflow:hidden}
-#main64 #actions .experience116::before{content:'';position:absolute;inset:0;z-index:-1;width:var(--earned116);background:linear-gradient(100deg,var(--high140),color-mix(in srgb,var(--edge140) 34%,var(--mid140)));border-right:1px solid var(--edge140)}
-#main64 #actions .experience116 b{color:var(--glint140)}
+/* The hero's level remains visible in the HUD. A single disclosure keeps
+   item tiers, trophies, XP and the accessory list together. */
+#actions .profile .identity .flag115{width:44px;align-self:center;margin-top:-9px}
+#actions .profile .flag115 i{padding:10px 0 13px}
+#actions .profile .flag115 .score115{display:none}
+#actions .profile .identity strong{grid-column:2/-1}
+#main64 #actions .profile .identity{grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:9px 12px 10px}
+#main64 #actions .profile .identity .wins{margin:0;color:var(--glint140);font-size:13px}
+#main64 #actions .profile .equipped{padding:11px 6px 13px}
+#main64 #actions .profile .equipped small{display:block;font:500 12px/1.35 system-ui;letter-spacing:.03em;margin-bottom:4px;color:var(--muted)}
+#main64 #actions .profile .equipped b{display:block;font:600 clamp(14px,4vw,17px)/1.28 Georgia,serif;text-wrap:balance}
+#main64 #actions .overview112{overflow:hidden}
+#main64 #actions .overview112 .stats131{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;position:relative;list-style:none;min-height:48px;padding:10px 24px 10px 1px;font-size:15px}
+#main64 #actions .overview112 .stats131::-webkit-details-marker{display:none}
+#main64 #actions .overview112 .stats131::before{position:absolute;content:'';bottom:0;left:-12px;width:calc((100% + 24px) * var(--progress131));height:3px;background:var(--edge140)}
+#main64 #actions .overview112 .stats131::after{position:absolute;content:'';right:4px;top:calc(50% - 6px);width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+#main64 #actions .overview112[open] .stats131::after{transform:translateY(4px) rotate(225deg)}
+#main64 #actions .overview112 .stats131 small{font-size:12px;margin:0;color:var(--edge140)}
+#main64 #actions .overview112 .facts131{padding:6px 0 12px;display:grid;gap:4px;text-align:left;font:14px/1.4 system-ui;font-variant-numeric:tabular-nums}
+#main64 #actions .overview112 .facts131 .line{margin:0;padding:7px 9px}
+#main64 #actions .overview112 .facts131 .line b{color:var(--glint140)}
+#main64 #actions .overview112 .facts131 small{padding:0 9px 4px;margin:0}
+#main64 #actions .overview112 .accessories131{display:block;padding-top:10px;border-top:1px solid var(--line72);text-align:left;color:var(--glint140)}
 @media(max-width:359px){
  #main64[data-page74=bag] #innTabs74 button{font-size:12px;padding-inline:1px}
 }
@@ -2149,44 +2167,25 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
  body:has(#banner.opponent):has(#notice.duel)>header .brand #brand b{font-size:12px;letter-spacing:1px}
  body:has(#banner.opponent):has(#notice.duel)>header .brand #brand em{font-size:9px;letter-spacing:2px}
 }
-/* Materials are cut from each atlas frame. Transparent pixels, faces, hands,
-   original colors and painted contours remain separate from the insignia. */
+/* Reuse the painted pixels. Grade affects only their luminance. No dye,
+   full-body tint, flat polygons, badges or sparkles over the portrait. */
 .stage72 .bearer166{isolation:isolate}
 .bearer166 .regalia130,.regalia130 i{
- display:block;position:absolute;pointer-events:none;margin:0;padding:0}
-.bearer166 .regalia130{top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;mix-blend-mode:hard-light}
+ display:block;position:absolute;pointer-events:none;margin:0;padding:0;min-width:0}
+.bearer166 .regalia130{
+ top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;
+ mix-blend-mode:luminosity;overflow:hidden}
+.regalia130 .enamel130,.regalia130 .edge130{
+ background-size:var(--width72) var(--height71);background-repeat:no-repeat;
+ filter:brightness(var(--polish130)) contrast(1.1)}
 .regalia130 .enamel130{
- inset:0;opacity:var(--depth130);
- mask:var(--cut130) var(--inkPos130) / var(--inkWidth130) var(--inkHeight130) no-repeat,
-  linear-gradient(transparent var(--neck130),#000 calc(var(--neck130) + 9%),#000 78%,transparent 99%);
- mask-composite:intersect;
- background:
-  linear-gradient(117deg,transparent 26%,#fff7 39%,transparent 42% 61%,#fffa 64%,transparent 66%),
-  linear-gradient(164deg,transparent 35%,color-mix(in srgb,var(--family130) 36%,transparent) 48%,transparent 65%),
-  linear-gradient(95deg,var(--alloy130),color-mix(in srgb,var(--alloy130) 65%,#1f2334) 41%,var(--alloy130) 58%,color-mix(in srgb,var(--alloy130) 30%,#312548));
-}
-.bearer166[data-class="1"] .enamel130{
- background:repeating-conic-gradient(from 4deg at var(--axis130) 40%,transparent 0 11deg,#fff3 13deg,transparent 14deg 24deg),
-  linear-gradient(128deg,var(--family130),var(--alloy130) 35%,#39306d 65%,var(--alloy130))}
-.bearer166[data-class="2"] .enamel130{
- background:linear-gradient(126deg,#0003 15%,var(--alloy130) 28%,transparent 30% 42%,var(--family130) 43%,transparent 45%),
-  linear-gradient(65deg,var(--alloy130),#30233f 39%,var(--alloy130) 57%,#212238)}
-.regalia130 .jewel130{
- left:var(--axis130);transform:translate(-50%,-50%);aspect-ratio:.86;
- background:conic-gradient(from -35deg,#ffffff,var(--alloy130),#302e45,var(--alloy130),#fff9d0);
- clip-path:polygon(50% 0,100% 19%,86% 72%,50% 100%,14% 72%,0 19%)}
-.regalia130 .jewel130:before{content:"";position:absolute;inset:20%;background:linear-gradient(135deg,#fff,var(--alloy130) 43%,#100e2d 78%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.regalia130 .orb130{clip-path:circle(47%)}
-.regalia130 .leaf130{clip-path:polygon(50% 0,100% 32%,50% 100%,0 32%)}
+ inset:0;clip-path:inset(20% 10% 50%);
+ mask-image:radial-gradient(ellipse 34% 14% at var(--axis130) 35%,black 6%,transparent 100%)}
 .regalia130 .edge130{
- mask:var(--cut130) var(--edgePos130)/var(--edgeSize130) no-repeat;
- background:linear-gradient(130deg,#fff8,var(--edge130) 30%,#fff 39%,var(--edge130) 45% 75%,#fff4);
- opacity:var(--depth130)}
-.regalia130 .flare130{aspect-ratio:1;transform:translate(-50%,-50%);
- background:radial-gradient(closest-side,#fff9de 4%,var(--edge130) 21%,transparent);
- filter:drop-shadow(0 0 3px var(--edge130))}
-.regalia130 .flare130:after{content:"";position:absolute;inset:-12%;background:#fffedd;clip-path:polygon(50% 0,54% 44%,100% 50%,54% 55%,50% 100%,46% 55%,0 50%,46% 44%)}
-.bearer166[data-class="1"] .flare130:before{content:"";position:absolute;inset:6%;border-radius:50%;border:1px solid var(--edge130)}
+ mask-image:linear-gradient(133deg,transparent 3%,black 43%,black 63%,transparent 97%)}
+@supports not ((mix-blend-mode:luminosity) and (mask-image:linear-gradient(black,transparent))){
+ .bearer166 .regalia130{display:none}
+}
 /* The same grade gem appears in the shop, the bag and the character's equipment line. */
 #actions .gear140,#actions .thumb{position:relative}
 #actions .mark130{
@@ -2222,7 +2221,7 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><button id=inbox71 hidden aria-live="polite"></button><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><button id=chat70 hidden></button><button id=near67 hidden></button><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.30.0</small></dialog>
+<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.30.1</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2465,6 +2464,31 @@ function kitPreview116(head,box){
  if(opened116.get('gear'))box.open=true
  remember116(box,'gear')
 }
+// All quantities in this disclosure are derived from existing character data.
+// The portrait and the names stay clear even when every item is upgraded.
+function heroStats131(box){
+ const heading=words('Характеристики','Характеристики','Stats','Statystyki','Werte')
+ const summary=put65(box,'summary',heading)
+ summary.className='stats131'
+ if(ready())put65(summary,'small',words('Пора к наставнику','Час до наставника','Visit the mentor','Odwiedź mentora','Zum Mentor'))
+ const progress=s.l===15?100:Math.max(0,Math.min(100,s.x/need()*100))
+ summary.style.setProperty('--progress131',String(progress/100))
+ const row=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>'
+ const xp=s.l===15?'MAX':ready()?s.x:s.x+' / '+need()
+ let info='<div class="line"><span class="heroLevel">'+t('level')+' '+s.l+'</span><span>'+t('wins')+' · '+s.k+'</span></div>'+row('XP',xp)
+ if(ready()){
+  info+=row(words('Поединок с наставником','Поєдинок з наставником','Mentor duel','Pojedynek z mentorem','Mentorenduell'),need()+' XP')
+ }
+ const trophy=words('Трофей','Трофей','Trophy','Trofeum','Trophäe')
+ for(const [j,k] of ['w','a'].entries()){
+  const item=t(k==='w'?'weapon':'suit'),stat=t(k==='w'?'bonusHit':'defence')
+  const bonus=extra183(6+j)
+  info+=row(item+' · '+roman115(dressed(k)),stat+' +'+s[k]*(k==='w'?4:2))
+  if(bonus)info+='<small class="link183">'+trophy+' '+bonus.replace(/^◆ /,'')+'</small>'
+  info+=gearNote113(k)
+ }
+ box.insertAdjacentHTML('beforeend','<section class="facts131">'+info+'</section>')
+}
 function profileGear112(){
  const stage=art&&actions.lastChild?.querySelector?.('.stage72')
  if(stage)for(const i of kitIds180){
@@ -2474,17 +2498,17 @@ function profileGear112(){
   slot.dataset.side=i<3?'left':'right'
   slot.dataset.tier=n
   if(!kitActive112(i))slot.dataset.inactive='yes'
-  slot.innerHTML=kitIcon180(i)+(n?'<span>'+n+'</span>':'')
+  slot.innerHTML=kitIcon180(i)
   slot.setAttribute('aria-hidden','true')
  }
  const active=kitIds180.filter(kitActive112),amu=s.amulet,set=kitSet180()
- if(!active.length&&amu<0)return
  const box=put65(actions,'details','')
  box.className='wide kit180 market170 overview112'
- box.open=!art
- if(art)remember116(box,'overview')
- const head=put65(box,'summary',kitLabel112()+(amu>=0?' · '+t('amu'+amu):''))
- if(set)put65(head,'small',kitCaption112()+' '+set+' · HP +'+set*4)
+ heroStats131(box)
+ remember116(box,'overview')
+ if(!active.length&&amu<0)return
+ put65(box,'b',kitLabel112()).className='accessories131'
+ if(set)put65(box,'small',kitCaption112()+' '+set+' · HP +'+set*4)
  if(s.made)put65(box,'small',t('starName')+' · '+Array.from({length:s.made},(_,i)=>starStat(i)).join(' · '))
  if(amu>=0){
   const row=put65(box,'div','');row.className='piece180 worn112'
@@ -8483,24 +8507,18 @@ function regalia130(m,r,job,armor,sword,lineage){
  if(!a&&!w)return ''
  const pct=(v,len)=>(v*100/len).toFixed(3)+'%'
  const left=x=>pct(x-m.x,m.w),top=y=>pct(y-m.y,m.h)
- const faceX=m.l+m.d/2
- const raceColor=lineage===9?'#cf96ff':lineage===18?'#ffde85':gems14[r]
- const size='--cut130:'+m.image+';--inkWidth130:'+pct(m.W,m.w)+';--inkHeight130:'+pct(m.H,m.h)+';--inkPos130:'+pct(m.x,m.W-m.w)+' '+pct(m.y,m.H-m.h)
- const style='aspect-ratio:'+m.w+'/'+m.h+';--family130:'+raceColor+';--alloy130:'+gem130(a)+';--edge130:'+gem130(w)+';--axis130:'+left(faceX)+';--neck130:'+top(m.eye+m.d*.36)+';'+size
+ const style='aspect-ratio:'+m.w+'/'+m.h
  let layers=''
  if(a){
-  layers+='<i class="enamel130" style="--depth130:'+(.40+a*.051).toFixed(2)+'"></i>'
-  const sigil=job===1?'orb130':job===2?'leaf130':'crest130'
-  layers+='<i class="jewel130 '+sigil+'" style="top:'+top(m.eye+m.d*.67)+';height:'+(2.5+a*.36).toFixed(1)+'%"></i>'
+  const fabric=swatch171(m,m.x,m.y,m.w,m.h)
+  layers+='<i class="enamel130" style="'+fabric+'--axis130:'+left(m.l+m.d/2)+';--polish130:'+(1.06+a*.067).toFixed(3)+'"></i>'
  }
  if(w){
   const [x,y,width,height]=m.detail
-  const [cx,cy]=m.anchor||m.trim||[x+width*daggerShape110[m.pair][m.tier][0]/100,y+height*.27]
   const box='left:'+left(x)+';top:'+top(y)+';width:'+pct(width,m.w)+';height:'+pct(height,m.h)
   const clip=detail130(m,job).split(';')[0]
-  const ink=';--edgePos130:'+pct(x,m.W-width)+' '+pct(y,m.H-height)+';--edgeSize130:'+pct(m.W,width)+' '+pct(m.H,height)
-  layers+='<i class="edge130" style="'+box+';'+clip+ink+';--depth130:'+(.48+.055*w).toFixed(2)+'"></i>'
-  layers+='<i class="flare130" style="left:'+left(cx)+';top:'+top(cy)+';height:'+(4+w*1.45).toFixed(2)+'%"></i>'
+  const metal=swatch171(m,x,y,width,height)
+  layers+='<i class="edge130" style="'+box+';'+clip+';'+metal+'--polish130:'+(1.08+w*.07).toFixed(3)+'"></i>'
  }
  return '<i class="regalia130" data-worn130="'+a+'-'+w+'" style="'+style+'" aria-hidden="true">'+layers+'</i>'
 }
@@ -9248,16 +9266,11 @@ function group119(start,name){
 function hero(){
  const armor=dressed('a'),sword=dressed('w'),rank=rankIndex(),next=milestones[rank+1]||sky122.find(row=>row[0]>s.k)?.[0]
  const portraitHTML=doll71(s.r,s.sex70,armor,sword,rank,s.c,profileHome116(),petView163[activePet163()],homeTier118(),s.k,s.lineage121)
- const equipment=['w','a'].map((k,j)=>'<div><small>'+(art?mark130(dressed(k)):'')+t(k==='w'?'weapon':'suit')+' · +'+s[k]*(k==='w'?4:2)+'</small><b>'+gearName(k,dressed(k))+'</b>'+gearNote113(k)+(extra183(6+j)?'<small class="gem184">'+extra183(6+j).replace(/^◆ /,'')+'</small>':'')+'</div>').join('')
- actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity">'+dragonFlag115()+'<strong><small class="rank172">'+(+L.value===1&&s.sex70===1?['Воїнка','Магиня','Розбійниця'][s.c]:t(classes[s.c]))+' · '+t('rank')+'</small>'+(s.k>=1000?'<span class="crown122">♛ </span>':'')+heroTitle122()+'</strong><span class="heroLevel">'+t('level')+' '+s.l+'</span><span class="wins">'+(next?dragonGoal162(next):l75('top'))+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
+ const equipment=['w','a'].map(k=>'<div><small>'+t(k==='w'?'weapon':'suit')+'</small><b>'+gearName(k,dressed(k))+'</b></div>').join('')
+ const job=+L.value===1&&s.sex70===1?['Воїнка','Магиня','Розбійниця'][s.c]:t(classes[s.c])
+ const goal=next?(+L.value===1&&next-s.k===1?'До нового звання залишився один дракон':dragonGoal162(next)):l75('top')
+ actions.insertAdjacentHTML('beforeend','<div class="wide profile"><div class="identity">'+dragonFlag115()+'<strong><small class="rank172">'+job+'</small>'+(s.k>=1000?'<span class="crown122">♛ </span>':'')+heroTitle122()+'</strong><span class="wins">'+goal+'</span></div>'+portraitHTML+'<div class="equipped">'+equipment+'</div></div>')
  profileGear112()
- xpLine112()
- if(typeof HTMLDetailsElement!=='undefined'){
-  const xp=actions.lastElementChild
-  xp.classList.add('experience116')
-  xp.style.setProperty('--earned116',(s.l===15?100:Math.max(0,Math.min(100,s.x/need()*100)))+'%')
-  if(xp.previousElementSibling?.classList.contains('overview112'))xp.previousElementSibling.before(xp)
- }
  identity70()
  const past119=actions.children.length
  if(s.k)legacy78()
@@ -13731,7 +13744,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.30.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.30.1',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }

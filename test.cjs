@@ -2032,7 +2032,7 @@ test(function forgeAndProfile63(){
  const current=work();openPage('hero');current.onclick();assert.equal(s.jobs,5)
  for(let i=0;i<5;i++){
  L.value=i;s.l=[1,3,8,14,15][i];art=i%2===0;render()
- assert(actions.parts.some(a=>a.includes('class="heroLevel">'+t('level')+' '+s.l+'</span>')))
+ assert(actions.children.find(el=>el.className?.includes('overview112')).parts.some(a=>a.includes('class="heroLevel">'+t('level')+' '+s.l+'</span>')))
  assert($('hud').innerHTML.includes('>'+s.l+'</span>'))
  const tab=foot.firstChild
  render();assert.strictEqual(foot.firstChild,tab)
@@ -2942,7 +2942,7 @@ test(function finalLevel112(){
  const win=()=>{s.e={type:'wolf',h:1,full:1};hit()}
  s.x=need()+31;promote()
  assert.deepEqual([s.l,s.x],[14,31])
- openPage('hero');assert(actions.parts.join('').includes('31 / '+need()))
+ openPage('hero');assert(actions.children.find(el=>el.className?.includes('overview112')).parts.join('').includes('31 / '+need()))
  s.x=900;promote()
  assert.deepEqual([s.l,s.x,ready()],[15,300,false])
  win();assert.equal(s.x,300);assert(!/\+[-0]\d* XP/.test(s.detail))
@@ -2956,7 +2956,8 @@ test(function finalLevel112(){
   s.zone=4;assert.equal(bookHint16(),t('goDragon'))
   for(const page of ['hero','yard']){
    openPage(page)
-   assert(actions.parts.join('').includes('<span>XP</span><b>MAX</b>'))
+   const info=page==='hero'?actions.children.find(el=>el.className?.includes('overview112')):actions
+   assert(info.parts.join('').includes('<span>XP</span><b>MAX</b>'))
   }
  }
  openPage('wild');assert(!actions.parts.join('').includes('+50% XP'))
@@ -3323,4 +3324,27 @@ test(function equipmentAndHud130(){
   assert($('hud').innerHTML.includes(hudNumber130(s.g)))
  }
  console.log('PASS 1440 independent equipment sets, ascension, full and compact balances in five languages')
+})
+
+test(function profile131(){
+ motion=false
+ Object.assign(s,{r:0,k:13,l:11,x:803,oldStep64:0,c:2,sex70:0,w:3,a:3,zone:0,
+  g:102,turns:15,kit180:[2,1,1,3,1,1],loot:[4,0,0,0,4,0,0,0],identityPending129:false})
+ const stats=()=>[s.x,s.w,s.a,s.k,s.l,s.g,s.turns,strikeBase(false),strikeBase(true),max(),JSON.stringify(s.loot),JSON.stringify(s.kit180)]
+ const initial=stats()
+ for(const artMode of [false,true])for(let lang=0;lang<5;lang++){
+  art=artMode;L.value=lang;openPage('hero')
+  const card=actions.parts.find(h=>h.includes('class="wide profile"'))
+  const box=actions.children.find(el=>el.className?.includes('overview112'))
+  const info=box.parts.join('')
+  assert(!box.open&&box.firstChild.className==='stats131')
+  assert(!/flare130|jewel130|class="mark130"|class="gem184"|803|\+12/.test(card))
+  assert(card.includes(gearName('w',3))&&card.includes(gearName('a',3)))
+  assert(info.includes('<span>XP</span><b>803</b>')&&info.includes('264 XP'))
+  assert(!info.includes('803 / 264'))
+  assert(info.includes(t('bonusHit')+' +12')&&info.includes(t('defence')+' +6'))
+  if(lang===1)assert(info.includes('Трофей IV · Шкода +8')&&info.includes('Трофей IV · Захист +4'))
+  assert.deepEqual(stats(),initial)
+ }
+ console.log('PASS Baron profile in five languages, compact equipment, mentor cost and separate trophy effects, unchanged stats')
 })
