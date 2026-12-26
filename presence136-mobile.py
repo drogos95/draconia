@@ -29,10 +29,13 @@ html = html.replace(anchor, r"""
     {pid:4,name:'Вітер',race:2,sex:0}
    ].map(p=>({...p,wins:18,level:11,job:1,armor:2,weapon:2}))
    const peer=players.find(p=>p.pid===pid)
+   const {name,pid:peerId,...guise}=peer
    rpc=async (op,arg)=>{
     if(op==='chat/page')return players.map(p=>({...p,id:p.pid,author:p.pid,posted:at,body:'Вітаю!'}))
     if(op==='world/people')return {me:1,k:18,rev:1,done:[],city:0,rows:players.map(p=>({...p,guise:p,online136:onlineFixture136.includes(p.pid)}))}
-    if(op==='social/view')return peer
+    if(op==='social/view'&&arg.id===peerId)return guise
+    if(op==='world/person'&&arg.id===peerId)return {me:1,k:18,rev:1,done:[],city:0,rows:[],
+      extra:{name,guise,title:'Камелот',rank134:'Лицар',friend:false,free:true,new:false,invited:false,offer134:false}}
     if(op==='social/chat')return {letters:[{mine:false,at,text:'Привіт'},{mine:false,at,text:'Як справи?'}]}
     if(op==='social/presence136'||op==='social/sync')return {online136:onlineFixture136.filter(id=>arg.watch136.includes(id))}
     if(op==='crown/inbox')return {me:1,rows:[]}
@@ -41,6 +44,7 @@ html = html.replace(anchor, r"""
    if(!box.open)box.showModal()
    if(scene==='author70')await discuss70('world')
    else if(scene==='private77')await chat({id:pid,name:peer.name})
+   else if(scene==='profile136')await inspect71({id:pid,name},()=>world90('people'))
    else await world90('people')
  }
 """ + anchor)
@@ -110,6 +114,68 @@ measure = r"""async ([scene,id])=>{
 }"""
 
 
+def diamond(heading, online):
+    # Check both the rotated pseudo-element and its actual pixels before the name.
+    color, left = heading.evaluate("""el=>{
+      const mark=getComputedStyle(el,'::before')
+      const text=new Range(); text.selectNodeContents(el)
+      const first=text.getClientRects()[0]
+      const box=el.getBoundingClientRect()
+      if(mark.content==='none'||mark.transform==='none'||
+         Math.abs(new DOMMatrix(mark.transform).a-Math.SQRT1_2)>.01||
+         box.left<0||box.right>innerWidth||el.scrollWidth>el.clientWidth+1)
+        throw Error('Missing or clipped diamond: '+el.textContent)
+      return [mark.backgroundColor,Math.ceil(first.left-box.left)]
+    }""")
+    rgb = tuple(map(int, re.findall(r'\d+', color)))
+    if online:
+        assert rgb == (66, 239, 134), ('expected green', color)
+        assert heading.get_attribute('aria-label') == heading.text_content() + ' · Онлайн'
+    else:
+        red, green, blue = rgb
+        assert red > green > blue, ('expected gold', color)
+        assert 'Онлайн' not in (heading.get_attribute('aria-label') or '')
+    image = Image.open(BytesIO(heading.screenshot())).convert('RGB')
+    assert sum(image.getpixel((x, y)) == rgb for x in range(left)
+               for y in range(image.height)) >= 4, (color, left, heading.text_content())
+    return rgb
+
+
+def profiles(page, source):
+    title = '#body67 > h3'
+    if source == 'author70':
+        # Another player is online. Opening the offline author's post must stay gold.
+        page.evaluate('()=>testSet136(3)')
+        page.locator('.author70:has([data-pid="2"])').click()
+        page.locator('#body67 > p', has_text='Вітаю!').wait_for()
+    else:
+        page.evaluate("()=>scene136('profile136',2)")
+    for selector in (title, '#body67 .personName133'):
+        if selector != title:
+            page.locator('.sheet71 button', has_text='Повний профіль').click()
+        heading = page.locator(selector + '.profile136[data-pid="2"]')
+        heading.wait_for(timeout=3000)
+        if source == 'author70' and selector == title:
+            diamond(heading, False)
+            page.evaluate('()=>testSet136(2)')
+        page.locator(selector + '.profile136.live136').wait_for(timeout=3000)
+        assert 'ВересневаХранитель #2' in heading.text_content()
+        assert page.locator('#body67 .profile136').count() == 1
+        assert page.locator('#body67 .avatar70, #body67 .dot136').count() == 0
+        diamond(heading, True)
+        page.evaluate('()=>testSet136(null)')
+        assert not heading.evaluate("el=>el.classList.contains('live136')")
+        gold = diamond(heading, False)
+        page.evaluate('()=>testSet136(2)')
+        assert heading.evaluate("el=>el.classList.contains('live136')")
+        diamond(heading, True)
+    page.locator('#body67 > .back74').click()
+    regular = page.locator(title, has_text='Чат' if source == 'author70' else 'Гравці')
+    regular.wait_for(timeout=3000)
+    assert page.locator('#body67 .profile136, #body67 > h3.live136').count() == 0
+    assert diamond(regular, False) == gold
+
+
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN'))
     for width in (320, 390):
@@ -117,7 +183,7 @@ with sync_playwright() as engine:
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.route('**/*', serve)
-        for scene in ('author70', 'citizen90', 'private77'):
+        for scene in ('author70', 'citizen90', 'private77', 'profile136'):
             # Each view must load its first status without inheriting a previous screen's cache.
             page.goto('https://fixture.invalid/')
             page.evaluate("""()=>{
@@ -126,6 +192,9 @@ with sync_playwright() as engine:
               Object.assign(s,{k:18,l:10,sex70:0,r:0,place:'square',room:'',identityPending129:false})
               if(!window.scene136)online67()
             }""")
+            if scene == 'profile136':
+                profiles(page, scene)
+                continue
             for pid in (2, 3, 4):
                 if pid == 2 or scene == 'private77':
                     page.evaluate('([scene,pid])=>scene136(scene,pid)', [scene, pid])
@@ -144,9 +213,14 @@ with sync_playwright() as engine:
                 page.evaluate('pid=>testSet136(pid)', pid)
                 assert page.locator(f'#net67 .{scene} .dot136:visible').count() == len(points), (width, scene, pid)
                 if scene == 'private77':
-                    assert page.locator(f'#net67 h3 [data-pid="{pid}"] .dot136:visible').count() == 1
+                    heading = page.locator(f'#body67 > h3.profile136.live136[data-pid="{pid}"]')
+                    assert heading.count() == 1
+                    assert heading.locator('.avatar70, .dot136').count() == 0
+                    diamond(heading, True)
                 page.evaluate('()=>testSet136(null)')
+            if scene == 'author70':
+                profiles(page, scene)
         assert not errors, errors
-        print('PASS', width, 'online/offline, public chat, player search, private mail, race icons and badge color')
+        print('PASS', width, 'online/offline, public chat, player search, private mail, race icons, profile diamonds and menu reset')
         page.close()
     browser.close()

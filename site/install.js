@@ -35,39 +35,47 @@
  const build='__SITE_BUILD__',sw=navigator.serviceWorker
  const indicator=item('small','Автооновлення · перевіряю версію…')
  indicator.style.display='block'
- service.before(indicator)
+ // Account mode hides local backup tools, but it still needs the update controls.
+ const version=service.querySelector('b')
+ if(version)service.before(version)
+ service.before(el('rsStatus'),el('rsApply'),el('rsCheck'),indicator)
  let next='',lastAction=Date.now(),registration,checking=false,timer
  const idle=()=>{lastAction=Date.now()}
  for(const name of ['pointerdown','keydown','input','scroll','touchmove'])
   document.addEventListener(name,idle,{capture:true,passive:true})
- function refresh(){
+ function refresh(manual=false){
   if(!next&&!stagedVersion)return
   clearTimeout(timer)
   timer=setTimeout(refresh,2500)
-  if(document.hidden||!navigator.onLine||Date.now()-lastAction<6000||
-     document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return
+  const wait=reason=>{if(manual)status(reason)}
+  if(document.hidden||!navigator.onLine)return wait('Перевір інтернет і спробуй ще раз.')
+  // A click may skip the idle delay and the settings dialog only.
+  if(!manual&&Date.now()-lastAction<6000)return
+  if(document.querySelector(manual?'dialog[open]:not(#prefs119)':'dialog[open]')||
+     document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))
+   return wait('Заверши введення або закрий інше вікно і повтори спробу.')
   try{
-   if(!ok||!store||corrupt||conflict||!window.Roads?.canRefresh?.())return
-   // One attempt for each transition, even if a proxy returns the stale document.
+   if(!ok||!store||corrupt||conflict)return wait('Перевір збереження героя. Якщо гра відкрита в іншій вкладці, закрий її.')
+   if(!window.Roads?.canRefresh?.())return wait('Гра ще не готова до перезапуску. Повернись на площу, дочекайся збереження героя й повтори спробу.')
    const key='roads.refresh',transition=build+'>'+(stagedVersion||next)
-   if(sessionStorage.getItem(key)===transition){
-    indicator.textContent='Очікую на нову копію гри'
+   if(!manual&&sessionStorage.getItem(key)===transition){
+    status('Сторінка не оновилась. Спробуй застосувати оновлення вручну.')
     return
    }
    if(stagedVersion){
     const active=get('roads.active')
-    if(goodVersion(active)&&newer(active,stagedVersion))return
+    if(goodVersion(active)&&newer(active,stagedVersion))return wait('Новішу версію вже встановлено. Перезавантаж сторінку.')
     if(previous&&get('road13')===previous)put('roads.before',previous)
     put('roads.rollback',ver);put('roads.active',stagedVersion)
    }
    sessionStorage.setItem(key,transition)
    clearTimeout(timer)
    location.reload()
-  }catch{indicator.textContent='Оновлення зачекає на збереження'}
+  }catch{wait('Не вдалося зберегти оновлення. Перевір вільне місце та повтори спробу.')}
  }
- autoApply=()=>{
-  indicator.textContent='Оновлення '+stagedVersion+' готове · чекаю на збереження'
-  refresh()
+ autoApply=manual=>{
+  indicator.style.display='none'
+  refresh(manual)
  }
  function ask(){sw?.controller?.postMessage('roads-build')}
  let lastCheck=Date.now()
@@ -105,10 +113,18 @@
   const id=e.data?.roadsBuild
   if(e.source!==sw.controller||typeof id!=='string'||!/^[a-f0-9]{64}$/.test(id))return
   next=id===build?'':id
-  if(stagedVersion)return autoApply()
-  indicator.textContent=next?'Оновлення готове · застосую після збереження':'Автооновлення увімкнено · '+ver
-  if(next)refresh()
-  else try{sessionStorage.removeItem('roads.refresh')}catch{}
+  const changed=shellReady!==!!next
+  shellReady=!!next
+  updateButtons()
+  if(stagedVersion)return autoApply(false)
+  indicator.style.display='none'
+  if(next){
+   if(changed&&!staging&&!checkingRelease)readyStatus()
+   refresh()
+  }else{
+   if(changed&&!staging&&!pending)status('Встановлено актуальну версію '+ver)
+   try{sessionStorage.removeItem('roads.refresh')}catch{}
+  }
  })
  sw.addEventListener('controllerchange',ask)
  async function checkSite(){

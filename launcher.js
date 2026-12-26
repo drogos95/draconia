@@ -28,9 +28,29 @@ async function download(path){
 function dbOp(mode,fun){
  return new Promise((res,rej)=>{
  const req=indexedDB.open('DraconiaCache',1)
+ let done=false,db,tx
+ function finish(error,result){
+  if(done)return
+  done=true;clearTimeout(timer);db?.close()
+  if(error)rej(error);else res(result)
+ }
+ const timer=setTimeout(()=>{
+  finish(Error('Сховище не відповідає. Закрий інші вкладки гри й повтори спробу.'))
+  try{tx?.abort()}catch{}
+ },20000)
+ req.onblocked=()=>finish(Error('Сховище зайняте. Закрий інші вкладки гри й повтори спробу.'))
  req.onupgradeneeded=()=>req.result.createObjectStore('builds')
- req.onerror=()=>rej(req.error)
- req.onsuccess=()=>{const db=req.result,tx=db.transaction('builds',mode),r=fun(tx.objectStore('builds'));tx.oncomplete=()=>{db.close();res(r.result)};tx.onabort=()=>{db.close();rej(tx.error)}}
+ req.onerror=()=>finish(req.error)
+ req.onsuccess=()=>{
+  db=req.result
+  if(done){db.close();return}
+  try{
+   tx=db.transaction('builds',mode)
+   const r=fun(tx.objectStore('builds'))
+   tx.oncomplete=()=>finish(null,r.result)
+   tx.onabort=()=>finish(tx.error||Error('Запис перервано. Спробуй ще раз.'))
+  }catch(e){finish(e)}
+ }
  })
 }
 async function validate(rec,online=false){
@@ -111,19 +131,41 @@ function restore(raw){
  put('road13',JSON.stringify(state));conflict=true;location.reload()
 }
 function status(t){el('rsStatus').textContent=t}
+let stagedVersion='',staging=false,checkingRelease=false,autoApply=null,shellReady=false
+function updateButtons(){
+ const apply=el('rsApply'),prepared=stagedVersion||shellReady
+ apply.hidden=!pending&&!prepared
+ apply.textContent=prepared?'Застосувати оновлення':'Оновити гру'
+ apply.disabled=staging||checkingRelease
+ el('rsCheck').disabled=apply.disabled
+ if(!apply.hidden)el('gear').classList.add('hasUpdate')
+}
+function readyStatus(){
+ const label=stagedVersion?'Оновлення '+stagedVersion:'Оновлення сайту'
+ status(label+' готове. Натисни «Застосувати оновлення» або закрий налаштування й зачекай кілька секунд на площі.')
+}
 async function check(silent){
+ if(staging||checkingRelease)return
  if(!store||!globalThis.crypto?.subtle||!globalThis.indexedDB){status('Автооновлення недоступне в цьому переглядачі. Експортуй героя перед зміною файлу.');return}
+ checkingRelease=true;updateButtons()
  try{
- if(!silent)status('Перевіряю GitHub…')
- const m=JSON.parse(new TextDecoder().decode(await download('update.json?t='+Date.now())))
- const p=await verify(m)
- if(!newer(p.version,ver)){status('Встановлено актуальну версію '+ver);return}
- pending={m,p}
- status('Доступна '+p.version+'\n'+p.notes)
- el('rsApply').hidden=false
- el('gear').classList.add('hasUpdate')
- if(autoApply&&p.version!==stagedVersion)await install()
- }catch(e){status('Перевірити оновлення не вдалося. Поточна версія працює офлайн. '+(silent?'':e.message))}
+  if(!silent)status('Перевіряю оновлення…')
+  const m=JSON.parse(new TextDecoder().decode(await download('update.json?t='+Date.now())))
+  const p=await verify(m)
+  // A cached manifest must never replace a newer verified download.
+  if(stagedVersion&&!newer(p.version,stagedVersion)){if(!silent)readyStatus();return}
+  if(!newer(p.version,ver)){
+   if(shellReady)readyStatus()
+   else status('Встановлено актуальну версію '+ver)
+   return
+  }
+  pending={m,p}
+  status('Доступна '+p.version+'\n'+p.notes)
+  if(autoApply)await install()
+ }catch(e){
+  if(stagedVersion||shellReady)readyStatus()
+  else status('Не вдалося перевірити оновлення. Грати можна й далі. '+(silent?'':e.message))
+ }finally{checkingRelease=false;updateButtons()}
 }
 function activate(v){
  if(!store||!previous||corrupt||conflict||get('road13')!==previous)throw Error('Збереження недоступне. Перезапусти гру.')
@@ -132,12 +174,11 @@ function activate(v){
  put('roads.active',v);conflict=true
  location.reload()
 }
-let stagedVersion="",staging=false,autoApply=null
 async function install(){
  if(staging||!pending)return
  staging=true
  const {p,m}=pending
- el('rsApply').disabled=true
+ updateButtons()
  try{
  status('Завантажую й перевіряю '+p.version+'…')
  const rec={manifest:m,html:new TextDecoder().decode(await download('releases/'+p.sha256+'.html')),extra:{}}
@@ -145,15 +186,24 @@ async function install(){
  await dbOp('readwrite',db=>db.put(rec,p.version))
  const saved=await dbOp('readonly',db=>db.get(p.version))
  await validate(saved)
- if(autoApply){stagedVersion=p.version;autoApply()}else activate(p.version)
- }catch(e){status('Не встановлено. '+e.message);el('rsApply').disabled=false}finally{staging=false}
+ if(autoApply){
+  stagedVersion=p.version;pending=null
+  readyStatus();autoApply(false)
+ }else activate(p.version)
+ }catch(e){status('Не встановлено. '+e.message)}
+ finally{staging=false;updateButtons()}
 }
 function ready(state,lang){
  const block=el('service')
  block.innerHTML='<b>Draconia Reborn · '+ver+'</b><small id="rsStatus"></small><button id="rsCheck">Перевірити оновлення</button><button class="on" hidden id="rsApply">Оновити гру</button><button id="rsReturn" hidden>Попередня версія гри</button><button id="rsExport">Зберегти героя у файл</button><button id="rsImport">Завантажити героя з файлу</button><input hidden type="file" id="rsFile"><details><summary>Відновлення та код героя</summary><button id="rsCopy">Показати код героя</button><textarea id="rsCode" placeholder="Код героя"></textarea><button id="rsPaste">Застосувати код</button><div id="rsBackups"></div></details>'
  const run=fn=>async()=>{try{await fn()}catch(e){status('Помилка. '+e.message)}}
  el('rsCheck').onclick=()=>check(false)
- el('rsApply').onclick=install
+ el('rsStatus').setAttribute('role','status')
+ el('rsApply').onclick=()=>{
+  if(staging||checkingRelease)return
+  if(autoApply&&(stagedVersion||shellReady))return autoApply(true)
+  return install()
+ }
  el('rsExport').onclick=run(()=>{backup(state());status('Перевір файл JSON у завантаженнях. Якщо файл не з’явився, скопіюй код героя.')})
  el('rsImport').onclick=()=>el('rsFile').click()
  el('rsFile').onchange=run(async()=>{const f=el('rsFile').files[0];if(f){el('rsFile').value='';if(f.size>1000000)throw Error('Завеликий файл');restore(await f.text())}})
