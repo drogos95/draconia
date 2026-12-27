@@ -22,7 +22,7 @@ jobs:
             /assets/
             /game.html
             /*.py
-      - run: python3 -m pip install playwright==1.55.0
+      - run: python3 -m pip install playwright==1.55.0 Pillow==11.3.0
       - run: python3 polish1394-mobile.py
       - uses: actions/upload-artifact@v4
         if: always()
