@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.39.3</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.39.4</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -36,8 +36,23 @@ body{background:var(--base140);color:#f6edd9}header,footer{background:color-mix(
 .compact{display:flex;flex-wrap:wrap;gap:8px}.compact .pin{position:static}
 .plan{padding:0 3px}.plan p{font:18px Georgia;margin-bottom:5px}.plan button{margin-top:11px;width:100%}
 [data-sailing=yes] body{pointer-events:none}
-#fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}#fx b{position:absolute;font:700 24px Georgia;text-shadow:0 2px 4px #000,0 0 9px #000;top:44%;animation:float 950ms both}.hit{left:48%;color:#fff5cb}.wound,.heal{left:6%;font-size:18px!important;color:#ff9680}.heal{color:#90ffcc}.gain{right:7%;color:var(--glint140)}
-#fx i{position:absolute;top:46%;left:50%;animation:flare .5s both}.burst,.ward{width:105px;height:105px;border-radius:100%;background:radial-gradient(#fffde3,#ffb833 20%,#db461cd1 35%,transparent 68%);mix-blend-mode:screen}.ward{background:radial-gradient(#6dcafa1a 47%,#b0edff 60%,#4793ff 63%,transparent 70%)}.slash{width:64%;height:4px;background:#fff;box-shadow:0 0 12px 3px var(--glint140);border-radius:100%;animation:slash .36s both!important}
+#fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#combatFx1394{position:fixed;z-index:4;overflow:hidden;pointer-events:none;isolation:isolate;contain:strict;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));place-items:center}
+#combatFx1394:empty{display:none}
+#fx b,#combatFx1394 b{font:700 24px Georgia;text-shadow:0 2px 4px #000,0 0 9px #000;animation:float 950ms both}
+#fx b{position:absolute;top:44%}
+#combatFx1394 b{grid-row:1;grid-column:1;z-index:1;white-space:nowrap;padding:2px 5px;border-radius:7px;background:#071616d6}
+/* When scrolling leaves only the bottom of the portrait, stay clear of its caption. */
+#combatFx1394[data-cropped=yes] b{align-self:start;margin-top:5px;animation-name:hit1394}
+#combatFx1394[data-cropped=yes] i{left:74%}
+@keyframes hit1394{0%{opacity:0;transform:translateY(7px)}16%,72%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-9px)}}
+#combatFx1394 .hit{grid-column:2;font-size:clamp(17px,6vw,24px);color:#fff5cb}
+#combatFx1394 .gain{grid-column:3;font-size:clamp(13px,4.4vw,17px)}
+.wound,.heal{left:6%;font-size:18px!important;color:#ff9680}.heal{color:#90ffcc}.gain{right:7%;color:var(--glint140)}
+#combatFx1394 i{position:absolute;top:48%;left:68%;animation:flare .5s both}
+#combatFx1394 i.restore{width:82px;height:82px;left:22%;border-radius:50%;background:radial-gradient(transparent 38%,#81ffd3 54%,transparent 68%)}
+#combatFx1394 i.ward{left:22%}
+.burst,.ward{width:105px;height:105px;border-radius:100%;background:radial-gradient(#fffde3,#ffb833 20%,#db461cd1 35%,transparent 68%);mix-blend-mode:screen}.ward{background:radial-gradient(#6dcafa1a 47%,#b0edff 60%,#4793ff 63%,transparent 70%)}#combatFx1394 i.slash{left:54%;width:54%;height:4px;background:#fff;box-shadow:0 0 12px 3px var(--glint140);border-radius:100%;animation:slash .48s both}
 @keyframes slash{0%{transform:translate(-80%,90%) rotate(-25deg) scaleX(0)}55%{opacity:1}100%{opacity:0;transform:translate(-40%,-70%) rotate(-25deg) scaleX(1)}}
 @keyframes flare{0%{transform:translate(-50%,-50%) scale(.1)}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
 @keyframes float{0%{transform:translateY(8px);opacity:0}20%,64%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
@@ -137,7 +152,8 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-
 #actions:has(>.profile){grid-template-columns:repeat(3,minmax(0,1fr))}
 #actions:has(>.profile)>button{padding:10px 3px;font-size:13px}
 #actions>button:is([data-id=duel],[data-id=flee]){grid-column:1/-1}
-#actions>button.on:not([data-id=attack]){color:var(--base140);background:linear-gradient(var(--glint140),var(--edge140))}
+#main64 #actions>button[data-id=cover78]{background:#0d2726!important;color:#fff2cc!important}
+#actions>button.on:not([data-id=attack],[data-id=cover78]){color:var(--base140);background:linear-gradient(var(--glint140),var(--edge140))}
 #actions>.row svg,#menu .row svg{flex:none}
 #actions .listing{display:flex;align-items:center;gap:12px;grid-column:1/-1;text-align:left;min-width:0}
 #actions>button.listing[data-id]{padding:7px 12px;min-height:59px;font-size:15px;color:#f5ebd7}
@@ -329,9 +345,9 @@ html[data-motion=yes] #weather[data-sky="2"]:before{animation:haze 7s ease-in-ou
 #actions>.school b{font:600 17px/1.2 Georgia,serif}
 #actions>.school small{display:block;color:#d9e2de;font:14px/1.35 system-ui;margin:4px 0 0}
 .schoolIcon{width:48px;aspect-ratio:1;display:block;flex:none;border-radius:50%;background:url(@@67549c916a905a6f37e34abdac88e7114fd3bd2503d15eb953944a55f3ffcbf7.webp@@) no-repeat;background-size:300% 100%}
-#fx i.school0,#fx i.school1,#fx i.school2{width:110px;height:110px;left:70%;border-radius:50%;box-shadow:0 0 22px var(--aura);background:radial-gradient(transparent 38%,var(--aura) 52%,transparent 67%)}
-#fx i.school1{background:radial-gradient(#fff,#59cfff 13%,transparent 30%,#489edd 46%,transparent 60%);animation-duration:.65s}
-#fx i.school2{border-radius:12%;height:10px;background:#ead4ff;animation:slash .46s both}
+#combatFx1394 i.school0,#combatFx1394 i.school1,#combatFx1394 i.school2{width:110px;height:110px;left:70%;border-radius:50%;box-shadow:0 0 22px var(--aura);background:radial-gradient(transparent 38%,var(--aura) 52%,transparent 67%)}
+#combatFx1394 i.school1{background:radial-gradient(#fff,#59cfff 13%,transparent 30%,#489edd 46%,transparent 60%);animation-duration:.65s}
+#combatFx1394 i.school2{border-radius:12%;height:10px;background:#ead4ff;animation:slash .46s both}
 #actions>button[data-id=attack] small,#actions>button[data-id=fire] small{font-variant-numeric:tabular-nums;white-space:normal}
 
 #actions>button.talent{border:1px solid var(--aura)!important;background:linear-gradient(130deg,var(--shade),var(--mid140))!important;align-self:stretch;min-height:88px;padding:11px 8px;overflow-wrap:anywhere;line-height:1.25}
@@ -721,7 +737,6 @@ html[data-motion=yes] .fires62 .lit62:nth-child(even){animation-delay:-1.7s}
 .age65 button{width:100%;min-height:46px;white-space:normal;margin:4px 0;padding:10px;color:#fff1ce;border:1px solid color-mix(in srgb,var(--edge140) 46.7%,transparent);background:var(--high140);border-radius:10px}
 .crown65{border-color:var(--edge140);background:radial-gradient(ellipse at top,#70532c55,transparent 70%),var(--mid140);box-shadow:inset 0 0 26px color-mix(in srgb,var(--edge140) 14.9%,transparent)}
 .crown65:before{content:'♛';display:block;color:var(--edge140);text-align:center;font:38px Georgia,serif}
-.pin[data-age65=yes]{outline:2px solid var(--glint140);outline-offset:3px}
 #banner[data-city66="1"]{box-shadow:inset 0 -4px var(--edge140),0 2px 18px color-mix(in srgb,var(--edge140) 26.7%,transparent)}
 #banner[data-city66="-1"]{filter:saturate(.55) brightness(.9)}
 .affair66{border-top:1px solid color-mix(in srgb,var(--edge140) 33.3%,transparent);padding:10px 0 0;margin-top:10px}
@@ -2114,7 +2129,6 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 .watch130 summary,.watch130 button{overflow-wrap:anywhere;white-space:normal}
 .watch130 button{display:block;width:100%;margin-top:.45em;text-align:left}
 .watch130 small{display:block;line-height:1.5}
-.chart .pin .watchStar130{position:absolute;left:calc(50% + 9px);top:calc(50% - 19px);font:700 17px/1.05 Georgia;color:#ffe48a;text-shadow:0 1px 3px #251408,0 0 3px #251408}
 .watchMap130{padding:.45em .65em;border-left:2px solid #caa267;background:#caa26710}
 
 /* When the race is locked on submit, keep the selected pair and the single
@@ -2389,7 +2403,7 @@ html[data-art72=yes] body:has(#main64[data-page74=bag]){
   box-shadow:inset 0 0 0 1px var(--line72)
  }
  #main64 #actions>button:is([data-id=work],[data-id=claimAll]):enabled small{color:#f7ecd7!important}
- #main64 #actions>button.on:not([data-id=attack]),#net67 .talk70 button,dialog button.on{color:var(--glint140)!important}
+ #main64 #actions>button.on:not([data-id=attack],[data-id=cover78]),#net67 .talk70 button,dialog button.on{color:var(--glint140)!important}
  #main64 :is(.row,.taproom,.listing,.identity70,.domain113,.market170,#sections119 button),dialog{ text-shadow:0 1px 3px #0006 }
  /* Native popups must remain readable in browsers rendering options on white. */
  dialog select{background-color:var(--menu-low133)!important}
@@ -2528,12 +2542,11 @@ dialog .sea138 details b{display:block;margin:12px 0 5px}
 #main64 #actions .atlas .chart button.pin:is(.current,.selected) span,#main64 #actions .atlas .chart button.pin span{width:max-content;max-width:100%;white-space:nowrap;overflow-wrap:normal;color:#fff6d7;line-height:1.2;top:calc(50% + 2.7cqi);border:0;border-radius:0;font-weight:600;font-size:clamp(12px,3.24cqi,18px);font-family:Georgia,serif;text-shadow:0 1px 2px #0e160d,0 -1px 2px #0e160d,1px 0 2px #0e160d,-1px 0 2px #0e160d,0 1px 3px #160d04,0 1px 4px #160d04;box-shadow:none;background:radial-gradient(ellipse at center,#100b0299,transparent 72%);letter-spacing:.012em;padding:1px 4px 2px}
 #main64 #actions .atlas .chart button.pin.current span{background:#09392ee6;color:#d6fff4;border-radius:4px;box-shadow:0 0 0 1px #a1f8ddcc,0 2px 4px #001b17bf}
 #main64 #actions .atlas .chart button.pin.selected:not(.current) span{background:#673810eb;color:#fff0c2;box-shadow:0 0 0 1px #ffdd98,0 2px 4px #250f00b8;border-radius:4px}
-#main64 #actions .atlas .chart button.pin:is(.current,.selected) i{display:block;left:50%;top:auto;bottom:calc(50% + 6.4cqi);outline:none;animation:none;transform:translateX(-50%) rotate(45deg);width:7px;height:7px;background:#ffdd82;border:1px solid #fff5c5;box-shadow:0 0 0 2px #603117,0 0 7px #301107}
-#main64 #actions .atlas .chart button.pin.current i{background:#77f4c3;border-color:#effff0;box-shadow:0 0 0 2px #063826,0 0 7px #0c4635}
+#main64 #actions .atlas .chart button.pin.current i{display:block;left:50%;top:auto;bottom:calc(50% + 6.4cqi);outline:none;animation:none;transform:translateX(-50%) rotate(45deg);width:7px;height:7px;background:#77f4c3;border:1px solid #effff0;box-shadow:0 0 0 2px #063826,0 0 7px #0c4635}
 #main64 #actions .atlas .chart button.pin:focus-visible{outline:none}
 #main64 #actions .atlas .chart button.pin:focus-visible span{outline:2px solid #fff;outline-offset:2px}
-#main64 #actions .atlas .chart .watchStar130{left:calc(50% + 4.5cqi);top:calc(50% - 7cqi)}
 #banner[data-map139=yes]{padding-block:6px}
+#banner[data-map139=yes] #over:before{content:none}
 #banner[data-map139=yes] h1{margin:2px 0 0;font-size:22px}
 #main64 #actions .atlas{width:100%;max-width:clamp(294px,100svh - 310px,510px);margin-top:3px}
 #main64 #actions .atlas .plan{padding:8px 10px;margin-top:7px}
@@ -2550,7 +2563,6 @@ dialog .sea138 details b{display:block;margin:12px 0 5px}
  #main64 #actions .atlas .scales139{margin-bottom:5px}
 }
 
-#main64 #actions .atlas .chart button.pin[data-age65=yes] span:after{content:'✦';position:absolute;right:-5px;top:-8px;font-size:15px;color:#ffd576;text-shadow:0 1px 2px black}
 #actions .region138map{container-type:inline-size;background-image:url(@@541b4cf58a845f36ff15eb79e0d64836eef78f5a2ce001834a67699a9bfdbdd1.webp@@);background-size:302% 203%}
 #net67 .atlas138 .holdings139{background-image:url(@@5c7683da1268283b4d633018387536f404bd04717276acc819ffb86bd5dc1fa7.webp@@);background-size:302% 202%}
 #actions .chart button.pin:before,#actions .region138map .region138capital:before,#actions .worldChart139 [data-capital1394]:before{content:"";position:absolute;display:block;left:50%;bottom:calc(50% - 6cqi);transform:translateX(-50%);width:19cqi;height:15cqi;background-image:url(@@526de4503ec105a7d42ea3406eaecd585f289784258615f7f11d2c24a6e1eaca.webp@@);background-size:403% 340%;background-position:var(--capital139);-webkit-mask-image:radial-gradient(ellipse 50% 50% at center,black 51%,#000d 69%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at center,black 51%,#000d 69%,transparent 100%);pointer-events:none}
@@ -2622,10 +2634,11 @@ dialog .coast139 .mapPin:is([aria-pressed=true],[data-here139]) span{color:#fff4
  mask-image:radial-gradient(ellipse 50% 51% at 53% 47%,#000 51%,transparent 100%);filter:drop-shadow(0 1px 2px #31506b80)
 }
 #actions .worldChart139 button.mapPin[data-overseas139="2"]:before{
- left:6%;width:13cqi;height:12cqi;bottom:calc(50% + 5.7cqi);
- background-size:675% 518%;background-position:78.7% 0;
- filter:sepia(.64) saturate(.87) brightness(.96);
- mask-image:radial-gradient(ellipse 48% 48% at 47% 45%,#000 54%,transparent 100%)
+ /* Nest the cave above the west coast, feathering rock into land and water. */
+ left:4%;width:12.6cqi;height:10.8cqi;bottom:calc(50% + 5.85cqi);
+ background-size:595% 493%;background-position:100% 0;
+ filter:hue-rotate(-26deg) saturate(.7) brightness(1.12);
+ mask-image:radial-gradient(ellipse 47% 47% at 52% 49%,#000 32%,#000b 57%,transparent 100%)
 }
 #actions .worldList139,dialog .sea138 .seaList138{display:flex;gap:6px;flex-wrap:wrap}
 dialog .sea138 .seaList138[hidden]{display:none}
@@ -2687,7 +2700,7 @@ dialog .sea138 .coast139 button:focus-visible span,#actions .worldChart139 butto
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.39.3</small></dialog>
+<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.39.4</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -3860,7 +3873,7 @@ function battle78(){
  const finishing=!s.tipsOff&&dragonFinish112()
  if(!finishing)$('notice').textContent+='\n'+txt78('counter')+' +'+(12+rankIndex())
  if(!s.guard&&!e.cover78&&e.lastCover78!==dragonStage()){
-  const el=option78(actions,'cover78',txt78('cover'),()=>{e.cover78=true;e.lastCover78=dragonStage()})
+  const el=option78(actions,'cover78',txt78('cover'),()=>{e.cover78=true;e.lastCover78=dragonStage();render();fx('cover78',0,0,0,true)})
   el.className=finishing||(!s.tipsOff&&preferShield112())?'wide':'wide on'
  }else if(e.cover78&&element()!==0)$('notice').textContent+='\n✓ '+txt78('cover')
 }
@@ -4719,16 +4732,39 @@ function scenic(){
  $('hud').style.setProperty('--health',s.h/max()*100+'%')
  $('hud').style.setProperty('--xp',s.l===15?'100%':Math.min(1,s.x/need())*100+'%')
 }
-function fx(k,harm,delta,coins){
- const fx=$('fx');fx.replaceChildren()
+// Keep the effect over the portrait, or the action area if scrolled past it.
+// Read bounds once per turn, leaving the sticky HUD and tactical hints clear.
+function fitCombat1394(layer){
+ const banner=$('banner').getBoundingClientRect?.()
+ if(!banner)return
+ const edge=document.querySelector('header').getBoundingClientRect().bottom
+ const area=banner.bottom-edge>=54?banner:actions.getBoundingClientRect()
+ const top=Math.max(edge,area.top),height=Math.min(160,area.bottom-top,window.innerHeight-top)
+ layer.dataset.cropped=area===banner&&height<145?'yes':'no'
+ Object.assign(layer.style,{top:top+'px',left:area.left+'px',width:area.width+'px',height:Math.max(0,height)+'px'})
+}
+function fx(k,harm,delta,coins,combat=false){
+ const layer=$(combat?'combatFx1394':'fx')
+ layer.replaceChildren()
  if(!animate())return
- if(harm>0||k==='shield'){
- let mark=document.createElement('i');mark.className=/^art[012]$/.test(k)?'school'+s.c:k==='fire'?'burst':k==='shield'?'ward':'slash';fx.append(mark)
+ function add(tag,style,text=''){
+  const el=document.createElement(tag)
+  el.className=style;el.textContent=text
+  el.onanimationend=()=>el.remove()
+  el.addEventListener?.('animationcancel',el.onanimationend)
+  layer.append(el)
  }
- for(let [v,style] of [[harm>0?'−'+harm:'','hit'],[delta?(delta>0?'+':'')+delta+' HP':'',delta>0?'heal':'wound'],[coins>0?'+'+coins+' ⬡':'','gain']]){
- if(!v)continue
- let f=document.createElement('b');f.className=style;f.textContent=v;fx.append(f)
+ if(combat){
+  fitCombat1394(layer)
+  if(/^art[012]$/.test(k))add('i','school'+k.at(-1))
+  else if(k==='attack')add('i','slash')
+  else if(k==='fire')add('i','burst')
+  else if(k==='shield'||k==='cover78')add('i','ward')
+  else if(k==='potion'&&delta>0)add('i','restore')
  }
+ if(harm>0)add('b','hit','−'+harm)
+ if(delta)add('b',delta>0?'heal':'wound',(delta>0?'+':'')+delta+' HP')
+ if(coins>0)add('b','gain','+'+coins+' ⬡')
 }
 const points=[[48,47],[18,46],[52,85],[52,14],[83,43]]
 function route(i,j){
@@ -5188,9 +5224,7 @@ function drawMap(){
  pins.push(a)
  a.style.setProperty('left',points[i][0]+'%');a.style.setProperty('top',points[i][1]+'%')
  a.innerHTML='<i></i><span><em>'+t('n'+i)+'</em>'+(!art&&i===s.zone?'● ':'')+capital138(i)+'</span>'
- if(now65()?.z===i)a.dataset.age65='yes'
  a.dataset.light62=i<s.beacons?'lit':'dim'
- if(s.k>=200&&(vow130(3)===i+1||vow130(8)||(watchMask130(8)&(1<<i))))a.innerHTML+='<strong class="watchStar130" aria-hidden="true">✦</strong>'
  a.setAttribute('aria-label',land138(i)+' · '+capital138(i)+' · '+text62(i<s.beacons?'lit':'dim')+(i===s.zone?' · '+t('here'):''))
  a.setAttribute('aria-pressed',String(i===target))
  a.onclick=()=>{
@@ -5210,26 +5244,28 @@ function drawMap(){
  const fare=freeRoad78()?words('Бесплатно','Безкоштовно','Free','Za darmo','Gratis'):'1 '+cost
  const hint=words('Ещё одно касание откроет провинции.','Торкнися ще раз, щоб відкрити провінції.','Tap again to see the provinces.','Dotknij ponownie, aby zobaczyć prowincje.','Erneut antippen, um die Provinzen zu öffnen.')
  info.setAttribute('aria-live','polite')
- info.innerHTML=(!have&&chosen?'<small class="notice139">'+t('noRoute')+'</small>':'')+
+ let summary=(!have&&chosen?'<small class="notice139">'+t('noRoute')+'</small>':'')+
   '<div class="line"><span>'+t('ticket')+' <b>'+s.tickets+'/'+ticketCap()+'</b></span><span>'+t('visited')+' <b>'+s.visited.length+'/5</b></span></div>'+
   (chosen?'':'<p>'+t('here')+' · '+capital138(s.zone)+'</p>')+
   '<small class="hint139">'+(target===null?t('choose'):hint)+'</small>'
- if(chosen)info.innerHTML+='<p class="reason139">'+mapReason(area)+'</p>'
- info.innerHTML+='<small class="weather139">'+text62(area<s.beacons?'lit':'dim')+' · '+skyText(area)+'</small>'+
+ if(chosen)summary+='<p class="reason139">'+mapReason(area)+'</p>'
+ summary+='<small class="weather139">'+text62(area<s.beacons?'lit':'dim')+' · '+skyText(area)+'</small>'+
   '<small>'+t('perk'+area)+'</small>'+(!chosen&&s.beacons<5?'<small>'+chapterAction()+'</small>':'')
- if((access64('events')||todayEvent())&&liveKind()===2&&!todayEvent()?.done&&s.dishes>=2)info.innerHTML+='<small>◆ '+t('live2')+' · '+marketName(fairCity())+' · −2 '+t('dishes')+'</small>'
- const region=chosen?target:s.zone
- info.innerHTML+='<small>'+t("trade")+" · "+hallName121(region)+" · "+service121(region)[1]+'</small>'
- if(age78())info.innerHTML+='<p>✦ '+eraName78()+' · '+city78(region)+'</p>'
- if(s.k>=200)info.innerHTML+=watchMap130(region)
- if(s.cities66[region].due)info.innerHTML+='<small>'+news66(region)+'</small>'
- if(s.cities66[region].n)info.innerHTML+='<small>'+place66(region)+'</small>'
- if(now65()?.z===region||policy65(region)||s.cities66[region].n)info.innerHTML+='<small>✦ '+local65(region)+'</small>'
+ if((access64('events')||todayEvent())&&liveKind()===2&&!todayEvent()?.done&&s.dishes>=2)summary+='<small>◆ '+t('live2')+' · '+marketName(fairCity())+' · −2 '+t('dishes')+'</small>'
+ const region=area,event=now65()
+ summary+='<small>'+t("trade")+" · "+hallName121(region)+" · "+service121(region)[1]+'</small>'
+ if(age78())summary+='<p>✦ '+eraName78()+' · '+city78(region)+'</p>'
+ if(s.k>=200)summary+=watchMap130(region)
+ if(s.cities66[region].due)summary+='<small>'+news66(region)+'</small>'
+ if(s.cities66[region].n)summary+='<small>'+place66(region)+'</small>'
+ if(event&&(!chosen||event.z===region))summary+='<small class="news1394">'+capital138(event.z)+' · '+words(...tales65[event.i])+'</small>'
+ if(event?.z===region||policy65(region)||s.cities66[region].n)summary+='<small>'+local65(region)+'</small>'
  const localInn=innAt(chosen?target:s.zone)
- if(localInn)info.innerHTML+='<small>'+t('innMine')+' · '+shortText(localInn.house,28).replaceAll('&','&amp;')+' · ★ '+localInn.tav+' · '+localInn.cash+' ⬡</small>'
- if(s.clanName&&s.fort)info.innerHTML+='<small>◆ '+territory(chosen?target:s.zone)+'</small>'
- if(hasPen(4))info.innerHTML+='<small>♞ '+mountName(0)+' · +1 '+t('ticket')+(hasPen(5)?' · '+mountName(1)+' +7 ⬡':s.rides<5?' · '+s.rides+'/5':'')+'</small>'
- if(s.load&&chosen&&target!==s.load.from)info.innerHTML+='<p>'+ui74('cargo')+' · '+t('crate'+s.load.from)+' · '+quote(s.load,target)+'</p>'
+ if(localInn)summary+='<small>'+t('innMine')+' · '+shortText(localInn.house,28).replaceAll('&','&amp;')+' · ★ '+localInn.tav+' · '+localInn.cash+' ⬡</small>'
+ if(s.clanName&&s.fort)summary+='<small>◆ '+territory(chosen?target:s.zone)+'</small>'
+ if(hasPen(4))summary+='<small>♞ '+mountName(0)+' · +1 '+t('ticket')+(hasPen(5)?' · '+mountName(1)+' +7 ⬡':s.rides<5?' · '+s.rides+'/5':'')+'</small>'
+ if(s.load&&chosen&&target!==s.load.from)summary+='<p>'+ui74('cargo')+' · '+t('crate'+s.load.from)+' · '+quote(s.load,target)+'</p>'
+ info.innerHTML=summary
  // Keep the original chart and route in their stable order for older navigation clients.
  box.append(info);box.append(tabs);actions.append(box)
  const panel=put65(box,'div','');panel.id='provinces138'
@@ -5248,6 +5284,7 @@ function drawMap(){
   return button
  })
  const back=$('back'),normalBack=back.onclick,backTitle=back.getAttribute?.('aria-label')
+ let factsRequested=false
  function switchMap(n,focus=false){
   layer139=n
   layers.forEach((node,i)=>{
@@ -5264,6 +5301,7 @@ function drawMap(){
   $('title').textContent=[words('За океаном','За океаном','Overseas','Za oceanem','Übersee'),homeName139(),land138(area)][n]
   $('over').textContent=n===0?homeName139()+' · '+capital138(s.zone):n===2?homeName139()+' · '+capital138(area):land138(s.zone)+' · '+capital138(s.zone)
   if(n===1){
+   if(!factsRequested){mapFacts139(info,area);factsRequested=true}
    delete back.dataset.city114
    back.onclick=normalBack
    if(backTitle)back.setAttribute('aria-label',backTitle)
@@ -5278,7 +5316,6 @@ function drawMap(){
   }
  }
  switchMap(layer139)
- mapFacts139(info,area)
  if((window.Roads||typeof portalEntry121==='function')&&!moving){
   const link=document.createElement('button')
   link.type='button';link.className='wide atlasLink121';link.dataset.city114='yes';link.dataset.id='realms121'
@@ -5403,8 +5440,9 @@ function backTo68(){
 function selectTab133(id){
  if(id&&id!=='lands')Array.from($('sections119').children).find(el=>el.dataset.show119===id)?.onclick()
 }
-function marketRow133(label,section='main'){
+function marketRow133(label,section){
  row('market',label)
+ if(!section)return
  const link=actions.lastChild,follow=link.onclick
  link.onclick=()=>{
   if(s.place==='market'||moving||s.e||s.dead||!Array.from(actions.children).includes(link))return
@@ -9517,6 +9555,7 @@ function cargo74(){
 function openCargo74(){
  pricesOpen=wagonOpen=false
  followPage('market')
+ if(s.place==='market')selectTab133('trade')
  document.querySelector('[data-cargo74]')?.scrollIntoView?.({block:'start'})
 }
 let tavern74='',office74='',innZone74=-1
@@ -10807,9 +10846,9 @@ bankInvalid130|Введи доступную целую сумму.|Введи �
 bankRoom130|Свободно в кошельке|Вільно в гаманці|Wallet space|Miejsce w sakiewce|Platz im Geldbeutel
 out|У ворот пахнет хвоей. Сторож советует сначала заглянуть в лес, а потом уже дразнить дракона.|Коло воріт пахне хвоєю. Вартовий радить спершу зазирнути до лісу, а вже потім дражнити дракона.|Pine scents the gate. The guard suggests trying the woods before teasing a dragon.|Przy bramie pachnie sosną. Strażnik radzi zacząć od lasu.|Es duftet nach Kiefern. Die Wache empfiehlt zuerst den Wald.
 ready|Пора к наставнику|Час до наставника|Visit your mentor|Czas do mistrza|Zum Meister
-rook|Грач|Грак|Rook|Gawron|Saatkrähe
-reed|Камыш|Очерет|Reed|Trzcina|Schilf
-ember|Искра|Іскра|Ember|Iskra|Funke
+rook|Радан|Радан|Radan|Radan|Radan
+reed|Эйра|Ейра|Eira|Eira|Eira
+ember|Велемир|Велемир|Velemir|Welemir|Velemir
 route|Куда дальше|Куди далі|Next step|Dalej|Nächster Schritt`.split('\n')){let [k,...v]=line.split('|');D[k]=v}
 s.tickets??=3;s.rate??=6;s.renown??=0;s.home??=0
 function capXP112(){
@@ -11584,14 +11623,20 @@ const harvest59=(z,d)=>roll59(d,z,z,191)%5-2
 const output59=(f,d)=>11+((f===0||f===2)?harvest59(f,d):roll59(d,f,f,213)%5-2)
 const need59=(f,z,d)=>6+roll59(d,f,z,440)%6+(z===fairCity(d)?3:0)
 const imports59=(f,z,d)=>5+roll59(d,f,z,923)%4
+// Keep two days per origin for the price comparison. Player deliveries and bonuses stay live.
+const rivalDays59=[[],[]]
 function rivals59(f,d){
+ const slot=rivalDays59[d&1],saved=slot[f]
+ if(saved&&saved.day===d)return saved.rival
  const house=roll59(d,f,f,709)%3
  let to=-1,best=-Infinity
  for(let z=0;z<5;z++)if(z!==f){
  const score=need59(f,z,d)-imports59(f,z,d)+(house===0&&wagonMinutes(f,z)===5?3:0)+(house===1&&z===fairCity(d)?4:0)+roll59(d,f,z,300)%3
  if(score>best){to=z;best=score}
  }
- return {to,qty:house===2?3:1+roll59(d,f,to,148)%2,house}
+ const rival=Object.freeze({to,qty:house===2?3:1+roll59(d,f,to,148)%2,house})
+ slot[f]={day:d,rival}
+ return rival
 }
 // A shipment affects today's stock in full and tomorrow's at half strength.
 function loadMarket59(){
@@ -11626,8 +11671,12 @@ const offerAt=(f,z,d=s.day)=>f===z?0:bid59(f,z,d,flow59(f,z,d)).price+freight()+
 function locked59(q){
  const {from:f,to:z,day:d,qty:n}=q
  if(q.v59===undefined)return q.cost===n*oldCost59(f,d)&&[0,7].some(b=>q.pay===n*(oldOffer59(f,z,d)+b))
- return q.v59===1&&[q.taken,q.supplied].every(k=>Number.isInteger(k)&&k>=0&&k<=8)&&
- q.cost===n*stock59(f,d,q.taken).cost&&[0,7].some(b=>q.pay===n*(bid59(f,z,d,q.supplied).price+b))
+ if(q.v59!==1||![q.taken,q.supplied].every(k=>Number.isInteger(k)&&k>=0&&k<=8)||
+    q.cost!==n*stock59(f,d,q.taken).cost||!Number.isSafeInteger(q.pay))return false
+ // Boots can be upgraded in transit. Keep the original per-crate bonus, never reprice the trip.
+ const bonus=q.pay/n-bid59(f,z,d,q.supplied).price
+ const boots=kitLevel180(2)
+ return [0,7].some(b=>bonus>=b&&bonus<=b+3*boots&&(bonus-b)%3===0)
 }
 const prices59=`
 title|Рыночные цены|Ринкові ціни|Market prices|Ceny rynkowe|Marktpreise
@@ -11665,9 +11714,14 @@ function pricesUI(){
  if(priceHere!==z){priceOrigin=s.load?.from??z;priceHere=z}
  const f=priceOrigin,card=document.createElement('details')
  root.hidden=false;root.append(card);card.className='taproom';card.open=pricesOpen
+ const best=topBuyer(f)
+ add('summary','⚖ '+ec59('title')+' · '+t('crate'+f)+' → '+marketName(best)+' '+offerAt(f,best)+' ⬡')
+ // Closed price boards only need their summary. Guard replays still enumerate every command.
+ if(pricesOpen||typeof HTMLDetailsElement==='undefined')fillPrices()
  card.ontoggle=()=>{
  if(root.firstChild!==card)return
  pricesOpen=card.open
+ if(pricesOpen&&card.children.length===1)fillPrices()
  if(pricesOpen){wagonOpen=false;const other=$('wagon58').firstChild;if(other)other.open=false}
  }
  function add(tag,msg){const b=document.createElement(tag);b.textContent=msg;card.append(b);return b}
@@ -11680,10 +11734,10 @@ function pricesUI(){
  render()
  }
  }
- const cost=costOfLoad(f),best=topBuyer(f),r=rivals59(f,d)
- add('summary','⚖ '+ec59('title')+' · '+t('crate'+f)+' → '+marketName(best)+' '+offerAt(f,best)+' ⬡')
+ function fillPrices(){
+ const {stock,cost}=stock59(f,d,flow59(f,f,d)),r=rivals59(f,d)
  button('Next',ec59('source')+' · '+marketName(f)+' · '+t('crate'+f)+' ↻',()=>{priceOrigin=(f+1)%5})
- add('strong',cv('cost')+' '+cost+' ⬡ '+trend59(cost-costOfLoad(f,d-1))+' · '+ec59('stock')+' '+stock59(f,d,flow59(f,f,d)).stock)
+ add('strong',cv('cost')+' '+cost+' ⬡ '+trend59(cost-costOfLoad(f,d-1))+' · '+ec59('stock')+' '+stock)
  add('small',ec59('made')+' '+output59(f,d)+([0,2].includes(f)?' · '+ec59('harvest')+' · '+harvestName59(f,d):''))
  add('p',ec59('guild')+' «'+ec59('house'+r.house)+'» → '+marketName(r.to)+' ×'+r.qty)
  add('small',ec59('rules'))
@@ -11704,10 +11758,14 @@ function pricesUI(){
  s.msg='reward';s.detail=t(key)+' −3 · +'+amount+' ⬡';practice(4)
  },!(s[key]>=n))
  }
+ }
 }
 function topBuyer(from,day=s.day){
- let best=0
- for(let i=1;i<5;i++)if(offerAt(from,i,day)>offerAt(from,best,day))best=i
+ let best=0,price=offerAt(from,0,day)
+ for(let i=1;i<5;i++){
+  const bid=offerAt(from,i,day)
+  if(bid>price){best=i;price=bid}
+ }
  return best
 }
 if(!cityId(s.inCity))s.inCity=s.home
@@ -11837,7 +11895,10 @@ function wagonUI(){
  if(s.wagonDay===d){add('p','✓ '+cv('tomorrow'));return}
  const level=s.wagonLevel,price=wagonPrice[level]
  add('small',cv('rule'))
- if(!level){add('p',t('crate'+z)+' · '+cv('cost')+' '+costOfLoad(z)+' ⬡ · '+t('crateNet')+' '+wagonNet(offerAt(z,topBuyer(z))-costOfLoad(z))+' → '+marketName(topBuyer(z)))}
+ if(!level){
+  const best=topBuyer(z),cost=costOfLoad(z)
+  add('p',t('crate'+z)+' · '+cv('cost')+' '+cost+' ⬡ · '+t('crateNet')+' '+wagonNet(offerAt(z,best)-cost)+' → '+marketName(best))
+ }
  if(reached64(gate64.wagon)&&level<3&&wagonTarget===-1)button('Buy',cv(level?'upgrade':'buy')+' · ×'+(level+1)+' · '+price+' ⬡',()=>{
  if(reached64(gate64.wagon)&&s.g>=price&&s.wagonLevel===level){s.g-=price;s.wagonLevel++;wagonQty=s.wagonLevel}
  },s.g<price)
@@ -11871,9 +11932,11 @@ function wagonUI(){
 }
 
 function cargoMarket(){
- const a=s.load,from=a?a.from:s.zone,day=s.day,here=s.zone,best=topBuyer(from)
- const cost=costOfLoad(from),travel=s.tickets||s.turns,bid=offerAt(from,here)
- if(!a&&(!access64('crateBuy')||!canMap()||s.boughtDay===day||s.g<cost||!travel))return
+ const a=s.load,from=a?a.from:s.zone,day=s.day,here=s.zone,travel=s.tickets||s.turns
+ if(!a&&(!access64('crateBuy')||!canMap()||s.boughtDay===day||!travel))return
+ const cost=a?a.cost:costOfLoad(from)
+ if(!a&&s.g<cost)return
+ const best=topBuyer(from),bid=offerAt(from,here)
  actions.insertAdjacentHTML('beforeend','<h3 data-cargo74="yes">'+(a?ui74('cargo'):ui74('goods'))+' · '+t('crate'+from)+'</h3>')
  function action(key,label,detail,run){
  const el=document.createElement('button')
@@ -13410,7 +13473,8 @@ function b(k,fn,disabled=false,extra=''){
  if(s.e)s.e.before=s.e.h
  if(journal.length>4)journal.length=4
 
- render();fx(k,enemy?Math.max(0,previous-Math.max(0,enemy.h)):0,s.h-old,s.g-oldGold);if(!!enemy!==!!s.e||wasDead!==s.dead)scrollTo(0,0)}
+ render();if(!!enemy!==!!s.e||wasDead!==s.dead)scrollTo(0,0)
+ fx(k,enemy?Math.max(0,previous-Math.max(0,enemy.h)):0,s.h-old,s.g-oldGold,!!enemy)}
  actions.append(el)
 }
 // Keep idle menus intact. Rebuild at a simulation deadline or a visible minute counter.
@@ -13516,7 +13580,9 @@ function updateFooter63(p,busy){
  }
 }
 function render(){
- if(moving)return;cycle130();render78++;$('fx').replaceChildren();const frameTime=Date.now();clock();settle66();clanDay();progressUI();const lang116=['ru','uk','en','pl','de'][+L.value]
+ if(moving)return;cycle130();render78++;$('fx').replaceChildren()
+ if($('combatFx1394').firstChild&&(!s.e||!animate()))$('combatFx1394').replaceChildren()
+ const frameTime=Date.now();clock();settle66();clanDay();progressUI();const lang116=['ru','uk','en','pl','de'][+L.value]
  if(document.documentElement.lang!==lang116)document.documentElement.lang=lang116
  const games=$('tabletop')
  if(games.open&&games.dataset.screen==='menu'&&(games.dataset.day!==String(s.day)||games.dataset.reserve!==String(s.turns)))tableMenu()
@@ -13597,8 +13663,8 @@ function render(){
   btn.dataset.cargo74='yes'
   btn.onclick=()=>{if(s.place==='trade'&&s.load&&Array.from(actions.children).includes(btn))openCargo74()}
  }
- const gear=!s.tipsOff&&firstGear169(),buyer=!gear&&awake62()&&!already62()
- marketRow133(gear||(buyer?text62('trade'):[t('potion'),t('weapon'),t('suit')].join(' · ')),buyer?'trade':'main')
+ const gear=!s.tipsOff&&firstGear169()
+ marketRow133(gear||[t('potion'),t('weapon'),t('suit')].join(' · '))
  row('forge',job113()||!s.jobs&&s.k<10?jobLabel113(job113()):s.jobs?t('work')+' × '+s.jobs+' · +'+workPay()+' ⬡':t('nextSun'))
  if(city114){
   row('bazaar114',en172('Торги гравців · Заявки · Аукціон','Orders · Player trading · Auction'),actions,en172('Біржа п’яти міст','Five cities exchange'))
@@ -14815,7 +14881,7 @@ if(typeof HTMLDetailsElement!=='undefined'&&$('sections119')){
    names.main=words('Покупки','Покупки','Shop','Zakupy','Einkauf')
    names.trade=words('Торговля в городах','Торгівля в містах','City trade','Handel w miastach','Stadthandel')
    if(!$('market59').hidden)top.push([$('market59'),'trade'])
-   if(entered&&(s.load||pricesOpen))selected='trade'
+   if(entered)selected='main'
   }else if(page==='caravans135'){
    names.main=cv('title')
    names.delivery=en172('Доставка ресурсів','Resource delivery')
@@ -15675,7 +15741,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.39.3',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.39.4',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -19623,6 +19689,8 @@ function online67(){
    const changed=data.stale||data.slow
    if(changed)data=await rpc('guard',{cmd:'',rev:0})
    if(turn!==epoch||!me||!data?.state||!data.view||!data.rev)throw Error('Онови стан героя.')
+   // Command capture bypasses b(). Play only this confirmed turn, never a refresh.
+   const action=was&&!changed&&!data.state.night126&&s.e&&/^actions\/(attack|fire|art[012]|shield|potion|cover78)\/0$/.exec(cmd)
    if(data.state.night126){
     const id=data.state.night126
     let report
@@ -19643,8 +19711,14 @@ function online67(){
    pin79.textContent=changed?'Стан оновлено · перевір дію':'✓ Героя збережено'
    if(morning126)status176('☾ Ранковий звіт · '+(morning126.night?.hits||0)+' боїв ›')
    if(was&&!cmd&&!via.length&&clanCache133)clanCache133.until=0
+   const before=s
    unpack79(data,!!was)
-   if(!was||prev!==s.place)scrollTo(0,0)
+   if(!was||prev!==s.place||!!before.e!==!!s.e)scrollTo(0,0)
+   if(action){
+    const won=!s.e&&['victory','ready','trained','rebirth','reward'].includes(s.msg)
+    const harm=before.e.h-(s.e?.h??(won?0:before.e.h))
+    fx(action[1],harm,s.h-before.h,s.g-before.g,true)
+   }
    if(data.create)character70(!was,!!was)
   }catch(e){
    if(!was)throw e

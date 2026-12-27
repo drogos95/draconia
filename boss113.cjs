@@ -88,7 +88,7 @@ check(function exams(){
 const step=Function(require('./online/guard/build.cjs').replace('export function','function')+';return step79')()
 const tap=(frame,cmd)=>step(structuredClone(frame),{cmd:'actions/'+cmd+'/0',confirmed:true})
 let frame=step(null,{cmd:''})
-Object.assign(frame.state,{k:150,l:1,x:178,h:450,zone:0,home:0,place:'yard',e:null})
+Object.assign(frame.state,{identityPending129:false,k:150,l:1,x:178,h:450,zone:0,home:0,place:'yard',e:null})
 assert.throws(()=>tap(frame,'exam113_3'),/invalid action/)
 frame=tap(frame,'exam113_4')
 assert.equal(frame.state.e.exam113,4)

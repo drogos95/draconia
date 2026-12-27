@@ -26,7 +26,10 @@ function detours(){
   assert.equal(s.place,'wild')
   tap('forge')
   assert.equal(s.place,'forge')
-  assert.equal(details('supplies114').open,false)
+  // The forge now links to gathering in the estate. Work stays first on this detour.
+  assert.equal(actions.firstChild,button('work'))
+  assert(button('estate'))
+  assert(!details('supplies114'))
   const pay=workPay()
   tap('work')
   assert.equal(s.g,1456+pay)
@@ -46,7 +49,7 @@ function detours(){
 }
 new Function('require',stub+'\n'+source+'\n;('+detours.toString()+')()')(require)
 let f=step(null,{cmd:''})
-Object.assign(f.state,{l:5,k:6,turns:0,h:50,g:1456,lunchDay:f.state.day,jobs:1,place:'wild',room:''})
+Object.assign(f.state,{identityPending129:false,l:5,k:6,turns:0,h:50,g:1456,lunchDay:f.state.day,jobs:1,place:'wild',room:''})
 const run=(id,confirmed=false)=>step(structuredClone(f),{cmd:'actions/'+id+'/0',confirmed})
 f=run('forge')
 assert.equal(f.view.trail.at(-1).place,'wild')
