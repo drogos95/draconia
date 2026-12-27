@@ -1,0 +1,32 @@
+name: Draconia mobile regression
+on:
+  push:
+    branches: ['qa/draconia-1.39.4']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      CHROMIUM_BIN: /usr/bin/google-chrome
+      DRACONIA_SCREENSHOTS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            assets
+      - run: python3 -m pip install playwright==1.55.0
+      - run: python3 polish1394-mobile.py
+      - if: always()
+        run: python3 map139-mobile.py
+      - if: always()
+        run: python3 terrain1394-mobile.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-test-heroes
+          path: /tmp/draconia-*.png
+          retention-days: 3
