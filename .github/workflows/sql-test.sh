@@ -35,7 +35,7 @@ for file in 0??_*.sql; do
   done
 done
 for file in *-test.cjs; do
-  [[  == account-test.cjs ]] && continue
+  [[ $file == account-test.cjs ]] && continue
   node "$file" > "$PGHOST/$file.sql"
   exercise "$PGHOST/$file.sql"
 done

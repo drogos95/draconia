@@ -42,13 +42,17 @@ body{background:var(--base140);color:#f6edd9}header,footer{background:color-mix(
 #fx b,#combatFx1394 b{font:700 24px Georgia;text-shadow:0 2px 4px #000,0 0 9px #000;animation:float 950ms both}
 #fx b{position:absolute;top:44%}
 #combatFx1394 b{grid-row:1;grid-column:1;z-index:1;white-space:nowrap;padding:2px 5px;border-radius:7px;background:#071616d6}
+/* When scrolling leaves only the bottom of the portrait, stay clear of its caption. */
+#combatFx1394[data-cropped=yes] b{align-self:start;margin-top:5px;animation-name:hit1394}
+#combatFx1394[data-cropped=yes] i{left:74%}
+@keyframes hit1394{0%{opacity:0;transform:translateY(7px)}16%,72%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-9px)}}
 #combatFx1394 .hit{grid-column:2;font-size:clamp(17px,6vw,24px);color:#fff5cb}
 #combatFx1394 .gain{grid-column:3;font-size:clamp(13px,4.4vw,17px)}
 .wound,.heal{left:6%;font-size:18px!important;color:#ff9680}.heal{color:#90ffcc}.gain{right:7%;color:var(--glint140)}
 #combatFx1394 i{position:absolute;top:48%;left:68%;animation:flare .5s both}
 #combatFx1394 i.restore{width:82px;height:82px;left:22%;border-radius:50%;background:radial-gradient(transparent 38%,#81ffd3 54%,transparent 68%)}
 #combatFx1394 i.ward{left:22%}
-.burst,.ward{width:105px;height:105px;border-radius:100%;background:radial-gradient(#fffde3,#ffb833 20%,#db461cd1 35%,transparent 68%);mix-blend-mode:screen}.ward{background:radial-gradient(#6dcafa1a 47%,#b0edff 60%,#4793ff 63%,transparent 70%)}#combatFx1394 i.slash{left:54%;width:54%;height:4px;background:#fff;box-shadow:0 0 12px 3px var(--glint140);border-radius:100%;animation:slash .4s both}
+.burst,.ward{width:105px;height:105px;border-radius:100%;background:radial-gradient(#fffde3,#ffb833 20%,#db461cd1 35%,transparent 68%);mix-blend-mode:screen}.ward{background:radial-gradient(#6dcafa1a 47%,#b0edff 60%,#4793ff 63%,transparent 70%)}#combatFx1394 i.slash{left:54%;width:54%;height:4px;background:#fff;box-shadow:0 0 12px 3px var(--glint140);border-radius:100%;animation:slash .48s both}
 @keyframes slash{0%{transform:translate(-80%,90%) rotate(-25deg) scaleX(0)}55%{opacity:1}100%{opacity:0;transform:translate(-40%,-70%) rotate(-25deg) scaleX(1)}}
 @keyframes flare{0%{transform:translate(-50%,-50%) scale(.1)}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
 @keyframes float{0%{transform:translateY(8px);opacity:0}20%,64%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
@@ -4734,8 +4738,9 @@ function fitCombat1394(layer){
  const banner=$('banner').getBoundingClientRect?.()
  if(!banner)return
  const edge=document.querySelector('header').getBoundingClientRect().bottom
- const area=banner.bottom-edge>=72?banner:actions.getBoundingClientRect()
+ const area=banner.bottom-edge>=54?banner:actions.getBoundingClientRect()
  const top=Math.max(edge,area.top),height=Math.min(160,area.bottom-top,window.innerHeight-top)
+ layer.dataset.cropped=area===banner&&height<145?'yes':'no'
  Object.assign(layer.style,{top:top+'px',left:area.left+'px',width:area.width+'px',height:Math.max(0,height)+'px'})
 }
 function fx(k,harm,delta,coins,combat=false){

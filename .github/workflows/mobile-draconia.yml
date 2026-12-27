@@ -17,20 +17,23 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            assets
+            /assets/
+            /game.html
+            /*.py
       - run: python3 -m pip install playwright==1.55.0
       - run: python3 polish1394-mobile.py
-      - if: always()
-        run: python3 map139-mobile.py
-      - if: always()
-        run: python3 terrain1394-mobile.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: mobile-test-heroes
           path: /tmp/draconia-*.png
           retention-days: 3
+      - if: always()
+        name: Additional mobile scenarios
+        run: |
+          printf "%s\n" *-mobile.py | grep -v '^polish1394-' | xargs -P 3 -n 1 python3
   postgres:
     runs-on: ubuntu-latest
     timeout-minutes: 6

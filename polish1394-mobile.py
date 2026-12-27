@@ -90,9 +90,10 @@ def exercise(browser, width, height):
         const a=el.getBoundingClientRect(),header=document.querySelector('header').getBoundingClientRect();
         return a.height>0&&a.top>=header.bottom-1&&a.bottom<=innerHeight+1&&getComputedStyle(el).position==='fixed'
     }""")
-    if os.environ.get('DRACONIA_SCREENSHOTS'):
-        page.screenshot(path=f'/tmp/draconia-combat-{width}.png')
     checks['fx survives render'] = page.evaluate("""()=>{render();return !!document.querySelector('#combatFx1394 i')}""")
+    if os.environ.get('DRACONIA_SCREENSHOTS'):
+        page.wait_for_timeout(145)  # Capture a visible frame of the attack.
+        page.screenshot(path=f'/tmp/draconia-combat-{width}.png')
     page.evaluate("motion=false;render()")
     checks['motion opt out'] = page.evaluate("!document.querySelector('#combatFx1394 i')")
     checks['no JS errors'] = not errors
