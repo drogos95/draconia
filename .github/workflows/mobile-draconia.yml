@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   browser:
+    if: "!contains(github.event.head_commit.message, '[sql only]')"
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -30,3 +31,17 @@ jobs:
           name: mobile-test-heroes
           path: /tmp/draconia-*.png
           retention-days: 3
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /online/
+            /.github/workflows/sql-test.sh
+            /game.html
+            /*.cjs
+      - run: bash .github/workflows/sql-test.sh
