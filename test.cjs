@@ -41,12 +41,15 @@ let spent=0,healed=0,days=0,duels=0,walks=0,hits=0,gearcount=0,minHP=1,banked=0
 function tap(k){const el=actions.children.find(a=>a.dataset.id===k);if(!el||el.disabled)throw Error([k,s.place,s.k,s.l,s.h,s.g,s.turns]);el.onclick()}
 function rest(){if(s.h<max()||s.m<3){openPage('tavern');tap('royal');healed++}}
 function combat(){let i=0;while(s.e){
+ if(modern141()&&!s.e.b&&!s.guard&&s.m&&s.e.h>strikeBase(false)&&
+   (windup141()||s.e.deep||validKind(s.e.rare)>=0||forecast115(false).hi>=s.h*.17))tap('shield')
  if(s.e.b){
   if(danger()&&actions.children.some(a=>a.dataset.id==='cover78'))tap('cover78')
-  if(s.h<max()*.7&&s.p&&s.h+25<=max())tap('potion')
+  if(s.h<max()*.7&&!potionBlocked130()&&s.h+25<=max())tap('potion')
+  if(!s.guard&&s.m&&!s.e.cover78&&!dragonFinish112()&&(adapted113()||danger()||s.h<max()*.6))tap('shield')
   if(s.e.crown78&&s.e.lastMagic&&s.m){tap('attack');hits++;assert(!s.dead);continue}
  }
- if(CHOSEN>=0&&artReady()){tap('art'+s.c);uses++}else tap(s.m?'fire':'attack');hits++;if(s.dead)throw Error("dead "+s.k);if(s.e)minHP=Math.min(s.h/max(),minHP);assert(++i<50)}}
+ if(CHOSEN>=0&&artReady()){tap('art'+s.c);uses++}else tap(s.m&&(s.e.style78!==0||s.e.struck)&&!(adapted113()&&s.e.lastMagic)?'fire':'attack');hits++;if(s.dead)throw Error('dead '+[CHOSEN,s.k,s.l,s.w,s.a,s.q]);if(s.e)minHP=Math.min(s.h/max(),minHP);assert(++i<50)}}
 function nextDay(){if(s.turns===0){now+=period;days++;render()}}
 openPage('tavern');assert(!actions.children.some(el=>el.dataset.id==='own'))
 for(let k=0;k<200;k++){
@@ -96,7 +99,11 @@ test(function fiveBeacons(){
  openPage('square');$('path62').children.find(e=>e.dataset.id==='saga').onclick();assert.equal(s.place,'tasks')
  function fight(id){
   openPage('wild');tap(id);assert(s.e)
-  while(s.e)tap(s.m?'fire':'attack')
+  while(s.e){
+   if(btn('cover78'))tap('cover78')
+   if(s.m&&!s.guard&&!s.e.cover78&&!finisher115()&&(windup141()||s.e.b))tap('shield')
+   tap(artReady()?'art'+s.c:s.m?'fire':'attack')
+  }
   assert(!s.dead)
  }
  s.h=1;openPage('tavern');tap('cheap');assert.equal(s.h,35)
@@ -564,7 +571,7 @@ test(function underworldTrial(){
 test(function dragonTrials(){
  motion=false;Math.random=()=>.5
  function fight(k){
-  Object.assign(s,{e:null,zone:4,place:'wild',l:15,k,h:500,w:3,a:1,m:3,c:0,r:0,guard:0,turns:2})
+  Object.assign(s,{e:null,dead:false,zone:4,place:'wild',l:15,k,h:1500,w:3,a:1,m:3,c:0,r:0,guard:0,turns:2})
   spawn(true);assert.equal(wyrm(),k%9);s.e.h=s.e.full=900
  }
  for(let lang=0;lang<5;lang++)for(let i=0;i<9;i++){

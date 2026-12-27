@@ -90,7 +90,7 @@ function playthrough() {
     const first = count.strikes
     while (s.e) {
       if (s.e.b && danger() && find('cover78')) tap('cover78')
-      if (s.e.b && s.h <= max() * 0.65 && s.p) tap('potion')
+      if (s.e.b && s.h <= max() * 0.65 && s.p && find('potion') && !find('potion').disabled) tap('potion')
       if (s.e.crown78 && s.e.lastMagic && s.m) tap('attack')
       else if (artReady()) tap('art' + s.c)
       else if (s.m && (s.e.style78 !== 0 || s.e.struck)) tap('fire')

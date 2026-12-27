@@ -27,10 +27,21 @@ function rest(){if(s.h<max()||s.m<3){openPage('tavern');tap('royal');stat.rest++
 function fight(){
  let n=0
  while(s.e){
-  if(s.e.b&&actions.children.some(a=>a.dataset.id==='cover78'))tap('cover78')
-  if(s.e.b&&s.h<=max()*.65&&s.p)tap('potion')
-  if(s.e.crown78&&s.e.lastMagic&&s.m)tap('attack')
-  else if(artReady()){tap('art'+s.c);stat.skills++}else tap(s.m?'fire':'attack')
+  // Use the same damage ranges as the combat panel. A guaranteed finisher
+  // or interrupt saves mana. Prepare before the retaliation, never flee.
+  let key=finisher115()
+  if(!key){
+   const moves=options141()
+   key=moves.find(move=>move.r.stops)?.key
+   if(!key){
+    if(s.e.b&&actions.children.some(a=>a.dataset.id==='cover78'))tap('cover78')
+    else if(!s.guard&&!s.e.cover78&&s.m&&moves.some(move=>move.r.hi>=s.h*.18))tap('shield')
+    if(s.h<=max()*.65&&!potionBlocked130())tap('potion')
+    key=finisher115()||(s.e.crown78&&s.e.lastMagic?'attack':artReady()?'art'+s.c:s.m?'fire':'attack')
+   }
+  }
+  tap(key)
+  if(key==='art'+s.c)stat.skills++
   if(s.dead||++n>50)throw Error('lost '+check())
   stat.attacks++
  }
@@ -50,8 +61,12 @@ for(let k=0;k<201;k++){
  while(s.l<15){
   if(pendingTalent()){openPage('hero');let options=optionsAt(s.c,s.talentPaths[s.c]);tap('talent'+options[0])}
   if(s.q>=5){openPage('tasks');tap('quest')}
-  if(s.a===0&&s.g>=20){openPage('market');tap('armor')}
-  if(!s.w&&s.g>=35){openPage('market');tap('shop')}
+  // Re-equip after rebirth instead of carrying tier I gear to level 15.
+  if(!s.a||!s.w){
+   openPage('market')
+   while(s.a<allowedTier()&&s.g>=20*(s.a+1)+35)tap('armor')
+   while(s.w<allowedTier()&&s.g>=25*(s.w+1)+10)tap('shop')
+  }
   rest()
   if(k===0&&s.l>=10&&s.beacons===3){
    trip(3);openPage('wild');tap('dungeon');fight();openPage('tasks');tap('claimLight');assert.equal(s.beacons,4);trip(0);rest();console.log('north',check())
@@ -63,6 +78,7 @@ for(let k=0;k<201;k++){
  rest();openPage('market')
  while(s.w<allowedTier()&&s.g>=25*(s.w+1))tap('shop')
  while(s.a<allowedTier()&&s.g>=20*(s.a+1))tap('armor')
+ while(s.p<3&&s.g>=effects65().price)tap('buyPotion')
  trip(4);openPage('wild');const charm=actions.children.flatMap(el=>el.children).find(el=>el.dataset.id==='charm78')
  if(charm)charm.onclick()
  const purse=s.g;tap('dragon')

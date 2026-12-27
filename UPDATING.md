@@ -14,6 +14,15 @@
 ```sh
 set -e
 node test.cjs
+node combat141-test.cjs
+node advice141-test.cjs
+node tactics115.cjs
+node balance131.cjs
+node crowns130.cjs
+node campaign78.cjs
+node playthrough112.cjs
+node playthrough122.cjs
+python3 combat141-mobile.py
 node combat1394-test.cjs
 node market1394-test.cjs
 node caravan-kit-test.cjs
@@ -32,6 +41,19 @@ python3 audit1395-mobile.py
 python3 map139-mobile.py
 python3 terrain1394-mobile.py
 ```
+
+## Перевірка балансу
+
+Симулятори працюють локально. Для порівняння використай файл попереднього підписаного випуску та однакові параметри. У першій таблиці порівнюй втрати в одному бою окремо від загибелі за п’ять боїв. У другій відступ не зараховується ані як загибель, ані як перемога.
+
+```sh
+OLD=releases/e3643898cd9af1cea7ce6ef6fdc34d34fa172d5ae4b3c94f8569e7f2d40c4765.html
+node wild-balance141.cjs --file="$OLD" --samples=96 --rebirth --late
+node wild-balance141.cjs --samples=96 --rebirth --late
+TRIALS=16 MODES=hint,stock,cycle node dragon-balance141.cjs "$OLD" game.html
+```
+
+Для 1.41.0 оновлюється модуль правил у `roads-guard`. Нових міграцій бази для бойового балансу немає.
 
 ## Збірка з кореня репозиторію
 

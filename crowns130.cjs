@@ -28,58 +28,85 @@ function run(scenario,initial){
 
 run(function audit(){
 
-const classesLbl=['warrior','mage','rogue'], allRaces=[0,1,2,3,4,5,9,18]
-const seed0=JSON.stringify(s),samples=40
+const allRaces=[0,1,2,3,4,5,9,18], initialHero=JSON.stringify(s), samples=40
 let seed=172
 Math.random=()=>((seed=seed*16807%2147483647)/2147483647)
-const hero=(i,k,c,l=15,gear=true)=>{
- s=JSON.parse(seed0);Object.assign(s,{k,c,l,peak:15,e:null,zone:l===15?4:0,place:'wild',turns:15,g:5000,h:1,dead:false,guard:0,m:3,r:i<6?i:i===9?1:0,lineage121:i<6?undefined:i})
- if(gear)s.w=s.a=allowedTier()
+// Leave combat, its recommendations and the real button handlers intact.
+// Freeze the four-hour refresh and omit the visual guide and duplicate previews.
+render=()=>{};fx=()=>{};clock=()=>{}
+guide115=()=>{};tell113=()=>{};response115=()=>{};shieldPreview141=()=>{}
+L.value='1';motion=false;art=false
+// In both runs the hero uses the best unlocked weapon and armour, three
+// learned talents and real, enabled recommendations. No account-wide boosts.
+function suggested(r,k,c,prepared,trial){
+ seed=123456+trial*56283
+ s=JSON.parse(initialHero)
+ Object.assign(s,{k,c,l:15,peak:15,e:null,zone:4,place:'wild',turns:15,g:5000,h:1,dead:false,
+  guard:0,m:3,p:prepared?3:0,r:r<6?r:r===9?1:0,lineage121:r<6?undefined:r,tipsOff:false})
+ s.w=s.a=allowedTier()
  s.talentPaths=[[0,3,7],[8,10,14],[16,18,23]]
  s.h=max()
- assert.equal(i,activeRace121())
-}
-render=()=>{};fx=()=>{}
-function suggested(i,k,c,charm=true){
- hero(i,k,c);s.p=0;s.tipsOff=false;if(charm)s.charm78=k
- spawn(true);const hp=s.h,e=s.e;let last=s.h,att=0;const order=[]
+ assert.equal(r,activeRace121())
+ if(prepared)s.charm78=k
+ spawn(true)
+ // Repack the sparse records once before forecast115 copies them for every choice.
+ s={...s,e:{...s.e}}
+ const enemy=s.e,order=[]
+ assert(enemy.b&&enemy.charm78===prepared)
+ assert.equal(!!enemy.crown78,k===199||sky122.some(row=>row[0]===k+1))
  while(s.e&&!s.dead&&order.length<85){
-  actions.replaceChildren();play();directions()
-  let b=actions.children.find(a=>a.dataset.suggest==='yes')
-  if(!b)throw Error('no hint')
-  last=s.h;order.push(b.dataset.id)
-  if(['fire','attack','art0','art1','art2'].includes(b.dataset.id))att++
-  b.onclick()
+  actions.replaceChildren();$('notice').textContent='';play();directions()
+  const suggestions=actions.children.filter(a=>a.dataset.suggest==='yes')
+  assert.equal(suggestions.length,1)
+  const button=suggestions[0]
+  assert(!button.disabled&&!button.hidden)
+  order.push(button.dataset.id)
+  if(button.dataset.id==='flee'){
+   assert(potionBlocked130())
+   assert(options141().every(move=>move.r.fatal))
+  }
+  button.onclick()
  }
- if(order.length>=85)throw Error('long '+JSON.stringify(order))
- assert.equal(s.k,k+Number(!s.dead))
- return {win:!s.dead,att,remain:!s.dead?last/hp:0,order}
+ assert(!s.e&&order.length<85,'unresolved fight '+order.join(' '))
+ const doses=order.filter(key=>key==='potion').length
+ assert(doses<=(prepared?3:0))
+ // Retreat is survival without a win, even if a subsequent action would
+ // otherwise have killed the hero. Only a rebirth may increment k.
+ const fled=order.at(-1)==='flee'
+ const won=enemy.h<=0
+ assert.equal(Number(fled)+Number(won)+Number(s.dead),1)
+ assert.equal(s.k,k+Number(won))
+ if(won)assert(s.l===1&&s.h>0&&s.msg==='rebirth')
+ if(fled)assert(!s.dead&&s.msg==='escaped'&&s.h>=1)
+ if(s.dead)assert(s.h===0&&s.msg==='dead')
+ return {outcome:won?'wins':fled?'escapes':'deaths',order,doses}
 }
-const all=[]
-for(const k of [499,999,849,199,0,200,998,249,299,399,599,679,749]){
- for(const i of k>=199?allRaces:[0,1,2]){
-  for(const c of [0,1,2]) {
-   const stats=[]
-   for(const charm of [true,false]){
-    seed=123456
-    let total=0,att=0,hp=0,clicks=0,first;
-    for(let j=0;j<samples;j++){
-     const b=suggested(i,k,c,charm)
-     total+=b.win;att+=b.att;hp+=b.remain;clicks+=b.order.length;if(!j)first=b.order.join(' ')
-    }
-    stats.push([total,+(att/samples).toFixed(2),+(hp*100/samples).toFixed(1),+(clicks/samples).toFixed(2),first])
+const totals=()=>({wins:0,escapes:0,deaths:0,doses:0})
+let fights=0
+const targets=[0,199,200,249,299,399,499,599,679,749,849,998,999]
+for(const k of targets){
+ const bare=totals(),ready=totals(),races=k===0?[0,1,2]:allRaces
+ const expected=races.length*3*samples
+ for(const r of races)for(const c of [0,1,2])for(let trial=0;trial<samples;trial++){
+  for(const prepared of [false,true]){
+   const result=suggested(r,k,c,prepared,trial)
+   const stats=prepared?ready:bare
+   stats[result.outcome]++;stats.doses+=result.doses;fights++
+   if(prepared&&result.outcome!=='wins'){
+    throw Error('Prepared boss '+(k+1)+' race '+r+' class '+c+' seed index '+trial+' '+result.outcome+' '+result.order.join(' '))
    }
-   all.push({k:k+1,i,c,stats})
   }
  }
- const set=all.filter(b=>b.k===k+1)
- const count=(trial,where)=>set.filter(where).reduce((n,b)=>n+b.stats[trial][0],0)
- const summary=[0,1,2].map(c=>count(1,b=>b.c===c))
- console.log('Boss',k+1, 'with charm',count(0,()=>true),'/',set.length*samples, 'no charm',summary.join('/'))
- if([999,499,849,199,0,200,998].includes(k)){
-  assert.equal(count(0,()=>true),set.length*samples)
-  if(k!==499)assert.equal(count(1,()=>true),set.length*samples)
-  else {assert.equal(summary[0],320);assert(summary[1]>=218&&summary[2]>=313)}
+ assert.equal(ready.wins,expected)
+ assert.equal(bare.wins+bare.escapes+bare.deaths,expected)
+ console.log('Boss',k+1,'prepared',ready.wins+'/'+expected,'potions used',ready.doses,
+  'no supplies',bare.wins,'wins',bare.escapes,'retreats',bare.deaths,'deaths')
+ if(k===0)assert.equal(bare.wins,expected)
+ if(k===199||sky122.some(row=>row[0]===k+1)){
+  assert(bare.wins<ready.wins,'supplies should matter against boss '+(k+1))
+  assert(bare.escapes>0,'the advisor must suggest retreat when no move can save the hero')
  }
+ if(k===499)assert(bare.wins<expected/2,'the 500th dragon should punish a supply-free fight')
 }
+console.log('PASS',fights,'full dragon encounters including the opening, rebirths and every sky crown')
 })
