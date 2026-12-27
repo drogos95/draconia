@@ -19,7 +19,7 @@ create function auth.uid() returns uuid language sql stable as $$ select coalesc
 create function auth.jwt() returns jsonb language sql stable as $$ select nullif(current_setting('request.jwt.claims',true),'')::jsonb $$;
 SQL
 cd online
-declare -A cases=([001]='test' [002]='market catalog' [003]=nickname [004]=chat [005]=social [007]=legend [008]=guard [009]=world [010]=realm [011]=saga [012]=age [013]=crown [019]=exchange113 [020]='trade more' [021]=legacy [022]=port [023]=art [024]=metrics [025]=raid [026]=profiles118 [038]=shadow131 [039]=clans132 [040]=clans134 [041]=presence136 [042]=estate137 [043]=atlas138 [044]=ocean138)
+declare -A cases=([002]=catalog [003]=nickname [008]=guard [009]=world [010]=realm [011]=saga [012]=age [019]=exchange113 [020]='trade more' [021]=legacy [022]=port [023]=art [024]=metrics [025]=raid [026]=profiles118 [038]=shadow131 [039]=clans132 [040]=clans134 [041]=presence136 [042]=estate137 [043]=atlas138 [044]='ocean138 test chat social market legend crown')
 failures=0
 exercise(){
   if run_sql -f "$1" > "$PGHOST/case.log" 2>&1; then echo "PASS $1"
@@ -35,6 +35,7 @@ for file in 0??_*.sql; do
   done
 done
 for file in *-test.cjs; do
+  [[  == account-test.cjs ]] && continue
   node "$file" > "$PGHOST/$file.sql"
   exercise "$PGHOST/$file.sql"
 done

@@ -44,4 +44,6 @@ jobs:
             /.github/workflows/sql-test.sh
             /game.html
             /*.cjs
-      - run: bash .github/workflows/sql-test.sh
+      - run: npm install --ignore-scripts --no-save @electric-sql/pglite@0.3.14 && node online/account-test.cjs
+      - if: always()
+        run: bash .github/workflows/sql-test.sh
