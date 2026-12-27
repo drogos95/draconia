@@ -1,4 +1,4 @@
-"""Exercise the eight profile controls, vector icons and set effects offline."""
+"""Exercise the eight profile controls, sprite icons and set effects offline."""
 from datetime import datetime, timezone
 import os
 from pathlib import Path
@@ -50,10 +50,10 @@ def exercise(browser, width, height, reduced):
     assert page.evaluate("""()=>{
       const holder=document.createElement('div')
       holder.innerHTML=Array.from({length:130},(_,id)=>icon140(id)).join('')
-      const ids=[...holder.querySelectorAll('[id]')].map(el=>el.id)
-      const icons=[...holder.children].map(el=>el.outerHTML.replace(/drj[0-9]+/g,'drj'))
-      return new Set(icons).size===130 && new Set(ids).size===ids.length && holder.children.length===130 &&
-        [...holder.children].every(el=>el.tagName==='svg'&&el.querySelector('path')) &&
+      const icons=[...holder.children]
+      return icons.length===130&&icons.every((el,id)=>el.matches('span.jewel140')&&
+        el.dataset.jewel142===String(id)&&el.getAttribute('aria-hidden')==='true')&&
+        new Set(icons.map(el=>el.style.backgroundPosition)).size===130&&
         !icon140(130)&&!icon140(-1)
     }""")
     for n in range(9):
@@ -62,7 +62,7 @@ def exercise(browser, width, height, reduced):
           s.jewels140={owned:ids,worn:Array.from({length:8},(_,i)=>ids[i]??-1)}
           initJewels140();render()
         }""", n)
-        assert page.locator('.profile .railSlot140 svg.jewel140').count() == n
+        assert page.locator('.profile .railSlot140 [data-jewel142]').count() == n
         facts = page.evaluate("""()=>{
           const stage=document.querySelector('.profile .stage72'),fx=stage.querySelector('.regaliaFx140')
           return [+stage.dataset.jewels140||0,!!fx,!!fx?.querySelector('i'),!!fx?.querySelector('svg'),
@@ -106,7 +106,7 @@ def exercise(browser, width, height, reduced):
     assert not page.evaluate("document.querySelector('.regaliaFx140').getAnimations({subtree:true}).length")
     for lang in range(5):
         page.evaluate('lang=>{L.value=lang; art=false; render()}',lang)
-        assert slots.count()==8 and slots.locator('svg').count()==0
+        assert slots.count()==8 and slots.locator('svg,.jewel140').count()==0
         assert all(text.strip() for text in slots.all_inner_texts())
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     page.locator('.profile [data-jewel-slot140="7"]').tap()

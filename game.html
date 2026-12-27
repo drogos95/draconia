@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.41.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.42.0</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2691,7 +2691,7 @@ dialog .sea138 .coast139 button:focus-visible span,#actions .worldChart139 butto
 
 /* Jewelry sits in the existing portrait margins. The controls never pan
    with the atmospheric effects, even during animations or on small screens. */
-svg.jewel140{display:inline-block;vertical-align:middle;flex:none;pointer-events:none}
+
 #main64 #actions .profile .stage72 .slot180.railSlot140{
  --sz180:clamp(44px,13cqw,52px);--rim140:var(--edge140);
  top:calc(50% + (var(--pos180) - 1.5) * (var(--sz180) + 6px) - var(--sz180) / 2);
@@ -2755,7 +2755,8 @@ svg.jewel140{display:inline-block;vertical-align:middle;flex:none;pointer-events
  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;min-width:0;
  border-radius:12px;border:1px solid #baa0675c;background:linear-gradient(110deg,#21382f,#0d201e 70%);padding:9px 11px;color:#ffe6ae
 }
-#main64 #actions .linkJ140>span:nth-child(2),#vault140 .tileJ140>span:nth-child(2),#vault140 .focusJ140>div{flex:1;min-width:0;overflow-wrap:anywhere}
+#main64 #actions .linkJ140>span:nth-child(2),#vault140 .tileJ140>span:nth-child(2),#vault140 .focusJ140 h3{text-transform:none;letter-spacing:normal;text-wrap:balance;font-size:clamp(17px,5.3vw,19px)}
+#vault140 .focusJ140>div{flex:1;min-width:0;overflow-wrap:anywhere}
 #main64 #actions .linkJ140 b,#vault140 .tileJ140 b{font:600 17px/1.18 Georgia,serif}
 #main64 #actions .linkJ140 small,#vault140 small{display:block;font:400 13px/1.4 system-ui;color:#c7d6c9;margin:3px 0 0;overflow-wrap:anywhere}
 .gemJ140{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;background:radial-gradient(closest-side,#152824,#071411);box-shadow:0 0 0 1px #a38e5750,inset 0 0 7px #0006;border-radius:50%}
@@ -2767,8 +2768,8 @@ svg.jewel140{display:inline-block;vertical-align:middle;flex:none;pointer-events
 #vault140 header,#vault140 nav,#vault140 .rowJ140{display:flex;align-items:center;gap:6px;position:static;flex:none}
 #vault140 header{background:linear-gradient(105deg,#7c5b272b,transparent);padding:8px 10px 5px 14px}
 #vault140 header h2{font:600 clamp(18px,5vw,23px)/1.1 Georgia,serif;margin:0 auto 0 0;color:#f9deb1;letter-spacing:0}
-#vault140 header button{font-size:24px;min-width:42px;padding:0;background:transparent;border:none}
-#vault140 :is(button,select){appearance:none;cursor:pointer;font:600 14px/1.2 system-ui;color:#f4e4c2;border:1px solid #927e565e;min-width:0;max-width:100%;min-height:43px;padding:8px;border-radius:9px;background:#23382f;overflow-wrap:anywhere;white-space:normal;box-sizing:border-box}
+#vault140 header button{font-size:24px;min-width:44px;padding:0;background:transparent;border:none}
+#vault140 :is(button,select){appearance:none;cursor:pointer;font:600 14px/1.2 system-ui;color:#f4e4c2;border:1px solid #927e565e;min-width:0;max-width:100%;min-height:44px;padding:8px;border-radius:9px;background:#23382f;overflow-wrap:anywhere;white-space:normal;box-sizing:border-box}
 #vault140 nav{padding:0 9px 7px;border-bottom:1px solid #9c8a613b;gap:3px;flex-wrap:nowrap;background:transparent}
 #vault140 nav button{flex:auto;padding:6px 3px;font-size:clamp(11px,3.3vw,14px);font-weight:560;background:transparent;border-color:transparent}
 #vault140 button:is([aria-pressed=true],[data-op=wear],[data-op=buy],[data-op=outfit],[data-op=deal],[data-op=make]){background:#70563154;color:#ffdfa2;border-color:#ddb46d9c}
@@ -2866,6 +2867,45 @@ body:has(#vault140[open]){overflow:hidden}
 }
 
 #notice.duel .exposed141{margin-top:4px;color:#ffbc87;font:600 13px/1.35 system-ui;white-space:normal;overflow-wrap:anywhere}
+/* Content-addressed 12 × 12 atlas, including independent dungeon keepsakes. */
+.jewel140[data-jewel142]{
+ display:inline-block;vertical-align:middle;flex:none;pointer-events:none;
+ width:40px;height:40px;background-image:url("@@b5bd9bb97dd8124eedb3b252d11901d7c276c56c3cae6e7032f602eab51f9910.webp@@");background-size:1200% 1200%;
+ background-repeat:no-repeat;border-radius:7px
+}
+.gemJ140:has(.jewel140){padding:0;background:#050b10}
+.gemJ140>.jewel140[data-jewel142]{display:block;width:100%;height:100%;border-radius:inherit}
+#main64 #actions .profile .stage72 .railSlot140 .jewel140[data-jewel142]{display:block;width:91%;height:91%;padding:0;max-width:none;border-radius:18%}
+#main64 #actions .seal142{display:grid;place-items:center;width:38px;height:38px;border:1px solid #eec98780;
+ background:radial-gradient(#536448,#0f2724 72%);box-shadow:inset 0 0 0 3px #10201e,0 0 0 1px #bc9c5440;
+ border-radius:50%;font:30px Georgia;color:#ffdf90;flex:none}
+#vault140 .filters142{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#vault140 .filters142 button{font:580 clamp(12px,3.3vw,14px)/1.25 system-ui;padding:6px 3px;overflow-wrap:anywhere}
+#vault140 #vaultTitle140{overflow-wrap:anywhere;min-width:0}
+#vault140 header small{max-width:43%;text-align:right}
+#vault140 button[hidden]{display:none!important}
+#vault140 button[data-confirm142],#vault140 .verify142 [data-op]{color:#ffe3a6;border-color:#cdab6b88;background:linear-gradient(#67502e73,#3a301f83)}
+#vault140 :is(.verify142,.lab142){display:grid;box-sizing:border-box;min-width:0;width:100%;flex-basis:100%;gap:8px;padding:10px;border:1px solid #ae9b6a66;border-radius:11px;background:#081714}
+#vault140 .verify142{border-color:#d9b264;background:#1f281e}
+#vault140 :is(.lab142,.verify142)>b{color:#ffdfa2;font:600 17px Georgia}
+#vault140 .lab142>small,#vault140 .verify142 small{margin:0;line-height:1.4}
+#vault140 input.field142{background:#071312;color:#f7e3b8;font:16px/1.3 system-ui;width:100%;border:1px solid #b39a637a;box-sizing:border-box;min-width:0;min-height:44px;border-radius:9px;padding:9px 10px}
+#vault140 input.field142:focus{outline:2px solid #d9b56e;outline-offset:-1px}
+#vault140 .amu142{display:flex;align-items:center;gap:10px}
+#vault140 .amu142 div{flex:1;min-width:0}
+#vault140 .focusJ140 .gemJ140{width:clamp(80px,24vw,112px);height:clamp(80px,24vw,112px);border-radius:10px;box-shadow:0 0 0 1px currentColor,0 3px 7px #0008}
+#vault140 .slotsJ140 .gemJ140:has(.jewel140){width:42px;height:42px}
+#vault140 .pageJ140 .label142{font:600 15px/1.3 Georgia;color:#f2d494}
+#vault140 .tileJ140 .gemJ140{width:48px;height:48px}
+#vault140 .rowJ140 button,#vault140 .pageJ140 .tileJ140{overflow-wrap:anywhere;white-space:normal}
+#vault140 .matches142{display:flex;flex-direction:column;gap:8px}
+#vault140 .matches142 [data-item]{flex-shrink:0}
+#vault140 .slotsJ140 small{word-break:normal;overflow-wrap:anywhere}
+#vault140 .overview142{display:grid;gap:4px;text-align:left}
+#vault140 .overview142 b{font-family:Georgia;color:#ffdda3}
+#vault140 .gemJ140:has(.jewel140){border-radius:9px;overflow:hidden}
+#vault140 .filters142 button{min-height:44px}
+#vault140 .overview142:empty{display:none}
 </style>
 
 <svg id="silhouettes125" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -2877,7 +2917,7 @@ body:has(#vault140[open]){overflow:hidden}
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.41.0</small></dialog>
+<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.42.0</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -2933,7 +2973,6 @@ function commands79(only){
 }
 function unpack79(data,keepTabs=true){
  const v=data.view
- if(s.place==='market'&&data.state.place==='bag'&&v.trail.at(-1)?.accessories127)opened116.set('gear',true)
  s=data.state
  normalizeLineage121()
  initJewels140()
@@ -3055,7 +3094,7 @@ function catalogText140(id,offset){
 Замёрзший выдох|Замерзлий видих|Frozen Breath|Zamarznięty oddech|Gefrorener Atem|Лада узнала в нём своё имя.|Лада впізнала в ньому своє ім’я.|Lada heard her name in it.|Łada usłyszała w nim swoje imię.|Lada hörte ihren Namen darin.
 Перстень белой метели|Перстень білої хуртовини|Whiteout Ring|Pierścień zamieci|Schneesturmring|Внутри хрусталя идёт снег.|Усередині кришталю падає сніг.|Snow falls inside the crystal.|W krysztale pada śnieg.|Im Kristall fällt Schnee.
 Синий лёд|Синя крига|Blue Ice|Błękitny lód|Blaues Eis|В глубине видна затонувшая лестница.|У глибині видно затоплені сходи.|A sunken staircase lies far below.|W głębi widać zatopione schody.|In der Tiefe liegt eine versunkene Treppe.
-Снежная рысь|Снігова рись|Snow Lynx|Śnieżny ryś|Schneeluchs|Следы ведут с застёжки на плащ.|Сліди ведуть із застібки на плащ.|Paw prints lead from clasp to cloak.|Ślady łap schodzą z zapięcia na płaszcz.|Pfotenabdrücke führen von der Spange auf den Mantel.
+Снежная рысь|Снігова рись|Snow Lynx|Śnieżny ryś|Schneeluchs|На серебре застыл след мягкой лапы.|На сріблі застиг слід м’якої лапи.|A soft paw left its mark in the silver.|Na srebrze zastygł ślad miękkiej łapy.|Eine weiche Pfote hinterließ ihre Spur im Silber.
 Обруч ледохода|Обруч льодоходу|Icebreak Cuff|Obręcz kry|Reif des Eisgangs|У реки он тихо трещит.|Біля річки тихенько потріскує.|It crackles beside a river.|Nad rzeką cicho trzeszczy.|Am Fluss knistert er leise.
 Память о лете|Згадка про літо|Memory of Summer|Wspomnienie lata|Erinnerung an den Sommer|Вечная мерзлота сберегла землянику.|Вічна мерзлота вберегла суницю.|The frost preserved a wild strawberry.|Mróz zachował leśną poziomkę.|Der Frost bewahrte eine Walderdbeere.
 Угольное сердце|Вугільне серце|Coalheart|Węglowe serce|Kohleherz|К утру под пеплом слышен стук.|Під ранок з-під попелу чути стукіт.|By morning a beat stirs in the ash.|O poranku spod popiołu słychać bicie.|Morgens pocht es unter der Asche.
@@ -3089,7 +3128,7 @@ function catalogText140(id,offset){
 Обет бессмертных|Обітниця безсмертних|Vow of the Immortals|Ślub nieśmiertelnych|Gelübde der Unsterblichen|Они поклялись помнить имена смертных.|Вони присяглися пам’ятати імена смертних.|They swore to remember mortal names.|Przysięgli pamiętać imiona śmiertelników.|Sie schworen, die Namen der Sterblichen zu bewahren.
 Крылья небесной зари|Крила небесної зорі|Wings of Daybreak|Skrzydła jutrzenki|Flügel des Morgensterns|Между перьями просыпаются облака.|Поміж пір’ям прокидаються хмари.|Clouds stir among the feathers.|Między piórami budzą się chmury.|Zwischen den Federn erwachen Wolken.
 Браслет семи небес|Браслет семи небес|Bangle of Seven Heavens|Bransoleta siedmiu niebios|Reif der sieben Himmel|Седьмое звено видит только ребёнок.|Сьому ланку бачить лише дитина.|Only a child can see the seventh link.|Tylko dziecko widzi siódme ogniwo.|Nur ein Kind sieht das siebte Glied.
-Порог вечности|Поріг вічності|Threshold of Eternity|Próg wieczności|Schwelle der Ewigkeit|У самой двери стоят твои старые сапоги.|Біля самих дверей стоять твої старі чоботи.|Your old boots wait by the door.|Przy drzwiach stoją twoje stare buty.|Deine alten Stiefel warten vor der Tür.
+Узел вечности|Вузол вічності|Knot of Eternity|Węzeł wieczności|Knoten der Ewigkeit|Сколько ни веди пальцем по золотой нити, конца не найти.|Скільки не веди пальцем по золотій нитці, кінця не знайдеш.|Trace the gold thread with your finger. You will never find its end.|Przesuń palcem po złotej nici. Nie znajdziesz jej końca.|Fahre mit dem Finger über den Goldfaden. Du wirst sein Ende nie finden.
 Амулет стража|Амулет вартового|Guard’s Amulet|Amulet strażnika|Amulett der Wache|Кусочек старого пояса держит застёжку.|Шматочок старого пояса тримає застібку.|An old belt tab holds the clasp together.|Sprzączkę trzyma skrawek starego pasa.|Ein alter Gürtelrest hält den Verschluss.
 Браслет кузнеца|Браслет коваля|Smith’s Bracelet|Bransoleta kowala|Schmiedearmreif|Под пряжкой остался шов от рукавицы.|Під пряжкою лишився шов від рукавиці.|A seam from the old glove lies under the buckle.|Pod klamrą został szew rękawicy.|Unter der Schnalle sitzt noch die Naht des Handschuhs.
 Талисман гонца|Талісман гінця|Courier’s Talisman|Talizman gońca|Talisman des Boten|Вшит в шнурок от дорожного сапога.|Ушитий у шнурок від дорожнього чобота.|Stitched into the lace of a travelling boot.|Wszyty w sznurowadło podróżnego buta.|In den Schnürsenkel eines Reisestiefels eingenäht.
@@ -3123,7 +3162,7 @@ function catalogText140(id,offset){
 Перстень Повелителя времени|Перстень Володаря часу|Ring of the Lord of Time|Pierścień Władcy Czasu|Ring des Herrn der Zeit|На внутренней стороне уже есть след от твоего пальца.|З внутрішнього боку вже є слід твого пальця.|Your fingerprint is already on the inner band.|Od środka widać już odcisk twojego palca.|Innen ist schon dein Fingerabdruck zu sehen.
 Сердце Праматери драконов|Серце Праматері драконів|Heart of the Mother of Dragons|Serce Pramatki Smoków|Herz der Drachenurmutter|Когда оно бьётся, драконы во сне сворачиваются в клубок.|Коли воно б’ється, дракони уві сні згортаються клубочком.|At each beat, sleeping dragons curl up tight.|Z każdym uderzeniem śpiące smoki zwijają się w kłębek.|Bei jedem Schlag rollen sich schlafende Drachen zusammen.
 Око последней звезды|Око останньої зорі|Eye of the Last Star|Oko ostatniej gwiazdy|Auge des letzten Sterns|Оно видело небо до того, как там появились звёзды.|Воно бачило небо ще до того, як там з’явилися зорі.|It saw the sky before the stars appeared.|Widziało niebo, zanim pojawiły się gwiazdy.|Es sah den Himmel, bevor die Sterne erschienen.
-Плащ Забытого бога|Плащ Забутого бога|Cloak of the Forgotten God|Płaszcz Zapomnianego Boga|Mantel des vergessenen Gottes|Все забыли его имя. В кармане остался рисунок с подписью «Папе».|Усі забули його ім’я. У кишені залишився малюнок із підписом «Татові».|His name is lost. A child’s drawing in the pocket reads “For Dad”.|Wszyscy zapomnieli jego imię. W kieszeni został rysunek z napisem „Dla taty”.|Sein Name ist vergessen. In der Tasche liegt ein Kinderbild mit der Aufschrift „Für Papa“.
+Медальон Забытого бога|Медальйон Забутого бога|Medallion of the Forgotten God|Medalion Zapomnianego Boga|Medaillon des vergessenen Gottes|Его имя стёрлось. На обороте детской рукой выведено «Папе».|Його ім’я стерлося. На звороті дитячою рукою виведено «Татові».|His name has worn away. A child engraved “For Dad” on the back.|Jego imię się zatarło. Na odwrocie dziecięca ręka wyryła „Dla taty”.|Sein Name ist verblasst. Auf der Rückseite steht in Kinderschrift „Für Papa“.
 Стража Валории|Варта Валорії|Guard of Valoria|Straż Walorii|Wache von Valoria
 Следопыт|Слідопит|Pathfinder|Tropiciel|Fährtenleser
 Морской волк|Морський вовк|Sea Wolf|Wilk morski|Seewolf
@@ -3317,20 +3356,82 @@ function jewelGate140(id){
 }
 const makeCost140=id=>4*shards140(id)
 const jewelPlaces140=['bag','hero','market','forge','tavern']
+function workshopOpen142(){
+ return Number.isSafeInteger(s.smith)&&s.smith>=5&&access64('starShop')
+}
 function canOpen140(){
- return !s.e&&!s.dead&&!s.room&&!moving&&!s.night126&&jewelPlaces140.includes(s.place)
+ const room=!s.room||s.place==='forge'&&s.room==='starShop'&&workshopOpen142()
+ return room&&!s.e&&!s.dead&&!moving&&!s.night126&&!editor79&&jewelPlaces140.includes(s.place)
+}
+function enough142(cost){
+ return starStock().every(Number.isSafeInteger)&&starReady(cost)
+}
+function payStar142(cost){
+ // Ingots are derived from smith XP, city orders and s.made. Do not spend them twice.
+ s.shards-=cost[1];s.scales-=cost[2];s.g-=cost[3]
+}
+function canStar142(op,id){
+ if(!canOpen140()||!Number.isInteger(id)||id<96||id>98||!workshopOpen142())return false
+ if(!Number.isInteger(s.made)||s.made<0||s.made>3||!Number.isSafeInteger(s.orders)||s.orders<0)return false
+ if(!Number.isInteger(s.runes)||s.runes<0||s.runes>=(1<<s.made))return false
+ const i=id-96
+ if(op==='forge')return s.made===i&&starOpen(i)&&enough142(starCosts[i])
+ if(i>=s.made)return false
+ return op==='name'||op==='rune'&&!hasRune(i)&&enough142(runeCost112(i))
+}
+function refineCost142(id){
+ if(!Number.isInteger(id)||!starter140(id))return null
+ const q=s.loot?.[linked183(id-96)]
+ return Number.isInteger(q)&&q>0&&q<4?[0,q*2,q===3?1:0,35*q*q]:null
+}
+function canRefine142(id){
+ const cost=refineCost142(id)
+ return !!cost&&canOpen140()&&access64('temper')&&enough142(cost)
 }
 // Only the current save supplies ownership, costs, level, location and currency.
 function actJewel140(command){
- const match=/^jewel140\/(wear|off|raise|buy|dust|make|deal|outfit)\/(0|[1-9]\d{0,2})\/(\d{1,13})\/(\d{1,10})$/.exec(command)
- if(!match||!canOpen140())return false
- const [,op,raw,serial,stamp]=match,id=Number(raw)
- if(id>=120||Number(serial)!==(s.jewels140?.rev||0))return false
+ if(typeof command!=='string'||command.length>120||!canOpen140())return false
+ const match=/^jewel140\/(wear|off|raise|buy|dust|make|deal|outfit|forge|rune|name|refine|amuon|amuoff)\/(0|[1-9]\d{0,2})\/(0|[1-9]\d{0,12})\/(0|[1-9]\d{0,9})(?:\/(.*))?$/u.exec(command)
+ if(!match)return false
+ const [,op,raw,serial,stamp,label]=match,id=Number(raw),rev=Number(serial)
+ if(id>=120||rev!==(s.jewels140?.rev??0)||rev>=1e12||(op==='name')!==(label!==undefined))return false
+ if(op==='name'&&(label!==shortText(label,28)||/[\ud800-\udfff]/u.test(label)))return false
  clock()
- if(!canOpen140()||s.day!==Number(stamp))return false
+ if(!canOpen140()||s.day!==Number(stamp)||rev!==(s.jewels140?.rev??0))return false
+ if(!Number.isInteger(s.zone)||s.zone<0||s.zone>=5||!Number.isSafeInteger(s.k)||s.k<0)return false
  const has=own140(id),slot=id%8,active=equipped140(slot)===id,awake=s.k>=gate140(id)
- let price=0,old=max()
- if(op==='wear'||op==='off'){
+ const old=max()
+ let price=0,detail=''
+ if(op==='amuon'||op==='amuoff'){
+  if(id>4||!Number.isSafeInteger(s.vaultWins?.[id])||!amuTier(id)||(s.amulet===id)===(op==='amuon'))return false
+  s.amulet=op==='amuon'?id:-1
+  detail=t('amu'+id)+' · '+t(op==='amuon'?'equipItem':'unequip')
+ }else if(op==='refine'){
+  if(!canRefine142(id))return false
+  const i=linked183(id-96)
+  payStar142(refineCost142(id))
+  s.loot[i]++
+  detail=target184(i)+' · '+relicStat183(i)
+ }else if(op==='forge'||op==='rune'||op==='name'){
+  if(!canStar142(op,id))return false
+  const i=id-96
+  if(op==='forge'){
+   payStar142(starCosts[i])
+   s.made++;wearStarter140(i)
+   if(!i&&forged140(0))s.h=Math.min(max(),s.h+8)
+   detail=starTitle(i)+' · '+t('starRank'+i)
+  }else if(op==='rune'){
+   payStar142(runeCost112(i))
+   s.runes|=1<<i
+   detail=t('star'+i)+' · ✦ '+t('starFx'+i)
+  }else{
+   const key='craft'+i
+   if(label===shortText(s[key],28))return false
+   if(label)s[key]=label
+   else delete s[key]
+   detail=starTitle(i)
+  }
+ }else if(op==='wear'||op==='off'){
   if(!has||!awake||active===(op==='wear'))return false
   jewels140().worn[slot]=active?-1:id
  }else if(op==='outfit'){
@@ -3355,17 +3456,18 @@ function actJewel140(command){
   if(!--j.copies[id])delete j.copies[id]
   j.dust+=shards140(id)
  }else if(op==='make'){
-  if(has||!awake||id>=96&&id<104||id===106||s.place!=='forge'||(s.jewels140?.dust||0)<makeCost140(id))return false
+  if(has||!awake||id>=96&&id<104||id===106||!Number.isSafeInteger(s.jewels140?.dust)||s.jewels140.dust<makeCost140(id))return false
   jewels140().dust-=makeCost140(id);jewels140().owned.push(id)
  }else if(op==='deal'){
-  if(s.place!=='tavern'||id!==merchant140()||s.jewels140?.merchant===s.day||!Number.isSafeInteger(s.g)||s.g<merchantCost140())return false
+  if(id!==merchant140()||s.jewels140?.merchant===s.day||!Number.isSafeInteger(s.g)||s.g<merchantCost140())return false
   price=merchantCost140();s.g-=price;jewels140().merchant=s.day
   s.detail='';award140(id)
  }
- const j=jewels140();j.rev++
+ // Some shared helpers also invalidate item caches. Commit one revision per action.
+ const j=jewels140();j.rev=rev+1
  if(has&&op==='raise'||op==='buy')s.h+=Math.max(0,max()-old)
  s.h=Math.min(s.h,max())
- s.msg='reward';s.detail=(op==='outfit'?setName140(id>>3):name140(id))+(price?' · −'+price+' ⬡':'')
+ s.msg='reward';s.detail=detail||(op==='outfit'?setName140(id>>3):name140(id))+(price?' · −'+price+' ⬡':'')
  return true
 }
 
@@ -3391,33 +3493,23 @@ function kitQuote180(i,n=kitLevel180(i)){
 }
 function kitIcon180(i){return typeof icon140==='function'?icon140(96+i):''}
 function prompt182(id,question){
- const match=id.match(/kit180_(?:market|bag)_(\d)_(\d)_/)
- const i=match?Number(match[1]):-1
  return new Promise(resolve=>{
   const box=document.createElement('dialog')
   box.id='purchase182';box.setAttribute('aria-labelledby','name182')
   document.body.append(box)
   const [name,...lines]=question.split('\n')
-  if(i>=0&&art)put65(box,'div','').innerHTML=kitIcon180(i)
   const title=put65(box,'h3',name);title.id='name182'
   for(const text of lines)put65(box,'p',text)
-  if(i>=0&&kitLevel180(i)===kitSet180()&&kitIds180.every(j=>j===i||kitLevel180(j)>kitSet180()))
-   put65(box,'p',words('Комплект','Комплект','Set','Zestaw','Set')+' · +4 HP')
-  if(i===0&&s.made)put65(box,'p',t('star0')+' · '+starStat(0))
-  if(i>=0&&extra183(i))put65(box,'p',extra183(i))
   const bar=put65(box,'section','')
   const cancel=put65(bar,'button',words('Отмена','Скасувати','Cancel','Anuluj','Abbrechen'))
   cancel.onclick=()=>box.close()
   const fee=Number(id.split('_').at(-1).split('/')[0])
-  const label=match&&(+match[2]||i<s.made||boost(linked183(i)))?words('Улучшить','Покращити','Upgrade','Ulepsz','Aufwerten'):words('Купить','Купити','Buy','Kup','Kaufen')
+  const label=words('Купить','Купити','Buy','Kup','Kaufen')
   const yes=put65(bar,'button',label+' · '+fee+'\u00a0⬡')
   yes.className='on';yes.onclick=()=>{yes.disabled=true;box.close('yes')}
   box.onclose=()=>{box.remove();resolve(box.returnValue==='yes')}
   box.showModal()
  })
-}
-function quote182(i,n,price){
- return kitName180(i)+' · '+(n+1)+'/7\n'+kitEffect180(i,n)+' → '+kitEffect180(i,n+1,true)+'\n'+t('gold')+' · '+s.g+' → '+(s.g-price)+' ⬡'
 }
 function purchase182(row,id,price,run,question){
  const button=option78(row,id,price+' ⬡',run)
@@ -3431,49 +3523,10 @@ function purchase182(row,id,price,run,question){
  }
  return button
 }
-function buyKit180(i,n,price){
- const place=s.place
- return ()=>{
-  const valid=()=>place==='bag'&&s.place===place&&!s.dead&&!s.e&&!moving&&!s.room&&kitLevel180(i)===n&&s.k>=kitGates180[n]&&price===kitQuote180(i)&&price>0&&Number.isSafeInteger(s.g)&&s.g>=price
-  clock()
-  if(!valid())return
-  const title=kitName180(i)+' · '+(n+1)+'/7'
-  if(typeof HTMLDialogElement==='undefined'&&!window.confirm(quote182(i,n,price)))return
-  clock()
-  if(!valid())return
-  const old=max()
-  s.kit180=kitIds180.map(kitLevel180)
-  s.kit180[i]++
-  if(!n)wearStarter140(i)
-  if(s.jewels140)s.jewels140.rev++
-  s.g-=price
-  s.h+=max()-old
-  s.msg='reward';s.detail=title+' · −'+price+' ⬡'
- }
-}
-const kitLabel112=()=>words('Аксессуары','Аксесуари','Accessories','Akcesoria','Accessoires')
 const kitCaption112=()=>words('Комплект','Комплект','Set','Zestaw','Set')
 const kitActive112=i=>!!(i<s.made||kitLevel180(i)||boost(linked183(i)))
 const runeCost112=i=>[0,2+i*2,i===2?1:0,25*(i+1)]
 const runeHint112=i=>t('starRune')+' · '+t('starFx'+i)+' · '+starPrice(runeCost112(i),true)
-function kitRow112(box,i){
- const row=put65(box,'div','');row.className='piece180'
- if(art)put65(row,'span','').innerHTML=kitIcon180(i)
- const copy=put65(row,'div',''),n=kitLevel180(i)
- const custom=i<s.made&&shortText(s['craft'+i])
- put65(copy,'b',(custom?custom+' · ':'')+kitName180(i)+' · '+n+'/7')
- const next=n<7?' → '+kitEffect180(i,n+1,true):''
- put65(copy,'small',kitEffect180(i,n)+next)
- if(i<s.made){
-  const base=i?starStat(i):words('Основа','Основа','Base','Podstawa','Basis')+' +8 HP'
-  const rune=hasRune(i)?' · ✦ '+t('starFx'+i):''
-  put65(copy,'small',base+rune).className='forged112'
- }
- const bonus=extra183(i)
- if(bonus)put65(copy,'small',bonus).className='link183'
- if(i<s.made&&!hasRune(i))put65(copy,'small',t('forge')+' › '+t('starShop')+' · '+runeHint112(i)).className='rune112'
- return {row,copy}
-}
 // Local disclosure choices only. Commands, prices and the save format are unchanged.
 const opened116=new Map()
 function remember116(box,key){
@@ -3492,16 +3545,6 @@ function fold116(key,index,title,caption=''){
  box.append(...rows)
  remember116(box,key)
 }
-function kitPreview116(head,box){
- const eligible=kitIds180.filter(i=>s.k>=kitGates180[kitLevel180(i)]&&kitQuote180(i)>0).map(i=>kitQuote180(i))
- if(eligible.length){
-  const min=Math.min(...eligible)
-  const label=min<=s.g?words('Улучшить от','Покращити від','Upgrade from','Ulepsz od','Ab'):words('От','Від','From','Od','Ab')
-  put65(head,'span',label+' '+min+' ⬡').className='from116'
- }
- if(opened116.get('gear'))box.open=true
- remember116(box,'gear')
-}
 // All quantities in this disclosure are derived from existing character data.
 // The portrait and the names stay clear even when every item is upgraded.
 function heroStats131(box){
@@ -3517,8 +3560,7 @@ function heroStats131(box){
  if(ready()){
   info+=row(words('Поединок с наставником','Поєдинок з наставником','Mentor duel','Pojedynek z mentorem','Mentorenduell'),need()+' XP')
  }
- const set=kitSet180(),active=kitIds180.filter(kitActive112).length
- // Total slot bonuses here. Item, trophy and conditional runes are separate in the bag.
+ // Slot totals here. The Reliquary separates items, trophies and runes.
  info+=row(t('weapon'),t('bonusHit')+' +'+(s.w*4+boost(0)*charms[0]))
  info+=row(t('suit'),t('defence')+' +'+(s.a*2+boost(4)*charms[4]))
  if(typeof titleJ140==='function')info+=row(titleJ140(),Array.from({length:8},(_,i)=>equipped140(i)).filter(id=>id>=0).length+'/8'+(oldSet140()?' · HP +'+oldSet140()*4:''))
@@ -3532,31 +3574,6 @@ function profileGear112(){
  box.className='wide kit180 market170 overview112'
  heroStats131(box)
  remember116(box,'overview')
-}
-function kitPanel180(){
- const box=put65(actions,'details','')
- box.className='wide kit180 market170'
- const set=kitSet180(),count=kitIds180.filter(i=>kitLevel180(i)>set).length
- const title=kitCaption112()+' '+(set===7?'MAX':(set+1)+' · '+count+'/6')+' · HP +'+oldSet140()*4+(set===7?'':' → +'+(set+1)*4)
- const head=put65(box,'summary',words('Базовые украшения','Базові прикраси','Basic jewellery','Podstawowe ozdoby','Basisschmuck'))
- kitPreview116(head,box)
- put65(head,'small',title)
- if(s.made){
-  put65(head,'small',t('starName')+' · '+s.made+'/3 · '+t('work')+' +'+2*s.made+' ⬡')
-  put65(box,'small',t('starWear'))
- }
- if(set>oldSet140())put65(box,'small','+'+set*4+' HP · '+words('Для бонуса надень все шесть','Для бонусу одягни всі шість','Equip all six to activate the bonus','Załóż wszystkie sześć','Alle sechs für den Bonus anlegen'))
- for(const i of kitIds180){
-  const n=kitLevel180(i),name=kitName180(i),price=kitQuote180(i,n)
-  const {row,copy}=kitRow112(box,i)
-  if(!price)continue
-  const locked=s.k<kitGates180[n]
-  if(locked||s.g<price)put65(copy,'small',locked?t('wins')+' · '+s.k+'/'+kitGates180[n]:shortage170(price))
-  const id='kit180_'+s.place+'_'+i+'_'+n+'_'+price
-  const btn=purchase182(row,id,price,buyKit180(i,n,price),()=>quote182(i,n,price))
-  btn.disabled=locked||s.g<price
-  btn.setAttribute('aria-label',name+' · '+(n+1)+' · '+price+' ⬡')
- }
 }
 // The six original race indices remain the keys for homes, equipment and travel.
 // A lineage selects a separate playable race. Its passive replaces the base passive.
@@ -7070,37 +7087,12 @@ function extra183(slot){
  const included=slot===0||slot===1
  return '◆ '+grade+' · '+(included?words('из них','з них','included','w tym','davon')+' +'+charms[i]*q+(slot?' ⬡':' HP'):relicStat183(i))
 }
-function amuCard(i,bagView){
- const epoch=render78
- const tier=amuTier(i),on=s.amulet===i
- if(!tier)return
- const el=document.createElement(bagView?'button':'div')
- el.className='wide relic amu'+(on?' worn':'')
- el.style.setProperty('--rare',['#e6c286','#94e0ce','#dab2ff'][tier-1])
- const progress=bagView&&tier<3?'<small>'+t('vault'+i)+' · '+s.vaultWins[i]+'/'+[0,3,6][tier]+' ↑</small>':''
- const action=bagView?'<em>'+t(on?'unequip':s.amulet<0?'equipItem':'amuSwap')+'</em>':''
- el.innerHTML=amuIcon183(i)+'<span><b>'+(on?'✓ ':'')+t('amu'+i)+' · '+['','I','II','III'][tier]+'</b><small>'+amuStat183(i)+'</small>'+progress+action+'</span>'
- if(bagView){
-  el.dataset.id='amu'+i
-  el.setAttribute('aria-pressed',String(on))
-  el.onclick=()=>{
-   if(epoch!==render78||s.e||s.dead||s.place!=='bag'||!amuTier(i)||on!==(s.amulet===i))return
-   clock();s.amulet=on?-1:i;s.msg='bag';s.detail='';render()
-  }
- }
- actions.append(el)
-}
-function amuBag(){
- if(!s.vaultWins.some(Boolean))return
- actions.insertAdjacentHTML('beforeend',heading('amulets'))
- for(let i=0;i<5;i++)amuCard(i,true)
-}
 function amuDrop(z){
  const wins=s.vaultWins[z]
  if(![1,3,6].includes(wins))return
  const auto=wins===1&&s.vaultWins.filter(Boolean).length===1
  if(auto)s.amulet=z
- s.detail+='\n✦ '+t(wins===1?'amuGet':'amuUp')+' · '+t('amu'+z)+' · '+t(auto?'wear':'bag')
+ s.detail+='\n✦ '+t(wins===1?'amuGet':'amuUp')+' · '+t('amu'+z)+' · '+(auto?t('wear'):typeof titleJ140==='function'?titleJ140():t('bag'))
 }
 
 const vaultGate=z=>Math.max(4,1+z*3)
@@ -7273,9 +7265,9 @@ function canRefine135(){
  return access64('temper')&&s.loot.some(q=>q>0&&q<4&&s.g>=35*q*q&&s.shards>=q*2&&(q<3||s.scales))
 }
 function gearForge190(){
- if(!canRefine135())return
+ if(!canRefine135()||![0,4].some(i=>{const q=boost(i);return q>0&&q<4&&s.g>=35*q*q&&s.shards>=q*2&&(q<3||s.scales)}))return
  actions.insertAdjacentHTML('beforeend',heading('relics')+'<div class="wide stock"><span>'+t('dust')+' '+s.shards+'</span><span>'+relicIcon(8)+t('scale')+' '+s.scales+'</span></div><small class="wide">'+t('keepKit')+'</small>')
- for(let i=0;i<8;i++){
+ for(const i of [0,4]){
   const q=boost(i);if(!q||q>=4)continue
   const epoch=render78,cost=35*q*q,shards=q*2,scale=q===3?1:0
   const item=document.createElement('button')
@@ -7285,8 +7277,7 @@ function gearForge190(){
   const op=t('temper')+' · '+cost+' ⬡ · '+shards+' '+shard172(shards)+(scale?' · '+t('scale'):'')
   item.style.setProperty('--rare',rarity[q-1])
   const next=' → +'+charms[i]*(q+1)+([1,3].includes(i)?'%':i===5?' ⬡':'')
-  const slot=kitIds180.find(j=>linked183(j)===i)
-  item.innerHTML=(art&&slot!=null?kitIcon180(slot):'')+'<span><b>'+target184(i)+' · '+['','I','II','III'][q]+'</b><small>'+relicStat183(i)+next+'</small><em>'+op+'</em></span>'
+  item.innerHTML='<span><b>'+target184(i)+' · '+['','I','II','III'][q]+'</b><small>'+relicStat183(i)+next+'</small><em>'+op+'</em></span>'
    item.onclick=()=>{
     if(epoch!==render78||item.disabled||s.dead||s.e||s.place!=='forge'||s.room||moving||boost(i)!==q)return
     clock()
@@ -10771,29 +10762,12 @@ function starButton(id,label,info,cost,valid,apply){
 function starWorkshop(){
  starCard(3)
  if(s.made)line(t('starRank'+(s.made-1)),t('work')+' +'+2*s.made+' ⬡')
- if(s.made<3&&starOpen(s.made)){
-  const i=s.made,cost=starCosts[i]
-  starCard(i,starReady(cost)?'':starPrice(cost,true))
-  starButton('make'+i,t('starMake'),starPrice(cost),cost,()=>s.made===i&&starOpen(i),()=>{
-   s.made++;wearStarter140(i);scrollTo(0,0);if(!i&&forged140(0))s.h=Math.min(max(),s.h+8)
-   return starTitle(i)+' · '+t('starRank'+i)
-  })
-  actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('starWear')+'</small>')
- }
+ if(typeof linkJ140==='function')linkJ140(-4)
  if(s.made===3){
   const cost=[1,0,0,0]
   starButton('cityOrder',t('starOrder'),starPrice(cost)+' → 95 ⬡ · +5 '+t('cityRep')+' · '+t('onceDay'),cost,()=>s.made===3&&s.orderDay!==s.day,()=>{
    s.orders++;s.orderDay=s.day;s.cityScore[s.zone]+=5;s.g+=95
    return '+95 ⬡ · +5 '+t('cityRep')
-  })
- }
- if(s.made)actions.insertAdjacentHTML('beforeend',heading('starName'))
- for(let i=0;i<s.made;i++){
-  const cost=runeCost112(i)
-  starCard(i,!hasRune(i)&&!starReady(cost)?runeHint112(i):'')
-  personal('nameStar'+i,t('pubForge'),[['craft'+i,t('star'+i),28]])
-  starButton('rune'+i,t('starRune')+' · '+t('starFx'+i),starPrice(cost),cost,()=>i<s.made&&!hasRune(i),()=>{
-   s.runes|=1<<i;return t('star'+i)+' · ✦ '+t('starFx'+i)
   })
  }
 }
@@ -11500,17 +11474,14 @@ function hero(){
  group119(training119,'skills')
 }
 function gearLink135(){
- const from=s.place,market=from==='market'
- const title=t('armory')
- row('bag',market?t('bag')+' › '+title:[t('weapon'),t('suit'),kitLabel112()].join(' · '),actions,market?kitLabel112():title)
+ const from=s.place
+ row('bag',[t('weapon'),t('suit')].join(' · '),actions,t('armory'))
  const link=actions.lastChild
  link.dataset.id='toAccessories127'
  link.onclick=()=>{
   if(moving||s.e||s.dead||s.room||s.place!==from||!Array.from(actions.children).includes(link))return
   bagPage77='gear'
-  if(market)opened116.set('gear',true)
   followPage('bag')
-  if(market)trail.at(-1).accessories127=true
  }
 }
 let bagPage77='gear'
@@ -11531,11 +11502,9 @@ function bag(){
    line(wornIcon(k)+'<span>'+gearName(k,dressed(k))+gearNote113(k)+effect+'</span>',t(j?'defence':'bonusHit')+' +'+s[k]*(j?2:4))
   }
  if(typeof linkJ140==='function')linkJ140()
-  kitPanel180()
   marketRow133(t('weapon')+' · '+t('suit'))
   actions.lastChild.dataset.id='gearMarket135'
   if(s.k>=1)row('forge',[t('engrave113'),canRefine135()&&t('relics'),s.smith>=5&&access64('starShop')&&t('starShop')].filter(Boolean).join(' · '))
-  amuBag()
  })
  section('stock',t('pantry'),()=>{
   line(t('magic'),s.m+' / 3')
@@ -14643,7 +14612,7 @@ function market(){
  if(!locked(n))rowItem(k,n,price(k,n),()=>equip(k,n))
  }
  setOffers130()
- gearLink135()
+ if(typeof linkJ140==='function')linkJ140(-3)
  goldMarket170()
  const cargo119=actions.children.length
  if(!s.load)cargoMarket()
@@ -15606,8 +15575,7 @@ function estateBadge132(id){
 }
 let syncSquare67
 // Optional device session is isolated from the hero and cloud backups.
-// The glass, its bezel and every setting are vectors. Each inline instance
-// owns its paint servers, so hidden and reopened dialogs cannot cross-reference.
+// Consistent rim and glow colours for sets. Artwork is indexed by permanent ID.
 const jewelTones140=[
  // stone, reflected light, shadow, alloy, engraved sign
  ['429c79','b2fbd8','092d2e',0,'M-7-5 0-8 7-5 6 2 0 9-6 2ZM0-7V7'],
@@ -15627,101 +15595,22 @@ const jewelTones140=[
  ['ff6c88','fff9aa','611d4f',1,'M0-8 6 0 0 8-6 0ZM-9 0H-6M6 0H9']
 ]
 const railTints140=['#c6b6a4','#98cd80','#80ccff','#cb9df5','#ffca73','#88f5e2','#fff0be']
-const alloys140=[
- ['59301e','b76a3e','ffcc87','ffe5ca'],
- ['593612','c68729','f6ce64','fffad2'],
- ['34465c','8299aa','c8e8f5','ffffff'],
- ['282139','686084','bba6d9','fff3ff']
-]
-let jewelSerial140=0
-function icon140(id){
- if(!Number.isInteger(id)||id<0||id>129)return ''
- const special=id>=120,feather=id===106||id===123
- const index=special?[11,2,7,10,9,4,5,6,10,4][id-120]:Math.floor(id/8)
- const [gem,shine,deep,base,sigil]=jewelTones140[({104:11,105:1,109:3,111:0,112:10,113:5,114:4,118:2,119:6})[id]??index]
- const alloy=id===118?3:id===105||id===111?0:special?[1,1,2,1,1,3,1,0,2,1][id-120]:base
- const [dark,mid,light,white]=alloys140[alloy]
- const uid='drj'+(++jewelSerial140),metal='url(#'+uid+'m)',stone='url(#'+uid+'g)'
- const stops=colors=>colors.map((c,i)=>'<stop offset="'+Math.round(i*100/(colors.length-1))+'%" stop-color="#'+c+'"/>').join('')
- const defs='<defs><linearGradient id="'+uid+'m" x1="8%" y1="0%" x2="78%" y2="100%">'+stops([mid,white,light,mid,dark,mid,white,mid])+'</linearGradient><radialGradient id="'+uid+'g" cx="35%" cy="24%" r="77%">'+stops([shine,gem,deep,gem])+'</radialGradient></defs>'
- const path=(d,f=metal,s='#'+dark,w=1.4)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
- const line=(d,c='#'+white,w=1.8)=>path(d,'none',c,w)
- const disk=(x,y,r,c=metal,s='#'+dark)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'"/>'
- const loop=(x,y,a,b,w,c=metal)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>'
- const twin=shape=>shape+'<g transform="translate(72 0) scale(-1 1)">'+shape+'</g>'
- const spin=(n,shape)=>Array.from({length:n},(_,i)=>'<g transform="rotate('+i*360/n+' 36 36)">'+shape+'</g>').join('')
- const inset=(x,y,k,artwork)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+artwork+'</g>'
- const cuts=[
-  'M0-17 14-10 14 4 0 17-14 4-14-10Z','M0-18Q12-11 14-1Q14 10 0 17Q-14 10-14-1Q-12-11 0-18Z',
-  'M0-17 12-12 17 0 12 12 0 17-12 12-17 0-12-12Z','M0-19 15 0 0 19-15 0Z',
-  'M-10-15H10L15-9V9L10 15H-10L-15 9V-9Z','M0-18 16-8 14 10 0 17-14 10-16-8Z'
- ]
- function gemAt(x,y,size,cut=index%6){
-  const shape=cuts[cut]
-  return inset(x,y,size,path(shape,metal,'#'+light,1.4)+
-   '<g transform="scale(.79)">'+path(shape,stone,'#'+deep,1.8)+
-   path('M-12-5 0-14 9-8-2-9Z','#fff7','none')+path('M-10 5 0 13 10 5 0 9Z','#'+shine+'8f','none')+
-   line(sigil,'#'+deep,3.3)+line(sigil,'#'+shine,2.1)+disk(-6,-8,1.7,'white','none')+'</g>')
- }
- const phoenix=twin(path('M34 32Q18 25 5 6Q4 24 18 34L6 31Q12 44 28 47L22 56 36 48Z')+line('M10 17Q19 29 30 32M12 36 25 41','#'+shine,2))+path('M36 45 28 63 36 60 44 63Z')
- const band=loop(36,40,20,23,12,'#1c1320')+loop(36,40,20,23,9)+loop(36,40,16,19,1.4,'#'+light)+line('M17 48Q20 59 33 62','#'+white,2)
- const collar=twin(line('M7 6Q15 21 31 28','#'+dark,6)+line('M7 6Q15 21 31 28',metal,4)+[ [10,11],[17,19],[25,25] ].map(([x,y])=>disk(x,y,2.7)).join(''))
- const quill=()=>{
-  const ink=id===123?'#332743':'#fff3d2'
-  return path('M11 61C19 40 13 22 42 12L37 19 47 10 64 5 60 23 48 30 58 27 51 37 36 43 44 43Q34 55 15 56Z',ink,'#'+light,2)+
-   path('M15 55 59 10 48 30 57 27 51 36 36 43 43 43Q28 54 15 55Z',metal,'none')+
-   line('M6 67Q29 39 58 12M26 40 27 29M34 32 36 22','#'+mid,3)+line('M8 65 56 14','#'+white,1.4)+gemAt(19,53,.56,3)
- }
- let body
- if(feather)body=quill()
- else if(!special)switch(id%8){
- case 0:body=collar+loop(36,26,6,8,3)+twin(path('M35 24 12 30 19 35 13 42 25 54 35 66Z')+line('M13 31 25 41 20 48','#'+light))+gemAt(36,43,1.2)+disk(36,65,3,stone);break
- case 1:case 6:{
-  const cuff=id%8===6
-  body=loop(36,34,25,22,10,'#'+dark)+loop(36,33,25,22,7)+loop(36,31,22,18,1.3,'#'+white)
-  if(cuff)body+=path('M7 26Q36 44 65 26V50Q36 73 7 50Z')+path('M9 32Q36 50 63 32V44Q36 66 9 44Z','#'+deep,'#'+light)+twin(disk(15,41,3,stone,'#'+light))
-  else body+=twin(path('M7 31 21 33 27 45 18 56 8 50Z')+disk(16,43,5,stone,'#'+light))
-  body='<g transform="rotate('+(cuff?-18:18)+' 36 36)">'+body+gemAt(36,49,cuff?1:.93)+'</g>';break
- }
- case 2:body=loop(36,13,7,8,4)+path('M36 13 58 27 52 50 36 67 20 50 14 27Z')+twin(line('M17 28 23 47 35 61','#'+light,2)+line('M19 32 12 48 17 56','#'+mid,2)+disk(17,57,3,stone,'#'+light))+gemAt(36,36,1.12);break
- case 3:body='<g transform="rotate(-25 36 36)">'+band+twin(path('M12 32 14 13 26 20 34 6 34 36Z'))+gemAt(36,21,1.01)+'</g>';break
- case 4:body='<g transform="rotate(25 36 36)">'+band+twin(disk(16,32,5,stone,'#'+light)+path('M15 21 23 8 29 13 27 27Z'))+gemAt(36,22,1.05)+'</g>';break
- case 5:body=spin(8,path('M36 3 44 20 36 28 28 20Z')+line('M36 6V17','#'+white,1.5)+disk(36,17,3.3,stone,'#'+light))+gemAt(36,36,1.21);break
- case 7:body=path('M36 4 44 11 66 22 57 29 66 49 48 42 36 68 24 42 6 49 15 29 6 22 28 11Z')+
-   twin(path('M9 19 4 6 31 19 24 37 7 43 17 31Z','#'+deep,'#'+light,2)+line('M9 13 19 23 24 24M12 40 20 35','#'+light,2))+line('M36 47V62','#'+light,3)+gemAt(36,32,1.15);break
- }
- else switch(id){
- case 120:body=path('M7 64Q36 43 23 15L58 10Q69 58 7 64Z','#f6e2bd','#9e6540',2)+path('M7 64Q47 53 45 17L58 10Q69 58 7 64Z')+
-   path('M17 11 60 5 63 20 22 26Z')+line('M29 36 53 30M22 51 40 47','#'+dark,3)+gemAt(41,17,.74);break
- case 121:case 124:body=path('M6 14 22 30 36 5 50 30 66 14 58 54Q36 66 14 54Z')+path('M15 45Q36 54 57 45V54Q36 63 15 54Z','#'+deep,'#'+white)+
-   twin(disk(8,15,4,stone,'#'+light)+disk(20,40,4,stone,'#'+light))+gemAt(36,36,.98,3)+disk(36,7,4,stone,'#'+light);break
- case 122:body=path('M30 36V63L36 69 42 63V36Z')+loop(36,27,21,21,6)+disk(36,27,18,stone,'#'+white)+line('M24 30 39 15M32 34 43 23','#ffffffc2',3)+twin(disk(15,27,3,metal));break
- case 125:body='<g transform="rotate(41 36 36)">'+path('M32 19H40V48H54V55H47V60H53V66H32Z')+loop(36,20,13,13,6)+gemAt(36,20,.69)+'</g>';break
- case 126:body=band+disk(36,23,18,stone,'#'+light)+loop(36,23,15,15,2)+line('M36 12V23L44 27','#'+white,3)+disk(36,23,2.5);break
- case 127:body=twin(path('M34 35 5 12 11 37 5 32Q10 53 35 62Z')+line('M10 19 22 39 35 50M12 42 31 53','#'+light))+path('M36 59 13 32Q7 10 26 11L36 17 46 11Q65 10 59 32Z',stone,'#'+light,2.5)+path('M36 58 26 30 36 18 46 30Z','#ffd6ae80','none')+line('M18 25Q21 16 26 17','white',3);break
- case 128:body=spin(4,path('M36 3 44 31 28 31Z'))+path('M4 36Q36 1 68 36Q36 71 4 36Z','#fbedd3','#'+light,2)+disk(36,36,15,stone)+disk(36,36,7,'#1c132c')+disk(31,30,4,'white','none');break
- case 129:body=path('M6 57 15 24Q36-13 57 24L66 57 45 65 36 47 27 65Z',stone,'#'+light,3)+path('M23 25Q36 1 49 25L36 33Z','#190b2e','#'+light)+twin(line('M27 34 21 56M29 37 25 51','#'+light,2))+gemAt(36,34,.65,3);break
- }
- // Signature silhouettes distinguish the particularly storied pieces.
- switch(id){
- case 0:body=collar+disk(36,62,6)+path('M14 55Q23 49 21 39A15 15 0 0 1 51 39Q49 49 58 55L56 60H16Z')+line('M17 54H55','#'+white,2)+gemAt(36,41,.84);break
- case 8:case 50:case 119:body=(id===8?collar:'')+path('M24 26 51 27Q55 50 25 66Q36 49 24 26Z','#fff0c6','#'+mid,2)+path('M27 64Q45 48 42 29H51Q53 52 27 64Z',metal,'none')+gemAt(37,29,1);break
- case 16:body=collar+path('M31 19H41V52Q52 51 57 41L50 42 63 30 66 48 62 45Q56 58 36 67Q16 58 10 45L6 48 9 30 22 42 15 41Q20 51 31 52Z')+gemAt(36,28,1);break
- case 32:body=collar+twin(line('M35 33 21 23 9 26M28 36 16 33 6 41M28 43 14 46 12 55M34 49 23 55 23 63',metal,4))+disk(36,24,6,stone,'#'+light)+gemAt(36,42,1.18);break
- case 5:case 21:case 69:case 93:case 117:body=phoenix+gemAt(36,36,1.04);break
- case 13:body=path('M9 58Q-2 12 65 5Q62 63 9 58Z',stone,'#'+light,2.4)+line('M6 65 58 11M19 52 15 35M28 43 41 45M41 29 40 17M44 28 58 26',metal,3)+gemAt(30,40,.78);break
- case 37:body=twin(path('M35 33Q2-9 6 28Q8 39 18 37C0 59 29 69 36 45Z')+disk(17,25,6,stone,'#'+light)+disk(20,48,4,stone,'#'+light))+gemAt(36,36,.95);break
- case 45:case 61:case 109:body=twin(path('M36 17 22 16 7 4 13 49 36 64Z')+disk(24,31,10,stone,'#'+light)+disk(24,31,5,'#17191c')+disk(22,29,2,'white','none'))+gemAt(36,44,.66,3);break
- case 104:body=collar+disk(36,41,24)+loop(36,41,21,21,2,'#'+dark)+gemAt(36,41,.95,2);break
- case 105:body=loop(35,36,24,21,8)+line('M57 26Q56 13 43 12Q28 10 33 25Q38 38 25 42','#'+light,4)+gemAt(28,42,.94,1);break
- case 111:body='<g transform="rotate(39 36 36)">'+path('M32 22H39V48H53V55H47V61H53V66H32Z')+loop(36,21,14,14,7)+twin(disk(24,20,3,stone,'#'+light))+'</g>';break
- case 112:body=collar+path('M36 19Q69 51 44 63Q36 67 28 63Q3 51 36 19Z',stone,'#'+light,3)+line('M23 47Q24 38 32 32M27 58 30 60','#'+shine,3)+disk(42,44,3,'white');break
- case 114:body=path('M14 7H58L56 15 41 36 56 57 58 65H14L16 57 31 36 16 15Z',stone,'#'+light,3)+path('M13 6H59V14H13ZM13 58H59V66H13ZM23 21H49L36 36ZM23 56L36 43 49 56Z')+line('M36 35V46M17 18V55M55 18V55','#'+light,2);break
- case 53:body=spin(6,path('M21 24Q21 0 39 9Q58 17 42 38L30 35Z',stone,'#'+light,1.8))+gemAt(36,36,.91);break
- }
- return '<svg xmlns="http://www.w3.org/2000/svg" class="jewel140" width="40" height="40" aria-hidden="true" focusable="false" viewBox="0 0 72 72" stroke-linejoin="round" stroke-linecap="round">'+defs+body+'</svg>'
+// Twelve columns. World relics 120–129, dungeon charms 130–134, forged art 135–137.
+// IDs above 119 never enter the personal inventory or the equipment ledger.
+function sprite142(id){
+ if(!Number.isInteger(id)||id<0||id>=135)return ''
+ const cell=id>=96&&id<99&&id-96<s.made?id+39:id
+ const x=(cell%12)*100/11,y=Math.floor(cell/12)*100/11
+ return '<span class="jewel140" data-jewel142="'+id+'" aria-hidden="true" data-cell142="'+cell+'" style="background-position:'+x+'% '+y+'%"></span>'
 }
-
+function icon140(id){return id<130?sprite142(id):''}
+function display142(id){
+ if(id>=96&&id<99&&id-96<s.made){
+  const name=shortText(s['craft'+(id-96)],28)
+  return (name?name+' · ':'')+kitName180(id-96)
+ }
+ return name140(id)
+}
 const railWords140=[
  ['Амулет','Амулет','Amulet','Amulet','Amulett'],
  ['Левый браслет','Лівий браслет','Left bracelet','Lewa bransoleta','Armband links'],
@@ -15799,7 +15688,7 @@ function profileRails140(card){
   const button=put65(host,'button','')
   button.dataset.city114='yes';button.type='button'
   button.dataset.jewelSlot140=String(slot)
-  const label=railLabel140(slot), item=filled?name140(id):empty
+  const label=railLabel140(slot), item=filled?display142(id):empty
   button.title=label+' · '+item
   button.setAttribute('aria-label',button.title)
   button.setAttribute('aria-haspopup','dialog')
@@ -15841,7 +15730,7 @@ function jbtn140(parent,text,handler,disabled=false){
 }
 function jicon140(parent,id){
  const pic=jnode140(parent,'span','','gemJ140')
- if(art)pic.innerHTML=id>=0?icon140(id):emptyJewelry140(-id-1)
+ if(art)pic.innerHTML=id>=0?sprite142(id):emptyJewelry140(-id-1)
  else pic.textContent=id>=0?'◆':'◇'
  pic.style.color=railTints140[rarity140(id)]
  pic.setAttribute('aria-hidden','true')
@@ -15863,29 +15752,48 @@ function traitJ140([key,n]){
  return labels[keys.indexOf(key)]+(key==='echo'?'':' +'+n+(['leech','xp','goose','phoenix'].includes(key)?'%':'')+(key==='phoenix'||key==='heal'?' HP':'')+(key==='goose'?' · +'+(4+2*s.l):''))
 }
 function effectJ140(id,n=own140(id)?level140(id):1){
- const a=traitsFor140(id,n).map(traitJ140)
- if(starter140(id)&&id-96<s.made){
-  a.push(starStat(id-96))
+ const values=new Map()
+ const add=([key,amount])=>values.set(key,(values.get(key)||0)+amount)
+ traitsFor140(id,n).forEach(add)
+ const made=starter140(id)&&id-96<s.made
+ if(made&&id===96)add(['hp',8])
+ const a=Array.from(values).filter(([,amount])=>amount!==0).map(traitJ140)
+ if(made){
+  if(id!==96)a.push(starStat(id-96))
   if(hasRune(id-96))a.push('✦ '+t('starFx'+(id-96)))
  }
  return a.join(' · ')
 }
+const merchantTag=()=>jtext140('Мандрівний купець','Travelling merchant','Странствующий торговец','Wędrowny kupiec','Wanderhändler')
+const storeTag142=()=>jtext140('Крамниця','Shop','Лавка','Sklep','Laden')
+const vaultStock142=()=>ids140.filter(own140).length+'/120'
 function linkJ140(id=-1){
  if(typeof document.createElementNS!=='function')return
- const m=id>=0,forge=id===-2,b=jbtn140(actions,'',()=>openReliquary140(-1,id))
+ const m=id>=0,forge=id===-2,market=id===-3,smith=id===-4
+ const b=jbtn140(actions,'',()=>openReliquary140(-1,id))
  b.className='wide linkJ140';b.dataset.city114='yes';b.setAttribute('aria-haspopup','dialog')
- jicon140(b,m?id:equipped140(0)>=0?equipped140(0):113)
+ // A navigation emblem is independent of items currently equipped.
+ if(m)jicon140(b,id)
+ else{
+  const mark=jnode140(b,'span','✧','seal142')
+  mark.setAttribute('aria-hidden','true')
+ }
  const txt=jnode140(b,'span')
- jnode140(txt,'b',m?jtext140('Мандрівний купець','Travelling merchant','Странствующий торговец','Wędrowny kupiec','Wanderhändler'):titleJ140())
- jnode140(txt,'small',m?name140(id)+' · '+merchantCost140()+' ⬡':forge?jtext140('Створити з пилу','Craft with dust','Создать из пыли','Stwórz z pyłu','Aus Staub schmieden')+' · '+(s.jewels140?.dust||0)+' ✧':ids140.filter(own140).length+'/120 · '+jtext140('Комплекти й реліквії','Sets & relics','Наборы и реликвии','Zestawy i relikwie','Sets und Reliquien'))
+ jnode140(txt,'b',titleJ140()+(m?' · '+merchantTag():market?' · '+storeTag142():smith?' · '+t('starShop'):''))
+ const found=vaultStock142()
+ const intro=jtext140('Прикраси й обереги','Jewels and charms','Украшения и обереги','Ozdoby i talizmany','Schmuck und Talismane')
+ jnode140(txt,'small',m?name140(id)+' · '+(s.jewels140?.merchant===s.day?'✓':merchantCost140()+' ⬡'):
+  forge?jtext140('Створити з пилу','Craft with dust','Создать из пыли','Stwórz z pyłu','Aus Staub schmieden')+' · '+(s.jewels140?.dust||0)+' ✧':
+  smith?[t('starMake'),t('starRune'),t('starName')].join(' · '):market?merchantTag()+' · '+found:found+' · '+intro)
  jnode140(b,'span','›')
 }
+
 function sourceJ140(id){
  const q=jtext140,find=q('Рідкісні вороги','Rare enemies','Редкие враги','Rzadcy wrogowie','Seltene Gegner'),road=q('Каравани','Caravans','Караваны','Karawany','Karawanen')
  const mentor=q('Наставники','Mentors','Наставники','Mentorzy','Mentoren'),sea=q('Морські відкриття','Sea discoveries','Морские открытия','Odkrycia morskie','Entdeckungen auf See'),hall=q('Таємні зали','Secret halls','Тайные залы','Tajne sale','Geheime Hallen')
  if(id>=96&&id<=103)return q('Можна придбати тут','Buy here','Можно купить здесь','Kup tutaj','Hier kaufen')
  if(id===106)return q('Відповідь сера Клюва де Кря або подарунок мешканця','Sir Kliuv’s letter or a local gift','Ответ сэра Клюва или подарок жителя','List gąsiora lub prezent mieszkańca','Gänsepost oder Geschenk')
- if(id>=104&&id<112)return t('tavern')+' · '+road+' · '+find
+ if(id>=104&&id<112)return merchantTag()+' · '+road+' · '+find
  const woods=t('forest'),forge=t('forge'),deep=q('Підземелля','Dungeons','Подземелья','Lochy','Verliese')
  return [[woods,mentor,road],[woods,mentor],[road,sea],[forge],[woods,deep],[deep,hall],[woods,find],[deep,find],[forge,find],[find],[woods,deep],[woods,deep],[],[],[find,hall,woods]][id>>3].concat(t('dragon')).join(' · ')
 }
@@ -15900,46 +15808,80 @@ function openReliquary140(slot=-1,item=-1){
  box.addEventListener('close',()=>box.remove(),{once:true})
  const nav=jnode140(box,'nav'),body=jnode140(box,'div','','pageJ140')
  const tabs=['bag','sets','relics','exchange'],labels=words('Вещи|Наборы|Реликвии|Обмен','Речі|Комплекти|Реліквії|Обмін','Items|Sets|Relics|Trade','Rzeczy|Zestawy|Relikwie|Wymiana','Schätze|Sets|Relikte|Handel').split('|')
- const owned=()=>ids140.filter(own140),name=id=>starter140(id)?kitName180(id-96):name140(id)
+ const owned=()=>ids140.filter(own140),name=display142
  const cost=q('Ціна','Cost','Цена','Cena','Preis'),back=q('Назад','Back','Назад','Wstecz','Zurück')
  const mine=q('Мої','Mine','Мои','Moje','Meine'),all=q('Усі','All','Все','Wszystkie','Alle')
  const worn=q('Одягнено','Equipped','Надето','Założono','Angelegt'),craft=q('Створити','Craft','Создать','Stwórz','Schmieden')
  const wear=q('Одягнути','Equip','Надеть','Załóż','Anlegen'),off=q('Зняти','Remove','Снять','Zdejmij','Ablegen')
- let tab='bag',set=-1,filter=item===-2?'craft':slot>=0?'slot':'own',page=0,notice='',busy=false
+ let tab='bag',set=-1,filter=item===-2?'craft':item===-3||item===-4||item>=0?'buy':slot>=0?'slot':'own',page=0,notice='',busy=false
+ let query='',previousScroll=0
  const pressed=(b,on)=>{b.setAttribute('aria-pressed',String(on));return b}
  const row=(root=body)=>jnode140(root,'div','','rowJ140')
  const note=(text,parent=body)=>jnode140(parent,'p',text,'hintJ140')
  const head=text=>jnode140(body,'h3',text)
  const gate=(n,parent=body)=>note('◇ '+t('wins')+' · '+s.k+' / '+n,parent)
- const jump=(id=-1)=>{item=id;draw()}
+ const jump=(id=-1)=>{if(item<0&&id>=0)previousScroll=body.scrollTop;item=id;draw();if(item<0)body.scrollTop=previousScroll}
  const goSet=i=>{tab='sets';item=-1;set=i;draw()}
- const goTab=k=>{tab=k;slot=item=set=-1;filter='own';page=0;draw()}
+ const goTab=k=>{tab=k;slot=item=set=-1;filter='own';page=0;query='';draw()}
  tabs.forEach((k,i)=>{jbtn140(nav,labels[i],()=>goTab(k)).dataset.tab=k})
- function command(root,op,id,label,disabled=false){
-  const serial=s.jewels140?.rev||0,stamp=s.day,session=guard79,hero=s
-  const b=jbtn140(root,label,async()=>{
-   if(busy)return
+ const sold=q('Продано','Sold','Продано','Sprzedane','Verkauft')
+ const cancel=q('Скасувати','Cancel','Отмена','Anuluj','Abbrechen')
+ const confirm=q('Підтвердити','Confirm','Подтвердить','Potwierdź','Bestätigen')
+ let clearConfirm=()=>{}
+ function command(root,op,id,label,disabled=false,value){
+  const serial=s.jewels140?.rev||0,stamp=s.day,session=guard79,hero=s,place=s.place,zone=s.zone,room=s.room
+  const trophy=op==='refine'?boost(linked183(id-96)):0
+  const spend=['make','buy','raise','deal','dust','forge','rune','refine'].includes(op)
+  const valid=()=>s===hero&&guard79===session&&canOpen140()&&s.place===place&&s.zone===zone&&s.room===room&&
+   serial===(s.jewels140?.rev||0)&&stamp===s.day&&(op!=='refine'||boost(linked183(id-96))===trophy)
+  async function submit(){
+   if(busy||!box.open||!b.isConnected||b.disabled)return
    busy=true;box.setAttribute('aria-busy','true');body.inert=true;nav.inert=true
    try{
-    if(s!==hero||guard79!==session||!canOpen140())throw Error()
-    const cmd=['jewel140',op,id,serial,stamp].join('/')
+    if(!valid())throw Error()
+    const cmd=['jewel140',op,id,serial,stamp].join('/')+(op==='name'?'/'+value():'')
     if(guard79){if(!await send79(cmd))throw Error()}
     else{if(!actJewel140(cmd))throw Error();render()}
-    notice='✓ '+label
-   }catch{notice=q('Перевір стан героя й повтори дію.','Check your hero and retry.','Проверь героя и повтори действие.','Sprawdź stan bohatera.','Helden prüfen und erneut versuchen.')}
+    notice='✓ '+(op==='name'?name(id):label)
+   }catch{notice=q('Онови дані героя й повтори дію.','Refresh your hero and try again.','Обнови героя и повтори действие.','Odśwież postać i spróbuj ponownie.','Held aktualisieren und erneut versuchen.')}
    finally{busy=false;box.removeAttribute('aria-busy');body.inert=nav.inert=false}
    if(box.open)draw()
+  }
+  const b=jbtn140(root,label,()=>{
+   if(busy)return
+   clearConfirm()
+   if(!spend)return submit()
+   const panel=jnode140(root,'div','','verify142')
+   b.hidden=true
+   clearConfirm=()=>{panel.remove();b.hidden=false;clearConfirm=()=>{}}
+   const title=name(id)
+   jnode140(panel,'b',title+' · '+label)
+   let amount=op==='buy'||op==='raise'?price140(id):op==='deal'?merchantCost140():0
+   if(amount)jnode140(panel,'small',t('gold')+' · '+s.g+' → '+(s.g-amount)+' ⬡')
+   if(op==='dust')jnode140(panel,'small','×'+s.jewels140.copies[id]+' → ×'+(s.jewels140.copies[id]-1)+' · '+s.jewels140.dust+' → '+(s.jewels140.dust+shards140(id))+' ✧')
+   if(op==='make')jnode140(panel,'small',s.jewels140.dust+' → '+(s.jewels140.dust-makeCost140(id))+' ✧')
+   const bar=row(panel)
+   const no=jbtn140(bar,cancel,()=>{clearConfirm();b.focus()})
+   no.dataset.cancel142=op
+   const yes=jbtn140(bar,confirm,submit);yes.dataset.op=op
+   yes.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'})
   },disabled)
-  b.dataset.op=op
+  if(spend)b.dataset.confirm142=op
+  else b.dataset.op=op
   return b
  }
+
  function tile(parent,id,onOpen=()=>jump(id)){
   const b=jbtn140(parent,'',onOpen)
   b.className='tileJ140';b.dataset.item=id
   jicon140(b,id)
   const txt=jnode140(b,'span'),active=equipped140(id%8)===id,has=own140(id),copies=s.jewels140?.copies[id]||0
-  jnode140(txt,'b',name(id)+(has?' · '+rankJ140(id):'')).style.color=railTints140[rarity140(id)]
-  jnode140(txt,'small',active?'✓ '+worn+' · '+effectJ140(id):!has&&gate140(id)>s.k?t('wins')+' · '+gate140(id):!has&&id>=96&&id<=103?cost+' · '+price140(id)+' ⬡':effectJ140(id))
+  jnode140(txt,'b',name(id)+(has&&level140(id)?' · '+rankJ140(id):'')).style.color=railTints140[rarity140(id)]
+  const sale=filter==='buy'&&id===merchant140(),crafted=filter==='craft'
+  const summary=sale?merchantTag()+' · '+(s.jewels140?.merchant===s.day?sold:merchantCost140()+' ⬡'):
+   active?'✓ '+worn+' · '+effectJ140(id):!has&&gate140(id)>s.k?t('wins')+' · '+gate140(id):
+   crafted?makeCost140(id)+' ✧ · '+effectJ140(id):!has&&id>=96&&id<=103?cost+' · '+price140(id)+' ⬡':effectJ140(id)
+  jnode140(txt,'small',summary)
   jnode140(b,'span',copies?'×'+(1+copies):has?'◆':'›')
  }
  function setInfo(i,root=body){
@@ -15966,10 +15908,10 @@ function openReliquary140(slot=-1,item=-1){
   jnode140(body,'p',lore140(id),'loreJ140')
   jnode140(body,'b',effectJ140(id),'litJ140')
   if(id===106)note(q('На першому ударі сер Клюв де Кря може допомогти тобі в бою.','Sir Kliuv may help on your first strike.','Сэр Клюв может помочь при первом ударе.','Gąsior może pomóc w pierwszym ciosie.','Die Gans hilft manchmal beim ersten Treffer.'))
-  if(has&&lv<7)note('→ '+effectJ140(id,lv+1))
+  if(has&&lv<7)note(t('level')+' '+['','I','II','III','IV','V','VI','VII'][lv+1]+' → '+effectJ140(id,lv+1))
   if(on>=0&&!active){
    note(worn+' · '+name(on)+' '+rankJ140(on)+' · '+effectJ140(on))
-   if(on<96&&!(setLevels140()[on>>3]%2))note('− '+setName140(on>>3)+' · '+traitJ140(traits140[on>>3][setLevels140()[on>>3]/2-1]))
+   if(on<96&&(on>>3)!==(id>>3)&&!(setLevels140()[on>>3]%2))note('− '+setName140(on>>3)+' · '+traitJ140(traits140[on>>3][setLevels140()[on>>3]/2-1]))
    if(starter140(on)&&oldSet140())note('− '+4*oldSet140()+' HP · '+kitCaption112()+' 6/6')
   }
   if(g>s.k)gate(g)
@@ -15981,58 +15923,168 @@ function openReliquary140(slot=-1,item=-1){
    if(need>s.k&&need!==g)gate(need)
    if(s.g<price)note(shortage170(price))
   }
-  if(s.place==='tavern'&&merchant140()===id){
+  if(merchant140()===id){
    const done=s.jewels140?.merchant===s.day
-   command(row(),'deal',id,done?q('Продано','Sold','Продано','Sprzedane','Verkauft'):t('tavern')+' · '+merchantCost140()+' ⬡',done||s.g<merchantCost140())
+   command(row(),'deal',id,done?sold:merchantTag()+' · '+merchantCost140()+' ⬡',done||s.g<merchantCost140())
   }
   if(!has){
    note(sourceJ140(id))
    if((id<96||id>=104)&&id!==106){
     const n=makeCost140(id)
-    if(s.place==='forge')command(row(),'make',id,craft+' · '+n+' ✧',g>s.k||(s.jewels140?.dust||0)<n)
-    else note(t('forge')+' · '+craft+' · '+n+' ✧')
+    command(row(),'make',id,craft+' · '+n+' ✧',g>s.k||(s.jewels140?.dust||0)<n)
    }
   }
   if(qty){
    note(q('Дублікатів','Duplicates','Дубликатов','Kopie','Duplikate')+' · '+qty)
    command(row(),'dust',id,q('Розібрати дублікат','Salvage copy','Разобрать копию','Rozłóż kopię','Kopie zerlegen')+' · +'+shards140(id)+' ✧')
   }
+  if(starter140(id))legacyDetails(id)
   if(id<96)setInfo(id>>3)
   if(has)note(q('Рівень зберігається за цим артефактом навіть після заміни.','Each artifact keeps its own level when removed.','Уровень сохраняется за артефактом после замены.','Każdy artefakt zachowuje swój poziom.','Jedes Artefakt behält seine Stufe.'))
  }
- function inventory(){
-  const grid=jnode140(body,'div','','slotsJ140')
-  for(const i of [0,5,3,4,1,6,2,7]){
-   const id=equipped140(i),b=pressed(jbtn140(grid,'',()=>{slot=i;filter='slot';page=0;draw()}),slot===i&&filter==='slot')
-   b.dataset.slot=i;jicon140(b,id>=0?id:-i-1)
-   jnode140(b,'small',railLabel140(i)+(id>=0?' · '+rankJ140(id):''))
-   b.title=id>=0?name(id):railLabel140(i)
+ function legacyDetails(id){
+  const i=id-96,level=kitLevel180(i),j=linked183(i),boosted=boost(j)
+  const panel=label=>{const a=jnode140(body,'section','','lab142');jnode140(a,'b',label);return a}
+  const info=(parent,text)=>jnode140(parent,'small',text)
+  if(level||kitSet180()){
+   const set=oldSet140(),ready=kitIds180.filter(i=>activeKit140(i)>0).length
+   const n=kitSet180()
+   const box=panel(kitCaption112()+' · '+ready+'/6 · HP +'+4*set)
+   info(box,q('Бонус шести одягнених базових прикрас залежить від найнижчого рівня.','Equip all six original pieces. The lowest level sets the bonus.','Бонус шести надетых базовых украшений зависит от наименьшего уровня.','Premię sześciu założonych ozdób określa najniższy poziom.','Die niedrigste Stufe der sechs angelegten Schmuckstücke bestimmt den Bonus.'))
+   if(n>set)info(box,'6/6 → HP +'+4*n)
   }
-  const options=row(),select=mode=>{filter=mode;page=0;draw()}
-  pressed(jbtn140(options,mine+' '+owned().length,()=>select('own')),filter==='own')
-  pressed(jbtn140(options,all+' 120',()=>select('all')),filter==='all')
-  if(s.place==='forge')pressed(jbtn140(options,craft,()=>select('craft')),filter==='craft')
-  if(filter==='slot')head(railLabel140(slot))
-  const groups=ids140.filter(id=>filter==='all'||filter==='slot'&&id%8===slot||filter==='own'&&own140(id)||filter==='craft'&&!own140(id)&&id!==106&&(id<96||id>=104))
-  if(filter==='own'&&!groups.length){
-   note(q('Третя перемога в лісі принесе першу гарантовану знахідку. Можеш також купити прикрасу тут.','A find is guaranteed on your third wild victory. You can also buy an item here.','Третья победа в лесу гарантирует находку. Можно купить украшение здесь.','Trzecie zwycięstwo w lesie gwarantuje znalezisko.','Der dritte Sieg im Wald bringt einen Fund.'))
-   groups.push(...ids140.slice(96,104))
+  if(i<3){
+   const cost=starCosts[i],made=i<s.made
+   const label=made?t('starShop'):t('starMake')+' · '+t('star'+i)
+   const card=panel(label)
+   if(!made){
+    info(card,starStat(i)+' · '+t('work')+' +2 ⬡')
+    if(s.made<i){
+     info(card,q('Спершу викуй попередню прикрасу.','Forge the previous piece first.','Сначала выкуй предыдущее украшение.','Najpierw wykuj poprzednią ozdobę.','Schmiede zuerst das vorige Stück.'))
+     const prev=96+s.made
+     jbtn140(row(card),'‹ '+name(prev),()=>jump(prev))
+    }
+    if(!starOpen(i)||!workshopOpen142()){
+     info(card,t('forge')+' · XP '+s.smith+' / '+[5,10,20][i])
+     if(s.k<milestones[[1,2,5][i]])gate(milestones[[1,2,5][i]],card)
+    }
+    info(card,starPrice(cost,true))
+    if(ingots()<cost[0])info(card,t('starSource'))
+    command(row(card),'forge',id,t('starMake'),!canStar142('forge',id))
+   }else{
+    if(!hasRune(i)){
+     info(card,t('starFx'+i)+' · '+starPrice(runeCost112(i),true))
+     command(row(card),'rune',id,t('starRune'),!canStar142('rune',id))
+    }
+    const base=shortText(s['craft'+i],28),input=jnode140(card,'input','','field142')
+    input.type='text';input.placeholder=t('pubForge');input.value=base
+    input.autocomplete='off';input.setAttribute('aria-label',t('pubForge'))
+    const value=()=>shortText(input.value,28)
+    const save=command(row(card),'name',id,t('pubForge'),true,value)
+    input.addEventListener('input',()=>{
+     const trimmed=Array.from(input.value).slice(0,28).join('')
+     if(input.value!==trimmed)input.value=trimmed
+     save.disabled=!canStar142('name',id)||value()===base
+    })
+   }
   }
-  const priority=id=>id===s.jewels140?.recent?-4:equipped140(id%8)===id?-3:own140(id)?-2:id>=96&&id<104?-1:0
-  if(filter!=='all')groups.sort((a,b)=>priority(a)-priority(b)||gate140(a)-gate140(b)||a-b)
-  const pages=Math.ceil(groups.length/10);page=Math.max(0,Math.min(page,pages-1))
-  if(pages>1){
-   const r=row()
-   jbtn140(r,'‹',()=>{page--;draw()},!page)
-   jnode140(r,'span',(page*10+1)+'–'+Math.min(groups.length,10*page+10)+' / '+groups.length)
-   jbtn140(r,'›',()=>{page++;draw()},page+1>=pages)
-  }
-  groups.slice(10*page,10*page+10).forEach(id=>tile(body,id))
-  if(filter==='own'&&owned().length>0&&ids140.slice(96,104).some(id=>!own140(id))){
-   head(q('Базові прикраси','Starter items','Базовые украшения','Podstawowe ozdoby','Basisschmuck'))
-   ids140.slice(96,104).filter(id=>!own140(id)).forEach(id=>tile(body,id))
+  if(boosted){
+   const desc=q('Постійний трофей','Permanent trophy','Постоянный трофей','Stałe trofeum','Dauerhafte Trophäe')
+   const card=panel(desc+' · '+['','I','II','III','IV'][boosted])
+   info(card,relicStat183(j)+' · '+q('Діє навіть без прикраси','Active even when unequipped','Действует без украшения','Działa także bez ozdoby','Auch ohne Schmuck aktiv'))
+   const cost=refineCost142(id)
+   if(cost){
+    if(!access64('temper'))gate(gate64.temper,card)
+    info(card,starPrice(cost,true))
+    command(row(card),'refine',id,t('temper')+' → '+relicStat183(j,boosted+1),!canRefine142(id))
+   }
   }
  }
+ function charms(){
+  note(q('Можна носити один оберіг підземель на додачу до восьми прикрас.','Equip one dungeon charm alongside your eight accessories.','Один оберег подземелий можно носить дополнительно к восьми украшениям.','Do ośmiu ozdób możesz dodać jeden talizman z lochów.','Trage zusätzlich zum Schmuck einen Talisman aus den Verliesen.'))
+  for(let i=0;i<5;i++){
+   const tier=amuTier(i),on=s.amulet===i,box=jnode140(body,'section','','lab142')
+   const top=jnode140(box,'div','','amu142')
+   jicon140(top,130+i)
+   const title=jnode140(top,'div')
+   jnode140(title,'b',(on?'✓ ':'')+t('amu'+i)+(tier?' · '+['','I','II','III'][tier]:''))
+   if(tier)jnode140(title,'small',amuStat183(i))
+   if(tier<3)jnode140(title,'small',t('vault'+i)+' · '+s.vaultWins[i]+'/'+[1,3,6][tier])
+   if(tier)command(row(box),on?'amuoff':'amuon',i,t(on?'unequip':s.amulet<0?'equipItem':'amuSwap'))
+  }
+ }
+ function inventory(){
+  const slots=[0,5,3,4,1,6,2,7]
+  const free=owned().filter(id=>equipped140(id%8)!==id)
+  const copies=ids140.filter(id=>s.jewels140?.copies?.[id]>0)
+  const stored=q('У запасі','Stored','В запасе','W zapasie','Vorrat')
+  const allLabel=q('Каталог','Catalog','Каталог','Katalog','Katalog')
+  const copyLabel=q('Копії','Copies','Копии','Kopie','Kopien')
+  const options=jnode140(body,'div','','filters142')
+  function select(mode){filter=mode;query='';page=0;item=-1;draw()}
+  for(const [mode,text] of [['own',mine+' '+owned().length],['all',allLabel],['buy',storeTag142()],['craft',craft],['copies',copyLabel+' '+copies.length],['amulets',t('amulets').split(' · ')[0]]]){
+   const b=pressed(jbtn140(options,text,()=>select(mode)),filter===mode)
+   b.dataset.filter=mode
+  }
+  if(filter==='amulets'){charms();return}
+  if(filter==='own'){
+   jnode140(body,'div',worn+' · '+slots.filter(i=>equipped140(i)>=0).length+'/8','label142')
+   const grid=jnode140(body,'div','','slotsJ140')
+   for(const i of slots){
+    const id=equipped140(i),b=jbtn140(grid,'',()=>{slot=i;select('slot')})
+    b.dataset.slot=i;jicon140(b,id>=0?id:-i-1)
+    jnode140(b,'small',railLabel140(i)+(id>=0?' · '+rankJ140(id):''))
+    b.title=railLabel140(i)+(id>=0?' · '+name(id):'')
+    b.setAttribute('aria-label',b.title)
+   }
+   if(!free.length){
+    if(!owned().length)note(q('Після третьої перемоги в лісі отримаєш першу гарантовану знахідку. Або зазирни в крамницю.','Your third forest victory guarantees a find. You can also visit the shop.','Третья победа в лесу принесёт находку. Можно заглянуть в лавку.','Trzecie zwycięstwo w lesie gwarantuje znalezisko. Możesz też zajrzeć do sklepu.','Der dritte Sieg im Wald garantiert einen Fund. Oder besuche den Laden.'))
+    else note(q('Торкнися комірки, щоб змінити прикрасу.','Tap a slot to change its item.','Нажми на ячейку, чтобы сменить украшение.','Dotknij pola, by zmienić ozdobę.','Zum Wechseln auf ein Fach tippen.'))
+    return
+   }
+   jnode140(body,'div',stored+' · '+free.length,'label142')
+  }
+  if(filter==='slot')jbtn140(row(),'‹ '+railLabel140(slot),()=>select('own'))
+  if(filter==='copies'&&!copies.length){
+   note(q('Коли отримаєш копію, її можна буде обміняти або розібрати на пил.','Extra copies can be traded or salvaged for dust.','Копии можно обменять или разобрать на пыль.','Kopie można wymienić lub rozłożyć na pył.','Kopien lassen sich tauschen oder zu Staub zerlegen.'))
+   return
+  }
+  if(filter==='buy'&&workshopOpen142()){
+   const first=t('starShop')+' · '+t('starMetal')+' '+ingots()
+   const next=s.made<3?' · '+t('starMake')+' → '+name(96+s.made):' · '+t('starRune')
+   note(first+next)
+  }
+  if(filter==='craft')note(q('Створення з пилу','Craft with dust','Создание из пыли','Tworzenie z pyłu','Aus Staub schmieden')+' · '+(s.jewels140?.dust||0)+' ✧')
+  const groups=filter==='buy'?[merchant140(),...ids140.slice(96,104)]:
+   filter==='own'?free:filter==='copies'?copies:
+   ids140.filter(id=>filter==='all'||filter==='slot'&&id%8===slot||filter==='craft'&&!own140(id)&&id!==106&&(id<96||id>=104))
+  const priority=id=>equipped140(id%8)===id?-4:id===s.jewels140?.recent?-3:own140(id)?-2:id>=96&&id<104?-1:0
+  if(filter!=='all'&&filter!=='buy')groups.sort((a,b)=>priority(a)-priority(b)||gate140(a)-gate140(b)||a-b)
+  if(filter==='craft'&&!groups.length){note(q('Усі доступні вироби зібрано.','All craftable items collected.','Все изделия собраны.','Wszystkie przedmioty zebrane.','Alle herstellbaren Stücke gesammelt.'));return}
+  if(groups.length>10){
+   const input=jnode140(body,'input','','field142')
+   input.type='search';input.value=query;input.placeholder=q('Назва або комплект','Item or set','Название или набор','Nazwa lub zestaw','Name oder Set')
+   input.setAttribute('aria-label',input.placeholder)
+   input.addEventListener('input',()=>{query=input.value;page=0;results()})
+  }
+  const list=jnode140(body,'div','','matches142')
+  function results(){
+   list.replaceChildren()
+   const needle=query.toLocaleLowerCase().trim()
+   const ids=!needle?groups:groups.filter(id=>[name(id),name140(id),railLabel140(id%8),id<96?setName140(id>>3):''].join(' ').toLocaleLowerCase().includes(needle))
+   const pages=Math.ceil(ids.length/10);page=Math.max(0,Math.min(page,pages-1))
+   if(!ids.length){note(q('Нічого не знайдено','No matches','Ничего не найдено','Brak wyników','Keine Treffer'),list);return}
+   if(pages>1){
+    const r=row(list)
+    jbtn140(r,'‹',()=>{page--;results();body.scrollTop=0},!page)
+    jnode140(r,'span',(page*10+1)+'–'+Math.min(ids.length,10*page+10)+' / '+ids.length)
+    jbtn140(r,'›',()=>{page++;results();body.scrollTop=0},page+1>=pages)
+   }
+   for(const id of ids.slice(10*page,10*page+10))tile(list,id)
+  }
+  results()
+ }
+
  function sets(){
   if(set>=0){
    jbtn140(row(),'‹ '+labels[1],()=>goSet(-1))
@@ -16057,7 +16109,7 @@ function openReliquary140(slot=-1,item=-1){
   if(!canOpen140()){box.close();return}
   purse.textContent=s.g+' ⬡ · '+(s.jewels140?.dust||0)+' ✧'
   for(const b of nav.children)pressed(b,b.dataset.tab===tab)
-  body.replaceChildren()
+  clearConfirm();body.replaceChildren()
   if(notice){jnode140(body,'div',notice,'messageJ140').setAttribute('role','status');notice=''}
   if(item>=0)detail(item)
   else if(tab==='bag')inventory()
@@ -16478,8 +16530,8 @@ function guideTopics119(){
    }).join('\n\n'),
    'Підказка під ударом показує бонус раси. Його вже враховано в числах. Звичайний удар, «Натиск» і «Крок у тінь» є фізичними атаками. Вогняний прийом мага теж вважається вогнем. Відповідь ворога забирає щонайменше 1 HP, якщо її не уникнути.',
    'раси темний ельф розбійник крок у тінь крит влучність перки пасивні ефекти тактика підказка падший янгол ангел світло вогонь еліра ельфійка орчиня вампірка гномка асурка'],
-  ['vault140','Де мої прикраси?','Герой або Речі → Релікварій. Торкнися прикраси, щоб порівняти, змінити чи підвищити її рівень. За 2, 4, 6 і 8 одягнених частин комплекту діють додаткові бонуси. Дублікати можна обміняти або розібрати на пил для кузні.'],
-  ['gear','Як поліпшити зброю й броню?','Зайди в «Торгівля й ремесло → Ринок» для покупок. Прикраси покращуй за золото у «Речі → Релікварій». У кузні є додаткові підсилення та руни. Бонуси додаються. Частина речей потребує вищого звання.','Вигляд одягу залежить від раси, класу й звання. Підсумок видно в «Герой → Образ → Характеристики». Подробиці є в «Речі → Спорядження».','амулет аксесуари зброя обладунок комплект'],
+  ['vault140','Де мої прикраси?','Герой або Речі → Релікварій. Угорі показано одягнені речі, під ними — запас. У каталозі знайди предмет за назвою, порівняй і зміни його або підвищ рівень. За 2, 4, 6 і 8 одягнених частин комплекту діють додаткові бонуси.','У крамниці є вісім базових прикрас і пропозиція купця на сьогодні. На картці базового предмета доступні його трофей, кування, руна й назва, якщо виконані вимоги. Копії можна обміняти або розібрати на пил для створення прикрас. Обереги підземель мають окреме місце.','прикраси оберіг обереги кування руна аксесуари реліквії купець копії пил майстерня обмін комплект'],
+  ['gear','Як поліпшити зброю й броню?','Зайди в «Торгівля й ремесло → Ринок» для покупок. Прикраси покращуй за золото у «Речі → Релікварій». Для прикрас кування й руни доступні на картці предмета в Релікварії. Бонуси додаються. Частина речей потребує вищого звання.','Вигляд одягу залежить від раси, класу й звання. Підсумок видно в «Герой → Образ → Характеристики». Подробиці є в «Речі → Спорядження».','амулет аксесуари зброя обладунок комплект'],
   ['pet','Як обрати вихованця?','Загін → Вихованці. Натисни на доступну тварину. Бери з собою одного вихованця за раз. Повторне натискання прибирає його з походу.','Деякі тварини відкриваються за вогні або сюжет. Із п’ятьма вогнями додаткові вихованці доступні за 6, 12 і 20 перемог. Рідкість зростає зі званням.','кіт вовк дракончик улюбленець вихованець'],
   ['crew','Чому не виходить найняти ще когось?','Загін → Найм. Перший найманець коштує 30 ⬡ і доступний після 4 драконів. Місця відкриваються після 4, 6, 8, 12, 20 та 30 перемог.','Обери супровід у «Супутниках». Експедиції й звіти відкривай у «Походах», припаси шукай у «Постачанні». Щоб відправити бійця в експедицію, звільни його від супроводу. Після повернення забери звіт.','партія загін найм помічник'],
   ['unlocks','Що відкриває моє звання?','Позначка ✓ показує доступ за званням. Для деяких дій потрібні також ресурси, місце або вільний час.',gate.join('\n'),'розблокування вимоги доступ таблиця']
@@ -17325,7 +17377,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.41.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.42.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }

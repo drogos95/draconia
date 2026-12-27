@@ -40,16 +40,19 @@ def check(browser,w,h):
     def tap(sel):
         p.locator('#vault140 '+sel).first.tap()
         audit()
+    def consume(op):
+        tap(f'[data-confirm142="{op}"]')
+        tap(f'[data-op="{op}"]')
     p.locator('[data-jewel-slot140="3"]').tap()
     audit()
     shot('j-slot')
     tap('[data-item="11"]')
     tap('[data-op="wear"]')
     assert ev('[equipped140(3),level140(11),level140(99)]')==[11,1,4]
-    tap('[data-op="raise"]')
+    consume('raise')
     assert ev('[level140(11),level140(99),s.g]')==[2,4,49505]
     shot('j-ring')
-    for i in range(4):tap('[data-op="dust"]')
+    for i in range(4):consume('dust')
     assert ev('[s.jewels140.dust,own140(11),level140(11)]')==[4,True,2]
     tap('[data-tab="sets"]')
     shot('j-sets')
@@ -66,13 +69,13 @@ def check(browser,w,h):
     ev("openPage('forge')")
     p.locator('#actions .linkJ140').tap()
     tap('[data-item="8"]')
-    tap('[data-op="make"]')
+    consume('make')
     assert ev('[s.jewels140.dust,own140(8)]')==[0,True]
     p.locator('#vault140 header button').tap()
     ev("openPage('tavern')")
     assert ev("!!document.querySelector('#actions .linkJ140')")
     ev("document.querySelector('#actions .linkJ140').click()")
-    tap('[data-op="deal"]')
+    consume('deal')
     assert ev('own140(merchant140())&&s.jewels140.merchant===s.day')
     p.locator('#vault140 header button').tap()
     ev("openPage('bag')")

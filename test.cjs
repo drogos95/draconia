@@ -16,8 +16,13 @@ for(let i=0;i<5;i++)takeLoot('wolf',false)
 assert.equal(s.loot[1],1)
 for(let i=0;i<5;i++)takeLoot('wolf',false)
 assert.equal(s.shards,1)
-s.loot.fill(1);s.g=1000;s.shards=12;openPage('forge');assert(!btn('refine7'));s.k=2
-for(let lang=0;lang<5;lang++){L.value=lang;openPage('bag');openPage('forge');assert(btn('refine7'))}
+s.loot.fill(1);s.g=1000;s.shards=12;openPage('forge');assert(!btn('refine7'))
+const refine=['jewel140','refine',101,s.jewels140?.rev||0,s.day].join('/')
+assert(!actJewel140(refine));s.k=2
+for(let lang=0;lang<5;lang++){
+ L.value=lang;openPage('bag');openPage('forge')
+ assert(!btn('refine7'));assert(btn('refine0')&&btn('refine4'))
+}
 s.k=0;L.value=1;openPage('bag');assert.equal(max(),44);assert.equal(boost(1),1)
 s.h=max();assert.equal(boost(5),1);assert.equal(boost(6),1)
 s.k=2;openPage('forge');s.jobs=4;s.smith=0;tap('work');assert.equal(s.g,1007)
@@ -446,7 +451,8 @@ test(function vaultTests(){
 test(function guardianCharms(){
  L.value=1;motion=false;Math.random=()=>.5
  const find=id=>actions.children.find(e=>e.dataset.id===id)
- openPage('bag');assert(!find('amu0'))
+ const charm=(op,id)=>['jewel140',op,id,s.jewels140?.rev||0,s.day].join('/')
+ openPage('bag');assert(!find('amu0'));assert(!actJewel140(charm('amuon',0)))
  Object.assign(s,{k:2,zone:0,l:5,c:0,r:0,h:30,w:0,a:0})
  openPage('wild')
  for(let i=1;i<=6;i++){
@@ -454,13 +460,19 @@ test(function guardianCharms(){
   assert.equal(s.amulet,0);assert.equal(amuBonus(0),i<3?4:i<6?7:10)
   assert.equal(s.detail.includes('✦'),[1,3,6].includes(i))
  }
- openPage('bag');assert(find('amu0')&&!find('amu1'));find('amu0').onclick();assert.equal(s.amulet,-1)
+ openPage('bag');assert(!find('amu0')&&!find('amu1'))
+ assert(!actJewel140(charm('amuon',1)))
+ const off=charm('amuoff',0)
+ assert(actJewel140(off));assert(!actJewel140(off));assert.equal(s.amulet,-1)
  s.vaultWins=[6,3,1,6,3];s.worn=[0,1,2]
  for(let lang=0;lang<5;lang++){
   L.value=lang;art=!!(lang%2);render()
   for(let i=0;i<5;i++){
-   const el=find('amu'+i);assert(el.innerHTML.includes(t('amu'+i)));el.onclick()
+   assert(!find('amu'+i));assert(t('amu'+i)&&amuStat183(i).includes(t('aFx'+i)))
+   const on=charm('amuon',i)
+   assert(actJewel140(on));assert(!actJewel140(on))
    assert.equal(s.amulet,i);assert.deepEqual(s.worn,[0,1,2])
+   assert(s.jewels140.worn.every(id=>id===-1))
   }
  }
  const enemy=()=>({type:'wolf',h:200,full:200})
@@ -616,22 +628,35 @@ test(function legendaryWorkshop(){
  function tap(id){assert(btn(id),id);btn(id).onclick()}
  Object.assign(s,{smith:4,jobs:1,g:500,shards:40,scales:2,k:0,c:0,l:8,zone:0,r:0})
  openPage('forge');assert(!btn('starShop'));tap('work')
- assert.equal(ingots(),1);assert(!btn('starShop'));s.k=1;render();tap('starShop');const hp=max(),before=s.g,make=btn('make0')
- make.onclick();make.onclick();assert.equal(max(),hp+8);assert.equal(ingots(),0);assert.equal(s.g,before-30)
- s.smith=30;render();assert(!btn('make1'));assert(!actions.parts.join('').includes(t('star1')))
- const cast=btn('rune0');cast.onclick();cast.onclick();assert.equal(s.shards,38);assert.equal(potionHP(),35)
- s.k=2;s.smith=9;render();assert(!btn('make1'));s.smith=10;render()
- const damage=strikeBase(false),magic=strikeBase(true);tap('make1');assert.equal(strikeBase(false),damage+3);tap('rune1');assert.equal(strikeBase(true),magic+8)
- s.k=4;s.smith=30;render();assert(!btn('make2'))
- s.k=5;s.smith=19;render();assert(!btn('make2'));s.smith=20;s.scales=0;render();assert(!btn('make2'))
- s.scales=2;render();tap('make2');tap('rune2');assert.equal(ingots(),0);assert(!btn('cityOrder'));assert.equal(s.scales,0);assert.equal(s.shards,19)
+ function smith(op,i,allowed=true){
+  const cmd=['jewel140',op,96+i,s.jewels140?.rev||0,s.day].join('/')
+  assert.equal(!!actJewel140(cmd),allowed,cmd)
+  assert(!actJewel140(cmd),'stale '+cmd)
+  render()
+  assert(!btn('make'+i)&&!btn('rune'+i)&&!btn('nameStar'+i))
+ }
+ assert.equal(ingots(),1);assert(!btn('starShop'));smith('forge',0,false)
+ s.k=1;render();tap('starShop')
+ const hp=max(),before=s.g
+ smith('forge',0);assert.equal(max(),hp+8);assert.equal(ingots(),0);assert.equal(s.g,before-30)
+ s.smith=30;smith('forge',1,false);assert(!actions.parts.join('').includes(t('star1')))
+ smith('rune',0);assert.equal(s.shards,38);assert.equal(potionHP(),35)
+ s.k=2;s.smith=9;smith('forge',1,false);s.smith=10
+ const damage=strikeBase(false),magic=strikeBase(true)
+ smith('forge',1);assert.equal(strikeBase(false),damage+3)
+ smith('rune',1);assert.equal(strikeBase(true),magic+8)
+ s.k=4;s.smith=30;smith('forge',2,false)
+ s.k=5;s.smith=19;smith('forge',2,false);s.smith=20;s.scales=0;smith('forge',2,false)
+ s.scales=2;smith('forge',2);smith('rune',2)
+ assert.equal(ingots(),0);assert(!btn('cityOrder'));assert.equal(s.scales,0);assert.equal(s.shards,19)
  s.smith=30;render();const order=btn('cityOrder'),gold=s.g,score=s.cityScore[0];order.onclick();order.onclick()
  assert.equal(s.g,gold+95);assert.equal(s.cityScore[0],score+5);assert.equal(ingots(),1);assert(!btn('cityOrder'))
  s.orderDay--;render();tap('cityOrder');assert.equal(ingots(),0)
  $('back').onclick();assert.equal(s.place,'forge');assert(!s.room);assert.equal(workPay(),17)
  for(let lang=0;lang<5;lang++){L.value=lang;art=!!(lang%2);openPage('forge');tap('starShop');openPage('hero');openPage('bag')
-  const equipment=actions.children.find(el=>el.className==='wide kit180 market170')
-  assert(equipment.dataset.bag77==='gear'&&equipment.children.some(row=>row.children.some(copy=>copy.firstChild?.textContent?.includes(t('star2')))))
+  assert(!actions.children.some(el=>el.className==='wide kit180 market170'))
+  assert.equal(equipped140(2),98);assert.equal(kitName180(2),t('star2'))
+  assert(effectJ140(98).includes(t('starFx2')))
  }
  s.p=1;s.h=1;render();tap('potion');assert.equal(s.h,36)
  s.e={h:500,full:500,type:'wolf'};s.h=50;hit();assert.equal(s.h,40)
@@ -923,7 +948,10 @@ test(function pubBalance(){
  }
  s.beacons=5;s.familiar=0;openPage('crew');tap('pubNick');set('nick0','Сірко');tap('savePersonal');assert.equal(s.nick0,'Сірко')
  s.k=3;s.property=2;openPage('estate');assert(!get('tavern'));tap('pubEstate');set('estateName','Дуби');set('motto','Шумимо');tap('savePersonal')
- s.k=5;s.smith=30;s.made=3;openPage('forge');s.room='starShop';render();tap('nameStar2');set('craft2','Шлях');tap('savePersonal');assert(starTitle(2).includes('Шлях'))
+ s.k=5;s.smith=30;s.made=3;openPage('forge');s.room='starShop';render()
+ const rename=['jewel140','name',98,s.jewels140?.rev||0,s.day,'Шлях'].join('/')
+ assert(!get('nameStar2'));assert(actJewel140(rename));assert(!actJewel140(rename))
+ assert(starTitle(2).includes('Шлях'))
  s.e={type:'boss',b:true,h:1};hit();assert.equal(s.motto,'Шумимо');assert.equal(s.house,'Місяць & кіт');assert.equal(s.label5,'Фенікс')
  console.log('PASS 20 inn levels, 6 recipes, 120 sales scenarios, ledger, combat, daily limit, names and rebirth')
  }finally{Date.now=saved}
@@ -1502,7 +1530,10 @@ test(function holdingViews(){
  const modal=$('fields');modal.showModal=()=>modal.open=true;modal.close=()=>modal.open=false
  tap('plots');assert(modal.children.some(el=>el.dataset.view==='farm'&&el.dataset.tier==='3'));tap('fieldsClose',modal)
  openPage('forge');check('forge',0);tap('starShop')
- for(let i=0;i<3;i++){tap('make'+i);check('forge',i+1)}
+ for(let i=0;i<3;i++){
+  const cmd=['jewel140','forge',96+i,s.jewels140?.rev||0,s.day].join('/')
+  assert(actJewel140(cmd));render();check('forge',i+1)
+ }
  $('back').onclick();check('forge',3)
  s.club=0;openPage('leisure');tap('seals');assert.equal(banner.dataset.view,'')
  s.clanName='Грім';normalizeClan();s.clanOrders=6;s.vault=555;render();assert(!find('clanHall'));s.room='legacy132';render();check('fort',0)
@@ -3001,6 +3032,24 @@ test(function unifiedGear112(){
  const stats=()=>[s.g,s.b,s.h,max(),potionHP(),workPay(),strikeBase(false),strikeBase(true),kitSet180(),s.amulet,s.runes,s.made]
  const before=stats()
  const inspect=node=>[node.textContent||'',...node.children.map(inspect)].join(' ')
+ // Use the browser-only vault with the same lightweight node fixture as the game.
+ document.createElementNS=()=>new E
+ document.body=new E
+ E.prototype.isConnected=true
+ E.prototype.addEventListener=function(event,fn){if(event==='click')this.click=fn}
+ E.prototype.remove=function(){}
+ E.prototype.showModal=function(){this.open=true}
+ const link=()=>actions.children.find(el=>el.className?.split(' ').includes('linkJ140'))
+ const detail=id=>{
+  document.body.replaceChildren();openReliquary140(-1,id)
+  const box=document.body.lastChild
+  assert(box.open&&box.id==='vault140')
+  if(id<0){
+   const nodes=el=>[el,...el.children.flatMap(nodes)]
+   nodes(box).find(el=>el.dataset.filter==='amulets').click()
+  }
+  return inspect(box)
+ }
  const tabs=()=>$('innTabs74').children.map(el=>el.dataset.bag77)
  for(const pics of [false,true])for(let lang=0;lang<5;lang++){
   art=pics;L.value=lang
@@ -3014,31 +3063,38 @@ test(function unifiedGear112(){
   assert(!current.includes('A & B')&&!current.includes(amuStat183(0)))
   commands79().get('actions/toAccessories127/0').onclick()
   assert.equal(s.place,'bag');assert.equal(backTo68(),'hero')
-  assert(actions.children.find(el=>el.dataset.id==='amu0').innerHTML.includes(amuStat183(0)))
+  assert(!commands79().has('actions/amu0/0'))
+  assert.deepEqual(tabs(),['gear','stock'])
+  assert.equal(link().dataset.bag77,'gear')
+  assert(!actions.children.some(el=>el.className==='wide kit180 market170'))
+  const charms=detail(-1)
+  for(let i=0;i<5;i++){
+   assert(charms.includes(t('amu'+i)+' · II'))
+   assert(charms.includes(amuStat183(i)))
+  }
+  const listed=[96,97,98].map(detail).join(' ')
+  assert(listed.includes(t('star0'))&&listed.includes('A & B')&&listed.includes(t('star2')))
+  assert(effectJ140(96).includes(t('starFx0'))&&!effectJ140(97).includes(t('starFx1')))
+  assert(listed.includes(t('bonusHit')+' +3')&&listed.includes(t('defence')+' +2'))
+  assert.equal(kitEffect180(0,2),'HP +22');assert.equal(kitEffect180(0,3,true),'+25')
+  assert(listed.includes(kitCaption112()+' · 6/6 · HP +4'))
+  for(const i of [0,1,2]){
+   assert.equal(listed.includes(t('starFx'+i)+' · '+starPrice(runeCost112(i),true)),i!==0)
+  }
   previousPage();assert.equal(s.place,'hero')
   openPage('market')
-  const marketKit=commands79().get('actions/toAccessories127/0')
-  assert(marketKit)
+  assert(!commands79().has('actions/toAccessories127/0'))
   assert(![...commands79().keys()].some(k=>k.startsWith('actions/kit180_')))
-  marketKit.onclick();assert.equal(s.place,'bag');assert.equal(backTo68(),'market')
-  assert.deepEqual(tabs(),['gear','stock'])
-  const gear=actions.children.find(el=>el.className==='wide kit180 market170')
-  assert.equal(gear.dataset.bag77,'gear')
-  const listed=inspect(gear)
-  assert(listed.includes(t('star0'))&&listed.includes('A & B')&&listed.includes(t('star2')))
-  const effects=gear.children.flatMap(item=>item.children).flatMap(copy=>copy.children)
-    .filter(el=>el.className==='forged112').map(el=>el.textContent).join(' ')
-  assert(effects.includes(t('starFx0'))&&!effects.includes(t('starFx1')))
-  assert(listed.includes(t('bonusHit')+' +3')&&listed.includes(t('defence')+' +2'))
-  assert(listed.includes(t('starWear'))&&listed.includes('HP +22 → +25'))
-  assert(listed.includes(runeHint112(1))&&listed.includes(runeHint112(2))&&!listed.includes(runeHint112(0)))
+  assert(link()&&link().dataset.city114&&!link().dataset.id)
   assert.deepEqual(stats(),before)
  }
+ openPage('bag')
  s.passages[2]=2;render();assert(tabs().includes('gifts'))
  s.passages[2]=0;s.gifts=1;render();assert(tabs().includes('gifts'))
  openPage('forge');commands79().get('actions/starShop/0').onclick()
- assert(actions.parts.join('').includes(runeHint112(2)))
- assert(!commands79().has('actions/rune2/0'))
+ assert(link());assert(!commands79().has('actions/rune2/0'))
+ assert(!actJewel140(['jewel140','rune',98,s.jewels140?.rev||0,s.day].join('/')))
+ assert.deepEqual(stats(),before)
  console.log('PASS read-only profile, combined equipment, rune costs, amulet and separate bonus tab in 5 languages')
 })
 

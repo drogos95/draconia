@@ -27,6 +27,8 @@ node combat1394-test.cjs
 node market1394-test.cjs
 node caravan-kit-test.cjs
 node reliquary140-test.cjs
+node commands142-test.cjs
+python3 reliquary142-mobile.py
 node trophies183.cjs
 python3 reliquary140-mobile.py
 python3 rail140-mobile.py
@@ -53,7 +55,7 @@ node wild-balance141.cjs --samples=96 --rebirth --late
 TRIALS=16 MODES=hint,stock,cycle node dragon-balance141.cjs "$OLD" game.html
 ```
 
-Для 1.41.0 оновлюється модуль правил у `roads-guard`. Нових міграцій бази для бойового балансу немає.
+Для 1.42.0 спочатку онови правила `roads-guard`. Міграція бази не потрібна. Разом із грою опублікуй атлас прикрас `assets/<sha256>.webp`. Звір його SHA-256 з іменем файлу й перевір завантаження атласу при оновленні з попередньої версії.
 
 ## Збірка з кореня репозиторію
 

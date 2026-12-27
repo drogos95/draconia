@@ -42,3 +42,19 @@ frame.state.k=0
 assert.throws(()=>move(...gear,'actions/forge/0'),/invalid action/)
 assert.equal(move(...gear,'actions/gearMarket135/0').state.place,'market')
 console.log('PASS guard routes for hero equipment, rune purchase, market, return, and first-dragon gate')
+// Opening the Reliquary is local. A queued route and one final purchase
+// must replay in order, without treating the purchase as navigation.
+const via=[...gear,'actions/gearMarket135/0']
+const cmd=['jewel140','buy',96,frame.state.jewels140?.rev||0,frame.state.day].join('/')
+const purchase=step(structuredClone(frame),{cmd,via})
+assert.equal(purchase.state.place,'market')
+assert.equal(purchase.state.g,frame.state.g-180)
+assert.equal(purchase.state.jewels140.worn[0],96)
+assert.throws(()=>step(structuredClone(purchase),{cmd}),/invalid action/)
+assert.throws(()=>move(...via,cmd),/invalid action/)
+assert.throws(()=>move(...via,'actions/toAccessories127/0'),/invalid action/)
+const returned=step(purchase,{cmd:back})
+assert.equal(returned.state.place,'bag')
+assert.equal(returned.view.bagPage77,'gear')
+assert.equal(returned.state.kit180[0],1)
+console.log('PASS queued route to the market, one direct Reliquary purchase, replay rejection, return to equipment')

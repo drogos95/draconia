@@ -1,24 +1,32 @@
 // Local checks use the same serialized frames and action IDs as online play.
 const assert=require('node:assert/strict')
 const step=Function(require('./online/guard/build.cjs').replace('export function','function')+';return step79')()
-let f=step(null,{cmd:''})
+let f=step(step(null,{cmd:''}),{cmd:'identity',identity:{name:'Астер',sex:0,r:0,c:0}})
 Object.assign(f.state,{place:'hero',g:1666,b:109,k:3,l:14,h:80,amulet:0,worn:[0,1,5],kit180:[1,1,1,1,1,1],shards:20})
 f.state.loot.fill(2)
 f.state.vaultWins.fill(3)
 function tap(action){f=step(structuredClone(f),{cmd:'actions/'+action+'/0',confirmed:true})}
+function jewel(op,id){
+ const cmd=['jewel140',op,id,f.state.jewels140?.rev||0,f.state.day].join('/')
+ f=step(structuredClone(f),{cmd})
+ assert.throws(()=>step(structuredClone(f),{cmd}),/invalid action/)
+}
 assert.throws(()=>tap('amulet190'),/invalid action/)
 f=step(structuredClone(f),{cmd:'footer/bag/0'})
 assert.equal(f.state.place,'bag')
 assert.equal(f.view.bagPage77,'gear')
 assert.throws(()=>tap('relic5'),/invalid action/)
 assert.deepEqual(f.state.loot,Array(8).fill(2))
-tap('amu1')
+assert.throws(()=>tap('amu1'),/invalid action/)
+jewel('amuon',1)
 assert.equal(f.state.amulet,1)
-tap('kit180_bag_1_1_450')
+assert.throws(()=>tap('kit180_bag_1_1_450'),/invalid action/)
+jewel('raise',97)
 assert.deepEqual(f.state.kit180,[1,2,1,1,1,1])
 assert.equal(f.state.g,1216)
 f.state.place='forge'
-tap('refine5')
+assert.throws(()=>tap('refine5'),/invalid action/)
+jewel('refine',97)
 assert.equal(f.state.loot[5],3)
 assert.equal(f.state.g,1076)
 assert.equal(f.state.b,109)
@@ -47,10 +55,10 @@ function inspect(){
  assert.equal(workPay(),base+6)
  assert(kitEffect180(1,1).includes('+6'))
  assert(extra183(1).includes('з них +4'))
- // Each inline gem has its own gradient IDs, even on the same page.
- const gem=svg=>svg.replace(/drj[0-9]+/g,'drj')
- assert(relicIcon(5).includes('<svg'))
- assert.equal(gem(relicIcon(5)),gem(kitIcon180(1)))
+ // The work trophy and its base bracelet refer to the same catalogue sprite.
+ assert(relicIcon(5).includes('data-jewel142="97"'))
+ assert.equal(relicIcon(5),kitIcon180(1))
+ assert.equal(new Set(kitIds180.map(kitIcon180)).size,6)
  for(const place of ['hero','bag','hero']){
   openPage(place)
   assert(!Array.from($('innTabs74').children).some(el=>el.dataset.bag77==='relics'))
@@ -60,8 +68,9 @@ function inspect(){
    assert(!commands79().has('actions/amulet190/0'))
   }
   else {
-   const amulet=actions.children.find(el=>el.dataset.id==='amu0')
-   assert(amulet.dataset.bag77==='gear'&&amulet.innerHTML.includes(amuStat183(0)))
+   assert(!commands79().has('actions/amu0/0'))
+   assert.equal(amuStat183(0),t('aFx0')+' +7')
+   assert.equal(amuBonus(0),7)
   }
  }
  openPage('bag')
@@ -69,8 +78,9 @@ function inspect(){
  s.worn=[];render()
  assert.equal(workPay(),base+6)
  s.g=466;s.shards=16;openPage('forge')
- const refine=commands79().get('actions/refine5/0')
- refine.onclick();refine.onclick()
+ assert(!commands79().has('actions/refine5/0'))
+ const refine=['jewel140','refine',97,s.jewels140?.rev||0,s.day].join('/')
+ assert(actJewel140(refine));assert(!actJewel140(refine))
  assert.equal(s.g,326);assert.equal(s.shards,12);assert.equal(workPay(),base+8)
  assert.equal(kitLevel180(1),1);assert.equal(s.amulet,0)
 }

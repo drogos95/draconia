@@ -32,6 +32,8 @@ function check(){
  }
  L.value='1'
  assert.equal(name140(106),'Перо сера Клюва де Кря')
+ assert.equal(name140(95),'Вузол вічності')
+ assert.equal(name140(129),'Медальйон Забутого бога')
  for(let i=0;i<130;i++){
   assert.equal(gate140(i),i<120?[0,0,1,2,4,8,12,20,35,50,90,150,0,0,10][i>>3]:[1,4,8,12,20,35,50,90,150,200][i-120])
   assert.equal(rarity140(i),i<120?[1,1,2,2,3,3,4,4,4,5,5,6,0,2,4][i>>3]:6)
@@ -153,12 +155,12 @@ function check(){
  assert.equal(s.jewels140.copies[0],4)
  for(let i=0;i<4;i++)play('dust',0)
  assert(own140(0));assert.equal(s.jewels140.dust,4);assert(!actJewel140(cmd('dust',0)))
- s.place='hero';assert(!actJewel140(cmd('make',1)))
- s.place='forge';play('make',1);assert.equal(s.jewels140.dust,0);assert(own140(1))
+ s.place='wild';assert(!actJewel140(cmd('make',1)))
+ s.place='hero';play('make',1);assert.equal(s.jewels140.dust,0);assert(own140(1))
  s.jewels140.dust=100
  for(const id of [1,96,102,103,106,120])assert(!actJewel140(cmd('make',id)))
  const sale=merchant140(),cash=s.g
- assert(!actJewel140(cmd('deal',sale)));s.place='tavern'
+ s.place='square';assert(!actJewel140(cmd('deal',sale)));s.place='bag'
  play('deal',sale);assert.equal(s.g,cash-merchantCost140());assert(own140(sale))
  assert(!actJewel140(cmd('deal',sale)))
  // Even with every optional roll missing, the third clear and the pity drop pay out.
@@ -216,7 +218,7 @@ reject(start,make(start,'buy',2.5))
 reject(start,buy.replace(/\/\d+$/,'/'+(start.state.day-1)))
 reject(start,buy.replace('/102/0/','/102/2/'))
 reject(start,'navigate129',{via:[buy]})
-for(const changes of [{place:'square'},{g:209},{dead:true},{e:{type:'wolf',h:30,full:30}},{place:'forge',smith:5,k:50,room:'starShop'}]){
+for(const changes of [{place:'square'},{g:209},{dead:true},{e:{type:'wolf',h:30,full:30}},{place:'forge',smith:4,k:50,room:'starShop'}]){
  const f=structuredClone(start)
  Object.assign(f.state,changes)
  reject(f,buy)
