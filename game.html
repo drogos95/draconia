@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.39.4</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.39.5</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -42,7 +42,7 @@ body{background:var(--base140);color:#f6edd9}header,footer{background:color-mix(
 #fx b,#combatFx1394 b{font:700 24px Georgia;text-shadow:0 2px 4px #000,0 0 9px #000;animation:float 950ms both}
 #fx b{position:absolute;top:44%}
 #combatFx1394 b{grid-row:1;grid-column:1;z-index:1;white-space:nowrap;padding:2px 5px;border-radius:7px;background:#071616d6}
-/* When scrolling leaves only the bottom of the portrait, stay clear of its caption. */
+/* Keep combat labels above the caption on compact or partially scrolled portraits. */
 #combatFx1394[data-cropped=yes] b{align-self:start;margin-top:5px;animation-name:hit1394}
 #combatFx1394[data-cropped=yes] i{left:74%}
 @keyframes hit1394{0%{opacity:0;transform:translateY(7px)}16%,72%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-9px)}}
@@ -2485,7 +2485,7 @@ html[data-art72=yes] body:has(#main64[data-page74=bag]){
 #actions .region138map .region138capital,#actions .region138map button{position:absolute;transform:translateX(-50%);font:600 clamp(13px,4.1cqi,17px)/1.15 Georgia,serif;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 #actions .region138map button{display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:6px;min-width:0;max-width:39%;width:max-content;min-height:46px;margin:-9px 0 0;padding:4px 0;border:0;box-shadow:none!important;background:none!important;touch-action:manipulation}
 #actions .region138map button[data-province138="2"]{flex-direction:column-reverse;transform:translate(-50%,-100%);margin-top:9px}
-#actions .region138map button:before{content:"";position:relative;left:clamp(9px - 50%,var(--pin-offset139),50% - 9px);width:10px;height:10px;border:1px solid #ffefbc;transform:rotate(45deg);background:#303226;box-shadow:0 0 0 2px #322313da,0 1px 6px #000}
+#actions .region138map button:before{content:"";position:relative;left:clamp(9px - 50%,var(--pin-offset139),50% - 9px);width:10px;height:10px;border:1px solid #ffefbc;border-radius:50%;background:#303226;box-shadow:0 0 0 2px #322313da,0 1px 6px #000}
 #actions .region138map button span,#actions .region138map .region138capital{display:block;max-width:100%;padding:4px 7px;border-radius:5px;box-shadow:0 2px 5px #0008;text-shadow:none}
 #actions .region138map button span{border:1px solid #d6b575;background:#142b2bee;color:#ffefc9}
 #actions .region138map button[aria-pressed=true] span{background:#833722;border-color:#ffe39c;color:#fff6d8;outline:2px solid #512d20}
@@ -2700,7 +2700,7 @@ dialog .sea138 .coast139 button:focus-visible span,#actions .worldChart139 butto
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.39.4</small></dialog>
+<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.39.5</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -3172,7 +3172,7 @@ function refreshTurns164(now){
  s.day=s.day??Math.floor(Date.now()/period);normalizeTurns77(s);s.zone=s.zone??0;s.tav=s.tav??0;s.cash=s.cash??0;s.guests=s.guests??0;s.tavAt=s.tavAt??Date.now();
 
 Object.assign(D,{
- square:['Площадь','Площа','Square','Rynek','Marktplatz'], wild:['За городом','За містом','Wilderness','Dzicz','Wildnis'], forge:['Кузница','Кузня','Forge','Kuźnia','Schmiede'], estate:['Владения','Володіння','Estate','Posiadłość','Anwesen'], tavern:['Таверны','Таверни','Taverns','Karczmy','Gasthäuser'], market:['Рынок','Ринок','Market','Rynek handlowy','Markt'], after:['Мир мёртвых','Світ мертвих','Underworld','Zaświaty','Totenreich'], revive:['Воскреснуть','Воскреснути','Resurrect','Wskrześ','Auferstehen'], spirit:['Испытание духа','Випробування духу','Spirit trial','Próba ducha','Geisterprüfung'], work:['Ковать подковы','Кувати підкови','Forge horseshoes','Kuj podkowy','Hufeisen schmieden'], hunt:['Охота на фазанов','Полювання на фазанів','Pheasant hunt','Polowanie na bażanty','Fasanenjagd'], build:['Построить / улучшить','Побудувати / покращити','Build / upgrade','Buduj / ulepsz','Bauen / verbessern'], harvest:['Собрать урожай','Зібрати врожай','Harvest','Zbierz plony','Ernten'], cottage:['Участок','Ділянка','Plot','Działka','Grundstück'], farm:['Ферма','Ферма','Farm','Farma','Bauernhof'], castle:['Торговый двор','Торговий двір','Trading yard','Dziedziniec handlowy','Handelshof'], joke:['Гусь украл шляпу мэра. Награда за молчание: 3 золота.','Гусак вкрав капелюх мера. Нагорода за мовчання: 3 золота.','A goose stole the mayor’s hat. Hush money: 3 gold.','Gęś ukradła kapelusz burmistrza. Za milczenie: 3 złota.','Eine Gans stahl den Hut des Bürgermeisters. Schweigegeld: 3 Gold.'], contest:['Конкурс тыкв','Конкурс гарбузів','Pumpkin contest','Konkurs dyń','Kürbiswettbewerb'], dead:['Ты умер. Даже драконы смеются.','Ти помер. Навіть дракони сміються.','You died. Even dragons laugh.','Nie żyjesz. Nawet smoki się śmieją.','Du bist tot. Sogar Drachen lachen.']});
+ square:['Площадь','Площа','Square','Rynek','Marktplatz'], wild:['За городом','За містом','Wilderness','Dzicz','Wildnis'], forge:['Кузница','Кузня','Forge','Kuźnia','Schmiede'], estate:['Владения','Володіння','Estate','Posiadłość','Anwesen'], tavern:['Таверны','Таверни','Taverns','Karczmy','Gasthäuser'], market:['Рынок','Ринок','Market','Rynek handlowy','Markt'], after:['Мир мёртвых','Світ мертвих','Underworld','Zaświaty','Totenreich'], revive:['Воскреснуть','Воскреснути','Resurrect','Wskrześ','Auferstehen'], spirit:['Испытание духа','Випробування духу','Spirit trial','Próba ducha','Geisterprüfung'], work:['Ковать подковы','Кувати підкови','Forge horseshoes','Kuj podkowy','Hufeisen schmieden'], hunt:['Охота на фазанов','Полювання на фазанів','Pheasant hunt','Polowanie na bażanty','Fasanenjagd'], build:['Построить / улучшить','Побудувати / покращити','Build / upgrade','Buduj / ulepsz','Bauen / verbessern'], harvest:['Собрать урожай','Зібрати врожай','Harvest','Zbierz plony','Ernten'], cottage:['Участок','Ділянка','Plot','Działka','Grundstück'], farm:['Ферма','Ферма','Farm','Farma','Bauernhof'], castle:['Торговый двор','Торговий двір','Trading yard','Dziedziniec handlowy','Handelshof'], joke:['Шляпу мэра украл сэр Клюв де Кря. Награда за молчание: 3 золота.','Капелюх мера поцупив сер Клюв де Кря. Нагорода за мовчання: 3 золота.','Sir Kliuv de Kria stole the mayor’s hat. Hush money: 3 gold.','Sir Kliuv de Kria ukradł kapelusz burmistrza. Za milczenie: 3 złota.','Sir Kliuv de Kria stahl den Hut des Bürgermeisters. Schweigegeld: 3 Gold.'], contest:['Конкурс тыкв','Конкурс гарбузів','Pumpkin contest','Konkurs dyń','Kürbiswettbewerb'], dead:['Ты умер. Даже драконы смеются.','Ти помер. Навіть дракони сміються.','You died. Even dragons laugh.','Nie żyjesz. Nawet smoki się śmieją.','Du bist tot. Sogar Drachen lachen.']});
 // Keep the stable zone index for old saves and the compass captions on the map.
 const towns121=[
  ['Ладоград','Ладоград','Ladohrad','Ładogród','Ladograd'],
@@ -4581,11 +4581,11 @@ function portrait(foe){
  const post=!s.e&&!s.dead&&['victory','ready','trained','rebirth'].includes(s.msg)
  const kind=foe||(post?s.lastEnemy:null)
  const i=foes.indexOf(kind),bar=$('banner')
- bar.dataset.creature16='';bar.dataset.gate='';bar.dataset.opponent=i<0?'':kind
+ theme116('creature16','',bar);theme116('gate','',bar);theme116('opponent',i<0?'':kind,bar)
  const den=s.e?s.e.den:post?s.lastDen:-1
  const scene=s.e||{deep:true,den,passage:s.lastPassage}
- bar.dataset.arch=archon(scene)>=0?'yes':''
- bar.dataset.den=validDen(den)?'yes':''
+ theme116('arch',archon(scene)>=0?'yes':'',bar)
+ theme116('den',validDen(den)?'yes':'',bar)
  if(validDen(den)){
  bar.style.setProperty('--denX',den%4*100/3+'%');bar.style.setProperty('--denY',Math.floor(den/4)*100/3+'%')
  $('over').textContent=t('vault'+Math.floor(den/3))+' · '+(den%3+1)+'/3'
@@ -4593,16 +4593,16 @@ function portrait(foe){
  if(s.e)$('title').textContent=denLabel(s.e)
  }
  const elite=validKind(s.e?s.e.rare:post?s.lastRare:-1)
- bar.dataset.rare=elite>=0?'yes':''
+ theme116('rare',elite>=0?'yes':'',bar)
  if(elite>=0){
  bar.style.setProperty('--rareX',elite*50+'%')
  $('over').textContent=t('rareMark')
  if(s.e)$('title').textContent=t('rare'+elite)
  }
- bar.dataset.elder=''
+ theme116('elder','',bar)
  if(kind==='boss'){
   const id=s.e?wyrm():dragonId(s.lastWyrm)?s.lastWyrm:(s.k+2)%3
-  bar.dataset.elder=id>=3?'yes':''
+  theme116('elder',id>=3?'yes':'',bar)
   bar.style.setProperty('--beast',id%3*50+'%')
   bar.style.setProperty('--elderY',id>=6?'100%':'0%')
   if(active113()&&elite113())$('title').textContent=title113()
@@ -4617,14 +4617,14 @@ function portrait(foe){
  }
  const id16=s.e?s.e.creature16:post?s.last16:null
  if(Number.isInteger(id16)&&beasts16[id16]&&elite<0&&kind!=='boss'){
-  bar.dataset.creature16='yes'
+  theme116('creature16','yes',bar)
   bar.style.setProperty('--x16',[1.2,50,98.8][id16%3]+'%')
   bar.style.setProperty('--y16',[1,33.67,66.33,99][Math.floor(id16/3)]+'%')
   $('title').textContent=beast172(id16)
  }
  const gate=s.e?keeper():post?validKind(s.lastKeeper):-1
  if(gate>=0){
- bar.dataset.gate=String(gate)
+ theme116('gate',String(gate),bar)
  $('over').textContent=(post?t('victory')+' · ':'')+t('rift'+gate)
  $('title').textContent=t('gate'+gate)
  }
@@ -4707,15 +4707,16 @@ function anchorCity116(){
 }
 anchorCity116()
 window.addEventListener?.('resize',anchorCity116,{passive:true})
-function theme116(name,value){
- const d=document.documentElement.dataset
+// Scene selectors are read on every redraw. Only invalidate styles when their values change.
+function theme116(name,value,element=document.documentElement){
+ const d=element.dataset
  if(d[name]!==String(value))d[name]=String(value)
 }
 function scenic(){
  theme116('zone116',s.zone)
  theme116('class116',s.c)
  theme116('trail116',s.place==='wild'&&!s.dead?'yes':'no')
- $('banner').dataset.panorama116=art&&!s.e&&!s.dead&&!s.room?(s.place==='square'?String(s.zone):s.place==='wild'?'5':''):''
+ theme116('panorama116',art&&!s.e&&!s.dead&&!s.room?(s.place==='square'?String(s.zone):s.place==='wild'?'5':''):'',$('banner'))
  label129('motion',(motion?'✓ ':'○ ')+t('motion'))
  theme116('art72',art?'yes':'no')
  theme116('motion',animate()?'yes':'no')
@@ -4740,7 +4741,9 @@ function fitCombat1394(layer){
  const edge=document.querySelector('header').getBoundingClientRect().bottom
  const area=banner.bottom-edge>=54?banner:actions.getBoundingClientRect()
  const top=Math.max(edge,area.top),height=Math.min(160,area.bottom-top,window.innerHeight-top)
- layer.dataset.cropped=area===banner&&height<145?'yes':'no'
+ // Centered captions can enter the popup row even on a fully visible portrait.
+ const caption=area===banner&&$('over').getBoundingClientRect?.()
+ layer.dataset.cropped=area===banner&&(height<145||caption?.top<top+height/2+24)?'yes':'no'
  Object.assign(layer.style,{top:top+'px',left:area.left+'px',width:area.width+'px',height:Math.max(0,height)+'px'})
 }
 function fx(k,harm,delta,coins,combat=false){
@@ -5418,7 +5421,7 @@ for(const record of `tips|Подсказки|Підказки|Hints|Wskazówki|H
 supper|Обед путника|Обід мандрівника|Traveller’s lunch|Obiad podróżnika|Wandermahl
 mealHint|Бесплатный обед вернёт 3 похода.|Безкоштовний обід поверне 3 походи.|A free meal restores 3 turns.|Darmowy obiad przywraca 3 wyprawy.|Ein kostenloses Essen bringt 3 Züge.
 goLight|Зажги огонь и забери награду за главу.|Запали вогонь і забери нагороду за розділ.|Light the beacon and collect your chapter reward.|Rozpal ogień i odbierz nagrodę.|Entzünde das Feuer und hol die Belohnung.
-goTrain|Опыта достаточно. Победи наставника, чтобы повысить уровень.|Досвіду достатньо. Здолай наставника, щоб підняти рівень.|You have enough XP. Defeat the mentor to level up.|Masz dość XP. Pokonaj mistrza, by awansować.|Du hast genug EP. Besiege den Meister für den Aufstieg.
+goTrain|Опыта достаточно. Победи наставника, чтобы повысить уровень.|Досвіду достатньо. Переможи наставника, щоб підвищити рівень.|You have enough XP. Defeat the mentor to level up.|Masz dość XP. Pokonaj mistrza, by awansować.|Du hast genug EP. Besiege den Meister für den Aufstieg.
 goHeal|Мало здоровья. Перед боем лучше отдохнуть.|Здоров’я мало. Перед боєм краще відпочити.|Low health. Rest before fighting.|Mało zdrowia. Odpocznij przed walką.|Wenig Leben. Ruhe dich vor dem Kampf aus.
 goCamp|Здесь враги слишком сильны. Вернись в центральный лес.|Тут вороги надто сильні. Повернися до центрального лісу.|Enemies here are too strong. Return to the central forest.|Wrogowie są za silni. Wróć do centralnego lasu.|Die Gegner sind zu stark. Kehre zum zentralen Wald zurück.
 goDragon|Путь к дракону открыт.|Шлях до дракона відкрито.|The way to the dragon is open.|Droga do smoka jest otwarta.|Der Weg zum Drachen ist frei.
@@ -6184,10 +6187,10 @@ function outside136(banner){
 }
 function landscape(){
  const banner=$('banner'),layer=$('weather'),outside=outside136(banner)
- banner.dataset.city66=outside&&s.place==='square'?String(stage66(s.zone)):'0'
- banner.dataset.light=outside?String(phaseAt(hour79())):''
+ theme116('city66',outside&&s.place==='square'?String(stage66(s.zone)):'0',banner)
+ theme116('light',outside?String(phaseAt(hour79())):'',banner)
  layer.hidden=!outside||!art
- layer.dataset.sky=outside?String(climate()):''
+ theme116('sky',outside?String(climate()):'',layer)
  if(outside&&(s.place!=='estate'||s.room==='land'))$('over').textContent=(s.place==='square'?(age78()?eraName78():text62(awake62()?'lit':'dim')):city())+' · '+skyText()
 }
 function rollRare(){
@@ -8852,7 +8855,7 @@ help|Помочь соседям|Допомогти сусідам|Help neighbou
 trade|Заключить сделку|Укласти угоду|Make a deal|Zawrzyj umowę|Handel abschließen
 guard|Встать на стражу|Стати на варту|Stand watch|Stań na straży|Wache halten
 joke|Подстроить розыгрыш|Влаштувати розіграш|Play a trick|Zrób psikusa|Streich spielen
-a|Гуси заняли пекарню. Вожак требует булку и должность.|Гуси захопили пекарню. Ватажок вимагає булку й посаду.|Geese seized the bakery. Their chief demands a bun and a title.|Gęsi zajęły piekarnię. Wódz żąda bułki i tytułu.|Gänse besetzen die Bäckerei. Ihr Chef fordert Brötchen und Titel.
+a|Гуси заняли пекарню. Их вожак сэр Клюв де Кря требует булку и должность.|Гуси захопили пекарню. Їхній ватажок сер Клюв де Кря вимагає булку й посаду.|Geese seized the bakery. Their leader, Sir Kliuv de Kria, demands a bun and a title.|Gęsi zajęły piekarnię. Ich wódz, sir Kliuv de Kria, żąda bułki i tytułu.|Gänse besetzen die Bäckerei. Ihr Anführer Sir Kliuv de Kria fordert ein Brötchen und einen Titel.
 b|Певцы потеряли голос. На сцену вышел осёл.|Співці втратили голос. На сцену вийшов віслюк.|The choir lost its voice. A donkey took the stage.|Chór stracił głos. Na scenę wszedł osioł.|Der Chor ist heiser. Ein Esel betritt die Bühne.
 c|Новая карта ведёт все обозы в баню.|Нова мапа веде всі обози до лазні.|The new map leads every caravan to the bathhouse.|Nowa mapa prowadzi karawany do łaźni.|Die neue Karte führt alle Wagen ins Badehaus.
 d|Статуя мэра по ночам меняет шляпы.|Статуя мера щоночі змінює капелюх.|The mayor’s statue changes hats every night.|Pomnik burmistrza co noc zmienia kapelusz.|Die Statue des Bürgermeisters wechselt nachts den Hut.
@@ -8870,7 +8873,7 @@ warn|Кошельки прячут|Гаманці ховають|Purses stay hid
 }
 const life66=(k,i=0)=>lines66[k][+L.value][i]
 const epilogue66=[
- ['Гусь стал бургомистром на день.','Гусак став бургомістром на день.','The goose became mayor for a day.','Gąsior został burmistrzem na dzień.','Die Gans war einen Tag Bürgermeister.'],
+ ['На день бургомистром стал сэр Клюв де Кря.','Бургомістром на день став сер Клюв де Кря.','Sir Kliuv de Kria became mayor for a day.','Sir Kliuv de Kria został burmistrzem na dzień.','Sir Kliuv de Kria war einen Tag lang Bürgermeister.'],
  ['Осла вызвали на бис.','Віслюка викликали на біс.','The donkey got an encore.','Osioł dostał bis.','Der Esel gab eine Zugabe.'],
  ['У бани открыли постоялый двор.','Біля лазні відкрили заїзд.','An inn opened by the baths.','Przy łaźni otwarto zajazd.','Am Bad öffnete ein Gasthaus.'],
  ['В шляпе поселились скворцы.','У капелюсі оселилися шпаки.','Starlings nested in the hat.','W kapeluszu zamieszkały szpaki.','Stare nisten im Hut.'],
@@ -9065,7 +9068,7 @@ function suspend62(){
 }
 function atmosphere62(){
  const bar=$('banner')
- bar.dataset.glow=art&&!s.dead&&!s.e&&['square','tavern','market','forge','banking','trade','leisure','yard'].includes(s.place)?(awake62()?'lit':'dim'):''
+ theme116('glow',art&&!s.dead&&!s.e&&['square','tavern','market','forge','banking','trade','leisure','yard'].includes(s.place)?(awake62()?'lit':'dim'):'',bar)
  soundLabel62();mix62()
 }
 
@@ -9622,7 +9625,7 @@ function hub64(){
  const show=s.place==='square'&&!s.dead&&!s.e
  if(host.firstChild)host.replaceChildren()
  host.hidden=!show
- main.dataset.plaza=show?'yes':'no'
+ theme116('plaza',show?'yes':'no',main)
  if(!show)return
  function create(parent,tag,label,cls=''){
  const el=document.createElement(tag);el.className=cls;el.textContent=label;parent.append(el);return el
@@ -9740,7 +9743,7 @@ const silks14=['#62421f','#174b38','#32435d','#783624','#641d25','#472746']
 const gems14=['#ffe0a1','#b0ecc3','#c0e2ff','#ffbc83','#ffa68a','#efb8eb']
 function personalLand14(){
  const bar=$('banner'),main=$('main64'),enabled=art&&!s.e&&!s.dead&&(s.place==='hero'||s.place==='estate'&&(!s.room||s.room==='domain113'))
- bar.dataset.profile15=s.place==='hero'&&!s.e&&!s.dead?'yes':'';bar.dataset.land14=enabled&&s.place!=='hero'?'yes':''
+ theme116('profile15',s.place==='hero'&&!s.e&&!s.dead?'yes':'',bar);theme116('land14',enabled&&s.place!=='hero'?'yes':'',bar)
  if(!enabled){main.style.setProperty('--gem14','');main.style.setProperty('--veil14','');return}
  const r=s.r,rank=rankIndex()
  if(s.place==='estate'){
@@ -10828,7 +10831,7 @@ lost|Наставник победил. Отдохни и попробуй сн�
 ticket|Проездные|Квитки|Travel passes|Bilety|Fahrkarten
 road|Первая дорога дня покрыта туманом. Билет или один поход за переезд.|Ранковий туман стелиться дорогою. Переїзд коштує квиток або один похід.|Mist hangs over the road. Each journey costs a pass or one turn.|Mgła na drodze. Podróż kosztuje bilet lub jedną turę.|Nebel liegt auf der Straße. Jede Reise kostet einen Fahrschein oder einen Zug.
 home|Родной город|Рідне місто|Hometown|Rodzinne miasto|Heimatstadt
-practice|Победи наставника дома, чтобы получить уровень. Поражение не отнимает золото.|Перемож наставника вдома, щоб підняти рівень. Поразка не забирає золота.|Win a duel at home to level up. Losing costs no gold.|Wygraj pojedynek w domu, by awansować. Porażka nie kosztuje złota.|Siege daheim für den Aufstieg. Bei Niederlage verlierst du kein Gold.
+practice|Победи наставника дома, чтобы получить уровень. Поражение не отнимает золото.|Переможи наставника в рідному місті, щоб підвищити рівень. У разі поразки ти не втратиш золота.|Win a duel at home to level up. Losing costs no gold.|Wygraj pojedynek w domu, by awansować. Porażka nie kosztuje złota.|Siege daheim für den Aufstieg. Bei Niederlage verlierst du kein Gold.
 cheap|Короткий отдых|Перепочинок|Short rest|Krótki odpoczynek|Kurze Rast
 royal|Полное восстановление|Повне відновлення|Full recovery|Pełna regeneracja|Volle Erholung
 rate|Цена ночлега|Ціна ночівлі|Room rate|Cena noclegu|Zimmerpreis
@@ -12967,11 +12970,11 @@ function rollRoad(){
 for(const row of `meet|Случай на площади|Пригода на площі|On the square|Na rynku|Auf dem Marktplatz
 letterBack|Пришла весточка|Прийшла звістка|Word arrives|Nadeszła wiadomość|Neue Nachricht
 laterDays|Игровых дней до ответа|Ігрових днів до звістки|Game days until news|Dni gry do wiadomości|Spieltage bis zur Nachricht
-taleA0|Гусь в шлеме требует поединка. Судя по перьям, стража уже проиграла.|Гусак у шоломі викликає тебе на двобій. Судячи з пір’я, варта вже програла.|A goose in a helmet challenges you. Judging by the feathers, the guards lost.|Gąsior w hełmie wyzywa cię na pojedynek. Sądząc po piórach, straż już przegrała.|Ein Gänserich mit Helm fordert dich heraus. Den Federn nach hat die Wache schon verloren.
+taleA0|«Я сэр Клюв де Кря!» — гусь в шлеме вызывает тебя на поединок. Судя по перьям, стража уже проиграла.|«Я сер Клюв де Кря!» — гусак у шоломі викликає тебе на двобій. Судячи з пір’я, варта вже програла.|“I am Sir Kliuv de Kria!” A goose in a helmet challenges you. Judging by the feathers, the guards lost.|„Jestem sir Kliuv de Kria!” Gąsior w hełmie wyzywa cię na pojedynek. Sądząc po piórach, straż już przegrała.|„Ich bin Sir Kliuv de Kria!“ Ein Gänserich mit Helm fordert dich heraus. Den Federn nach hat die Wache schon verloren.
 pickA0|Признать поражение|Визнати поразку|Concede|Poddaj się|Aufgeben
 pickB0|Посвятить в рыцари|Посвятити в лицарі|Knight him|Pasuj go na rycerza|Zum Ritter schlagen
-endA0|Гусь выиграл турнир. Тебе прислали долю за самый убедительный обморок.|Гусак виграв турнір. Тобі надіслали частку за найпереконливішу непритомність.|The goose won the tournament. You get a cut for the most convincing faint.|Gąsior wygrał turniej. Dostajesz dolę za najlepsze omdlenie.|Die Gans gewann das Turnier. Dein Anteil für die beste Ohnmacht liegt bei.
-endB0|Сэр Га спас городскую казну. Даже казначей боится подойти.|Сер Ґа врятував міську скарбницю. Навіть скарбник боїться підійти.|Sir Honk secured the treasury. Even the treasurer fears going near it.|Sir Gęg ocalił skarbiec. Nawet skarbnik boi się podejść.|Sir Schnatter bewacht den Schatz. Selbst der Kämmerer traut sich nicht heran.
+endA0|Турнир выиграл сэр Клюв де Кря. Тебе прислали долю за самый убедительный обморок.|Турнір виграв сер Клюв де Кря. Тобі надіслали частку за найпереконливішу непритомність.|Sir Kliuv de Kria won the tournament. You get a cut for the most convincing faint.|Sir Kliuv de Kria wygrał turniej. Dostajesz dolę za najlepsze omdlenie.|Sir Kliuv de Kria gewann das Turnier. Dein Anteil für die beste Ohnmacht liegt bei.
+endB0|Городскую казну спас сэр Клюв де Кря. Даже казначей боится подойти.|Міську скарбницю врятував сер Клюв де Кря. Навіть скарбник боїться підійти.|Sir Kliuv de Kria secured the treasury. Even the treasurer fears going near it.|Sir Kliuv de Kria ocalił skarbiec. Nawet skarbnik boi się podejść.|Sir Kliuv de Kria bewacht den Schatz. Selbst der Kämmerer traut sich nicht heran.
 taleA1|Дракончик чихнул в пекарне. Хлеб готов, печь ещё нет.|Драконеня чхнуло в пекарні. Хліб готовий, піч іще ні.|A hatchling sneezed in the bakery. The bread is done. The oven is still being built.|Smoczek kichnął w piekarni. Chleb gotowy, piec jeszcze nie.|Ein kleiner Drache niest beim Bäcker. Das Brot ist fertig, der Ofen noch im Bau.
 pickA1|Дать воды|Дати води|Offer water|Podaj wodę|Wasser geben
 pickB1|Дать перца|Дати перцю|Offer pepper|Podaj pieprz|Pfeffer geben
@@ -13310,12 +13313,12 @@ function setVista(node,view,tier,compact=false){
  const country=view==='estate'||view==='farm',height=country?412:466
  const x=country?(view==='estate'?16:compact?95:80):(view==='forge'?1.5:98.5)
  const y=(tier*height/4+(height/4-100)/2)/(height-100)*100
- node.dataset.view=view;node.dataset.tier=String(tier)
+ theme116('view',view,node);theme116('tier',String(tier),node)
  node.style.setProperty('--viewX',x+'%');node.style.setProperty('--viewY',y+'%')
 }
 function showHoldings(){
  const bar=$('banner')
- bar.dataset.view='';bar.dataset.tier=''
+ theme116('view','',bar);theme116('tier','',bar)
  if(s.e||s.dead||bar.dataset.opponent)return
  if(s.place==='estate'&&s.room!=='innOffice'){
  const farm=s.room==='land',mine=s.room==='mine132',region=s.room==='domain113'
@@ -13338,7 +13341,7 @@ function showHoldings(){
 function showInn(){
  const bar=$('banner')
  const owned=(s.place==='tavern'||s.place==='estate'&&s.room==='innOffice')&&s.zone===s.inCity&&s.tav>0&&!s.dead&&!s.e
- bar.dataset.inn=owned?'owned':''
+ theme116('inn',owned?'owned':'',bar)
  if(!owned)return
  const tier=innTier(s.tav),name=t('innLook'+tier)
  // Center each fifth of the sheet, keeping a small inset above and below.
@@ -13509,7 +13512,20 @@ function schedule68(now){
 function tick(){
  if(moving||document.hidden)return
  const now=Date.now()
- if(now>=refreshAt68||now>=s.turnAt164+turnPeriod164||Math.floor(now/period)>s.day)return render()
+ if(now>=refreshAt68||now>=s.turnAt164+turnPeriod164||Math.floor(now/period)>s.day){
+  // Keep a draft only across passive clock updates. A submitted transfer must clear it.
+  const field=s.place==='banking'&&actions.querySelector?.('input[data-id=bankAmount130]')
+  if(!field)return render()
+  const focused=field===document.activeElement
+  const {value,selectionStart,selectionEnd}=field
+  render()
+  const next=actions.querySelector('input[data-id=bankAmount130]')
+  if(!next)return
+  next.value=value
+  next.oninput()
+  if(focused){next.focus({preventScroll:true});next.setSelectionRange(selectionStart,selectionEnd)}
+  return
+ }
  const n=Math.ceil((period-now%period)/1000)
  const add=Math.min(turnBatch164,turnCap164-s.turns)
  const until=Math.ceil((s.turnAt164+turnPeriod164-now)/1000)
@@ -13592,7 +13608,7 @@ function render(){
  const tabs74=$('innTabs74'),main74=$('main64')
  if(s.place!=='bag')bagPage77=s.p&&s.h*3<=max()?'stock':'gear'
  tabs74.replaceChildren();tabs74.hidden=true
- theme116('race140',s.r);theme116('lineage121',s.lineage121||'');theme116('era78',age78());main74.dataset.page74=s.place;main74.dataset.pane74=''
+ theme116('race140',s.r);theme116('lineage121',s.lineage121||'');theme116('era78',age78());theme116('page74',s.place,main74);theme116('pane74','',main74)
  if((s.place!=='tavern'&&!(s.place==='estate'&&s.room==='innOffice'))||s.dead||s.e||s.zone!==innZone74){
   tavern74=office74='';innZone74=s.zone
  }
@@ -13610,12 +13626,12 @@ function render(){
  updateHud63()
  const scenes={square:['capital','west','south','north','east'][s.zone],wild:'wild',yard:'yard',estate:'estate',tavern:'tavern',market:'market',forge:'forge',fair:'fair',leisure:'board',tasks:'guild',trade:'trade',caravans135:'trade',adventures135:'wild',banking:'bank',crew:'camp',bag:'bag',hero:'hero',travel:'map'}
  const stage=s.dead?(s.sp>=3?3:2):s.room==='ring'?0:s.room==='seals'?1:-1
- $('banner').dataset.stage=stage<0?'':'hall'
+ theme116('stage',stage<0?'':'hall',$('banner'))
  $('banner').style.setProperty('--sceneX',stage%2?'100%':'0%')
  $('banner').style.setProperty('--sceneY',stage>=2?'84.375%':'15.625%')
  const picture=s.dead?'underworld':s.room==='innOffice'?'tavern':scenes[p]
- $('banner').dataset.map139=p==='travel'&&!busy?'yes':''
- $('banner').dataset.scene=picture
+ theme116('map139',p==='travel'&&!busy?'yes':'',$('banner'))
+ theme116('scene',picture,$('banner'))
  $('banner').className=art&&(busy||!['hero','travel'].includes(p))?'art':''
  $('title').textContent=s.dead?t('after'):foe==='boss'?t('wyrm'+wyrm()):foe?t(foe):p==='square'?city():t(s.room||p)
  $('over').textContent=s.dead?'Draconia Reborn':foe?t('combat'):p==='square'?words('Городская площадь','Міська площа','Town square','Plac miejski','Marktplatz'):city()
@@ -13629,13 +13645,13 @@ function render(){
  $('back').setAttribute('aria-label',t('back')+' · '+t(back))
  }
  portrait(foe);showInn();showHoldings();personalLand14()
- $('banner').dataset.vista165=art&&!busy&&!s.room&&['tavern','wild','forge'].includes(p)&&!$('banner').dataset.opponent?'yes':''
+ theme116('vista165',art&&!busy&&!s.room&&['tavern','wild','forge'].includes(p)&&!$('banner').dataset.opponent?'yes':'',$('banner'))
  $('desc').textContent=busy||s.room||['square','hero','bag','market'].includes(p)?'':['wild','estate','tasks'].includes(p)?'':descriptions[p]?words(...descriptions[p]):''
  $('notice').className=s.e?'duel':''
  $('notice').hidden=!busy&&[p,'welcome','square',...races,...classes].includes(s.msg)
  $('notice').textContent=s.e?'HP '+s.e.h+' / '+(s.e.full||s.e.h)+'    •    MP '+s.m+'/3'+(s.guard?'    •    '+t('shield')+' ×'+s.guard:''):(t(s.msg)||'')+' '+s.detail
  if(validKind(s.e?.rare)>=0&&!(s.e.rare===1&&learned(12))&&(s.e.rare===2||s.e.strikes<(s.e.rare===0?2:1)))$('notice').textContent+='\n'+t('trick'+s.e.rare)
- $('notice').dataset.pulse=danger()?'yes':''
+ theme116('pulse',danger()?'yes':'',$('notice'))
  if(s.e?.b)$('notice').textContent+='\n'+breathHint()
  if(s.e?.mentor&&s.e.exam113)$('notice').textContent+='\n'+t('level')+' '+s.l+' → '+(s.l+s.e.exam113)
  if(s.e&&s.e.savedHit)$('notice').textContent+='\n'+(s.e.rescue78?txt78('rescue'):t('grimSave'))
@@ -14816,14 +14832,14 @@ const estateIcons132={main:'home132',stock:'cargo74',work:'forge',farm:'farm132'
 const castleTitle135=()=>words('Управление замком','Управління замком','Castle management','Zarządzanie zamkiem','Burgverwaltung')
 function estateTitle132(selected,names){
  const bar=$('banner')
- bar.dataset.scene='estate';bar.dataset.view='';bar.dataset.tier='';bar.dataset.land14=''
+ theme116('scene','estate',bar);theme116('view','',bar);theme116('tier','',bar);theme116('land14','',bar)
  if(selected==='main'){
   showHoldings();personalLand14()
  }else{
   if(selected==='farm')setVista(bar,'farm',s.garden)
   if(selected==='work')setVista(bar,'forge',s.made)
-  if(selected==='venues')bar.dataset.scene='tavern'
-  if(selected==='stock')bar.dataset.scene='bag'
+  if(selected==='venues')theme116('scene','tavern',bar)
+  if(selected==='stock')theme116('scene','bag',bar)
   $('title').textContent=names[selected]
   $('over').textContent=t('estate')+' · '+city()
  }
@@ -14996,7 +15012,7 @@ function guideTopics119(){
  ['Бій, вогні й мапа',[
   ['fight','Як обрати дію в бою?','Серце показує здоров’я (HP), магія витрачає MP. Звичайна атака береже магію. Якщо ворог може добити тебе у відповідь, захистись або випий зілля.','Коли бачиш намір ворога, обирай вказаний прийом. Дві влучні відповіді поспіль зривають одну контратаку за бій. Зілля саме по собі серію не продовжує.','битва вогонь щит удар зірвати'],
   ['death','Як повернутися після поразки?','Вибери часткове повернення втраченого золота, якщо воно доступне, або джерело із зіллям та магією. Потім переправся через річку й відродись.','Випробування духа добровільне. Дві правильні відповіді дають шанс уникнути наступної загибелі.','помер смерть воскреснути втрата'],
-  ['map','Як переїхати в інше місто?','Карта відкриється після першого вогню або на 2-му рівні. На материку Валорія п’ять великих земель. Зелений ромб позначає твою столицю, золотий — обраний шлях. Вибери землю. Натисни «Провінції» або торкнися обраної землі ще раз, щоб наблизити карту. Для переїзду підтвердь подорож до вільної столиці. Звичайна поїздка спершу витрачає квиток, а за його відсутності — хід.','Зараз ти тут — «'+city()+'». Мінімальний рівень для лісу — '+(1+3*s.zone)+'. Рідне місто — '+cities[s.home][+L.value]+'.','карта подорож переїзд дорога захід схід'],
+  ['map','Як переїхати в інше місто?','Карта відкриється після першого вогню або на 2-му рівні. На материку Валорія п’ять великих земель. Зелений ромб показує, де ти зараз. Вибери іншу землю, і золотий пунктир покаже шлях до її столиці. Натисни «Провінції» або торкнися обраної землі ще раз, щоб наблизити карту. Для переїзду підтвердь подорож до вільної столиці. Звичайна поїздка спершу витрачає квиток, а за його відсутності — хід.','Зараз ти тут — «'+city()+'». Мінімальний рівень для лісу — '+(1+3*s.zone)+'. Рідне місто — '+cities[s.home][+L.value]+'.','карта подорож переїзд дорога захід схід'],
   ['politics138','Хто править великими землями?','Карта → Провінції → Володіння й клани. На карті провінції торкнися герба, щоб знайти замок у списку. Кожна земля має три провінції та вільну столицю. У «Державах» видно королівства, їхні столиці й імперії. Замки та кланові резиденції мають постійні місця. У «Моєму краї» можна змінити герб.','Карта → Влада краю. Правителя землі визначають щотижня. За кожен голос нараховують 5 балів. Додаткову вагу мають розвиток, господарство, дипломатія і контроль провінцій. У «Впливі» раз на добу підтримай свій клан на спірній території. Житло, скарбниця й замок захищені. Міська корона керує справами столиці.','правитель влада атлас провінції герб вибори спірні території вплив'],
   ['ocean138','Як вирушити за океан?','Карта → Світ. Обери берег і натисни «Спорядити корабель». Після 1, 10, 30, 80 і 200 перемог над драконами відкриваються нові шляхи. Корабель везе товар із твоєї поточної столиці. Ходи героя зберігаються.','Обери місце висадки. Кожен порт купує вантаж раз на добу. За товар, на який є попит, отримаєш додаткові марки для верфі. Повернися додому і споряди новий рейс, щоб оглянути інше місце.','корабель вітрила океан флот материки морські експедиції торгівля відкриття'],
   ['journal133','Де шукати пригоди та доручення?','Відкрий «Журнал пригод» на площі. У «Меті» видно наступний крок. У «Пригодах» шукай сюжет, новини й спогади.','У «Дорученнях» показано завдання жителів. Натисни на завдання, щоб перейти до місця виконання.','історія журнал новини сюжет доручення жителів'],
@@ -15741,7 +15757,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.39.4',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.39.5',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -17237,7 +17253,7 @@ function online67(){
    link('Далекі землі ›',jump('lands'))
    if(!done('story')){
     const [intro,left,right]=[
-     ['Гусак украв у мера печатку. Біля ставка вже черга по дозволи на політ. Як повернеш печатку?','Підкупити хлібом','Визнати гусака мером'],
+     ['Гусак сер Клюв де Кря поцупив у мера печатку. Біля ставка вже черга по дозволи на політ. Як повернеш печатку?','Підкупити хлібом','Визнати його мером'],
      ['Гном простягає тобі порожню вуздечку. «Кінь невидимий. Учора ще точно був тут».','Пошукати сліди','Купити вуздечку'],
      ['Привид третю ніч блукає містом. Каже, у сусідній могилі так хропуть, що аж плита дрижить.','Заспівати колискову','Розбудити сусіда'],
      ['Дракон уже спакував валізу, та від печери не відходить. «Поки я на морі, хто за золотом нагляне?»','Стати на варту','Порадити банк']

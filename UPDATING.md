@@ -20,6 +20,9 @@ node caravan-kit-test.cjs
 node online/guard/test.cjs
 node online/client.cjs
 python3 polish1394-mobile.py
+python3 ui1395-mobile.py
+python3 battle1395-mobile.py
+python3 audit1395-mobile.py
 python3 map139-mobile.py
 python3 terrain1394-mobile.py
 ```
@@ -34,5 +37,6 @@ python3 release.py "$VERSION" "$SIGNING_KEY" "$NOTES"
 python3 verify.py dist/Draconia.zip
 node site/build.cjs
 node site/test.cjs
+python3 site/update-mobile.py
 node online/guard/build.cjs > dist/rules.js
 ```
