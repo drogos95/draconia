@@ -85,12 +85,14 @@ Deno.serve(async req=>{
    next.state.g=saved.frame.state.g
    next.state.b=saved.frame.state.b??0
    if(saved.frame.state.deposit130)next.state.deposit130=saved.frame.state.deposit130
-   // Only paid holdings and supplies follow the family, never the combat
+   // Paid holdings, the collection and supplies follow the family, never the combat
    // loadout, guards or progression flags. ranks110 parks locked holdings.
    for(const k of ['property','garden','mineLv','pitHand','pitDay','farmHand','pens','beds','harvest',
-    'shards','wagonLevel','wagonTrip','made','runes']){
+    'jewels140','kit180','shards','wagonLevel','wagonTrip','made','runes']){
     if(Object.hasOwn(saved.frame.state,k))next.state[k]=saved.frame.state[k]
    }
+   // Pass down each artifact at its own level. A new heir chooses their loadout.
+   if(next.state.jewels140||next.state.kit180)next.state.jewels140={...next.state.jewels140,worn:Array(8).fill(-1)}
    delete next.state.ledger130
    next.state.deposit129=saved.frame.state.deposit129===true
    // The common warehouse and paid branches outlive a campaign reset.

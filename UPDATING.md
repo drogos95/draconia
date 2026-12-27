@@ -17,6 +17,12 @@ node test.cjs
 node combat1394-test.cjs
 node market1394-test.cjs
 node caravan-kit-test.cjs
+node reliquary140-test.cjs
+node trophies183.cjs
+python3 reliquary140-mobile.py
+python3 rail140-mobile.py
+python3 worldtabs140-mobile.py
+python3 social140-mobile.py
 node online/guard/test.cjs
 node online/client.cjs
 python3 polish1394-mobile.py

@@ -43,6 +43,8 @@ if(cmd79==='navigate129'){
   s.c=c;s.sex70=sex;s.name70=name;s.identityPending129=false
   if(msg==='rebirth'){s.msg=msg;s.detail=detail}
   if(birth)openPage('tasks');else render()
+ }else if(cmd79.startsWith('jewel140/')){
+  if(!actJewel140(cmd79))invalid79()
  }else if(cmd79.startsWith('folk/')){
   const id=cmd79.slice(5)
   if($('folk').hidden||!/^([a-zA-Z0-9_-]+)$/.test(id)||!$('folk').innerHTML.includes('data-social="'+id+'"'))invalid79()

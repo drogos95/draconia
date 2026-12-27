@@ -47,7 +47,10 @@ function inspect(){
  assert.equal(workPay(),base+6)
  assert(kitEffect180(1,1).includes('+6'))
  assert(extra183(1).includes('з них +4'))
- assert(relicIcon(5)===kitIcon180(1))
+ // Each inline gem has its own gradient IDs, even on the same page.
+ const gem=svg=>svg.replace(/drj[0-9]+/g,'drj')
+ assert(relicIcon(5).includes('<svg'))
+ assert.equal(gem(relicIcon(5)),gem(kitIcon180(1)))
  for(const place of ['hero','bag','hero']){
   openPage(place)
   assert(!Array.from($('innTabs74').children).some(el=>el.dataset.bag77==='relics'))
