@@ -84,9 +84,32 @@ def check(browser, w, h):
         return r.getClientRects().length===1
       })
     }"""), (w, 'max withdrawal')
+    # Test the actual four points and the rim, not the text box of a font glyph.
+    ev("()=>{Object.assign(s,{k:200,smith:10,g:2367,b:0})}")
+    for screen in ('market', 'hero', 'bag', 'forge', 'starShop'):
+        ev("""screen=>{
+          openPage(screen==='starShop'?'forge':screen)
+          if(screen==='bag')document.querySelector('#innTabs74 [data-bag77=gear]').click()
+          if(screen==='starShop'){s.room='starShop';render()}
+        }""", screen)
+        seal = p.locator('#actions .linkJ140 .seal142')
+        assert seal.is_visible(), (w, screen)
+        assert seal.evaluate("""seal=>{
+          const rim=seal.querySelector('circle'),star=seal.querySelector('path')
+          if(!rim||!star||seal.textContent.trim())return false
+          const center=el=>{
+            const box=el.getBoundingClientRect()
+            return [box.left+box.width/2,box.top+box.height/2]
+          }
+          const [x,y]=center(rim)
+          const size=star.getBoundingClientRect()
+          return Math.abs(center(seal.parentElement)[1]-y)<.05 &&
+            size.width>18 && Math.abs(size.width-size.height)<.05 &&
+            [seal,star].every(el=>Math.hypot(center(el)[0]-x,center(el)[1]-y)<.05)
+        }"""), (w, screen, 'off-center reliquary star')
     assert not errors, errors
     p.close()
-    print('PASS', w, h, 'prices, inventory count, tabs, HUD, timers, bank and five languages')
+    print('PASS', w, h, 'market, HUD, timers, bank, five languages and five reliquary links')
 
 
 if __name__ == '__main__':

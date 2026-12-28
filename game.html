@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.42.1</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.42.2</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2886,9 +2886,10 @@ body:has(#vault140[open]){overflow:hidden}
 .gemJ140:has(.jewel140){padding:0;background:#050b10}
 .gemJ140>.jewel140[data-jewel142]{display:block;width:100%;height:100%;border-radius:inherit}
 #main64 #actions .profile .stage72 .railSlot140 .jewel140[data-jewel142]{display:block;width:91%;height:91%;padding:0;max-width:none;border-radius:18%}
-#main64 #actions .seal142{display:grid;place-items:center;width:38px;height:38px;border:1px solid #eec98780;
- background:radial-gradient(#536448,#0f2724 72%);box-shadow:inset 0 0 0 3px #10201e,0 0 0 1px #bc9c5440;
- border-radius:50%;font:30px Georgia;color:#ffdf90;flex:none}
+#main64 #actions .seal142{display:block;width:38px;height:38px;flex:none;padding:0;
+ background:radial-gradient(#536448,#0f2724 72%);box-shadow:0 0 0 1px #bc9c5440;
+ border-radius:50%;color:#ffdf90}
+#main64 #actions .seal142>svg{display:block;width:100%;height:100%;pointer-events:none}
 #vault140 .filters142{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 #vault140 .filters142 button{font:580 clamp(12px,3.3vw,14px)/1.25 system-ui;padding:6px 3px;overflow-wrap:anywhere}
 #vault140 #vaultTitle140{overflow-wrap:anywhere;min-width:0}
@@ -3038,7 +3039,7 @@ html[data-afterlife143=gate] body:before{--gate143:99%}
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.42.1</small></dialog>
+<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.42.2</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -15985,8 +15986,13 @@ function linkJ140(id=-1){
  // A navigation emblem is independent of items currently equipped.
  if(m)jicon140(b,id)
  else{
-  const mark=jnode140(b,'span','✧','seal142')
+  const mark=jnode140(b,'span','','seal142')
   mark.setAttribute('aria-hidden','true')
+  // Draw the rim and the star around (19,19) independently of the device font.
+  mark.innerHTML='<svg viewBox="0 0 38 38" fill="none" focusable="false">'+
+   '<circle cx="19" cy="19" r="17" stroke="#10201e" stroke-width="3"/>'+
+   '<circle cx="19" cy="19" r="18.5" stroke="#eec987" stroke-opacity=".5"/>'+
+   '<path fill="currentColor" fill-rule="evenodd" d="M19 7Q20 18 31 19Q20 20 19 31Q18 20 7 19Q18 18 19 7Z M19 13Q20.5 17.5 25 19Q20.5 20.5 19 25Q17.5 20.5 13 19Q17.5 17.5 19 13Z"/></svg>'
  }
  const txt=jnode140(b,'span')
  jnode140(txt,'b',titleJ140()+(m?' · '+merchantTag():market?' · '+storeTag142():smith?' · '+t('starShop'):''))
@@ -17591,7 +17597,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.42.1',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.42.2',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
