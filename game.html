@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.49.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.50.0</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2803,49 +2803,97 @@ dialog .sea138 .coast139 button:focus-visible span,#actions .worldChart139 butto
 #main64 #actions .profile .plainRails140{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
 #main64 #actions .profile .plainRails140 button{margin:0;padding:6px;min-width:0;overflow-wrap:anywhere;font:600 14px/1.3 system-ui}
 #main64 #actions .profile .plainRails140 small{font:400 12px/1.35 system-ui}
+/* Both layers share the space between the accessory rails. The last two rows
+   of the 3 × 6 atlas belong to the five personal domains. */
+.stage72 :is(.regaliaFx140,.divinity150){
+ position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size;
+ --gap150:calc(10px + clamp(44px,13cqw,52px))
+}
 .stage72 .regaliaFx140{
- position:absolute;inset:0;pointer-events:none;overflow:hidden;
- container-type:size;
- color:var(--glow140);
- background:radial-gradient(ellipse 47% 26% at 50% 94%,color-mix(in srgb,var(--haze140) 57%,transparent),transparent)
+ color:var(--glow140);--tall150:73%;--base150:10%;--alpha150:.62;
+ background:radial-gradient(ellipse 40% 19% at 50% 92%,color-mix(in srgb,var(--haze140) 45%,transparent),transparent)
 }
 .regaliaFx140:before{
  content:"";position:absolute;inset:0 14%;
  background:radial-gradient(ellipse 40% 49% at 24% 70%,var(--haze140),transparent),
  radial-gradient(ellipse 44% 48% at 78% 53%,var(--haze140),transparent);opacity:.32
 }
-/* One 4 × 3 atlas, aligned to the portrait rather than the viewport. The
-   horizontal fade also keeps the small gutters between sprites invisible. */
-.regaliaFx140 .regaliaArt147{
- position:absolute;pointer-events:none;left:50%;top:43%;transform:translate(-50%,-50%);
- width:min(calc(100% - 2 * clamp(51px,15cqw,60px)),110cqh);
- height:min(82%,86cqw);opacity:.52;
- background-image:url(@@410fc23cfa957c11f1063766eada837178e1a873d12ef1a419620561f871523b.webp@@);background-size:400% 300%;background-repeat:no-repeat;
- mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)
+.stage72[data-jewels140="8"] .regaliaFx140:before{content:none}
+.regaliaArt147,.sphereArt150{
+ position:absolute;pointer-events:none;inset-inline:0;margin-inline:auto;
+ width:min(calc(100% - 2 * var(--gap150)),112cqh);
+ background-image:url(@@fe56a1186f63877b9d5db7b392f245038dd0b92e891dfe570dfed35ee5c0e3f9.webp@@);background-size:300% 600%;background-repeat:no-repeat;
+ mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)
 }
-[data-suite140="4"] .regaliaArt147{opacity:.63;filter:brightness(1.28) saturate(1.3)}
-[data-suite140="5"] .regaliaArt147{width:min(calc(100% - 104px),105cqh);opacity:.53}
-[data-suite140="7"] .regaliaArt147,[data-suite140="8"] .regaliaArt147,[data-suite140="11"] .regaliaArt147{opacity:.43}
-[data-suite140="9"] .regaliaArt147{opacity:.61}
-[data-race="2"] .regaliaArt147{top:48%}
-.stage72[data-jewels140="8"] .regaliaFx140:before{background:none;animation:none}
-.regaliaFx140 i{
- position:absolute;display:block;height:5px;width:5px;border-radius:50%;background:currentColor;
- box-shadow:0 0 6px 2px var(--haze140);opacity:.9
+.regaliaArt147{height:var(--tall150);bottom:var(--base150);opacity:var(--alpha150)}
+/* Ground effects sit at the boots. Airborne magic leaves the face and the
+   architecture above it clear. */
+[data-suite140="0"] .regaliaArt147{--tall150:65%;--base150:17%;--alpha150:.6}
+[data-suite140="1"] .regaliaArt147{--alpha150:.69}
+[data-suite140="2"] .regaliaArt147{--tall150:48%;--base150:0%;--alpha150:.67}
+[data-suite140="3"] .regaliaArt147{--alpha150:.69;--base150:3%}
+[data-suite140="4"] .regaliaArt147{--tall150:79%;--alpha150:.69}
+[data-suite140="5"] .regaliaArt147{width:min(calc(100% - 2 * var(--gap150)),83cqh);--tall150:83%;--base150:8%;--alpha150:.5}
+[data-suite140="6"] .regaliaArt147{--base150:3%;--alpha150:.69}
+[data-suite140="7"] .regaliaArt147{--tall150:65%;--base150:1%}
+[data-suite140="8"] .regaliaArt147{--tall150:61%;--base150:0%}
+[data-suite140="9"] .regaliaArt147{--tall150:55%;--base150:0%;--alpha150:.69}
+[data-suite140="10"] .regaliaArt147{--tall150:71%;--alpha150:.64}
+[data-suite140="11"] .regaliaArt147{--base150:4%;--tall150:76%;--alpha150:.59}
+/* At divine rank, keep the set down by the feet even before the player
+   chooses a domain. The wings are part of the character portrait. */
+.stage72[data-divine150] .regaliaArt147{
+ --tall150:37%;--base150:0%;--alpha150:.41;width:min(calc(100% - 2 * var(--gap150)),91cqh)
 }
-[data-suite140="7"] .regaliaFx140 i,[data-suite140="11"] .regaliaFx140 i,[data-suite140="10"] .regaliaFx140 i{
- width:10px;height:10px;clip-path:polygon(50% 0,62% 39%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 39%)
+.stage72[data-divine150][data-suite140="9"] .regaliaArt147{
+ width:min(calc(100% - 2 * var(--gap150)),106cqh);--tall150:40%;--alpha150:.5
 }
-[data-suite140="6"] .regaliaFx140:before{opacity:.42;inset:17% 7% 0;filter:blur(6px)}
-[data-suite140="8"] .regaliaFx140 i,[data-suite140="9"] .regaliaFx140 i{height:9px;border-radius:95% 0 60% 40%;background:linear-gradient(var(--glow140),var(--haze140))}
-@keyframes glimmer140{from{opacity:0;transform:translate(-3px,26px) scale(.3)}48%{opacity:1}to{opacity:0;transform:translate(6px,-36px) scale(.96)}}
-@keyframes veil140{from{transform:translate(-3%,3%) scale(.92);opacity:.28}to{transform:translate(4%,-2%) scale(1.08);opacity:.56}}
+.stage72[data-divine150] .regaliaFx140:before{inset:65% 20% 0;opacity:.22}
+.stage72[data-divine150] .regaliaFx140{background:radial-gradient(ellipse 32% 11% at 50% 94%,color-mix(in srgb,var(--haze140) 28%,transparent),transparent)}
+/* Reveal magic at the outer tips of wide wings, never across the body. */
+.stage72 .divinity150{z-index:1}
+.sphereArt150{
+ height:68%;top:13%;opacity:.8;--alpha150:.8;
+ mask-image:linear-gradient(to right,transparent,#000 4%,#000 21%,transparent 34% 66%,#000 79%,#000 96%,transparent)
+}
+[data-sphere150="0"] .sphereArt150{
+ top:12%;height:72%;opacity:.9;--alpha150:.9;
+ mask-image:linear-gradient(to right,transparent,#000 4%,#000 30%,transparent 39% 61%,#000 70%,#000 96%,transparent)
+}
+[data-sphere150="1"] .sphereArt150{height:74%;top:9%}
+[data-sphere150="2"] .sphereArt150{height:69%}
+[data-sphere150="3"] .sphereArt150{height:70%}
+[data-sphere150="4"] .sphereArt150{top:8%;height:75%}
+.regaliaFx140 i,.divinity150 i{
+ position:absolute;pointer-events:none;width:4px;height:4px;border-radius:50%;opacity:.8;
+ background:currentColor;box-shadow:0 0 5px 1px var(--haze140)
+}
+.divinity150{color:var(--divineLight150);--haze140:var(--divineLight150)}
+.divinity150 i,:is([data-suite140="5"],[data-suite140="7"],[data-suite140="11"],[data-suite140="10"]) .regaliaFx140 i{
+ width:9px;height:9px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)
+}
+[data-suite140="1"] .regaliaFx140 i{width:7px;height:11px;border-radius:90% 0 90% 0;background:linear-gradient(45deg,#8db62d,#d9ff70)}
+[data-suite140="3"] .regaliaFx140 i{width:2px;height:11px}
+:is([data-suite140="4"],[data-suite140="6"]) .regaliaFx140 i{height:7px;border-radius:75% 25% 55% 45%;transform:rotate(-35deg)}
+:is([data-suite140="8"],[data-suite140="9"]) .regaliaFx140 i{height:8px;border-radius:95% 0 60% 40%;background:linear-gradient(var(--glow140),var(--haze140))}
+@keyframes glimmer140{from{opacity:0;transform:translate(-2px,10px) scale(.4)}46%{opacity:.93}to{opacity:0;transform:translate(5px,-22px) scale(.85)}}
+@keyframes veil140{from{transform:translate(-2%,2%) scale(.98);opacity:.23}to{transform:translate(2%,-2%) scale(1.02);opacity:.39}}
+@keyframes drift150{0%{opacity:0;transform:translate(-4px,-23px) rotate(15deg)}45%{opacity:.91;transform:translate(8px,0) rotate(135deg)}100%{opacity:0;transform:translate(-2px,25px) rotate(287deg)}}
+@keyframes twinkle150{from{opacity:.15;transform:scale(.5)}to{opacity:.96;transform:scale(1.12)}}
+@keyframes spark150{0%{opacity:0;transform:translate(1px,8px) rotate(14deg)}38%{opacity:.86}100%{opacity:0;transform:translate(-5px,-30px) rotate(-16deg) scale(.4)}}
+@keyframes ripple150{from{transform:translateY(0);opacity:var(--alpha150,.84)}to{transform:translateY(-3px);opacity:calc(var(--alpha150,.84) * .8)}}
 @media(prefers-reduced-motion:no-preference){
- html[data-motion=yes] .regaliaFx140 i{animation:glimmer140 4.8s linear infinite}
- html[data-motion=yes] [data-suite140="7"] .regaliaFx140 i{animation-direction:reverse}
  html[data-motion=yes] .regaliaFx140:before{animation:veil140 4.4s ease-in-out infinite alternate}
+ html[data-motion=yes] .regaliaFx140 i{animation:glimmer140 4.8s linear infinite}
+ html[data-motion=yes] [data-suite140="1"]:not([data-divine150]) .regaliaFx140 i{animation:drift150 5.7s ease-in-out infinite}
+ html[data-motion=yes] [data-suite140="7"] .regaliaFx140 i{animation-direction:reverse}
+ html[data-motion=yes] :is([data-suite140="3"],[data-suite140="8"]) .regaliaFx140 i{animation:spark150 2.6s ease-out infinite}
+ html[data-motion=yes] :is([data-suite140="4"],[data-suite140="10"],[data-suite140="11"]) .regaliaFx140 i,
+ html[data-motion=yes] .divinity150 i{animation:twinkle150 1.86s ease-in-out infinite alternate}
+ html[data-motion=yes] [data-sphere150="0"] .divinity150 i{animation:glimmer140 4s linear infinite}
+ html[data-motion=yes] .sphereArt150,
+ html[data-motion=yes] :is([data-suite140="2"],[data-suite140="6"],[data-suite140="8"]) .regaliaArt147{animation:ripple150 3.2s ease-in-out infinite alternate}
 }
-
 
 #main64 #actions button.linkJ140,#vault140 .tileJ140,#vault140 .focusJ140{
  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;min-width:0;
@@ -3228,7 +3276,7 @@ html[data-afterlife143=gate] body:before{--gate143:99%}
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.49.0</small></dialog>
+<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.50.0</small></dialog>
 <dialog id="create70" aria-labelledby="creatorTitle143"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -16900,7 +16948,42 @@ function emptyJewelry140(slot){
  ]
  return '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path transform="rotate('+([0,18,0,-24,24,0,-18,0][slot])+' 24 24)" d="'+paths[slot]+'"/></svg>'
 }
+// Source cells 0–11 are full sets. 12–16 are the owner's divine spheres.
+function artCell150(parent,css,id){
+ const layer=put65(parent,'div','')
+ layer.className=css
+ layer.style.backgroundPosition=(id%3*50)+'% '+(Math.floor(id/3)*20)+'%'
+}
+function lights150(parent,spots){
+ for(let i=0;i<spots.length;i++){
+  const [x,y]=spots[i],bit=put65(parent,'i','')
+  bit.style.cssText='left:'+x+'%;top:'+y+'%;animation-delay:-'+(i*1.37+.61)+'s'
+ }
+}
+function refreshSphere150(){
+ paintSphere150(document.querySelector('#actions .profile .stage72'))
+}
+function paintSphere150(stage){
+ if(!stage||!art)return
+ const god=s.k>=200
+ if(god)stage.dataset.divine150=''
+ else delete stage.dataset.divine150
+ const n=god?ownSphere150():null
+ if((n===null&&stage.dataset.sphere150===undefined)||stage.dataset.sphere150===String(n))return
+ stage.querySelector('.divinity150')?.remove()
+ delete stage.dataset.sphere150
+ if(!Number.isInteger(n)||n<0||n>=5)return
+ stage.dataset.sphere150=n
+ const fx=document.createElement('div')
+ fx.className='divinity150';fx.setAttribute('aria-hidden','true')
+ fx.style.setProperty('--divineLight150',['#b3faff','#dbff84','#fff0a4','#bfdfff','#ff9eca'][n])
+ artCell150(fx,'sphereArt150',12+n)
+ lights150(fx,[[25,41],[72,22],[20,62],[76,55]])
+ const set=stage.querySelector('.regaliaFx140')
+ stage.insertBefore(fx,set?set.nextSibling:stage.firstChild)
+}
 function regaliaFx140(stage,counts){
+ paintSphere150(stage)
  const n=Math.max(...counts),set=counts.indexOf(n)
  if(n<2||!jewelTones140[set])return
  const tier=Math.min(8,n-n%2),[gem,shine]=jewelTones140[set]
@@ -16912,17 +16995,11 @@ function regaliaFx140(stage,counts){
  const fx=document.createElement('div')
  fx.className='regaliaFx140';fx.setAttribute('aria-hidden','true')
  stage.insertBefore(fx,stage.firstChild)
- if(tier>=6){
-  for(let i=0;i<8;i++){
-   const bit=put65(fx,'i','')
-   bit.style.cssText='left:'+[24,72,36,70,27,78,20,65][i]+'%;top:'+[69,37,27,75,46,59,25,16][i]+'%;animation-delay:-'+(i*1.67)+'s'
-  }
- }
- if(tier===8){
-  const art147=put65(fx,'div','')
-  art147.className='regaliaArt147'
-  art147.style.backgroundPosition=(set%4*100/3)+'% '+(Math.floor(set/4)*50)+'%'
- }
+ if(tier===8)artCell150(fx,'regaliaArt147',set)
+ if(tier<6)return
+ if(s.k>=200)lights150(fx,[[32,83],[66,82],[39,91],[73,88]])
+ else if(set===2||set===7||set===8||set===9)lights150(fx,[[25,69],[72,62],[36,81],[70,75],[27,56],[76,84]])
+ else lights150(fx,[[24,69],[72,37],[36,27],[70,75],[27,46],[76,59],[22,25],[65,16]])
 }
 function profileRails140(card){
  if(!card?.querySelector||typeof document.createElementNS!=='function')return
@@ -18201,6 +18278,11 @@ if(typeof HTMLDialogElement!=='undefined'){
  $('ask119').onclick=()=>openGuide119()
  $('askOnline119').onclick=()=>openGuide119(true)
 }
+// Only the signed-in campaign has a temple. Do not save sphere data in a hero.
+let lookupSphere150
+function ownSphere150(){
+ return s.k>=200&&guard79?lookupSphere150?.()??null:null
+}
 function online67(){
  const base='https://qtdjympevcpzptzoehpc.supabase.co',key='sb_publishable_0649BglOTuPTQpH-QWA8ow_csy-65HY'
  const gateway='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0ZGp5bXBldmNwenB0em9laHBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNTgxMTMsImV4cCI6MjExMzYzNDExM30.IbR4_qMDApAoBtYshribXMfn7BHdEJJaJUyrLEQhEwo'
@@ -18465,7 +18547,7 @@ function online67(){
   self136=null;ownFace136();resetPresence136()
   partner127=false
   resetPress122();resting126=morning126=null
-  clanCache133=null;resetAlerts135()
+  clanCache133=sphereCache150=null;resetAlerts135()
   main176=null
   if(guard79)leave79()
   ++serial71;ownLook79=null;stamp71='';draft71={};badges71({});leaveRoom70();drafts70={};selected70='world';$('social134').hidden=true
@@ -18653,6 +18735,7 @@ function online67(){
  }
  async function rpc(op,arg={}){
   const turn=epoch
+  const temple=op==='saga/divine'||op==='crown/altar'?sphereSession150():null
   if(!session)throw Error('Спершу увійди.')
   if(!session.access_token||session.expires_at*1000<Date.now()+60000)await refresh117(turn)
   if(op==='society127')return request('/rest/v1/rpc/roads_society127',{},session.access_token)
@@ -18670,6 +18753,7 @@ function online67(){
   const isMarket=op.startsWith('market/')
   const result=op==='world/guild'?await request('/rest/v1/rpc/roads_clan132',{arg},session.access_token):op.startsWith('hall127/')?await request('/rest/v1/rpc/roads_hall127',{op:op.slice(8),arg},session.access_token):op.startsWith('night126/')?await request('/rest/v1/rpc/roads_night126',{op:op.slice(9),arg},session.access_token):op.startsWith('realms121/')?await request('/rest/v1/rpc/roads_realms121',{op:op.slice(10),arg},session.access_token):op.startsWith('paper122/')?await request('/rest/v1/rpc/roads_paper122',{op:op.slice(9),arg},session.access_token):op.startsWith('bank126/')?await request('/rest/v1/rpc/roads_bank126',{op:op.slice(8),arg},session.access_token):op.startsWith('war122/')?await request('/rest/v1/rpc/roads_war122',{op:op.slice(7),arg},session.access_token):op==='metrics114'?await request('/rest/v1/rpc/roads_metrics114',{},session.access_token):op.startsWith('trade114/')?await request('/rest/v1/rpc/roads_trade114',{op:op.slice(9),arg},session.access_token):op.startsWith('port114/')?await request('/rest/v1/rpc/roads_port114',{op:op.slice(8),arg},session.access_token):op.startsWith('art114/')?await request('/rest/v1/rpc/roads_art114',{op:op.slice(7),arg},session.access_token):op.startsWith('exchange113/')?await request('/rest/v1/rpc/roads_exchange113',{op:op.slice(12),arg},session.access_token):op.startsWith('hero/')?await request('/rest/v1/rpc/roads_hero176',{op:op.slice(5),arg},session.access_token):op.startsWith('crown/')?await request('/rest/v1/rpc/roads_crown',{op:op.slice(6),arg},session.access_token):op.startsWith('age/')?await request('/rest/v1/rpc/roads_age',{op:op.slice(4),arg},session.access_token):op.startsWith('saga/')?await request('/rest/v1/rpc/roads_saga',{op:op.slice(5),arg},session.access_token):op.startsWith('realm/')?await request('/rest/v1/rpc/roads_realm',{op:op.slice(6),arg},session.access_token):op.startsWith('world/')?await request('/rest/v1/rpc/roads_world',{op:op.slice(6),arg},session.access_token):op==='guard'?await request('/functions/v1/roads-guard',arg,session.access_token):await request('/rest/v1/rpc/'+(legend?'roads_legends':social?'roads_social':isChat?'roads_chat':isMarket?'roads_market':'roads_online'),{op:legend?op.slice(7):social?op.slice(7):isChat?op.slice(5):isMarket?op.slice(7):op,arg},session.access_token)
   if(epoch!==turn)throw Error('Сеанс завершено.')
+  if(temple)receiveSphere150(temple,op,result)
   // Clan and person snapshots share the citizen revision. Only an own
   // profile can update the active hero. Another person's guild is private to
   // their current sheet, even if their response arrives during a clan change.
@@ -18698,6 +18782,44 @@ function online67(){
    }
   }
   return result
+ }
+ // A sphere belongs to the player's own temple, never a patron or a row
+ // from the leaderboard. Rebirth drops the previous lifetime's cache.
+ let sphereCache150=null
+ function sphereSession150(){
+  if(!campaign140()||!(s.k>=200))return sphereCache150=null
+  if(sphereCache150?.owner!==me||sphereCache150.turn!==epoch)
+   sphereCache150={owner:me,turn:epoch,rev:-1,sphere:null,until:0,pending:false}
+  return sphereCache150
+ }
+ lookupSphere150=()=>sphereSession150()?.sphere??null
+ function receiveSphere150(state,op,data){
+  if(state!==sphereSession150()||data?.me!==me.id||!(data.k>=200)||
+     !Number.isSafeInteger(data.rev)||data.rev<state.rev||!data.extra)return
+  const x=data.extra
+  if(op==='saga/divine'&&x.temple!==null&&x.temple?.patron!==me.id)return
+  const n=op==='crown/altar'?x.mySphere:x.temple===null?null:x.temple.sphere
+  if(n!==null&&(!Number.isInteger(n)||n<0||n>4))return
+  state.rev=data.rev
+  // The selection is fixed until rebirth. The temple/altar screens also
+  // publish fresh snapshots, including the reply that establishes a faith.
+  state.until=n===null?Date.now()+300000:Infinity
+  if(n===state.sphere)return
+  state.sphere=n
+  // Painting is optional and must never turn a confirmed action into an error.
+  if(art&&s.place==='hero'&&typeof refreshSphere150==='function'){
+   try{refreshSphere150()}catch{}
+  }
+ }
+ function readSphere150(){
+  const state=sphereSession150()
+  if(!state||!art||s.place!=='hero'||s.e||s.dead||state.pending||Date.now()<state.until)return
+  poll149('sphere',()=>{
+   if(state!==sphereSession150()||!art||s.place!=='hero'||s.e||s.dead||Date.now()<state.until)return
+   state.pending=true
+   state.until=Date.now()+30000
+   rpc('saga/divine').catch(()=>{}).finally(()=>{state.pending=false})
+  })
  }
  // In-memory account data only. No clan names in saves or campaign state.
  let clanCache133=null
@@ -18852,7 +18974,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.49.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.50.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -18983,7 +19105,7 @@ function online67(){
   if(resting126)return
   if(!me||!main176&&!guard79||working71||document.hidden)return
   cancelRead149('social')
-  if(s.place==='hero')heroClan133()
+  if(s.place==='hero'){heroClan133();readSphere150()}
   const own=me,seq=++serial71,look=look71(),key=JSON.stringify(look)
   working71=true
   try{
@@ -23058,6 +23180,7 @@ function online67(){
   const place=onSquare()?String(s.zone):'-'
   if(previous!==place)visitors134=null
   ownFace136()
+  readSphere150()
   showSocial134()
   if(me&&!busy&&JSON.stringify(look71())!==stamp71)poll149('social',sync71)
   if(previous===place)return
