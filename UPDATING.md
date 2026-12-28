@@ -14,6 +14,9 @@
 ```sh
 set -e
 node test.cjs
+node hero-economy143-test.cjs
+node text143-test.cjs
+python3 adaptive-labels-mobile.py
 node combat141-test.cjs
 node advice141-test.cjs
 node tactics115.cjs
@@ -39,6 +42,7 @@ python3 rail140-mobile.py
 python3 worldtabs140-mobile.py
 python3 social140-mobile.py
 node online/guard/test.cjs
+node online/guard/shared143-test.cjs
 node online/client.cjs
 python3 polish1394-mobile.py
 python3 ui1395-mobile.py

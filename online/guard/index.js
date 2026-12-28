@@ -97,7 +97,7 @@ Deno.serve(async req=>{
    next.state.deposit129=saved.frame.state.deposit129===true
    // The common warehouse and paid branches outlive a campaign reset.
    for(const k of ['smith','brewXP','cookXP','farmXP','tradeXP','huntXP','minerXP127','stock114','herbs','grain','ownWood114','firstGrain','firstHerbs','united127',
-    'branches','inCity','innPublic127','house','host','bio','pool','tav','tavAt','cash','guests','renown','rate','inHall','inStaff','inMenu','inTips','inMeals','inCosts','inSteps','stays','served','carried','qualityPay','recipe','logo','markup','cupCredit','cupSold','cupGross','poolDay']){
+    'branches','inCity','innPublic127','house','host','bio','pool','tav','tavAt','cash','guests','renown','rate','inHall','inStaff','inMenu','inTips','inMeals','inCosts','inTaper143','inSteps','stays','served','carried','qualityPay','recipe','logo','markup','cupCredit','cupSold','cupGross','poolDay']){
     if(Object.hasOwn(saved.frame.state,k))next.state[k]=saved.frame.state[k]
    }
    for(const k of Object.keys(saved.frame.state))if(/^label[0-9]+$/.test(k))next.state[k]=saved.frame.state[k]

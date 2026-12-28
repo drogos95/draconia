@@ -66,6 +66,18 @@ function simulate(check){
    hit(Boolean(fire),special)
   }
  }
+ // Follow the visible intent until the interruption. Spending a shield costs
+ // one MP and no attack, just like the combat button. Do not refill mid-fight.
+ function tacticalFight(){
+  for(let round=0;s.e&&!s.dead;round++){
+   assert(round<80)
+   const mode=intent115(),building=s.e.edge115!==2
+   if(mode===2&&s.m&&!s.guard&&!s.e.cover78){s.m--;s.guard=guardLength()}
+   const wantFire=mode===1&&building
+   const skill=artReady()&&(!building||(s.c===1)===wantFire)
+   hit(skill?s.c===1:!!s.m&&wantFire,skill)
+  }
+ }
  const ids=['warrior','mage','rogue']
  // New saves with no purchases. Challenge the mentor whenever ready. Only use
  // a paid rest after losing a lesson. Stop at the first death or at 15 moves.
@@ -86,25 +98,35 @@ function simulate(check){
   }
   console.log('15 moves',skills?'skills':'basic',ids[c],{deaths,runs:3*samples,level:+(levels/(3*samples)).toFixed(2),failedLessons:loss})
  }
- // Isolate XP pacing: human, central forest, one equipment tier. Rest and refill
- // as required, ignoring waiting and costs. No quests, talents or side activities.
- for(const k of [0,1,10,50,100,199]){
-  const counts=[]
+ // Compare the original brute-force policy with a tactical route. Tier I
+ // throughout, no potions, quests, talents or side activities. Both policies
+ // rest between encounters. Only completed runs contribute to XP pacing.
+ // Record the actual losses from the same 100 seeds on 1.42.2 as ceilings.
+ // The tactical route must still finish all 100 runs per class without dying.
+ const priorLosses={0:[0,0,0],1:[0,0,0],10:[0,32,0],50:[0,62,28],100:[0,56,5],199:[0,29,0]}
+ for(const tactical of [false,true])for(const k of [0,1,10,50,100,199]){
+  const counts=[],deaths=[]
   for(let c=0;c<3;c++){
-   let moves=0
+   let moves=0,losses=0
    for(let seed=0;seed<samples;seed++){
     reset(seed,k,c,0);s.w=1;s.a=1
+    let taken=0
     for(let step=0;s.l<15;step++){
-     assert(step<180&&!s.dead)
+     assert(step<180&&!s.dead,'progress stalled '+[k,c,seed,step])
      s.h=max();s.m=3
      if(ready())challenge()
-     else {s.turns=15;spawn(false);moves++}
-     fight(true);s.peak=Math.max(s.l,s.peak)
+     else {s.turns=15;spawn(false);taken++}
+     if(tactical)tacticalFight()
+     else fight(true)
+     if(s.dead){losses++;break}
+     s.peak=Math.max(s.l,s.peak)
     }
+    if(!s.dead){assert.equal(s.l,15);moves+=taken}
    }
-   counts.push(+(moves/samples).toFixed(1))
+   if(check)assert(losses<=(tactical?0:priorLosses[k][c]),'increased losses '+[tactical,k,c,losses])
+   counts.push(+(moves/(samples-losses)).toFixed(1));deaths.push(losses)
   }
-  console.log('Central forest moves to level 15 per class, dragons defeated',k,counts)
+  console.log('Central forest to 15',tactical?'tactical':'brute',k,{moves:counts,deaths,runsPerClass:samples})
  }
  // Full health, maximum allowed equipment, cover and ordinary class skills.
  // No potions, talents, gifts, relics or companions. Also test the final fight

@@ -52,6 +52,7 @@ html = html.replace(anchor, r"""
    if(path.endsWith('roads_world')&&op==='person')return {...base,extra:{name:arg.id===7?'Лада':'Вітер',title:'Камелот'}}
    if(path.endsWith('roads_realm')&&op==='pact')return {...base,extra:{ready:true,chief:false}}
    if(path.endsWith('roads_clan132'))return {...base,guild:f.guild,clan:{role:'member',tier:1},extra:{title:'Камелот',members:[],stones:0}}
+   if(path.endsWith('roads_reliquary140')&&op==='list'&&token==='fixture')return {me:me.id,k:30,items:[]}
    if(path.endsWith('roads_social'))return {unread:{},online136:[9]}
    if(path.endsWith('roads_crown')&&op==='inbox')return base
    if(path.endsWith('roads_realms121')){

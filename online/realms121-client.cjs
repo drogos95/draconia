@@ -5,7 +5,7 @@ const helpers=game.slice(game.indexOf(' function add(parent,tag,value){',game.in
 const run=async function(){
  const out=new E(),body=new E(),s={zone:2},L={value:'1'},box={open:true},races=[0,1,2,3,4,5],cities=Array.from({length:5},(_,i)=>['--','Місто №'+i]),art=true
  let busy=false,bk=false,residence=null,remote=false,mine=[],fail=false,daily=false,confirm=true,choices,latest,authed=true,entered=0,ties=[],invites=[]
- const $=document.getElementById,home=()=>{bk=true},leaveRoom70=()=>{},en172=k=>k,t=n=>'name'+n,homeScene118=()=>['test','30','40']
+ const $=document.getElementById,home=()=>{bk=true},leaveRoom70=()=>{},en172=k=>k,words=(...a)=>a[+L.value],t=n=>'name'+n,homeScene118=()=>['test','30','40']
  E.prototype.setAttribute=function(n,v){this[n]=v}
  E.prototype.isConnected=true
  window.confirm=()=>confirm
@@ -100,4 +100,6 @@ const run=async function(){
  }
  console.log('PASS create, failure preserves draft, native confirm cancellation, daily develop, second city, edit, visit pin, help, settle/leave, caravan, empire, alliance, acceptance/removal, worlds, rank gating and back')
 }
-new Function('require',stub+';return ('+run.toString().replace('/*HELPERS*/',()=>helpers+game.slice(game.indexOf(' // Six reusable insignia.'),game.indexOf(' const rooms70={')))+')()')(require).catch(e=>{console.error(e);process.exitCode=1})
+const start=game.indexOf(' // Six reusable insignia.'),end=game.indexOf(' const rooms70=',start)
+if(start<0||end<=start)throw Error('Realm client boundary changed')
+new Function('require',stub+';return ('+run.toString().replace('/*HELPERS*/',()=>helpers+game.slice(start,end))+')()')(require).catch(e=>{console.error(e);process.exitCode=1})

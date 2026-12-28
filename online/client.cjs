@@ -197,6 +197,7 @@ async function flow(){
   const el=all().find(e=>e.textContent===text&&e.onclick);assert(el,text+' '+$('status67').textContent)
   await el.onclick()
  }
+ L.value=1 // The UI assertions below use Ukrainian labels, including sign-in.
  syncSquare67=online67()
  const lastPlace121=s.place,turns121=s.turns
  s.place='travel'
@@ -219,7 +220,6 @@ async function flow(){
  assert.equal(count,0)
  await tap('Уже є акаунт? Увійти')
  fields()[0].value='test@example.invalid';fields()[1].value='dummy1234'
- L.value=1
  saveRoads()
  const guest=storage.road13
  assert(guest)
@@ -353,6 +353,12 @@ async function flow(){
  }
  const message=()=>fields().find(e=>e.placeholder==='Повідомлення…')
  const author=async name=>{const a=all().find(e=>e.className==='author70'&&e.children.some(c=>c.textContent===name));assert(a,name);await a.onclick()}
+ // A supplementary character consumes two UTF-16 units but one database character.
+ assert(message().maxLength>=480)
+ for(const letter of ['я','🐉']){
+  message().value=letter.repeat(241);message().oninput()
+  assert.equal(message().value,letter.repeat(240))
+ }
  message().value='Моя чернетка';message().oninput()
  await tap('Торгівля');assert(!message().value)
  await tap('Місто');await tap('Допомога');await tap('Загальний')

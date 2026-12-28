@@ -51,6 +51,11 @@ setup="""()=>{
       return {me:7,k:12,items,history:op==='history'?[{owner:14,name:'Інший герой',since:1748000000,until:1758000000}]:[]}
     }
     if(fn!=='exchange140')throw Error(fn)
+    if(window.board143&&op==='list'){
+     const first=args.before??301
+     const rows=Array.from({length:100},(_,i)=>({id:first-i-1,owner:500+first-i,name:'Лот '+(first-i-1),give:104,want:16}))
+     return {me:7,offers:rows,sea:0,total:300,next:first>101?first-100:null}
+    }
     if(op==='offer')offers.unshift({id:32,owner:7,name:'Лія',...args})
     if(['cancel','accept'].includes(op))offers=offers.filter(o=>o.id!==args.id)
     if(op==='sea')sea--
@@ -123,6 +128,27 @@ def exercise(browser,w,h):
     tap('[data-confirm140=accept]')
     tap('[data-world-op140=accept]')
     assert page.evaluate('calls140.at(-1)')==['exchange140','accept',{'id':31}]
+    page.evaluate("()=>{window.board143=true;return visit140('exchange')}")
+    ids=page.evaluate("""async()=>{
+        const root=document.querySelector('#vault140'), ids=[]
+        for(let n=0;n<30;n++){
+            const rows=root.querySelectorAll('[data-offer140]')
+            if(rows.length!==10)throw Error('unbounded page')
+            ids.push(...Array.from(rows,r=>+r.dataset.offer140))
+            const next=root.querySelector('[data-page143="next"]')
+            if(!next)break
+            next.click()
+            while(root.querySelector('[aria-busy=true]'))await new Promise(resolve=>setTimeout(resolve,5))
+        }
+        return ids
+    }""")
+    assert ids==list(range(300,0,-1)),(len(ids),ids[:2],ids[-2:])
+    assert [v[2] for v in page.evaluate("calls140.filter(c=>c[2]?.before)")]==[{'before':201},{'before':101}]
+    expect(select('[data-page143=next]')).to_have_count(0)
+    layout('last 300')
+    page.evaluate("""()=>{for(let i=0;i<10;i++)document.querySelector('#vault140 [data-page143=prev]').click()}""")
+    expect(select('[data-offer140="101"]')).to_be_visible()
+    page.evaluate("window.board143=false")
     page.evaluate('window.reject140=true')
     tap('[data-world-op140=list]')
     expect(select('.skyStatus140')).to_contain_text('недоступна')

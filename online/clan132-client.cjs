@@ -12,7 +12,7 @@ const source=take(' function add(parent,tag,value){',' function clear(){')+
  take(' const realm100=',' function home(){')
 async function flow(){
  const out=new E(),body=new E(),box={open:true,close(){this.open=false}},$=document.getElementById,me={id:7}
- const t=k=>k,en172=k=>k,home=()=>{},leaveRoom70=()=>{},setVista=()=>{},art=true,icon=()=>'<svg/>',crest=(i,j)=>i+'/'+j
+ const t=k=>k,en172=k=>k,words=(_ru,uk)=>uk,home=()=>{},leaveRoom70=()=>{},setVista=()=>{},art=true,icon=()=>'<svg/>',crest=(i,j)=>i+'/'+j
  const guard79={rev:5},main176={source:'campaign'},pending79=false,resting126=false
  const session={access_token:'test',expires_at:Date.now()/1000+600}
  const s={place:'square',clanName:'Авалон',clanMotto:'Воля',sigil:2,tint:3,vault:450,fort:3,united127:true}

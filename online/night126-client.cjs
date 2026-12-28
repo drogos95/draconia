@@ -17,7 +17,7 @@ const test=async function(){
  const body=new E(),out=new E(),$=document.getElementById,box={open:false,showModal(){this.open=true},close(){this.open=false}}
  const me={id:7},guard79={rev:20},main176={source:'campaign'}
  const s={k:200,h:51,m:3,ward126:1,dead:false,e:null}
- const home=()=>{},cityTitle121=()=> 'Інеж',dwelling118=()=> 'Вежа',leaveRoom70=()=>{},t=k=>k,en172=k=>k
+ const home=()=>{},cityTitle121=()=> 'Інеж',dwelling118=()=> 'Вежа',leaveRoom70=()=>{},t=k=>k,en172=k=>k,words=(_ru,uk)=>uk
  let busy=false,epoch=0,pending79=false,nightEntry126,cache122={},status=''
  let confirm=false,question='',fault='',nap=null
  const status176=value=>{status=value}

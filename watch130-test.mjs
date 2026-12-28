@@ -58,12 +58,40 @@ try{
  assert.equal(extra.state.e.watch130,1)
  assert(extra.state.e.h>normal.state.e.h)
  assert(extra.state.h-btn(extra,'attack').state.h>normal.state.h-btn(normal,'attack').state.h)
+ // Compare identical enemies and opening stances. A different wind-up by
+ // itself can outweigh the contract bonus. Also follow both fights to victory.
+ let pairs=0
+ const resolve=start=>{
+  let fight=start,attacks=0
+  for(let i=0;fight.state.e&&i<40;i++){
+   const old=fight.state.e.h
+   fight=tactics(fight)
+   if(!fight.state.e||fight.state.e.h<old)attacks++
+  }
+  assert(!fight.state.dead&&!fight.state.e)
+  assert.equal(fight.state.p,start.state.p)
+  assert.equal(fight.state.turns,start.state.turns)
+  return attacks
+ }
+ for(const k of [200,250,300,500,700,1000])for(const z of [0,2,4]){
+  const regular=btn(hero(k,z),'forest'),start=hero(k,z)
+  start.state.q+=(regular.state.e.style78-(k+start.state.q+z)%3+3)%3
+  const watch=contract(start)
+  assert.equal(regular.state.e.type,watch.state.e.type)
+  assert.equal(regular.state.e.style78,watch.state.e.style78)
+  assert(watch.state.e.h>regular.state.e.h)
+  const response=h=>h.state.h-btn(h,'attack').state.h
+  assert(response(watch)>response(regular),'counter '+[k,z])
+  assert(resolve(watch)>resolve(regular),'attacks '+[k,z])
+  pairs++
+ }
+ console.log('PASS',pairs,'matched watch encounters, stronger counter and longer tactical fight')
  assert.equal(step(extra).state.e.watch130,1)
  refuse(extra,'watch130_0_200')
  refuse(extra,'vow130_250_1')
  h=btn(extra,'flee')
  assert(!h.state.sky130)
- h.state.turns=0;h.state.turnsAt164=Date.now()
+ h.state.turns=0;h.state.turnAt164=Date.now()
  refuse(h,'watch130_0_200')
  refuse(hero(250,2,3),'watch130_2_250')
  const locked=win(hero(249))

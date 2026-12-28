@@ -2055,7 +2055,7 @@ test(function forgeAndProfile63(){
  L.value=i;art=i%2===0;openPage('forge')
  const el=work(),pay=workPay(),before=s.g
  assert(!el.hidden&&!el.disabled&&el.dataset.state==='ready')
- assert(el.lastChild.textContent.includes('+'+pay+' '+t('gold')))
+ assert(el.lastChild.textContent.includes(t('gold')+' +'+pay))
  if(i===1)assert(el.lastChild.textContent.startsWith('Можна кувати'))
  el.onclick();el.onclick()
  assert.equal(s.g,before+pay);assert.equal(s.jobs,4-i)

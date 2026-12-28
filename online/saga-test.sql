@@ -33,6 +33,17 @@ begin
  perform pg_temp.go110('raid','enter',n,(d-date '2020-01-01'+1)%3);
  val:=pg_temp.go110('raid','finish',n);
  if val#>>'{rows,0,outcome}' is distinct from '1' then raise exception 'raid';end if;
+ -- The captain also tapped finish. Read the same result, with no second reward or revision.
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ r:=(public.roads_saga('raid')->>'rev')::int;
+ val:=pg_temp.go110('raid','finish',n);
+ assert val#>>'{rows,0,outcome}'='1' and (val->>'rev')::int=r;
+ perform set_config('request.jwt.claim.sub',y::text,true);
+ begin
+  perform pg_temp.go110('raid','finish',n);
+  assert false,'non-member could resolve the expedition';
+ exception when raise_exception then assert sqlerrm='requirements';end;
+ perform set_config('request.jwt.claim.sub',v::text,true);
  perform pg_temp.go110('path','choice',null,2);
  val:=pg_temp.go110('path','relic');
  r:=(val#>>'{rows,0,id}')::int;

@@ -23,7 +23,7 @@ async function run(){
   if(op==='world/guild')return {...a,guild:1,extra:{title:'Камелот',stones:5,members:[{pid:1,name:'Лис'}],chief:1},clan:{role:'chief',tier:2,emblem}}
   if(op==='world/market')return {...a,need:0,rows:[{seller:1,good:0,id:1,price:4,name:'Лис'},{seller:2,good:1,id:2,price:6,name:'Сова'}]}
   if(op==='realm/pact')return {...a,extra:{ready:true,chief:false},rows:Array(9).fill({title:'Тест'})}
-  if(op==='trade114/board')return {pid:1,gold:30,stock:[2,0,0,0,0,0,0],mine:[lot],orders:[lot,{...lot,pid:2,name:'Сова'}],queue:[]}
+  if(op==='trade114/board')return {pid:1,gold:30,total:30,rank:1,rich:[],recent:[],stock:[2,0,0,0,0,0,0],mine:[lot],orders:[lot,{...lot,pid:2,name:'Сова'}],queue:[]}
   if(op==='market/wallet')return wallet
   if(op==='market/list')return arg.kind==='inn'?[]:[{zone:0,pid:2,title:'Замок',name:'Сова',visits:17,fund:1}]
   if(op==='market/work')return {...wallet,coins:18,mask:1}
@@ -70,7 +70,10 @@ async function run(){
  await back();await tap('Таверни · пообідати');assert(!controls('Міські роботи').length)
  await back();await tap('Розвантажити віз · +50 ⬡');await back()
  assert(shown('Торгові ряди'));await tap('Лотами')
- assert.deepEqual(trace.at(-1),['trade114/board',{filter:0,offset:12}])
+ assert.deepEqual(trace.at(-1),['trade114/board',{filter:0,offset:12,ranking:false}])
+ await openBazaar114('rich',0,0)
+ assert.deepEqual(trace.at(-1),['trade114/board',{filter:0,offset:0,ranking:true}])
+ assert(shown('Твоє місце · №1 · 30 ⬡'))
  closed=false
  await world90('market',{},null,()=>closed=true)
  await tap('Лотами');await tap('Поштучно');await back();assert(closed)

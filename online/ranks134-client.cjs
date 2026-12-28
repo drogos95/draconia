@@ -11,7 +11,7 @@ const source=take(' function add(parent,tag,value){',' function clear(){')+
  take(' const realm100=',' function home(){')
 
 async function run(){
- const out=new E(),body=new E(),box={open:true},$=document.getElementById,t=k=>k,en172=k=>k
+ const out=new E(),body=new E(),box={open:true},$=document.getElementById,t=k=>k,en172=k=>k,words=(_ru,uk)=>uk
  const home=()=>{},leaveRoom70=()=>{},art=false,icon=()=>'<svg/>',crest=()=>'<svg/>',guard79={},s={}
  let busy=false,societyEntry127=null,consent=true,prompt=''
  E.prototype.isConnected=true

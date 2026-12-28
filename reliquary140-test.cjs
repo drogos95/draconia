@@ -130,9 +130,9 @@ function check(){
  s.e={type:'wolf',h:100};assert.equal(counter140(21),18);assert.equal(counter140(2),1)
  s.e.match=true;assert.equal(counter140(21),21);assert.equal(damage140(false),0)
  reset()
- suit(5);s.e={type:'wolf',h:100};s.m=1
- firstTurn140(true,false,true,8);assert.equal(s.m,2)
- firstTurn140(true,false,false,8);assert.equal(s.m,2)
+ suit(5);s.e={type:'wolf',h:999,full:999};s.m=1;s.h=max()
+ hit(true);assert(s.e.echo140);assert.equal(s.m,1,'first spell costs no mana')
+ hit(true);assert.equal(s.m,0,'second spell costs one mana')
  reset()
  suit(6);s.e={type:'wolf',h:30};s.h=1
  firstTurn140(false,false,true,100);assert.equal(s.h,3,'leech capped at remaining enemy HP')

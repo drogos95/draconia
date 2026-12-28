@@ -7,7 +7,7 @@ const pos=game.indexOf('function online67()')
 const helpers=game.slice(game.indexOf(' function add(parent,tag,value){',pos),game.indexOf(' function clear(){',pos))
 const demo=async function(){
  const out=new E(),body=new E(),box={open:true},me={id:1},guard79={rev:1},main176={source:'campaign'}
- const $=document.getElementById,home=()=>{},en172=k=>k,leaveRoom70=()=>{},t=k=>k
+ const $=document.getElementById,home=()=>{},en172=k=>k,words=(_ru,uk)=>uk,leaveRoom70=()=>{},t=k=>k
  let busy=false,confirm=true,unavailable=false,backCount=0
  E.prototype.isConnected=true;window.confirm=()=>confirm
  const back=()=>backCount++
