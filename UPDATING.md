@@ -36,6 +36,8 @@ python3 world1421-mobile.py
 node combat1394-test.cjs
 node market1394-test.cjs
 node caravan-kit-test.cjs
+node outfit146-test.cjs
+python3 reliquary146-mobile.py
 node reliquary140-test.cjs
 node commands142-test.cjs
 python3 reliquary142-mobile.py

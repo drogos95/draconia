@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.45.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.46.0</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2942,7 +2942,7 @@ body:has(#vault140[open]){overflow:hidden}
 #vault140 header small{max-width:43%;text-align:right}
 #vault140 button[hidden]{display:none!important}
 #vault140 button[data-confirm142],#vault140 .verify142 [data-op]{color:#ffe3a6;border-color:#cdab6b88;background:linear-gradient(#67502e73,#3a301f83)}
-#vault140 :is(.verify142,.lab142){display:grid;box-sizing:border-box;min-width:0;width:100%;flex-basis:100%;gap:8px;padding:10px;border:1px solid #ae9b6a66;border-radius:11px;background:#081714}
+#vault140 :is(.verify142,.lab142){display:grid;box-sizing:border-box;min-width:0;width:100%;gap:8px;padding:10px;border:1px solid #ae9b6a66;border-radius:11px;background:#081714}
 #vault140 .verify142{border-color:#d9b264;background:#1f281e}
 #vault140 :is(.lab142,.verify142)>b{color:#ffdfa2;font:600 17px Georgia}
 #vault140 .lab142>small,#vault140 .verify142 small{margin:0;line-height:1.4}
@@ -3093,6 +3093,81 @@ html[data-afterlife143=gate] body:before{--gate143:99%}
 #main64 #actions .listing .increase143 span{white-space:nowrap}
 #main64 #actions .listing :is(.tier143,.increase143) b{color:#a8f4c7;font-weight:700}
 #main64 #crew button .hireBenefit143{display:block;margin-top:4px;color:#d4dedb;font:400 14px/1.35 system-ui}
+/* 1.46. Keep the header outside the one scrolling region. Keep race colours. */
+@layer menus133{
+ #vault140 nav button[data-tab]{background:transparent!important;border:0!important;box-shadow:none!important}
+ #vault140 nav button[data-tab][aria-pressed=true]{background:var(--selected133)!important;box-shadow:inset 0 -2px var(--edge140)!important}
+ #vault140 .pageJ140 .equipped146,#vault140 .pageJ140 .set146[data-active=yes]{border-color:#699d88!important;background:linear-gradient(108deg,#194339b3,transparent),var(--menu133)!important}
+}
+#vault140 header{display:flex;flex-flow:row wrap;align-items:center;gap:0 7px;padding:4px 6px 4px 14px;margin:0;position:relative}
+#vault140 header #vaultTitle140{font-size:clamp(18px,5.25vw,22px);min-width:0;overflow-wrap:anywhere}
+#vault140 header small{margin:0;max-width:100%;width:auto;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;color:var(--glint140);font:600 13px/1.4 system-ui;font-variant-numeric:tabular-nums}
+#vault140 header small span:last-child{color:#cee1dc}
+#vault140 header button{width:44px;min-width:44px;height:44px;flex:none}
+#vault140 nav{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0 4px;overflow:visible}
+#vault140 nav button[data-tab]{flex:1 0 auto;min-width:44px;width:auto;min-height:44px;position:relative;border-radius:0;font:600 clamp(11.5px,3.3vw,14px)/1.23 system-ui;letter-spacing:0;padding:6px 4px;overflow-wrap:normal}
+#vault140 nav button[data-tab][aria-pressed=true]::after{content:"";position:absolute;bottom:-2px;left:50%;width:6px;height:6px;background:var(--edge140);transform:translateX(-50%) rotate(45deg)}
+#vault140 .pageJ140{flex:1 1 auto;gap:9px;padding:11px;scroll-padding-block:10px;overflow-anchor:none;scrollbar-width:thin}
+#vault140 .pageJ140>section.lab142{flex:none;margin:0;align-content:start;grid-template-columns:minmax(0,1fr)}
+#vault140 .rowJ140 .verify142{flex-basis:100%}
+#vault140 .pageJ140 .tileJ140{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:9px 10px;align-items:center;padding:10px;text-align:left;white-space:normal;border-radius:11px}
+#vault140 .tileJ140>span:nth-child(2){min-width:0;text-align:start;overflow-wrap:anywhere;text-wrap:pretty;font:400 14px/1.3 system-ui}
+#vault140 .tileJ140>span:nth-child(3){justify-self:end;min-width:10px;white-space:nowrap;text-align:right}
+#vault140 .tileJ140 b,#vault140 .amu142 b{display:block;font:600 16px/1.23 Georgia,serif}
+#vault140 .tileJ140 .gemJ140,#vault140 .amu142 .gemJ140{height:44px;width:44px}
+#vault140 .pageJ140 .focusJ140.equipped146,#vault140 .pageJ140 .slotsJ140 button.equipped146{border:1px solid #75a98f}
+#vault140 .pageJ140 .amu142+div{gap:5px;display:flex;justify-content:space-between;align-items:center}
+#vault140 .pageJ140 .amu142+div button{flex:0 1 118px;margin-left:auto}
+#vault140 .pageJ140 .equipped146 .on146,#vault140 .legend146 .on146,#vault140 .threshold146[data-state=active],#vault140 .setCounts146 .on146{color:#8de6ba}
+#vault140 .pageJ140 .on146{font:600 13px/1.3 system-ui}
+#vault140 .rowJ140.amuNav146 button{flex:0 1 auto;text-align:left;color:var(--glint140);font:600 16px Georgia,serif}
+#vault140 .rowJ140.amuNav146 small{margin:0;font-size:14px}
+#vault140 .thresholds146{grid-column:1/-1;display:grid;gap:5px;border-top:1px solid #a1bcb343;padding-top:9px;min-width:0}
+#vault140 .threshold146{display:grid;gap:5px;grid-template-columns:14px 28px minmax(0,1fr);align-items:start;color:#b1c5c4;font:400 13px/1.4 system-ui;letter-spacing:normal;text-align:left}
+#vault140 .threshold146>span:first-child{text-align:center}
+#vault140 .threshold146>span:nth-child(2){font-weight:600;font-variant-numeric:tabular-nums}
+#vault140 .threshold146[data-state=active]{font-weight:600}
+#vault140 .threshold146[data-state=next],#vault140 .legend146 span:last-child{color:#f5d598}
+#vault140 .legend146,#vault140 .tileJ140 .setCounts146{display:flex;align-items:baseline;flex-wrap:wrap;font:400 12.5px/1.34 system-ui;gap:4px 14px}
+#vault140 .legend146{padding:2px 5px 3px}
+#vault140 .honors146{display:flex;flex-wrap:wrap;gap:6px}
+#vault140 .honors146>*{flex:1 1 auto;min-width:0}
+#vault140 .honors146 select{flex:1 1 100px;appearance:auto;font-size:13px;max-width:100%;background:var(--mid140)}
+#vault140 .honors146 button,#vault140 .best146{color:var(--glint140);border-color:var(--edge140)}
+#vault140 .options146{display:flex;flex-wrap:wrap;gap:6px}
+#vault140 .options146 button{flex:1 1 28%;font-size:13px;min-width:min-content}
+#vault140 .summary146{display:grid;gap:6px;padding:10px;min-width:0;border:1px solid #8bb19866;border-radius:10px;background:#08171566}
+#vault140 .summary146 small,#vault140 .summary146 p{margin:0;font:400 13px/1.4 system-ui}
+#vault140 .summary146 .danger146{color:#ffb99d}
+#vault140 .summary146 .gain146{color:#98dfbc}
+#vault140 .change146{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;border-top:1px solid #adbea536;padding:8px 2px 0;min-width:0}
+#vault140 .change146 b{font:600 16px/1.25 Georgia,serif}
+#vault140 .change146 small{margin-top:2px}
+#vault140 .pageJ140 .rowJ140 button[data-apply146]{flex:2 1 auto;color:var(--glint140);border-color:var(--edge140)}
+#vault140 .feedback146{flex:none;width:auto;margin:0 10px;padding:5px 4px;color:#a7e6b7;font-size:13px;line-height:1.35;max-height:18dvh;overflow-y:auto;overflow-wrap:anywhere}
+#vault140 .feedback146:empty{display:none}
+#vault140 .feedback146[data-error=yes]{color:#ffbf99}
+@media(max-width:359px){
+ #vault140 .pageJ140{padding:9px}
+ #vault140 .pageJ140 .tileJ140{column-gap:8px;padding:9px}
+ #vault140 .tileJ140 b,#vault140 .amu142 b{font-size:15px}
+ #vault140 .tileJ140 .setCounts146{gap:2px 7px;font-size:12px}
+ #vault140 header{padding-left:10px;column-gap:4px}
+ #vault140 header small{font-size:12px;gap:1px 7px}
+}
+#vault140>.dock146{flex:none;width:auto;margin:0 11px;padding:7px 0 10px;border-top:1px solid #bb9b6355}
+#vault140>.dock146 button[data-apply146]{color:var(--glint140);border-color:var(--edge140)}
+#vault140 .pickerTop146 button{flex:0 0 auto;max-width:48%}
+#vault140 .pickerTop146 b{flex:1;min-width:0;text-align:right;line-height:1.2;font:600 16px/1.25 Georgia,serif;color:var(--glint140)}
+#vault140 .pageJ140 .honors146 select{font-size:13px}
+#vault140 .lab142 .amu142+div .on146{flex:1;min-width:0}
+#vault140 .pageJ140 .amu142+div button{max-width:100%}
+#vault140 header{display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:6px;row-gap:0}
+#vault140 header>button{grid-area:1/2/3}
+#vault140 header>.balance146{display:flex;flex-wrap:wrap;align-items:center;gap:1px 8px;grid-area:1/1/3;min-width:0}
+#vault140 header>.balance146 small{width:auto;text-align:left;min-width:0;overflow-wrap:anywhere}
+#vault140 header>.balance146 #vaultTitle140{overflow-wrap:normal;word-break:normal}
+#vault140 .summary146 small,#vault140 .threshold146,#vault140 .legend146,#vault140 .setCounts146,#vault140 button:not(.tileJ140),#vault140 .tileJ140 small,#vault140 .lab142 small,#vault140 .balance146 small{font-family:system-ui,sans-serif}
 </style>
 
 <svg id="silhouettes125" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -3104,7 +3179,7 @@ html[data-afterlife143=gate] body:before{--gate143:99%}
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.45.0</small></dialog>
+<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.46.0</small></dialog>
 <dialog id="create70" aria-labelledby="creatorTitle143"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -16764,36 +16839,260 @@ function sourceJ140(id){
  const woods=t('forest'),forge=t('forge'),deep=q('Підземелля','Dungeons','Подземелья','Lochy','Verliese')
  return [[woods,mentor,road],[woods,mentor,trip],[road,sea,trip],[forge],[woods,deep,trip],[deep,hall],[woods,find,hall],[woods,deep,find,trip],[forge,find],[find],[woods,deep,hall],[woods,deep,hall],[],[],[find,hall,woods]][id>>3].concat(t('dragon')).join(' · ')
 }
+// Rank complete outfits, never mutate the hero. These are priority points, not
+// damage predictions. Rate repeated effects over four hits, situational ones
+// once, and keep existing pieces on a tie. Empty slots still get filled.
+function bestOutfit146(mode){
+ const attack={hit:4,aura:4,first:1,venom:3,boss:1,night:1,fury:1}
+ const defense={hp:1,guard:4,ice:1,heal:1,regen:1,feast:1,leech:1,phoenix:1}
+ const weights={attack,defense,magic:{...attack,magic:4,echo:12},gold:{gold:1,work:1,cargo:1},xp:{xp:1}}
+ const focus=Object.hasOwn(weights,mode)?weights[mode]:attack
+ const general={...attack,...defense,magic:4,echo:12,gold:1,work:1,cargo:1,xp:1}
+ function value([key,n],table){
+  if(key==='goose')return table.hit?Math.round(n*(4+2*s.l)/100):0
+  return (table[key]||0)*n
+ }
+ function traits(id){
+  const list=traitsFor140(id)
+  if(starter140(id)&&id-96<s.made){
+   const i=id-96
+   list.push([['hp',8],['hit',3],['guard',2]][i])
+   if(hasRune(i))list.push([['heal',10],['magic',5],['boss',8]][i])
+  }
+  return list
+ }
+ // Each block of 8 IDs offers at most one item per slot. For each subset
+ // include all unlocked tiers before merging into the 256 occupied masks.
+ let dp=[{ids:Array(8).fill(-1),score:0,keep:0,other:0}],target=0,current=0
+ for(let base=0;base<120;base+=8){
+  const group=base>>3,parts=[],bonuses=Array(9).fill(0),extra=Array(9).fill(0)
+  let available=0,worn=0
+  for(let i=0;i<8;i++){
+   const id=base+i
+   if(!own140(id)||gate140(id)>s.k)continue
+   available|=1<<i
+   if(equipped140(i)===id)worn|=1<<i
+   const list=traits(id)
+   parts[i]=[focus,general].map(table=>list.reduce((n,trait)=>n+value(trait,table),0))
+  }
+  if(!available)continue
+  target|=available
+  if(group<12)for(let i=1;i<=8;i++){
+   const reward=i%2?null:traits140[group][i/2-1]
+   bonuses[i]=bonuses[i-1]+(reward?value(reward,focus):0)
+   extra[i]=extra[i-1]+(reward?value(reward,general):0)
+  }
+  const next=dp.slice()
+  for(let pick=available;pick;pick=(pick-1)&available){
+   let score=0,keep=0,other=0,count=0
+   for(let i=0;i<8;i++)if(pick&(1<<i)){
+    score+=parts[i][0];other+=parts[i][1];count++
+    if(worn&(1<<i))keep++
+   }
+   score+=bonuses[count];other+=extra[count]
+   if(base===96&&(pick&63)===63){
+    const hp=4*kitSet180()
+    score+=hp*(focus.hp||0);other+=hp
+   }
+   if(pick===worn)current+=score
+   const free=255^pick
+   for(let used=free;;used=(used-1)&free){
+    const old=dp[used]
+    if(old){
+     const mask=used|pick,prev=next[mask],a=score+old.score,b=keep+old.keep,c=other+old.other
+     if(!prev||a>prev.score||a===prev.score&&(b>prev.keep||b===prev.keep&&c>prev.other)){
+      const ids=old.ids.slice()
+      for(let i=0;i<8;i++)if(pick&(1<<i))ids[i]=base+i
+      next[mask]={ids,score:a,keep:b,other:c}
+     }
+    }
+    if(!used)break
+   }
+  }
+  dp=next
+ }
+ const {ids,score}=dp[target]
+ return {ids,score,current}
+}
+
+// Existing validated wear operations clamp current HP after each slot. Choose the
+// order with the highest minimum HP cap, including transient losses of set bonuses.
+function planWear146(ids){
+ const base=Array.from({length:8},(_,i)=>equipped140(i))
+ const change=ids.filter((id,i)=>id>=0&&base[i]!==id)
+ function extra(gear){
+  const counts=Array(12).fill(0)
+  let hp=0
+  for(const id of gear){
+   if(id<0)continue
+   if(id<96)counts[id>>3]++
+   for(const [key,amount] of traitsFor140(id))if(key==='hp')hp+=amount
+   if(id===96&&s.made>0)hp+=8
+  }
+  counts.forEach((n,i)=>{
+   for(const [key,v] of traits140[i].slice(0,Math.floor(n/2)))if(key==='hp')hp+=v
+  })
+  if(kitIds180.every(i=>gear[i]===96+i))hp+=4*kitSet180()
+  return hp
+ }
+ const floor=max()-extra(base)
+ const paths=[{min:s.h,order:[],limit:max()}]
+ for(let mask=1;mask<1<<change.length;mask++){
+  const pieces=base.slice()
+  for(let j=0;j<change.length;j++)if(mask&(1<<j))pieces[change[j]%8]=change[j]
+  const limit=floor+extra(pieces)
+  let best
+  for(let j=0;j<change.length;j++)if(mask&(1<<j)){
+   const previous=paths[mask^(1<<j)],min=Math.min(limit,previous.min)
+   if(!best||min>best.min)best={min,order:[...previous.order,change[j]],limit}
+  }
+  paths.push(best)
+ }
+ return paths[paths.length-1]
+}
+
 function openReliquary140(slot=-1,item=-1){
  if(!canOpen140()||$('vault140')?.open)return
  $('vault140')?.remove()
  const q=jtext140,box=jnode140(document.body,'dialog')
  box.id='vault140';box.setAttribute('aria-labelledby','vaultTitle140')
- const h=jnode140(box,'header'),title=jnode140(h,'h2',titleJ140());title.id='vaultTitle140'
- const purse=jnode140(h,'small'),close=jbtn140(h,'×',()=>box.close())
+ const h=jnode140(box,'header'),balance=jnode140(h,'div','','balance146'),title=jnode140(balance,'h2',titleJ140());title.id='vaultTitle140'
+ const purse=jnode140(balance,'small'),close=jbtn140(h,'×',()=>box.close())
  close.setAttribute('aria-label',q('Закрити','Close','Закрыть','Zamknij','Schließen'))
  box.addEventListener('close',()=>box.remove(),{once:true})
- const nav=jnode140(box,'nav'),body=jnode140(box,'div','','pageJ140')
+ const nav=jnode140(box,'nav'),feedback=jnode140(box,'div','','feedback146'),body=jnode140(box,'div','','pageJ140')
+ feedback.setAttribute('role','status')
+ box.addEventListener('cancel',event=>{if(busy)event.preventDefault()})
  const tabs=['bag','sets','relics','exchange'],labels=words('Вещи|Наборы|Реликвии|Обмен','Речі|Комплекти|Реліквії|Обмін','Items|Sets|Relics|Trade','Rzeczy|Zestawy|Relikwie|Wymiana','Schätze|Sets|Relikte|Handel').split('|')
  const owned=()=>ids140.filter(own140),name=display142
  const cost=q('Ціна','Cost','Цена','Cena','Preis'),back=q('Назад','Back','Назад','Wstecz','Zurück')
  const mine=q('Мої','Mine','Мои','Moje','Meine'),all=q('Усі','All','Все','Wszystkie','Alle')
- const worn=q('Одягнено','Equipped','Надето','Założono','Angelegt'),craft=q('Створити','Craft','Создать','Stwórz','Schmieden')
+ const worn=q('Вдягнено','Equipped','Надето','Założono','Angelegt'),craft=q('Створити','Craft','Создать','Stwórz','Schmieden')
  const wear=q('Одягнути','Equip','Надеть','Załóż','Anlegen'),off=q('Зняти','Remove','Снять','Zdejmij','Ablegen')
  let tab='bag',set=-1,filter=item===-2?'craft':item===-3||item===-4||item>=0?'buy':slot>=0?'slot':'own',page=0,notice='',busy=false
- let query='',previousScroll=0
+ let query='',last146='',failed146=false
+ const scroll146=new Map()
  const pressed=(b,on)=>{b.setAttribute('aria-pressed',String(on));return b}
  const row=(root=body)=>jnode140(root,'div','','rowJ140')
  const note=(text,parent=body)=>jnode140(parent,'p',text,'hintJ140')
  const head=text=>jnode140(body,'h3',text)
  const gate=(n,parent=body)=>note('◇ '+t('wins')+' · '+s.k+' / '+n,parent)
- const jump=(id=-1)=>{if(item<0&&id>=0)previousScroll=body.scrollTop;item=id;draw();if(item<0)body.scrollTop=previousScroll}
+ const jump=(id=-1)=>{item=id;draw()}
  const goSet=i=>{tab='sets';item=-1;set=i;draw()}
- const goTab=k=>{tab=k;slot=item=set=-1;filter='own';page=0;query='';draw()}
+ const goTab=k=>{if(busy)return;picking146=false;tab=k;slot=item=set=-1;filter='own';page=0;query='';draw()}
  tabs.forEach((k,i)=>{jbtn140(nav,labels[i],()=>goTab(k)).dataset.tab=k})
  const sold=q('Продано','Sold','Продано','Sprzedane','Verkauft')
  const cancel=q('Скасувати','Cancel','Отмена','Anuluj','Abbrechen')
  const confirm=q('Підтвердити','Confirm','Подтвердить','Potwierdź','Bestätigen')
+ const dock146=row(box);dock146.className+=' dock146'
+ const collected146=q('Зібрано','Collected','Собрано','Zebrano','Gesammelt')
+ const next146=q('Наступний бонус','Next bonus','Следующий бонус','Kolejna premia','Nächster Bonus')
+ const active146=q('Діє','Active','Действует','Aktywne','Aktiv')
+ const best146=q('Вдягнути найкраще','Equip best','Надеть лучшее','Załóż najlepsze','Beste anlegen')
+ const modes146={
+  attack:q('Атака','Attack','Атака','Atak','Angriff'),
+  defense:q('Захист','Defence','Защита','Obrona','Schutz'),
+  magic:q('Магія','Magic','Магия','Magia','Magie'),
+  gold:q('Заробіток','Earnings','Заработок','Zarobki','Verdienst'),
+  xp:q('Досвід','Experience','Опыт','Doświadczenie','Erfahrung')
+ }
+ const hints146={
+  attack:q('Удари й додаткова шкода за чотири атаки.','Hits and extra damage across four attacks.','Удары и дополнительный урон за четыре атаки.','Obrażenia i premie w czterech atakach.','Schaden und Boni über vier Angriffe.'),
+  defense:q('Здоров’я, захист, відновлення й відродження.','Health, defence, recovery and revival.','Здоровье, защита, лечение и возрождение.','Zdrowie, obrona, leczenie i odrodzenie.','Leben, Schutz, Heilung und Wiederbelebung.'),
+  magic:q('Шкода заклять і перше безкоштовне закляття.','Spell damage and a free first spell.','Урон магии и первое бесплатное заклинание.','Obrażenia zaklęć i darmowy pierwszy czar.','Zauberschaden und erster Gratiszauber.'),
+  gold:q('Золото в лісі, дохід у кузні та продаж вантажу.','Forest gold, smithing and cargo sales.','Золото в лесу, кузница и продажа груза.','Złoto w lesie, kuźnia i sprzedaż ładunku.','Waldgold, Schmiede und Frachtverkauf.'),
+  xp:q('Найбільший бонус до досвіду в лісі.','Highest forest experience bonus.','Наибольший бонус к опыту в лесу.','Najwyższa premia do doświadczenia w lesie.','Höchster Erfahrungsbonus im Wald.')
+ }
+ let picking146=false,mode146='attack',sorting146='owned'
+ const showBest146=parent=>{
+  const b=jbtn140(parent,best146,()=>{picking146=true;draw()})
+  b.dataset.best146='yes';b.className='best146'
+ }
+ function thresholds146(root,i,count){
+  const list=jnode140(root,'span','','thresholds146')
+  traits140[i].forEach((trait,step)=>{
+   const n=2*(step+1),state=n<=count?'active':n<=count+2?'next':'locked'
+   const line=jnode140(list,'span','','threshold146')
+   line.dataset.state=state
+   jnode140(line,'span',state==='active'?'✓':state==='next'?'◆':'○')
+   jnode140(line,'span',n+'/8')
+   jnode140(line,'span',traitJ140(trait))
+  })
+ }
+ function preview146(){
+  const top=row();top.className+=' pickerTop146'
+  jbtn140(top,'‹ '+back,()=>{picking146=false;draw()}).dataset.back146='yes'
+  jnode140(top,'b',best146)
+  const modes=jnode140(body,'div','','options146')
+  for(const [key,label] of Object.entries(modes146)){
+   const b=pressed(jbtn140(modes,label,()=>{mode146=key;draw()}),key===mode146)
+   b.dataset.mode146=key
+  }
+  const preview=jnode140(body,'div','','summary146')
+  const {ids,score,current}=bestOutfit146(mode146),plan=planWear146(ids)
+  const {order}=plan
+  const points=mode146==='xp'?'%':''
+  const label=mode146==='xp'?modes146.xp:q('Оцінка підбору','Outfit score','Оценка подбора','Ocena zestawu','Wertung')
+  jnode140(preview,'small',hints146[mode146])
+  jnode140(preview,'b',label+' · '+current+points+' → '+score+points,'gain146')
+  if(!order.length){
+   note(ids.some(id=>id>=0)?q('Для цього пріоритету вже вдягнено найкраще.','Already wearing the best combination for this priority.','Для этой цели уже надето лучшее.','Masz już najlepszy zestaw.','Die beste Kombination ist bereits angelegt.'):
+    q('Поки немає доступних прикрас.','No available accessories yet.','Пока нет доступных украшений.','Brak dostępnych ozdób.','Noch kein Schmuck verfügbar.'),preview)
+   return
+  }
+  const before=setLevels140(),after=before.map(()=>0)
+  for(const id of ids)if(id>=0&&id<96)after[id>>3]++
+  after.forEach((n,i)=>{
+   for(let j=0;j<4;j++){
+    const at=(j+1)*2
+    if((before[i]>=at)===(n>=at))continue
+    jnode140(preview,'small',(n>=at?'＋ ':'− ')+setName140(i)+' · '+traitJ140(traits140[i][j]),n>=at?'gain146':'danger146')
+   }
+  })
+  if(plan.limit!==max()||plan.min<s.h)
+   jnode140(preview,'small','HP · '+s.h+'/'+max()+' → '+plan.min+'/'+plan.limit,plan.min<s.h?'danger146':'gain146')
+  for(const id of ids){
+   const old=equipped140(id%8)
+   if(id<0||old===id)continue
+   const line=jnode140(preview,'div','','change146')
+   jicon140(line,id)
+   const text=jnode140(line,'div')
+   jnode140(text,'b',name(id)+(level140(id)?' · '+rankJ140(id):'')).style.color=railTints140[rarity140(id)]
+   if(old>=0)jnode140(text,'small',q('Замість','Replaces','Вместо','Zamiast','Ersetzt')+' '+name(old))
+   jnode140(text,'small',effectJ140(id))
+  }
+  const session=guard79,hero=s,stamp=s.day,serial=s.jewels140?.rev||0,oldHP=s.h
+  const context=[s.place,s.room,s.zone,s.k,s.l].join('/')
+  const apply=jbtn140(dock146,best146+' · '+order.length,async()=>{
+   if(busy||!box.open||!apply.isConnected)return
+   let done=0
+   busy=true;apply.disabled=body.inert=nav.inert=close.disabled=true;box.setAttribute('aria-busy','true')
+   try{
+    if(s!==hero||guard79!==session||s.h!==oldHP||bestOutfit146(mode146).ids.join()!==ids.join())throw Error()
+    for(const id of order){
+     if(!box.open||!canOpen140()||!!guard79!==!!session||s.day!==stamp||
+       [s.place,s.room,s.zone,s.k,s.l].join('/')!==context||(s.jewels140?.rev||0)!==serial+done||
+       !own140(id)||gate140(id)>s.k)throw Error()
+     feedback.textContent=wear+' · '+(done+1)+'/'+order.length
+     const cmd=['jewel140','wear',id,serial+done,stamp].join('/')
+     if(guard79){if(!await send79(cmd))throw Error()}
+     else if(!actJewel140(cmd))throw Error()
+     if(equipped140(id%8)!==id||s.jewels140?.rev!==serial+done+1)throw Error()
+     done++
+    }
+    picking146=false
+    notice='✓ '+worn+' · '+modes146[mode146]+' · '+done
+   }catch{
+    notice=q('Заміни зупинено. Перевір спорядження.','Stopped. Check your equipment.','Замена остановлена. Проверь снаряжение.','Przerwano. Sprawdź wyposażenie.','Gestoppt. Ausrüstung prüfen.')+' '+done+'/'+order.length
+    failed146=true
+   }finally{
+    busy=false;body.inert=nav.inert=close.disabled=false;box.removeAttribute('aria-busy')
+    if(!session&&done)render()
+    if(box.open)draw()
+   }
+  })
+  apply.dataset.apply146=mode146
+ }
  let clearConfirm=()=>{}
  function command(root,op,id,label,disabled=false,value){
   const serial=s.jewels140?.rev||0,stamp=s.day,session=guard79,hero=s,place=s.place,zone=s.zone,room=s.room
@@ -16803,15 +17102,15 @@ function openReliquary140(slot=-1,item=-1){
    serial===(s.jewels140?.rev||0)&&stamp===s.day&&(op!=='refine'||boost(linked183(id-96))===trophy)
   async function submit(){
    if(busy||!box.open||!b.isConnected||b.disabled)return
-   busy=true;box.setAttribute('aria-busy','true');body.inert=true;nav.inert=true
+   busy=true;box.setAttribute('aria-busy','true');body.inert=true;nav.inert=true;close.disabled=true
    try{
     if(!valid())throw Error()
     const cmd=['jewel140',op,id,serial,stamp].join('/')+(op==='name'?'/'+value():'')
     if(guard79){if(!await send79(cmd))throw Error()}
     else{if(!actJewel140(cmd))throw Error();render()}
     notice='✓ '+(op==='name'?name(id):label)
-   }catch{notice=q('Онови дані героя й повтори дію.','Refresh your hero and try again.','Обнови героя и повтори действие.','Odśwież postać i spróbuj ponownie.','Held aktualisieren und erneut versuchen.')}
-   finally{busy=false;box.removeAttribute('aria-busy');body.inert=nav.inert=false}
+   }catch{failed146=true;notice=q('Онови дані героя й повтори дію.','Refresh your hero and try again.','Обнови героя и повтори действие.','Odśwież postać i spróbuj ponownie.','Held aktualisieren und erneut versuchen.')}
+   finally{busy=false;box.removeAttribute('aria-busy');body.inert=nav.inert=close.disabled=false}
    if(box.open)draw()
   }
   const b=jbtn140(root,label,()=>{
@@ -16848,7 +17147,8 @@ function openReliquary140(slot=-1,item=-1){
   const summary=sale?merchantTag()+' · '+(s.jewels140?.merchant===s.day?sold:merchantCost140()+' ⬡'):
    active?'✓ '+worn+' · '+effectJ140(id):!has&&gate140(id)>s.k?t('wins')+' · '+gate140(id):
    crafted?makeCost140(id)+' ✧ · '+effectJ140(id):!has&&id>=96&&id<=103?cost+' · '+price140(id)+' ⬡':effectJ140(id)
-  jnode140(txt,'small',summary)
+  if(active)b.className+=' equipped146'
+  jnode140(txt,'small',summary,active?'on146':'')
   jnode140(b,'span',copies?'×'+(1+copies):has?'◆':'›')
  }
  function setInfo(i,root=body){
@@ -16862,7 +17162,7 @@ function openReliquary140(slot=-1,item=-1){
  function detail(id){
   const pos=id%8,on=equipped140(pos),has=own140(id),active=id===on,lv=level140(id),g=gate140(id),qty=s.jewels140?.copies[id]||0
   const r=row();jbtn140(r,'‹ '+back,()=>jump());if(id<96)jbtn140(r,setName140(id>>3),()=>goSet(id>>3))
-  const tile=jnode140(body,'div','','focusJ140')
+  const tile=jnode140(body,'div','','focusJ140'+(active?' equipped146':''))
   jicon140(tile,id)
   const tx=jnode140(tile,'div')
   jnode140(tx,'small',railLabel140(pos)+' · '+rarityLabel140(id))
@@ -16968,17 +17268,27 @@ function openReliquary140(slot=-1,item=-1){
   }
  }
  function charms(){
-  note(q('Можна носити один оберіг підземель на додачу до восьми прикрас.','Equip one dungeon charm alongside your eight accessories.','Один оберег подземелий можно носить дополнительно к восьми украшениям.','Do ośmiu ozdób możesz dodać jeden talizman z lochów.','Trage zusätzlich zum Schmuck einen Talisman aus den Verliesen.'))
+  const bar=row();bar.className+=' amuNav146'
+  const title=q('Обереги підземель','Dungeon charms','Обереги подземелий','Talizmany z lochów','Verliestalismane')
+  const backButton=jbtn140(bar,'‹ '+title,()=>{filter='own';page=0;query='';draw()})
+  backButton.setAttribute('aria-label',back+' · '+title)
+  jnode140(bar,'small',(s.amulet>=0?1:0)+' '+q('з','of','из','z','von')+' 5')
   for(let i=0;i<5;i++){
-   const tier=amuTier(i),on=s.amulet===i,box=jnode140(body,'section','','lab142')
+   const tier=amuTier(i),on=s.amulet===i,box=jnode140(body,'section','','lab142'+(on?' equipped146':''))
+   box.dataset.charm146=i
    const top=jnode140(box,'div','','amu142')
    jicon140(top,130+i)
    const title=jnode140(top,'div')
-   jnode140(title,'b',(on?'✓ ':'')+t('amu'+i)+(tier?' · '+['','I','II','III'][tier]:''))
+   jnode140(title,'b',t('amu'+i)+(tier?' · '+['','I','II','III'][tier]:''))
    if(tier)jnode140(title,'small',amuStat183(i))
    if(tier<3)jnode140(title,'small',t('vault'+i)+' · '+s.vaultWins[i]+'/'+[1,3,6][tier])
-   if(tier)command(row(box),on?'amuoff':'amuon',i,t(on?'unequip':s.amulet<0?'equipItem':'amuSwap'))
+   if(tier){
+    const controls=row(box)
+    if(on)jnode140(controls,'span','✓ '+worn,'on146')
+    command(controls,on?'amuoff':'amuon',i,on?off:s.amulet<0?wear:t('amuSwap'))
+   }
   }
+  note(q('Можна носити один оберіг підземель на додачу до восьми прикрас.','Equip one dungeon charm alongside your eight accessories.','Один оберег подземелий можно носить дополнительно к восьми украшениям.','Do ośmiu ozdób możesz dodać jeden talizman z lochów.','Trage zusätzlich zum Schmuck einen Talisman aus den Verliesen.'))
  }
  function inventory(){
   const slots=[0,5,3,4,1,6,2,7]
@@ -16987,19 +17297,20 @@ function openReliquary140(slot=-1,item=-1){
   const stored=q('У запасі','Stored','В запасе','W zapasie','Vorrat')
   const allLabel=q('Каталог','Catalog','Каталог','Katalog','Katalog')
   const copyLabel=q('Копії','Copies','Копии','Kopie','Kopien')
+  if(filter==='amulets'){charms();return}
   const options=jnode140(body,'div','','filters142')
   function select(mode){filter=mode;query='';page=0;item=-1;draw()}
   for(const [mode,text] of [['own',mine+' '+collected.length],['all',allLabel],['buy',storeTag142()],['craft',craft],['copies',copyLabel+' '+copies.length],['amulets',t('amulets').split(' · ')[0]]]){
    const b=pressed(jbtn140(options,text,()=>select(mode)),filter===mode)
    b.dataset.filter=mode
   }
-  if(filter==='amulets'){charms();return}
   if(filter==='own'){
+   showBest146(body)
    jnode140(body,'div',worn+' · '+slots.filter(i=>equipped140(i)>=0).length+'/8','label142')
    const grid=jnode140(body,'div','','slotsJ140')
    for(const i of slots){
     const id=equipped140(i),b=jbtn140(grid,'',()=>{slot=i;select('slot')})
-    b.dataset.slot=i;jicon140(b,id>=0?id:-i-1)
+    b.dataset.slot=i;if(id>=0)b.className='equipped146';jicon140(b,id>=0?id:-i-1)
     jnode140(b,'small',railLabel140(i)+(id>=0?' · '+rankJ140(id):''))
     b.title=railLabel140(i)+(id>=0?' · '+name(id):'')
     b.setAttribute('aria-label',b.title)
@@ -17067,26 +17378,51 @@ function openReliquary140(slot=-1,item=-1){
    return
   }
   const counts=setLevels140()
-  for(let i=0;i<12;i++){
-   const b=jbtn140(body,'',()=>goSet(i));b.className='tileJ140';b.dataset.set=i
+  const tools=jnode140(body,'div','','honors146')
+  showBest146(tools)
+  const select=jnode140(tools,'select')
+  select.dataset.sort146='yes'
+  select.setAttribute('aria-label',q('Сортувати комплекти','Sort sets','Сортировка наборов','Sortuj zestawy','Sets sortieren'))
+  for(const [value,label] of [['owned',collected146+' ↓'],['worn',worn+' ↓'],['index',q('За порядком','Original order','По порядку','W kolejności','Reihenfolge')]]){
+   const option=jnode140(select,'option',label);option.value=value;option.selected=sorting146===value
+  }
+  select.addEventListener('change',()=>{sorting146=select.value;draw()})
+  const legend=jnode140(body,'div','','legend146')
+  jnode140(legend,'span','✓ '+active146,'on146')
+  jnode140(legend,'span','◆ '+next146)
+  const groups=counts.map((n,i)=>({i,n,total:ids140.slice(i*8,i*8+8).filter(own140).length}))
+  if(sorting146!=='index')groups.sort((a,b)=>sorting146==='worn'?b.n-a.n||b.total-a.total||a.i-b.i:b.total-a.total||b.n-a.n||a.i-b.i)
+  for(const {i,n,total} of groups){
+   const b=jbtn140(body,'',()=>goSet(i));b.className='tileJ140 set146';b.dataset.set=i
+   b.dataset.active=n>=2?'yes':'no'
    jicon140(b,i*8)
    const tx=jnode140(b,'span')
    jnode140(tx,'b',setName140(i)).style.color='#'+jewelTones140[i][1]
-   jnode140(tx,'small',mine+' · '+ids140.slice(i*8,i*8+8).filter(own140).length+'/8 · '+worn+' '+counts[i])
+   const notes=jnode140(tx,'small','','setCounts146')
+   jnode140(notes,'span',collected146+' '+total+'/8',total===8?'on146':'')
+   jnode140(notes,'span',worn+' '+n+'/8',n>=2?'on146':'')
    jnode140(b,'span','›')
+   thresholds146(b,i,n)
   }
  }
  function draw(){
   if(!canOpen140()){box.close();return}
-  purse.textContent=s.g+' ⬡ · '+(s.jewels140?.dust||0)+' ✧'
+  const key=picking146?'pick/'+mode146:tab==='sets'?'set/'+set+'/'+sorting146+'/'+item:tab==='bag'?'bag/'+filter+'/'+slot+'/'+item:tab
+  if(last146)scroll146.set(last146,body.scrollTop||0)
+  last146=key
+  purse.replaceChildren()
+  jnode140(purse,'span','⬡ '+s.g.toLocaleString('uk-UA'))
+  jnode140(purse,'span','✧ '+(s.jewels140?.dust||0))
   for(const b of nav.children)pressed(b,b.dataset.tab===tab)
-  clearConfirm();body.replaceChildren()
-  if(notice){jnode140(body,'div',notice,'messageJ140').setAttribute('role','status');notice=''}
-  if(item>=0)detail(item)
+  clearConfirm();body.replaceChildren();dock146.replaceChildren()
+  feedback.dataset.error=failed146?'yes':'no'
+  feedback.textContent=notice;notice='';failed146=false
+  if(picking146)preview146()
+  else if(item>=0)detail(item)
   else if(tab==='bag')inventory()
   else if(tab==='sets')sets()
   else worldPage140(body,tab)
-  body.scrollTop=0
+  body.scrollTop=key.startsWith('pick/')?0:scroll146.get(key)||0
  }
  draw();box.showModal()
 }
@@ -18381,7 +18717,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.45.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.46.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
