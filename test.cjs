@@ -2606,7 +2606,7 @@ test(function portraits76(){
  for(let race=0;race<6;race++)for(let sex=0;sex<2;sex++)for(let rank=0;rank<30;rank++){
   for(let job=0;job<3;job++){
    const armor=rank%8,{image,W,H,l,t,d,sheet,frame}=costume16(race,sex,rank,job,armor,1)
-   const category=[0,3,8,10,13,16,19,23,26,29].filter(n=>rank>=n).length-1
+   const category=[0,3,8,10,14,17,20,23,26,29].filter(n=>rank>=n).length-1
    const index=4*race+2*sex+Number(category>=6)
    assert.equal(sheet,job*24+index)
    assert.equal(frame,category%6)
@@ -2636,7 +2636,7 @@ test(function portraits76(){
 
 test(function wardrobes111(){
  L.value=1;art=true;motion=false
- const wins=[0,3,8,12,18,26,40,70,100,200]
+ const wins=[0,3,8,12,20,30,45,70,100,200]
  const figures=new Set(),weapons=new Set()
  for(let job=0;job<3;job++)for(let r=0;r<6;r++)for(let sex=0;sex<2;sex++)for(const [category,k] of wins.entries()){
   Object.assign(s,{k,r,c:job,sex70:sex,l:1,a:0,w:0})
@@ -2906,7 +2906,7 @@ test(function selectedPets163(){
 test(function poses166(){
  art=true
  const used=new Set()
- const categories=milestones.map(wins=>[0,3,8,12,18,26,40,70,100,200].filter(n=>wins>=n).length-1)
+ const categories=milestones.map(wins=>[0,3,8,12,20,30,45,70,100,200].filter(n=>wins>=n).length-1)
  let count=0
  for(let r=0;r<6;r++)for(let sex=0;sex<2;sex++)for(let job=0;job<3;job++){
   s.c=(job+1)%3

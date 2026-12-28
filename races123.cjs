@@ -299,8 +299,8 @@ console.log('PASS all 11 paused save migrations, retained progress and base appe
 run(function portraits123(){
  L.value=1;art=true;motion=false
  const races123=[
-  {id:9,r:1,starts:[7,8,10,12,14,16,19,23,26,29]},
-  {id:18,r:0,starts:[3,5,8,10,13,16,19,23,26,29]}
+  {id:9,r:1,starts:[7,8,10,12,14,17,20,23,26,29]},
+  {id:18,r:0,starts:[3,5,8,10,14,17,20,23,26,29]}
  ]
  const frames=new Set(),crops=new Set(),homes=new Set()
  const {look71,chatFace176}=online67()

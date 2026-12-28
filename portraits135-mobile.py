@@ -93,4 +93,36 @@ with sync_playwright() as engine:
           return count
         }""")
         print('PASS',width,checked,'private and public profiles,',counts,'costumes')
+        previews = page.evaluate("""()=>{
+          let count=0
+          for(const language of [0,1,2,3,4]){
+            L.value=language
+            for(const [k,goal] of [[19,20],[26,30],[29,30],[30,45],[35,45],[40,45],[45,70],[199,200],[200,0],[26,30]]){
+              art=count%10!==9
+              Object.assign(s,{k,r:0,lineage121:undefined,c:0,sex70:k%2,place:'hero'})
+              render();selectTab133('main')
+              const book=document.querySelector('#actions .book:not(.skyRanks122)')
+              if(book.childElementCount!==1)throw Error('Eager preview')
+              for(let i=0;i<3;i++)book.firstElementChild.click()
+              const next=book.querySelector('.nextLook144'),label=[language,k,goal,art]
+              if(book.querySelectorAll('.nextLook144').length!==Number(!!goal))throw Error('Preview count '+label)
+              if(goal){
+                const rank=rankFromWins77(goal),pose=next.querySelector('.person16')
+                if(next.querySelector('strong').textContent!==titles71()[rank]||
+                   !next.textContent.includes(k+'/'+goal)||!next.clientWidth||next.scrollWidth>next.clientWidth+1||
+                   (art?pose?.dataset.grade!==String(rank)||!pose.offsetHeight:!!pose))
+                  throw Error('Preview '+label+' '+next.innerText)
+              }
+              if(k===35||k===40){
+                const dye=getComputedStyle(document.querySelector('#actions .profile .body190'),'::after')
+                if(dye.maskImage==='none'||!dye.backgroundImage.includes('radial-gradient')||+dye.opacity<=0)
+                  throw Error('Missing royal finish '+label)
+              }
+              count++
+            }
+          }
+          art=true;L.value=1;render();selectTab133('main')
+          return count
+        }""")
+        print('PASS',width,previews,'rank previews across all five languages')
     browser.close()
