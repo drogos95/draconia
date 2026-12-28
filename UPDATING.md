@@ -23,6 +23,10 @@ node campaign78.cjs
 node playthrough112.cjs
 node playthrough122.cjs
 python3 combat141-mobile.py
+python3 market1421-mobile.py
+python3 landscape1421-mobile.py
+python3 gear1421-mobile.py
+python3 world1421-mobile.py
 node combat1394-test.cjs
 node market1394-test.cjs
 node caravan-kit-test.cjs

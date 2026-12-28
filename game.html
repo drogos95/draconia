@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.42.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.42.1</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -19,7 +19,7 @@ dialog{background:var(--mid140);border:1px solid var(--edge140);border-radius:16
 :is(#banner,.echo61).art{aspect-ratio:2.3}#hud{font-variant-numeric:tabular-nums}#actions .on{border-color:var(--edge140)}#actions button{min-height:52px}#actions .row{min-height:60px}button{touch-action:manipulation}#menu .row:active{background:var(--high140)}
 @media(max-width:600px){:is(#banner,.echo61).art{aspect-ratio:2.26}#menu .row{min-height:50px;padding:8px 12px;margin:5px 0}#menu h3{margin:12px 0 6px}#desc{font:15px/1.35 Georgia}#menu .row b{font-size:16px}#hud{font-size:13px}#menu small{font-size:12px}#actions button{font-size:14px}footer button{min-height:58px}#time{padding-bottom:20px}}
 @media(max-height:550px){:is(#banner,.echo61).art{aspect-ratio:auto;height:86px}:is(#banner,.echo61).art:before{display:none}.brand{font-size:14px}#hud{padding:6px 12px}footer button{padding:5px;font-size:11px;min-height:40px}}
-body{background:var(--base140);color:#f6edd9}header,footer{background:color-mix(in srgb,var(--base140) 97.6%,transparent)}.brand{font:600 18px Georgia;letter-spacing:4px;padding:2px 12px}.brand span{color:var(--glint140)}#hud{padding-bottom:11px;position:relative}#hud:after{position:absolute;content:"";bottom:0;height:3px;left:0;width:100%;background:linear-gradient(to right,#ea8a76 var(--health),var(--mid140) var(--health)) left/49.7% 100% no-repeat,linear-gradient(to right,var(--edge140) var(--xp),var(--high140) var(--xp)) right/49.7% 100% no-repeat}
+body{background:var(--base140);color:#f6edd9}header,footer{background:color-mix(in srgb,var(--base140) 97.6%,transparent)}.brand{font:600 18px Georgia;letter-spacing:4px;padding:2px 12px}.brand span{color:var(--glint140)}#hud{padding-bottom:11px;position:relative}
 :is(#banner,.echo61){overflow:hidden;background:var(--mid140)}:is(#banner,.echo61):after{background:linear-gradient(transparent 30%,color-mix(in srgb,var(--base140) 23.1%,transparent) 49%,var(--base140) 100%)}:is(#banner,.echo61):not(.art){padding:12px 16px 8px}:is(#banner,.echo61):not(.art) h1{font-size:23px}
 #desc{color:#c3cec5}#desc:empty{display:none}#menu .row,.row{border:1px solid var(--high140);background:linear-gradient(112deg,var(--mid140),var(--mid140));border-radius:11px;box-shadow:0 2px 6px #0002}
 #menu .row svg,.row svg{width:36px;height:36px;border-radius:11px;padding:7px;color:var(--glint140);background:color-mix(in srgb,var(--high140) 50.2%,transparent);border:1px solid color-mix(in srgb,var(--edge140) 22.0%,transparent)}
@@ -175,7 +175,13 @@ header,footer{background:linear-gradient(105deg,var(--base140),var(--base140) 70
 .brand span:after{transform:rotate(180deg)}
 .brand span{text-shadow:0 1px 10px #ffbe5326}
 #hud{padding:2px 16px 12px}#hud span{gap:6px;font-weight:600}
-#hud:after{height:2px}
+header #hud{padding-bottom:19px}
+#hud .meters142{position:absolute;inset:auto 4% 2px;display:grid;grid-template-columns:1fr 1fr;gap:6%;
+ font:700 10px/14px system-ui;letter-spacing:.04em;pointer-events:none}
+#hud .meters142 i{display:flex;align-items:center;gap:5px;font-style:normal;color:#ffa695;--fill142:var(--health)}
+#hud .meters142 i+i{color:var(--edge140);--fill142:var(--xp)}
+#hud .meters142 i:after{content:'';flex:1;height:4px;border-radius:4px;
+ background:linear-gradient(to right,currentColor var(--fill142),#ffffff26 var(--fill142))}
 :is(#banner,.echo61).art:not(.opponent){aspect-ratio:2.16;padding:14px 5% 17px;border-bottom:1px solid color-mix(in srgb,var(--edge140) 36.1%,transparent)}
 :is(#banner,.echo61).art:not(.opponent):after{background:linear-gradient(0deg,color-mix(in srgb,var(--base140) 98.8%,transparent),color-mix(in srgb,var(--base140) 69.0%,transparent) 21%,transparent 61%),linear-gradient(70deg,color-mix(in srgb,var(--base140) 41.2%,transparent),transparent 58%)}
 :is(#banner,.echo61) #over{color:var(--glint140);text-shadow:0 1px 4px #000;letter-spacing:2px}
@@ -287,7 +293,7 @@ footer button.on svg{filter:drop-shadow(0 0 6px #f3b64052)}
 #actions button:is([data-id=harvest],[data-id=gardenUp],[data-id=collect],[data-id=tradeCart]){grid-column:1/-1}
 
 :is(#banner,.echo61).art:not(.opponent)[data-stage=hall]:before{background-image:url(@@d04809f9d7c5117d97adc506cdcd66b4d45df39cb917f2c7699e87cb4ba6e9bf.webp@@);background-size:200% 420%;background-position:var(--sceneX) var(--sceneY);background-repeat:no-repeat}
-#actions>button[hidden],#crew button:disabled,#roadCard button:disabled,footer[hidden],#actions button.listing:disabled,#actions button.familiar:disabled{display:none!important}
+#actions>button[hidden],#crew button:disabled,#roadCard button:disabled,footer[hidden],#actions button.familiar:disabled{display:none!important}
 #actions>button:only-child,#actions>button[data-id]:is([data-id=club0],[data-id=club1],[data-id=club2],[data-id=spar],[data-id=cup],[data-id=ferry],[data-id=revive],[data-id=springPath],[data-id=coinsPath]){grid-column:1/-1}
 #actions>button.relic:disabled em{display:none}
 #actions>button.relic:disabled{opacity:1}
@@ -1233,11 +1239,13 @@ html[data-race140] #main64 #crew p:not(.head61),html[data-race140] #main64[data-
 .stage72:has(.pal163) .pal163:after{content:"";position:absolute;left:-16%;bottom:-3%;width:109%;height:16%;background:radial-gradient(ellipse,#100e0980,transparent 70%);pointer-events:none}
 .doll.stage72:after{background:linear-gradient(0deg,#07141980,transparent 23%,transparent 88%,#0b142149),linear-gradient(90deg,#0a151d36,transparent 35%,transparent 65%,#09151c47)}
 .doll.stage72 .pal163{position:absolute;left:20%;bottom:6.8%;width:var(--span163,24%);aspect-ratio:1;transform:translateX(-50%);pointer-events:none;filter:var(--ambient163);background-repeat:no-repeat}
-.familiar .petArt.pal163{background-color:var(--base140);background-repeat:no-repeat}
+.familiar .petArt{position:relative;background:var(--base140)}
+.familiar .petArt .pal163{position:absolute;inset:7px;background-repeat:no-repeat}
 .stage72 .pal163:before{content:"";position:absolute;inset:83% 3% 0 -6%;z-index:-1;background:radial-gradient(ellipse,#110f0bcd,transparent 70%)}
-#time{margin:15px 0 18px}
+#time{margin:15px auto 18px;padding:8px 12px;max-width:460px;
+ background:color-mix(in srgb,var(--base140) 86%,transparent);border-radius:10px}
 #time #turnTimer164{font-weight:600;color:var(--glint140);margin-bottom:4px}
-#time #dayTimer63{font-size:12px}
+#time #dayTimer63{font-size:13px;color:#d1dfdb}
 /* One matching viewport for the estate in both places. Use intrinsic atlas proportions. */
 :is(.profile,.sheet71,.world90) .doll.stage72[data-home]:not([data-home=""]),.sheet71 .camp15,html[data-race140] #tabletop[data-screen=road15] .camp15{height:auto;aspect-ratio:1.55;width:100%;box-sizing:border-box}
 .doll.stage72[data-home]:not([data-home=""]) .figure73{position:absolute;left:50%;transform:translate(-50%,-50%)}
@@ -1310,7 +1318,7 @@ body:has(dialog[open]) :is(#weather,.air165,.chart):before,body:has(dialog[open]
 
 :is(.profile,.sheet71,.world90) .doll.stage72[data-home=""]{width:100%;height:auto;aspect-ratio:1.55}
 .world90 .camp15{width:100%;aspect-ratio:1.55;background-size:var(--scale15);background-position:var(--point72)}
-.stage72 .pal163,.petArt.pal163{background-image:url(@@be02d2909e5cae1247a94ea302a15c4ac15a3f3dc9cd453099daef96e28f1264.webp@@);background-size:400% 200%;background-position:0 0}
+.stage72 .pal163,.petArt .pal163{background-image:url(@@be02d2909e5cae1247a94ea302a15c4ac15a3f3dc9cd453099daef96e28f1264.webp@@);background-size:400% 200%;background-position:0 0}
 .pal163[data-pal="0"]{--span163:18%}
 .pal163[data-pal="1"]{background-position:33.3333% 0;--span163:21%}
 .pal163[data-pal="2"]{background-position:66.6667% 0;--span163:22%}
@@ -1385,7 +1393,10 @@ button[data-wait130]{outline:2px solid var(--glint140);outline-offset:-3px;curso
 #actions .market170>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line72);padding:10px 0}
 #actions .market170>div>div{min-width:0;overflow-wrap:anywhere}
 #main64 #actions .market170 button{display:block;flex:none;min-height:44px;padding:7px 9px;width:auto;color:var(--glint140);background:var(--base140);border:1px solid var(--line72)}
-#main64 #actions .market170 button:disabled,#main64 #actions .listing:disabled{display:flex;opacity:.78}
+#main64 #actions .market170 button:disabled{display:flex;opacity:.78}
+#main64 #actions .listing:disabled{display:flex;opacity:1;cursor:default;border-style:dashed;filter:none}
+#main64 #actions .listing:disabled .thumb{filter:saturate(.65)}
+#main64 #actions .listing:disabled .product small:last-child{color:#ffcc99;font-weight:600}
 #actions .profile .stage72{min-height:238px}
 #actions .profile .stage72 .pal163{left:24%}
 #main64 #actions .profile .stage72 .slot180{position:absolute;inset:auto;top:calc(9px + var(--pos180) * (var(--sz180) + 8px));--sz180:clamp(44px,14cqw,56px);width:var(--sz180);height:var(--sz180);min-height:0;padding:5px;display:grid;place-items:center;z-index:4;background:linear-gradient(#100d0b55,#100d0b99),var(--surface);border:1px solid var(--line72);border-radius:10px;box-shadow:inset 0 0 0 2px #110e0e88,0 2px 6px #0008;color:var(--glint140)}
@@ -1680,7 +1691,7 @@ html[data-art72=yes] #main64 #folk .folks button{
 .stage72:is([data-rank="26"],[data-rank="27"],[data-rank="28"]),.familiar[data-rarity118="5"]{--pet-glint118:#81ecdd;--pet-size118:1.015}
 .stage72:is([data-rank="29"]),.familiar[data-rarity118="6"]{--pet-glint118:#fff4c7;--pet-size118:1.050}
 .doll.stage72 .companion162.pal163{transform:translateX(-50%) scale(var(--pet-size118,1));transform-origin:50% 96%;filter:var(--ambient163) brightness(.96) drop-shadow(0 0 2px color-mix(in srgb,var(--pet-glint118) 40%,transparent))}
-.familiar[data-rarity118] .petArt.pal163{box-shadow:inset 0 0 0 1px var(--pet-glint118)}
+.familiar[data-rarity118] .petArt{box-shadow:inset 0 0 0 1px var(--pet-glint118)}
 .familiar[aria-pressed="true"][data-rarity118]{border-color:var(--pet-glint118)}
 /* A shared aperture for the public and private cards. Keep atlas edges out of view. */
 :is(.sheet71,.world90,.profile) .doll.stage72[data-home]:before,
@@ -2149,7 +2160,6 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
  #create70 .intro70 :is(input,small.bad70){grid-column:1/-1}
  #create70 .pick70.races123:has(>button:nth-child(3):last-child)>button{flex-basis:29%;padding-inline:2px;font-size:13px}
 }
-@media(max-height:420px){#create70 .buttons70:has(.choice130){position:static}}
 #main64 #sections119:not([hidden]),#main64 #innTabs74:not([hidden]){margin-top:10px}
 #main64[data-page74=banking] #actions>p{
  padding:10px 12px;color:#f6edd9;background:var(--menu133);border-radius:10px;text-wrap:pretty}
@@ -2207,11 +2217,11 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
  body:has(>#banner.opponent):has(#notice.duel){
   display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);column-gap:10px;align-items:start;
   grid-template-rows:auto auto 1fr;max-width:960px;padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
- body:has(#banner.opponent):has(#notice.duel)>header{grid-column:1/-1;display:grid;grid-template-columns:42% 58%;align-items:center;margin-bottom:6px}
+ body:has(#banner.opponent):has(#notice.duel)>header{grid-column:1/-1;display:grid;grid-template-columns:max(244px,42%) minmax(0,1fr);align-items:center;margin-bottom:6px}
  body:has(#banner.opponent):has(#notice.duel)>header :is(#warn,#pin79){grid-column:1/-1}
- body:has(#banner.opponent):has(#notice.duel)>header .brand{padding-inline:2px;letter-spacing:1px;font-size:14px}
+ body:has(#banner.opponent):has(#notice.duel)>header .brand{grid-area:1/1;min-width:0;--space119:clamp(40px,6vw,44px);padding-inline:2px;letter-spacing:1px;font-size:14px}
  body:has(#banner.opponent):has(#notice.duel)>header .brand span:before,body:has(#banner.opponent):has(#notice.duel)>header .brand span:after{display:none}
- body:has(#banner.opponent):has(#notice.duel)>header #hud{padding:4px 6px;font-size:13px}
+ body:has(#banner.opponent):has(#notice.duel)>header #hud{grid-area:1/2;min-width:0;padding:4px 6px 18px;font-size:clamp(12px,2vw,13px)}
  #banner.opponent:has(+#main64>#notice.duel){grid-column:1;grid-row:2;min-width:0;height:clamp(84px,30svh,150px);min-height:0;padding:6px 9px;justify-content:center;border-radius:10px}
  #banner.opponent:has(+#main64>#notice.duel) :is(#title,#over){max-width:57%;overflow-wrap:anywhere}
  #banner.opponent:has(+#main64>#notice.duel) #title{font-size:clamp(17px,2.65vw,23px)}
@@ -2224,9 +2234,9 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
  #banner.opponent+#main64:has(>#notice.duel)>#actions>button>.sprite.w.facet171{height:23px;float:left;margin:0 3px 0 0}
 }
 
-@media(max-width:650px) and (max-height:530px) and (orientation:landscape){
+@media(min-width:550px) and (max-width:760px) and (max-height:530px) and (orientation:landscape){
  body:has(#banner.opponent):has(#notice.duel)>header .brand #brand{font-size:11px;letter-spacing:1px;min-width:0}
- body:has(#banner.opponent):has(#notice.duel)>header .brand #brand b{font-size:12px;letter-spacing:1px}
+ body:has(#banner.opponent):has(#notice.duel)>header .brand #brand b{font-size:clamp(12px,4vw - 12px,18px);letter-spacing:.08em}
  body:has(#banner.opponent):has(#notice.duel)>header .brand #brand em{font-size:9px;letter-spacing:2px}
 }
 /* Reuse the painted pixels. Grade affects only their luminance. No dye,
@@ -2906,6 +2916,117 @@ body:has(#vault140[open]){overflow:hidden}
 #vault140 .gemJ140:has(.jewel140){border-radius:9px;overflow:hidden}
 #vault140 .filters142 button{min-height:44px}
 #vault140 .overview142:empty{display:none}
+
+/* Keep the store and the potion on the same text baseline and icon column. */
+#main64 #actions button.linkJ140>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;text-wrap:pretty}
+#main64[data-page74=market] #actions .linkJ140{
+ display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;padding:8px 12px;min-height:66px;border-radius:10px}
+#main64[data-page74=market] #actions .linkJ140 .seal142{justify-self:center}
+#main64[data-page74=market] #actions .linkJ140 b{font:600 15px/1.35 system-ui;color:#f5ebd7}
+#main64[data-page74=market] #actions .linkJ140 small{font:400 13px/1.3 system-ui;color:#bed1c9}
+#main64[data-page74=market] #actions .linkJ140>span:last-child{font-size:20px;color:var(--edge140)}
+html[data-art72=no] #main64[data-page74=market] #actions .linkJ140{grid-template-columns:minmax(0,1fr) auto}
+html[data-art72=no] #main64[data-page74=market] #actions .linkJ140 .seal142{display:none}
+@media(max-width:380px){#main64[data-page74=market] #actions .linkJ140{gap:7px}}
+@media(max-width:360px){#main64[data-page74=market] #actions .linkJ140{padding-inline:8px}}
+#main64[data-page74=banking] #actions [data-max-amount130].wide{
+ font-variant-numeric:tabular-nums;word-break:normal;overflow-wrap:normal;text-wrap:balance}
+/* The lower two panels of the hall atlas are the river and the gate. */
+html[data-art72=yes]:is([data-afterlife143=ferry],[data-afterlife143=gate]) body:before{
+ --room139:url(@@d04809f9d7c5117d97adc506cdcd66b4d45df39cb917f2c7699e87cb4ba6e9bf.webp@@) var(--gate143,1%) 99%/203% 203% no-repeat}
+html[data-afterlife143=gate] body:before{--gate143:99%}
+#notice.duel .vitals143{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;text-align:left;line-height:1.35;margin-bottom:4px}
+#notice.duel .vitals143 span{overflow-wrap:anywhere;min-width:0}
+#notice.duel .vitals143 strong{white-space:nowrap;color:#ffb69f}
+#notice.duel .vitals143 span+span{color:#acdfff}
+#notice.duel .vitals143+progress{margin:3px 0 0}
+#notice.duel .vitals143+progress:not(:last-child){margin-bottom:5px}
+
+/* Keep the map in sight while the destination details scroll independently on its right. */
+@media (orientation:landscape) and (max-height:620px) and (min-width:540px){
+ html[data-art72=yes] body:has(>#banner[data-map139=yes]){
+  --frame143:min(100vw,1080px);
+  --left143:max(6px,env(safe-area-inset-left));
+  --right143:max(6px,env(safe-area-inset-right));
+  --side143:min(510px,calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),calc(var(--frame143) - var(--left143) - var(--right143) - 286px));
+  --split143:calc(var(--left143) + var(--side143) + 8px);
+  max-width:1080px;padding-left:var(--split143);padding-right:var(--right143)}
+ html[data-art72=yes] body:has(>#banner[data-map139=yes])>footer{
+  width:calc(var(--frame143) - var(--split143) - var(--right143))}
+ html[data-art72=yes] body:has(>#banner[data-map139=yes])>header{position:relative}
+ html[data-art72=yes] body:has(>#banner[data-map139=yes]) #main64{padding-inline:3px}
+ html[data-art72=yes] #main64[data-page74=travel] #actions .atlas{max-width:none}
+ html[data-art72=yes] #main64[data-page74=travel] #actions .atlas :is(.chart,.worldChart139,.region138map){
+  position:fixed;z-index:1;width:var(--side143);height:var(--side143);
+  left:calc((100vw - var(--frame143))/2 + var(--left143));
+  top:calc((100dvh - var(--side143) + env(safe-area-inset-top) - env(safe-area-inset-bottom))/2)}
+ html[data-art72=yes] #main64[data-page74=travel] #actions .atlas .scales139 button{font-size:14px;padding-inline:1px}
+ html[data-art72=yes] #main64[data-page74=travel] #actions .atlas .route139:has(>b:first-child){grid-template-columns:minmax(0,1fr)}
+ html[data-art72=yes] #main64[data-page74=travel] #actions .atlas .route139>button{max-width:none}
+ html[data-art72=yes] #main64[data-page74=travel] #actions .atlas .other139{flex-wrap:wrap}
+ html[data-art72=yes] #main64[data-page74=travel] #actions .atlas .other139 button{flex-basis:110px}
+}
+@media (orientation:landscape) and (max-height:620px) and (min-width:540px) and (max-width:860px){
+ html[data-art72=yes] body:has(>#banner[data-map139=yes])>header .brand{--space119:38px;padding-inline:2px}
+ html[data-art72=yes] body:has(>#banner[data-map139=yes]) #brand b{font-size:13px;letter-spacing:.1em}
+ html[data-art72=yes] body:has(>#banner[data-map139=yes]) #brand:before,
+ html[data-art72=yes] body:has(>#banner[data-map139=yes]) #brand:after{display:none}
+ html[data-art72=yes] body:has(>#banner[data-map139=yes]) #hud{font-size:12px;padding-inline:4px}
+ html[data-art72=yes] body:has(>#banner[data-map139=yes]) #hud span{gap:3px}
+ html[data-art72=yes] body:has(>#banner[data-map139=yes])>footer button{font-size:11px}
+}
+@media (orientation:landscape) and (max-width:539px){
+ html[data-art72=yes] body:has(>#banner[data-map139=yes])>:is(header,footer){position:relative}
+ html[data-art72=yes] #main64[data-page74=travel] #actions .atlas{max-width:min(100%,100svh - 12px)}
+}
+@container (max-width:285px){
+ #main64 #actions .atlas .chart button.pin:is(.current,.selected) span,
+ #main64 #actions .atlas .chart button.pin span{font-size:11px;padding-inline:1px}
+ #actions .worldChart139 button.mapPin{font-size:11px}
+ #actions .worldChart139 button.mapPin[data-lock139] span{padding-inline:1px 13px}
+ #actions .region138map button span,#actions .region138map .region138capital{padding:3px 4px;font-size:12px}
+}
+/* Small viewports must leave the name field and its validation text reachable. */
+@media(max-height:420px){
+ #create70{scroll-padding-block:8px}
+ #create70 .buttons70:has(.choice130){position:static}
+}
+/* Crop the illustrated sheet inside a full-width landscape cover. Preserve
+   its tile proportions and let the caption expand for longer names. */
+@media(max-height:550px) and (orientation:landscape){
+ #banner.art:not(.opponent,.result,[data-scene=underworld]):is([data-scene=tavern],:has(+#main64[data-page74=estate])){
+  width:100%;max-width:none;aspect-ratio:auto;height:auto;min-height:clamp(76px,100svh - 244px,132px);
+  padding:6px 18px 8px;margin:0 0 6px;justify-content:flex-end
+ }
+ #banner.art:not(.opponent,.result,[data-scene=underworld]):is([data-scene=tavern],:has(+#main64[data-page74=estate])):before{
+  inset:50% 0 auto;transform:translateY(-50%);width:100%;height:auto;min-height:100%;aspect-ratio:2.25
+ }
+ #banner.art[data-land14=yes][data-view=estate]:has(+#main64[data-page74=estate]):before{aspect-ratio:1.55}
+ #banner.art:not(.opponent,.result,[data-scene=underworld]):is([data-scene=tavern],:has(+#main64[data-page74=estate])) #title{
+  font-size:clamp(21px,3.5vw,26px);line-height:1.12;margin:2px 0 0
+ }
+}
+
+/* Separate the metal pommel and leather grip from the painted hand. */
+.icon173[data-item^="2-"]::after{
+ content:'';position:absolute;left:var(--gx143);top:calc(var(--gy143) + 2%);width:12%;height:var(--grip143);
+ transform:translate(-50%,-100%) rotate(var(--angle143));transform-origin:50% 100%;
+ clip-path:polygon(50% 0,100% 11%,78% 24%,78% 78%,100% 88%,100% 100%,0 100%,0 88%,22% 78%,22% 24%,0 11%);
+ background:radial-gradient(ellipse 36% 11% at 50% 13%,#fff6da,var(--edge130) 50%,#37231b 86%,transparent),
+ linear-gradient(90deg,#4b3020,#f9d693 34%,#80502d 76%,#2b1d16) 0 100% / 100% 17% no-repeat,
+ repeating-linear-gradient(165deg,#e7bd7e88 0 4%,transparent 6% 18%),
+ linear-gradient(90deg,#271912,#97654b 35%,#3c251d 76%,#110e10);
+ pointer-events:none
+}
+#main64 #actions :is(.gear140,.thumb):has(.mark130){
+ border-color:var(--grade143);background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--grade143) 24%,var(--mid140)),var(--base140) 85%)}
+#main64 #actions .gear140 .mark130{bottom:4px;right:4px}
+#main64 #actions .thumb .mark130{bottom:2px;right:2px}
+#main64 #actions :is(.line,.listing) .tier143{display:block;color:#d4dedb;font:400 12px/1.35 system-ui;margin-top:3px}
+#main64 #actions .listing .increase143{display:block;color:#d4dedb}
+#main64 #actions .listing .increase143 span{white-space:nowrap}
+#main64 #actions .listing :is(.tier143,.increase143) b{color:#a8f4c7;font-weight:700}
+#main64 #crew button .hireBenefit143{display:block;margin-top:4px;color:#d4dedb;font:400 14px/1.35 system-ui}
 </style>
 
 <svg id="silhouettes125" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -2917,7 +3038,7 @@ body:has(#vault140[open]){overflow:hidden}
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.42.0</small></dialog>
+<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.42.1</small></dialog>
 <dialog id="create70" aria-label="Створення персонажа"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -4546,6 +4667,23 @@ function advise115(mark){
  }
  return mark(skill)
 }
+// Keep enemy health and the player's mana distinct, even after the portrait scrolls away.
+function combatVitals143(){
+ const note=$('notice'),hp=s.e.h+'/'+(s.e.full||s.e.h)+' HP'
+ const name=$('title').textContent
+ const mana=words('Твоя мана','Твоя мана','Your mana','Twoja mana','Dein Mana')+' '+s.m+'/3 MP'
+ note.textContent=note.textContent.trimStart()
+ const row=document.createElement('div')
+ row.className='vitals143'
+ const foe=put65(row,'span',name+' · ')
+ put65(foe,'strong',hp)
+ put65(row,'span',mana)
+ const health=document.createElement('progress')
+ health.setAttribute?.('aria-label',name+' HP')
+ health.max=s.e.full||s.e.h;health.value=s.e.h
+ if(note.prepend)note.prepend(row,health)
+ else note.textContent=name+' · '+hp+'\n'+mana+'\n'+note.textContent
+}
 function readout115(){
  if(!trained115())return
  const e=s.e,done=e.edge115===2
@@ -5168,11 +5306,13 @@ function expeditions(){
  }
  function line(v,parent=panel){const p=document.createElement('p');p.textContent=v;parent.append(p)}
  if(access64('hire')&&s.crew.length<hireLimit118())for(let i=0;i<3;i++){
- add(pt57('hire')+' · '+role57(i)+' · 30 ⬡ · '+effect57({role:i,lv:1}),()=>{
+ add(pt57('hire')+' · '+role57(i)+' · 30\u00a0⬡',()=>{
  if(!access64('hire')||s.g<30||s.crew.length>=hireLimit118())return
  s.g-=30;s.crew.push({name:names[s.crew.length],role:i,lv:1,xp:0,trip:null})
  },s.g<30||s.crew.length>=hireLimit118(),panel,'hire57'+i)
- panel.lastChild.dataset.section119='hire'
+ const offer=panel.lastChild
+ offer.dataset.section119='hire'
+ put65(offer,'small',effect57({role:i,lv:1}).replace(/ (\+\d+|⬡)/g,'\u00a0$1')).className='hireBenefit143'
  }
  if(access64('hire')&&s.crew.length===hireLimit118()){
   line(s.crew.length<hireWins118.length?pt57('hire')+' +1 · '+rank64(hireWins118[s.crew.length]):pt57('hire')+' · '+s.crew.length+'/'+hireWins118.length)
@@ -5362,7 +5502,7 @@ function portrait(foe){
  const coords=[['1.49254% 0.60218%', '206.34921% 428.17460%'], ['98.50746% 0.60218%', '206.34921% 428.17460%'], ['1.49254% 33.11971%', '206.34921% 428.17460%'], ['98.50746% 33.11971%', '206.34921% 428.17460%'], ['1.49254% 65.83797%', '206.34921% 428.17460%'], ['98.50746% 65.83797%', '206.34921% 428.17460%'], ['1.49254% 98.55623%', '206.34921% 428.17460%'], ['98.50746% 98.55623%', '206.34921% 428.17460%']][i];bar.style.setProperty('--portraitPos',coords[0]);bar.style.setProperty('--portraitSize',coords[1])
  if(post){
  $('over').textContent=t(s.msg==='ready'?'victory':s.msg)
- $('title').textContent=elite>=0?t('rare'+elite):t(kind==='boss'&&dragonId(s.lastWyrm)?'wyrm'+s.lastWyrm:kind)
+ $('title').textContent=elite>=0?t('rare'+elite):validDen(den)?denLabel(scene):t(kind==='boss'&&dragonId(s.lastWyrm)?'wyrm'+s.lastWyrm:kind)
  }
  const id16=s.e?s.e.creature16:post?s.last16:null
  if(Number.isInteger(id16)&&beasts16[id16]&&elite<0&&kind!=='boss'){
@@ -5403,7 +5543,7 @@ let snapshot61=null,fade61=null
 function blend61(){
  const bar=$('banner'),d=bar.dataset
  const enabled=art&&animate()&&bar.cloneNode&&bar.animate
- const key=[s.place,s.zone,s.room,d.scene,d.opponent,d.vista165,!!s.e,s.dead,d.view,d.tier,d.stage,d.inn,d.den,d.rare,d.light,d.glow,s.place==='tavern'?innTier(s.tav):0].join('/')
+ const key=[s.place,s.zone,s.room,d.scene,d.opponent,d.vista165,!!s.e,s.dead,d.view,d.tier,d.stage,d.inn,d.den,d.rare,d.light,d.glow,d.inn==='owned'?innTier(s.tav):0].join('/')
  if(enabled&&lastScene===key&&snapshot61)return
  if(fade61){fade61.cancel();fade61=null}
  const previous=snapshot61
@@ -5465,6 +5605,7 @@ function scenic(){
  theme116('zone116',s.zone)
  theme116('class116',s.c)
  theme116('trail116',s.place==='wild'&&!s.dead?'yes':'no')
+ theme116('afterlife143',s.dead?(s.sp>=3?'gate':'ferry'):'')
  theme116('panorama116',art&&!s.e&&!s.dead&&!s.room?(s.place==='square'?String(s.zone):s.place==='wild'?'5':''):'',$('banner'))
  label129('motion',(motion?'✓ ':'○ ')+t('motion'))
  theme116('art72',art?'yes':'no')
@@ -6006,7 +6147,7 @@ function drawMap(){
   '<small>'+t('perk'+area)+'</small>'+(!chosen&&s.beacons<5?'<small>'+chapterAction()+'</small>':'')
  if((access64('events')||todayEvent())&&liveKind()===2&&!todayEvent()?.done&&s.dishes>=2)summary+='<small>◆ '+t('live2')+' · '+marketName(fairCity())+' · −2 '+t('dishes')+'</small>'
  const region=area,event=now65()
- summary+='<small>'+t("trade")+" · "+hallName121(region)+" · "+service121(region)[1]+'</small>'
+ summary+='<small>'+t("leisure")+" · "+hallName121(region)+" · "+service121(region)[1]+'</small>'
  if(age78())summary+='<p>✦ '+eraName78()+' · '+city78(region)+'</p>'
  if(s.k>=200)summary+=watchMap130(region)
  if(s.cities66[region].due)summary+='<small>'+news66(region)+'</small>'
@@ -7480,7 +7621,7 @@ function petText(i){
  if(s.beacons<petGate[i])return words('Бонус после маяка','Бонус після маяка','Bonus after beacon','Premia po latarni','Bonus ab Leuchtfeuer')+' №'+petGate[i]
  return [t('bonusHit')+' +'+petLv(i),'XP +'+petLv(i)*4+'%',t('fire')+' +'+petLv(i)*3][petRole163[i]]
 }
-const petIcon=i=>art?'<i class="petArt pal163" data-pal="'+petView163[i]+'"></i>':''
+const petIcon=i=>art?'<i class="petArt" aria-hidden="true"><i class="pal163" data-pal="'+petView163[i]+'"></i></i>':''
 function pets(){
  if(!s.beacons&&storyPet163()==null)return
  if(typeof HTMLDetailsElement==='undefined'||panel.hidden||!panel.children.length)actions.insertAdjacentHTML('beforeend',heading('petList'))
@@ -10530,9 +10671,16 @@ function look15(r,rank,home,tier,lineage){
 function gem130(level){
  return ['#aaa399','#ffb46a','#8adfff','#62f8bb','#c49bff','#ff7566','#ffdc78','#81edff'][visual(level)]
 }
+const tierRoman143=['','I','II','III','IV','V','VI','VII']
+const tierName143=level=>level>7?'VII +'+(level-7):tierRoman143[visual(level)]||'0'
+function tierCaption143(n,to){
+ const tier=words('Ступень','Щабель','Tier','Stopień','Stufe')
+ const change=to==null?'':' → <b>'+tierName143(to)+'</b>'
+ return '<small class="tier143">'+tier+' '+tierName143(n)+change+'</small>'
+}
 function mark130(level){
  const n=visual(level)
- return n?'<i aria-hidden="true" class="mark130" style="--tone130:'+gem130(n)+'">'+['','I','II','III','IV','V','VI','VII'][n]+'</i>':''
+ return n?'<i aria-hidden="true" class="mark130" style="--tone130:'+gem130(n)+'">'+tierRoman143[n]+'</i>':''
 }
 function detail130(m,job){
  return m.anchor?itemCrop123(m,job):job===2?daggerIcon110(m):weaponCrop111(m,job)
@@ -10967,13 +11115,17 @@ const daggerShape110=[
  [[31,3],[38,3],[38,3],[45,2],[37,2],[37,3],[38,2],[54,26],[31,8],[59,29]],
  [[31,3],[36,2],[39,2],[38,2],[38,2],[33,3],[41,2],[52,23],[52,24],[46,14]]
 ]
+function daggerShift143(m){
+ const [guard,tip]=daggerShape110[m.pair][m.tier]
+ return 47-guard*.63-tip*.37
+}
 function daggerIcon110(m){
  const row=m.pair
  const [guard,tip]=daggerShape110[row][m.tier]
  const wide=[30,26,28,25,30,33,29,22,34,37][m.tier]
  const a=guard-wide,b=guard+wide,mid=(guard+tip)/2
  const tw=m.tier===7?8:m.tier>=8?19:15
- const shift=47-guard*.63-tip*.37
+ const shift=daggerShift143(m)
  // The folded side of a cloak can cross the icon viewport. Follow the painted silhouette.
  const cut=daggerClips110[row*10+m.tier]
  const clip=cut||[[a+6,0],[b+1,0],[b,32],[guard+(m.tier>=8?23:13),39],[mid+tw,61],[tip+4,98],[tip-9,98],[mid-tw,59],[a,35]]
@@ -11025,10 +11177,65 @@ function itemCrop123(m,job){
   [[-6,-v],[6,-v],[6,-10],[half,-7],[half,6],[blade,10],[tip+blade,h-v-10],[tip,h-v],[tip-blade,h-v-10],[-blade-4,10],[-half,6],[-half,-7],[-6,-10]]
  return 'clip-path:polygon('+outline.map(([a,b])=>((u+a)*100/w).toFixed(2)+'% '+((v+b)*100/h).toFixed(2)+'%').join(',')+');transform:translateX('+((w/2-u-tip/2)*100/w).toFixed(2)+'%) scale(.94);'
 }
+// Center of the guard for each painted rogue pose, in a 100 x 100
+// preview centered on its 74 x 100 art. The optional last value is the
+// blade-tip x for off-axis poses. Pairs are ordered by race and sex.
+const daggerMount143=[
+ [[55,43,37],[58,22],[59,27],[59,25],[58,23],[58,25,37],[58,27],[55,32],[57,26],[58,27]],
+ [[56,42,38],[59,25],[58,28],[60,25],[60,30,26],[58,29,26],[59,28],[58,28,29],[58,26,24],[60,30]],
+ [[54,42,38],[57,23],[57,24],[60,24],[60,29,28],[58,29,30],[59,29],[55,27],[60,28],[60,27]],
+ [[54,43,38],[58,23],[59,28],[57,26],[60,25,29],[57,26,29],[58,27],[58,28],[58,28],[60,27]],
+ [[51,40,41],[56,23],[57,26],[58,24],[60,25],[57,26],[58,32],[57,30],[55,26],[57,25]],
+ [[51,41,38],[57,32],[57,31],[58,25],[61,32],[59,30],[61,29],[57,30],[55,35,38],[57,26]],
+ [[54,44,37],[56,25],[59,20,31],[60,22,30],[61,29],[55,30,31],[58,26,32],[57,28,36],[58,32,31],[59,31]],
+ [[53,38,37],[59,22],[58,25],[58,26],[60,29],[54,26,31],[59,25,30],[57,26,32],[58,30,31],[58,28]],
+ [[51,46,38],[57,35],[58,28],[60,30],[56,32,37],[57,32,37],[58,23],[56,35,38],[61,33],[58,30,38]],
+ [[55,41,37],[58,31],[58,30],[58,31,31],[60,25,30],[56,30,32],[61,26,31],[58,31],[58,34],[58,30,38]],
+ [[52,39,37],[57,27],[59,26],[58,24,31],[58,28],[57,29],[58,28],[58,31],[56,31,39],[59,28]],
+ [[52,41,37],[54,30],[57,29],[60,27],[57,30],[58,24,37],[59,24,32],[57,39],[59,25],[58,26]],
+ [[65,24],[67,23],[66,22],[66,23],[67,23],[66,23,29],[68,24,29],[68,23,30],[68,23,30],[67,23,30]],
+ [[64,22],[65,22],[65,21],[65,23],[65,24],[66,23],[67,22],[67,22],[67,22],[67,21]],
+ [[64,22,40],[64,22,37],[64,22,37],[64,22,37],[64,22,37],[64,22,37],[64,22,37],[64,22],[64,22],[64,22]],
+ [[64,26,37],[64,26,37],[64,26,37],[64,26,37],[64,26,37],[64,26],[64,26],[64,26],[64,26],[64,26]]
+]
+// The guard overlaps fabric or an adjacent flourish on a few sheets.
+// These trims affect only the small product image, never the hero.
+const daggerEdges143={
+ 6:[[0,0],[78,0],[66,27],[65,43],[40,100],[0,100]],
+ 9:[[52,0],[90,0],[90,100],[0,100],[0,40],[41,30]],
+ 28:[[48,0],[72,0],[72,36],[36,100],[0,100],[0,48],[43,39]],
+ 29:[[0,0],[72,0],[72,39],[47,100],[0,100]],
+ 39:[[48,0],[90,0],[90,100],[0,100],[0,41],[42,33],[42,27]],
+ 41:[[53,0],[90,0],[90,100],[0,100],[0,30],[49,23]],
+ 45:[[41,0],[75,0],[63,29],[59,36],[34,100],[0,100],[42,34],[45,28],[36,23]],
+ 53:[[48,0],[90,0],[90,100],[0,100],[46,30],[46,25],[41,24],[42,21]],
+ 65:[[0,0],[77,0],[62,35],[36,100],[0,100]],
+ 66:[[0,0],[82,0],[68,34],[62,35],[60,44],[26,92],[0,100]],
+ 75:[[43,0],[85,0],[69,41],[65,37],[62,41],[56,47],[56,49],[30,88],[0,100],[0,31],[36,28]],
+ 76:[[0,0],[83,0],[73,32],[62,36],[62,41],[25,91],[0,100]],
+ 77:[[0,0],[84,0],[66,42],[30,90],[0,100]]
+}
+function daggerFinish143(m){
+ const row=m.anchor?12+(m.sheet>=78?2:0)+m.sheet%2:m.pair
+ const [x,y,tip=34]=daggerMount143[row][m.tier]
+ const slope=(x-tip)/(86-y),angle=Math.atan(slope)*180/Math.PI
+ const offset=m.anchor?100*(.5-((m.anchor[0]+m.anchor[2])/2-m.detail[0])/m.detail[2]):daggerShift143(m)
+ // Undo the crop's translateX and scale(.94) to cut along the guard
+ // before composition. The character's full-size painted hand stays intact.
+ const localX=(x-13-.74*offset-2.22)/.94,localY=(y-3)/.94
+ const edge=daggerEdges143[row*10+m.tier]
+ const trim=edge?'clip-path:polygon('+edge.map(([a,b])=>((a-13)/.74).toFixed(2)+'% '+b+'%').join(',')+');':''
+ const stop=(localY+(74-localX)*slope)/(1+.74*slope)
+ return {
+  mask:'mask-image:linear-gradient('+(180+angle).toFixed(2)+'deg,transparent '+(stop-.7).toFixed(2)+'%,#000 '+(stop+.7).toFixed(2)+'%);',
+  grip:trim+'--gx143:'+((x-13)/.74).toFixed(2)+'%;--gy143:'+y+'%;--grip143:'+Math.min(23,y-4)+'%;--angle143:'+angle.toFixed(2)+'deg;'
+ }
+}
 function itemIcon173(r,job,i,sex,rank,lineage){
  const m=costume16(r,sex,rank,job,lineage)
- const clip=detail130(m,job)
- return '<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" data-art="'+m.sheet+'-'+m.frame+'" style="--edge130:'+gem130(i)+';--ratio71:.74;--shine16:'+(.98+.003*rank).toFixed(3)+';--sat16:'+(.88+.006*rank).toFixed(3)+';--tone171:'+(.97+.003*rank).toFixed(3)+'"><span class="detail182" style="'+swatch171(m,...m.detail)+clip+'"></span></i>'
+ const finish=job===2?daggerFinish143(m):null
+ const clip=detail130(m,job)+(finish?finish.mask:'')
+ return '<i aria-hidden="true" class="sprite w facet171 icon173" data-item="'+job+'-'+r+'-'+i+'" data-art="'+m.sheet+'-'+m.frame+'" style="'+(finish?finish.grip:'')+'--edge130:'+gem130(i)+';--ratio71:.74;--shine16:'+(.98+.003*rank).toFixed(3)+';--sat16:'+(.88+.006*rank).toFixed(3)+';--tone171:'+(.97+.003*rank).toFixed(3)+'"><span class="detail182" style="'+swatch171(m,...m.detail)+clip+'"></span></i>'
 }
 // Relative half-widths along each divine staff head, from its crest down to its shaft.
 // These trim out the wings behind the staff without adding a second layer to the hero.
@@ -11494,12 +11701,12 @@ function bag(){
   tabs.push([key,label])
  }
  section('gear',t('armory'),()=>{
-  const wornIcon=k=>art?'<i class="gear140" aria-hidden="true">'+sprite(k,dressed(k),s.r,s.sex70,rankIndex(),s.c,s.lineage121)+mark130(dressed(k))+'</i>':''
+  const wornIcon=k=>art?'<i class="gear140" style="--grade143:'+gem130(dressed(k))+'" aria-hidden="true">'+sprite(k,dressed(k),s.r,s.sex70,rankIndex(),s.c,s.lineage121)+mark130(dressed(k))+'</i>':''
   const trophy=words('Трофей','Трофей','Trophy','Trofeum','Trophäe')
   for(const [j,k] of ['w','a'].entries()){
    const bonus=extra183(6+j)
    const effect=bonus?'<small class="gem184">'+trophy+' '+bonus.replace(/^◆ /,'')+'</small>':''
-   line(wornIcon(k)+'<span>'+gearName(k,dressed(k))+gearNote113(k)+effect+'</span>',t(j?'defence':'bonusHit')+' +'+s[k]*(j?2:4))
+   line(wornIcon(k)+'<span>'+gearName(k,dressed(k))+tierCaption143(s[k])+gearNote113(k)+effect+'</span>',t(j?'defence':'bonusHit')+' +'+s[k]*(j?2:4))
   }
  if(typeof linkJ140==='function')linkJ140()
   marketRow133(t('weapon')+' · '+t('suit'))
@@ -14051,14 +14258,15 @@ function showHoldings(){
  $('title').textContent=t('clanForts').split(',')[s.fort]
  }
 }
-function showInn(){
+function showInn(venues=false){
  const bar=$('banner')
- const owned=(s.place==='tavern'||s.place==='estate'&&s.room==='innOffice')&&s.zone===s.inCity&&s.tav>0&&!s.dead&&!s.e
+ const owned=(venues||s.place==='tavern'||s.place==='estate'&&s.room==='innOffice')&&s.zone===s.inCity&&s.tav>0&&!s.dead&&!s.e
  theme116('inn',owned?'owned':'',bar)
  if(!owned)return
  const tier=innTier(s.tav),name=t('innLook'+tier)
  // Center each fifth of the sheet, keeping a small inset above and below.
  bar.style.setProperty('--innY',((tier*102.8+1.4)/414*100)+'%')
+ if(venues)return // Keep the tab's own heading and location.
  $('over').textContent=(shortText(s.house)||city())+' · '+t('level')+' '+s.tav
  $('title').textContent=s.room?t(s.room):name
 }
@@ -14251,7 +14459,7 @@ function tick(){
  const turnLabel=add?'+'+add+' ⚡ '+words('через','через','in','za','in')+' '+countdown(until):words('Запас полон','Запас повний','Turns full','Pełny zapas','Vorrat voll')
  const turnNode=$('turnTimer164')
  if(turnNode.textContent!==turnLabel)turnNode.textContent=turnLabel
- if(key!==timeKey63){$('dayTimer63').textContent=t('day')+' · '+left;timeKey63=key}
+ if(key!==timeKey63){$('dayTimer63').textContent=t('day')+' '+left;timeKey63=key}
  if(forgeTimer63&&forgeTimer63.textContent!==left)forgeTimer63.textContent=left
 }
 document.addEventListener?.('visibilitychange',()=>{if(!document.hidden)tick()})
@@ -14277,7 +14485,7 @@ function updateHud63(){
   const label=titles[i]+' · '+values[i]
   const full=i===1&&s.g>=1000000?' tabindex="0" data-full130="'+coins130(s.g)+' ⬡"':''
   return '<span title="'+label+'" aria-label="'+label+'"'+full+'>'+icon(k)+view[i]+'</span>'
- }).join('')
+ }).join('')+'<div class="meters142" aria-hidden="true"><i>HP</i><i>XP</i></div>'
 }
 function updateFooter63(p,busy){
  const foot=document.querySelector('footer')
@@ -14364,7 +14572,7 @@ function render(){
  $('desc').textContent=busy||s.room||['square','hero','bag','market'].includes(p)?'':['wild','estate','tasks'].includes(p)?'':descriptions[p]?words(...descriptions[p]):''
  $('notice').className=s.e?'duel':''
  $('notice').hidden=!busy&&[p,'welcome','square',...races,...classes].includes(s.msg)
- $('notice').textContent=s.e?'HP '+s.e.h+' / '+(s.e.full||s.e.h)+'    •    MP '+s.m+'/3'+(s.guard?'    •    '+t('shield')+' ×'+s.guard:''):(t(s.msg)||'')+' '+s.detail
+ $('notice').textContent=s.e?(s.guard?t('shield')+' ×'+s.guard:''):(t(s.msg)||'')+' '+s.detail
  if(validKind(s.e?.rare)>=0&&!(s.e.rare===1&&learned(12))&&(s.e.rare===2||s.e.strikes<(s.e.rare===0?2:1)))$('notice').textContent+='\n'+t('trick'+s.e.rare)
  theme116('pulse',danger()?'yes':'',$('notice'))
  if(s.e?.b)$('notice').textContent+='\n'+breathHint()
@@ -14376,14 +14584,13 @@ function render(){
  if(fieldBattle()&&companion57())$('notice').textContent+='\n✦ '+companion57().name+' · '+effect57(companion57())
  if(fieldBattle()&&s.sips)$('notice').textContent+='\n'+drinkEffect(s.tonic)+' · ×'+s.sips
  if(s.e&&denWarning())$('notice').textContent+='\n'+denWarning()
- if(s.e&&!live115())$('notice').insertAdjacentHTML('beforeend','<progress aria-label="'+(inDen()?denLabel(s.e):t(foe))+' HP" max="'+(s.e.full||s.e.h)+'" value="'+s.e.h+'"></progress>')
  $('folk').hidden=true;if(p!=='square'||busy){visiting=null;reply='';playing=false}
 
  actions.replaceChildren();panel.hidden=p!=='crew'||busy
  expeditions();encounter();hiddenTrail()
  if(busy){play()
+ if(s.e)combatVitals143()
  if(live115()){
-  $('notice').insertAdjacentHTML('beforeend','<progress aria-label="'+(inDen()?denLabel(s.e):t(foe))+' HP" max="'+(s.e.full||s.e.h)+'" value="'+s.e.h+'"></progress>')
   readout115()
   cue141()
  }
@@ -14483,7 +14690,7 @@ function render(){
 
 function productIcon(k,n){
  if(!art)return ''
- return '<span class="thumb">'+(k==='p'?vial129():sprite(k,visual(n),s.r,s.sex70,rankIndex(),s.c,s.lineage121)+mark130(n))+'</span>'
+ return '<span class="thumb"'+(k==='p'?'':' style="--grade143:'+gem130(n)+'"')+'>'+(k==='p'?vial129():sprite(k,visual(n),s.r,s.sex70,rankIndex(),s.c,s.lineage121)+mark130(n))+'</span>'
 }
 function vial129(){
  return art?'<i class="vial129" aria-hidden="true"></i>':''
@@ -14595,8 +14802,10 @@ function market(){
  function rowItem(k,n,price,action){
  const id=k==='a'?'armor':k==='w'?'shop':'buyPotion'
  const name=k==='p'?t('buyPotion'):gearTitle(k,n)
- const bonus=k==='p'?'+'+potionHP()+' HP · ×'+s.p:k==='a'?t('defence')+' +'+s.a*2+' → +'+n*2:t('weapon')+' +'+s.w*4+' → +'+n*4
- const label=productIcon(k,n)+'<span class="product">'+name+'<small>'+bonus+'</small>'+(s.g<price?'<small>'+shortage170(price)+'</small>':'')+'</span><strong>'+price+' ⬡</strong>'
+ const stat=k==='a'?2:4
+ const bonus=k==='p'?'<small>+'+potionHP()+' HP · ×'+s.p+'</small>':
+  tierCaption143(s[k],n)+'<small class="increase143">'+t(k==='a'?'defence':'bonusHit')+' <span>+'+s[k]*stat+' → <b>+'+n*stat+'</b></span></small>'
+ const label=productIcon(k,n)+'<span class="product">'+name+bonus+(s.g<price?'<small>'+shortage170(price)+'</small>':'')+'</span><strong>'+price+' ⬡</strong>'
  if(!action)return '<div class="listing">'+label+'</div>'
  const el=document.createElement('button'),zone=s.zone
  el.className='listing';el.dataset.id=id;el.innerHTML=label;el.disabled=s.g<price
@@ -15549,6 +15758,7 @@ const estateIcons132={main:'home132',stock:'cargo74',work:'forge',farm:'farm132'
 const castleTitle135=()=>words('Управление замком','Управління замком','Castle management','Zarządzanie zamkiem','Burgverwaltung')
 function estateTitle132(selected,names){
  const bar=$('banner')
+ showInn(selected==='venues')
  theme116('scene','estate',bar);theme116('view','',bar);theme116('tier','',bar);theme116('land14','',bar)
  if(selected==='main'){
   showHoldings();personalLand14()
@@ -15780,11 +15990,12 @@ function linkJ140(id=-1){
  }
  const txt=jnode140(b,'span')
  jnode140(txt,'b',titleJ140()+(m?' · '+merchantTag():market?' · '+storeTag142():smith?' · '+t('starShop'):''))
- const found=vaultStock142()
+ const found=jtext140('У колекції','Collected','В коллекции','W kolekcji','Gesammelt')+' '+vaultStock142()
  const intro=jtext140('Прикраси й обереги','Jewels and charms','Украшения и обереги','Ozdoby i talizmany','Schmuck und Talismane')
  jnode140(txt,'small',m?name140(id)+' · '+(s.jewels140?.merchant===s.day?'✓':merchantCost140()+' ⬡'):
   forge?jtext140('Створити з пилу','Craft with dust','Создать из пыли','Stwórz z pyłu','Aus Staub schmieden')+' · '+(s.jewels140?.dust||0)+' ✧':
-  smith?[t('starMake'),t('starRune'),t('starName')].join(' · '):market?merchantTag()+' · '+found:found+' · '+intro)
+  smith?[t('starMake'),t('starRune'),t('starName')].join(' · '):market?found:found+' · '+intro)
+ if(market)jnode140(txt,'small',merchantTag()+' · '+(s.jewels140?.merchant===s.day?'✓':merchantCost140()+' ⬡'))
  jnode140(b,'span','›')
 }
 
@@ -16369,7 +16580,10 @@ if(typeof HTMLDetailsElement!=='undefined'&&$('sections119')){
     if(!['bank','withdraw'].includes(op))continue
     const amount=el.textContent.split(' · ').at(-1)
     const caption=op==='bank'?words('Внести','Внести','Deposit','Wpłać','Einzahlen'):words('Снять','Зняти','Withdraw','Wypłać','Abheben')
-    el.textContent=caption+' '+amount.replace(' ⬡','\u00a0⬡')
+    // Keep even a full offline vault legible without splitting a group of digits.
+    const wide=Number(el.dataset.maxAmount130)>=1000000
+    if(wide)el.classList.add('wide')
+    el.textContent=caption+' '+(wide?amount.replaceAll(' ',' '):amount).replace(' ⬡','\u00a0⬡')
    }
   }else if(page==='hero'){
    names.main=words('Облик','Образ','Profile','Postać','Profil')
@@ -17377,7 +17591,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.42.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.42.1',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
