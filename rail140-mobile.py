@@ -65,7 +65,7 @@ def exercise(browser, width, height, reduced):
         assert page.locator('.profile .railSlot140 [data-jewel142]').count() == n
         facts = page.evaluate("""()=>{
           const stage=document.querySelector('.profile .stage72'),fx=stage.querySelector('.regaliaFx140')
-          return [+stage.dataset.jewels140||0,!!fx,!!fx?.querySelector('i'),!!fx?.querySelector('svg'),
+          return [+stage.dataset.jewels140||0,!!fx,!!fx?.querySelector('i'),!!fx?.querySelector('.regaliaArt147'),
             !!fx?.getAnimations({subtree:true}).length]
         }""")
         assert facts == [n//2*2, n>=4, n>=6, n==8, n>=4 and not reduced], (n,facts)
@@ -91,7 +91,7 @@ def exercise(browser, width, height, reduced):
         const boxes=[...stage.querySelectorAll('.railSlot140')].map(el=>el.getBoundingClientRect())
         const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top
         const pet=stage.querySelector('.pal163')?.getBoundingClientRect()
-        if(+stage.dataset.suite140!==set||!stage.querySelector('.regaliaFx140 svg')||boxes.length!==8)bad.push([set,'set'])
+        if(+stage.dataset.suite140!==set||!stage.querySelector('.regaliaFx140 .regaliaArt147')||boxes.length!==8)bad.push([set,'set'])
         if(document.documentElement.scrollWidth>innerWidth+1)bad.push([set,'overflow'])
         boxes.forEach((a,i)=>{
           if(a.left<r.left||a.right>r.right||a.top<r.top||a.bottom>r.bottom||a.width<43.9||a.height<43.9)bad.push([set,i,'bounds'])

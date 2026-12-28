@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.46.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.47.0</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2778,7 +2778,7 @@ dialog .sea138 .coast139 button:focus-visible span,#actions .worldChart139 butto
 #main64 #actions .profile .plainRails140 small{font:400 12px/1.35 system-ui}
 .stage72 .regaliaFx140{
  position:absolute;inset:0;pointer-events:none;overflow:hidden;
- --margin140:clamp(52px,15cqw,62px);
+ container-type:size;
  color:var(--glow140);
  background:radial-gradient(ellipse 47% 26% at 50% 94%,color-mix(in srgb,var(--haze140) 57%,transparent),transparent)
 }
@@ -2787,8 +2787,21 @@ dialog .sea138 .coast139 button:focus-visible span,#actions .worldChart139 butto
  background:radial-gradient(ellipse 40% 49% at 24% 70%,var(--haze140),transparent),
  radial-gradient(ellipse 44% 48% at 78% 53%,var(--haze140),transparent);opacity:.32
 }
-.regaliaFx140 svg{position:absolute;top:0;left:var(--margin140);width:calc(100% - 2 * var(--margin140));height:100%;fill:color-mix(in srgb,var(--haze140) 38%,transparent);stroke:var(--glow140);stroke-width:.45;filter:drop-shadow(0 0 3px var(--haze140));opacity:.76;
- mask-image:linear-gradient(transparent,#000 19%,#000 53%,transparent 81%)}
+/* One 4 × 3 atlas, aligned to the portrait rather than the viewport. The
+   horizontal fade also keeps the small gutters between sprites invisible. */
+.regaliaFx140 .regaliaArt147{
+ position:absolute;pointer-events:none;left:50%;top:43%;transform:translate(-50%,-50%);
+ width:min(calc(100% - 2 * clamp(51px,15cqw,60px)),110cqh);
+ height:min(82%,86cqw);opacity:.52;
+ background-image:url(@@410fc23cfa957c11f1063766eada837178e1a873d12ef1a419620561f871523b.webp@@);background-size:400% 300%;background-repeat:no-repeat;
+ mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)
+}
+[data-suite140="4"] .regaliaArt147{opacity:.63;filter:brightness(1.28) saturate(1.3)}
+[data-suite140="5"] .regaliaArt147{width:min(calc(100% - 104px),105cqh);opacity:.53}
+[data-suite140="7"] .regaliaArt147,[data-suite140="8"] .regaliaArt147,[data-suite140="11"] .regaliaArt147{opacity:.43}
+[data-suite140="9"] .regaliaArt147{opacity:.61}
+[data-race="2"] .regaliaArt147{top:48%}
+.stage72[data-jewels140="8"] .regaliaFx140:before{background:none;animation:none}
 .regaliaFx140 i{
  position:absolute;display:block;height:5px;width:5px;border-radius:50%;background:currentColor;
  box-shadow:0 0 6px 2px var(--haze140);opacity:.9
@@ -3110,6 +3123,15 @@ html[data-afterlife143=gate] body:before{--gate143:99%}
 #vault140 .pageJ140{flex:1 1 auto;gap:9px;padding:11px;scroll-padding-block:10px;overflow-anchor:none;scrollbar-width:thin}
 #vault140 .pageJ140>section.lab142{flex:none;margin:0;align-content:start;grid-template-columns:minmax(0,1fr)}
 #vault140 .rowJ140 .verify142{flex-basis:100%}
+#vault140 .rowJ140 .bulk147{font:600 15px/1.25 system-ui;color:var(--glint140);border-color:var(--edge140)}
+#vault140 .rowJ140 .bulk147[hidden]{display:none}
+#vault140 .bulk147+.verify142{background:var(--menu133);border-color:var(--edge140);grid-template-columns:minmax(0,1fr)}
+#vault140 .bulk147+.verify142 small{font:400 14px/1.4 system-ui}
+#vault140 .bulk147+.verify142 b{color:var(--glint140);overflow-wrap:anywhere}
+#vault140 .bulk147+.verify142 b:nth-of-type(2){color:#a8efcb;font:600 15px/1.35 system-ui}
+@layer menus133{
+ #vault140 button[data-op=dustall]{background:var(--selected133)!important;border-color:var(--edge140)!important}
+}
 #vault140 .pageJ140 .tileJ140{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:9px 10px;align-items:center;padding:10px;text-align:left;white-space:normal;border-radius:11px}
 #vault140 .tileJ140>span:nth-child(2){min-width:0;text-align:start;overflow-wrap:anywhere;text-wrap:pretty;font:400 14px/1.3 system-ui}
 #vault140 .tileJ140>span:nth-child(3){justify-self:end;min-width:10px;white-space:nowrap;text-align:right}
@@ -3179,7 +3201,7 @@ html[data-afterlife143=gate] body:before{--gate143:99%}
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.46.0</small></dialog>
+<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.47.0</small></dialog>
 <dialog id="create70" aria-labelledby="creatorTitle143"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -3613,6 +3635,19 @@ function wildFind140(){
 function merchant140(){return [104,105,107,108,109,110,111][(s.day+3*s.zone)%7]}
 const merchantCost140=()=>320+35*s.zone
 const shards140=id=>[1,1,2,3,4,5,6][rarity140(id)]
+// copies counts only spares. Never derive them from an item’s level or equipment slot.
+function salvagePlan147(){
+ const j=s.jewels140
+ if(!j?.copies||!Number.isSafeInteger(j.dust)||j.dust<0)return null
+ let count=0,gain=0
+ for(const [key,n] of Object.entries(j.copies)){
+  const id=Number(key)
+  if(String(id)!==key||!own140(id)||starter140(id)||!Number.isInteger(n)||n<1||n>999)return null
+  count+=n
+  gain+=n*shards140(id)
+ }
+ return count?{count,gain,total:j.dust+gain}:null
+}
 function price140(id){
  const n=level140(id)
  if(starter140(id))return kitQuote180(id-96,kitLevel180(id-96))
@@ -3660,7 +3695,7 @@ function canRefine142(id){
 // Only the current save supplies ownership, costs, level, location and currency.
 function actJewel140(command){
  if(typeof command!=='string'||command.length>120||!canOpen140())return false
- const match=/^jewel140\/(wear|off|raise|buy|dust|make|deal|outfit|forge|rune|name|refine|amuon|amuoff)\/(0|[1-9]\d{0,2})\/(0|[1-9]\d{0,12})\/(0|[1-9]\d{0,9})(?:\/(.*))?$/u.exec(command)
+ const match=/^jewel140\/(wear|off|raise|buy|dust|dustall|make|deal|outfit|forge|rune|name|refine|amuon|amuoff)\/(0|[1-9]\d{0,2})\/(0|[1-9]\d{0,12})\/(0|[1-9]\d{0,9})(?:\/(.*))?$/u.exec(command)
  if(!match)return false
  const [,op,raw,serial,stamp,label]=match,id=Number(raw),rev=Number(serial)
  if(id>=120||rev!==(s.jewels140?.rev??0)||rev>=1e12||(op==='name')!==(label!==undefined))return false
@@ -3719,6 +3754,14 @@ function actJewel140(command){
   else j.owned.push(id)
   if(!has&&j.worn[slot]<0)j.worn[slot]=id
   s.g-=price
+ }else if(op==='dustall'){
+  // Single revision, no client-supplied quantities or proceeds. Reject the entire
+  // transaction when the balance would overflow, keeping all copies intact.
+  const plan=salvagePlan147()
+  if(id!==0||!plan||plan.total>99999)return false
+  s.jewels140.copies={}
+  s.jewels140.dust=plan.total
+  detail='×'+plan.count+' → +'+plan.gain+' ✧'
  }else if(op==='dust'){
   const j=s.jewels140
   if(!has||!j?.copies[id]||j.dust+shards140(id)>99999)return false
@@ -16684,23 +16727,9 @@ function regaliaFx140(stage,counts){
   }
  }
  if(tier===8){
-  // A symmetric pair of tracery panels stays behind the figure and pet.
-  const shape=[
-   'M39 75Q12 58 9 19L25 26 39 20 39 28 26 35 15 28Q20 50 39 61Z',
-   'M39 76Q12 48 13 16Q32 25 23 48Q40 32 39 76ZM13 16 28 55',
-   'M39 74Q-4 61 8 32Q17 18 27 31Q15 26 15 42Q17 55 39 60ZM12 51Q23 68 37 66',
-   'M34 76 13 27 7 42 8 12 31 28 17 27 38 65ZM15 26 25 54',
-   'M39 38Q25 44 6 12L24 74Q26 60 39 65M12 30Q19 40 32 27M18 52Q26 48 38 51M28 26 36 72',
-   'M39 65 13 24 31 22 17 43 9 47 25 65 33 34 5 28ZM29 25 21 54',
-   'M40 68Q17 56 8 19Q6 51 19 66Q15 47 40 81Q27 51 28 36Z',
-   'M38 73 8 15 18 25 16 8 23 34 36 21 28 47ZM28 54 9 43 16 55 7 58 31 61',
-   'M40 69Q18 58 4 10Q15 27 29 31Q22 24 20 9Q38 40 40 69ZM34 74Q13 69 6 43Q20 56 34 74Z',
-   'M39 71Q20 30 3 15L29 21 39 33Q26 23 18 26L37 65Q23 50 8 57Q14 41 12 37Z',
-   'M39 75C-4 61 28 3 35 27S6 59 6 27Q26 19 39 75ZM16 15 19 23 25 24 19 27 16 34 13 27 7 24 13 22Z',
-   'M38 65 5 18 29 34 24 6 38 38 18 24ZM35 75 6 49 27 57 9 36 32 54Z'
-  ][set]
-  const wing='<path d="'+shape+'"/>'
-  fx.insertAdjacentHTML('beforeend','<svg viewBox="0 0 100 100" preserveAspectRatio="none" stroke-linejoin="round">'+wing+'<g transform="translate(100 0) scale(-1 1)">'+wing+'</g></svg>')
+  const art147=put65(fx,'div','')
+  art147.className='regaliaArt147'
+  art147.style.backgroundPosition=(set%4*100/3)+'% '+(Math.floor(set/4)*50)+'%'
  }
 }
 function profileRails140(card){
@@ -17097,18 +17126,22 @@ function openReliquary140(slot=-1,item=-1){
  function command(root,op,id,label,disabled=false,value){
   const serial=s.jewels140?.rev||0,stamp=s.day,session=guard79,hero=s,place=s.place,zone=s.zone,room=s.room
   const trophy=op==='refine'?boost(linked183(id-96)):0
-  const spend=['make','buy','raise','deal','dust','forge','rune','refine'].includes(op)
+  const bulk=op==='dustall'?salvagePlan147():null
+  const spareState=()=>JSON.stringify([s.jewels140?.dust,s.jewels140?.copies])
+  const snapshot=bulk&&spareState()
+  const spend=['make','buy','raise','deal','dust','dustall','forge','rune','refine'].includes(op)
   const valid=()=>s===hero&&guard79===session&&canOpen140()&&s.place===place&&s.zone===zone&&s.room===room&&
    serial===(s.jewels140?.rev||0)&&stamp===s.day&&(op!=='refine'||boost(linked183(id-96))===trophy)
   async function submit(){
    if(busy||!box.open||!b.isConnected||b.disabled)return
    busy=true;box.setAttribute('aria-busy','true');body.inert=true;nav.inert=true;close.disabled=true
    try{
-    if(!valid())throw Error()
+    if(!valid()||bulk&&snapshot!==spareState())throw Error()
     const cmd=['jewel140',op,id,serial,stamp].join('/')+(op==='name'?'/'+value():'')
     if(guard79){if(!await send79(cmd))throw Error()}
     else{if(!actJewel140(cmd))throw Error();render()}
-    notice='✓ '+(op==='name'?name(id):label)
+    notice='✓ '+(bulk?q('Розібрано','Salvaged','Разобрано','Rozłożono','Zerlegt')+' · '+bulk.count+' → +'+bulk.gain+' ✧':op==='name'?name(id):label)
+    if(bulk){page=0;query=''}
    }catch{failed146=true;notice=q('Онови дані героя й повтори дію.','Refresh your hero and try again.','Обнови героя и повтори действие.','Odśwież postać i spróbuj ponownie.','Held aktualisieren und erneut versuchen.')}
    finally{busy=false;box.removeAttribute('aria-busy');body.inert=nav.inert=close.disabled=false}
    if(box.open)draw()
@@ -17120,8 +17153,12 @@ function openReliquary140(slot=-1,item=-1){
    const panel=jnode140(root,'div','','verify142')
    b.hidden=true
    clearConfirm=()=>{panel.remove();b.hidden=false;clearConfirm=()=>{}}
-   const title=name(id)
-   jnode140(panel,'b',title+' · '+label)
+   jnode140(panel,'b',bulk?label:name(id)+' · '+label)
+   if(bulk){
+    jnode140(panel,'small',q('Розберемо копії з усіх сторінок. Залишиться по одній прикрасі кожного виду. Рівні й спорядження збережуться.','All pages, regardless of search. One of each item stays at its current level.','Со всех страниц независимо от поиска. Останется по 1 украшению каждого вида с сохранением уровня.','Ze wszystkich stron niezależnie od wyszukiwania. Zostanie po jednej ozdobie każdego typu z zachowaniem poziomu.','Alle Seiten, unabhängig von der Suche. Je ein Schmuckstück jeder Art behält seine Stufe.'))
+    jnode140(panel,'b',q('Дублікатів','Duplicates','Дубликатов','Kopie','Duplikate')+' · '+bulk.count+' → +'+bulk.gain+' ✧')
+    jnode140(panel,'small',q('Пил','Dust','Пыль','Pył','Staub')+' · '+s.jewels140.dust+' → '+bulk.total+' ✧')
+   }
    let amount=op==='buy'||op==='raise'?price140(id):op==='deal'?merchantCost140():0
    if(amount)jnode140(panel,'small',t('gold')+' · '+s.g+' → '+(s.g-amount)+' ⬡')
    if(op==='dust')jnode140(panel,'small','×'+s.jewels140.copies[id]+' → ×'+(s.jewels140.copies[id]-1)+' · '+s.jewels140.dust+' → '+(s.jewels140.dust+shards140(id))+' ✧')
@@ -17130,7 +17167,8 @@ function openReliquary140(slot=-1,item=-1){
    const no=jbtn140(bar,cancel,()=>{clearConfirm();b.focus()})
    no.dataset.cancel142=op
    const yes=jbtn140(bar,confirm,submit);yes.dataset.op=op
-   yes.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'})
+   const focus=bulk?no:yes
+   focus.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'})
   },disabled)
   if(spend)b.dataset.confirm142=op
   else b.dataset.op=op
@@ -17149,7 +17187,7 @@ function openReliquary140(slot=-1,item=-1){
    crafted?makeCost140(id)+' ✧ · '+effectJ140(id):!has&&id>=96&&id<=103?cost+' · '+price140(id)+' ⬡':effectJ140(id)
   if(active)b.className+=' equipped146'
   jnode140(txt,'small',summary,active?'on146':'')
-  jnode140(b,'span',copies?'×'+(1+copies):has?'◆':'›')
+  jnode140(b,'span',copies?(filter==='copies'?'×'+(1+copies)+' → 1':'×'+(1+copies)):has?'◆':'›')
  }
  function setInfo(i,root=body){
   const n=setLevels140()[i],card=jnode140(root,'div','','panelJ140')
@@ -17294,13 +17332,14 @@ function openReliquary140(slot=-1,item=-1){
   const slots=[0,5,3,4,1,6,2,7]
   const collected=owned(),free=collected.filter(id=>equipped140(id%8)!==id)
   const copies=ids140.filter(id=>s.jewels140?.copies?.[id]>0)
+  const spares=salvagePlan147()
   const stored=q('У запасі','Stored','В запасе','W zapasie','Vorrat')
   const allLabel=q('Каталог','Catalog','Каталог','Katalog','Katalog')
   const copyLabel=q('Копії','Copies','Копии','Kopie','Kopien')
   if(filter==='amulets'){charms();return}
   const options=jnode140(body,'div','','filters142')
   function select(mode){filter=mode;query='';page=0;item=-1;draw()}
-  for(const [mode,text] of [['own',mine+' '+collected.length],['all',allLabel],['buy',storeTag142()],['craft',craft],['copies',copyLabel+' '+copies.length],['amulets',t('amulets').split(' · ')[0]]]){
+  for(const [mode,text] of [['own',mine+' '+collected.length],['all',allLabel],['buy',storeTag142()],['craft',craft],['copies',copyLabel+' '+(spares?.count||0)],['amulets',t('amulets').split(' · ')[0]]]){
    const b=pressed(jbtn140(options,text,()=>select(mode)),filter===mode)
    b.dataset.filter=mode
   }
@@ -17326,6 +17365,12 @@ function openReliquary140(slot=-1,item=-1){
   if(filter==='copies'&&!copies.length){
    note(q('Коли отримаєш копію, її можна буде обміняти або розібрати на пил.','Extra copies can be traded or salvaged for dust.','Копии можно обменять или разобрать на пыль.','Kopie można wymienić lub rozłożyć na pył.','Kopien lassen sich tauschen oder zu Staub zerlegen.'))
    return
+  }
+  if(filter==='copies'&&spares){
+   const full=spares.total>99999
+   const action=command(row(),'dustall',0,q('Розібрати всі дублікати','Salvage all duplicates','Разобрать все дубликаты','Rozłóż wszystkie kopie','Alle Duplikate zerlegen'),full)
+   action.className='bulk147'
+   if(full)note(q('Ліміт пилу 99 999. Спершу витрать пил або розбери окремі копії.','Dust limit 99,999. Spend dust first or salvage individual copies.','Лимит пыли 99 999. Сначала потрать пыль или разбери отдельные копии.','Limit pyłu 99 999. Najpierw wydaj pył lub rozłóż pojedyncze kopie.','Staublimit 99.999. Verbrauche zuerst Staub oder zerlege einzelne Kopien.'))
   }
   if(filter==='buy'&&workshopOpen142()){
    const first=t('starShop')+' · '+t('starMetal')+' '+ingots()
@@ -18717,7 +18762,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.46.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.47.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }

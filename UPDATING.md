@@ -37,6 +37,8 @@ node combat1394-test.cjs
 node market1394-test.cjs
 node caravan-kit-test.cjs
 node outfit146-test.cjs
+node dust147-test.cjs
+python3 dust147-mobile.py
 python3 reliquary146-mobile.py
 node reliquary140-test.cjs
 node commands142-test.cjs
@@ -44,6 +46,7 @@ python3 reliquary142-mobile.py
 node trophies183.cjs
 python3 reliquary140-mobile.py
 python3 rail140-mobile.py
+python3 regalia147-mobile.py
 python3 worldtabs140-mobile.py
 python3 social140-mobile.py
 node online/guard/test.cjs
@@ -58,6 +61,8 @@ python3 terrain1394-mobile.py
 ```
 
 Якщо випуск додає нові зображення, можна перевірити їх завантаження й повторне відкриття зі справжньої попередньої версії. Перед збіркою збережи копію попереднього підписаного `dist/site/play.html` поза каталогом `dist`. Після збірки виконай `DRACONIA_PREVIOUS_SHELL=/path/to/previous.html python3 site/update-mobile.py`. Тест використовує локальні файли та окремий тестовий профіль.
+
+Для 1.47.0 онови `roads-guard` перед клієнтом. Команда `jewel140/dustall/0/<rev>/<day>` обмінює доступні копії на пил за одну дію. Перевірки власності, кількості копій і ліміту пилу виконуються у спільних правилах. Міграції не потрібні. Перевір оновлення атласу 12 ефектів із підписаної 1.46.0.
 
 ## Перевірка балансу
 
