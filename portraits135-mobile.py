@@ -28,7 +28,10 @@ with sync_playwright() as engine:
       Object.assign(s,{k:18,l:10,sex70:0,r:0,place:'square',room:'',identityPending129:false})
       openPage('hero');selectTab133('main')
       const canvas=document.createElement('canvas'),g=canvas.getContext('2d',{willReadFrequently:true})
-      const image=new Image(),poses=new Set()
+      const image=new Image(),poses=new Set(),royals=new Map()
+      const sample=document.createElement('canvas')
+      sample.width=64;sample.height=96
+      const mask=sample.getContext('2d',{willReadFrequently:true})
       for(const [race,lineage] of [[0],[1],[2],[3],[4],[5],[1,9],[0,18]]){
         for(let job=0;job<3;job++)for(let sex=0;sex<2;sex++){
           for(const rank of outfitRanks123(race,lineage)){
@@ -36,6 +39,7 @@ with sync_playwright() as engine:
             const src=new URL(m.image.slice(4,-1),location).href
             if(image.src!==src){
               image.src=src;await image.decode()
+              if(image.naturalWidth!==m.W||image.naturalHeight!==m.H)throw Error('Atlas dimensions '+id)
               canvas.width=m.W;canvas.height=m.H;g.drawImage(image,0,0)
             }
             const node=document.createElement('template')
@@ -49,13 +53,33 @@ with sync_playwright() as engine:
               const strip=g.getImageData(x-w,y-h,w*2,h*2)
               if(!strip.data.some((v,i)=>i%4===3&&v>128))throw Error('Detached '+id+' '+side)
             }
+            if(rank>=17&&rank<=19){
+              // Compare the alpha silhouettes, independent of costume colour, scale or atlas address.
+              mask.clearRect(0,0,64,96)
+              mask.drawImage(image,m.x,m.y,m.w,m.h,0,0,64,96)
+              const alpha=mask.getImageData(0,0,64,96).data.filter((v,i)=>i%4===3).map(v=>Number(v>=128))
+              const key=[race,lineage,job,sex].join('/')
+              if(!royals.has(key))royals.set(key,[])
+              const seen=royals.get(key)
+              for(const [other,prior] of seen){
+                let different=0,union=0
+                for(let i=0;i<alpha.length;i++){
+                  different+=alpha[i]^prior[i];union+=alpha[i]|prior[i]
+                }
+                if(!union||different/union<.02)throw Error('Repeated silhouette '+key+' '+other+' and '+id)
+              }
+              seen.push([id,alpha])
+              const face=g.getImageData(m.l,m.t,m.d,m.d)
+              if(!face.data.some((v,i)=>i%4===3&&v>128))throw Error('Empty portrait '+id)
+            }
             poses.add(id)
           }
         }
       }
+      if(royals.size!==48||[...royals.values()].some(group=>group.length!==3))throw Error('Incomplete royal outfits')
       return poses.size
     }""")
-    assert counts == 480, counts
+    assert counts == 576, counts
     for width in (320,390,768):
         page.set_viewport_size(dict(width=width,height=780))
         checked = page.evaluate("""()=>{
@@ -66,7 +90,7 @@ with sync_playwright() as engine:
           let count=0
           for(const parent of ['profile','sheet71','world90']){
             for(const [r,lineage] of [[0],[1],[2],[3],[4],[5],[1,9],[0,18]]){
-              for(const sex of [0,1])for(const c of [0,1,2])for(const rank of [0,16,29]){
+              for(const sex of [0,1])for(const c of [0,1,2])for(const rank of [0,16,18,19,29]){
                 let scene
                 if(parent==='profile'){
                   Object.assign(s,{r,lineage121:lineage,c,sex70:sex,k:milestones[rank]})
@@ -97,8 +121,9 @@ with sync_playwright() as engine:
           let count=0
           for(const language of [0,1,2,3,4]){
             L.value=language
-            for(const [k,goal] of [[19,20],[26,30],[29,30],[30,45],[35,45],[40,45],[45,70],[199,200],[200,0],[26,30]]){
-              art=count%10!==9
+            for(const [k,goal,showArt=true] of [[19,20],[26,30],[29,30],[30,35],[34,35],[35,40],[39,40],
+                 [40,45],[44,45],[45,70],[199,200],[200,0],[26,30,false],[30,35,false],[35,40,false]]){
+              art=showArt
               Object.assign(s,{k,r:0,lineage121:undefined,c:0,sex70:k%2,place:'hero'})
               render();selectTab133('main')
               const book=document.querySelector('#actions .book:not(.skyRanks122)')
@@ -108,15 +133,16 @@ with sync_playwright() as engine:
               if(book.querySelectorAll('.nextLook144').length!==Number(!!goal))throw Error('Preview count '+label)
               if(goal){
                 const rank=rankFromWins77(goal),pose=next.querySelector('.person16')
+                const m=costume16(s.r,s.sex70,rank,s.c,s.lineage121)
                 if(next.querySelector('strong').textContent!==titles71()[rank]||
                    !next.textContent.includes(k+'/'+goal)||!next.clientWidth||next.scrollWidth>next.clientWidth+1||
-                   (art?pose?.dataset.grade!==String(rank)||!pose.offsetHeight:!!pose))
+                   (art?pose?.dataset.grade!==String(rank)||pose.dataset.set!==m.sheet+'-'+m.frame||!pose.offsetHeight:!!pose))
                   throw Error('Preview '+label+' '+next.innerText)
               }
-              if(k===35||k===40){
+              if(art&&[26,30,35,40].includes(k)){
                 const dye=getComputedStyle(document.querySelector('#actions .profile .body190'),'::after')
-                if(dye.maskImage==='none'||!dye.backgroundImage.includes('radial-gradient')||+dye.opacity<=0)
-                  throw Error('Missing royal finish '+label)
+                const tinted=dye.maskImage!=='none'&&dye.backgroundImage.includes('radial-gradient')&&+dye.opacity>0
+                if(tinted!==(k===26))throw Error('Unexpected outfit finish '+label)
               }
               count++
             }

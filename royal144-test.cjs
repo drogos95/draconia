@@ -10,14 +10,16 @@ function check(){
  const gates=[0,5,8,20,50,100,200]
  // Expected rank indices. The cosmetic thresholds are independent of combat gear.
  const stages={
-  base:[0,3,8,10,14,17,20,23,26,29],
-  9:[7,8,10,12,14,17,20,23,26,29],
-  18:[3,5,8,10,14,17,20,23,26,29]
+  base:[0,3,8,10,14,17,18,19,20,23,26,29],
+  9:[7,8,10,12,14,17,18,19,20,23,26,29],
+  18:[3,5,8,10,14,17,18,19,20,23,26,29]
  }
+ // Existing artwork keeps its atlas IDs. The new frames follow the original ten.
+ const tiers=[0,1,2,3,4,5,10,11,6,7,8,9]
  const base=structuredClone(s)
  art=true;motion=false;L.value=1
  assert.equal(milestones.length,30)
- assert.deepEqual(milestones.slice(16,20),[26,30,35,40])
+ assert.deepEqual(milestones.slice(16,21),[26,30,35,40,45])
  assert.deepEqual(gearRanks.map(index=>milestones[index]),gates)
  function checkFace(face,m,location){
   assert.equal(face.dataset.portrait76,'hd'+m.sheet+'_'+m.frame,location)
@@ -33,10 +35,11 @@ function check(){
   s.h=max()
  }
  let checks=0
- const artwork=new Set()
+ const artwork=new Set(),imperial=new Set(),faces=new Set(),details=new Set()
  for(const [r,lineage] of families)for(let sex=0;sex<2;sex++)for(let job=0;job<3;job++){
   const group=[lineage??r,sex,job].join('/')
   const starts=stages[lineage??'base'],frames=[],looks=new Set()
+  assert.deepEqual(outfitRanks123(r,lineage),starts,group+' costume milestones')
   for(const [rank,wins] of milestones.entries()){
    const label=group+' rank '+rank
    pose(r,sex,job,lineage,wins)
@@ -47,7 +50,22 @@ function check(){
    const armor=sprite('a',1),weapon=sprite('w',2)
    const expected=Math.max(0,starts.filter(index=>rank>=index).length-1)
    const crop=[m.image,m.x,m.y,m.w,m.h].join('/')
-   assert.equal(m.tier,expected,label+' wrong outfit')
+   assert.equal(m.tier,tiers[expected],label+' wrong outfit')
+   if(rank===18||rank===19){
+    const family=lineage===9?6:lineage===18?7:r
+    assert.equal(m.sheet,84+family,label+' wrong family')
+    assert.equal(m.frame,4*job+2*sex+rank-18,label+' wrong pose')
+    assert(m.w>0&&m.h>0&&m.x>=0&&m.y>=0&&m.x+m.w<=m.W&&m.y+m.h<=m.H,label+' crop')
+    assert(m.d>0&&m.l>=0&&m.t>=0&&m.l+m.d<=m.W&&m.t+m.d<=m.H,label+' face crop')
+    assert(m.eye>=m.t&&m.eye<m.t+m.d,label+' face misses eye line')
+    const [x,y,w,h]=m.detail,[gx,gy,tx,ty]=m.anchor
+    assert(w>0&&h>0&&x>=0&&y>=0&&x+w<=m.W&&y+h<=m.H,label+' item bounds')
+    assert(gx>=x&&gx<=x+w&&gy>=y&&gy<=y+h,label+' item anchor')
+    assert(tx>=m.x&&tx<m.x+m.w&&ty>=m.y&&ty<m.y+m.h,label+' item tip')
+    imperial.add(set)
+    faces.add([m.image,m.l,m.t,m.d].join('/'))
+    details.add([m.image,...m.detail].join('/'))
+   }
    if(rank===starts[expected])frames.push(crop)
    if(rank>=starts[0]){
     assert.equal(crop,frames[expected],label+' wrong frame')
@@ -79,17 +97,22 @@ function check(){
    checkFace(chat.firstChild.firstChild,m,label+' chat')
    checks++
   }
-  assert.equal(new Set(frames).size,10,group+' uses all outfit stages')
+  assert.equal(new Set(frames).size,12,group+' uses all outfit stages')
   assert.equal(looks.size,30-starts[0],group+' duplicate rank finish')
-  for(const wins of [19,20,29,30,34,35,39,40,44,45]){
+  for(const [wins,tier,next] of [[19,3,20],[20,4,30],[29,4,30],[30,5,35],[34,5,35],
+     [35,10,40],[39,10,40],[40,11,45],[44,11,45],[45,6,70]]){
    pose(r,sex,job,lineage,wins)
    const rank=rankIndex()
    assert.equal(allowedTier(),wins<20?3:4)
    assert.equal(setCost130(4),355) // From weapon II + armour I to a complete set IV.
-   if(wins===30||wins===34)assert.equal(heroTitle122(),sex?'Королева':'Король')
+   const title={5:['Король','Королева'],10:['Імператор','Імператриця'],11:['Володар земель','Володарка земель']}[tier]
+   if(title)assert.equal(heroTitle122(),title[sex])
    const m=costume16(r,sex,rank,job,lineage),armor=sprite('a',1)
-   assert.equal(m.tier,wins<20?3:wins<30?4:wins<45?5:6,group+' at '+wins+' victories')
-   if(wins>=30&&wins<45)assert(armor.includes('data-finish144="'+Math.floor((wins-30)/5)+'"'))
+   assert.equal(m.tier,tier,group+' at '+wins+' victories')
+   if(title)assert(armor.includes('data-finish144="0"')&&!armor.includes('--cloth144:'),group+' should use original paint')
+   const nextRank=rankFromWins77(next),book=rankRows143(rank)
+   assert(book.includes(sprite('a',0,r,sex,nextRank,job,lineage)),group+' preview at '+wins)
+   assert(book.includes('<strong>'+titles71()[nextRank]+'</strong>')&&book.includes(wins+'/'+next+'</span>'),group+' threshold at '+wins)
    openPage('hero')
    const card=actions.children.find(el=>el.dataset.id==='character70')
    checkFace(card.firstChild,m,group+' hero card')
@@ -103,11 +126,14 @@ function check(){
    assert.deepEqual([s.k,s.w,s.a,s.g],[wins,2,1,375],group+' stats')
   }
  }
- assert.equal(artwork.size,480)
+ assert.equal(artwork.size,576)
+ assert.equal(imperial.size,96)
+ assert.equal(faces.size,96)
+ assert.equal(details.size,96)
  art=false
  assert.equal(productIcon('a',1),'')
  openPage('hero')
  assert(!actions.parts.join('').includes('data-finish144='))
- console.log('PASS',checks,'rank appearances,',artwork.size,'outfit frames, royal finishes, portraits, shop, inventory and equipment gates')
+ console.log('PASS',checks,'rank appearances,',artwork.size,'outfit frames,',imperial.size,'imperial and sovereign portraits, previews, shop, inventory and equipment gates')
 }
 new Function('require',stub+'\n'+game+'\n;('+check.toString()+')()')(require)

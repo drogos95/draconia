@@ -299,8 +299,8 @@ console.log('PASS all 11 paused save migrations, retained progress and base appe
 run(function portraits123(){
  L.value=1;art=true;motion=false
  const races123=[
-  {id:9,r:1,starts:[7,8,10,12,14,17,20,23,26,29]},
-  {id:18,r:0,starts:[3,5,8,10,14,17,20,23,26,29]}
+  {id:9,r:1,starts:[7,8,10,12,14,17,18,19,20,23,26,29]},
+  {id:18,r:0,starts:[3,5,8,10,14,17,18,19,20,23,26,29]}
  ]
  const frames=new Set(),crops=new Set(),homes=new Set()
  const {look71,chatFace176}=online67()
@@ -384,11 +384,11 @@ run(function portraits123(){
     checkFace(face,costume16(r,sex,rank,job),where+' base visitor')
     assert.equal(face.dataset.lineage121,undefined)
    }
-   assert.equal(new Set(known).size,10,'ten looks per sex, class and race')
+   assert.equal(new Set(known).size,12,'twelve looks per sex, class and race')
   }
  }
- assert.equal(frames.size,120)
- assert.equal(crops.size,120)
+ assert.equal(frames.size,144)
+ assert.equal(crops.size,144)
  assert.equal(homes.size,60)
- console.log('PASS Elir and dark elf, 120 distinct portrait frames, exact rank changes, 60 homes, equipment, own and visiting profiles')
+ console.log('PASS Elir and dark elf, 144 distinct portrait frames, exact rank changes, 60 homes, equipment, own and visiting profiles')
 })

@@ -20,7 +20,14 @@ channel = 'https://raw.githubusercontent.com/drogos95/draconia/main/'
 shell = (site / 'play.html').read_text()
 # Keep the real public key, package, signature checks, IndexedDB and reload flow.
 assert version != old and shell.count(f"BASE='{version}'") == 1
-shell = shell.replace(f"BASE='{version}'", f"BASE='{old}'")
+if previous := os.getenv('DRACONIA_PREVIOUS_SHELL'):
+    shell = Path(previous).read_text()
+    old = re.search(r"BASE='([0-9.]+)'", shell).group(1)
+    assert version != old
+else:
+    shell = shell.replace(f"BASE='{version}'", f"BASE='{old}'")
+known = set(json.loads(shell.split('id="builtin" type="application/json">', 1)[1].split('</script>', 1)[0])['assets'])
+new_files = set(re.findall(r'@@([a-f0-9]{64}\.(?:webp|jpeg))@@', (root / 'game.html').read_text())) - known
 hero = dict(l=5, k=5, g=2525, h=12, x=14, w=1, a=0, r=1, c=2,
             place='square', sex70=1, name70='Марена')
 
@@ -30,7 +37,7 @@ def exercise(browser, width, defer):
         {'name': 'road13', 'value': json.dumps(hero)}]}]}
     page = browser.new_page(viewport={'width': width, 'height': 740}, is_mobile=True,
                             has_touch=True, service_workers='block', storage_state=state)
-    page.set_default_timeout(6000)
+    page.set_default_timeout(15000)
     errors, requests, paused = [], [], []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
     cors = {'Access-Control-Allow-Origin': origin}
@@ -44,6 +51,8 @@ def exercise(browser, width, defer):
             return route.fulfill(path=site / urlsplit(url).path[1:])
         if url == channel + 'update.json':
             return route.fulfill(body=manifest, content_type='application/json', headers=cors)
+        if url.startswith(channel + 'assets/') and url.split('/')[-1] in new_files:
+            return route.fulfill(path=root / 'assets' / url.split('/')[-1], headers=cors)
         if url == channel + release:
             # Keep the first download pending until the real settings dialog is open.
             if requests.count(url) == 1:
@@ -118,8 +127,14 @@ def exercise(browser, width, defer):
         for saved in saves:
             for key in ('name70', 'sex70', 'r', 'l', 'k', 'g', 'place'):
                 assert saved[key] == expected[key], (key, saved[key], expected[key])
+        page.reload()
+        expect(current).to_have_text('Draconia Reborn · ' + version)
+        assert page.evaluate('[s.g,s.name70,s.k,s.l]') == [hero['g']+10,hero['name70'],hero['k'],hero['l']]
+        for name in new_files:
+            assert requests.count(channel + 'assets/' + name) == 1
         assert not errors, errors
-        print('PASS', width, old, '→', version, 'defer + retry' if defer else 'apply', 'hero preserved')
+        print('PASS', width, old, '→', version, 'defer + retry' if defer else 'apply',
+              'hero preserved,', len(new_files), 'new assets downloaded once')
     finally:
         page.close()
 

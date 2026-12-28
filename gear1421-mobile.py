@@ -140,8 +140,8 @@ with sync_playwright() as engine:
         page.evaluate(companions)
         page.evaluate(equipment)
         if dpr == 2:
-            assert page.evaluate(daggers) == 160
+            assert page.evaluate(daggers) == 192
         assert not errors, errors
         page.close()
     browser.close()
-print("PASS gear 0–VII, 160 dagger poses, seven portraits, recruitment in five languages")
+print("PASS gear 0–VII, 192 dagger poses, seven portraits, recruitment in five languages")

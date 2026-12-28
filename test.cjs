@@ -2606,11 +2606,17 @@ test(function portraits76(){
  for(let race=0;race<6;race++)for(let sex=0;sex<2;sex++)for(let rank=0;rank<30;rank++){
   for(let job=0;job<3;job++){
    const armor=rank%8,{image,W,H,l,t,d,sheet,frame}=costume16(race,sex,rank,job,armor,1)
-   const category=[0,3,8,10,14,17,20,23,26,29].filter(n=>rank>=n).length-1
-   const index=4*race+2*sex+Number(category>=6)
-   assert.equal(sheet,job*24+index)
-   assert.equal(frame,category%6)
-   assert.deepEqual([image,W,H],portraits111[job][index].slice(0,3))
+   if(rank===18||rank===19){
+    assert.equal(sheet,84+race)
+    assert.equal(frame,job*4+sex*2+rank-18)
+    assert(!portraits111.flat().some(([original])=>original===image))
+   }else{
+    const category=[0,3,8,10,14,17,20,23,26,29].filter(n=>rank>=n).length-1
+    const index=4*race+2*sex+Number(category>=6)
+    assert.equal(sheet,job*24+index)
+    assert.equal(frame,category%6)
+    assert.deepEqual([image,W,H],portraits111[job][index].slice(0,3))
+   }
    assert(d>0&&l>=0&&t>=0&&l+d<=W&&t+d<=H)
    face70(el,race,sex,rank,job,armor,1)
    assert(!el.dataset.helm&&!el.dataset.masked)
@@ -2623,7 +2629,7 @@ test(function portraits76(){
    seen.add(sheet+'_'+frame)
   }
  }
- assert.equal(seen.size,360)
+ assert.equal(seen.size,432)
  Object.assign(s,{k:1,sex70:0,r:1,c:1,l:2,name70:'Ademar'})
  art=true;openPage('hero')
  const card=actions.children.find(e=>e.dataset.id==='character70')
@@ -2636,7 +2642,7 @@ test(function portraits76(){
 
 test(function wardrobes111(){
  L.value=1;art=true;motion=false
- const wins=[0,3,8,12,20,30,45,70,100,200]
+ const wins=[0,3,8,12,20,30,45,70,100,200,35,40] // Indexed by persistent artwork ID.
  const figures=new Set(),weapons=new Set()
  for(let job=0;job<3;job++)for(let r=0;r<6;r++)for(let sex=0;sex<2;sex++)for(const [category,k] of wins.entries()){
   Object.assign(s,{k,r,c:job,sex70:sex,l:1,a:0,w:0})
@@ -2656,14 +2662,14 @@ test(function wardrobes111(){
   assert(contents.includes(weapon)&&contents.includes(figure))
   assert.equal(s.k,k)
  }
- assert.equal(figures.size,360);assert.equal(weapons.size,360)
+ assert.equal(figures.size,432);assert.equal(weapons.size,432)
  art=false
  assert.equal(productIcon('w',0),'')
  for(const page of ['hero','bag']){
   openPage(page)
   assert(!/data-outfit=|data-art=/.test(actions.parts.join('')))
  }
- console.log('PASS 360 distinct outfits and weapon crops in profile, inventory, product icons and text mode')
+ console.log('PASS 432 distinct outfits and weapon crops in profile, inventory, product icons and text mode')
 })
 
 test(function menuAndTurns77(){
@@ -2906,7 +2912,7 @@ test(function selectedPets163(){
 test(function poses166(){
  art=true
  const used=new Set()
- const categories=milestones.map(wins=>[0,3,8,12,20,30,45,70,100,200].filter(n=>wins>=n).length-1)
+ const categories=milestones.map(wins=>wins===35?10:wins===40?11:[0,3,8,12,20,30,45,70,100,200].filter(n=>wins>=n).length-1)
  let count=0
  for(let r=0;r<6;r++)for(let sex=0;sex<2;sex++)for(let job=0;job<3;job++){
   s.c=(job+1)%3
@@ -2917,13 +2923,19 @@ test(function poses166(){
    const set=m.sheet+'-'+m.frame
    used.add(set)
    const category=categories[rank]
-   assert.equal(m.sheet,24*job+4*r+2*sex+Number(category>=6))
-   assert.equal(m.frame,category%6)
-   assert.equal(m.image,portraits111[job][m.sheet%24][0])
+   if(category>=10){
+    assert.equal(m.sheet,84+r)
+    assert.equal(m.frame,4*job+2*sex+category-10)
+   }else{
+    assert.equal(m.sheet,24*job+4*r+2*sex+Number(category>=6))
+    assert.equal(m.frame,category%6)
+    assert.equal(m.image,portraits111[job][m.sheet%24][0])
+   }
    assert(html.includes('data-role="'+job+'"')&&html.includes('data-outfit="'+category+'"'))
    assert(!/wings190|cape191|data-mantle|data-lining|metal190|mount196|scarf195|strap195|plates190|harness199|sun199/.test(html))
    const [ix,iy,iw,ih]=m.detail
-   assert(iw>0&&ih>0&&ix>=m.x&&iy>=m.y&&ix+iw<=m.x+m.w&&iy+ih<=m.y+m.h)
+   if(category>=10)assert(iw>0&&ih>0&&ix>=0&&iy>=0&&ix+iw<=m.W&&iy+ih<=m.H)
+   else assert(iw>0&&ih>0&&ix>=m.x&&iy>=m.y&&ix+iw<=m.x+m.w&&iy+ih<=m.y+m.h)
    if(job===1)assert(!html.includes('drop-shadow('))
    assert(html.includes('data-pal="'+pet+'"')&&html.includes('data-class="'+job+'" data-weapon="'+w+'"'))
    assert(html.includes(sprite('a',a,r,sex,rank,job,w)))
@@ -2936,7 +2948,7 @@ test(function poses166(){
    assert(detail.includes('data-item="'+job+'-'+r+'-'+w+'"')&&detail.includes('data-art="'+set+'"'))
    assert(!/undefined|NaN|Infinity|<svg/.test(detail)&&detail.includes(m.image))
    assert(detail.includes('detail182')&&detail.includes('clip-path:polygon(')&&detail.split('background-image:').length===2)
-   if(job!==2){
+   if(category<10&&job!==2){
     const [cx,cy,half,span]=m.trim
     assert(half>0&&span>=half&&cx>=ix&&cx<=ix+iw&&cy>=iy&&cy<=iy+ih)
    }
@@ -2959,9 +2971,9 @@ test(function poses166(){
    assert.equal(new Set(races.map((_,r)=>gearName('w',5,r,29,job))).size,6)
   }
  }
- assert.equal(used.size,360);assert.equal(count,69120)
+ assert.equal(used.size,432);assert.equal(count,69120)
  assert(!doll71(1,0,1,1,1,1,3).includes('data-pal='))
- console.log('PASS',count,'poses, 360 rank paintings in all three classes, pet and weapon matched independently of viewer')
+ console.log('PASS',count,'poses, 432 rank paintings in all three classes, pet and weapon matched independently of viewer')
 })
 
 test(function residence167(){
