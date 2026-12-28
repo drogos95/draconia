@@ -20,8 +20,8 @@ setup = """([lang, connection]) => {
   send79=async cmd=>{
    calls146.push(cmd)
    await new Promise(resolve=>setTimeout(resolve,20))
-   if(connection==='interrupt' && calls146.length===2)return false
-   if(!cmd.startsWith('jewel140/wear/')||!actJewel140(cmd))return false
+   if(connection==='interrupt')return false
+   if(!cmd.startsWith('jewel140/best/')||!actJewel140(cmd))return false
    // Real acknowledgements replace both references, even when the account stays the same.
    s=JSON.parse(JSON.stringify(s))
    guard79={rev:guard79.rev+1}
@@ -64,6 +64,7 @@ def exercise(browser, width, height, lang, connection):
     fixture['screenshot'](p, f'sets146-{width}-{lang}')
     state = 'JSON.stringify([s.g,s.amulet,s.jewels140])'
     before = ev(state)
+    old_hp = ev('s.h')
     tap('[data-best146]')
     tap('[data-mode146="magic"]')
     tap('[data-back146]')
@@ -90,18 +91,15 @@ def exercise(browser, width, height, lang, connection):
     after, revision, commands, gold, charm = ev('[s.jewels140.worn,s.jewels140.rev,calls146,s.g,s.amulet]')
     assert gold == 4680 and charm == 0
     if connection == 'interrupt':
-        assert len(commands) == 2 and revision == 8, (commands, revision)
-        accepted = int(commands[0].split('/')[2])
-        assert accepted == target[accepted % 8]
-        worn[accepted % 8] = accepted
-        assert after == worn
+        assert revision == 7 and after == worn and ev(state) == before
     else:
-        assert after == target and revision == 7 + changes, (after, target, revision)
-        assert len(commands) == (0 if connection == 'local' else changes)
-    for index, cmd in enumerate(commands):
-        item = int(cmd.split('/')[2])
-        assert item == target[item % 8]
-        assert cmd == f"jewel140/wear/{item}/{7+index}/{ev('s.day')}"
+        assert after == target and revision == 8, (after, target, revision)
+    if connection == 'local':
+        assert not commands
+    else:
+        assert len(commands) == 1, commands
+        expected = ','.join(map(str, target))
+        assert commands[0] == f"jewel140/best/xp/7/{ev('s.day')}/{old_hp}/{expected}"
     assert not errors, errors
     p.close()
     print('PASS', width, height, lang, connection, 'tiers, sorting, compact charms, preview and outfit commands', flush=True)

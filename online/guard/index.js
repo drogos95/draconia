@@ -8,7 +8,7 @@ const reply=(data,status=200)=>Response.json(data,{headers,status})
 // migration, prompt or editor from memory. Every success requires the same
 // database revision check, even on a warm worker, after rechecking Auth.
 const recent=new Map()
-const rapid=/^actions\/(?:attack|fire|shield|potion|forest|hunt|work|buyPotion)\/0$/
+const rapid=/^actions\/(?:attack|fire|shield|potion|art[012]|cover78|forest|hunt|work|buyPotion)\/0$/
 function remember(id,rev,frame){
  recent.delete(id)
  if(!frame.state?.united127||frame.state.night126||frame.create||frame.reborn||frame.heir13)return
@@ -49,7 +49,9 @@ Deno.serve(async req=>{
   const open=()=>rpc({owner_id:id},'roads_unite127')
   const last=recent.get(id)
   recent.delete(id)
-  const warm=last&&body.rev===last.rev&&last.expires>Date.now()&&rapid.test(body.cmd)&&!body.via
+  // step79 replays every link from the committed frame. Even a warm route
+  // authenticates above and commits with the same revision check below.
+  const warm=last&&body.rev===last.rev&&last.expires>Date.now()&&rapid.test(body.cmd)
   const saved=warm?{rev:last.rev,frame:JSON.parse(last.json)}:await open()
   // First access hydrates transient UI fields from the locked server copy.
   // Actions from an old open tab must refresh before continuing.
