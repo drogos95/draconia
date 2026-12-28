@@ -197,7 +197,7 @@ test(function progression(){
  openPage('square')
  assert.deepEqual(ids(footer),['hero','square'])
  assert.deepEqual(ids($('path62')),['saga']);const groups=()=>$('hub64').children.find(e=>e.id==='menu').children
- assert.deepEqual(ids(groups()[0]),['tavern','trade','leisure'])
+ assert.deepEqual(ids(groups()[0]),['tavern','trade','leisure','pastime','yard'])
  assert.deepEqual(ids(groups()[1]),['wild','estate'])
  openPage('wild');assert.deepEqual(ids(actions),['forest']);tap('forest');assert(footer.hidden);fight()
  assert(ids(footer).includes('bag'));assert(ids(actions).includes('claimLight'))
@@ -1397,7 +1397,7 @@ test(function pastime(){
  for(let i=0;i<5;i++){L.value=i;tap('again');solve();assert.equal(s.g,15)}
  assert.equal(s.tableWins[1],6);assert(s.tableBest[1]>=3);assert.equal(s.turns,0);assert.equal(s.tickets,0)
  tap('again');s.turnAt164=now;now+=period;solve();assert.equal(s.g,20);assert.equal(tablePaid(),1);assert.equal(s.turns,30)
- tap('tableClose');assert(!get('pastime'));openPage('tavern');tap('pastime');tap('tableClose')
+ tap('tableClose');assert(get('pastime'));openPage('tavern');tap('pastime');tap('tableClose')
  s.k=2;s.peak=4;s.turns=0;openPage('square');tap('pastime');assert(get('freeforge'));tap('freeleisure')
  assert.equal(s.room,'ring');assert(!modal.open)
  openPage('wild');s.e={type:'wolf',h:10,full:10};render();assert(!get('pastime'))
@@ -2262,7 +2262,7 @@ test(function classicSquare67(){
  L.value=i
  for(const cash of [0,112]){
  s.cash=cash;openPage('square')
- assert(item('pastime')&&item('estate')&&item('trade')&&!item('wild'))
+ assert(item('pastime')&&item('estate')&&item('trade')&&item('wild')?.dataset.empty148==='yes')
  assert(!item('travel'))
  assert.equal(rows().filter(el=>el.dataset.suggest==='yes').length,1)
  assert.equal(rows().filter(el=>el.dataset.id==='tavern').length,1)
