@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.50.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.51.0</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -2062,6 +2062,25 @@ html[data-art72=yes] #net67 .roadMap121[data-kind=kingdom]:before{
 .avatar70[data-lineage121]{position:relative;filter:hue-rotate(var(--hue121)) saturate(var(--sat121))}
 .avatar70[data-lineage121]::after{content:var(--rune121);position:absolute;right:-2px;bottom:-2px;width:38%;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--edge140);border-radius:50%;color:var(--glint140);background:#13171d;font:700 13px/1 Georgia,serif}
 .doll.stage72[data-lineage121] .bearer166 .figure73.person16{filter:brightness(var(--shine16)) contrast(var(--tone171)) hue-rotate(var(--hue121)) saturate(var(--sat121))}
+#main64 .bulletin151{
+ grid-column:1/-1;min-width:0;color:var(--text,#efe9d7);text-align:left;overflow-wrap:anywhere;
+ margin:6px 0;border:1px solid var(--line72);border-radius:12px;
+ background:linear-gradient(115deg,color-mix(in srgb,var(--base140) 82%,transparent),#0c121cd4)
+}
+#main64 .bulletin151 summary{display:flex;gap:6px 12px;align-items:center;justify-content:space-between;padding:10px 12px;cursor:pointer;min-height:46px;list-style:none}
+#main64 .bulletin151 summary::-webkit-details-marker{display:none}
+#main64 .bulletin151 summary:after{content:'+';color:var(--glint140)}
+#main64 .bulletin151[open] summary:after{content:'−'}
+#main64 .bulletin151 b{font:600 16px/1.28 Georgia,serif;color:var(--glint140)}
+#main64 .bulletin151 span{margin-left:auto;text-align:right;font:13px/1.4 system-ui}
+#main64 .bulletin151 section{padding:11px;border-top:1px solid var(--line72);display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+#main64 .bulletin151 p,#main64 .bulletin151 strong{margin:0;font:15px/1.45 system-ui}
+#main64 .bulletin151 small{display:block;color:var(--muted);font:13px/1.42 system-ui}
+#main64 #actions .bulletin151 button,#main64 #hub64 .bulletin151 button{
+ display:grid;grid-template-columns:minmax(0,1fr);width:100%;text-align:left;gap:4px;
+ min-height:48px;height:auto;padding:10px;margin:0;white-space:normal;border-radius:9px
+}
+
 #main64 #hub64 .paper122{grid-column:1/-1;min-width:0;margin:5px 0 8px;border-block:1px solid var(--line72);color:var(--muted);text-align:left;background:linear-gradient(90deg,#0002,transparent)}
 #hub64 .paper122 summary{display:flex;gap:10px;align-items:center;padding:11px 8px;min-height:44px;cursor:pointer;list-style:none}
 #hub64 .paper122 summary::-webkit-details-marker{display:none}
@@ -2895,6 +2914,9 @@ dialog .sea138 .coast139 button:focus-visible span,#actions .worldChart139 butto
  html[data-motion=yes] :is([data-suite140="2"],[data-suite140="6"],[data-suite140="8"]) .regaliaArt147{animation:ripple150 3.2s ease-in-out infinite alternate}
 }
 
+#actions details[data-id=calling151] :is(button,div,small){display:block;width:100%;white-space:normal;text-align:start;overflow-wrap:anywhere;line-height:1.4}
+#actions details[data-id=calling151] button{margin:6px 0;min-height:44px;padding:9px}
+#actions details[data-id=calling151] div{font-size:14px;margin-top:5px}
 #main64 #actions button.linkJ140,#vault140 .tileJ140,#vault140 .focusJ140{
  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;min-width:0;
  border-radius:12px;border:1px solid #baa0675c;background:linear-gradient(110deg,#21382f,#0d201e 70%);padding:9px 11px;color:#ffe6ae
@@ -3010,6 +3032,9 @@ body:has(#vault140[open]){overflow:hidden}
  border-left:2px solid var(--stone140);background:linear-gradient(90deg,color-mix(in srgb,var(--stone140) 13%,transparent),transparent)
 }
 
+#notice.duel .omen151{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 7px;margin-top:5px;padding:4px 8px;border-inline-start:2px solid var(--flame151);font:500 12.5px/1.35 system-ui;white-space:normal;overflow-wrap:anywhere;color:var(--flame151);background:linear-gradient(90deg,color-mix(in srgb,var(--flame151) 10%,transparent),transparent)}
+#notice.duel .omen151 b{font-weight:600}
+#notice.duel .omen151 small{font-size:12px;color:#ffc2a7}
 #notice.duel .exposed141{margin-top:4px;color:#ffbc87;font:600 13px/1.35 system-ui;white-space:normal;overflow-wrap:anywhere}
 /* Content-addressed 12 × 12 atlas, including independent dungeon keepsakes. */
 .jewel140[data-jewel142]{
@@ -3276,7 +3301,7 @@ html[data-afterlife143=gate] body:before{--gate143:99%}
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.50.0</small></dialog>
+<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.51.0</small></dialog>
 <dialog id="create70" aria-labelledby="creatorTitle143"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -4469,6 +4494,112 @@ function prepare141(){
   if(tough)e.h+=Math.round(e.h*(s.k||s.l>=6 ? .30 : .12))
  }
  e.full=e.h
+ // Only new encounters use the adaptive rules. Roll the dragon's temperament
+ // once, never from the HUD, and keep it on the encounter across devices.
+ if(e.b||(s.k&&!inDen(e)&&!watchFoe130()))
+  e.mind151=e.b&&s.k>=9?Math.floor(Math.random()*3):(s.k+s.zone+s.l+safeCount(e.creature16)+safeCount(e.den)+safeCount(s.q))%3
+}
+// Species keep their own breath rhythm and element changes. A signature can
+// be earned once per HP phase, on the first strike outside the breath window.
+// For field enemies the opening and scripted dungeon tells retain priority.
+function pattern151(){
+ const e=s.e
+ if(e?.mind151==null||!modern141()||!trained115()||!Number.isInteger(e.mind151)||e.mind151<0||e.mind151>2)return -1
+ if(e.b){
+  if(danger()||e.crown78&&!e.charm78||dragonStage()<=safeCount(e.seen151))return -1
+  return element()
+ }
+ if(!e.round115||inDen())return -1
+ // A hunter punishes an unprotected attack, a mirror learns the last
+ // attack type, a sentry waits for a repeat or tries to exhaust the mage.
+ return 9+e.mind151
+}
+function mode151(id){
+ const e=s.e
+ if(id===9)return e.braced151?Number(!e.cast151):2
+ if(id===10)return Number(!e.cast151)
+ if(id===11)return e.run151>=2?Number(!e.cast151):e.cast151?2:1
+ const natural=[2,1,1,0,1,2,2,1,Number(!e.lastMagic)][id]
+ if(!e.round115)return natural
+ if(e.mind151===1)return Number(!e.lastMagic)
+ if(e.mind151===2)return e.braced151?Number(!e.lastMagic):2
+ return natural
+}
+// [extra strike damage, counter reduction %, mana, next shield, refresh skill].
+// Zero mana and unavailable arts use the very same fallback as the intent HUD.
+const prizes151=[
+ [18,0,0,0,0],[0,0,1,0,0],[0,0,0,1,0],
+ [0,0,0,0,1],[26,0,0,0,0],[0,50,0,0,0],
+ [0,25,1,0,0],[12,0,1,0,0],[14,25,0,0,0],
+ [0,35,0,0,0],[7,0,0,0,0],[0,0,1,0,0]
+]
+function wager151(magic,tech){
+ const id=pattern151()
+ if(id<0)return null
+ const ok=answer115(intent115(),magic,tech)
+ const [bonus,ward,mp,shield,skill]=prizes151[id]
+ const risk=s.k>=9&&s.e.b?20:s.k>0&&!s.e.b&&s.e.run151>=2?25:0
+ return {id,ok,bonus:ok?bonus:0,scale:ok?100-ward:100+risk,risk,mp,shield,skill}
+}
+function record151(magic,tech,move,play){
+ const e=s.e
+ if(e.mind151==null||!modern141())return
+ if(move&&play)e.seen151=move.stage
+ if(!move){
+  e.run151=e.cast151===magic?Math.min(2,safeCount(e.run151)+1):1
+  e.cast151=magic
+ }
+ e.braced151=!!(s.guard||e.cover78||tech&&s.c!==1)
+}
+function pay151(play){
+ if(!play?.ok)return
+ if(play.mp)s.m=Math.min(3,s.m+1)
+ if(play.shield)s.guard=Math.max(s.guard,1)
+ if(play.skill){
+  if(s.c===2)s.e.shadowWait=0
+  else if(trainedArt())s.e.technique=s.c
+ }
+}
+function temper151(){
+ return [
+  words('Стихийный','Стихійний','Primal','Pierwotny','Elementar'),
+  words('Злопамятный','Злопам’ятний','Vengeful','Mściwy','Rachsüchtig'),
+  words('Напористый','Настирливий','Relentless','Nieustępliwy','Unerbittlich')
+ ][s.e.mind151]
+}
+function cue151(){
+ const id=pattern151()
+ if(id<0||!s.tipsOff&&finisher115())return
+ const row=put65($('notice'),'div','')
+ row.className='omen151'
+ const colors=['#ffb27c','#aceaff','#bafba0','#c9bbff','#ffd595','#ebbbff','#80edee','#ffe592','#d0cfff']
+ row.style.setProperty('--flame151',colors[id]||'#ffdda0')
+ const name=[
+  words('Угли','Жарини','Embers','Żar','Glut'),
+  words('Оттепель','Відлига','Thaw','Odwilż','Tauwetter'),
+  words('Шипы','Шипи','Thorns','Ciernie','Dornen'),
+  words('Разряд','Розряд','Discharge','Wyładowanie','Entladung'),
+  words('Разлом','Розлом','Fault','Uskok','Bruch'),
+  words('Тень','Тінь','Shade','Cień','Schatten'),
+  words('Отлив','Відплив','Ebb','Odpływ','Ebbe'),
+  words('Заря','Зоря','Dawn','Świt','Morgenrot'),
+  words('Затмение','Затемнення','Eclipse','Zaćmienie','Finsternis'),
+  words('Охотник','Мисливець','Hunter','Łowca','Jäger'),
+  words('Зеркало','Дзеркало','Mirror','Lustro','Spiegel'),
+  words('Часовой','Вартовий','Sentry','Wartownik','Wache')
+ ][id]
+ const [bonus,ward,mp,shield,skill]=prizes151[id]
+ const reward=[]
+ if(bonus)reward.push('+'+bonus+' '+words('урона','шкоди','damage','obrażeń','Schaden'))
+ if(ward)reward.push(riposte115()+' −'+ward+'%')
+ if(mp)reward.push('+1 MP')
+ if(shield)reward.push(t('shield')+' ×1')
+ if(skill)reward.push(t('art'+s.c)+' ↻')
+ const mode=intent115(),label=s.tipsOff?planName115(mode):mode===2?words('Защита','Захист','Guard','Obrona','Schutz'):t(mode===1?'fire':'attack')
+ const risk=wager151(false,false).risk
+ const face=['◆','◈','✦','ϟ','◇','☾','≈','☀','◉','◇','◇','◇'][id]
+ put65(row,'b',face+' '+name+' · '+label+' → '+reward.join(' · '))
+ if(risk)put65(row,'small',words('Иначе','Інакше','Otherwise','Inaczej','Sonst')+' · '+riposte115()+' +'+risk+'%')
 }
 function windup141(){
  return modern141()&&!s.e.b&&trained115()&&intent115()===2
@@ -4810,6 +4941,8 @@ function style115(){
   }
   if(e.crown78&&typeof e.lastMagic==='boolean'||adapted113())return Number(!e.lastMagic)
   if(opening113())return 1
+  const tactic=pattern151()
+  if(tactic>=0)return mode151(tactic)
   return Number(e.round115%2?!affinity113(element()):affinity113(element()))
  }
  const weak=weakSpot()
@@ -4819,6 +4952,8 @@ function style115(){
  if(!e.struck&&[0,1,2].includes(e.style78))return e.style78
  if(e.rare===0&&e.strikes===1||e.rare===1&&!e.strikes&&!learned(12)&&s.m)return 2
  if(e.rare===2&&!e.struck&&e.style78!==0)return 1
+ const tactic=pattern151()
+ if(tactic>=0)return mode151(tactic)
  const pattern=Number.isInteger(e.style78)?e.style78:(s.l+s.zone+Math.max(0,foes.indexOf(e.type)))%3
  return (pattern+e.round115*(s.zone%2?2:1))%3
 }
@@ -4897,7 +5032,7 @@ function forecast115(magic,tech=false){
  if(!live115()||tech&&!artReady()||magic&&!tech&&!fireReady143())return null
  const low=strikeBase(magic,tech),high=low+4+(s.c===2?critBoost():0)+(!foe.match&&!foe.struck&&power140('goose')?4+2*s.l:0)
  if(low>=foe.h)return {kill:true,lo:0,hi:0}
- const heavy=windup141(),stops=willBreak115(magic,tech),turn=raceTurn125(magic)
+ const heavy=windup141(),stops=willBreak115(magic,tech),turn=raceTurn125(magic),play=wager151(magic,tech)
  if(stops||tech&&s.c===2)return {stops,lo:0,hi:0}
  function cost(d,roll){
   if(d>=foe.h)return 0
@@ -4910,7 +5045,7 @@ function forecast115(magic,tech=false){
    if(tech&&learned(15))s.h=Math.min(max(),s.h+6)
    applyRaceHit125(turn)
    s.e.h-=d;s.e.struck=true
-   return counterRoll115(move,magic,tech,roll,turn,heavy)
+   return counterRoll115(move,magic,tech,roll,turn,heavy,play)
   }finally{s=hero}
  }
  const costs=[cost(low,0),cost(low,3),cost(Math.min(high,foe.h-1),3)]
@@ -5071,7 +5206,7 @@ function advise115(mark){
  if(!trained115())return false
  const finish=finisher115()
  if(finish&&mark(finish))return true
- if(e.edge115===2)return false
+ if(e.edge115===2&&pattern151()<0)return false
  const mode=intent115(),skill=solution115(mode)
  if(mode===2&&(s.guard||e.cover78)){
   if(e.b&&e.lastMagic===false&&fireReady143()&&mark('fire'))return true
@@ -5135,6 +5270,29 @@ function guide115(){
  put65(guide,'small',planName115(0)+' / '+planName115(3)+' → '+t('attack')+' · '+planName115(1)+' → '+t('fire'))
  put65(guide,'small',planName115(2)+' → '+[t('shield'),...(s.e.b?[txt78('cover')]:[]),...(s.c!==1&&trainedArt()?[t('art'+s.c)]:[])].join(' / '))
  put65(guide,'small',t('art'+s.c)+' = '+t(s.c===1?'fire':'attack')+' · '+interrupt115()+' → '+benefit115())
+ if(s.e.mind151!=null&&(!s.e.crown78||s.e.charm78)){
+  if(s.e.b){
+   const tell=[
+    words('Следи за стихией.','Стеж за стихією.','Watch the element.','Obserwuj żywioł.','Beachte das Element.'),
+    words('Помнит твой последний удар.','Пам’ятає твій останній удар.','Remembers your last attack.','Pamięta twój ostatni cios.','Merkt sich deinen letzten Angriff.'),
+    words('Ищет брешь в защите.','Шукає прогалину в захисті.','Looks for a gap in your guard.','Szuka luki w obronie.','Sucht Lücken in deiner Deckung.')
+   ][s.e.mind151]
+   put65(guide,'b',t('wyrm'+wyrm())+' · '+temper151()+' · '+tell)
+  }
+  put65(guide,'p',words(
+   'Попади в уязвимость, чтобы получить бонус. Защита — щит, укрытие или приём воина либо разбойника.',
+   'Влуч у вразливе місце, щоб здобути бонус. Для захисту підійдуть щит, укриття чи прийом воїна або розбійника.',
+   'Match the tell to earn a bonus. Guard with a shield, cover, a warrior rush or a rogue step.',
+   'Wykorzystaj słabość dla premii. Broń się tarczą, osłoną lub techniką wojownika albo łotrzyka.',
+   'Nutze die Schwäche für einen Bonus. Schütze dich mit Schild, Deckung oder der Technik des Kriegers oder Schurken.'))
+  put65(guide,'small',s.e.b?words(
+   'Один шанс в каждой фазе вне дыхания. Характер меняется от боя к бою.',
+   'По одному шансу в кожній фазі між подихами. Характер дракона змінюється від бою до бою.',
+   'One chance each phase between breaths. Temper varies by encounter.',
+   'Jedna szansa na fazę pomiędzy oddechami. Usposobienie zależy od walki.',
+   'Eine Chance pro Phase zwischen Atemstößen. Das Temperament wechselt von Kampf zu Kampf.'):
+   words('Враг изучает твои удары. Не повторяй один и тот же приём.','Ворог вивчає твої удари. Змінюй тактику.','Your enemy studies your attacks. Vary your moves.','Wróg bada twoje ataki. Zmieniaj taktykę.','Dein Gegner lernt deine Angriffe. Wechsle die Taktik.'))
+ }
  if(modern141()){
   put65(guide,'p',words(
    'Замах и дыхание опаснее без защиты. Щит снижает урон вдвое, укрытие ослабляет ответ на 60%.',
@@ -5215,6 +5373,8 @@ function prepare113(box){
   if(tactic113())put65(box,'p',tactic113())
   put65(box,'small',t('scale')+' ×'+(scales113()+Number(s.k>=680)))
  }
+ if(s.k===199||sky122.some(row=>row[0]===s.k+1))
+  put65(box,'small',words('Оберег открывает уязвимости зеркала.','Оберіг відкриває вразливі місця дзеркала.','A charm reveals the mirror’s weaknesses.','Amulet odkrywa słabości lustra.','Ein Amulett enthüllt die Schwächen des Spiegels.'))
  const kind=s.k%9
  put65(box,'p',words('Оберег против стихии','Оберіг проти стихії','Charm against','Amulet przeciw','Talisman gegen')+' «'+t('drKind'+kind)+'» · '+t(affinity113(kind)?'fire':'attack')+' +12')
 }
@@ -5459,6 +5619,7 @@ function strikeBase(magic,tech=false){
   if(gift78(1)&&!s.e.struck)power+=giftPower78(1)
   if(law78(1)&&magic&&s.e.style78!=null)power+=8
   power=power113(power,magic)
+  power+=wager151(magic,tech)?.bonus||0
   if(s.e.trial78&&s.e.crown78&&s.e.lastMagic===magic)power=Math.ceil(power*.6)
  }
  return Math.max(1,power)
@@ -5491,7 +5652,7 @@ function armored143(net){
  const edge=Math.ceil(.04*(105+3*s.k))
  return net>=edge?net:Math.max(1,Math.round(edge*edge/(2*edge-net)))
 }
-function counterRoll115(move,magic,tech,roll,turn=raceTurn125(magic),heavy=false){
+function counterRoll115(move,magic,tech,roll,turn=raceTurn125(magic),heavy=false,play=null){
  const rush=tech&&s.c===0
  let a=(s.e.b?10+Math.min(18,s.k)+Math.floor(s.k*.14):2+s.l+Math.floor(Math.max(0,foes.indexOf(s.e.type))*.7))+roll;
  if(starterFight169())a-=s.l<4?2:1
@@ -5520,6 +5681,7 @@ function counterRoll115(move,magic,tech,roll,turn=raceTurn125(magic),heavy=false
  if(turn.veil)a=Math.ceil(a/2)
  if(turn.ward)a=Math.max(1,a-2)
  a=counter140(a)
+ if(play&&a>0&&play.scale!==100)a=Math.max(1,Math.round(a*play.scale/100))
  if(s.e.b&&a>=s.h&&gift78(6)&&!s.e.rescue78){a=s.h-1;s.e.rescue78=true;s.e.savedHit=true}
  return a
 }
@@ -5527,10 +5689,12 @@ function hit(magic=false,tech=false){
  if(!s.e||s.dead||(tech&&(!artReady()||magic!==(s.c===1)))||(!tech&&magic&&!fireReady143()))return
  const turn=raceTurn125(magic)
  if(!live115())delete s.e.lastDose130
+ const play=wager151(magic,tech),base=strikeBase(magic,tech)
  const heavy=windup141(),dodge=tech&&s.c===2,stagger=step115(magic,tech)
  const move=s.e.b?dragonMove():null
  s.e.savedHit=false
- const first140=!s.e.struck,base=strikeBase(magic,tech)
+ const first140=!s.e.struck
+ record151(magic,tech,move,play)
  if(move)remember113(magic,tech,move)
  if(watchFoe130()){delete s.e.thread130;if(tech)s.e.art130=true}
  if(!s.e.struck)s.e.first16=magic||tech?'art':'attack';if(magic)s.e.usedMagic16=true;s.e.struck=true
@@ -5548,7 +5712,7 @@ function hit(magic=false,tech=false){
  if(s.c===2&&!magic&&s.e.shadowWait)s.e.shadowWait--
  }
  applyRaceHit125(turn)
-s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor)return pass113();if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;paperLocal121(t('dragon')+' №'+s.k+' · '+heroTitle122(),false);turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.identityPending129=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;finishCycle130();s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)||sky122.some(row=>row[0]===s.k)?'✦ '+heroTitle122():'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);for(const row of playable124)if(row.need===s.k)s.detail+=' · '+t('birth')+' — '+words(...row.names);news(27);s.squareNews.seen=true;victory113();chest140([0,1,2,3,4,5,6,7,8,9,10,11,14],true);const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if([10,30,50,70,100,150,200].includes(s.k))newPaths.push(t('estate')+' › '+t('domain113'));if(s.k===1)newPaths.push(t('forge')+' › '+t('engrave113'));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
+s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)return ringResult(true);if(s.e.mentor)return pass113();if(s.e.b){s.cityScore[s.zone]+=10;const hatch=s.beacons===4&&s.zone===4;trackLight('dragon');navGroup='city';const inheritance78=gift78(5)?Math.min(250,Math.floor(s.g/5)):0;s.k++;paperLocal121(t('dragon')+' №'+s.k+' · '+heroTitle122(),false);turn65();s.bless78=0;s.charter78=0;if(s.k===200)s.law78=2;pendingBirth75=true;s.identityPending129=true;s.study64=null;s.oldStep64=0;s.zone=0;s.place='square';s.l=1;s.x=0;s.w=0;s.a=0;ranks110();delete s.looka;delete s.lookw;s.p=0;s.m=3;s.g+=20+inheritance78;finishCycle130();s.h=max();s.msg='rebirth';s.detail=milestones.includes(s.k)||sky122.some(row=>row[0]===s.k)?'✦ '+heroTitle122():'';if(unlocks.includes(s.k))s.detail+=' · '+t('birth')+' — '+t(races[unlocks.indexOf(s.k)]);for(const row of playable124)if(row.need===s.k)s.detail+=' · '+t('birth')+' — '+words(...row.names);news(27);s.squareNews.seen=true;victory113();chest140([0,1,2,3,4,5,6,7,8,9,10,11,14],true);const newPaths=Object.keys(gate64).filter(k=>gate64[k]===s.k).map(unlockLabel64);if(inns64.slice(1).includes(s.k))newPaths.push(t('tavern')+' ×'+(inns64.indexOf(s.k)+1));if([10,30,50,70,100,150,200].includes(s.k))newPaths.push(t('estate')+' › '+t('domain113'));if(s.k===1)newPaths.push(t('forge')+' › '+t('engrave113'));if(newPaths.length)s.detail+='\n'+t('foundNew')+' · '+newPaths.join(' · ');s.detail+=' · +20 ⬡';if(legendArc151()?.start===s.k)s.detail+='\n✦ '+tales151(legends151[s.legacy151.id][0])+' · '+t('square');if(inheritance78)s.detail+=' · '+txt78('heir')+' +'+inheritance78+' ⬡';if(hatch)s.detail+="\n◆ "+t("story5")+" · "+t("crew")}else{
  if(!s.e.ambush)trackLight(s.e.deep?'dungeon':'forest');s.q++
  const tough=Math.max(0,foes.indexOf(s.e.type))
  let gg=amuBonus(0)+2*guildBonus(1)+standing()+Math.round((5+s.l*3+tough*3+(s.e.deep?12:0))*(1+.1*s.zone)*(1+.08*boost(1)))
@@ -5612,8 +5776,9 @@ s.e.h-=d;if(s.e.h<=0){if(keeper()>=0)return winGate(keeper());if(s.e.match)retur
  }
  if(activePet163()>=0&&s.beacons>=petGate[s.familiar]){const i=s.familiar,old=petLv(i);s.famXP[i]=Math.min(60,(s.famXP[i]||0)+(s.e.b?5:1));if(petLv(i)>old)s.detail+='\n'+(shortText(s['nick'+i],20)||t('pet'+i))+' · '+t('level')+' '+petLv(i)}
  s.e=null;s.guard=0;return}
- if(dodge||stagger){stop115(move,magic,stagger);return}
- const a=counterRoll115(move,magic,tech,Math.floor(Math.random()*4),turn,heavy)
+ if(dodge||stagger){stop115(move,magic,stagger);pay151(play);return}
+ const a=counterRoll115(move,magic,tech,Math.floor(Math.random()*4),turn,heavy,play)
+ pay151(play)
  if(power140('ice'))s.e.iced140=true
  s.h-=a;s.detail=`−${d} / −${a} HP`;if(goose140)s.detail+=' · '+name140(106)+' +'+goose140;revive140();if(s.h<=0){if(s.e.match)return ringResult(false);if(s.e.mentor||keeper()>=0){const keeperBefore=keeper();if(s.e.mentor)paperLocal121(en172('Наставник порадив повернутися з підручником.','The mentor recommends bringing a book.'),false);s.e=null;s.h=1;s.guard=0;s.msg=keeperBefore>=0?'gateLost':'lost';s.detail='';return}if(s.reprieve){s.reprieve=false;s.h=1;s.e.savedHit=true;return}
  paperLocal121(en172('Поромник привітав тебе як давнього знайомого.','The ferryman knows you by now.'),false);s.e=null;s.guard=0;s.lostPurse=Math.min(100,Math.floor(s.g/2));s.g-=s.lostPurse;s.h=0;s.dead=true;s.sp=0;s.msg='dead';s.detail=s.lostPurse?'−'+s.lostPurse+' ⬡':''}}
@@ -5702,9 +5867,10 @@ function takeReport60(h,q){
  const provisioned=q.supplied113===true&&q.mins>=30
  const gold=q.win?expeditionPay(q.mins,h.lv):0,xp=q.win?Math.max(1,Math.round(q.mins/5))+(provisioned?3:0):1
  s.g+=gold;gain57(h,xp);if(q.win)clanCredit(2)
+ const heroXP=q.win?pathEarn151(3,tripRate151(q.mins)):0
  if(q.win&&q.mins>=30)chest140([1,2,4,7,13])
  if(provisioned&&q.win){s.shards++;s.detail+=(s.detail?' · ':'')+t('dust')+' +1'}
- s.exReports.unshift({name:h.name,win:q.win,gold,xp});s.exReports=s.exReports.slice(0,20);h.trip=null
+ s.exReports.unshift({name:h.name,win:q.win,gold,xp,...(heroXP?{heroXP}:{})});s.exReports=s.exReports.slice(0,20);h.trip=null
  return gold
 }
 let log60=false,expanded60=-1
@@ -5763,7 +5929,7 @@ function expeditions(){
  // A single long dispatch needs fewer supplies than four separate half-hour trips.
  const cost=mins===120?2:1
  const supplied=mins>=30&&food113()>0
- add('🌲 '+mins+' '+t('minutes113')+' · −'+cost+' ⬡ → '+(supplied?100:Math.round(Math.min(.95,.75+h.lv*.025)*100))+'% · +'+expeditionPay(mins,h.lv)+' ⬡'+(supplied?' · '+t('provisions113')+' −1 · +3 XP · '+t('dust')+' +1':''),()=>{
+ add('🌲 '+mins+' '+t('minutes113')+' · −'+cost+' ⬡ → '+(supplied?100:Math.round(Math.min(.95,.75+h.lv*.025)*100))+'% · +'+expeditionPay(mins,h.lv)+' ⬡'+pathHint151(3,tripRate151(mins))+(supplied?' · '+t('provisions113')+' −1 · +3 XP · '+t('dust')+' +1':''),()=>{
  if(h.trip||onWagon(h)||h===companion57()||s.g<cost)return
  if(supplied){if(!food113())return;s.rations113--}
  expanded60=-1;s.g-=cost;h.trip={end:Date.now()+mins*60000,mins,roll:Math.random(),done:false}
@@ -5783,6 +5949,7 @@ function expeditions(){
  else{
  const q=h.trip
  add(words('Получить отчёт','Отримати звіт','Claim report','Odbierz raport','Bericht abholen'),()=>{
+ s.msg='reward';s.detail=q.win?'+'+expeditionPay(q.mins,h.lv)+' ⬡':h.name+' · '+t('escaped')
  takeReport60(h,q)
  },false,box,'report57'+slot)
  }
@@ -5820,7 +5987,7 @@ function expeditions(){
  title.textContent=words('Журнал походов','Журнал походів','Expedition log','Dziennik wypraw','Expeditionsbuch')+' · '+s.exReports.length+' · '+s.exReports[0].name+' +'+s.exReports[0].gold+' ⬡'
  archive.append(title);panel.append(archive)
  archive.ontoggle=()=>{if(archive.isConnected)log60=archive.open}
- for(const r of s.exReports.slice(0,20))line(r.name+' — '+(r.win?words('Нашёл клад и вернулся.','Знайшов скарб і повернувся.','Found treasure and returned.','Znalazł skarb.','Schatz gefunden.'):words('Убежал от голодного огра.','Утік від голодного огра.','Escaped a hungry ogre.','Uciekł przed głodnym ogrem.','Vor einem Oger geflohen.'))+' +'+r.gold+' '+t('gold')+' / +'+r.xp+' XP',archive)
+ for(const r of s.exReports.slice(0,20))line(r.name+' — '+(r.win?words('Нашёл клад и вернулся.','Знайшов скарб і повернувся.','Found treasure and returned.','Znalazł skarb.','Schatz gefunden.'):words('Убежал от голодного огра.','Утік від голодного огра.','Escaped a hungry ogre.','Uciekł przed głodnym ogrem.','Vor einem Oger geflohen.'))+' +'+r.gold+' '+t('gold')+' / +'+r.xp+' XP'+(r.heroXP?' · '+t('hero')+' +'+safeCount(r.heroXP)+' XP':''),archive)
 
 }
 let partyEpoch=0
@@ -7277,7 +7444,7 @@ function advanceJob(k){
  if(++a.n<jobGoal(k)){s.detail+='\n'+pname(a.id)+' · '+jobText(a.id,a.n);return}
  if(k===2)s.p++;else s.g+=k===1?8:16
  s.detail+='\n✓ '+pname(a.id)+' · '+jobPrize(k)
- remember15(a.id,'job');s.favorDone=s.day;delete s.favor;learning64(4)
+ remember15(a.id,'job');s.favorDone=s.day;delete s.favor;learning64(4);pathEarn151(5)
 }
 function jobLink(){
  const a=activeJob()
@@ -7822,6 +7989,7 @@ function finishDen(){
  return
  }
  if(!inDen()||s.e.den!==denIndex())return
+ pathEarn151(0,s.e.den%3===2?28:12)
  const z=s.zone
  if(++s.halls[z]<3){s.detail+='\n'+t('vault'+z)+' · '+t('roomNum')+' '+s.halls[z]+'/3 ✓';return}
  s.halls[z]=0
@@ -7838,7 +8006,7 @@ function vaultButton(){
  const el=actions.lastChild
  if(el.disabled)return
  el.className='wide denBtn'
- el.innerHTML=(art?'<i class="vaultArt" aria-hidden="true"></i>':'')+'<span><b>'+t('vault'+s.zone)+'</b><small>'+t('dungeon')+' · '+(room===2?t('denBoss'):t('roomNum'))+' '+(room+1)+'/3 · '+t('den'+id)+'</small></span>'
+ el.innerHTML=(art?'<i class="vaultArt" aria-hidden="true"></i>':'')+'<span><b>'+t('vault'+s.zone)+'</b><small>'+t('dungeon')+' · '+(room===2?t('denBoss'):t('roomNum'))+' '+(room+1)+'/3 · '+t('den'+id)+pathHint151(0,room===2?28:12)+'</small></span>'
 }
 
 function takeLoot(type,deep){
@@ -8539,6 +8707,7 @@ function saga(){
   if(!Array.from(actions.children).includes(entry)||$('tabletop').open)return
   start15()
  }
+ bulletin151(actions)
  journal16()
  group119(story119,'story')
  const n=s.beacons,here=n===s.zone
@@ -8807,6 +8976,7 @@ function guildJob117(i){
   s.guildPaid117=s.day;s.guildResult117=gold;delete s.order117
   if(gold<0){s.detail=u('Варта затримала до завтра','Caught until tomorrow');return}
   s.g+=gold;if(gold>0)s.clubXP[i]=Math.min(40,s.clubXP[i]+2);s.detail=title+' +'+gold+' ⬡'
+  if(gold>0)pathEarn151(5)
  }
  if(i===0&&job.wins<2){line(title,safeCount(job.wins)+'/2 · '+t('forest')+' · +'+(pay+5)+' ⬡');return}
  if(i===2){
@@ -8872,18 +9042,19 @@ function ringResult(won){
  s.ringWins++;s.g+=12;s.detail='+12 ⬡ · +3 '+t('cityRep')
  if(s.ringWins===3)s.detail+='\n'+t('foundNew')+' · '+t('cup')
  }
+ pathEarn151(1,cup?40:28)
 }
 function ringPage(){
  line(t('ringWins'),s.ringWins)
  if(s.ringUsed<3&&reached64(gate64.ring)){
  actions.insertAdjacentHTML('beforeend','<small class="wide">'+t('ringHelp')+'</small>')
- b('spar',()=>enterRing(false),false,' · '+(3-s.ringUsed)+'/3')
+ b('spar',()=>enterRing(false),false,' · '+(3-s.ringUsed)+'/3'+pathHint151(1))
  }
  if(s.cups)line(t('champ'),s.cups)
  if(s.ringWins>=3&&!s.cupDone){
  actions.insertAdjacentHTML('beforeend',heading('cup')+'<small class="wide">'+t('cupHelp')+'</small>')
  line(t('reward'),'75 ⬡ · 3 '+t('dust'))
- b('cup',()=>enterRing(true),false,' · '+(s.rounds+1)+'/3')
+ b('cup',()=>enterRing(true),false,' · '+(s.rounds+1)+'/3'+pathHint151(1,40))
  }else if(s.ringUsed>=3)actions.insertAdjacentHTML('beforeend','<p>'+t('nextSun')+'</p>')
  if(canHeal()||s.m<3&&s.g>=5)row('tavern',restLabel67())
 }
@@ -10889,7 +11060,98 @@ function ranks110(){
  if(!s.e&&['banking','fair'].includes(s.place)&&!access64(s.place)){s.place='square';s.room=''}
  if(s.room==='innOffice'&&!s.tav||['land','mine132'].includes(s.room)&&!s.property)s.room=''
 }
+// A calling lasts for one dragon hunt. No attribute of an old save is required.
+// Pairs in the ledger: vault / arena, hunt / crew, craft / contract.
+const pathRates151=[12,28,20,4,16,40]
+const pathLimits151=[56,84,54,60,60,64]
+function pathChoice151(){
+ const p=s.calling151
+ return p?.life===s.k&&Number.isInteger(p.id)&&p.id>=0&&p.id<3?p.id:-1
+}
+function pathEligible151(){return s.k>0||s.l>=4}
+function pathActive151(){return s.k>0||pathChoice151()>=0}
+function pathAmount151(i,percent){
+ return Math.ceil(need()*percent*(pathChoice151()===(i>>1)?1.5:1)/100)
+}
+function pathUsed151(i){
+ const a=s.study151
+ if(a?.life===s.k&&a.level===s.l&&Array.isArray(a.earned))return safeCount(a.earned[i])
+ return 0
+}
+function pathXP151(i,rate=pathRates151[i]){
+ if(s.l>=15||!pathActive151()||ready())return 0
+ const remain=pathAmount151(i,pathLimits151[i])-pathUsed151(i)
+ return Math.max(0,Math.min(need()-s.x,remain,pathAmount151(i,rate)))
+}
+// Story actions have their own claim guards. Only award the XP actually
+// missing; preserve extra XP already banked toward a combined mentor trial.
+function gameplayXP151(amount,kind){
+ if(s.dead||s.l>=15||!Number.isSafeInteger(amount)||amount<1||!Number.isSafeInteger(s.x)||s.x<0)return 0
+ const gain=Math.min(need()-s.x,amount)
+ if(gain<=0)return 0
+ s.x+=gain
+ s.detail=(s.detail||'')+(s.detail?' · ':'')+t('hero')+' +'+gain+' XP'
+ return gain
+}
+function pathEarn151(i,rate){
+ const n=gameplayXP151(pathXP151(i,rate),i)
+ if(!n)return 0
+ if(s.study151?.life!==s.k||s.study151.level!==s.l||!Array.isArray(s.study151.earned))
+  s.study151={life:s.k,level:s.l,earned:[0,0,0,0,0,0]}
+ s.study151.earned[i]=pathUsed151(i)+n
+ const id=pathChoice151()
+ if(id===(i>>1)&&s.callingDay151!==s.day&&(id!==1||s.tickets<ticketCap())){
+  s.callingDay151=s.day
+  s[['p','tickets','shards'][id]]++
+  s.detail+=' · '+t(['potion','ticket','dust'][id])+' +1'
+ }
+ return n
+}
+function pathHint151(i,rate){
+ const n=pathXP151(i,rate)
+ return n?' · '+t('hero')+' +'+n+' XP':''
+}
+function tripRate151(mins){return mins===120?40:mins===30?18:4}
+function calling151(){
+ if(!pathEligible151()||s.l>=15&&pathChoice151()<0)return
+ const active=pathChoice151(),life=s.k
+ const title=words('Специализация','Спеціалізація','Specialization','Specjalizacja','Spezialisierung')
+ const names=[words('Страж','Вартовий','Warden','Strażnik','Wächter'),
+  words('Следопыт','Слідопит','Tracker','Tropiciel','Spurenleser'),
+  words('Мастер','Майстер','Artisan','Rzemieślnik','Handwerker')]
+ const sources=[t('dungeon'),t('ring'),t('hunt'),words('Походы отряда','Походи загону','Expeditions','Wyprawy','Expeditionen'),
+  words('Кузница и ремёсла','Кузня й ремесла','Forge and crafts','Kuźnia i rzemiosło','Schmiede und Handwerk'),
+  words('Поручения и гильдии','Доручення й гільдії','Errands and guilds','Zlecenia i gildie','Aufträge und Gilden')]
+ const summary=active<0?words('Выбрать','Обрати','Choose','Wybierz','Wählen'):names[active]
+ const box=barnGroup('calling151',title+' · '+summary)
+ const duration=words('До победы над драконом','До перемоги над драконом','Until your next dragon kill','Do pokonania smoka','Bis zum nächsten Drachensieg')
+ const text=words('Два занятия дают на 50% больше опыта герою. Первая такая награда за игровой день даёт припасы, если есть место.',
+  'Два заняття дають герою на 50% більше досвіду. Перша така нагорода за ігровий день дає ще й припаси, якщо є місце.',
+  'Two activities grant 50% more hero XP. The first such reward each game day adds supplies if there is room.',
+  'Dwa zajęcia dają o 50% więcej PD bohatera. Pierwsza taka nagroda każdego dnia gry daje zapasy, jeśli jest miejsce.',
+  'Zwei Tätigkeiten geben 50% mehr Helden-EP. Die erste solche Belohnung pro Spieltag gibt Vorräte, falls Platz ist.')
+ put65(box,'p',s.l>=15?t('level')+' 15 · MAX':text)
+ if(s.l>=15)return
+ for(let id=0;id<3;id++){
+  if(active>=0&&active!==id)continue
+  const label=names[id]+' · '+sources[2*id]+' / '+sources[2*id+1]+' · '+t(['potion','ticket','dust'][id])+' +1'
+  if(active<0&&id===0&&!access64('ring')){put65(box,'p',names[id]+' · '+rank64(2));continue}
+  if(active>=0)put65(box,'p',label+(s.callingDay151===s.day?' ✓':''))
+  else option78(box,'calling151_'+life+'_'+id,label,()=>{
+   if(s.k!==life||s.place!=='hero'||s.l>=15||!pathEligible151()||pathChoice151()>=0)return
+   if(!window.confirm(label+'\n'+duration))return
+   s.calling151={life,id}
+   s.msg='reward';s.detail=title+' · '+names[id]
+  })
+ }
+ put65(box,'small',duration)
+ if(!pathActive151())return
+ put65(box,'p',t('level')+' '+s.l+' · '+s.x+' / '+need()+' XP'+(ready()?' · '+t('ready'):''))
+ put65(box,'small',words('Дополнительный опыт за уровень','Додатковий досвід за рівень','Bonus XP per level','Dodatkowe PD na poziom','Bonus-EP pro Stufe'))
+ sources.forEach((name,i)=>put65(box,'div',name+' · '+pathUsed151(i)+' / '+pathAmount151(i,pathLimits151[i])+' XP'))
+}
 function learning64(bit){
+ if(pathChoice151()>=0)return
  if(s.k||s.l<4||s.l>=15||ready())return
  if(s.study64?.level!==s.l)s.study64={level:s.l,bits:0}
  if(s.study64.bits&bit)return
@@ -10939,7 +11201,194 @@ s.districts64=Array.from({length:5},(_,z)=>{
  return {work:old?.work===true,hunt:old?.hunt===true,win:old?.win===true,site:[1,2].includes(old?.site)?old.site:0}
 })
 const site64=()=>s.districts64[s.zone]?.site||0
+// One crisis across the five cities per game day. Once accepted, the
+// commission travels with this hero and does not expire during a break.
+function tales151(row){
+ const parts=row.split('|')
+ return parts.length===5?words(...parts):parts[+L.value===1?0:1]
+}
+const crises151=[
+ ['Стеклянная лихорадка|Скляна гарячка|Glass fever|Szklana gorączka|Glasfieber','В лазарете осталась одна печь. Кого лечить первым?|У лазареті лишилася одна піч. Кого лікувати першим?|Only one stove still burns at the infirmary. Who gets treated first?|W lazarecie został tylko jeden piec. Kogo leczyć najpierw?|Im Lazarett brennt nur noch ein Ofen. Wer wird zuerst behandelt?',
+  'Сварить лекарство для предместья|Зварити ліки для передмістя|Brew medicine for the outskirts|Uwarzyć lekarstwo dla przedmieść|Arznei für die Vorstadt brauen','Расчистить путь лекарям стражи|Розчистити дорогу для лікарів варти|Clear a path for the guard medics|Utorować drogę medykom straży|Den Heilern der Wache den Weg bahnen',
+  'В предместье снова слышны детские голоса.|У передмісті знову чути дитячі голоси.|Children are playing outside again.|Na przedmieściach znów słychać głosy dzieci.|In der Vorstadt hört man wieder Kinderstimmen.','Целители патрулируют дорогу. У ворот досматривают каждую повозку.|Цілителі патрулюють шлях. На брамі перевіряють кожен віз.|Healers patrol the road. Every cart is searched at the gate.|Uzdrowiciele patrolują trakt. Przy bramie sprawdzają każdy wóz.|Heiler patrouillieren auf der Straße. Am Tor wird jeder Wagen durchsucht.',0,2],
+ ['Хлебный бунт|Хлібний бунт|Bread riots|Bunt o chleb|Brotaufstand','Горожане сломали замок на амбаре. Стража ждёт приказа.|Містяни зламали замок на коморі. Варта чекає наказу.|The granary lock is broken. The watch awaits your orders.|Mieszczanie wyłamali zamek w spichlerzu. Straż czeka na rozkaz.|Die Bürger haben den Kornspeicher aufgebrochen. Die Wache wartet auf Befehle.',
+  'Накормить толпу на площади|Нагодувати площу|Feed the crowd|Nakarmić tłum na rynku|Die Menge auf dem Marktplatz speisen','Выковать засовы для амбаров|Викувати засуви для комор|Forge locks for the grain stores|Wykuć zasuwy do spichlerzy|Riegel für die Kornspeicher schmieden',
+  'Пекари выбрали старосту. Муку делят поровну.|Пекарі обрали свою старосту. Борошно ділять порівну.|The bakers elected an elder. Flour is shared equally.|Piekarze wybrali starszą cechu. Mąkę dzielą po równo.|Die Bäcker haben eine Zunftmeisterin gewählt. Das Mehl wird gleichmäßig verteilt.','Зерна хватит до жатвы. Бунтовщики покинули город.|Запасів вистачить до жнив. Бунтівники покинули місто.|The grain will last till harvest. The rebels left town.|Zboża wystarczy do żniw. Buntownicy opuścili miasto.|Das Korn reicht bis zur Ernte. Die Aufständischen haben die Stadt verlassen.',1,0],
+ ['Вторжение из тумана|Вторгнення з туману|Raiders in the mist|Najazd z mgły|Angriff aus dem Nebel','Беженцы застряли на переправе. За ними уже видны факелы.|На переправі застрягли втікачі. За ними вже видно смолоскипи.|Refugees are trapped at the ford. Torches are closing in.|Uchodźcy utknęli na przeprawie. Za nimi widać już pochodnie.|Flüchtlinge sitzen an der Furt fest. Hinter ihnen sind schon Fackeln zu sehen.',
+  'Прикрыть отступление семей|Прикрити відступ родин|Cover the families’ retreat|Osłonić odwrót rodzin|Den Rückzug der Familien decken','Добыть припасы для заставы|Добути припаси для застави|Hunt for the outpost|Zdobyć zapasy dla strażnicy|Vorräte für den Außenposten beschaffen',
+  'Семьи добрались до города. На месте заставы теперь приют.|Родини дісталися міста. Замість застави тут тепер притулок.|Families reached safety. The outpost is now a shelter.|Rodziny dotarły do miasta. W strażnicy jest teraz schronisko.|Die Familien haben die Stadt erreicht. Der Außenposten dient nun als Zuflucht.','Стража удержала переправу. Беженцы пошли горной тропой.|Варта втримала переправу. Біженці пішли гірською стежкою.|The outpost held. The refugees took the mountain path.|Straż utrzymała przeprawę. Uchodźcy ruszyli górską ścieżką.|Die Wache hat die Furt gehalten. Die Flüchtlinge nahmen den Bergpfad.',2,1],
+ ['Пустующее кресло|Порожнє крісло|The vacant seat|Pusty fotel|Der leere Stuhl','Наместник исчез ночью. Цехи и капитан стражи выбирают преемника.|Намісник зник уночі. Цехи й капітан варти обирають наступника.|The governor vanished at night. The guilds and the captain both claim the seat.|Namiestnik zniknął w nocy. Cechy i kapitan straży wybierają następcę.|Der Statthalter verschwand in der Nacht. Die Zünfte und der Hauptmann der Wache suchen einen Nachfolger.',
+  'Восстановить печать цехов|Відновити печатку цехів|Restore the guild seal|Odnowić pieczęć cechów|Das Zunftsiegel erneuern','Защитить посланцев капитана|Захистити посланців капітана|Defend the captain’s envoys|Obronić posłańców kapitana|Die Boten des Hauptmanns schützen',
+  'Городом правит выборный совет. Открылась бесплатная лечебница.|Містом керує виборна рада. Відчинилася безкоштовна лікарня.|An elected council opened a free infirmary.|Miastem rządzi wybrana przez mieszkańców rada. Otwarto bezpłatną lecznicę.|Ein gewählter Rat regiert die Stadt. Ein neues Spital behandelt alle kostenlos.','Капитан принял власть. На закате ворота запирают.|Капітан прийняв булаву. Після заходу сонця брама зачинена.|The captain took office. The gates close at dusk.|Kapitan objął władzę. O zmierzchu bramy są zamykane.|Der Hauptmann hat das Amt übernommen. Bei Sonnenuntergang schließen die Tore.',0,2],
+ ['Чёрная вода|Чорна вода|Black water|Czarna woda|Schwarzes Wasser','Паводок сносит старый мост. В городе спорят, что спасать.|Повінь зносить старий міст. У місті сперечаються, що рятувати.|Floodwater is sweeping away the old bridge. The town must choose what to save.|Powódź porywa stary most. W mieście trwa spór o to, co ratować.|Das Hochwasser reißt die alte Brücke fort. Die Stadt streitet darüber, was gerettet werden soll.',
+  'Собрать еду для лодочников|Зібрати харчі для човнярів|Find food for the boatmen|Zebrać żywność dla przewoźników|Proviant für die Bootsleute sammeln','Выковать скобы для моста|Викувати скоби для мосту|Forge braces for the bridge|Wykuć klamry do mostu|Klammern für die Brücke schmieden',
+  'Лодочники спасли людей и открыли переправу.|Човнярі врятували людей і відкрили пором.|The boatmen saved the families and opened a ferry.|Przewoźnicy uratowali ludzi i uruchomili prom.|Die Bootsleute haben die Menschen gerettet und eine Fähre eingerichtet.','Мост устоял. Речной квартал придётся отстроить заново.|Міст витримав. Річковий квартал доведеться відбудувати.|The bridge held. The riverside district must be rebuilt.|Most wytrzymał. Dzielnicę nad rzeką trzeba odbudować.|Die Brücke hielt stand. Das Viertel am Fluss muss wieder aufgebaut werden.',1,0]
+]
+// Each discovery has two different promises. Completing a promise leaves
+// a permanent keepsake; duplicates are excluded from the current deck.
+const legends151=[
+ ['Маяк на дне озера|Маяк під озером|The drowned beacon|Latarnia na dnie jeziora|Das versunkene Leuchtfeuer','Из глубины бьёт луч. В стекле фонаря заточён последний лодочник.|З глибини б’є промінь. У склі ліхтаря замкнений останній човняр.|A beam rises from the lake. Its last ferryman is trapped inside the lantern.|Z głębin bije promień światła. W szkle latarni uwięziony jest ostatni przewoźnik.|Ein Lichtstrahl steigt aus der Tiefe. Im Glas der Laterne ist der letzte Fährmann gefangen.',
+ 'Разорвать цепь|Розкувати ланцюг|Break the chain|Zerwać łańcuch|Die Kette sprengen','Сберечь огонь для кораблей|Зберегти вогонь для кораблів|Keep the beacon lit|Zachować światło dla statków|Das Feuer für die Schiffe bewahren',
+ 'Лодочник вернулся к дочери. В порту колокол оплакивает угасший огонь.|Човняр повернувся до доньки. У порту дзвонять за загубленим вогнем.|The ferryman found his daughter. The harbour bell mourns the light.|Przewoźnik wrócił do córki. W porcie dzwon opłakuje zgasłe światło.|Der Fährmann ist bei seiner Tochter. Die Hafenglocke trauert um das erloschene Licht.','Корабли вернулись. Ночью под водой скрипит весло.|Кораблі повернулися. Вночі під водою скрипить весло.|The ships came home. One oar still creaks beneath the waves.|Statki wróciły. Nocą pod wodą skrzypi wiosło.|Die Schiffe sind zurück. Nachts knarrt unter Wasser ein Ruder.',0,2,'Стёклышко маяка|Скельце маяка|Beacon glass|Szkiełko z latarni|Leuchtturmglas'],
+ ['Олень с ключами|Олень із ключами|The stag of keys|Jeleń z kluczami|Der Hirsch mit den Schlüsseln','В рогах оленя звенят ключи от темницы. Среди узников есть и твой враг.|Між рогами оленя дзвенять ключі від темниці. Серед в’язнів є і твій ворог.|The stag carries the prison keys. Your enemy is among the prisoners.|W porożu jelenia dzwonią klucze do lochu. Wśród więźniów jest twój wróg.|Im Geweih des Hirsches klirren die Kerkerschlüssel. Auch dein Feind ist unter den Gefangenen.',
+ 'Освободить всех|Звільнити всіх|Release them all|Uwolnić wszystkich|Alle befreien','Вернуть ключи судье|Повернути ключі судді|Return the keys to the judge|Oddać klucze sędziemu|Dem Richter die Schlüssel zurückgeben',
+ 'Враг первым пришёл тебе на помощь.|Ворог першим прийшов тобі на допомогу.|Your old enemy was first to offer help.|Twój wróg jako pierwszy ruszył ci na pomoc.|Dein Feind kam dir als Erster zu Hilfe.','Судья отпустил невиновных. Олень больше не подходит к городу.|Суддя відпустив невинних. Олень більше не підходить до міста.|The innocent went free. The stag no longer visits the town.|Sędzia uwolnił niewinnych. Jeleń już nie zbliża się do miasta.|Der Richter ließ die Unschuldigen frei. Der Hirsch meidet seitdem die Stadt.',2,1,'Серебряный ключ|Срібний ключ|Silver key|Srebrny klucz|Silberschlüssel'],
+ ['Письмо из будущего|Лист із майбутнього|A letter from tomorrow|List z przyszłości|Ein Brief aus der Zukunft','В письме твоим почерком написано, где завтра обрушится шахта.|У листі твоїм почерком написано, де завтра завалиться шахта.|A warning in your own hand names the mine that will collapse tomorrow.|List napisany twoją ręką wskazuje, gdzie jutro zawali się kopalnia.|Ein Brief in deiner Handschrift verrät, wo morgen die Mine einstürzt.',
+ 'Предупредить шахтёров|Попередити копачів|Warn the miners|Ostrzec górników|Die Bergleute warnen','Тайком укрепить опоры|Зміцнити опори потай|Brace the tunnels in secret|Potajemnie wzmocnić podpory|Heimlich die Stützen verstärken',
+ 'Смена не спустилась в шахту. Чернила на письме исчезли.|Зміна не спустилася в шахту. Чорнило на листі зникло.|The miners stayed above ground. The ink faded.|Górnicy nie zjechali pod ziemię. Atrament na liście zniknął.|Die Bergleute blieben über Tage. Die Tinte auf dem Brief verschwand.','Опоры выдержали. В письме появилась подпись незнакомца.|Опори встояли. У листі з’явився підпис незнайомця.|The supports held. A stranger signed the letter.|Podpory wytrzymały. Na liście pojawił się podpis nieznajomego.|Die Stützen hielten. Auf dem Brief erschien die Unterschrift eines Fremden.',1,0,'Перо летописца|Перо літописця|Chronicler’s quill|Pióro kronikarza|Feder des Chronisten'],
+ ['Пепел на снегу|Попіл на снігу|Ash on the snow|Popiół na śniegu|Asche im Schnee','В вымершей деревне среди обгоревших колыбелей спит дракончик.|У вимерлому селі драконеня спить серед обгорілих колисок.|A hatchling sleeps among burnt cradles in a deserted village.|W wymarłej wiosce wśród zwęglonych kołysek śpi mały smok.|In einem verlassenen Dorf schläft ein Drachenjunges zwischen verkohlten Wiegen.',
+ 'Накормить дракончика|Нагодувати драконеня|Feed the hatchling|Nakarmić małego smoka|Das Drachenjunge füttern','Отвести к хранителям|Відвести до хранителів|Escort it to the wardens|Zaprowadzić do strażników|Zu den Hütern bringen',
+ 'Каждую весну на пепелище появляется тёплое гнездо.|Щовесни на згарищі з’являється тепле гніздо.|Each spring a warm nest appears among the ashes.|Każdej wiosny na zgliszczach pojawia się ciepłe gniazdo.|Jedes Frühjahr erscheint in der Asche ein warmes Nest.','На сторожевой башне впервые зажглись два огня.|На сторожовій вежі вперше запалали два вогні.|Two fires now burn atop the watchtower.|Na wieży strażniczej po raz pierwszy zapłonęły dwa ognie.|Auf dem Wachturm brennen zum ersten Mal zwei Feuer.',1,2,'Тёплая чешуйка|Тепла луска|Warm scale|Ciepła łuska|Warme Schuppe'],
+ ['Дождь из монет|Монетний дощ|Rain of coins|Deszcz monet|Münzregen','После грозы с неба падают монеты с именами живых людей.|Після грози з неба падають монети з іменами живих людей.|Coins bearing the names of living people fall after a storm.|Po burzy z nieba spadają monety z imionami żyjących ludzi.|Nach einem Gewitter fallen Münzen mit den Namen lebender Menschen vom Himmel.',
+ 'Переплавить монеты в колокол|Переплавити на дзвін|Cast a bell|Odlać dzwon z monet|Eine Glocke aus den Münzen gießen','Охранять казну|Охороняти скарбницю|Guard the treasury|Strzec skarbca|Die Schatzkammer bewachen',
+ 'При звоне колокола исчезают долговые расписки.|Від звуку дзвона зникають боргові розписки.|Debt notes fade when the bell tolls.|Gdy bije dzwon, znikają skrypty dłużne.|Wenn die Glocke läutet, verschwinden die Schuldscheine.','Казначей запер монеты. Каждая по-прежнему шепчет имя.|Скарбник замкнув монети. Кожна досі шепоче ім’я.|The coins are sealed away. Each still whispers a name.|Skarbnik zamknął monety pod kluczem. Każda wciąż szepcze imię.|Der Schatzmeister hat die Münzen weggeschlossen. Jede flüstert noch immer einen Namen.',0,2,'Звонкая монета|Дзвінка монета|Singing coin|Dźwięczna moneta|Klingende Münze'],
+ ['Поход теней|Похід тіней|March of shadows|Marsz cieni|Marsch der Schatten','Пропавший отряд вернулся в облике теней. Воины просят последнего приказа.|Зникла чота повернулася без тіл. Вояки просять останнього наказу.|A missing patrol returned as shadows. They ask for one last order.|Zaginiony oddział powrócił pod postacią cieni. Żołnierze proszą o ostatni rozkaz.|Die vermisste Patrouille ist als Schatten zurückgekehrt. Die Soldaten bitten um einen letzten Befehl.',
+ 'Проводить их домой|Провести їх додому|Guide them home|Odprowadzić ich do domu|Sie nach Hause geleiten','Выковать новый штандарт|Відкувати новий штандарт|Forge a new standard|Wykuć nowy sztandar|Eine neue Standarte schmieden',
+ 'На порогах остались только мокрые следы.|На порогах лишилися тільки мокрі сліди.|Only wet footprints remain at their doorsteps.|Na progach zostały tylko mokre ślady stóp.|Auf den Türschwellen blieben nur nasse Fußspuren zurück.','С тех пор в полночь знамя поднимается само.|Відтоді опівночі прапор здіймається сам.|The banner rises by itself at midnight.|Od tamtej pory o północy sztandar wznosi się sam.|Seither hisst sich das Banner um Mitternacht von selbst.',2,0,'Лента стражи|Стрічка варти|Watch ribbon|Wstęga straży|Band der Stadtwache']
+]
+function incident151(day){
+ const n=Math.floor(day/5)
+ return {id:(day+2*n)%5,z:(day*3+Math.floor(n/5))%5,start:day,side:-1,n:0}
+}
+function validArc151(a,list){
+ return a&&Number.isSafeInteger(a.start)&&a.start>=0&&Number.isInteger(a.id)&&!!list[a.id]&&
+  Number.isInteger(a.z)&&a.z>=0&&a.z<5&&[-1,0,1].includes(a.side)&&Number.isInteger(a.n)&&a.n>=0&&a.n<=3
+}
+function civic151(){
+ const a=s.civic151
+ if(validArc151(a,crises151)&&a.start<=s.day&&a.side>=0&&(a.n<3||a.start===s.day))return a
+ return incident151(s.day)
+}
+const trust151=()=>Number.isInteger(s.trust151)?Math.max(-9,Math.min(9,s.trust151)):0
+const ruler151=z=>[1,2].includes(s.councils151?.[z])?s.councils151[z]:0
+const cause151=i=>tales151(i?'Гарнизон|Гарнізон|Garrison|Garnizon|Garnison':'Ратуша|Ратуша|Town hall|Ratusz|Rathaus')
+const duty151=n=>[t('work'),t('hunt'),tales151('Победа в лесу или подземелье|Перемога в лісі або підземеллі|Forest or dungeon victory|Wygrana w lesie lub lochu|Sieg im Wald oder Verlies')][n]
+function policy151(z){
+ const boss=ruler151(z),a=s.civic151
+ const strife=validArc151(a,crises151)&&a.z===z&&a.side>=0&&a.n<3&&a.start===s.day
+ const trust=trust151()
+ return {price:(strife&&a.id===0?2:0)-(boss===1?(trust>=3?3:2):0),
+  w:(strife&&[1,4].includes(a.id)?3:0)+(boss===1?2:0),
+  xp:(strife&&[2,3].includes(a.id)?4:0)+(boss===2?(trust<=-3?7:5):0)}
+}
+function legendArc151(){
+ const r=s.legacy151
+ return validArc151(r,legends151)&&r.start<=s.k?r:null
+}
+function discover151(){
+ const old=legendArc151()
+ if(old&&old.n<3)return
+ if(!Number.isSafeInteger(s.nextTale151)){
+  s.nextTale151=s.k+randomInt(7)
+ }
+ if(s.k<s.nextTale151)return
+ const deck=legends151.map((_,i)=>i).filter(i=>!(safeCount(s.discovered151)&(1<<i)))
+ if(!deck.length){s.discovered151=0;deck.push(...legends151.map((_,i)=>i).filter(i=>i!==old?.id))}
+ const id=deck[randomInt(deck.length)]
+ s.discovered151=(safeCount(s.discovered151)&63)|(1<<id)
+ s.legacy151={id,z:[2,0,3,4,1,3][id],start:s.k,side:-1,n:0}
+ delete s.nextTale151
+ paperLocal121('✦ '+tales151(legends151[id][0])+' · '+t('square'),false)
+}
+function pathOf151(a,list){return list[a.id][6+a.side]}
+function progress151(task){
+ for(const [rare,list,a] of [[false,crises151,s.civic151],[true,legends151,legendArc151()]]){
+  if(!validArc151(a,list)||a.side<0||a.n>=2||pathOf151(a,list)!==task)continue
+  a.n++
+  s.detail+='\n'+(rare?'✦ ':'◆ ')+tales151(list[a.id][0])+' · '+a.n+'/2'+(a.n===2?' → '+(rare&&s.zone!==a.z?cityTitle121(a.z)+' · ':'')+t('square'):'')
+ }
+}
+function resolve151(rare,a,side){
+ if(s.dead||s.e||s.room||!['square','tasks'].includes(s.place)||![0,1].includes(side))return
+ const list=rare?legends151:crises151,current=rare?legendArc151():civic151()
+ if(!current||current.start!==a.start||current.id!==a.id||current.n!==a.n||current.side!==a.side)return
+ const row=list[a.id]
+ if(a.side===-1){
+  const job={...a,side,n:0}
+  if(rare)s.legacy151=job
+  else s.civic151=job
+  s.msg='reward';s.detail=tales151(row[2+side])+' · '+duty151(row[6+side])+' 0/2'
+  return
+ }
+ if(a.n!==2||side!==a.side||rare&&s.zone!==a.z)return
+ const rep=trust151(),delta=rare?2:1
+ s.trust151=Math.max(-9,Math.min(9,rep+(side?-delta:delta)))
+ if(rare){
+  s.legacy151={...a,n:3};s.nextTale151=s.k+23+randomInt(18)
+  s.treasures151=(safeCount(s.treasures151)&63)|(1<<a.id)
+  if(side)s.shards+=3
+  else s.p+=3
+ }else{
+  const council=Array.from({length:5},(_,i)=>ruler151(i))
+  council[a.z]=1+side;s.councils151=council
+  s.civic151={...a,start:s.day,n:3}
+  const city=s.cities66[a.z]
+  if(!side)city.pop=Math.min(5,city.pop+1)
+  s.cityScore[a.z]+=side?6:3
+ }
+ const gold=rare?125:35
+ s.g+=gold;s.msg='reward'
+ const result=tales151(row[4+side])
+ s.detail=result+' · +'+gold+' ⬡'+(rare?' · +3 '+t(side?'dust':'potion'):'')
+ gameplayXP151(Math.ceil(need()*(rare ? .5 : .2)),'story')
+ paperLocal121(tales151(row[0])+' · '+result,false,a.z)
+}
+function bulletin151(host){
+ if((!s.k&&s.l<4)||s.room||s.dead||s.e)return
+ const council=civic151(),rare=legendArc151(),notable=rare&&rare.n<3
+ const fold=put65(host,'details','')
+ fold.className='wide bulletin151'
+ const head=put65(fold,'summary','')
+ const top=notable?rare:council
+ put65(head,'b',(notable?'✦ ':'◆ ')+tales151((notable?legends151:crises151)[top.id][0]))
+ put65(head,'span',(top.n===3?'✓ ':top.side<0?'':top.n+'/2 · ')+cityTitle121(top.z))
+ const rep=trust151(),repTitle=tales151('Репутация|Репутація|Reputation|Reputacja|Ruf')
+ const display=(a,rare)=>{
+  const row=(rare?legends151:crises151)[a.id],area=put65(fold,'section','')
+  const line=x=>put65(area,'p',x)
+  const label=(rare?'✦ '+tales151('Предание|Легенда|Legend|Legenda|Legende'):cityTitle121(a.z))+' · '+tales151(row[0])
+  put65(area,'b',label)
+  if(a.n===3){line(tales151(row[4+a.side]));if(rare)put65(area,'small','✦ '+tales151(row[8]));return}
+  const choices=a.side<0?[0,1]:[a.side]
+  line(tales151(row[1]))
+  const pay=rare?125:35
+  const xp=s.l<15?Math.max(0,Math.min(need()-s.x,Math.ceil(need()*(rare ? .5 : .2)))):0
+  put65(area,'small','+'+pay+' ⬡'+(xp?' · +'+xp+' XP':'')+' · '+tales151('Задание можно выполнить в любом городе|Завдання можна виконати в будь-якому місті|Complete the task in any city|Zadanie można wykonać w dowolnym mieście|Aufgabe in jeder Stadt möglich'))
+  if(rare)put65(area,'strong',tales151('За наградой|По нагороду|Return for the reward|Odbiór nagrody|Belohnung abholen')+' → '+cityTitle121(a.z))
+  for(const j of choices){
+   const duty=duty151(row[6+j]),prize=rare?'+3 '+t(j?'dust':'potion'):j?t('forest')+' +5 XP':t('buyPotion')+' −2 ⬡ · '+t('work')+' +2 ⬡'
+   const terms=cause151(j)+' +'+(rare?2:1)+' · '+prize
+   if(a.side!==-1&&a.n<2){
+    put65(area,'strong',tales151(row[2+j])+' · '+duty+' '+a.n+'/2')
+    put65(area,'small',terms)
+    if(!rare&&a.start===s.day)line(tales151('Сегодня во время кризиса|Сьогодні під час кризи|During the crisis today|Dziś podczas kryzysu|Heute während der Krise')+' · '+[t('buyPotion')+' +2 ⬡',t('work')+' +3 ⬡',t('forest')+' +4 XP',t('forest')+' +4 XP',t('work')+' +3 ⬡'][a.id]+' · '+cityTitle121(a.z))
+    continue
+   }
+   if(rare&&a.n===2&&s.zone!==a.z){
+    put65(area,'strong','✓ '+duty+' 2/2 · '+t('travel')+' → '+cityTitle121(a.z));continue
+   }
+   const code='accord151_'+Number(rare)+'_'+a.start+'_'+a.id+'_'+a.n+'_'+j
+   const el=option78(area,code,'',()=>{
+    const today=s.day;clock()
+    if(s.day===today)resolve151(rare,a,j)
+   })
+   put65(el,'b',a.n===2?tales151('Забрать награду|Забрати нагороду|Claim reward|Odbierz nagrodę|Belohnung abholen'):tales151(row[2+j]))
+   put65(el,'small',(a.n===2?'':duty+' ×2 · ')+terms)
+  }
+ }
+ if(notable)display(rare,true)
+ display(council,false)
+ const bottom=put65(fold,'section','')
+ put65(bottom,'b',repTitle+' · '+(rep?cause151(rep<0)+' '+Math.abs(rep)+'/9':tales151('Нейтральная|Нейтральна|Neutral|Neutralna|Neutral')))
+ put65(bottom,'small',tales151('От 3 очков в союзных городах|Від 3 очок у своїх містах|With 3 points in allied cities|Od 3 punktów w sojuszniczych miastach|Ab 3 Punkten in verbündeten Städten')+' · '+cause151(0)+' −1 ⬡ '+t('potion')+' · '+cause151(1)+' +2 XP '+t('forest'))
+ for(let z=0;z<5;z++)if(ruler151(z))put65(bottom,'p',cityTitle121(z)+' · '+cause151(ruler151(z)-1))
+ if(s.treasures151)put65(bottom,'small','✦ '+legends151.filter((_,i)=>s.treasures151&(1<<i)).map(row=>tales151(row[8])).join(' · '))
+ if(rare&&!notable)display(rare,true)
+ if(!notable&&s.k)put65(bottom,'small',tales151('После победы над драконом можно найти редкую легенду.|Після перемоги над драконом можна знайти рідкісну легенду.|A dragon victory may uncover a rare legend.|Pokonanie smoka może odkryć rzadką legendę.|Nach einem Drachensieg kann eine seltene Legende auftauchen.'))
+}
+
 function mark64(k){
+ progress151(({work:0,hunt:1,win:2})[k])
  const d=s.districts64[s.zone],goals=goals64(s.zone)
  if(!district64()||d.site||d[k]||!goals.includes(k))return
  d[k]=true
@@ -11012,10 +11461,12 @@ function policy65(z){
  return v===1||v===2?v:0
 }
 function effects65(z=s.zone){
+ const aftermath=policy151(z)
  const a=now65(),here=a?.z===z,plan=policy65(z),stage=stage66(z),rep=s.fame66?name66():-1,seat=seat78(z)
- return {price:Math.max(6,12-(seat===3?3:0)-(district78(z)===2?2:0)+(here?a.p:0)-stage+(rep===3?1:rep===1?-1:0)),w:stage+(seat===1?6:0)+(district78(z)===1?4:0)+(here?a.w:0)+(plan===1?3:0),xp:(here?a.xp:0)+(district78(z)===0?5:0)+(plan===2?4:0)+(seat===2?6:0)}
+ return {price:Math.max(6,12+aftermath.price-(seat===3?3:0)-(district78(z)===2?2:0)+(here?a.p:0)-stage+(rep===3?1:rep===1?-1:0)),w:aftermath.w+stage+(seat===1?6:0)+(district78(z)===1?4:0)+(here?a.w:0)+(plan===1?3:0),xp:aftermath.xp+(here?a.xp:0)+(district78(z)===0?5:0)+(plan===2?4:0)+(seat===2?6:0)}
 }
 function turn65(){
+ discover151()
  s.age65=s.k
  const event=era65(),district=s.cities66[event.z]
  if(district.n)district.pop=Math.max(-5,Math.min(5,district.pop+[-1,-1,1,-1,1][event.i]))
@@ -11450,6 +11901,7 @@ function hub64(){
  el.dataset.span116='yes'
  }
  festivalSquare114(outside)
+ bulletin151(host)
  sheet122(host)
  book64(host,create)
 }
@@ -12704,7 +13156,8 @@ function hero(){
  }
  group119(past119,'legacy')
  const skills119=actions.children.length
- if(!s.k&&s.l>=4&&s.l<15){
+ calling151()
+ if(!s.k&&s.l>=4&&s.l<15&&pathChoice151()<0){
  const journal=barnGroup('training64',u64('progress')+' · '+t('level')+' '+s.l)
  const bits=s.study64?.level===s.l?s.study64.bits:0
  const info=document.createElement('p');info.textContent=u64('learn');journal.append(info)
@@ -12973,6 +13426,7 @@ const careers=[
 function practice(i,amount=1){
  const [name,key]=careers[i],before=s[key]
  s[key]=Math.min(1e9,before+amount)
+ if(i>=0&&i<=3&&s[key]>before)pathEarn151(i===3?2:4,i===3?20:i===0?16:12)
  if(!i&&s[key]>before&&s[key]%10===0)chest140([3,8],true)
  if(before<5&&s[key]>=5)s.detail+='\n✦ '+t('jobReady')+' · '+t('skill'+i)
  else if(craftLv(before)<craftLv(s[key]))s.detail+='\n✦ '+t(name)+' · '+t('level')+' '+craftLv(s[key])
@@ -13041,7 +13495,7 @@ function skillButtons(){
  if(input==='dishes')trimMeals()
  if(input==='grain')s.firstGrain=Math.min(s.firstGrain,s.grain)
  if(input==='herbs')s.firstHerbs=Math.min(s.firstHerbs,s.herbs)
- s.msg='reward';s.detail=t('skill'+i)+' · '+now.text
+ s.msg='reward';s.detail=t('skill'+i)+' · '+now.text;pathEarn151(4,20)
  render()
  }
  actions.append(el)
@@ -15470,7 +15924,7 @@ function buttonHint63(k){
  case 'flee':return s.e?.match?'':s.e?.balance141===1&&s.h<=5?'→ 1 HP':'−5 HP'
  case 'attack':return strikeHint(false)
  case 'build':return t(props[s.property+1]||'castle')
- case 'hunt':return unitsText143(t('gold'),s.zone===2?14:7,'+')
+ case 'hunt':return unitsText143(t('gold'),s.zone===2?14:7,'+')+pathHint151(2)
  }
 }
 function b(k,fn,disabled=false,extra=''){
@@ -15696,6 +16150,7 @@ function render(){
  if(s.e)combatVitals143()
  if(live115()){
   readout115()
+  cue151()
   cue141()
  }
  if(s.e&&journal.length)actions.insertAdjacentHTML('beforeend',heading('battleLog'));if(s.e)journal.slice(0,4).forEach(v=>actions.insertAdjacentHTML('beforeend','<small class="wide" style="grid-column:1/-1">'+v+'</small>'))}
@@ -15955,7 +16410,7 @@ function smithy(){
  const work=actions.lastChild,info=document.createElement('small')
  work.dataset.state=s.jobs?'ready':'spent'
  if(s.jobs){
- info.textContent=readyText+' · '+unitsText143(t('gold'),gain,'+')
+ info.textContent=readyText+' · '+unitsText143(t('gold'),gain,'+')+pathHint151(4)
  }else{
  info.textContent=spent+' '
  forgeTimer63=document.createElement('span')
@@ -18043,6 +18498,8 @@ function guideTopics119(){
   ['start','Куди йти з площі?','Відкрий «'+t('wild')+'» → «'+t('forest')+'». Похід коштує один хід. За перемогу отримаєш досвід і золото. Коли здоров’я мало, повернись на площу й обери «Відпочинок».',progress,'старт новачок селянин як грати початок'],
   ['level','Рівень і звання — яка різниця?','За досвід XP можна викликати наставника в рідному місті. Перемога підвищує рівень. На 15-му рівні здолай дракона на сході. Новий похід почнеться з рівня 1. Звання залежить від перемог над драконами.',status,'переродження підняти'],
   ['xp','Як швидше набратися досвіду?',u64('learn'),'Коли завдання виконано, обов’язково забери нагороду. Для підвищення рівня відкрий «'+t('yard')+'».','прокачка досвід завдання'],
+  ['calling151','Як заробити досвід поза лісом?','Герой → Розвиток → Спеціалізація. З 4-го рівня обери напрям до наступної перемоги над драконом. Після першого дракона додаткові заняття дають досвід і без вибору. Для підвищення рівня все одно переможи наставника.','Вартовий отримує на 50% більше додаткового досвіду за підземелля й арену, Слідопит за полювання й успішні походи загону, Майстер за кузню, ремесла та доручення мешканців і гільдій. Межа кожного заняття поновлюється на новому рівні.','прокачка досвід рівень спеціалізація майстер вартовий слідопит'],
+  ['crisis151','Як змінити владу міста та знайти легенду?','На площі перед «Вісником» або на вкладці «Пригоди» в журналі розгорни картку з ромбом. Від 4-го рівня чи першого дракона підтримай Ратушу або Гарнізон, виконай дві дії та повернись по винагороду. Обрана влада змінює ціни, платню й досвід міста. Зірка позначає рідкісну легенду після перемоги над драконом. Вона чекатиме, доки ти її завершиш.'],
   ['turns','Що робити, коли скінчилися ходи?','Кожні '+minutes+' хв додається '+turnBatch164+' ходів, максимум '+turnCap164+'. При нулі натисни «Лісові стежки» в «Околицях». Там видно відлік до поповнення й доступні варіанти. У «Відпочинку» раз на ігровий день можна безкоштовно пообідати й отримати 3 ходи.','У «Дозвіллі» можна грати в мініігри без ходів. Для історій відкрий «Журнал пригод → Пригоди», а для будівництва — «Володіння → Оселя». Ти маєш '+s.turns+' із '+turnCap164+' ходів.','енергія запас таймер відновлення ходів дозвілля мініігри'],
   ['clock','Коли оновлюється день?','Ігровий день триває '+hours+' години. На початку нового дня відновлюються зміни в кузні, квитки й запас магії. Таймер унизу екрана показує час до зміни дня.','Біржа та окремі мережеві події живуть за власним розкладом. Для них дивись відлік у самому вікні.','доба опівночі час'],
   ['tips','Де підказка наступної дії?','Натисни значок налаштувань праворуч угорі та ввімкни підказки. Рамка підсвічує рекомендовану дію. Кнопки залишаються на своїх місцях.','Знак питання відкриває цей довідник. Закрий його, щоб повернутися на той самий екран.','допомога порада']
@@ -18602,6 +19059,12 @@ function online67(){
    }
    if(/roads_(reliquary|exchange)140$/.test(path))throw Error(/^(profile|[a-z]+140)$/.test(code)?code:'unavailable')
    if(path.endsWith('roads_ocean138'))throw Error('Рейс змінився. Перевір журнал і повтори дію.')
+   if(path.endsWith('roads_politics151')){
+    if(code==='profile')throw Error('Потрібні герой серверної кампанії та членство в клані.')
+    if(code==='changed')throw Error('Шлях, угода або доба змінилися. Онови стан.')
+    if(code==='requirements')throw Error('Перевір повноваження, патрулі й матеріали клану.')
+    throw Error('Не вдалося оновити торгові шляхи.')
+   }
    if(path.endsWith('roads_atlas138')){
     if(code==='profile')throw Error('Для участі потрібен герой серверної кампанії.')
     if(code==='changed'||val?.code==='23505')throw Error('Дані змінилися. Онови атлас і перевір результат.')
@@ -18746,6 +19209,7 @@ function online67(){
    return result
   }
   if(op.startsWith('ocean138/'))return request('/rest/v1/rpc/roads_ocean138',{op:op.slice(9),arg},session.access_token)
+  if(op.startsWith('politics151/'))return request('/rest/v1/rpc/roads_politics151',{op:op.slice(12),arg},session.access_token)
   if(op.startsWith('atlas138/'))return request('/rest/v1/rpc/roads_atlas138',{op:op.slice(9),arg},session.access_token)
   const legend=op.startsWith('legend/')
   const social=op.startsWith('social/')
@@ -18974,7 +19438,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.50.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.51.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -19252,6 +19716,82 @@ function online67(){
    invite.remove()
    add(parent,'small','Запрошення надіслано · 72 год')
   },parent)
+ }
+ // A patrol uses the Atlas claim for the same Kyiv day. Clan diplomacy and
+ // caravan settlement remain server owned. Only load this board on demand.
+ async function politics151(back,op='read',arg={},focus=-1){
+  const current=me,turn=epoch,anchor=body.firstChild
+  const valid=()=>me===current&&epoch===turn&&box.open&&anchor===body.firstChild
+  const reload=()=>politics151(back,'read',{},focus)
+  const title='Торгові шляхи'
+  if(!current||!guard79||main176?.source==='device'||!box.open)return
+  let a
+  try{a=await rpc('politics151/'+op,arg)}
+  catch(e){
+   if(!valid())return
+   page(title,back)
+   if(op!=='read')add(body,'small','Перевір результат перед наступною дією.')
+   add(body,'p',e.message||'Немає зв’язку.')
+   button('Перевірити стан',reload)
+   return
+  }
+  if(!valid()||a.me!==current.id)return
+  page(title,back)
+  const wrap=add(body,'div','');wrap.className='world90 clans132'
+  const hint=(p,text)=>add(p,'small',text)
+  const panel=(title,fold=false)=>{
+   const row=add(wrap,fold?'details':'section','')
+   add(row,fold?'summary':'b',title)
+   return row
+  }
+  const city=z=>cityTitle121(z),isAlly=a.ally&&!a.ally.blocked
+  const amount=isAlly?3:2
+  if(a.note)say(a.note)
+  const tag=panel('Кланові матеріали · '+a.points)
+  if(a.reward)hint(tag,'✓ '+city(a.reward.zone)+' · за караван уже нараховано +'+a.reward.points+' матеріали.')
+  else hint(tag,'Перша доставка клану на підконтрольному шляху за добу приносить +'+amount+' матеріали до резиденції.')
+  if(a.claim)hint(tag,'✓ Твій патруль · '+city(a.claim.zone)+' · '+province138(a.claim.zone,a.claim.province))
+  else hint(tag,'Один патруль на добу. Він також дає бал у боротьбі за провінцію в Атласі.')
+  if(a.ban)hint(tag,'Після зради торгові союзи не діють до '+a.ban+'.')
+  if(a.ally)hint(tag,'Союз із кланом «'+a.ally.name+'» · '+(isAlly?'шляхи спільні':('торгівля окремо до '+a.ally.blocked)))
+  const nav=add(tag,'div','');nav.className='bar90'
+  const visit=key=>world90(key,{fromRoads151:true},null,reload)
+  if(a.wins>=8)button('Каравани',()=>visit('routes'),nav)
+  if(a.wins>=14)button('Дипломатія',()=>visit('pact'),nav)
+  button('Оновити',reload,nav)
+  const rules=panel('Як утримати шлях?',true)
+  hint(rules,'Щодня опівночі за Києвом шлях переходить до лідера на наступну добу. За рівності балів виграє клан, який першим надіслав патруль.')
+  hint(rules,'Патруль дає 1 бал шляху або 2, якщо клан володіє цією провінцією за підсумками минулого тижня. У провінції завжди +1 бал.')
+  hint(rules,'Від 8 перемог над драконами доставляй вантаж в одне з інших міст. Власний шлях дає клану +2 матеріали, торговий союз — +3 на своєму або союзному шляху. Рахується одне прибуття за добу на весь клан.')
+  hint(rules,'Для союзу обидві резиденції мають набрати по 3 камені. Договір укладають голови від 14 перемог у «Дипломатії». Облога не відкриває торгових шляхів.')
+  hint(rules,'Якщо обидва союзники сьогодні патрулюють один шлях, голова від 14 перемог може зрадити торговий союз. За 2 матеріали клан отримає +3 бали шляху, але 7 днів не ділитиме шляхи з жодним союзником. Спільні експедиції збережуться.')
+  for(const r of a.routes){
+   const z=r.zone,name=city(z)
+   const active=r.access?'✓ ':''
+   const row=panel(active+name+' · '+(r.owner||'вільний шлях'),true)
+   row.open=z===focus
+   if(r.access)hint(row,z===a.home?'Ваш шлях. Сюди можуть доставляти іногородні учасники.':'Ваш шлях. Сюди можна надіслати караван.')
+   hint(row,'Завтра · '+(r.leader?'попереду «'+r.leader+'» · '+r.score:'патрулів ще немає'))
+   hint(row,'Наші бали · '+r.ours+(isAlly?'   /   Союзник · '+r.theirs:''))
+   if(!a.claim)for(let province=0;province<3;province++){
+    const place=province138(z,province),n=r.held.includes(province)?2:1
+    button(place+' · +'+n,()=>{
+     if(window.confirm('Патруль у провінції «'+place+'»? Це твій єдиний внесок в Атлас на сьогодні. Шлях «'+name+'» отримає +'+n+'.'))
+      return politics151(back,'patrol',{day:a.day,guild:a.guild,zone:z,province},z)
+    },row)
+   }
+   if(isAlly&&a.chief&&a.wins>=14&&r.ours&&r.theirs){
+    if(a.points>=2)button('Зрадити торговий союз · −2 мат.',()=>{
+     if(window.confirm('Зрадити клан «'+a.ally.name+'» на шляху «'+name+'»? Клан витратить 2 матеріали за +3 бали. Зраду побачать інші клани. Спільні шляхи закриються на 7 днів.'))
+      return politics151(back,'betray',{day:a.day,guild:a.guild,zone:z,pact:a.ally.id},z)
+    },row).className='off132'
+    else hint(row,'Для зради торгового союзу бракує матеріалів. Потрібно 2.')
+   }
+  }
+  if(a.history.length){
+   const log=panel('Порушені угоди · останні 7 днів',true)
+   for(const b of a.history)hint(log,b.day+' · '+city(b.zone)+' · «'+b.title+'» зрадив клан «'+b.victim+'».')
+  }
  }
  function clanPanel132(a,opts,action,origin){
   const c=a.clan||{},x=a.extra||{},members=x.members||[],requests=c.requests||[]
@@ -19587,6 +20127,7 @@ function online67(){
     }
    }else if(view==='wars'){
     link('Кланова війна ›',()=>war122('war',reload))
+    if(!a.legacy132)link('Торгові шляхи ›',()=>politics151(reload))
     jump('Дипломатія ›','pact')
    }else if(view==='fund'){
     const panel=row('Кланове золото','Коли набереться 75 ⬡, будівельники автоматично додадуть 3 камені до резиденції.')
@@ -20364,6 +20905,7 @@ function online67(){
    }
   }else if(tab==='routes'){
    purse()
+   if(mine&&a.guild&&!opts.fromRoads151)link('Торгові шляхи клану ›',()=>politics151(reload))
    const cargo=x.cargo
    if(cargo){
     const row=block(name(cargo.dest),goods90[cargo.good]+' · чистими '+(cargo.price===7?2:1)*5+' ⬡')
@@ -20383,6 +20925,10 @@ function online67(){
     }
    }else hint('Караван повернувся. Наступний рейс завтра.')
   }else if(tab==='pact'){
+   if(mine&&a.guild){
+    hint('Союз відкриває спільні торгові шляхи. Зрада позбавляє порушника торгових переваг на 7 днів.')
+    if(!opts.fromRoads151)link('Торгові шляхи клану ›',()=>politics151(reload))
+   }
    if(!x.ready)return hint('Закладіть перші три камені кланової резиденції, щоб брати участь у походах.')
    const list=x.treaties||[],active=list.find(v=>v.agreed)
    hint('До понеділка можна мати один союз або одну облогу. Кожен учасник робить один внесок на добу. Кланові резиденції, золото й речі зберігаються.')
@@ -21401,6 +21947,10 @@ function online67(){
      const regionCard=block('Спірні землі · від '+date(d.week))
      for(const i of p===-1?[0,1,2]:[p])info(regionCard,province138(zone,i)+' · '+(region.control[i]?'Клан «'+region.control[i]+'»':'Немає переможця'))
      info(regionCard,'Раз на добу додай клану 1 бал. У понеділок провінцію отримає клан із найбільшою сумою. За рівності виграє перший внесок.')
+     if(d.guild){
+      info(regionCard,'Цей внесок також підтримує ваш торговий шлях до завтра.')
+      textButton(regionCard,'Торгові шляхи ›',()=>politics151(reload,'read',{},zone))
+     }
      if(!d.guild)textButton(regionCard,'Знайти клан ›',clan)
      else if(d.contested)info(regionCard,'✓ Сьогодні підтримано · '+place(d.contested.zone,d.contested.province))
      else if(d.canContest&&p>=0)link(regionCard,'Підтримати клан · +1',()=>send('contest',{day:d.day,guild:d.guild},
