@@ -32,23 +32,31 @@ initial="""()=>{
  enterRoom68('domain113')
 }"""
 inspect=r"""async els=>{
- const images=new Set(),keys=new Set(),scenes=new Set()
+ const images=new Set(),keys=new Set(),scenes=new Set(),palettes=new Map()
  for(const el of els){
   const key=el.dataset.motif152,style=getComputedStyle(el),box=el.getBoundingClientRect()
   if(!el.checkVisibility()||box.left< -1||box.right>innerWidth+1||el.clientWidth+2<el.scrollWidth)
    throw Error('Bad geometry '+key)
   if(!key||keys.has(key)||!style.getPropertyValue('--scene152'))throw Error('Bad theme '+key)
   keys.add(key)
-  const district=el.dataset.district132
-  const css=district?style:getComputedStyle(el,'::before')
-  if(!district){
+  if(el.dataset.district132){
+   const active=el.getAttribute('aria-pressed')
+   const colors=[style.backgroundImage,style.backgroundColor,style.borderTopColor,
+    getComputedStyle(el.querySelector('svg')).color,getComputedStyle(el.querySelector('span')).color].join('/')
+   if(palettes.has(active)&&palettes.get(active)!==colors)throw Error('Mixed district palette '+key)
+   palettes.set(active,colors)
+  }else{
+   const css=getComputedStyle(el,'::before')
    const src=css.backgroundImage.match(/url\("([^"]+)"\)/)?.[1]
    if(!src||css.content==='none'||Number(css.opacity)===0)throw Error('Background '+key)
    images.add(src)
+   scenes.add(css.backgroundImage+' '+css.backgroundPosition)
   }
-  scenes.add(css.backgroundImage+' '+css.backgroundPosition)
  }
- if(scenes.size!==els.length)throw Error('Repeated background')
+ if(palettes.size){
+  if(els.filter(el=>el.getAttribute('aria-pressed')==='true').length!==1||
+     palettes.get('true')===palettes.get('false'))throw Error('District selection')
+ }else if(scenes.size!==els.length)throw Error('Repeated background')
  await Promise.all([...images].map(async src=>{const pic=new Image();pic.src=src;await pic.decode()}))
  return [...keys]
 }"""
@@ -76,6 +84,7 @@ def run(browser,width):
  for btn in districts.all():
   btn.tap()
   assert btn.get_attribute('aria-pressed')=='true'
+  districts.evaluate_all(inspect)
  p.evaluate("mockMenus152('guild')")
  clan=p.locator('#net67 .menu132 button')
  assert clan.count()==10,(clan.count(),p.locator('#body67').inner_text()[:230])

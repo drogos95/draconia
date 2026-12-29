@@ -81,10 +81,11 @@ scan = r"""async ([key,lang,enabled,legacy])=>{
   const svg=el.querySelector(':scope > svg')
   const path=svg&&Array.from(svg.querySelectorAll('path'),p=>p.getAttribute('d')).join(' ')
   if(!path)fail(id+' missing SVG')
-  const css=getComputedStyle(svg)
-  const accent=[css.color,css.backgroundColor,css.borderTopColor,css.backgroundImage].join('/')
+  const css=getComputedStyle(svg),button=getComputedStyle(el)
+  const palette=[button.backgroundImage,button.backgroundColor,button.borderTopColor,
+   getComputedStyle(el.querySelector('b')||el).color,css.color,css.backgroundColor,css.borderTopColor,css.backgroundImage].join('/')
   const artKey=[url,img.backgroundPosition].join('/')
-  rows.push({id,token,path,accent,artKey})
+  rows.push({id,token,path,palette,shape:css.borderRadius,artKey})
  }
  await Promise.all([...images].map(async src=>{
   const pic=new Image()
@@ -172,6 +173,7 @@ def check(browser, width):
                     if enabled:
                         unique(rows, 'artKey', key)
                     if key in ('trade', 'adventures135'):
+                        unique(rows, 'shape', key)
                         focus.extend(rows)
                     if preview and lang == 1:
                         dest = Path(preview)
@@ -179,8 +181,20 @@ def check(browser, width):
                         p.evaluate('scrollTo(0,0)')
                         p.screenshot(path=dest / f'{key}-{width}-art{int(enabled)}.png')
             assert len(focus) == 12
-            for prop in ['token', 'path', 'accent'] + (['artKey'] if enabled else []):
+            assert len({row['palette'] for row in focus}) == 1, (width, lang, enabled, 'mixed colors')
+            for prop in ['token', 'path'] + (['artKey'] if enabled else []):
                 unique(focus, prop, (width, lang, enabled))
+    # Changing race must update both hubs together without changing the artwork.
+    palettes, designs = set(), {}
+    for race in range(6):
+        p.evaluate('race=>{s.r=race;render()}', race)
+        rows = [row for hub in ('trade', 'adventures135') for row in p.evaluate(scan, [hub, 1, True])['rows']]
+        assert len(rows) == 12 and len({row['palette'] for row in rows}) == 1, (width, race)
+        palettes.add(rows[0]['palette'])
+        for row in rows:
+            design = (row['artKey'], row['path'], row['shape'])
+            assert designs.setdefault(row['id'], design) == design, (race, row['id'])
+    assert len(palettes) == 6, 'missing race palette'
     # Activate the original hit targets and verify they still open their
     # intended destination. City links are intercepted inside this local page.
     p.evaluate('()=>{art=true;L.value=1;openPage("trade")}')
@@ -220,7 +234,7 @@ def check(browser, width):
 
     assert not errors, errors
     print('PASS', width, 'px, 5 languages,', len(found), 'menu IDs,', len(scenes), 'scenes,', len(visible),
-          'visible across tabs, 12 distinct scenes, symbols and accents, graphics on/off and old save')
+          'visible across tabs, 12 distinct scenes and symbols, one palette per race, graphics on/off and old save')
     p.close()
 
 
