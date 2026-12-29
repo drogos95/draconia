@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.51.0</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Draconia Reborn · 1.52.0</title>
 <link rel="preconnect" href="https://qtdjympevcpzptzoehpc.supabase.co" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:radial-gradient(ellipse at top,var(--mid140),var(--base140) 680px) fixed;color:#f6edda;font:15px/1.42 system-ui,sans-serif;color-scheme:dark;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -3290,6 +3290,234 @@ html[data-afterlife143=gate] body:before{--gate143:99%}
 #vault140 header>.balance146 small{width:auto;text-align:left;min-width:0;overflow-wrap:anywhere}
 #vault140 header>.balance146 #vaultTitle140{overflow-wrap:normal;word-break:normal}
 #vault140 .summary146 small,#vault140 .threshold146,#vault140 .legend146,#vault140 .setCounts146,#vault140 button:not(.tileJ140),#vault140 .tileJ140 small,#vault140 .lab142 small,#vault140 .balance146 small{font-family:system-ui,sans-serif}
+
+/* Menu scenes. Each atlas is four by four. Sample inside the cell to avoid seams. */
+:root{
+ --atlas152-0:url(@@bcb79546cfba32866496c2f47e404d13a38ef3e5e047a4a75e4505c0f9d38971.webp@@);
+ --atlas152-1:url(@@70f7769e2c4e7442585f96f09297f9c9aab22c10cc45bb0dec7b3dcde5f4422e.webp@@);
+ --atlas152-2:url(@@42ee50e17f5c30eff4016c2798d5b98eddcf791ad12ac050d534143d660c44d5.webp@@);
+ --atlas152-3:url(@@f7515caf3f97bd918bc310cb4c06f531108dbf272f82c33df69ffab31f745f34.webp@@);
+ --atlas152-4:url(@@3e83bf6595e19ab582fc13e9011d0629affe774e67036b3db8e8dfed7c021cc1.webp@@);
+}
+[data-motif152="market"]{--ink152:#ffc06f;--wash152:#4c291c;--scene152:var(--atlas152-0);--crop152:1.1364% 1.1364%;--shape152:50% 50% 24% 24%}
+[data-motif152="forge"]{--ink152:#ff975c;--wash152:#511e14;--scene152:var(--atlas152-0);--crop152:33.7121% 1.1364%;--shape152:24%}
+[data-motif152="bazaar114"]{--ink152:#72e6ce;--wash152:#0d3e43;--scene152:var(--atlas152-0);--crop152:66.2879% 1.1364%;--shape152:32% 10%}
+[data-motif152="caravans135"]{--ink152:#ffd38d;--wash152:#50351c;--scene152:var(--atlas152-0);--crop152:98.8636% 1.1364%;--shape152:50%}
+[data-motif152="banking"]{--ink152:#ffde89;--wash152:#1c3048;--scene152:var(--atlas152-0);--crop152:1.1364% 33.7121%;--shape152:23% 23% 46% 46%}
+[data-motif152="cargo74"]{--ink152:#e6b39b;--wash152:#4a2a38;--scene152:var(--atlas152-0);--crop152:33.7121% 33.7121%;--shape152:10% 38%}
+[data-motif152="trade"]{--ink152:#f2b384;--wash152:#492833;--scene152:var(--atlas152-0);--crop152:66.2879% 33.7121%;--shape152:24%}
+[data-motif152="wagon"]{--ink152:#ecc498;--wash152:#3a3825;--scene152:var(--atlas152-0);--crop152:98.8636% 33.7121%;--shape152:32% 10%}
+[data-motif152="boss135"]{--ink152:#ffa26c;--wash152:#52201b;--scene152:var(--atlas152-0);--crop152:1.1364% 66.2879%;--shape152:23% 23% 46% 46%}
+[data-motif152="dragon135"]{--ink152:#ff8d91;--wash152:#500e20;--scene152:var(--atlas152-0);--crop152:33.7121% 66.2879%;--shape152:32% 10%}
+[data-motif152="raid135"]{--ink152:#78d8ff;--wash152:#093853;--scene152:var(--atlas152-0);--crop152:66.2879% 66.2879%;--shape152:50% 50% 24% 24%}
+[data-motif152="league135"]{--ink152:#e3b5ff;--wash152:#381856;--scene152:var(--atlas152-0);--crop152:98.8636% 66.2879%;--shape152:50%}
+[data-motif152="duels135"]{--ink152:#e0eaff;--wash152:#233b55;--scene152:var(--atlas152-0);--crop152:1.1364% 98.8636%;--shape152:24%}
+[data-motif152="night135"]{--ink152:#a3b7ff;--wash152:#1d2152;--scene152:var(--atlas152-0);--crop152:33.7121% 98.8636%;--shape152:10% 38%}
+[data-motif152="adventures135"]{--ink152:#aec8fd;--wash152:#29344e;--scene152:var(--atlas152-0);--crop152:66.2879% 98.8636%;--shape152:32% 10%}
+[data-motif152="wild"]{--ink152:#9cdd98;--wash152:#123720;--scene152:var(--atlas152-0);--crop152:98.8636% 98.8636%;--shape152:23% 23% 46% 46%}
+[data-motif152="tavern"]{--ink152:#ffbf68;--wash152:#522d15;--scene152:var(--atlas152-1);--crop152:1.1364% 1.1364%;--shape152:50% 50% 24% 24%}
+[data-motif152="leisure"]{--ink152:#85dbcd;--wash152:#124340;--scene152:var(--atlas152-1);--crop152:33.7121% 1.1364%;--shape152:32% 10%}
+[data-motif152="pastime"]{--ink152:#90e7b7;--wash152:#0a392d;--scene152:var(--atlas152-1);--crop152:66.2879% 1.1364%;--shape152:24%}
+[data-motif152="yard"]{--ink152:#f8b390;--wash152:#4c2b1e;--scene152:var(--atlas152-1);--crop152:98.8636% 1.1364%;--shape152:50%}
+[data-motif152="estate"]{--ink152:#f5c398;--wash152:#42281d;--scene152:var(--atlas152-1);--crop152:1.1364% 33.7121%;--shape152:10% 38%}
+[data-motif152="world135"]{--ink152:#92deff;--wash152:#173855;--scene152:var(--atlas152-1);--crop152:33.7121% 33.7121%;--shape152:50%}
+[data-motif152="clans132"]{--ink152:#f79a8d;--wash152:#4a0e24;--scene152:var(--atlas152-1);--crop152:66.2879% 33.7121%;--shape152:23% 23% 46% 46%}
+[data-motif152="legacy132"]{--ink152:#b3bfea;--wash152:#213353;--scene152:var(--atlas152-1);--crop152:98.8636% 33.7121%;--shape152:50% 50% 24% 24%}
+[data-motif152="ring"]{--ink152:#ffa079;--wash152:#542421;--scene152:var(--atlas152-1);--crop152:1.1364% 66.2879%;--shape152:50%}
+[data-motif152="seals"]{--ink152:#b7b3fb;--wash152:#372756;--scene152:var(--atlas152-1);--crop152:33.7121% 66.2879%;--shape152:23% 23% 46% 46%}
+[data-motif152="fair"]{--ink152:#ffcd64;--wash152:#4c3014;--scene152:var(--atlas152-1);--crop152:66.2879% 66.2879%;--shape152:10% 38%}
+[data-motif152="council135"]{--ink152:#83e3df;--wash152:#123e50;--scene152:var(--atlas152-1);--crop152:98.8636% 66.2879%;--shape152:50% 50% 24% 24%}
+[data-motif152="bag"]{--ink152:#e5b289;--wash152:#382719;--scene152:var(--atlas152-1);--crop152:1.1364% 98.8636%;--shape152:10% 38%}
+[data-motif152="crew"]{--ink152:#f0aa78;--wash152:#442825;--scene152:var(--atlas152-1);--crop152:33.7121% 98.8636%;--shape152:32% 10%}
+[data-motif152="hero"]{--ink152:#ffcfa5;--wash152:#482246;--scene152:var(--atlas152-1);--crop152:66.2879% 98.8636%;--shape152:23% 23% 46% 46%}
+[data-motif152="travel"]{--ink152:#f2cd8d;--wash152:#45351f;--scene152:var(--atlas152-1);--crop152:98.8636% 98.8636%;--shape152:50%}
+[data-motif152="square"]{--ink152:#ffe1af;--wash152:#454035;--scene152:var(--atlas152-2);--crop152:1.1364% 1.1364%;--shape152:50% 50% 24% 24%}
+[data-motif152="starShop"]{--ink152:#9fbfff;--wash152:#1c2951;--scene152:var(--atlas152-2);--crop152:33.7121% 1.1364%;--shape152:32% 10%}
+[data-motif152="innOffice"]{--ink152:#ffcc7e;--wash152:#492e16;--scene152:var(--atlas152-2);--crop152:66.2879% 1.1364%;--shape152:24%}
+[data-motif152="mine132"]{--ink152:#6adbe5;--wash152:#0d393e;--scene152:var(--atlas152-2);--crop152:98.8636% 1.1364%;--shape152:10% 38%}
+[data-motif152="land"]{--ink152:#b8e47f;--wash152:#34421a;--scene152:var(--atlas152-2);--crop152:1.1364% 33.7121%;--shape152:10% 38%}
+[data-motif152="domain113"]{--ink152:#aec8ff;--wash152:#1c3252;--scene152:var(--atlas152-2);--crop152:33.7121% 33.7121%;--shape152:23% 23% 46% 46%}
+[data-motif152="production"]{--ink152:#f9b989;--wash152:#4b2c21;--scene152:var(--atlas152-2);--crop152:66.2879% 33.7121%;--shape152:24%}
+[data-motif152="gearMarket135"]{--ink152:#ffd688;--wash152:#1b3742;--scene152:var(--atlas152-2);--crop152:98.8636% 33.7121%;--shape152:32% 10%}
+[data-motif152="toAccessories127"]{--ink152:#c0ddff;--wash152:#18294b;--scene152:var(--atlas152-2);--crop152:1.1364% 66.2879%;--shape152:23% 23% 46% 46%}
+[data-motif152="guideContinue"]{--ink152:#ffb968;--wash152:#283626;--scene152:var(--atlas152-2);--crop152:33.7121% 66.2879%;--shape152:50% 50% 24% 24%}
+[data-motif152="saga"]{--ink152:#ffd884;--wash152:#25374a;--scene152:var(--atlas152-2);--crop152:66.2879% 66.2879%;--shape152:50% 50% 24% 24%}
+[data-motif152="project"]{--ink152:#e1bd90;--wash152:#493324;--scene152:var(--atlas152-2);--crop152:98.8636% 66.2879%;--shape152:24%}
+[data-motif152="family"]{--ink152:#ffabbd;--wash152:#521936;--scene152:var(--atlas152-2);--crop152:1.1364% 98.8636%;--shape152:50%}
+[data-motif152="talent"]{--ink152:#dfacff;--wash152:#39214c;--scene152:var(--atlas152-2);--crop152:33.7121% 98.8636%;--shape152:10% 38%}
+[data-motif152="tasks"]{--ink152:#ebc487;--wash152:#4b3725;--scene152:var(--atlas152-2);--crop152:66.2879% 98.8636%;--shape152:32% 10%}
+[data-motif152="route128"]{--ink152:#ffd4a1;--wash152:#463445;--scene152:var(--atlas152-2);--crop152:98.8636% 98.8636%;--shape152:10% 38%}
+[data-motif152="merchant"]{--ink152:#94dbc9;--wash152:#224046;--scene152:var(--atlas152-3);--crop152:1.1364% 1.1364%;--shape152:32% 10%}
+[data-motif152="smith"]{--ink152:#8cdebc;--wash152:#194332;--scene152:var(--atlas152-3);--crop152:33.7121% 1.1364%;--shape152:50% 50% 24% 24%}
+[data-motif152="event"]{--ink152:#ffb794;--wash152:#442a42;--scene152:var(--atlas152-3);--crop152:66.2879% 1.1364%;--shape152:23% 23% 46% 46%}
+[data-motif152="secret"]{--ink152:#8cecb0;--wash152:#163935;--scene152:var(--atlas152-3);--crop152:98.8636% 1.1364%;--shape152:32% 10%}
+[data-motif152="honor"]{--ink152:#ffe095;--wash152:#451b2f;--scene152:var(--atlas152-3);--crop152:1.1364% 33.7121%;--shape152:50%}
+[data-motif152="gods"]{--ink152:#edccff;--wash152:#433158;--scene152:var(--atlas152-3);--crop152:33.7121% 33.7121%;--shape152:50%}
+[data-motif152="fort"]{--ink152:#91bbff;--wash152:#0f345a;--scene152:var(--atlas152-3);--crop152:66.2879% 33.7121%;--shape152:23% 23% 46% 46%}
+[data-motif152="pact"]{--ink152:#e6caa3;--wash152:#312945;--scene152:var(--atlas152-3);--crop152:98.8636% 33.7121%;--shape152:32% 10%}
+[data-motif152="news"]{--ink152:#d6bdfe;--wash152:#31224d;--scene152:var(--atlas152-3);--crop152:1.1364% 66.2879%;--shape152:50%}
+[data-motif152="board"]{--ink152:#ffce6a;--wash152:#462843;--scene152:var(--atlas152-3);--crop152:33.7121% 66.2879%;--shape152:50% 50% 24% 24%}
+[data-motif152="people"]{--ink152:#f9bf95;--wash152:#443536;--scene152:var(--atlas152-3);--crop152:66.2879% 66.2879%;--shape152:10% 38%}
+[data-motif152="more"]{--ink152:#ffd886;--wash152:#422a1b;--scene152:var(--atlas152-3);--crop152:98.8636% 66.2879%;--shape152:24%}
+[data-motif152="favor62"]{--ink152:#f3af91;--wash152:#4d1f2b;--scene152:var(--atlas152-3);--crop152:1.1364% 98.8636%;--shape152:24%}
+[data-motif152="reliquary"]{--ink152:#dfabff;--wash152:#3b1952;--scene152:var(--atlas152-3);--crop152:33.7121% 98.8636%;--shape152:50% 50% 24% 24%}
+[data-motif152="potion"]{--ink152:#efaaaa;--wash152:#462236;--scene152:var(--atlas152-3);--crop152:66.2879% 98.8636%;--shape152:50%}
+[data-motif152="delivery"]{--ink152:#a6d8f6;--wash152:#1f3845;--scene152:var(--atlas152-3);--crop152:98.8636% 98.8636%;--shape152:24%}
+[data-motif152="cardPairs"],#tabletop[data-screen=menu] button[data-id=cardPairs]{--ink152:#ffdfa6;--wash152:#1a2947;--scene152:var(--atlas152-4);--crop152:1.1364% 1.1364%;--shape152:50% 50% 24% 24%}
+[data-motif152="lightRunes"],#tabletop[data-screen=menu] button[data-id=lightRunes]{--ink152:#8ae3ff;--wash152:#123343;--scene152:var(--atlas152-4);--crop152:33.7121% 1.1364%;--shape152:24%}
+[data-motif152="pondGame"],#tabletop[data-screen=menu] button[data-id=pondGame]{--ink152:#7beac7;--wash152:#113f3e;--scene152:var(--atlas152-4);--crop152:66.2879% 1.1364%;--shape152:50%}
+[data-motif152="fifteenGame"],#tabletop[data-screen=menu] button[data-id=fifteenGame]{--ink152:#f3a495;--wash152:#46152b;--scene152:var(--atlas152-4);--crop152:98.8636% 1.1364%;--shape152:32% 10%}
+[data-motif152="chestGame"],#tabletop[data-screen=menu] button[data-id=chestGame]{--ink152:#ffd76b;--wash152:#4a2b17;--scene152:var(--atlas152-4);--crop152:1.1364% 33.7121%;--shape152:23% 23% 46% 46%}
+[data-motif152="leavesGame"],#tabletop[data-screen=menu] button[data-id=leavesGame]{--ink152:#c3e58c;--wash152:#25462b;--scene152:var(--atlas152-4);--crop152:33.7121% 33.7121%;--shape152:50%}
+[data-motif152="diceGame"],#tabletop[data-screen=menu] button[data-id=diceGame]{--ink152:#f6ac90;--wash152:#4b1e23;--scene152:var(--atlas152-4);--crop152:66.2879% 33.7121%;--shape152:32% 10%}
+[data-motif152="ruinGame"],#tabletop[data-screen=menu] button[data-id=ruinGame]{--ink152:#b5d99e;--wash152:#31422c;--scene152:var(--atlas152-4);--crop152:98.8636% 33.7121%;--shape152:10% 38%}
+[data-motif152="pets"]{--ink152:#ffc6a5;--wash152:#462339;--scene152:var(--atlas152-4);--crop152:1.1364% 66.2879%;--shape152:50%}
+[data-motif152="hire"]{--ink152:#a3d996;--wash152:#203d29;--scene152:var(--atlas152-4);--crop152:33.7121% 66.2879%;--shape152:50% 50% 24% 24%}
+[data-motif152="trips"]{--ink152:#b1deff;--wash152:#1c3254;--scene152:var(--atlas152-4);--crop152:66.2879% 66.2879%;--shape152:24%}
+[data-motif152="storage"]{--ink152:#ffcc7e;--wash152:#4a2e19;--scene152:var(--atlas152-4);--crop152:98.8636% 66.2879%;--shape152:10% 38%}
+[data-motif152="legacy"]{--ink152:#d2caff;--wash152:#2b2f58;--scene152:var(--atlas152-4);--crop152:1.1364% 98.8636%;--shape152:24%}
+[data-motif152="orders"]{--ink152:#f2c398;--wash152:#3e2524;--scene152:var(--atlas152-4);--crop152:33.7121% 98.8636%;--shape152:50% 50% 24% 24%}
+[data-motif152="atlas"]{--ink152:#97d3f4;--wash152:#182c50;--scene152:var(--atlas152-4);--crop152:66.2879% 98.8636%;--shape152:50%}
+[data-motif152="guide"]{--ink152:#e9bf7a;--wash152:#45341e;--scene152:var(--atlas152-4);--crop152:98.8636% 98.8636%;--shape152:50% 50% 24% 24%}
+/* The same destination carries its own light and heraldry in every race theme. */
+#main64 :is(#menu,#actions) button.row[data-motif152]{
+ --line152:color-mix(in srgb,var(--ink152) 38%,transparent);
+ --shade152:color-mix(in srgb,var(--base140) 43%,var(--wash152));
+ background:linear-gradient(109deg,var(--shade152),color-mix(in srgb,var(--mid140) 58%,var(--wash152)) 55%,var(--base140));
+ border-color:var(--line152);
+ box-shadow:inset 0 1px #fff1,inset 0 -1px #0004,0 2px 6px #06030c44
+}
+#main64 :is(#menu,#actions) button.row[data-motif152][data-suggest=yes]{
+ border-color:var(--glint140);box-shadow:inset 3px 0 var(--edge140),0 0 9px var(--line72)
+}
+#main64 #actions button.row[data-motif152]{min-height:68px;position:relative;isolation:isolate;overflow:hidden;gap:10px;padding:10px 11px}
+#main64 #actions button.row[data-motif152]>svg{
+ width:39px;height:39px;flex:none;padding:7px;
+ color:var(--ink152);border-radius:var(--shape152);border:1px solid color-mix(in srgb,var(--ink152) 62%,transparent);
+ background:radial-gradient(ellipse at 32% 0%,color-mix(in srgb,var(--ink152) 24%,var(--wash152)),var(--shade152) 72%);
+ box-shadow:inset 0 1px #fff2,inset 0 0 0 2px #0002,0 2px 5px #0003
+}
+#main64 #actions button.row[data-motif152]>span{text-shadow:0 1px 3px #020109,0 0 6px #0d0614}
+#main64 #actions button.row[data-motif152] b{color:color-mix(in srgb,var(--ink152) 44%,#fff8ec);font-size:clamp(16px,4.5vw,19px);line-height:1.18;overflow-wrap:anywhere}
+#main64 #actions button.row[data-motif152] small{color:#f1edf0;font:13px/1.33 system-ui;margin-top:3px;overflow-wrap:anywhere;text-wrap:pretty}
+#main64 #actions button.row[data-motif152] i{color:#fff3dd;text-shadow:0 1px 3px #000,0 0 6px #000;font-size:25px}
+html[data-art72=yes] #main64 #actions button.row[data-motif152]::before{
+ content:"";position:absolute;pointer-events:none;z-index:-1;inset:50% 0 auto auto;transform:translateY(-50%);
+ width:clamp(114px,41%,214px);aspect-ratio:1.5;min-height:100%;opacity:.94;
+ background:var(--scene152) var(--crop152)/430% 430% no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#0004 21%,#000d 63%,#000f 81%,#0008)
+}
+html[data-art72=yes] #main64 #actions button.row[data-motif152]::after{
+ content:"";position:absolute;pointer-events:none;z-index:-1;inset:0;
+ background:linear-gradient(0deg,#070514ab,#0a07152e 43%,transparent 72%),linear-gradient(90deg,transparent 44%,#07061555 66%,transparent 89%,#0703154a)
+}
+#main64 #actions button.row[data-motif152]:disabled{filter:saturate(.5)}
+@media(max-width:359px){
+ #main64 #actions button.row[data-motif152]{gap:8px;padding-inline:8px}
+ #main64 #actions button.row[data-motif152]>svg{width:34px;height:34px;padding:6px}
+}
+/* Town tiles keep the stable two-column grid. */
+html[data-art72=yes] #main64 #hub64 #menu button.row[data-motif152]:before{
+ background:var(--scene152) var(--crop152)/430% 430% no-repeat;
+ width:100%;min-height:100%;aspect-ratio:1.5;opacity:.94;mask-image:none
+}
+html[data-art72=yes] #main64 #hub64 #menu button.row[data-motif152]:not([data-span116=yes]):after{
+ background:linear-gradient(0deg,#070810f5,rgba(7,8,16,.78) 34%,#0708104a 70%,transparent),linear-gradient(55deg,var(--wash152),transparent 58%)
+}
+html[data-art72=yes] #main64 #hub64 #menu button.row[data-motif152][data-span116=yes]:before{
+ width:min(64%,340px);mask-image:linear-gradient(90deg,transparent,#000 60%)
+}
+html[data-art72=yes] #main64 #hub64 #menu button.row[data-motif152][data-span116=yes]:after{background:linear-gradient(90deg,#08061088 25%,#08061011)}
+#main64 #hub64 #menu button.row[data-motif152]:not([data-span116=yes]) small:not(.timer148){
+ display:block;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere
+}
+#main64 #hub64 #menu button.row[data-motif152] b{color:color-mix(in srgb,var(--ink152) 34%,#fffaee)}
+#main64 #hub64 #menu button.row[data-motif152]:not([data-suggest=yes]){border-color:color-mix(in srgb,var(--ink152) 38%,transparent)}
+html[data-art72=no] #main64 #hub64 #menu button.row[data-motif152]{
+ background:linear-gradient(120deg,color-mix(in srgb,var(--base140) 44%,var(--wash152)),var(--mid140))
+}
+html[data-art72=no] #main64 #hub64 #menu button.row[data-motif152]:not([data-span116=yes]){flex-direction:column;align-items:flex-start;gap:5px}
+html[data-art72=no] #main64 #hub64 #menu button.row[data-motif152]>svg{display:block;background:none;border:none;box-shadow:none;border-radius:0;color:var(--ink152);height:23px;width:23px;padding:0}
+/* Match the destination header to its tile. Preserve location-dependent and battle vistas. */
+html[data-art72=yes] :is(#banner,.echo61).art[data-motif152]:not(.opponent,.result,[data-inn=owned])::before{
+ background:var(--scene152) var(--crop152)/430% 430% no-repeat;
+ width:100%;min-width:100%;height:auto;min-height:100%;aspect-ratio:1.5;
+ inset:50% auto auto 50%;transform:translate(-50%,-50%);filter:none;opacity:1
+}
+html[data-art72=yes] :is(#banner,.echo61).art[data-motif152]:not(.opponent,.result,[data-inn=owned])::after{
+ background:linear-gradient(0deg,color-mix(in srgb,var(--base140) 95%,transparent),#0b051946 51%,transparent 92%),
+ linear-gradient(45deg,color-mix(in srgb,var(--wash152) 80%,transparent),transparent 64%)
+}
+#banner[data-motif152] #over,#main64[data-motif152] #actions>h3{color:var(--ink152,var(--glint140))}
+#banner[data-motif152] #title{color:#fff8e5;text-shadow:0 1px 4px #000,0 2px 9px #000}
+#main64 :is(#sections119,#innTabs74,.districtNav132) button[data-motif152]{
+ color:color-mix(in srgb,var(--ink152) 52%,#fffbf4);border-color:color-mix(in srgb,var(--ink152) 29%,transparent);
+ background:linear-gradient(115deg,color-mix(in srgb,var(--wash152) 65%,var(--base140)),var(--mid140))
+}
+#main64 :is(#sections119,#innTabs74,.districtNav132) button[data-motif152][aria-pressed=true]{
+ border-color:var(--ink152);color:#fff8ed;background:linear-gradient(120deg,color-mix(in srgb,var(--ink152) 23%,var(--wash152)),var(--wash152));box-shadow:inset 0 -2px var(--ink152)
+}
+#main64 #actions .districtNav132 [data-motif152] svg{color:var(--ink152)}
+/* Smaller destinations keep their original click targets and sticky controls. */
+:is(#actions,#net67 #body67) :is(.wide[data-city114],.enter127,.atlasLink121,.linkJ140,.world90 button,.market119 button)[data-motif152],
+#tabletop[data-screen=menu] details:not([data-id=albumTitle])>button[data-id]{
+ isolation:isolate;position:relative;overflow:hidden;
+ background:linear-gradient(115deg,color-mix(in srgb,var(--wash152) 65%,var(--mid140)),var(--base140));
+ border-color:color-mix(in srgb,var(--ink152) 44%,transparent);
+ text-shadow:0 1px 4px #000;color:color-mix(in srgb,var(--ink152) 36%,#fff)
+}
+html[data-art72=yes] :is(#actions,#net67 #body67) :is(.wide[data-city114],.enter127,.atlasLink121,.linkJ140,.world90 button,.market119 button)[data-motif152]::before,
+html[data-art72=yes] #tabletop[data-screen=menu] details:not([data-id=albumTitle])>button[data-id]::before{
+ content:'';position:absolute;pointer-events:none;inset:50% 0 auto auto;transform:translateY(-50%);
+ background:var(--scene152) var(--crop152)/430% 430% no-repeat;z-index:-1;width:min(52%,155px);aspect-ratio:1.5;min-height:100%;
+ mask-image:linear-gradient(90deg,transparent,#000 82%);opacity:.52
+}
+html[data-art72=yes] #net67 #body67 .menu132 button[data-motif152]:before{opacity:.35}
+#net67[data-motif152] #body67>h3{
+ position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,var(--wash152),var(--base140));
+ color:color-mix(in srgb,var(--ink152) 38%,#fff);text-shadow:0 2px 4px #000;
+ border:1px solid color-mix(in srgb,var(--ink152) 30%,transparent);border-radius:10px;
+ padding:10px 12px;min-height:46px
+}
+html[data-art72=yes] #net67[data-motif152] #body67>h3:not(.profile136[data-relic140])::after{
+ content:'';pointer-events:none;position:absolute;display:block;z-index:-1;inset:50% 0 auto auto;transform:translateY(-50%);
+ width:min(54%,180px);height:auto;min-height:100%;aspect-ratio:1.5;opacity:.74;
+ background:var(--scene152) var(--crop152)/430% 430% no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 70%);margin:0
+}
+/* Keep the game tools legible when the scenery switch is off. */
+#main64 #social134 button[data-motif152],#handbook119 #guideBody119 button[data-motif152],
+#vault140 header[data-motif152],#prefs119 .title119[data-motif152],#handbook119 .guideHead119[data-motif152]{
+ isolation:isolate;position:relative;overflow:hidden;
+ border-color:color-mix(in srgb,var(--ink152) 36%,transparent);
+ color:color-mix(in srgb,var(--ink152) 55%,#fff);text-shadow:0 1px 3px #000;
+ background:linear-gradient(105deg,color-mix(in srgb,var(--wash152) 63%,var(--base140)),var(--mid140))
+}
+#main64 #social134 button[data-motif152] svg,#vault140 header[data-motif152] #vaultTitle140{color:var(--ink152)}
+html[data-art72=yes] :is(#main64 #social134 button,#handbook119 #guideBody119 button,#vault140 header,#prefs119 .title119,#handbook119 .guideHead119)[data-motif152]::before,
+html[data-art72=yes] #prefs119 #gate67[data-motif152]::before{
+ content:'';position:absolute;pointer-events:none;z-index:-1;
+ inset:50% 0 auto auto;width:min(56%,182px);height:auto;min-height:100%;aspect-ratio:1.5;
+ transform:translateY(-50%);background:var(--scene152) var(--crop152)/430% 430% no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 75%);opacity:.55
+}
+html[data-art72=yes] #main64 #social134 button[data-motif152]::before{opacity:.38}
+#prefs119 .title119[data-motif152]{padding-inline:8px;border-radius:9px}
+#prefs119 #gate67[data-motif152]{border-color:var(--ink152);text-shadow:0 1px 3px #000}
+#handbook119 .guideHead119[data-motif152] #guideTitle119{color:var(--ink152)}
+button[data-motif152],#tabletop[data-screen=menu] details:not([data-id=albumTitle])>button[data-id]{
+ --menu133:linear-gradient(115deg,color-mix(in srgb,var(--wash152) 53%,var(--menu-mid133)),color-mix(in srgb,var(--mid140) 35%,var(--menu-low133)));
+ --selected133:linear-gradient(120deg,color-mix(in srgb,var(--ink152) 22%,var(--wash152)),var(--wash152))
+}
+
+#net67 #body67 .menu132 button[data-motif152] svg{color:var(--ink152)}
+#main64 .wide[data-city114][data-motif152]{isolation:isolate;position:relative;overflow:hidden;text-shadow:0 1px 4px #000;color:color-mix(in srgb,var(--ink152) 44%,white)}
+html[data-art72=yes] #main64 .wide[data-city114][data-motif152]:not(#actions *)::before{
+ content:'';pointer-events:none;position:absolute;z-index:-1;inset:50% 0 auto auto;transform:translateY(-50%);
+ width:min(42%,148px);aspect-ratio:1.5;min-height:100%;opacity:.54;
+ background:var(--scene152) var(--crop152)/430% 430% no-repeat;mask-image:linear-gradient(90deg,transparent,#000)
+}
+
 </style>
 
 <svg id="silhouettes125" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -3301,7 +3529,7 @@ html[data-afterlife143=gate] body:before{--gate143:99%}
 </svg>
 <header><div class=brand><button class=plain id=back>‹</button><button id=inbox71 type=button class=plain hidden aria-label="Сповіщення" aria-haspopup=dialog aria-live="polite"></button><span id=brand></span><button type=button class=plain id=ask119 aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button class=plain id=gear></button></div><button id="pin79" class="plain" hidden></button><div id=hud></div><div id=warn hidden></div></header>
 <div id=banner><div id=weather hidden aria-hidden=true></div><i class="air165" aria-hidden="true"></i><svg id="laurel165" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor"><path d="M50 14 57 40 74 47 57 54 50 79 43 54 26 47 43 40Z"/><path fill="#fffae0" d="M50 14V47H26L43 40ZM50 79V47H74L57 54Z"/><g transform="translate(0 0)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="currentColor" stroke-width="2" d="M56 91C12 82 0 42 28 14"/><path d="M26 19Q24 8 38 5Q36 16 26 19M18 35Q7 27 13 16Q20 22 18 35M16 47Q3 43 4 31Q14 36 16 47M20 62Q6 61 4 49Q17 52 20 62M30 75Q14 77 10 66Q21 65 30 75M44 85Q30 91 22 82Q31 78 44 85M18 40Q18 28 31 26Q28 37 18 40M23 65Q17 52 23 49Q29 56 23 65M35 77Q26 69 31 61Q39 67 35 77"/></g></svg><div id=over></div><h1 id=title></h1><div id=fx aria-hidden=true></div></div><main id=main64><div id=path62 hidden></div><p id=desc></p><small id=local></small><div role=status id=notice></div><div id=secretCard hidden></div><button type="button" id=trailTip hidden></button><div id=roadCard hidden></div><div id=hub64 hidden></div><section id=social134 aria-labelledby=socialTitle134 hidden><h3 id=socialTitle134></h3><button type=button aria-haspopup=dialog id=chat70></button><button type=button aria-haspopup=dialog id=players134></button><button type=button aria-haspopup=dialog id=profile134></button></section><nav id=sections119 hidden></nav><div id=innTabs74 hidden></div><div id=festival hidden></div><div id=market59 hidden></div><div id=wagon58 hidden></div><div id=family56 hidden></div><div id=residents hidden></div><div id=folk hidden></div><div id=actions></div><div id=crew></div><div id=time><small id=turnTimer164></small><small id=dayTimer63></small></div></main>
-<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.51.0</small></dialog>
+<footer></footer><div id="combatFx1394" aria-hidden="true"></div><dialog id=prefs119 aria-labelledby=preTitle119><div class=title119><strong id=preTitle119></strong><button id=close></button></div><button id="gate67">Гра онлайн</button><div id=prefsGrid119><select id=lang onchange="render()"><option value="0">Русский</option><option value="1">Українська</option><option value="2">English</option><option value="3">Polski</option><option value="4">Deutsch</option></select><button id=sound62></button><button id=motion></button><button id=tips></button><button id=toggle></button></div><details id=files119><summary id=filesTitle119></summary><div id="service"></div></details><small class=version119>Draconia Reborn · 1.52.0</small></dialog>
 <dialog id="create70" aria-labelledby="creatorTitle143"></dialog>
 <dialog id="net67" aria-label="Драконія онлайн"><div class="netHelp119"><button type="button" id="askOnline119" aria-label="Довідник" title="Довідник" aria-haspopup="dialog"></button><button id="leave67">Закрити ×</button></div><small id="status67" role="status"></small><div id="body67"></div></dialog>
 <dialog id="personal"></dialog>
@@ -18076,6 +18304,7 @@ function openReliquary140(slot=-1,item=-1){
   purse.replaceChildren()
   jnode140(purse,'span','⬡ '+s.g.toLocaleString('uk-UA'))
   jnode140(purse,'span','✧ '+(s.jewels140?.dust||0))
+  paint152(h,({bag:'smith',sets:'seals',relics:'reliquary',exchange:'merchant'})[tab])
   for(const b of nav.children)pressed(b,b.dataset.tab===tab)
   clearConfirm();body.replaceChildren();dock146.replaceChildren()
   feedback.dataset.error=failed146?'yes':'no'
@@ -18348,14 +18577,137 @@ async function worldPage140(el,tab){
  return request()
 }
 
+// Menu emblems. Each destination owns a path. Only known, static paths enter the markup.
+const emblems152=new Map(Object.entries({
+ favor62:'M2 7l10-5 10 5v13H2ZM2 7l8 6m4 0 8-6M12 11l2.5 3L12 17l-2.5-3Z',
+ storage:'M3 11V9q0-5 5-5h8q5 0 5 5v11H3ZM3 11h7m4 0h7M8 4v7m8-7v7m-6-1h4v5h-4Z',
+ delivery:'M3 16h10m-7 4h6m-7-8H2m5-3 2-6h11l2 6-4 7H8Zm3-6 3 6 6-6m-6 6-2 7M7 9h6l9 0',
+ potion:'M8 3h8M9 3v6l-6 9q-1 3 2 3h14q3 0 2-3l-6-9V3M6 14q3-2 6 0t6 0m-8 3h.1m4 1h.1',
+ supplies:'M2 11h20v9H2ZM6 11V6l4-3 4 3v5m-8-4h8m1 4 4-5 2 5M6 14v3m4-3v3m4-3v3m4-3v3',
+ market:'M2 9l3-6h14l3 6q-2 5-5 1-2 4-5 0-3 4-5 0-3 4-5-1ZM4 13v8h16v-8M2.5 16h19M8 3L7 8m9-5 1 5',
+ forge:'M2 8h13V6h7v5h-2q-4 0-5 3v2l4 3v2H6v-2l4-3v-3Q4 13 2 8ZM8 5 6 3m5 2 1-3M9 16h6',
+ bazaar114:'M12 2v19M7 21h10M3 7l9-3 9 3M5 7l-3.5 8h7L5 7Zm14 0-3.5 8h7L19 7ZM1.5 15a3.7 3.7 0 0 0 7 0m7 0a3.7 3.7 0 0 0 7 0',
+ caravans135:'M3 12V8a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v4M8 3a5 5 0 0 1 5 5v4M2 12h18v4h-1m-5 0H9m-5 0H3l-1-4m18 2h2M9 18a3 3 0 1 0-6 0 3 3 0 1 0 6 0Zm11 0a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z',
+ banking:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM2 8h2m-2 8h2M17 12a4.5 4.5 0 1 0-9 0 4.5 4.5 0 1 0 9 0Zm-4.5 0V8m0 4-3.4 2m3.4-2 3.4 2',
+ cargo74:'M2.5 7 12 2l9.5 5v10L12 22l-9.5-5ZM3 7l9 5 9-5m-9 5v10M7 5l9.5 5v4',
+ trade:'M13 8a5.5 5.5 0 1 0-11 0 5.5 5.5 0 1 0 11 0ZM7.5 6 9 8 7.5 10 6 8ZM10 13a6 2.5 0 1 0 12 0 6 2.5 0 1 0-12 0Zm0 0v6c0 3.3 12 3.3 12 0v-6M10 16c0 3.3 12 3.3 12 0',
+ wagon:'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0ZM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0ZM12 2v7m0 6v7M2 12h7m6 0h7M5 5l5 5m4 4 5 5M5 19l5-5m4-4 5-5',
+ boss135:'M8 11q-2-3 1-6l1 3q3-2 2-6 7 4 4 9M3 11h4v3h3v-3h4v3h3v-3h4v5l-2 2v3H5v-3l-2-2ZM12 18v3',
+ dragon135:'M3 13l6-6-1-4 5 2 7-3-3 6 5 4-5 1q4 3 3 8H9l5-5-8 2-4-2ZM9 11l2-1m-6 5h.1',
+ raid135:'M2 21h20M3 21V11a9 9 0 0 1 18 0v10M7 21V11a5 5 0 0 1 10 0v10M3 12h4m10 0h4M12 2v4M5.5 5l3 2.5m7 0 3-2.5M9 17h6m-4-3h2',
+ league135:'M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 7 6 7m10-7h4q0 7-6 7M12 14v4m-4 3 2-3h4l2 3ZM12 6l1.5 2-1.5 2-1.5-2Z',
+ duels135:'M6 15 17 4l4-1-1 4-11 11M18 15l-3-3m-3-3L7 4 3 3l1 4 5 5m3 3 3 3M4 13l7 7m2 0 7-7M3 21l4-4m10 0 4 4',
+ night135:'M18 2a6.5 6.5 0 1 0 4 8q-7 1-4-8ZM2 16l6-6 6 6m-10-2v7h8v-7M8 21v-3M4 3v4M2 5h4',
+ adventures135:'M2 20 14 3M10 3 22 20H2M8 20l4-7 4 7M17 4h4m-2-2v4M2 8h3m-1.5-1.5v3',
+ wild:'M9 2 3 11h3l-4 7h14l-4-7h3ZM9 18v4M16 7l2-3 4 9h-3l3 5h-4m0 0v3',
+ leisure:'M12 2v2m-7 8a7 7 0 0 1 14 0q0 3 2 5H3q2-2 2-5Zm4 5q3 8 6 0M2 8l2-3m16 0 2 3',
+ ring:'M2 7a10 4 0 1 0 20 0 10 4 0 1 0-20 0Zm0 0 2 11q8 6 16 0l2-11M7 19v-4m10 4v-4m-7 6v-4a2 2 0 0 1 4 0v4',
+ seals:'M19 9a7 7 0 1 0-14 0 7 7 0 1 0 14 0ZM8 15l-2 7 6-3 6 3-2-7M12 5.5l3 3.5-3 3.5-3-3.5Z',
+ fair:'M12 22V8q-4-3 0-6 4 3 0 6ZM12 13Q6 13 5 7q6 0 7 6Zm0 6q-7 0-8-6 6 0 8 6Zm0-6q6 0 7-6-6 0-7 6Zm0 6q7 0 8-6-6 0-8 6Z',
+ council135:'M2 9 12 2l10 7ZM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20M12 6h.1',
+ tavern:'M3 8h13v11q0 2-2 2H5q-2 0-2-2Zm13 2h3q6 0 1 7h-4M7.5 12v5m4-5v5M3 8Q0 3 6 4q3-4 6-1 6-1 4 5',
+ estate:'M2 11 12 2l10 9M5 9v12h14V9M9 21v-6a3 3 0 0 1 6 0v6M16 5V3h3v5m-7 0h.1',
+ travel:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17',
+ square:'M2 14h20q-2 5-10 5T2 14ZM8 22h8m-4-3v3M3 10c0-5 9-5 9 4 0-9 9-9 9-4M12 9V2m-3 3 3-3 3 3',
+ yard:'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5m0 5 6-6V4l3-2v3h2l-3 3h-4',
+ guideContinue:'M18 3C13 2 12 7 13 11l6 1q5-8-1-9ZM13 14l5 1q-3 6-5-1ZM7 6C2 7 3 12 5 15l5-1q1-9-3-8ZM5 18l5-1q0 7-5 1Z',
+ bag:'M3 10V8q0-3 3-3h12q3 0 3 3v2l-7 3m-4 0-7-3M4 11v7q0 3 3 3h10q3 0 3-3v-7M9 5V2h6v3M10 12h4v4h-4Z',
+ saga:'M8 14Q3 10 9 5l1 4q4-2 3-7 8 7 3 12ZM5 14h14l-2 3H7Zm5 3-1 5m5-5 1 5',
+ starShop:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5ZM5 3v4M3 5h4m12 12v4m-2-2h4',
+ innOffice:'M12 8a5 5 0 1 0-10 0 5 5 0 1 0 10 0ZM11 11l10 10m-5-5 3-3m-6 0 2-2M6 7h.1',
+ domain113:'M3 6l5 2 4-5 4 5 5-2-2 8H5ZM2 21q8-9 20 0m-10-1 2-2M7 11h10',
+ land:'M12 18v-4q0-9 9-10-1 9-9 10ZM3 7q8 0 9 9-8 0-9-9ZM2 21q10-6 20 0',
+ mine132:'M3 20 15 8l2 2L5 22ZM6 3q11-2 15 12L6 3ZM17 5l3-3M14 17h6l2 2-5 3-5-3Z',
+ pastime:'M4 3h11q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM6 7h.3m6.7 0h.3M6 14h.3m6.7 0h.3m-3.8-3.5h.3M21 8v11q0 2-2 2H8',
+ world135:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0ZM12 2C6 7 6 17 12 22c6-5 6-15 0-20ZM2 12h20M4 6q8 4 16 0M4 18q8-4 16 0',
+ clans132:'M3 4h18M12 2v2M5 4v13l7 5 7-5V4M9 13l3-5 3 5-3 3Z',
+ legacy132:'M3 21V4h3v3h3V4h2v7h3V4h2v3h3V4h2v17h-6v-4a3 3 0 0 0-6 0v4Z',
+ hero:'M4 21q0-6 8-6t8 6M17 8a5 5 0 1 0-10 0 5 5 0 1 0 10 0Z',
+ family:'M12 21 3 12C-2 6 6-1 12 6c6-7 14 0 9 6ZM9 12l3-3 3 3-3 3Z',
+ talent:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',
+ crew:'M2 21v-2a6 5 0 0 1 12 0v2M12 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0ZM16 4a4 4 0 0 1 0 7m1 4q5 0 5 6',
+ project:'M2 13h20v8H2ZM7 13V6h10v7M8 13v8m8-8v8M12 2v4',
+ tasks:'M5 19V6q0-3 3-3h10q3 0 3 3v2h-4M17 4v15q0 2-2 2H5q-2 0-2-2v-2h10q-1 4 2 4M8 11l2 2 4-5',
+ route128:'M5 20h13a3 3 0 0 0 0-6h-5a3 3 0 0 1 0-6h2M5 20a1.8 1.8 0 1 0-3.6 0 1.8 1.8 0 0 0 3.6 0ZM15 11V2l7 3-7 3',
+ toAccessories127:'M9 3a3 3 0 0 0 6 0l6 2-3 6-2-1 2 10-6 2-6-2 2-10-2 1-3-6ZM12 10v8m-4-3h8',
+ gearMarket135:'M4 12V9a8 7 0 0 1 16 0v3l-6 2v8l6-4v-6M4 12v6l6 4v-8ZM3 9h18M12 2v7',
+ production:'M9 5l1-3h4l1 3 3 1 3-1 1 4-3 3 3 3-1 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-1-4 3-3-3-3 1-4 3 1ZM16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0Z',
+ reliquary:'M3 3l9 6 9-6M12 9l6 6-6 7-6-7ZM12 13v4M7 3l5 3 5-3',
+ forest:'M4 16Q2 4 21 3q-1 19-14 16M3 21l13-13M9 15h6m-3-3V8',
+ hunt:'M12 22q-6-7-4-11 4-3 8 0 2 4-4 11ZM8 11Q2 10 2 4m4-2q-1 6 3 7m7 2q6-1 6-7m-4-2q1 6-3 7M11 15h.1m2 0h.1'
+}).map(([key,d])=>[key,'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>']))
+function emblem152(key){return emblems152.get(key)||''}
+
+// Each destination has a fixed illustration independent of language, rank,
+// inventory and ordering. No game state, audio, request or timer lives here.
+const panels152={
+ hero:{main:'hero',skills:'talent',legacy:'legacy'},
+ bag:{gear:'toAccessories127',stock:'potion',gifts:'chestGame'},
+ forge:{main:'forge',gear:'gearMarket135'},
+ market:{main:'market',trade:'merchant'},
+ tavern:{rest:'tavern',stories:'news'},
+ innOffice:{setup:'innOffice',hall:'tavern',prices:'merchant'},
+ caravans135:{main:'caravans135',delivery:'delivery'},
+ estate:{main:'estate',farm:'land',work:'production',stock:'storage',venues:'innOffice',lands:'domain113',castle:'fort'},
+ crew:{main:'pets',team:'crew',hire:'hire',trips:'trips',supply:'storage'},
+ tasks:{main:'tasks',story:'saga',local:'favor62'},
+ seals:{main:'seals',change:'pact',city:'honor'}
+}
+const provinces152={settlement:'domain113',people:'people',orders:'orders',accounts:'banking',council:'council135',trade:'trade',land:'atlas',state:'board'}
+const online152={
+ news:'news',board:'board',people:'people',more:'more',duels:'duels135',guild:'clans132',market:'merchant',
+ boss:'boss135',dragon135:'dragon135',raid:'raid135',league:'league135',night135:'night135',
+ family:'family',council:'council135',secret:'secret',person:'hero',honor:'honor',gods:'gods',event:'event',
+ routes:'delivery',pact:'pact',smith:'smith',front:'fort',history:'tasks',path:'guideContinue',divine:'gods',
+ kin:'family',school:'yard',orders:'orders',ages:'atlas',lands:'world135',folk:'people',life:'legacy',pantry:'storage',
+ fort:'fort',court:'board',heirs:'legacy',drakes:'dragon135',shadow:'night135',jobs:'production',altar:'gods',inbox:'news'
+}
+const clan152={home:'clans132',fort:'fort',members:'people',recruit:'hire',ranks:'honor',tasks:'orders',wars:'pact',
+ fund:'banking',leaders:'board',chat:'news',board:'tasks'}
+const exchange152={start:'bazaar114',board:'bazaar114',stock:'storage',work:'production',orders:'orders',auction:'smith',rich:'banking',buy:'market',sell:'merchant'}
+function paint152(el,key){
+ if(!el)return
+ if(!key){delete el.dataset.motif152;return}
+ if(el.dataset.motif152!==key)el.dataset.motif152=key
+}
+function menuArt152(page,busy,main){
+ const bar=$('banner'),room=s.room||page
+ // Detailed castle, owned inn, forge levels and enemy portraits take precedence.
+ const illustrated=!busy&&!bar.dataset.opponent&&!bar.classList?.contains('result')
+ paint152(main,busy?'':room)
+ paint152(bar,illustrated&&['trade','adventures135','caravans135','leisure','bag','crew','market','banking','yard','fair','tasks','starShop','innOffice','ring','seals'].includes(room)?room:'')
+ if(busy)return
+ for(const el of main.querySelectorAll('#actions button.row[data-id],#menu button.row[data-id]')){
+  let key=el.dataset.id
+  if(key==='hero')key=el.dataset.suggest?'talent':'family'
+  if(key==='estate'&&page!=='square')key=page==='bag'?'storage':'production'
+  if(key==='market'&&page==='bag'&&el.dataset.bag77==='stock')key='potion'
+  if(key==='wagon'&&page==='caravans135')key='delivery'
+  paint152(el,key)
+  const svg=el.querySelector(':scope > svg'),mark=emblem152(key)
+  if(svg&&mark)svg.outerHTML=mark
+ }
+ const icons={camp162:'saga',innDirectory119:'tavern',venueOffice132:'banking',night126:'night135',
+  society127_family:'family',society127_fort:'fort',society127_jobs:'production',realms121:'atlas'}
+ for(const el of main.querySelectorAll('.wide[data-id][data-city114],.enter127,.atlasLink121,.linkJ140,[data-district132]')){
+  const key=el.dataset.district132?provinces152[el.dataset.district132]:el.classList.contains('linkJ140')?'reliquary':icons[el.dataset.id]
+  if(key)paint152(el,key)
+ }
+ for(const tab of $('innTabs74').children)paint152(tab,panels152[room]?.[tab.dataset.bag77||tab.dataset.tab74])
+}
+
 let portalEntry121
 let hallEntry127
 let nightEntry126
 // This navigation only filters existing controls. No state or command IDs are saved.
 if(typeof HTMLDetailsElement!=='undefined'&&$('sections119')){
+ paint152($('gate67'),'world135')
+ paint152($('prefs119')?.querySelector('.title119'),'atlas')
+ paint152($('handbook119')?.querySelector('.guideHead119'),'guide')
  let last='',selected=''
  organize119=(page,busy)=>{
   const nav=$('sections119'),main=$('main64'),key=busy?'':page+'/'+s.room
+  menuArt152(page,busy,main)
   const entered=key!==last,from=last
   last=key
   if(entered)selected=''
@@ -18438,6 +18790,7 @@ if(typeof HTMLDetailsElement!=='undefined'&&$('sections119')){
    for(const id of groups){
     const button=document.createElement('button')
     button.type='button';button.dataset.show119=id
+    paint152(button,panels152[s.room||page]?.[id])
     const estate=page==='estate'&&!s.room
     if(estate){
      button.innerHTML=icon(estateIcons132[id])
@@ -18724,6 +19077,7 @@ function openGuide119(online=false){
   put65(root,'h4','Усі теми')
   for(const group of groups){
    const link=nav(group[0],()=>show(group))
+   paint152(link,['guideContinue','saga','hero','estate','leisure','bazaar114','world135'][groups.indexOf(group)])
    put65(link,'span',group[1].length+'  ›').setAttribute('aria-hidden','true')
   }
  }
@@ -18766,7 +19120,8 @@ function online67(){
   el.type=type;el.maxLength=n;el.autocomplete=type==='password'?'current-password':type==='email'?'email':'off'
   return el
  }
- function page(title,back){
+ function page(title,back,scene='world135'){
+  paint152(box,scene)
   leaveRoom70();$('leave67').textContent=t('close')+' ×'
   body.replaceChildren();say('')
   if(back)button(words('‹ Назад','‹ Назад','‹ Back','‹ Wstecz','‹ Zurück'),back).className='back74'
@@ -19438,7 +19793,7 @@ function online67(){
  const primary176=(op,arg={})=>rpc('hero/'+op,arg)
  const status176=msg=>{pin79.hidden=false;pin79.textContent=msg}
  function archive176(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.51.0',state})],{type:'application/json'}))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'draconia',format:1,version:'1.52.0',state})],{type:'application/json'}))
   const link=document.createElement('a');link.download='Draconia-'+me.id+'-'+Date.now()+'.json';link.href=url;link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
@@ -19536,7 +19891,7 @@ function online67(){
  }
  async function notifications135(back=()=>box.close(),force=true){
   const turn=epoch,again=()=>notifications135(back,false)
-  page('Сповіщення',back)
+  page('Сповіщення',back,'news')
   if(force){
    say('Завантаження…')
    const [ok]=await Promise.all([refreshAlerts135(true),sync71()])
@@ -19627,7 +19982,7 @@ function online67(){
   }
  }
  async function inspect71(p,back){
-  page(who(p),back)
+  page(who(p),back,'hero')
   const turn=epoch
   await showLook71(p,back)
   if(p.accepted&&turn===epoch&&box.open)button('Листування',()=>chat(p,back))
@@ -19640,7 +19995,7 @@ function online67(){
    if(!guard79)return
   }
   const data=await rpc('legend/'+op,{before,law:law78(1)?1:2})
-  page('Зала легенд',back)
+  page('Зала легенд',back,'honor')
   add(body,'small','Перемога над 200 драконами · лише підтверджені сервером перемоги')
   if(data.mine)button('Прибрати мій запис із зали',()=>hall78('hide',null,back))
   else if(guard79&&s.k>=200&&look71()){
@@ -19736,7 +20091,7 @@ function online67(){
    return
   }
   if(!valid()||a.me!==current.id)return
-  page(title,back)
+  page(title,back,'travel')
   const wrap=add(body,'div','');wrap.className='world90 clans132'
   const hint=(p,text)=>add(p,'small',text)
   const panel=(title,fold=false)=>{
@@ -19829,7 +20184,7 @@ function online67(){
     const next=['found','join','agree','leave','note'].includes(verb)?{view132:verb==='note'?'board':'home'}:current
     return world90('guild',next,{do:verb,rev:a.rev,date:a.date,guild:a.guild??null,...params},origin)
    }
-   page(labels[view]||'Клани',view==='home'||opts.alerts135&&view==='recruit'?back:()=>draw('home',rootScroll))
+   page(labels[view]||'Клани',view==='home'||opts.alerts135&&view==='recruit'?back:()=>draw('home',rootScroll),clan152[view])
    const wrap=add(body,'div','');wrap.className='world90 clans132'
    const link=(label,fn,parent=wrap)=>button(label,fn,parent)
    const jump=(label,where,params={},parent=wrap)=>link(label,()=>world90(where,params,null,reload),parent)
@@ -19904,7 +20259,7 @@ function online67(){
      for(const [id,title] of Object.entries(labels)){
       if(a.legacy132&&!['members','wars','board'].includes(id))continue
       const item=link(title,()=>{rootScroll=box.scrollTop;draw(id)},menu)
-      item.insertAdjacentHTML('afterbegin',icon(glyphs[id]))
+      paint152(item,clan152[id]);item.insertAdjacentHTML('afterbegin',icon(glyphs[id]))
      }
     }else{
      const pending=a.pending
@@ -20199,7 +20554,7 @@ function online67(){
   }
   const done=k=>a.done.includes(k),name=city=>cities[city][+L.value]
   const back=origin||(main.includes(tab)?()=>box.close():()=>world90('more'))
-  const heading=page(main.includes(tab)?'Світ Драконії':worldLabels[tab],back)
+  const heading=page(main.includes(tab)?'Світ Драконії':worldLabels[tab],back,online152[tab])
   if(tab==='people')playerTabs135(group,back,opts.text)
   const wrap=add(body,'div','');wrap.className='world90'
   const block=(title='',info='',parent=wrap)=>{
@@ -20302,7 +20657,7 @@ function online67(){
     for(const row of entries)if(row){
      const [k,info]=row
      const e=link('',()=>world90(k,{},null,()=>world90('more',{open:k},null,origin)),section)
-     add(e,'b',worldLabels[k]+' ›');hint(info,e)
+     paint152(e,online152[k]);add(e,'b',worldLabels[k]+' ›');hint(info,e)
     }
    }
    fold('Торгівля та ремесло',[
@@ -21067,7 +21422,7 @@ function online67(){
  function home(){
   if(!me)return session?profile(pendingName):login()
   if(!main176&&!guard79)return connect176()
-  page(who(me));profile136(me.id);gate.textContent='Онлайн · '+who(me)
+  page(who(me),null,'hero');profile136(me.id);gate.textContent='Онлайн · '+who(me)
   add(body,'small','Вхід за ніком · '+me.name+(device?' · Автовхід увімкнено':''))
   showSocial134()
   add(body,'h3','Герой і збереження')
@@ -21107,7 +21462,7 @@ function online67(){
    return
   }
   if(!me||!box.open||!guard79)return
-  page(title)
+  page(title,null,'banking')
   if(a.note)add(body,'p',a.note)
   if(a.rev!==guard79.rev||s.place!=='banking'||s.e||s.dead||s.night126){
    add(body,'p','Онови стан героя й відкрий банк знову.')
@@ -21200,8 +21555,9 @@ function online67(){
  }
  function routes119(rows,parent=body,variant=''){
   const grid=add(parent,'div','');grid.className='market119 '+variant
-  for(const [title,hint,fn] of rows){
+  for(const [title,hint,fn,key] of rows){
    const b=button(title,fn,grid)
+   paint152(b,exchange152[key])
    b.dataset.hint=hint
    if(hint)b.setAttribute('aria-label',title+' · '+hint)
   }
@@ -21245,13 +21601,13 @@ function online67(){
  async function openBazaar114(tab='start',filter=-1,offset=0,singles=null,returnRaid=null){
   const enter=()=>{box.close();openWork135()}
   if(!me||!main176&&!guard79){
-   page(hub114)
+   page(hub114,null,'bazaar114')
    const c=card114('Торгуй з іншими гравцями','Увійди, щоб заготовляти матеріали, заробляти золото й укладати угоди. Доступно з першого рівня.')
    button('Увійти у гру',home,c)
    button('Особиста заготівля · Володіння → Виробництво',enter)
    return
   }
-  page(hub114)
+  page(hub114,null,'bazaar114')
   add(body,'small','Перевіряю ціни й залишки…')
   try{view114(await rpc('trade114/board',{filter,offset,ranking:tab==='rich'}),tab,filter,offset,singles,returnRaid)}
   catch(e){
@@ -21274,13 +21630,13 @@ function online67(){
     const rest=v.mine.find(x=>x.good===arg.good)
     say(msg[op]||(rest?'У заявці залишилося лотів · '+rest.lots:'Угоду виконано · дивись «Склад»'))
    }catch(e){
-    page(hub114)
+    page(hub114,null,'bazaar114')
     button('Перевірити стан',refresh)
     throw e
    }
   }
   function pick(buy){
-   page(buy==null?'Вибери товар':buy?'Що купити?':'Що продати?',back)
+   page(buy==null?'Вибери товар':buy?'Що купити?':'Що продати?',back,buy==null?'bazaar114':buy?'market':'merchant')
    const entries=[]
    for(let g=0;g<goods114.length;g++){
     if(buy===false&&d.stock[g]<lot114[g])continue
@@ -21323,7 +21679,7 @@ function online67(){
   }
   const names={start:hub114,board:'Торги між гравцями',work:'Робота',orders:'Замовлення',stock:'Склад',rich:'Багатії'}
   const start=()=>go('start')
-  page(names[tab]||hub114,returnRaid||(tab==='start'?singles:filter>=0?()=>go('board'):tab==='board'&&singles?singles:start))
+  page(names[tab]||hub114,returnRaid||(tab==='start'?singles:filter>=0?()=>go('board'):tab==='board'&&singles?singles:start),exchange152[tab])
   budget119(d)
   const ready=d.queue.filter(x=>!x.left),next=d.queue.find(x=>x.left>0)
   const nav=[
@@ -21352,7 +21708,7 @@ function online67(){
     }
     if(c)c.className+=' next119'
    }
-   routes119([['Купити','За золото',()=>pick(true)],['Продати','Зі складу',()=>pick(false)]],body,'primary119')
+   routes119([['Купити','За золото',()=>pick(true),'buy'],['Продати','Зі складу',()=>pick(false),'sell']],body,'primary119')
    routes119(nav.slice(0,4))
    const secondary=more119('Аукціон і рейтинг')
    routes119(nav.slice(4),secondary)
@@ -21487,7 +21843,7 @@ function online67(){
    button('Підтвердити',fn,row)
    button('Скасувати',refresh,row)
   }
-  page('Аукціон печаток',()=>openBazaar114())
+  page('Аукціон печаток',()=>openBazaar114(),'smith')
   add(body,'b','Доступно · '+d.gold+' ⬡')
   if(d.locked)add(body,'small','У ставках на печатки · '+d.locked+' ⬡')
   add(body,'small','Печатки прикрашають колекцію. Онови торги, щоб забрати виграш або виторг.')
@@ -21570,7 +21926,7 @@ function online67(){
     button('Скасувати',refresh,card)
    },parent)
   }
-  page(tab==='raid'?'Дракон п’яти міст':hall113,back)
+  page(tab==='raid'?'Дракон п’яти міст':hall113,back,tab==='raid'?'dragon135':'orders')
   if(tab!=='raid')add(body,'small',hub114)
   add(body,'b',balance(d))
   add(body,'small',names.map((name,i)=>name+' × '+stock[i]).join(' · '))
@@ -21661,7 +22017,7 @@ function online67(){
   const user=me,turn=epoch
   const alive=()=>turn===epoch&&me===user&&!!guard79&&box.open
   return open(async()=>{
-   page(en172('За океаном','Overseas'),()=>box.close())
+   page(en172('За океаном','Overseas'),()=>box.close(),'trips')
    say(en172('Читаю судновий журнал…','Reading the log…'))
    const log=await rpc('ocean138/read')
    if(!alive())return
@@ -21996,7 +22352,7 @@ function online67(){
    link(wrap,'Оновити',reload).className='minor70'
   }
   return open(()=>{
-   page('Атлас земель',close)
+   page('Атлас земель',close,'atlas')
    return load({zone:z,province,kind:view==='mine'?'mine':view==='rule'?'election':'players',offset:0})
   })
  }
@@ -22013,7 +22369,7 @@ function online67(){
  function keepRank133(n){return n>=50?'Цитадель':n>=15?'Фортеця':n>=5?'Форт':'Вежа'}
  innDirectory119=()=>open(async()=>{
   const back=()=>box.close()
-  page(ui74('directory'),back)
+  page(ui74('directory'),back,'tavern')
   if(!me||!main176&&!guard79){
    add(body,'p','Увійди в гру, щоб побачити таверни інших гравців і пообідати перед роботою.')
    button('Увійти у гру',home)
@@ -22024,7 +22380,7 @@ function online67(){
  async function exchange(back=()=>openBazaar114('work')){
   const w=await market('wallet'),reload=()=>exchange(back)
   const venues=(kind,filter)=>directory(kind,s.zone,filter,0,reload,true)
-  page('Міські роботи',back)
+  page('Міські роботи',back,'production')
   button('Біржа п’яти міст',()=>openBazaar114())
   add(body,'b',balance(w))
   button(hall113,()=>openExchange113('stock',0,reload))
@@ -22057,10 +22413,10 @@ function online67(){
   const reload=()=>manage127(back)
   if(till.rev!==guard79.rev)await send79()
   if(guard79?.rev!==till.rev||guard79.retry){
-   page('Каса таверн',back);button('Оновити',reload)
+   page('Каса таверн',back,'banking');button('Оновити',reload)
    return say('Стан змінився. Перевір виторг.')
   }
-  page('Мої таверни',back)
+  page('Мої таверни',back,'innOffice')
   const inns=w.mine.filter(x=>x.kind==='inn'),zone=s.zone
   const city=cities[zone][+L.value],cost=s.tav?0:300
   const card=add(body,'section','')
@@ -22098,7 +22454,7 @@ function online67(){
  hallEntry127=()=>open(()=>manage127())
  async function properties(back=exchange){
   const w=await market('wallet'),reload=()=>properties(back)
-  page(s.united127?'Бюро замовлень':'Мої заклади',back)
+  page(s.united127?'Бюро замовлень':'Мої заклади',back,s.united127?'orders':'innOffice')
   add(body,'b',balance(w))
   for(const k of s.united127?['keep']:['inn','keep']){
    const inn=k==='inn',v=w.mine.find(x=>x.kind===k)
@@ -22317,14 +22673,14 @@ function online67(){
    if(turn!==epoch||!me)return
    if(op!=='panel')await send79()
    if(turn!==epoch||!me||!box.open)return
-   page('Ніч у Драконії',back)
+   page('Ніч у Драконії',back,'night135')
    add(body,'p',err.message||'Не вдалося перевірити результат.')
    if(op!=='panel')add(body,'small','Перед повтором звір звіт і баланс.')
    button('Перевірити стан',()=>night126(tab,back))
   }
  }
  function drawNight126(a,tab,back){
-  page('Ніч у Драконії',back)
+  page('Ніч у Драконії',back,'night135')
   const wrap=add(body,'div','');wrap.className='world90 night126'
   const text=(root,str)=>add(root,'small',str)
   const card=(title,desc,root=wrap)=>{
@@ -22603,7 +22959,7 @@ function online67(){
    return
   }
   if(!me||!box.open)return
-  page(title,back)
+  page(title,back,risk?'duels135':'boss135')
   const wrap=add(body,'div','');wrap.className='world90'
   const text=(where,line)=>add(where,'small',line)
   const block=(heading,info='',where=wrap)=>{
@@ -22727,6 +23083,7 @@ function online67(){
    const label=(id,glyph,text)=>{
     const button=$(id)
     button.innerHTML=icon(glyph)
+    paint152(button,({players134:'people',chat70:'news',profile134:'hero'})[id])
     add(button,'span',text)
    }
    label('players134','crew',words('Игроки','Гравці','Players','Gracze','Spieler'))
@@ -22784,7 +23141,7 @@ function online67(){
   const z=s.zone,v=await rpc('town',{zone:z,offset:start})
   if(!onSquare()||s.zone!==z)return box.close()
   lastZone=z;offset=start;visitors134=v.total;showSocial134()
-  page(words("Игроки","Гравці","Players","Gracze","Spieler"),back);playerTabs135('near',back)
+  page(words("Игроки","Гравці","Players","Gracze","Spieler"),back,'people');playerTabs135('near',back)
   add(body,'b',city()+' · '+count(v.total))
   add(body,'small',v.total?words("Чтобы добавить друга, открой его профиль. Вы оба должны быть на этой площади.","Щоб додати друга, відкрий його профіль. Ви обоє маєте бути на цій площі.","Open a player’s profile to add them as a friend. You must both be in this square.","Aby dodać znajomego, otwórz jego profil. Oboje musicie być na tym placu.","Um jemanden als Freund hinzuzufügen, öffne das Profil. Ihr müsst beide auf diesem Platz sein."):words("Пока здесь только ты. Договоритесь встретиться на площади одного города.","Зараз тут лише ти. Домовтеся зустрітися на площі одного міста.","You’re the only one here. Arrange to meet in the same city square.","Na razie nikogo tu nie ma. Umówcie się na placu w tym samym mieście.","Du bist hier allein. Vereinbart ein Treffen auf demselben Stadtplatz."))
   for(const p of v.people)playerRow136(button(who(p)+' ›',async()=>{
@@ -22808,13 +23165,13 @@ function online67(){
  portalEntry121=(kind='kingdom',govern=false)=>open(async()=>{
   const back=()=>box.close()
   if(!me||!main176&&!guard79){
-   page('Карта володінь',back)
+   page('Карта володінь',back,'atlas')
    add(body,'p','Увійди в акаунт, щоб відвідати королівства гравців і пройти крізь портали. Мандрівки тут не витрачають ходів.')
    add(body,'small','Власне королівство відкривається за 30 перемог над драконами, а світ — за 200.')
    button('Увійти у гру',home)
    return
   }
-  page('Карта володінь',back);say('Відкриваю карту…')
+  page('Карта володінь',back,'atlas');say('Відкриваю карту…')
   await realms121(kind,back,govern)
  })
  // Six reusable insignia. Only fixed SVG paths are rendered as markup.
@@ -22947,12 +23304,12 @@ function online67(){
    try{d=await lands121('list',{kind:type,offset,q})}
    catch(e){
     if(!box.open)return
-    const root=panel('Карта володінь',back)
+    const root=panel('Карта володінь',back,'atlas')
     info(root,e.message);btn(root,'Спробувати ще раз','retry',reload)
     return
    }
    if(!box.open)return
-   const root=panel('Карта володінь',back),tabs=room(root,'tabs121')
+   const root=panel('Карта володінь',back,'atlas'),tabs=room(root,'tabs121')
    for(const [k,name] of [['kingdom','Королівства'],['world','Світи гравців']]){
     const b=btn(tabs,name,'list',()=>browse(k))
     b.setAttribute('aria-pressed',String(k===type))
@@ -23223,7 +23580,7 @@ function online67(){
   selected70=room
   const audience={room,zone:guard79?s.zone:ownLook79?.zone??0},key=room==='city'?room+audience.zone:room
   const back=()=>discuss70(room)
-  page(words("Чат","Чат","Chat","Czat","Chat"),()=>box.close())
+  page(words("Чат","Чат","Chat","Czat","Chat"),()=>box.close(),'news')
   const tabs=add(body,'div','');tabs.className='rooms70'
   for(const [id,label] of Object.entries(rooms70())){
    const tab=button(label,()=>discuss70(id),tabs)
@@ -23345,7 +23702,7 @@ function online67(){
   const reload=()=>friends(back,focus)
   const [rows]=await Promise.all([rpc('friends'),sync71()])
   if(!box.open||!me)return
-  page(words("Игроки","Гравці","Players","Gracze","Spieler"),back);playerTabs135('friends',back)
+  page(words("Игроки","Гравці","Players","Gracze","Spieler"),back,'people');playerTabs135('friends',back)
   const priority=p=>focus==='mail'&&unread71[p.id]?0:p.incoming&&!p.accepted?1:unread71[p.id]?2:p.accepted?3:4
   rows.sort((a,b)=>priority(a)-priority(b))
   add(body,'b',words("Друзья и письма","Друзі й листи","Friends and letters","Znajomi i listy","Freunde und Briefe"))
@@ -23371,7 +23728,7 @@ function online67(){
   ++serial71
   const [data,peerLook]=await Promise.all([social71('chat',{id}),art?social71('view',{id}).catch(()=>null):null])
   badges71(data)
-  page(who(p),back)
+  page(who(p),back,'hero')
   profile136(id)
   button(words("Профиль · ","Профіль · ","Profile · ","Profil · ","Profil · ")+p.name,()=>inspect71({...p,accepted:true},()=>chat(p,back))).className='peer71'
   const limits=add(body,'small','')
