@@ -38,11 +38,11 @@ setup = """()=>{
 expected = {
     'trade': 'market forge bazaar114 caravans135 banking cargo74',
     'adventures135': 'boss135 dragon135 raid135 league135 duels135 night135',
-    'square': 'tavern trade leisure pastime yard clans132 wild estate adventures135 world135',
+    'square': 'tavern trade leisure pastime yard clans132 wild estate adventures135 world135 farm153 work153 stock153',
     'leisure': 'ring seals fair council135',
     'caravans135': 'wagon',
     'estate': 'domain113 land mine132 innOffice',
-    'tavern': 'pastime',
+    'tavern': '',
     'bag': 'gearMarket135 forge market',
     'hero': 'toAccessories127',
     'forge': 'estate starShop',

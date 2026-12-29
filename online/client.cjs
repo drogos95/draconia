@@ -250,10 +250,19 @@ async function flow(){
  assert(guard79&&s.united127)
  await $('inbox71').onclick();await tap('Події світу · 1 ›');await tap('Позначити всі прочитаними');await tap('‹ Назад');await tap('‹ Назад')
  await societyEntry127('news');await tap('Справи')
+ const merchant={pid:7,day:'2026-12-25',rev:16,gold:300,locked:0,xp:0,cap:4,queue:[],stock:[0,0,0,0,0,0,0],
+  mine:[],orders:[],recent:[],wood:0,woodLeft:2,contracts:[],rich:[{rank:1,name:'Крук',pid:7,xp:0,wins:0,total:300}],rank:1,total:300}
  const direct={'Оборона міста':'boss','Дуелі':'duels','Клани':'guild','Міська рада':'council','Доставка ресурсів':'routes'}
- for(const label of ['Торгові ряди','Оборона міста','Дуелі','Клани','Родина','Міська рада','Таємниці','Пантеон','Репутація','Колекційні прикраси','Подія міста','Доставка ресурсів']){
+ for(const label of ['Торгові ряди','Оборона міста','Дуелі','Клани','Родина','Міська рада','Таємниці','Пантеон','Репутація','Знайомі','Колекційні прикраси','Подія міста','Доставка ресурсів']){
   const entry=all().find(e=>e.onclick&&e.children.some(child=>child.textContent===label+' ›'))
-  if(direct[label]){
+  const trading=['Торгові ряди','Колекційні прикраси'].includes(label)
+  if(trading){
+   assert(!entry,'Duplicate '+label)
+   const access=all().find(e=>e.onclick&&e.children.some(child=>child.textContent==='Біржа п’яти міст ›'))
+   assert(access);await access.onclick()
+   if(label==='Торгові ряди'){await tap('Торги');await tap('Поштучно')}
+   else{await tap('Робота');await tap('Колекційні прикраси ›')}
+  }else if(direct[label]){
    assert(!entry,'Duplicate '+label);await tap('‹ Назад')
    if(label==='Клани'){
     const tile=deep($('hub64')).find(e=>e.dataset.id==='clans132')
@@ -296,7 +305,8 @@ async function flow(){
   if(label==='Таємниці'){assert(all().some(e=>e.textContent==='Пригода дня'));await tap('Далекі землі ›');await tap('Покликати шахтарів');await tap('‹ Назад')}
   if(label==='Репутація'){
    await tap('Життєпис');await tap('Зберегти герб');await tap('‹ Назад')
-   await tap('Знайомі');await tap('Розділимо між сусідами');await tap('‹ Назад')
+  }else if(label==='Знайомі'){
+   await tap('Розділимо між сусідами')
   }
   if(page){
    await tap(page+' ›')
@@ -304,6 +314,7 @@ async function flow(){
    await tap('‹ Назад')
   }
   await tap('‹ Назад')
+  if(trading){await tap('‹ Назад');await tap('‹ Назад');assert(all().some(e=>e.textContent==='Справи'))}
   if(direct[label]){await societyEntry127('news');await tap('Справи')}
  }
  await tap('Вісті');await tap('Літопис світу ›');await tap('Епохи ›');await tap('Сталь · 0')
@@ -370,8 +381,6 @@ async function flow(){
  await author('Рута');await tap('Приховати в публічних каналах');assert(hidden)
  await tap('Приховані');await tap('Рута #8 · Показати');assert(!hidden)
  await tap('Приватні');await tap('‹ Назад')
- const merchant={pid:7,day:'2026-12-25',rev:16,gold:300,locked:0,xp:0,cap:4,queue:[],stock:[0,0,0,0,0,0,0],
-  mine:[],orders:[],recent:[],wood:0,woodLeft:2,contracts:[],rich:[{rank:1,name:'Крук',pid:7,xp:0,wins:0,total:300}],rank:1,total:300}
  const visible114=label=>all().some(e=>e.textContent===label)
  assert(!visible114('Міська біржа · таверни й замки')&&!visible114('Склад і спільний рейд'))
  s.place='square';s.e=null;s.dead=false;render()

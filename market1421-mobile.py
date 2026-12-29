@@ -74,16 +74,14 @@ def check(browser, w, h):
     assert ev('[s.g,s.p]') == [0, 1]
     assert p.locator('#actions [data-id=buyPotion]').is_visible()
     ev("s.g=2367;s.b=1000000000000000;openPage('banking')")
-    assert ev(r"""()=>{
-
-      const b=document.querySelector('#actions [data-id=withdraw][data-max-amount130]')
-      if(!b||b.dataset.maxAmount130!=='999999999997633'||b.clientWidth+4<actions.clientWidth||b.scrollWidth>b.clientWidth+1)return false
-      const r=document.createRange()
-      return [...b.textContent.matchAll(/\d{3}/g)].every(m=>{
-        r.setStart(b.firstChild,m.index);r.setEnd(b.firstChild,m.index+3)
-        return r.getClientRects().length===1
-      })
-    }"""), (w, 'max withdrawal')
+    maximum=p.locator('#actions [data-source153="take"]')
+    maximum.click()
+    assert p.locator('#actions [data-id="bankAmount130"]').input_value()=='999999999997633'
+    assert p.locator('#actions [data-id="bankTake130"]').is_enabled()
+    assert p.locator('#actions [data-id="bankPut130"]').is_disabled()
+    assert ev('[s.g,s.b]')==[2367,1000000000000000]
+    assert ev("""()=>[...document.querySelectorAll('#actions .amount153 button,#actions .balance153,#actions input')]
+      .every(e=>e.clientWidth+1>=e.scrollWidth && e.getBoundingClientRect().right<=innerWidth+1)"""),(w,'max withdrawal')
     # Test the actual four points and the rim, not the text box of a font glyph.
     ev("()=>{Object.assign(s,{k:200,smith:10,g:2367,b:0})}")
     for screen in ('market', 'hero', 'bag', 'forge', 'starShop'):

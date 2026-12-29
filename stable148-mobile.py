@@ -135,7 +135,8 @@ def exercise(browser, width, height, lang):
         assert p.locator('#actions [data-id=cargo74]').is_visible(), case
 
         ev("()=>{s.load=null;s.h=max();s.m=3;s.turns=0;s.lunchDay=-1;openPage('tavern')}")
-        baseline = layout(['cheap', 'royal', 'supper', 'pastime'], 'actions', ['cheap', 'royal'])
+        assert not p.locator('#actions [data-id=pastime]').count()
+        baseline = layout(['cheap', 'royal', 'supper'], 'actions', ['cheap', 'royal'])
         for turns in [15, 3, 0]:
             ev('n=>{s.turns=n;if(n===3)s.lunchDay=s.day;render()}', turns)
             compare('actions', ['cheap', 'royal', 'supper'])
@@ -148,6 +149,13 @@ def exercise(browser, width, height, lang):
       render()
     }""")
     baseline = layout(tiles + ['clans132', 'adventures135', 'world135'])
+    assert ev('''()=>{
+      const y=document.querySelector('#menu [data-id=wild]').getBoundingClientRect()
+      return $('menu').firstElementChild.dataset.group153==='adventure' &&
+        y.bottom<=document.querySelector('footer').getBoundingClientRect().top &&
+        y.top>=0 && (innerWidth>589 || $('banner').offsetWidth>=innerWidth-1) &&
+        $('turnTimer164').hidden && $('menu').querySelectorAll('.timer148').length===1
+    }'''),case
     for turns, tips_off in [(15, False), (15, True), (0, True), (0, False)]:
         ev('([n,off])=>{s.turns=n;s.tipsOff=off;render()}', [turns, tips_off])
         compare()

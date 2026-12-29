@@ -197,8 +197,9 @@ test(function progression(){
  openPage('square')
  assert.deepEqual(ids(footer),['hero','square'])
  assert.deepEqual(ids($('path62')),['saga']);const groups=()=>$('hub64').children.find(e=>e.id==='menu').children
- assert.deepEqual(ids(groups()[0]),['tavern','trade','leisure','pastime','yard'])
- assert.deepEqual(ids(groups()[1]),['wild','estate'])
+ assert.deepEqual(ids(groups()[0]),['wild','yard'])
+ assert.deepEqual(ids(groups()[1]),['tavern','trade','leisure','pastime'])
+ assert.deepEqual(ids(groups()[2]),['estate','work153','stock153'])
  openPage('wild');assert.deepEqual(ids(actions),['forest']);tap('forest');assert(footer.hidden);fight()
  assert(ids(footer).includes('bag'));assert(ids(actions).includes('claimLight'))
  tap('claimLight');assert(ids(footer).includes('crew')&&ids(footer).includes('travel'))
@@ -1977,7 +1978,7 @@ test(function livingCities62(){
  Object.assign(s,{day:480000,l:5,peak:5,zone:0,beacons:0,herbs:20,roadEvent:-1,fable:null,crew:[],g:10})
  const link=id=>actions.children.find(e=>e.dataset.id===id),path=$('path62')
  const choose=id=>{const el=link(id);assert(el&&!el.disabled,id);el.onclick()}
- const cityMenu=()=>$('hub64').children.find(e=>e.id==='menu').firstChild.children.map(e=>e.dataset.id)
+ const cityMenu=()=>$('hub64').children.find(e=>e.id==='menu').children.find(el=>el.dataset.group153==='city').children.map(e=>e.dataset.id)
  art=true;motion=false
  for(const [k,labels] of Object.entries(labels62))assert(labels.length===5&&labels.every(Boolean),k)
  for(let i=0;i<5;i++){
@@ -2093,7 +2094,10 @@ test(function titlesAndHub64(){
  for(let i=0;i<5;i++){
  L.value=i;render()
  const groups=hub.children.find(n=>n.id==='menu').children
- assert.equal(groups.length,2)
+ assert.deepEqual(groups.filter(g=>g.dataset.group153).map(g=>g.dataset.group153),['adventure','city','estate','society'])
+ assert(groups[3].hidden&&!get(hub,'farm153'))
+ assert(get(hub,'work153')&&get(hub,'stock153')&&get(hub,'estate'))
+ assert.equal(groups.filter(g=>g.className==='next153').length,1)
  assert(get(hub,'trade')&&get(hub,'wild')&&get(hub,'tavern'))
  assert(!get(hub,'hubGroup0'))
  assert.equal(list(hub).filter(e=>e.dataset.suggest==='yes').length,1)
@@ -2137,7 +2141,7 @@ test(function titlesAndHub64(){
  s.k=5;ranks110();assert.equal(s.tav,1)
  s.k=8;ranks110();assert.equal(s.wagonLevel,1)
  s.k=16;ranks110();assert.equal(s.property,3);assert(!s.held110)
- console.log('PASS peasant at levels 1, 12 and 15, independent rank gates, deferred legacy property, two initial sections, one tip and handbook')
+ console.log('PASS peasant at levels 1, 12 and 15, independent rank gates, deferred legacy property, visible adventure, city and estate sections, one tip and handbook')
 })
 test(function townChoices64(){
  L.value=1;motion=false;Math.random=()=>.5
